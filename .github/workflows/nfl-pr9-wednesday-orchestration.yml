@@ -13,14 +13,24 @@ permissions:
 jobs:
   synthetic-research-only:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Validate isolated orchestration and fail-closed tests
+      - name: Step 1 - current-week schedule and independent-source contract
+        run: python3 -m unittest discover -s tests -p 'test_nfl_weekly_delivery_gate.py' -v
+      - name: Step 2 - Model C and C-QB evidence and immutable-source gates
+        run: |
+          python3 -m unittest discover -s tests -p 'test_nfl_source_evidence_gate.py' -v
+          python3 -m unittest discover -s tests -p 'test_nfl_operational_readiness.py' -v
+      - name: Step 3 - four-model A/B/C/C-QB handoff and market comparison rehearsal
+        run: python3 -m unittest discover -s tests -p 'test_nfl_operational_end_to_end.py' -v
+      - name: Step 4 - QB flags, market mismatches, next-day FINAL-only grading
         run: python3 -m unittest discover -s tests -p 'test_nfl_wednesday_orchestration.py' -v
       - name: Explicitly refuse production certification
+        if: always()
         run: |
-          echo 'Research-only synthetic contract. productionReady=false.'
-          echo 'Actual Wednesday live delivery, independently captured artifacts, signed provenance and grading remain NOT VERIFIED.'
+          echo 'Research-only synthetic contract; not a live Wednesday run.'
+          echo 'productionReady=false.'
+          echo 'Actual independent source capture, real-time handoff and hosted check result require verification.'
