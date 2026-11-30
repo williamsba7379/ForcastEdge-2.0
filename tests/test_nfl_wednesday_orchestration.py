@@ -9,7 +9,8 @@ def fixture():
     game = {"id":"123","home":"HOME","away":"AWAY","date":"2026-11-06T01:15:00Z"}
     src = {"season":2026,"week":9,"source":"espn","sha256":"a"*64,
            "capturedAt":"2026-11-04T15:45:00Z","games":[game]}
-    other = dict(src,source="nfl-official",sha256="b"*64)
+    other = copy.deepcopy(src)
+    other.update(source="nfl-official", sha256="b"*64)
     c = {"season":2026,"week":9,"sourceVerified":True,"generatedAt":"2026-11-04T15:54:00Z","games":[game]}
     cq = dict(c,generatedAt="2026-11-04T15:56:00Z")
     ab = dict(c,generatedAt="2026-11-04T15:58:00Z")
