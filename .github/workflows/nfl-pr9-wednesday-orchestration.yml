@@ -1,0 +1,26 @@
+name: NFL PR9 Wednesday orchestration research (isolated)
+on:
+  push:
+    branches:
+      - repair/nfl-four-model-operational-guards
+    paths:
+      - 'research/nfl_wednesday_orchestration.py'
+      - 'tests/test_nfl_wednesday_orchestration.py'
+      - '.github/workflows/nfl-pr9-wednesday-orchestration.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic-research-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate isolated orchestration and fail-closed tests
+        run: python3 -m unittest discover -s tests -p 'test_nfl_wednesday_orchestration.py' -v
+      - name: Explicitly refuse production certification
+        run: |
+          echo 'Research-only synthetic contract. productionReady=false.'
+          echo 'Actual Wednesday live delivery, independently captured artifacts, signed provenance and grading remain NOT VERIFIED.'
