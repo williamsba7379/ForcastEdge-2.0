@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-30T00:44:16.339082+00:00",
+  "checkedAt": "2026-11-30T14:22:57.624117+00:00",
   "checks": [
     {
       "name": "NFL scoreboard",
@@ -7,12 +7,12 @@
       "cadenceHours": 3,
       "staleAfterHours": 9,
       "latestConclusion": "success",
-      "latestRunUrl": "https://github.com/williamsba7379/ForcastEdge-2.0/actions/runs/46326922153",
+      "latestRunUrl": "https://github.com/williamsba7379/ForcastEdge-2.0/actions/runs/46379417884",
       "latestRunStatus": "completed",
-      "lastSuccessAt": "2026-11-30T00:06:35Z",
-      "ageHours": 0.6,
+      "lastSuccessAt": "2026-11-30T08:10:28Z",
+      "ageHours": 6.2,
       "status": "healthy",
-      "reason": "Last successful run 0.6 hours ago."
+      "reason": "Last successful run 6.2 hours ago."
     },
     {
       "name": "NFL schedule",
@@ -23,9 +23,9 @@
       "latestRunUrl": "https://github.com/williamsba7379/ForcastEdge-2.0/actions/runs/46297365367",
       "latestRunStatus": "completed",
       "lastSuccessAt": "2026-11-29T18:49:07Z",
-      "ageHours": 5.9,
+      "ageHours": 19.6,
       "status": "healthy",
-      "reason": "Last successful run 5.9 hours ago."
+      "reason": "Last successful run 19.6 hours ago."
     },
     {
       "name": "Weekly prediction draft",
@@ -36,9 +36,9 @@
       "latestRunUrl": "https://github.com/williamsba7379/ForcastEdge-2.0/actions/runs/45721011026",
       "latestRunStatus": "completed",
       "lastSuccessAt": "2026-11-25T23:23:37Z",
-      "ageHours": 97.3,
+      "ageHours": 111.0,
       "status": "healthy",
-      "reason": "Last successful run 97.3 hours ago."
+      "reason": "Last successful run 111.0 hours ago."
     }
   ],
   "note": "Workflow run checks, not a guarantee that published content is current."
