@@ -1,124 +1,7 @@
 {
   "season": 2026,
-  "updatedAt": "2026-11-30T23:31:26.243326+00:00",
+  "updatedAt": "2026-12-02T08:10:09.425911+00:00",
   "weeks": [
-    {
-      "week": 12,
-      "games": [
-        {
-          "id": "401873079",
-          "date": "2026-11-26T01:00Z",
-          "away": "Green Bay Packers",
-          "home": "Los Angeles Rams",
-          "status": "STATUS_FINAL"
-        },
-        {
-          "id": "401873081",
-          "date": "2026-11-26T18:00Z",
-          "away": "Chicago Bears",
-          "home": "Detroit Lions",
-          "status": "STATUS_FINAL"
-        },
-        {
-          "id": "401873080",
-          "date": "2026-11-26T21:30Z",
-          "away": "Philadelphia Eagles",
-          "home": "Dallas Cowboys",
-          "status": "STATUS_FINAL"
-        },
-        {
-          "id": "401873082",
-          "date": "2026-11-27T01:20Z",
-          "away": "Kansas City Chiefs",
-          "home": "Buffalo Bills",
-          "status": "STATUS_FINAL"
-        },
-        {
-          "id": "401873083",
-          "date": "2026-11-27T20:00Z",
-          "away": "Denver Broncos",
-          "home": "Pittsburgh Steelers",
-          "status": "STATUS_FINAL"
-        },
-        {
-          "id": "401873087",
-          "date": "2026-11-29T18:00Z",
-          "away": "New Orleans Saints",
-          "home": "Cincinnati Bengals",
-          "status": "STATUS_FINAL"
-        },
-        {
-          "id": "401873088",
-          "date": "2026-11-29T18:00Z",
-          "away": "New York Giants",
-          "home": "Indianapolis Colts",
-          "status": "STATUS_FINAL"
-        },
-        {
-          "id": "401873089",
-          "date": "2026-11-29T18:00Z",
-          "away": "New York Jets",
-          "home": "Miami Dolphins",
-          "status": "STATUS_FINAL"
-        },
-        {
-          "id": "401873084",
-          "date": "2026-11-29T18:00Z",
-          "away": "Atlanta Falcons",
-          "home": "Minnesota Vikings",
-          "status": "STATUS_FINAL"
-        },
-        {
-          "id": "401873090",
-          "date": "2026-11-29T18:00Z",
-          "away": "Tennessee Titans",
-          "home": "Jacksonville Jaguars",
-          "status": "STATUS_FINAL"
-        },
-        {
-          "id": "401873085",
-          "date": "2026-11-29T18:00Z",
-          "away": "Baltimore Ravens",
-          "home": "Houston Texans",
-          "status": "STATUS_FINAL"
-        },
-        {
-          "id": "401873093",
-          "date": "2026-11-29T21:05Z",
-          "away": "New England Patriots",
-          "home": "Los Angeles Chargers",
-          "status": "STATUS_FINAL"
-        },
-        {
-          "id": "401873092",
-          "date": "2026-11-29T21:25Z",
-          "away": "Washington Commanders",
-          "home": "Arizona Cardinals",
-          "status": "STATUS_FINAL"
-        },
-        {
-          "id": "401873091",
-          "date": "2026-11-29T21:25Z",
-          "away": "Seattle Seahawks",
-          "home": "San Francisco 49ers",
-          "status": "STATUS_FINAL"
-        },
-        {
-          "id": "401873086",
-          "date": "2026-11-30T01:20Z",
-          "away": "Las Vegas Raiders",
-          "home": "Cleveland Browns",
-          "status": "STATUS_FINAL"
-        },
-        {
-          "id": "401873094",
-          "date": "2026-12-01T01:15Z",
-          "away": "Carolina Panthers",
-          "home": "Tampa Bay Buccaneers",
-          "status": "STATUS_SCHEDULED"
-        }
-      ]
-    },
     {
       "week": 13,
       "games": [
@@ -218,6 +101,116 @@
           "date": "2026-12-08T01:15Z",
           "away": "Dallas Cowboys",
           "home": "Seattle Seahawks",
+          "status": "STATUS_SCHEDULED"
+        }
+      ]
+    },
+    {
+      "week": 14,
+      "games": [
+        {
+          "id": "401873109",
+          "date": "2026-12-11T01:15Z",
+          "away": "Minnesota Vikings",
+          "home": "New England Patriots",
+          "status": "STATUS_SCHEDULED"
+        },
+        {
+          "id": "401873119",
+          "date": "2026-12-13T18:00Z",
+          "away": "Kansas City Chiefs",
+          "home": "Cincinnati Bengals",
+          "status": "STATUS_SCHEDULED"
+        },
+        {
+          "id": "401873110",
+          "date": "2026-12-13T18:00Z",
+          "away": "Atlanta Falcons",
+          "home": "Cleveland Browns",
+          "status": "STATUS_SCHEDULED"
+        },
+        {
+          "id": "401873117",
+          "date": "2026-12-13T18:00Z",
+          "away": "Tennessee Titans",
+          "home": "Detroit Lions",
+          "status": "STATUS_SCHEDULED"
+        },
+        {
+          "id": "401873111",
+          "date": "2026-12-13T18:00Z",
+          "away": "Chicago Bears",
+          "home": "Miami Dolphins",
+          "status": "STATUS_SCHEDULED"
+        },
+        {
+          "id": "401873112",
+          "date": "2026-12-13T18:00Z",
+          "away": "Denver Broncos",
+          "home": "New York Jets",
+          "status": "STATUS_SCHEDULED"
+        },
+        {
+          "id": "401873114",
+          "date": "2026-12-13T18:00Z",
+          "away": "Indianapolis Colts",
+          "home": "Philadelphia Eagles",
+          "status": "STATUS_SCHEDULED"
+        },
+        {
+          "id": "401873113",
+          "date": "2026-12-13T18:00Z",
+          "away": "Houston Texans",
+          "home": "Washington Commanders",
+          "status": "STATUS_SCHEDULED"
+        },
+        {
+          "id": "401873115",
+          "date": "2026-12-13T18:00Z",
+          "away": "New Orleans Saints",
+          "home": "Carolina Panthers",
+          "status": "STATUS_SCHEDULED"
+        },
+        {
+          "id": "401873116",
+          "date": "2026-12-13T18:00Z",
+          "away": "Tampa Bay Buccaneers",
+          "home": "Baltimore Ravens",
+          "status": "STATUS_SCHEDULED"
+        },
+        {
+          "id": "401873118",
+          "date": "2026-12-13T21:05Z",
+          "away": "Los Angeles Chargers",
+          "home": "Las Vegas Raiders",
+          "status": "STATUS_SCHEDULED"
+        },
+        {
+          "id": "401873120",
+          "date": "2026-12-13T21:25Z",
+          "away": "Los Angeles Rams",
+          "home": "San Francisco 49ers",
+          "status": "STATUS_SCHEDULED"
+        },
+        {
+          "id": "401873121",
+          "date": "2026-12-13T21:25Z",
+          "away": "New York Giants",
+          "home": "Seattle Seahawks",
+          "status": "STATUS_SCHEDULED"
+        },
+        {
+          "id": "401873122",
+          "date": "2026-12-14T01:20Z",
+          "away": "Buffalo Bills",
+          "home": "Green Bay Packers",
+          "status": "STATUS_SCHEDULED"
+        },
+        {
+          "id": "401873123",
+          "date": "2026-12-15T01:15Z",
+          "away": "Pittsburgh Steelers",
+          "home": "Jacksonville Jaguars",
           "status": "STATUS_SCHEDULED"
         }
       ]
