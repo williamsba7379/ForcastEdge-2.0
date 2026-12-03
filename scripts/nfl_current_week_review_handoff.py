@@ -83,7 +83,8 @@ def prepare(schedule, draft, shadow, history, now, projections=None, market=None
     report["sourceStatus"] = "REVIEW_ONLY_UNPUBLISHED"
     report["sourceFrozenAt"] = None
     report["sourceGeneratedAt"] = now.isoformat()
-    report["deliveryTiming"] = "AT_CUTOFF" if now == cutoff else "AFTER_11AM_NOT_ON_TIME"
+    report["deliveryTiming"] = ("PRE_CUTOFF_PREPARATION" if now < cutoff else
+                                "AT_CUTOFF" if now == cutoff else "AFTER_11AM_NOT_ON_TIME")
     report["notice"] += " Actual generation time retained; historical eligibility and delivery integrity unverified."
     report["status"] = "REVIEW_ONLY_INCOMPLETE"
     report["deliveryVerification"] = "DELIVERY_UNVERIFIED"
