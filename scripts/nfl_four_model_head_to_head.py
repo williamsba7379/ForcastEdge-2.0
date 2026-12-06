@@ -2,6 +2,7 @@
 """Freeze and grade A/B/C/C-QB on identical games. Never revise frozen picks."""
 import datetime as dt
 import json
+import math
 import pathlib
 from model_c_engine import extract_history,team_form
 
@@ -10,6 +11,31 @@ OUT=DATA/"four-model-head-to-head"
 
 def stamp(value):
     return dt.datetime.fromisoformat(value.replace("Z","+00:00"))
+
+def completed_scores(history, before, season):
+    games = history["games"] if isinstance(history, dict) else history
+    completed = [game for game in games if game.get("isFinal") is not False and
+                 str(game.get("status", "")).upper() in ("", "FINAL", "STATUS_FINAL", "COMPLETED")]
+    return [row for row in extract_history(completed, before, season)
+            if all(math.isfinite(score) and score >= 0 for score in row[3:])]
+
+
+def ab_edge(home, away, weight):
+    if min(len(home), len(away)) < 2:
+        return 0.0
+
+    def weighted(diffs):
+        recent = diffs[-3:]
+        return (1 - weight) * sum(diffs) / len(diffs) + weight * sum(recent) / len(recent)
+
+    return weighted(home) - weighted(away) + 1.5
+
+
+def margin_winner(margin, home, away):
+    if type(margin) not in (int, float) or not math.isfinite(margin):
+        raise ValueError("Invalid model margin")
+    return home if margin >= 0 else away
+
 
 def freeze(draft,shadow,history,now):
     if (draft["season"],draft["week"])!=(shadow["season"],shadow["week"]):
@@ -31,20 +57,32 @@ def freeze(draft,shadow,history,now):
             raise ValueError("Model C baseline differs: "+key)
         if any(a.get("status")=="EXPERIMENTAL_APPLIED" and not a.get("sources") for a in s["qbAdjustments"].values()):
             raise ValueError("Unsourced QB adjustment")
-        older=extract_history(history,min(now,kickoff),draft["season"])
+        home, away = g["home"], g["away"]
+        older = completed_scores(history, now, draft["season"])
+
         def diffs(team):
-            values=[(h-a if home==team else a-h) for _,away,home,a,h in older if team in (away,home)]
-            return values
-        h=diffs(g["home"]);a=diffs(g["away"])
-        def pick(recent_weight):
-            if min(len(h),len(a))<2:return g["home"]
-            hs=(1-recent_weight)*sum(h)/len(h)+recent_weight*sum(h[-3:])/min(3,len(h))
-            aw=(1-recent_weight)*sum(a)/len(a)+recent_weight*sum(a[-3:])/min(3,len(a))
-            return g["home"] if hs-aw+1.5>=0 else g["away"]
-        picks={"A":pick(.3),"B":pick(0),"C":g["pick"],"C-QB":s["experimentalPick"]}
-        if any(p not in (g["home"],g["away"]) for p in picks.values()):raise ValueError("Invalid pick")
+            return [h-a if host == team else a-h for _, visitor, host, a, h in older
+                    if team in (visitor, host)]
+
+        home_diffs, away_diffs = diffs(home), diffs(away)
+        c_edge = g["homeEdgePoints"]
+        margin_winner(c_edge, home, away)
+        qb_delta = s["qbHomeEdgeAdjustment"]
+        if type(qb_delta) not in (int, float) or not math.isfinite(qb_delta):
+            raise ValueError("Invalid C-QB adjustment: " + key)
+        qb_edge = round(c_edge + qb_delta, 2)
+        shadow_edge = s.get("experimentalHomeEdgePoints", qb_edge)
+        margin_winner(shadow_edge, home, away)
+        if shadow_edge != qb_edge:
+            raise ValueError("C-QB margin differs from baseline plus adjustment: " + key)
+        edges = {"A": ab_edge(home_diffs, away_diffs, .3),
+                 "B": ab_edge(home_diffs, away_diffs, 0),
+                 "C": c_edge, "C-QB": qb_edge}
+        picks = {model: margin_winner(edge, home, away) for model, edge in edges.items()}
+        if picks["C"] != g["pick"] or picks["C-QB"] != s["experimentalPick"]:
+            raise ValueError("Model C or C-QB pick contradicts its margin: " + key)
         rows.append({"id":key,"date":g["date"],"home":g["home"],"away":g["away"],
-                     "picks":picks,"qbHomeEdgeAdjustment":s["qbHomeEdgeAdjustment"],
+                     "picks":picks,"homeEdgePointsByModel":edges,"qbHomeEdgeAdjustment":s["qbHomeEdgeAdjustment"],
                      "qbAdjustments":s["qbAdjustments"],"winner":None,"correct":None})
     return {"season":draft["season"],"week":draft["week"],"status":"FROZEN_PREKICKOFF",
             "frozenAt":now.isoformat(),"modelCGeneratedAt":draft["generatedAt"],
