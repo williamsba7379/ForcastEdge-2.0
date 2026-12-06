@@ -35,6 +35,10 @@ def validate_projections(projections, card, draft, shadow, history, now):
         for label, model in game["models"].items():
             if model["status"] == "INSUFFICIENT_HISTORY":
                 continue
+            if model["status"] == "SCORE_UNAVAILABLE":
+                if model["projectedTotal"] != 0:
+                    raise ValueError("Score unavailable for a positive total")
+                continue
             if any(not math.isfinite(model[key]) or model[key] < 0
                    for key in ("projectedAway", "projectedHome", "projectedTotal")):
                 raise ValueError("Invalid projected score")

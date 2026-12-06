@@ -6,6 +6,7 @@ This is a research-only companion to the immutable winner cards.
 import argparse
 import datetime as dt
 import json
+import math
 from pathlib import Path
 from nfl_four_model_head_to_head import ab_edge, completed_scores, margin_winner, stamp
 
@@ -60,7 +61,7 @@ def build(card,history):
                 continue
             away = projection(away_scores, weight)
             home = projection(home_scores, weight)
-            total = (sum(home) + sum(away)) / 2
+            total = (home[0] + away[1]) / 2 + (away[0] + home[1]) / 2
             edges = game.get("homeEdgePointsByModel", {})
             edge = edges.get(model)
             if model in ("A", "B"):
@@ -75,7 +76,7 @@ def build(card,history):
                 total += tempo
                 if model == "C-QB":
                     qb_total = game.get("verifiedQbTotalAdjustment")
-                    if type(qb_total) in (int, float):
+                    if type(qb_total) in (int, float) and math.isfinite(qb_total):
                         total += max(-6.0, min(6.0, qb_total))
                 if edge is None:
                     edge = game.get("modelCHomeEdgePoints")
@@ -87,9 +88,13 @@ def build(card,history):
             pick = game["picks"][model]
             if margin_winner(edge, game["home"], game["away"]) != pick:
                 raise ValueError("Projection margin contradicts " + model + " pick: " + game["id"])
-            homepts, awaypts = display_scores(total, edge, pick == game["home"])
-            models[model]={"status":"EXPERIMENTAL_UNCALIBRATED","projectedHome":homepts,
-                "projectedAway":awaypts,"projectedTotal":round(homepts + awaypts, 1),
+            total = round(max(0.0, total), 1)
+            score = {}
+            if total > 0:
+                homepts, awaypts = display_scores(total, edge, pick == game["home"])
+                score = {"projectedHome": homepts, "projectedAway": awaypts}
+            models[model]={"status":"EXPERIMENTAL_UNCALIBRATED" if score else "SCORE_UNAVAILABLE",
+                **score, "projectedTotal":total,
                 "overUnderPick":None,"spreadPick":None,
                 "totalMethod":{"A":"RECENCY_WEIGHTED_OFFENSE_DEFENSE","B":"SEASON_OFFENSE_DEFENSE",
                                "C":"RECENCY_PLUS_SCORING_ENVIRONMENT",

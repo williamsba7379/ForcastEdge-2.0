@@ -118,6 +118,22 @@ class HandoffTests(unittest.TestCase):
                 self.assertGreaterEqual(min(home, away), 0)
                 self.assertAlmostEqual(home + away, 41)
 
+    def test_zero_total_keeps_winner_without_publishing_a_tied_score(self):
+        self.projections()
+        for row in self.history["games"]:
+            row.update(homeScore=0, awayScore=0)
+        card = freeze(self.draft, self.shadow, self.history, NOW)
+        projections = build_from_draft(card, self.history, self.draft)
+        projections["generatedAt"] = NOW.isoformat()
+        report = prepare(self.schedule, self.draft, self.shadow, self.history, NOW, projections)
+        for model, row in report["games"][0]["models"].items():
+            with self.subTest(model=model):
+                self.assertEqual(row["winner"], card["games"][0]["picks"][model])
+                self.assertEqual(row["projectionStatus"], "SCORE_UNAVAILABLE")
+                self.assertEqual(row["projectedHome"], MISSING)
+                self.assertEqual(row["projectedAway"], MISSING)
+                self.assertEqual(projections["games"][0]["models"][model]["projectedTotal"], 0)
+
     def test_reject_c_pick_that_contradicts_margin(self):
         self.draft["games"][0]["homeEdgePoints"] = -1.5
         self.shadow["games"][0]["originalHomeEdgePoints"] = -1.5
