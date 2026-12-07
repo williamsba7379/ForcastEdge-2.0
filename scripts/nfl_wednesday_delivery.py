@@ -11,6 +11,8 @@ import tarfile
 import zipfile
 from zoneinfo import ZoneInfo
 
+from nfl_review_current_schedule import upcoming_schedule
+
 ET = ZoneInfo("America/New_York")
 MODELS = {"A", "B", "C", "C-QB"}
 SLOTS = {37: (10, 37), 0: (11, 0), 7: (11, 7), 15: (11, 15), 30: (11, 30)}
@@ -128,6 +130,19 @@ def find_archive(name, times, now):
     return blob, validate_archive(blob, times, uploaded), item
 
 
+def confirm_empty_slate(cutoff):
+    # Check the complete regular-season boards as of the prediction cutoff.
+    # A game starting after that cutoff must not disappear from a late check.
+    if upcoming_schedule(cutoff) is not None:
+        return False
+    message = "NO_SCHEDULED_GAMES: ESPN confirmed no eligible regular-season NFL slate."
+    print(message)
+    if summary := os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(summary, "a") as out:
+            print(message, file=out)
+    return True
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=("gate", "stage", "deliver", "verify"))
@@ -148,12 +163,20 @@ def main():
     if published:
         if stamp(published[2]["created_at"]) < times[0]:
             raise ValueError("Delivery artifact was published before the cutoff")
-        print(f"Verified Wednesday review archive, GitHub artifact {published[2]['id']}")
+        message = f"DELIVERY_VERIFIED: Wednesday review archive, GitHub artifact {published[2]['id']}"
+        print(message)
+        if summary := os.environ.get("GITHUB_STEP_SUMMARY"):
+            with open(summary, "a") as out:
+                print(message, file=out)
         return
     if args.mode == "verify":
+        if confirm_empty_slate(times[0]):
+            return
         raise ValueError(f"No verified ForecastEdge delivery at the 11:{args.slot:02d} Eastern check")
     staged = find_archive(name + "-prepared", times, now)
     if staged is None:
+        if confirm_empty_slate(times[0]):
+            return
         raise ValueError("No cutoff-eligible preparation archive")
     blob, kickoff, _ = staged
     if dt.datetime.now(dt.timezone.utc) >= min(times[30], kickoff):
@@ -166,7 +189,7 @@ def main():
 if __name__ == "__main__":
     try:
         main()
-    except (ValueError, OSError, KeyError, tarfile.TarError, zipfile.BadZipFile,
+    except (ValueError, OSError, KeyError, TypeError, tarfile.TarError, zipfile.BadZipFile,
             subprocess.SubprocessError) as error:
         print(f"::error::ForecastEdge Wednesday delivery failed: {error}")
         if summary := os.environ.get("GITHUB_STEP_SUMMARY"):

@@ -91,18 +91,22 @@ class WednesdayDelivery(unittest.TestCase):
         with patch.dict(os.environ, {"FORECASTEDGE_PREPARE": "1"}):
             self.assertEqual(choose_wednesday_review_week(schedule, self.times[37])["week"], 13)
 
-    def run_mode(self, mode, slot, receipts):
+    def run_mode(self, mode, slot, receipts, schedule=True):
         with tempfile.TemporaryDirectory() as tmp:
             output = Path(tmp, "output")
             archive = Path(tmp, "archive")
             output.touch()
             fixed = self.times[slot]
-            with patch.dict(os.environ, {"GITHUB_OUTPUT": str(output)}), \
+            with patch.dict(os.environ, {"GITHUB_OUTPUT": str(output),
+                                         "GITHUB_STEP_SUMMARY": str(Path(tmp, "summary"))}), \
+                 patch.object(delivery, "upcoming_schedule", return_value=schedule) as lookup, \
                  patch.object(delivery, "find_archive", side_effect=receipts) as find, \
                  patch.object(delivery.dt, "datetime", wraps=dt.datetime) as clock, \
                  patch.object(sys, "argv", ["delivery", mode, str(slot), "--archive", str(archive)]):
                 clock.now.return_value = fixed
                 delivery.main()
+            if lookup.called:
+                lookup.assert_called_once_with(self.cutoff)
             return output.read_text(), archive.exists(), find.call_count
 
     def test_missed_primary_backup_publishes_prepared_archive(self):
@@ -136,6 +140,25 @@ class WednesdayDelivery(unittest.TestCase):
                     else:
                         with self.assertRaisesRegex(ValueError, "digest mismatch"):
                             delivery.find_archive(item["name"], self.times, self.times[15])
+
+    def test_confirmed_empty_slate_does_not_publish_or_fail_verification(self):
+        self.assertEqual(self.run_mode("deliver", 7, [None, None], schedule=None),
+                         ("", False, 2))
+        self.assertEqual(self.run_mode("verify", 30, [None], schedule=None),
+                         ("", False, 1))
+
+    def test_archive_lookup_ignores_preparation_and_manual_names(self):
+        items = [{"name": name, "expired": False, "workflow_run": {"head_branch": "repair"}}
+                 for name in ("nfl-review-2026-12-02-prepared", "nfl-review-12345-1")]
+        with patch.dict(os.environ, {"GITHUB_REPOSITORY": "owner/repo", "GITHUB_REF_NAME": "repair"}):
+            with patch.object(delivery, "gh", return_value=json.dumps([{"artifacts": items}])):
+                self.assertIsNone(delivery.find_archive("nfl-review-2026-12-02",
+                                                       self.times, self.times[15]))
+
+    def test_schedule_source_error_cannot_confirm_empty_slate(self):
+        with patch.object(delivery, "upcoming_schedule", side_effect=OSError("source unavailable")):
+            with self.assertRaisesRegex(OSError, "source unavailable"):
+                delivery.confirm_empty_slate(self.cutoff)
 
     def test_deadline_verifier_fails_when_both_triggers_missed(self):
         with self.assertRaisesRegex(ValueError, "No verified ForecastEdge delivery"):
