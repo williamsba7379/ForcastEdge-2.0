@@ -92,7 +92,8 @@ def build(card,history):
             score = {}
             if total > 0:
                 homepts, awaypts = display_scores(total, edge, pick == game["home"])
-                score = {"projectedHome": homepts, "projectedAway": awaypts}
+                score = {"projectedHome": homepts, "projectedAway": awaypts,
+                         "projectedHomeMargin": round(homepts - awaypts, 1)}
             models[model]={"status":"EXPERIMENTAL_UNCALIBRATED" if score else "SCORE_UNAVAILABLE",
                 **score, "projectedTotal":total,
                 "overUnderPick":None,"spreadPick":None,

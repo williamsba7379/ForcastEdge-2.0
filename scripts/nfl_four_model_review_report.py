@@ -38,6 +38,8 @@ def build(card, research=None):
                 "marketCapturedAt": extra.get("marketCapturedAt"),
                 "projectedAway": extra.get("projectedAway", MISSING),
                 "projectedHome": extra.get("projectedHome", MISSING),
+                "projectedTotal": extra.get("projectedTotal") if "projectedHome" in extra else MISSING,
+                "projectedHomeMargin": extra.get("projectedHomeMargin", MISSING),
                 "confidence": MISSING, "wagerStatus": "NO BET",
                 "projectionStatus": extra.get("status", "NO PROJECTION")}
         games.append(item)
@@ -67,14 +69,14 @@ def render(report):
     for game in report["games"]:
         lines.extend(['<h2>'+e(game["away"])+' @ '+e(game["home"])+'</h2>',
                       '<p>Kickoff: '+e(game["date"])+' · Game ID: '+e(game["id"])+'</p>',
-                      '<table><thead><tr><th>Model</th><th>Winner</th><th>Spread</th><th>Market total / experimental O/U</th><th>Projected score (away–home)</th><th>Confidence</th><th>Status</th></tr></thead><tbody>'])
+                      '<table><thead><tr><th>Model</th><th>Winner</th><th>Spread</th><th>Market total / experimental O/U</th><th>Projected score (away–home)</th><th>Projected total</th><th>Home margin</th><th>Confidence</th><th>Status</th></tr></thead><tbody>'])
         for model in MODELS:
             row = game["models"][model]
             score = e(row["projectedAway"])+' – '+e(row["projectedHome"])
             total = e(row.get("marketTotal", MISSING)) + ' / ' + e(row["overUnder"])
             if row.get("marketSource"):
                 total += '<br><small>' + e(row.get("marketProvider") or row["marketSource"]) + ' · ' + e(row["marketCapturedAt"]) + '</small>'
-            lines.append('<tr><td>'+e(model)+'</td><td>'+e(row["winner"])+'</td><td>'+e(row["spread"])+'</td><td>'+total+'</td><td>'+score+'</td><td>'+e(row["confidence"])+'</td><td>NO BET · '+e(row["projectionStatus"])+'</td></tr>')
+            lines.append('<tr><td>'+e(model)+'</td><td>'+e(row["winner"])+'</td><td>'+e(row["spread"])+'</td><td>'+total+'</td><td>'+score+'</td><td>'+e(row.get("projectedTotal", MISSING))+'</td><td>'+e(row.get("projectedHomeMargin", MISSING))+'</td><td>'+e(row["confidence"])+'</td><td>NO BET · '+e(row["projectionStatus"])+'</td></tr>')
         lines.append('</tbody></table>')
     lines.append('</html>')
     return "\n".join(lines)

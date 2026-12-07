@@ -95,7 +95,16 @@ class HandoffTests(unittest.TestCase):
             expected = projections["games"][0]["models"][model]
             self.assertEqual(pick["projectedHome"], expected["projectedHome"])
             self.assertEqual(pick["projectedAway"], expected["projectedAway"])
+            self.assertEqual(pick["projectedTotal"], round(pick["projectedHome"] + pick["projectedAway"], 1))
+            self.assertEqual(pick["projectedHomeMargin"], round(pick["projectedHome"] - pick["projectedAway"], 1))
             self.assertEqual(pick["wagerStatus"], "NO BET")
+
+    def test_reject_inconsistent_margin_even_if_recomputed(self):
+        projections = self.projections()
+        projections["games"][0]["models"]["C-QB"]["projectedHomeMargin"] = 0
+        with patch("nfl_current_week_review_handoff.build_from_draft", return_value=copy.deepcopy(projections)):
+            with self.assertRaisesRegex(ValueError, "Inconsistent projected margin"):
+                prepare(self.schedule, self.draft, self.shadow, self.history, NOW, projections)
 
     def test_ab_projection_uses_same_home_field_scale_as_winner(self):
         self.projections()

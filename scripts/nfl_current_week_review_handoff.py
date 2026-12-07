@@ -45,9 +45,12 @@ def validate_projections(projections, card, draft, shadow, history, now):
             home, away = model["projectedHome"], model["projectedAway"]
             if home == away or round(home + away, 1) != model["projectedTotal"]:
                 raise ValueError("Inconsistent projected score: " + game["id"] + " " + label)
+            if model.get("projectedHomeMargin") != round(home - away, 1):
+                raise ValueError("Inconsistent projected margin: " + game["id"] + " " + label)
             score_winner = game["home"] if home > away else game["away"]
             if score_winner != model["winnerPick"]:
                 raise ValueError("Projected score contradicts winner: " + game["id"] + " " + label)
+
 
 
 def prepare(schedule, draft, shadow, history, now, projections=None, market=None):
