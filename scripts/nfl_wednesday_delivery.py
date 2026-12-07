@@ -154,7 +154,7 @@ def main():
         raise ValueError(f"No verified ForecastEdge delivery at the 11:{args.slot:02d} Eastern check")
     staged = find_archive(name + "-prepared", times, now)
     if staged is None:
-        raise SystemExit("::error::No cutoff-eligible preparation archive")
+        raise ValueError("No cutoff-eligible preparation archive")
     blob, kickoff, _ = staged
     if dt.datetime.now(dt.timezone.utc) >= min(times[30], kickoff):
         raise ValueError("Delivery window closed before upload")
