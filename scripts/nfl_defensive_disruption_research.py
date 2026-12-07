@@ -16,6 +16,7 @@ from zoneinfo import ZoneInfo
 import numpy as np
 
 from nfl_four_model_head_to_head import ab_edge
+from nfl_four_model_totals_research import display_scores, projection
 
 ET = ZoneInfo("America/New_York")
 TRAIN = (2023, 2024, 2025)
@@ -143,9 +144,13 @@ def replay(games, counts):
         prior = [g for g in completed if g["season"] == season and g["week"] < week
                  and g["kickoff"] + timedelta(hours=6) < cutoff]
         diffs = defaultdict(list)
+        scores = defaultdict(list)
         for game in prior:
             diffs[game["home_team"]].append(game["margin"])
             diffs[game["away_team"]].append(-game["margin"])
+            home_score, away_score = (float(game[k]) for k in ("home_score", "away_score"))
+            scores[game["home_team"]].append((home_score, away_score))
+            scores[game["away_team"]].append((away_score, home_score))
         adjusted = adjusted_rates(prior, counts)
         for game in slate:
             home, away = game["home_team"], game["away_team"]
@@ -157,7 +162,14 @@ def replay(games, counts):
             ) / 2
             baselines = {name: ab_edge(diffs[home], diffs[away], weight)
                          for name, weight in WEIGHTS.items()}
-            yield season, game["game_id"], game["margin"], baselines, features
+            totals = {}
+            if min(len(scores[home]), len(scores[away])) >= 3:
+                for model, weight in WEIGHTS.items():
+                    home_for, home_allowed = projection(scores[home], weight)
+                    away_for, away_allowed = projection(scores[away], weight)
+                    total = (home_for + away_allowed) / 2 + (away_for + home_allowed) / 2
+                    totals[model] = round(total, 1)
+            yield season, game["game_id"], game["margin"], baselines, features, totals
 
 
 def evaluate(rows):
@@ -193,6 +205,44 @@ def evaluate(rows):
     }
 
 
+def score_pair(total, edge, adjustment=0.0):
+    return display_scores(total, edge / 2 + adjustment, edge >= 0)
+
+
+def evaluate_locked_scores(rows):
+    """Test point-margin adjustments through the normal score renderer."""
+    train = [row for row in rows if row[0] in TRAIN and row[5]]
+    test = [row for row in rows if row[0] == HOLDOUT and row[5]]
+    observed = np.array([row[2] for row in test])
+    results = {}
+    for model in WEIGHTS:
+        def score(row, adjustment=0.0):
+            return score_pair(row[5][model], row[3][model], adjustment)
+
+        training_scores = np.array([score(row) for row in train])
+        training_margins = training_scores[:, 0] - training_scores[:, 1]
+        residual = np.array([row[2] for row in train]) - training_margins
+        coefficients = np.linalg.lstsq(np.array([row[4] for row in train]), residual, rcond=None)[0]
+        original = np.array([score(row) for row in test])
+        adjusted = np.array([score(row, row[4] @ coefficients) for row in test])
+        baseline_margin = original[:, 0] - original[:, 1]
+        adjusted_margin = adjusted[:, 0] - adjusted[:, 1]
+        original_picks = np.array([row[3][model] >= 0 for row in test])
+        results[model] = {
+            "original_winners_correct": int(np.count_nonzero(
+                (observed != 0) & (original_picks == (observed > 0)))),
+            "original_margin_mae": round(float(abs(baseline_margin - observed).mean()), 3),
+            "adjusted_margin_mae": round(float(abs(adjusted_margin - observed).mean()), 3),
+            "winner_changes": int(np.count_nonzero(original_picks != (adjusted_margin > 0))),
+            "score_ties": int(np.count_nonzero(adjusted_margin == 0)),
+            "projected_total_changes": int(np.count_nonzero(
+                original.sum(axis=1).round(1) != adjusted.sum(axis=1).round(1))),
+            "score_pairs_changed": int(np.count_nonzero(np.any(original != adjusted, axis=1))),
+        }
+    return {"training_games": len(train), "holdout_games": len(test),
+            "holdout_non_ties": int(np.count_nonzero(observed)), "models": results}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("data", type=Path)
@@ -202,7 +252,10 @@ def main():
     for season in (*TRAIN, HOLDOUT):
         schedule = {key: game for key, game in games.items() if game["season"] == season}
         counts.update(play_counts(args.data / f"{season}.csv.gz", schedule))
-    print(json.dumps(evaluate(list(replay(games, counts))), indent=2))
+    rows = list(replay(games, counts))
+    report = evaluate(rows)
+    report["locked_scores"] = evaluate_locked_scores(rows)
+    print(json.dumps(report, indent=2))
 
 
 if __name__ == "__main__":
