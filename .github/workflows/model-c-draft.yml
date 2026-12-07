@@ -1,52 +1,52 @@
 name: ForecastEdge NFL Wednesday review edition
 on:
   schedule:
+    - cron: '17 10 * * 3'
+      timezone: America/New_York
+    - cron: '37 10 * * 3'
+      timezone: America/New_York
     - cron: '0 11 * * 3'
+      timezone: America/New_York
+    - cron: '7 11 * * 3'
+      timezone: America/New_York
+    - cron: '15 11 * * 3'
+      timezone: America/New_York
+    - cron: '30 11 * * 3'
       timezone: America/New_York
   workflow_dispatch:
 permissions:
   contents: read
   actions: read
-concurrency:
-  group: model-c-review-${{ github.ref }}
-  cancel-in-progress: false
 jobs:
-  model-c:
+  prepare:
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '17 10 * * 3' || github.event.schedule == '37 10 * * 3'
     runs-on: ubuntu-latest
     timeout-minutes: 35
+    concurrency:
+      group: nfl-wednesday-prepare-${{ github.ref }}-${{ github.event.schedule || github.event_name }}
+      cancel-in-progress: false
+    env:
+      PREP_SLOT: ${{ github.event.schedule == '17 10 * * 3' && '17' || '37' }}
+      FORECASTEDGE_PREPARE: ${{ github.event_name == 'schedule' && '1' || '0' }}
     steps:
-      - name: Check Wednesday review window (late is never an on-time freeze)
-        id: time
-        env:
-          REVIEW_EVENT: ${{ github.event_name }}
-        run: |
-          local_day="$(TZ=America/New_York date '+%u')"
-          local_hour="$(TZ=America/New_York date '+%H')"
-          if [ "$local_day" = "3" ] && [ "$local_hour" -ge 11 ]; then
-            echo "run=true" >> "$GITHUB_OUTPUT"
-            if [ "$local_hour" = "11" ]; then
-              echo "timing=AFTER_11AM_REVIEW_ONLY" >> "$GITHUB_OUTPUT"
-            else
-              echo "timing=LATE_REVIEW_ONLY" >> "$GITHUB_OUTPUT"
-            fi
-          else
-            echo "run=false" >> "$GITHUB_OUTPUT"
-            echo "timing=SKIPPED_OUTSIDE_WINDOW" >> "$GITHUB_OUTPUT"
-            if [ "$REVIEW_EVENT" = "schedule" ]; then
-              echo "::error::Scheduled review ran outside the Wednesday delivery window"
-              exit 1
-            fi
-          fi
-      - name: Check out the integrated review source
-        if: steps.time.outputs.run == 'true'
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Check manual Wednesday review window
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          read -r day hour <<< "$(TZ=America/New_York date '+%u %H')"
+          if [[ "$day" != 3 || "$hour" -lt 11 ]]; then
+            echo "::error::Manual review opens Wednesday at 11 AM Eastern."
+            exit 1
+          fi
+      - name: Check preparation window
+        if: github.event_name == 'schedule'
+        id: time
+        run: python3 scripts/nfl_wednesday_delivery.py gate "$PREP_SLOT"
       - name: Test dynamic slate selection
-        if: steps.time.outputs.run == 'true'
         run: python3 tests/test_nfl_review_current_schedule.py
       - name: Fetch the upcoming complete ESPN slate
-        if: steps.time.outputs.run == 'true'
         id: schedule
         run: |
           python3 scripts/nfl_review_current_schedule.py --output data/nfl-schedule.json \
@@ -164,9 +164,22 @@ jobs:
         run: |
           python3 scripts/nfl_current_week_review_handoff.py \
             --verify-complete "$REVIEW_DIR/four-model-review.tar.gz"
-      - name: Upload one review-only archive
-        id: upload
-        if: steps.schedule.outputs.has_slate == 'true'
+      - name: Check prediction cutoff and coverage
+        if: github.event_name == 'schedule' && steps.schedule.outputs.has_slate == 'true'
+        run: python3 scripts/nfl_wednesday_delivery.py stage "$PREP_SLOT" --archive "$REVIEW_DIR/four-model-review.tar.gz"
+      - name: Stage cutoff-eligible review archive
+        if: github.event_name == 'schedule' && steps.schedule.outputs.has_slate == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.time.outputs.name }}-prepared-${{ env.PREP_SLOT }}
+          path: ${{ env.REVIEW_DIR }}/four-model-review.tar.gz
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+
+      - name: Upload manual review-only archive
+        id: manual_upload
+        if: github.event_name == 'workflow_dispatch' && steps.schedule.outputs.has_slate == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: nfl-review-${{ github.run_id }}-${{ github.run_attempt }}
@@ -174,26 +187,18 @@ jobs:
           if-no-files-found: error
           retention-days: 7
           compression-level: 0
-
-      - name: Record Wednesday delivery and hand off the report
-        if: always()
+      - name: Record the manual archive receipt
+        if: github.event_name == 'workflow_dispatch' && steps.schedule.outputs.has_slate == 'true'
         env:
-          ARCHIVE_URL: ${{ steps.upload.outputs.artifact-url }}
-          ARCHIVE_DIGEST: ${{ steps.upload.outputs.artifact-digest }}
-          UPLOAD_OUTCOME: ${{ steps.upload.outcome }}
-          HAS_SLATE: ${{ steps.schedule.outputs.has_slate }}
-          WINDOW_OPEN: ${{ steps.time.outputs.run }}
+          ARCHIVE_URL: ${{ steps.manual_upload.outputs.artifact-url }}
+          ARCHIVE_DIGEST: ${{ steps.manual_upload.outputs.artifact-digest }}
         run: |
-          if [ "$UPLOAD_OUTCOME" = "success" ] && [ -n "$ARCHIVE_URL" ] && [ -n "$ARCHIVE_DIGEST" ]; then
-            printf 'Review archive uploaded. [Download the archive](%s) for report.html and report.json.\n\nGitHub artifact SHA-256: `%s`\n' \
-              "$ARCHIVE_URL" "$ARCHIVE_DIGEST" >> "$GITHUB_STEP_SUMMARY"
-          elif [ "$WINDOW_OPEN" = "false" ] || [ "$HAS_SLATE" = "false" ]; then
-            echo "No review archive delivered. The delivery window was closed or there was no upcoming regular-season slate." >> "$GITHUB_STEP_SUMMARY"
-          else
-            echo "::error::Review archive delivery failed or could not be confirmed"
-            echo "Review archive delivery failed or could not be confirmed." >> "$GITHUB_STEP_SUMMARY"
+          if [[ -z "$ARCHIVE_URL" || -z "$ARCHIVE_DIGEST" ]]; then
+            echo "::error::Manual review archive receipt could not be confirmed."
             exit 1
           fi
+          printf '[Download the manual review archive](%s). Review only. SHA-256: %s\n' \
+            "$ARCHIVE_URL" "$ARCHIVE_DIGEST" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Compare four-model totals to verified market quotes when available
         if: steps.schedule.outputs.has_slate == 'true'
@@ -245,3 +250,54 @@ jobs:
       - name: Audit ranked QB news coverage
         if: steps.schedule.outputs.has_slate == 'true'
         run: python3 scripts/model_c_ranking_audit.py
+
+  deliver:
+    if: github.event.schedule == '0 11 * * 3' || github.event.schedule == '7 11 * * 3'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    concurrency:
+      group: nfl-wednesday-deliver-${{ github.ref }}
+      cancel-in-progress: false
+    env:
+      SLOT: ${{ github.event.schedule == '0 11 * * 3' && '0' || '7' }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: time
+        run: python3 scripts/nfl_wednesday_delivery.py gate "$SLOT"
+      - id: delivery
+        run: python3 scripts/nfl_wednesday_delivery.py deliver "$SLOT" --archive "$RUNNER_TEMP/four-model-review.tar.gz"
+      - name: Upload the Wednesday review archive
+        id: publish
+        if: steps.delivery.outputs.upload == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.time.outputs.name }}
+          path: ${{ runner.temp }}/four-model-review.tar.gz
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+      - name: Verify publication receipt
+        env:
+          ARTIFACT_URL: ${{ steps.publish.outputs.artifact-url }}
+        run: |
+          python3 scripts/nfl_wednesday_delivery.py verify "$SLOT"
+          if [ -n "$ARTIFACT_URL" ]; then
+            printf '[Download the Wednesday review archive](%s)\n' "$ARTIFACT_URL" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+  verify:
+    if: github.event.schedule == '15 11 * * 3' || github.event.schedule == '30 11 * * 3'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SLOT: ${{ github.event.schedule == '15 11 * * 3' && '15' || '30' }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Independently verify delivery or fail the Actions check
+        run: python3 scripts/nfl_wednesday_delivery.py verify "$SLOT"

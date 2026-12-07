@@ -7,6 +7,7 @@ import argparse
 import datetime as dt
 import json
 import math
+import os
 import pathlib
 import zoneinfo
 
@@ -31,7 +32,10 @@ def choose_week(schedule, now):
 
 def choose_wednesday_review_week(schedule, now):
     local = now.astimezone(ET)
-    if local.weekday() != 2 or local.hour < 11:
+    opening = local.replace(hour=11, minute=0, second=0, microsecond=0)
+    if os.environ.get("FORECASTEDGE_PREPARE") == "1":
+        opening = opening.replace(hour=10, minute=17)
+    if local.weekday() != 2 or local < opening:
         raise ValueError("Wednesday review handoff cannot precede 11 AM Eastern")
     day_start = local.replace(hour=0, minute=0, second=0, microsecond=0)
     next_wednesday = day_start + dt.timedelta(days=7)
