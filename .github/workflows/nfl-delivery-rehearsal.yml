@@ -1,0 +1,67 @@
+name: ForecastEdge isolated NFL delivery rehearsal
+on:
+  push:
+    branches: [rehearsal/nfl-delivery-20261207]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      artifact: ${{ steps.upload.outputs.artifact-id }}
+      sha256: ${{ steps.fixture.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python -m unittest discover -s tests -q
+      - id: fixture
+        run: |
+          PYTHONPATH=tests python - <<'PY'
+          import hashlib
+          import os
+          from pathlib import Path
+          from test_nfl_wednesday_delivery import WednesdayDelivery
+          fixture = WednesdayDelivery()
+          fixture.setUp()
+          blob = fixture.archive()
+          Path("four-model-review.tar.gz").write_bytes(blob)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              print(f"sha256={hashlib.sha256(blob).hexdigest()}", file=output)
+          PY
+      - uses: actions/upload-artifact@v4
+        id: upload
+        with:
+          name: synthetic-nfl-delivery-rehearsal
+          path: four-model-review.tar.gz
+          if-no-files-found: error
+          retention-days: 1
+  verify:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: synthetic-nfl-delivery-rehearsal
+      - env:
+          EXPECTED: ${{ needs.prepare.outputs.sha256 }}
+          ARTIFACT: ${{ needs.prepare.outputs.artifact }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "$EXPECTED  four-model-review.tar.gz" | sha256sum --check
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT" --jq '.id'
+          PYTHONPATH=tests python - <<'PY'
+          from pathlib import Path
+          from test_nfl_wednesday_delivery import WednesdayDelivery, delivery
+          fixture = WednesdayDelivery()
+          fixture.setUp()
+          delivery.validate_archive(Path("four-model-review.tar.gz").read_bytes(),
+                                    fixture.times, fixture.cutoff)
+          print("Verified downloaded archive with complete four-model coverage and NO BET")
+          PY
