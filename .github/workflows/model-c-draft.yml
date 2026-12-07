@@ -11,24 +11,34 @@ on:
       timezone: America/New_York
     - cron: '30 11 * * 3'
       timezone: America/New_York
+  workflow_dispatch:
 permissions:
   contents: read
   actions: read
 jobs:
   prepare:
-    if: github.event.schedule == '37 10 * * 3'
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '37 10 * * 3'
     runs-on: ubuntu-latest
-    timeout-minutes: 23
+    timeout-minutes: 35
     concurrency:
-      group: nfl-wednesday-prepare-${{ github.ref }}
+      group: nfl-wednesday-prepare-${{ github.ref }}-${{ github.event_name }}
       cancel-in-progress: false
     env:
-      FORECASTEDGE_PREPARE: '1'
+      FORECASTEDGE_PREPARE: ${{ github.event_name == 'schedule' && '1' || '0' }}
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Check manual Wednesday review window
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          read -r day hour <<< "$(TZ=America/New_York date '+%u %H')"
+          if [[ "$day" != 3 || "$hour" -lt 11 ]]; then
+            echo "::error::Manual review opens Wednesday at 11 AM Eastern."
+            exit 1
+          fi
       - name: Check preparation window
+        if: github.event_name == 'schedule'
         id: time
         run: python3 scripts/nfl_wednesday_delivery.py gate 37
       - name: Test dynamic slate selection
@@ -152,10 +162,10 @@ jobs:
           python3 scripts/nfl_current_week_review_handoff.py \
             --verify-complete "$REVIEW_DIR/four-model-review.tar.gz"
       - name: Check prediction cutoff and coverage
-        if: steps.schedule.outputs.has_slate == 'true'
+        if: github.event_name == 'schedule' && steps.schedule.outputs.has_slate == 'true'
         run: python3 scripts/nfl_wednesday_delivery.py stage 37 --archive "$REVIEW_DIR/four-model-review.tar.gz"
       - name: Stage cutoff-eligible review archive
-        if: steps.schedule.outputs.has_slate == 'true'
+        if: github.event_name == 'schedule' && steps.schedule.outputs.has_slate == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: ${{ steps.time.outputs.name }}-prepared
@@ -163,6 +173,29 @@ jobs:
           if-no-files-found: error
           retention-days: 1
           compression-level: 0
+
+      - name: Upload manual review-only archive
+        id: manual_upload
+        if: github.event_name == 'workflow_dispatch' && steps.schedule.outputs.has_slate == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: nfl-review-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.REVIEW_DIR }}/four-model-review.tar.gz
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+      - name: Record the manual archive receipt
+        if: github.event_name == 'workflow_dispatch' && steps.schedule.outputs.has_slate == 'true'
+        env:
+          ARCHIVE_URL: ${{ steps.manual_upload.outputs.artifact-url }}
+          ARCHIVE_DIGEST: ${{ steps.manual_upload.outputs.artifact-digest }}
+        run: |
+          if [[ -z "$ARCHIVE_URL" || -z "$ARCHIVE_DIGEST" ]]; then
+            echo "::error::Manual review archive receipt could not be confirmed."
+            exit 1
+          fi
+          printf '[Download the manual review archive](%s). Review only. SHA-256: %s\n' \
+            "$ARCHIVE_URL" "$ARCHIVE_DIGEST" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Compare four-model totals to verified market quotes when available
         if: steps.schedule.outputs.has_slate == 'true'

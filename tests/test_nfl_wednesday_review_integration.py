@@ -45,7 +45,7 @@ class WednesdayReviewIntegrationTests(unittest.TestCase):
         workflow = (workflows / scheduled[0]).read_text()
         prepare, rest = workflow.split("\n  deliver:", 1)
         deliver, verify = rest.split("\n  verify:", 1)
-        self.assertEqual(prepare.count("uses: actions/upload-artifact@"), 1)
+        self.assertEqual(prepare.count("uses: actions/upload-artifact@"), 2)
         self.assertEqual(deliver.count("uses: actions/upload-artifact@"), 1)
         self.assertNotIn("uses: actions/upload-artifact@", verify)
         self.assertIn("11 * * 3", deliver)
@@ -55,6 +55,20 @@ class WednesdayReviewIntegrationTests(unittest.TestCase):
                         workflow.index("model_c_engine.py --wednesday-review"))
         self.assertIn("scripts/nfl_review_current_schedule.py \\", workflow)
         self.assertIn("--verify-history", workflow)
+
+    def test_manual_review_upload_is_separate_from_scheduled_receipts(self):
+        workflow = (ROOT / ".github/workflows/model-c-draft.yml").read_text()
+        self.assertIn("\n  workflow_dispatch:", workflow)
+        prepare, _ = workflow.split("\n  deliver:", 1)
+        self.assertIn("github.event_name == 'workflow_dispatch' ||", prepare)
+        self.assertIn("github.event_name == 'schedule' && '1' || '0'", prepare)
+        scheduled = prepare.split("Stage cutoff-eligible review archive", 1)[1]
+        scheduled, manual = scheduled.split("Upload manual review-only archive", 1)
+        self.assertIn("github.event_name == 'schedule'", scheduled)
+        self.assertIn("steps.time.outputs.name }}-prepared", scheduled)
+        self.assertIn("github.event_name == 'workflow_dispatch'", manual)
+        self.assertIn("nfl-review-${{ github.run_id }}-${{ github.run_attempt }}", manual)
+        self.assertIn("artifact-digest", manual)
 
     def test_report_handoff_requires_verified_receipt(self):
         workflow = (ROOT / ".github/workflows/model-c-draft.yml").read_text()
