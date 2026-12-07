@@ -8,8 +8,7 @@ import datetime as dt
 import json
 import math
 from pathlib import Path
-from nfl_four_model_head_to_head import stamp
-from model_c_engine import extract_history
+from nfl_four_model_head_to_head import ab_edge, completed_scores, margin_winner, stamp
 
 def mean(xs):
     return sum(xs)/len(xs) if xs else None
@@ -33,12 +32,22 @@ def tempo_adjustment(home_scores, away_scores):
     return max(-4.0, min(4.0, 0.25 * mean(adjustments)))
 
 
+def display_scores(total, edge, home_wins):
+    """Round to tenths while preserving the rounded total and predicted winner."""
+    total_tenths = round(total * 10)
+    if total_tenths < 1:
+        raise ValueError("Projected total cannot represent a winning score")
+    home_tenths = round((total_tenths + edge * 10) / 2)
+    if home_wins:
+        home_tenths = max(total_tenths // 2 + 1, min(total_tenths, home_tenths))
+    else:
+        home_tenths = max(0, min((total_tenths - 1) // 2, home_tenths))
+    return home_tenths / 10, (total_tenths - home_tenths) / 10
+
+
 def build(card,history):
     now=stamp(card["frozenAt"])
-    completed = [game for game in history if game.get("isFinal") is not False and
-                 str(game.get("status", "")).upper() in ("", "FINAL", "STATUS_FINAL", "COMPLETED")]
-    scores = [row for row in extract_history(completed, now, card["season"])
-              if all(math.isfinite(score) and score >= 0 for score in row[3:])]
+    scores = completed_scores(history, now, card["season"])
     out=[]
     for game in card["games"]:
         away_scores = team_scores(scores, game["away"])
@@ -52,33 +61,41 @@ def build(card,history):
                 continue
             away = projection(away_scores, weight)
             home = projection(home_scores, weight)
-            homepts=(home[0]+away[1])/2+0.75
-            awaypts=(away[0]+home[1])/2-0.75
+            total = (home[0] + away[1]) / 2 + (away[0] + home[1]) / 2
+            edges = game.get("homeEdgePointsByModel", {})
+            edge = edges.get(model)
+            if model in ("A", "B"):
+                if edge is None:
+                    edge = ab_edge([scored - allowed for scored, allowed in home_scores],
+                                   [scored - allowed for scored, allowed in away_scores], weight)
+                # Offense/defense averaging halves the differential, including home field.
+                edge /= 2
             if model in ("C","C-QB"):
                 tempo = tempo_adjustment(home_scores, away_scores)
                 # C changes the combined total using recent game scoring environment.
-                homepts+=tempo/2
-                awaypts+=tempo/2
-                # C-QB changes the combined total only with reviewed QB-specific
-                # scoring impact; a home-edge change alone affects margin, not total.
-                if model=="C-QB":
-                    qb_total=game.get("verifiedQbTotalAdjustment")
-                    if type(qb_total) in (int,float):
-                        qb_total=max(-6.0,min(6.0,float(qb_total)))
-                        homepts+=qb_total/2
-                        awaypts+=qb_total/2
+                total += tempo
+                if model == "C-QB":
+                    qb_total = game.get("verifiedQbTotalAdjustment")
+                    if type(qb_total) in (int, float) and math.isfinite(qb_total):
+                        total += max(-6.0, min(6.0, qb_total))
+                if edge is None:
+                    edge = game.get("modelCHomeEdgePoints")
+                    if edge is None:
+                        raise ValueError("Missing model margin: " + game["id"])
+                    if model == "C-QB":
+                        edge = round(edge + game.get("qbHomeEdgeAdjustment", 0), 2)
 
-                # Preserve the corresponding model's independently computed home-edge
-                # while using a historical offense/defense total estimate.
-                draft_edge=game.get("modelCHomeEdgePoints")
-                if model=="C-QB" and draft_edge is not None:
-                    draft_edge+=game.get("qbHomeEdgeAdjustment",0)
-                if draft_edge is not None:
-                    total=homepts+awaypts
-                    homepts=(total+draft_edge)/2
-                    awaypts=(total-draft_edge)/2
-            models[model]={"status":"EXPERIMENTAL_UNCALIBRATED","projectedHome":round(max(0,homepts),1),
-                "projectedAway":round(max(0,awaypts),1),"projectedTotal":round(max(0,homepts)+max(0,awaypts),1),
+            pick = game["picks"][model]
+            if margin_winner(edge, game["home"], game["away"]) != pick:
+                raise ValueError("Projection margin contradicts " + model + " pick: " + game["id"])
+            total = round(max(0.0, total), 1)
+            score = {}
+            if total > 0:
+                homepts, awaypts = display_scores(total, edge, pick == game["home"])
+                score = {"projectedHome": homepts, "projectedAway": awaypts,
+                         "projectedHomeMargin": round(homepts - awaypts, 1)}
+            models[model]={"status":"EXPERIMENTAL_UNCALIBRATED" if score else "SCORE_UNAVAILABLE",
+                **score, "projectedTotal":total,
                 "overUnderPick":None,"spreadPick":None,
                 "totalMethod":{"A":"RECENCY_WEIGHTED_OFFENSE_DEFENSE","B":"SEASON_OFFENSE_DEFENSE",
                                "C":"RECENCY_PLUS_SCORING_ENVIRONMENT",

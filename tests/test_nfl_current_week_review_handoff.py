@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from nfl_current_week_review_handoff import prepare
 from nfl_four_model_head_to_head import freeze
 from nfl_four_model_review_report import MISSING, render
-from nfl_four_model_totals_research import build_from_draft
+from nfl_four_model_totals_research import build_from_draft, display_scores
 from nfl_market_totals_compare import compare
 from nfl_market_totals_feed import collect
 
@@ -95,7 +95,69 @@ class HandoffTests(unittest.TestCase):
             expected = projections["games"][0]["models"][model]
             self.assertEqual(pick["projectedHome"], expected["projectedHome"])
             self.assertEqual(pick["projectedAway"], expected["projectedAway"])
+            self.assertEqual(pick["projectedTotal"], round(pick["projectedHome"] + pick["projectedAway"], 1))
+            self.assertEqual(pick["projectedHomeMargin"], round(pick["projectedHome"] - pick["projectedAway"], 1))
             self.assertEqual(pick["wagerStatus"], "NO BET")
+
+    def test_reject_inconsistent_margin_even_if_recomputed(self):
+        projections = self.projections()
+        projections["games"][0]["models"]["C-QB"]["projectedHomeMargin"] = 0
+        with patch("nfl_current_week_review_handoff.build_from_draft", return_value=copy.deepcopy(projections)):
+            with self.assertRaisesRegex(ValueError, "Inconsistent projected margin"):
+                prepare(self.schedule, self.draft, self.shadow, self.history, NOW, projections)
+
+    def test_ab_projection_uses_same_home_field_scale_as_winner(self):
+        self.projections()
+        for game in self.history["games"]:
+            game.update(homeScore=20, awayScore=21)
+        card = freeze(self.draft, self.shadow, self.history, NOW)
+        projections = build_from_draft(card, self.history, self.draft)
+        for label in ("A", "B"):
+            model = projections["games"][0]["models"][label]
+            self.assertEqual(model["winnerPick"], "Away")
+            self.assertLess(model["projectedHome"], model["projectedAway"])
+            self.assertEqual(model["projectedTotal"], 41)
+
+    def test_rounding_preserves_winner_and_total(self):
+        for margin, home_wins in ((0, True), (.01, True), (-.01, False),
+                                  (100, True), (-100, False)):
+            with self.subTest(margin=margin):
+                home, away = display_scores(41, margin, home_wins)
+                self.assertGreater(home if home_wins else away, away if home_wins else home)
+                self.assertGreaterEqual(min(home, away), 0)
+                self.assertAlmostEqual(home + away, 41)
+
+    def test_zero_total_keeps_winner_without_publishing_a_tied_score(self):
+        self.projections()
+        for row in self.history["games"]:
+            row.update(homeScore=0, awayScore=0)
+        card = freeze(self.draft, self.shadow, self.history, NOW)
+        projections = build_from_draft(card, self.history, self.draft)
+        projections["generatedAt"] = NOW.isoformat()
+        report = prepare(self.schedule, self.draft, self.shadow, self.history, NOW, projections)
+        for model, row in report["games"][0]["models"].items():
+            with self.subTest(model=model):
+                self.assertEqual(row["winner"], card["games"][0]["picks"][model])
+                self.assertEqual(row["projectionStatus"], "SCORE_UNAVAILABLE")
+                self.assertEqual(row["projectedHome"], MISSING)
+                self.assertEqual(row["projectedAway"], MISSING)
+                self.assertEqual(projections["games"][0]["models"][model]["projectedTotal"], 0)
+
+    def test_reject_c_pick_that_contradicts_margin(self):
+        self.draft["games"][0]["homeEdgePoints"] = -1.5
+        self.shadow["games"][0]["originalHomeEdgePoints"] = -1.5
+        with self.assertRaisesRegex(ValueError, "pick contradicts its margin"):
+            self.run_handoff()
+
+    def test_reject_qb_margin_that_contradicts_adjustment(self):
+        self.shadow["games"][0]["experimentalHomeEdgePoints"] = .5
+        with self.assertRaisesRegex(ValueError, "margin differs from baseline"):
+            self.run_handoff()
+
+    def test_reject_qb_pick_that_contradicts_margin(self):
+        self.shadow["games"][0]["experimentalPick"] = "Home"
+        with self.assertRaisesRegex(ValueError, "pick contradicts its margin"):
+            self.run_handoff()
 
     def test_reject_altered_or_wrong_week_projections(self):
         projections = self.projections()

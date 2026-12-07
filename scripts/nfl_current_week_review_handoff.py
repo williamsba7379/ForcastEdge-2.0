@@ -32,12 +32,25 @@ def validate_projections(projections, card, draft, shadow, history, now):
     if projections != expected:
         raise ValueError("Projection report does not match same-run model inputs")
     for game in projections["games"]:
-        for model in game["models"].values():
+        for label, model in game["models"].items():
             if model["status"] == "INSUFFICIENT_HISTORY":
+                continue
+            if model["status"] == "SCORE_UNAVAILABLE":
+                if model["projectedTotal"] != 0:
+                    raise ValueError("Score unavailable for a positive total")
                 continue
             if any(not math.isfinite(model[key]) or model[key] < 0
                    for key in ("projectedAway", "projectedHome", "projectedTotal")):
                 raise ValueError("Invalid projected score")
+            home, away = model["projectedHome"], model["projectedAway"]
+            if home == away or round(home + away, 1) != model["projectedTotal"]:
+                raise ValueError("Inconsistent projected score: " + game["id"] + " " + label)
+            if model.get("projectedHomeMargin") != round(home - away, 1):
+                raise ValueError("Inconsistent projected margin: " + game["id"] + " " + label)
+            score_winner = game["home"] if home > away else game["away"]
+            if score_winner != model["winnerPick"]:
+                raise ValueError("Projected score contradicts winner: " + game["id"] + " " + label)
+
 
 
 def prepare(schedule, draft, shadow, history, now, projections=None, market=None):
