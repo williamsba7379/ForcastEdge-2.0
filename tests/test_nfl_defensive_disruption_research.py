@@ -7,15 +7,25 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
-from nfl_defensive_disruption_research import ET, adjusted_rates, play_stats, replay, weekly_cutoff
+from nfl_defensive_disruption_research import ET, adjusted_rates, play_stats, replay, score_pair, weekly_cutoff
 
 
 def game(key, week, day, home, away, margin):
     return dict(game_id=key, season=2026, week=week, home_team=home, away_team=away,
-                margin=margin, kickoff=dt.datetime(2026, 9, day, 12, tzinfo=ET))
+                margin=margin, home_score=str(30 + margin), away_score="30", kickoff=dt.datetime(2026, 9, day, 12, tzinfo=ET))
 
 
 class DisruptionResearchTest(unittest.TestCase):
+    def test_score_adjustment_preserves_winner_and_total(self):
+        for total in (43.0, 43.1):
+            for edge in (-7, 0, 7):
+                for adjustment in (-100, -3, 0, 3, 100):
+                    home, away = score_pair(total, edge, adjustment)
+                    self.assertEqual(round(home + away, 1), total)
+                    self.assertEqual(home > away, edge >= 0)
+                    self.assertNotEqual(home, away)
+                    self.assertGreaterEqual(min(home, away), 0)
+
     def test_wednesday_cutoff_and_early_kickoff(self):
         normal = dt.datetime(2026, 9, 24, 20, tzinfo=ET)
         early = dt.datetime(2026, 9, 23, 9, tzinfo=ET)
