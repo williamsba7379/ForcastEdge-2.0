@@ -15,7 +15,8 @@ from nfl_review_current_schedule import upcoming_schedule
 
 ET = ZoneInfo("America/New_York")
 MODELS = {"A", "B", "C", "C-QB"}
-SLOTS = {37: (10, 37), 0: (11, 0), 7: (11, 7), 15: (11, 15), 30: (11, 30)}
+PREPARATION_SLOTS = (17, 37)
+SLOTS = {17: (10, 17), 37: (10, 37), 0: (11, 0), 7: (11, 7), 15: (11, 15), 30: (11, 30)}
 
 
 def stamp(value):
@@ -35,9 +36,9 @@ def slot_times(now):
 
 def gate(now, slot):
     times = slot_times(now)
-    if now < times[slot] or (slot in (37, 0, 7) and now >= times[30]):
+    if now < times[slot] or (slot in (0, 7) and now >= times[30]):
         raise ValueError("Trigger ran outside its permitted window")
-    if slot == 37 and now >= times[0]:
+    if slot in PREPARATION_SLOTS and now >= times[0]:
         raise ValueError("Preparation missed the prediction cutoff")
     return times
 
@@ -56,7 +57,7 @@ def validate_archive(blob, times, uploaded):
                 raise ValueError("Archive member digest mismatch")
             members[name] = payload
     evaluated = stamp(manifest["evaluatedAt"])
-    if not times[37] <= stamp(manifest["githubRunStartedAt"]) <= evaluated <= times[0]:
+    if not times[17] <= stamp(manifest["githubRunStartedAt"]) <= evaluated <= times[0]:
         raise ValueError("Archive missed the prediction cutoff")
     projections = json.loads(members["inputs/projections.json"])
     schedule = json.loads(members["inputs/schedule.json"])
@@ -67,7 +68,7 @@ def validate_archive(blob, times, uploaded):
     kickoff = min(stamp(game["date"]) for game in expected.values())
     if not evaluated <= uploaded < min(times[30], kickoff):
         raise ValueError("Artifact missed the delivery deadline or earliest kickoff")
-    if not times[37] <= stamp(projections["sourceComparisonFrozenAt"]) <= stamp(projections["generatedAt"]) <= evaluated:
+    if not times[17] <= stamp(projections["sourceComparisonFrozenAt"]) <= stamp(projections["generatedAt"]) <= evaluated:
         raise ValueError("Invalid projection timestamps")
     report = json.loads(members["report.json"])
     if any((document["season"], document["week"]) != (schedule["season"], week["week"])
@@ -130,6 +131,21 @@ def find_archive(name, times, now):
     return blob, validate_archive(blob, times, uploaded), item
 
 
+def find_preparation(name, times, now):
+    errors = []
+    for slot in PREPARATION_SLOTS:
+        try:
+            receipt = find_archive(f"{name}-prepared-{slot}", times, now)
+        except (ValueError, KeyError, TypeError, tarfile.TarError, zipfile.BadZipFile) as error:
+            errors.append(f"{slot}: {error}")
+            continue
+        if receipt:
+            return receipt
+    if errors:
+        raise ValueError("Invalid preparation receipts: " + "; ".join(errors))
+    return None
+
+
 def confirm_empty_slate(cutoff):
     # Check the complete regular-season boards as of the prediction cutoff.
     # A game starting after that cutoff must not disappear from a late check.
@@ -173,7 +189,7 @@ def main():
         if confirm_empty_slate(times[0]):
             return
         raise ValueError(f"No verified ForecastEdge delivery at the 11:{args.slot:02d} Eastern check")
-    staged = find_archive(name + "-prepared", times, now)
+    staged = find_preparation(name, times, now)
     if staged is None:
         if confirm_empty_slate(times[0]):
             return

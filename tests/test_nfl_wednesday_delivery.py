@@ -23,7 +23,7 @@ class WednesdayDelivery(unittest.TestCase):
         self.game = {"id": "1", "date": "2026-12-04T01:00:00Z",
                      "home": "Home", "away": "Away"}
 
-    def archive(self, omit=None, evaluated=None):
+    def archive(self, omit=None, evaluated=None, preparation_slot=37):
         schedule = {"season": 2026, "weeks": [{"week": 13, "games": [self.game]}]}
         projections = {**self.game, "models": {
             model: {"winnerPick": "Home"} for model in delivery.MODELS if model != omit}}
@@ -38,7 +38,7 @@ class WednesdayDelivery(unittest.TestCase):
         files = {name: json.dumps(value).encode() for name, value in files.items()}
         files["manifest.json"] = json.dumps({
             "evaluatedAt": (evaluated or self.cutoff).isoformat(),
-            "githubRunStartedAt": self.times[37].isoformat(),
+            "githubRunStartedAt": self.times[preparation_slot].isoformat(),
             "members": {name: {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
                         for name, data in files.items()}}).encode()
         out = io.BytesIO()
@@ -55,10 +55,12 @@ class WednesdayDelivery(unittest.TestCase):
             times = delivery.slot_times(delivery.stamp(cutoff))
             self.assertEqual(times[0], delivery.stamp(cutoff))
             self.assertEqual(times[37], delivery.stamp(preparation))
+            self.assertEqual(times[17], times[37] - dt.timedelta(minutes=20))
 
     def test_delayed_preparation_rejected(self):
-        with self.assertRaisesRegex(ValueError, "missed the prediction cutoff"):
-            delivery.gate(self.cutoff, 37)
+        for slot in delivery.PREPARATION_SLOTS:
+            with self.subTest(slot=slot), self.assertRaisesRegex(ValueError, "missed the prediction cutoff"):
+                delivery.gate(self.cutoff, slot)
 
     def test_late_prediction_rejected(self):
         with self.assertRaisesRegex(ValueError, "missed the prediction cutoff"):
@@ -89,7 +91,7 @@ class WednesdayDelivery(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "cannot precede"):
                 choose_wednesday_review_week(schedule, self.times[37])
         with patch.dict(os.environ, {"FORECASTEDGE_PREPARE": "1"}):
-            self.assertEqual(choose_wednesday_review_week(schedule, self.times[37])["week"], 13)
+            self.assertEqual(choose_wednesday_review_week(schedule, self.times[17])["week"], 13)
 
     def run_mode(self, mode, slot, receipts, schedule=True):
         with tempfile.TemporaryDirectory() as tmp:
@@ -114,6 +116,27 @@ class WednesdayDelivery(unittest.TestCase):
         kickoff = delivery.validate_archive(blob, self.times, self.times[7])
         self.assertEqual(self.run_mode("deliver", 7, [None, (blob, kickoff, {})]),
                          ("upload=true\n", True, 2))
+
+    def test_second_preparation_recovers_missing_first_preparation(self):
+        receipt = (self.archive(), delivery.stamp(self.game["date"]), {})
+        self.assertEqual(self.run_mode("deliver", 0, [None, None, receipt]),
+                         ("upload=true\n", True, 3))
+
+    def test_invalid_first_preparation_can_fall_back_to_second(self):
+        receipt = (self.archive(), delivery.stamp(self.game["date"]), {})
+        self.assertEqual(self.run_mode("deliver", 0, [None, ValueError("digest mismatch"), receipt]),
+                         ("upload=true\n", True, 3))
+
+    def test_two_preparations_prefer_first_and_publish_only_once(self):
+        blob = self.archive(preparation_slot=17)
+        first = (blob, delivery.validate_archive(blob, self.times, self.cutoff), {})
+        second = (self.archive(), delivery.stamp(self.game["date"]), {})
+        with patch.object(delivery, "find_archive", side_effect=[first, second]) as lookup:
+            receipt = delivery.find_preparation("nfl-review-2026-12-02", self.times, self.times[0])
+        self.assertIs(receipt, first)
+        lookup.assert_called_once_with("nfl-review-2026-12-02-prepared-17", self.times, self.times[0])
+        published = (*first[:2], {"created_at": self.cutoff.isoformat(), "id": 1})
+        self.assertEqual(self.run_mode("deliver", 7, [published]), ("", False, 1))
 
     def test_backup_does_not_duplicate_existing_delivery(self):
         existing = (self.archive(), delivery.stamp(self.game["date"]),
@@ -142,14 +165,15 @@ class WednesdayDelivery(unittest.TestCase):
                             delivery.find_archive(item["name"], self.times, self.times[15])
 
     def test_confirmed_empty_slate_does_not_publish_or_fail_verification(self):
-        self.assertEqual(self.run_mode("deliver", 7, [None, None], schedule=None),
-                         ("", False, 2))
+        self.assertEqual(self.run_mode("deliver", 7, [None, None, None], schedule=None),
+                         ("", False, 3))
         self.assertEqual(self.run_mode("verify", 30, [None], schedule=None),
                          ("", False, 1))
 
     def test_archive_lookup_ignores_preparation_and_manual_names(self):
         items = [{"name": name, "expired": False, "workflow_run": {"head_branch": "repair"}}
-                 for name in ("nfl-review-2026-12-02-prepared", "nfl-review-12345-1")]
+                 for name in ("nfl-review-2026-12-02-prepared-17",
+                              "nfl-review-2026-12-02-prepared-37", "nfl-review-12345-1")]
         with patch.dict(os.environ, {"GITHUB_REPOSITORY": "owner/repo", "GITHUB_REF_NAME": "repair"}):
             with patch.object(delivery, "gh", return_value=json.dumps([{"artifacts": items}])):
                 self.assertIsNone(delivery.find_archive("nfl-review-2026-12-02",
