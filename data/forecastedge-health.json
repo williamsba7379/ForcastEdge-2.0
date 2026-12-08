@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-07T23:15:03.907142+00:00",
+  "checkedAt": "2026-12-08T11:14:50.448144+00:00",
   "checks": [
     {
       "name": "NFL scoreboard",
@@ -7,12 +7,12 @@
       "cadenceHours": 3,
       "staleAfterHours": 9,
       "latestConclusion": "success",
-      "latestRunUrl": "https://github.com/williamsba7379/ForcastEdge-2.0/actions/runs/47828281359",
+      "latestRunUrl": "https://github.com/williamsba7379/ForcastEdge-2.0/actions/runs/47985749671",
       "latestRunStatus": "completed",
-      "lastSuccessAt": "2026-12-07T13:13:51Z",
-      "ageHours": 10.0,
-      "status": "delayed",
-      "reason": "Last successful run was 10.0 hours ago."
+      "lastSuccessAt": "2026-12-08T04:20:08Z",
+      "ageHours": 6.9,
+      "status": "healthy",
+      "reason": "Last successful run 6.9 hours ago."
     },
     {
       "name": "NFL schedule",
@@ -20,12 +20,12 @@
       "cadenceHours": 24,
       "staleAfterHours": 48,
       "latestConclusion": "success",
-      "latestRunUrl": "https://github.com/williamsba7379/ForcastEdge-2.0/actions/runs/47687597187",
+      "latestRunUrl": "https://github.com/williamsba7379/ForcastEdge-2.0/actions/runs/47949214463",
       "latestRunStatus": "completed",
-      "lastSuccessAt": "2026-12-06T18:49:22Z",
-      "ageHours": 28.4,
+      "lastSuccessAt": "2026-12-07T23:57:02Z",
+      "ageHours": 11.3,
       "status": "healthy",
-      "reason": "Last successful run 28.4 hours ago."
+      "reason": "Last successful run 11.3 hours ago."
     },
     {
       "name": "Weekly prediction draft",
@@ -36,9 +36,9 @@
       "latestRunUrl": "https://github.com/williamsba7379/ForcastEdge-2.0/actions/runs/47156627026",
       "latestRunStatus": "completed",
       "lastSuccessAt": "2026-12-03T16:56:45Z",
-      "ageHours": 102.3,
+      "ageHours": 114.3,
       "status": "healthy",
-      "reason": "Last successful run 102.3 hours ago."
+      "reason": "Last successful run 114.3 hours ago."
     }
   ],
   "note": "Workflow run checks, not a guarantee that published content is current."
