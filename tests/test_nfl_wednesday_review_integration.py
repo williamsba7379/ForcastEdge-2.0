@@ -60,14 +60,15 @@ class WednesdayReviewIntegrationTests(unittest.TestCase):
         workflow = (ROOT / ".github/workflows/model-c-draft.yml").read_text()
         self.assertIn("\n  workflow_dispatch:", workflow)
         prepare, _ = workflow.split("\n  deliver:", 1)
-        self.assertIn("github.event_name == 'workflow_dispatch' ||", prepare)
-        self.assertIn("github.event_name == 'schedule' && '1' || '0'", prepare)
+        self.assertIn("inputs.operation == 'manual-review'", prepare)
+        self.assertIn("needs.deliver.outputs.late_review != 'true'", prepare)
         scheduled = prepare.split("Stage cutoff-eligible review archive", 1)[1]
         scheduled, manual = scheduled.split("Upload manual review-only archive", 1)
-        self.assertIn("github.event_name == 'schedule'", scheduled)
+        self.assertIn("env.FORECASTEDGE_PREPARE == '1'", scheduled)
         self.assertIn("steps.time.outputs.name }}-prepared", scheduled)
-        self.assertIn("github.event_name == 'workflow_dispatch'", manual)
-        self.assertIn("nfl-review-${{ github.run_id }}-${{ github.run_attempt }}", manual)
+        self.assertIn("env.FORECASTEDGE_PREPARE == '0'", manual)
+        self.assertIn("late-review-only", manual)
+        self.assertIn("${{ github.run_id }}-${{ github.run_attempt }}", manual)
         self.assertIn("artifact-digest", manual)
 
     def test_report_handoff_requires_verified_receipt(self):

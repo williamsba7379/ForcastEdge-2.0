@@ -86,6 +86,9 @@ def prepare(schedule, draft, shadow, history, now, projections=None, market=None
     report["deliveryTiming"] = ("PRE_CUTOFF_PREPARATION" if now < cutoff else
                                 "AT_CUTOFF" if now == cutoff else "AFTER_11AM_NOT_ON_TIME")
     report["notice"] += " Actual generation time retained; historical eligibility and delivery integrity unverified."
+    if now > cutoff:
+        report["notice"] = ("LATE REVIEW ONLY: generated after the 11 AM Eastern cutoff. "
+                            "Not a frozen card or verified on-time delivery. " + report["notice"])
     report["status"] = "REVIEW_ONLY_INCOMPLETE"
     report["deliveryVerification"] = "DELIVERY_UNVERIFIED"
     return report

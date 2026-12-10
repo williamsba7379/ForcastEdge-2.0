@@ -1,6 +1,8 @@
 name: ForecastEdge NFL Wednesday review edition
 on:
   schedule:
+    - cron: '0 10 * * 3'
+      timezone: America/New_York
     - cron: '17 10 * * 3'
       timezone: America/New_York
     - cron: '37 10 * * 3'
@@ -14,26 +16,46 @@ on:
     - cron: '30 11 * * 3'
       timezone: America/New_York
   workflow_dispatch:
+    inputs:
+      operation:
+        description: Manual review or trusted independent recovery
+        type: choice
+        options: [manual-review, recovery-prepare, recovery-deliver, recovery-verify]
+        default: manual-review
+      eastern_date:
+        description: Expected Wednesday in YYYY-MM-DD (required for independent recovery)
+        type: string
+        default: ''
 permissions:
   contents: read
   actions: read
 jobs:
   prepare:
-    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '17 10 * * 3' || github.event.schedule == '37 10 * * 3'
+    needs: deliver
+    if: >-
+      always() && !cancelled() &&
+      (github.event.schedule == '0 10 * * 3' || github.event.schedule == '17 10 * * 3' ||
+      github.event.schedule == '37 10 * * 3' || needs.deliver.outputs.late_review == 'true' ||
+      (github.event_name == 'workflow_dispatch' && (inputs.operation == 'manual-review' ||
+      (inputs.operation == 'recovery-prepare' && vars.FORECASTEDGE_RECOVERY_ACTOR != '' &&
+      github.actor == vars.FORECASTEDGE_RECOVERY_ACTOR && github.run_attempt == '1' &&
+      inputs.eastern_date != ''))))
     runs-on: ubuntu-latest
     timeout-minutes: 35
     concurrency:
-      group: nfl-wednesday-prepare-${{ github.ref }}-${{ github.event.schedule || github.event_name }}
+      group: nfl-wednesday-prepare-${{ github.ref }}-${{ github.event.schedule || inputs.operation }}
       cancel-in-progress: false
     env:
-      PREP_SLOT: ${{ github.event.schedule == '17 10 * * 3' && '17' || '37' }}
-      FORECASTEDGE_PREPARE: ${{ github.event_name == 'schedule' && '1' || '0' }}
+      PREP_SLOT: ${{ inputs.operation == 'recovery-prepare' && '40' || github.event.schedule == '0 10 * * 3' && '10' || github.event.schedule == '17 10 * * 3' && '17' || '37' }}
+      FORECASTEDGE_PREPARE: ${{ needs.deliver.outputs.late_review != 'true' && (github.event_name == 'schedule' || inputs.operation == 'recovery-prepare') && '1' || '0' }}
+      FORECASTEDGE_INDEPENDENT_DATE: ${{ inputs.operation == 'recovery-prepare' && inputs.eastern_date || '' }}
+      LATE_REVIEW: ${{ needs.deliver.outputs.late_review }}
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - name: Check manual Wednesday review window
-        if: github.event_name == 'workflow_dispatch'
+        if: env.FORECASTEDGE_PREPARE == '0'
         run: |
           read -r day hour <<< "$(TZ=America/New_York date '+%u %H')"
           if [[ "$day" != 3 || "$hour" -lt 11 ]]; then
@@ -41,7 +63,7 @@ jobs:
             exit 1
           fi
       - name: Check preparation window
-        if: github.event_name == 'schedule'
+        if: env.FORECASTEDGE_PREPARE == '1'
         id: time
         run: python3 scripts/nfl_wednesday_delivery.py gate "$PREP_SLOT"
       - name: Test dynamic slate selection
@@ -165,10 +187,10 @@ jobs:
           python3 scripts/nfl_current_week_review_handoff.py \
             --verify-complete "$REVIEW_DIR/four-model-review.tar.gz"
       - name: Check prediction cutoff and coverage
-        if: github.event_name == 'schedule' && steps.schedule.outputs.has_slate == 'true'
+        if: env.FORECASTEDGE_PREPARE == '1' && steps.schedule.outputs.has_slate == 'true'
         run: python3 scripts/nfl_wednesday_delivery.py stage "$PREP_SLOT" --archive "$REVIEW_DIR/four-model-review.tar.gz"
       - name: Stage cutoff-eligible review archive
-        if: github.event_name == 'schedule' && steps.schedule.outputs.has_slate == 'true'
+        if: env.FORECASTEDGE_PREPARE == '1' && steps.schedule.outputs.has_slate == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: ${{ steps.time.outputs.name }}-prepared-${{ env.PREP_SLOT }}
@@ -179,16 +201,16 @@ jobs:
 
       - name: Upload manual review-only archive
         id: manual_upload
-        if: github.event_name == 'workflow_dispatch' && steps.schedule.outputs.has_slate == 'true'
+        if: env.FORECASTEDGE_PREPARE == '0' && steps.schedule.outputs.has_slate == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: nfl-review-${{ github.run_id }}-${{ github.run_attempt }}
+          name: nfl-${{ env.LATE_REVIEW == 'true' && 'late-review-only' || 'review' }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ env.REVIEW_DIR }}/four-model-review.tar.gz
           if-no-files-found: error
           retention-days: 7
           compression-level: 0
       - name: Record the manual archive receipt
-        if: github.event_name == 'workflow_dispatch' && steps.schedule.outputs.has_slate == 'true'
+        if: env.FORECASTEDGE_PREPARE == '0' && steps.schedule.outputs.has_slate == 'true'
         env:
           ARCHIVE_URL: ${{ steps.manual_upload.outputs.artifact-url }}
           ARCHIVE_DIGEST: ${{ steps.manual_upload.outputs.artifact-digest }}
@@ -197,7 +219,7 @@ jobs:
             echo "::error::Manual review archive receipt could not be confirmed."
             exit 1
           fi
-          printf '[Download the manual review archive](%s). Review only. SHA-256: %s\n' \
+          printf '[Download the manual review archive](%s). Generated after the cutoff; not verified on-time delivery. Review only. SHA-256: %s\n' \
             "$ARCHIVE_URL" "$ARCHIVE_DIGEST" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Compare four-model totals to verified market quotes when available
@@ -252,7 +274,13 @@ jobs:
         run: python3 scripts/model_c_ranking_audit.py
 
   deliver:
-    if: github.event.schedule == '0 11 * * 3' || github.event.schedule == '7 11 * * 3'
+    if: >-
+      github.event.schedule == '0 11 * * 3' || github.event.schedule == '7 11 * * 3' ||
+      (github.event_name == 'workflow_dispatch' && inputs.operation == 'recovery-deliver' &&
+      vars.FORECASTEDGE_RECOVERY_ACTOR != '' && github.actor == vars.FORECASTEDGE_RECOVERY_ACTOR &&
+      github.run_attempt == '1' && inputs.eastern_date != '')
+    outputs:
+      late_review: ${{ steps.delivery.outputs.late_review }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     concurrency:
@@ -261,6 +289,8 @@ jobs:
     env:
       SLOT: ${{ github.event.schedule == '0 11 * * 3' && '0' || '7' }}
       GH_TOKEN: ${{ github.token }}
+      FORECASTEDGE_RECOVERY_ACTOR: ${{ vars.FORECASTEDGE_RECOVERY_ACTOR }}
+      FORECASTEDGE_INDEPENDENT_DATE: ${{ inputs.eastern_date }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -280,6 +310,7 @@ jobs:
           retention-days: 7
           compression-level: 0
       - name: Verify publication receipt
+        if: steps.delivery.outputs.late_review != 'true'
         env:
           ARTIFACT_URL: ${{ steps.publish.outputs.artifact-url }}
         run: |
@@ -289,12 +320,18 @@ jobs:
           fi
 
   verify:
-    if: github.event.schedule == '15 11 * * 3' || github.event.schedule == '30 11 * * 3'
+    if: >-
+      github.event.schedule == '15 11 * * 3' || github.event.schedule == '30 11 * * 3' ||
+      (github.event_name == 'workflow_dispatch' && inputs.operation == 'recovery-verify' &&
+      vars.FORECASTEDGE_RECOVERY_ACTOR != '' && github.actor == vars.FORECASTEDGE_RECOVERY_ACTOR &&
+      github.run_attempt == '1' && inputs.eastern_date != '')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
       SLOT: ${{ github.event.schedule == '15 11 * * 3' && '15' || '30' }}
       GH_TOKEN: ${{ github.token }}
+      FORECASTEDGE_RECOVERY_ACTOR: ${{ vars.FORECASTEDGE_RECOVERY_ACTOR }}
+      FORECASTEDGE_INDEPENDENT_DATE: ${{ inputs.eastern_date }}
     steps:
       - uses: actions/checkout@v4
         with:

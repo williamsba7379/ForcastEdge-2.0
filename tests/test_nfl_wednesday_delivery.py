@@ -23,19 +23,20 @@ class WednesdayDelivery(unittest.TestCase):
         self.game = {"id": "1", "date": "2026-12-04T01:00:00Z",
                      "home": "Home", "away": "Away"}
 
-    def archive(self, omit=None, evaluated=None, preparation_slot=37):
+    def archive(self, omit=None, evaluated=None, preparation_slot=37, wager_status="NO BET", html="<html>Printable report</html>"):
         schedule = {"season": 2026, "weeks": [{"week": 13, "games": [self.game]}]}
         projections = {**self.game, "models": {
             model: {"winnerPick": "Home"} for model in delivery.MODELS if model != omit}}
-        shown = {**self.game, "models": {model: {"winner": "Home", "wagerStatus": "NO BET"}
+        shown = {**self.game, "models": {model: {"winner": "Home", "wagerStatus": wager_status}
                                          for model in delivery.MODELS}}
         files = {"inputs/schedule.json": schedule, "inputs/draft.json": {},
-                 "inputs/shadow.json": {}, "inputs/history.json": {}, "report.html": "",
+                 "inputs/shadow.json": {}, "inputs/history.json": {}, "report.html": html,
                  "report.json": {"season": 2026, "week": 13, "games": [shown]},
                  "inputs/projections.json": {"season": 2026, "week": 13,
                      "sourceComparisonFrozenAt": "2026-12-02T15:45:00Z",
                      "generatedAt": "2026-12-02T15:46:00Z", "games": [projections]}}
-        files = {name: json.dumps(value).encode() for name, value in files.items()}
+        files = {name: (value.encode() if name == "report.html" else json.dumps(value).encode())
+                 for name, value in files.items()}
         files["manifest.json"] = json.dumps({
             "evaluatedAt": (evaluated or self.cutoff).isoformat(),
             "githubRunStartedAt": self.times[preparation_slot].isoformat(),
@@ -119,22 +120,23 @@ class WednesdayDelivery(unittest.TestCase):
 
     def test_second_preparation_recovers_missing_first_preparation(self):
         receipt = (self.archive(), delivery.stamp(self.game["date"]), {})
-        self.assertEqual(self.run_mode("deliver", 0, [None, None, receipt]),
-                         ("upload=true\n", True, 3))
+        self.assertEqual(self.run_mode("deliver", 0, [None, None, None, receipt]),
+                         ("upload=true\n", True, 4))
 
     def test_invalid_first_preparation_can_fall_back_to_second(self):
         receipt = (self.archive(), delivery.stamp(self.game["date"]), {})
-        self.assertEqual(self.run_mode("deliver", 0, [None, ValueError("digest mismatch"), receipt]),
-                         ("upload=true\n", True, 3))
+        self.assertEqual(self.run_mode("deliver", 0, [None, None, ValueError("digest mismatch"), receipt]),
+                         ("upload=true\n", True, 4))
 
     def test_two_preparations_prefer_first_and_publish_only_once(self):
         blob = self.archive(preparation_slot=17)
         first = (blob, delivery.validate_archive(blob, self.times, self.cutoff), {})
         second = (self.archive(), delivery.stamp(self.game["date"]), {})
-        with patch.object(delivery, "find_archive", side_effect=[first, second]) as lookup:
+        with patch.object(delivery, "find_archive", side_effect=[None, first, second]) as lookup:
             receipt = delivery.find_preparation("nfl-review-2026-12-02", self.times, self.times[0])
         self.assertIs(receipt, first)
-        lookup.assert_called_once_with("nfl-review-2026-12-02-prepared-17", self.times, self.times[0])
+        self.assertEqual(lookup.call_count, 2)
+        self.assertEqual(lookup.call_args.args[0], "nfl-review-2026-12-02-prepared-17")
         published = (*first[:2], {"created_at": self.cutoff.isoformat(), "id": 1})
         self.assertEqual(self.run_mode("deliver", 7, [published]), ("", False, 1))
 
@@ -165,8 +167,8 @@ class WednesdayDelivery(unittest.TestCase):
                             delivery.find_archive(item["name"], self.times, self.times[15])
 
     def test_confirmed_empty_slate_does_not_publish_or_fail_verification(self):
-        self.assertEqual(self.run_mode("deliver", 7, [None, None, None], schedule=None),
-                         ("", False, 3))
+        self.assertEqual(self.run_mode("deliver", 7, [None] * 5, schedule=None),
+                         ("", False, 5))
         self.assertEqual(self.run_mode("verify", 30, [None], schedule=None),
                          ("", False, 1))
 

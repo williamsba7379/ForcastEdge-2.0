@@ -15,8 +15,8 @@ from nfl_review_current_schedule import upcoming_schedule
 
 ET = ZoneInfo("America/New_York")
 MODELS = {"A", "B", "C", "C-QB"}
-PREPARATION_SLOTS = (17, 37)
-SLOTS = {17: (10, 17), 37: (10, 37), 0: (11, 0), 7: (11, 7), 15: (11, 15), 30: (11, 30)}
+PREPARATION_SLOTS = (10, 17, 37, 40)
+SLOTS = {10: (10, 0), 40: (10, 40), 17: (10, 17), 37: (10, 37), 0: (11, 0), 7: (11, 7), 15: (11, 15), 30: (11, 30)}
 
 
 def stamp(value):
@@ -30,12 +30,15 @@ def slot_times(now):
     local = now.astimezone(ET)
     if local.weekday() != 2:
         raise ValueError("Wednesday delivery window is closed")
-    return {minute: local.replace(hour=hour, minute=minute, second=0, microsecond=0)
-            for minute, (hour, minute) in SLOTS.items()}
+    return {slot: local.replace(hour=hour, minute=minute, second=0, microsecond=0)
+            for slot, (hour, minute) in SLOTS.items()}
 
 
 def gate(now, slot):
     times = slot_times(now)
+    if os.environ.get("FORECASTEDGE_INDEPENDENT_DATE") and (
+            os.environ["FORECASTEDGE_INDEPENDENT_DATE"] != times[0].date().isoformat()):
+        raise ValueError("Independent recovery date does not match this Wednesday")
     if now < times[slot] or (slot in (0, 7) and now >= times[30]):
         raise ValueError("Trigger ran outside its permitted window")
     if slot in PREPARATION_SLOTS and now >= times[0]:
@@ -56,8 +59,10 @@ def validate_archive(blob, times, uploaded):
             if len(payload) != info["bytes"] or hashlib.sha256(payload).hexdigest() != info["sha256"]:
                 raise ValueError("Archive member digest mismatch")
             members[name] = payload
+    if not members["report.html"].strip():
+        raise ValueError("Missing printable review")
     evaluated = stamp(manifest["evaluatedAt"])
-    if not times[17] <= stamp(manifest["githubRunStartedAt"]) <= evaluated <= times[0]:
+    if not times[10] <= stamp(manifest["githubRunStartedAt"]) <= evaluated <= times[0]:
         raise ValueError("Archive missed the prediction cutoff")
     projections = json.loads(members["inputs/projections.json"])
     schedule = json.loads(members["inputs/schedule.json"])
@@ -68,7 +73,7 @@ def validate_archive(blob, times, uploaded):
     kickoff = min(stamp(game["date"]) for game in expected.values())
     if not evaluated <= uploaded < min(times[30], kickoff):
         raise ValueError("Artifact missed the delivery deadline or earliest kickoff")
-    if not times[17] <= stamp(projections["sourceComparisonFrozenAt"]) <= stamp(projections["generatedAt"]) <= evaluated:
+    if not times[10] <= stamp(projections["sourceComparisonFrozenAt"]) <= stamp(projections["generatedAt"]) <= evaluated:
         raise ValueError("Invalid projection timestamps")
     report = json.loads(members["report.json"])
     if any((document["season"], document["week"]) != (schedule["season"], week["week"])
@@ -103,9 +108,9 @@ def gh(endpoint, *args):
     return subprocess.check_output(["gh", "api", endpoint, *args], timeout=45)
 
 
-def find_archive(name, times, now):
-    repo = os.environ["GITHUB_REPOSITORY"]
-    ref = os.environ["GITHUB_REF_NAME"]
+def find_archive(name, times, now, *, repo=None, ref=None):
+    repo = repo or os.environ["GITHUB_REPOSITORY"]
+    ref = ref or os.environ["GITHUB_REF_NAME"]
     prefix = f"repos/{repo}/actions/artifacts"
     pages = json.loads(gh(f"{prefix}?name={name}&per_page=100", "--paginate", "--slurp"))
     matches = [item for page in pages for item in page["artifacts"]
@@ -118,7 +123,12 @@ def find_archive(name, times, now):
     item, = matches
     run_id = int(item["workflow_run"]["id"])
     run = json.loads(gh(f"repos/{repo}/actions/runs/{run_id}"))
-    if run["path"].split("@", 1)[0] != ".github/workflows/model-c-draft.yml" or run["event"] != "schedule":
+    independent_actor = os.environ.get("FORECASTEDGE_RECOVERY_ACTOR", "")
+    trusted_dispatch = (run["event"] == "workflow_dispatch" and independent_actor
+                        and (run.get("actor") or {}).get("login") == independent_actor
+                        and run.get("run_attempt") == 1)
+    if (run["path"].split("@", 1)[0] != ".github/workflows/model-c-draft.yml"
+            or (run["event"] != "schedule" and not trusted_dispatch)):
         raise ValueError("Artifact came from an unexpected workflow")
     uploaded = stamp(item["created_at"])
     if uploaded > now:
@@ -131,18 +141,23 @@ def find_archive(name, times, now):
     return blob, validate_archive(blob, times, uploaded), item
 
 
+class InvalidPreparation(ValueError):
+    pass
+
+
 def find_preparation(name, times, now):
     errors = []
     for slot in PREPARATION_SLOTS:
         try:
             receipt = find_archive(f"{name}-prepared-{slot}", times, now)
-        except (ValueError, KeyError, TypeError, tarfile.TarError, zipfile.BadZipFile) as error:
+        except (ValueError, KeyError, TypeError, OSError, EOFError, subprocess.SubprocessError,
+                tarfile.TarError, zipfile.BadZipFile) as error:
             errors.append(f"{slot}: {error}")
             continue
         if receipt:
             return receipt
     if errors:
-        raise ValueError("Invalid preparation receipts: " + "; ".join(errors))
+        raise InvalidPreparation("Invalid preparation receipts: " + "; ".join(errors))
     return None
 
 
@@ -157,6 +172,11 @@ def confirm_empty_slate(cutoff):
         with open(summary, "a") as out:
             print(message, file=out)
     return True
+
+
+def output(key, value):
+    with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+        print(f"{key}={value}", file=out)
 
 
 def main():
@@ -179,7 +199,10 @@ def main():
     if published:
         if stamp(published[2]["created_at"]) < times[0]:
             raise ValueError("Delivery artifact was published before the cutoff")
-        message = f"DELIVERY_VERIFIED: Wednesday review archive, GitHub artifact {published[2]['id']}"
+        item = published[2]
+        message = (f"DELIVERY_VERIFIED: Wednesday review archive, GitHub artifact {item['id']}, "
+                   f"uploaded {item['created_at']}, transport {item.get('digest', 'unavailable')}; "
+                   "archive members and printable report verified. Not an official frozen card.")
         print(message)
         if summary := os.environ.get("GITHUB_STEP_SUMMARY"):
             with open(summary, "a") as out:
@@ -189,9 +212,19 @@ def main():
         if confirm_empty_slate(times[0]):
             return
         raise ValueError(f"No verified ForecastEdge delivery at the 11:{args.slot:02d} Eastern check")
-    staged = find_preparation(name, times, now)
+    try:
+        staged = find_preparation(name, times, now)
+    except InvalidPreparation as error:
+        if args.slot != 7:
+            raise
+        print(f"::warning::{error}")
+        staged = None
     if staged is None:
         if confirm_empty_slate(times[0]):
+            return
+        if args.slot == 7:
+            output("late_review", "true")
+            print("DEADLINE_DELIVERY_UNVERIFIED: starting a separately labeled review-only recovery")
             return
         raise ValueError("No cutoff-eligible preparation archive")
     blob, kickoff, _ = staged
