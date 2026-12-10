@@ -75,7 +75,9 @@ class WednesdayReviewIntegrationTests(unittest.TestCase):
         workflow = (ROOT / ".github/workflows/model-c-draft.yml").read_text()
         _, deliver = workflow.split("\n  deliver:", 1)
         deliver, _ = deliver.split("\n  verify:", 1)
-        self.assertIn("if: steps.delivery.outputs.upload == 'true'", deliver)
+        self.assertIn("if: vars.FORECASTEDGE_PUBLICATION_URL == '' && steps.delivery.outputs.upload == 'true'", deliver)
+        self.assertIn("python3 scripts/nfl_backup_publication.py primary", deliver)
+        self.assertIn("python3 scripts/nfl_backup_publication.py verify", deliver)
         self.assertLess(deliver.index("Upload the Wednesday review archive"),
                         deliver.index("Verify publication receipt"))
         self.assertLess(deliver.index('verify "$SLOT"'),

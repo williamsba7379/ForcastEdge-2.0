@@ -189,6 +189,12 @@ jobs:
       - name: Check prediction cutoff and coverage
         if: env.FORECASTEDGE_PREPARE == '1' && steps.schedule.outputs.has_slate == 'true'
         run: python3 scripts/nfl_wednesday_delivery.py stage "$PREP_SLOT" --archive "$REVIEW_DIR/four-model-review.tar.gz"
+      - name: Seal the cutoff archive in the shared publication service
+        if: env.FORECASTEDGE_PREPARE == '1' && steps.schedule.outputs.has_slate == 'true' && vars.FORECASTEDGE_PUBLICATION_URL != ''
+        env:
+          FORECASTEDGE_PUBLICATION_URL: ${{ vars.FORECASTEDGE_PUBLICATION_URL }}
+          FORECASTEDGE_PUBLICATION_TOKEN: ${{ secrets.FORECASTEDGE_PUBLICATION_TOKEN }}
+        run: python3 scripts/nfl_backup_publication.py seal --archive "$REVIEW_DIR/four-model-review.tar.gz"
       - name: Stage cutoff-eligible review archive
         if: env.FORECASTEDGE_PREPARE == '1' && steps.schedule.outputs.has_slate == 'true'
         uses: actions/upload-artifact@v4
@@ -295,13 +301,24 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Publish through the shared publication service
+        if: vars.FORECASTEDGE_PUBLICATION_URL != ''
+        env:
+          FORECASTEDGE_PUBLICATION_URL: ${{ vars.FORECASTEDGE_PUBLICATION_URL }}
+          FORECASTEDGE_PUBLICATION_TOKEN: ${{ secrets.FORECASTEDGE_PUBLICATION_TOKEN }}
+        run: |
+          set -o pipefail
+          python3 scripts/nfl_backup_publication.py primary
+          python3 scripts/nfl_backup_publication.py verify | tee -a "$GITHUB_STEP_SUMMARY"
       - id: time
+        if: vars.FORECASTEDGE_PUBLICATION_URL == ''
         run: python3 scripts/nfl_wednesday_delivery.py gate "$SLOT"
       - id: delivery
+        if: vars.FORECASTEDGE_PUBLICATION_URL == ''
         run: python3 scripts/nfl_wednesday_delivery.py deliver "$SLOT" --archive "$RUNNER_TEMP/four-model-review.tar.gz"
       - name: Upload the Wednesday review archive
         id: publish
-        if: steps.delivery.outputs.upload == 'true'
+        if: vars.FORECASTEDGE_PUBLICATION_URL == '' && steps.delivery.outputs.upload == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: ${{ steps.time.outputs.name }}
@@ -310,7 +327,7 @@ jobs:
           retention-days: 7
           compression-level: 0
       - name: Verify publication receipt
-        if: steps.delivery.outputs.late_review != 'true'
+        if: vars.FORECASTEDGE_PUBLICATION_URL == '' && steps.delivery.outputs.late_review != 'true'
         env:
           ARTIFACT_URL: ${{ steps.publish.outputs.artifact-url }}
         run: |
@@ -336,5 +353,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Verify the shared publication receipt
+        if: vars.FORECASTEDGE_PUBLICATION_URL != ''
+        env:
+          FORECASTEDGE_PUBLICATION_URL: ${{ vars.FORECASTEDGE_PUBLICATION_URL }}
+          FORECASTEDGE_PUBLICATION_TOKEN: ${{ secrets.FORECASTEDGE_PUBLICATION_TOKEN }}
+        run: python3 scripts/nfl_backup_publication.py verify
       - name: Independently verify delivery or fail the Actions check
+        if: vars.FORECASTEDGE_PUBLICATION_URL == ''
         run: python3 scripts/nfl_wednesday_delivery.py verify "$SLOT"

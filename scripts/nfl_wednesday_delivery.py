@@ -62,7 +62,8 @@ def validate_archive(blob, times, uploaded):
     if not members["report.html"].strip():
         raise ValueError("Missing printable review")
     evaluated = stamp(manifest["evaluatedAt"])
-    if not times[10] <= stamp(manifest["githubRunStartedAt"]) <= evaluated <= times[0]:
+    started = manifest.get("preparationStartedAt") or manifest["githubRunStartedAt"]
+    if not times[10] <= stamp(started) <= evaluated <= times[0]:
         raise ValueError("Archive missed the prediction cutoff")
     projections = json.loads(members["inputs/projections.json"])
     schedule = json.loads(members["inputs/schedule.json"])

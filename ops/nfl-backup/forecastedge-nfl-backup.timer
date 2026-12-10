@@ -1,0 +1,9 @@
+[Unit]
+Description=Check for missing ForecastEdge NFL Wednesday publication
+
+[Timer]
+OnCalendar=Wed *-*-* 10,11:*:00/10 America/New_York
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target

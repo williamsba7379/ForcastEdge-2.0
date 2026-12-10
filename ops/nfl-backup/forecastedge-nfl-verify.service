@@ -1,0 +1,12 @@
+[Unit]
+Description=Verify the ForecastEdge NFL Wednesday publication or record a failed unit
+Requires=forecastedge-nfl-publication.service
+After=forecastedge-nfl-publication.service
+
+[Service]
+Type=oneshot
+User=forecastedge
+WorkingDirectory=/opt/forecastedge-nfl
+EnvironmentFile=/etc/forecastedge-nfl.env
+ExecStart=/usr/bin/python3 scripts/nfl_backup_publication.py verify
+NoNewPrivileges=true

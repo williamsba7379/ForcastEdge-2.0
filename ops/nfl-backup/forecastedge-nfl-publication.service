@@ -1,0 +1,17 @@
+[Unit]
+Description=ForecastEdge NFL shared publication service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=forecastedge
+UMask=0077
+WorkingDirectory=/opt/forecastedge-nfl
+StateDirectory=forecastedge-nfl
+EnvironmentFile=/etc/forecastedge-nfl.env
+ExecStart=/usr/bin/python3 scripts/nfl_backup_publication.py serve --database /var/lib/forecastedge-nfl/publication.sqlite3
+Restart=on-failure
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

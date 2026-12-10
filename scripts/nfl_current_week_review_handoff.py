@@ -93,32 +93,7 @@ def prepare(schedule, draft, shadow, history, now, projections=None, market=None
     report["deliveryVerification"] = "DELIVERY_UNVERIFIED"
     return report
 
-def main():
-    p = argparse.ArgumentParser()
-    for name in ("schedule", "draft", "shadow", "history", "projections"):
-        p.add_argument("--" + name, type=Path)
-    p.add_argument("--market", type=Path)
-    p.add_argument("--as-of")
-    p.add_argument("--archive", type=Path)
-    p.add_argument("--verify-complete", type=Path)
-    args = p.parse_args()
-    if args.verify_complete is not None:
-        target = args.verify_complete
-        marker = target.with_name(target.name + ".incomplete")
-        receipt = target.with_name(target.name + ".sha256")
-        if marker.exists() or not target.is_file() or not receipt.is_file():
-            raise SystemExit("BLOCKED: archive completion evidence missing or incomplete")
-        expected = receipt.read_text(encoding="ascii").strip()
-        actual = hashlib.sha256(target.read_bytes()).hexdigest()
-        if len(expected) != 64 or expected != actual:
-            raise SystemExit("BLOCKED: archive digest mismatch")
-        print("LOCAL_ARCHIVE_COMPLETE_REVIEW_ONLY DELIVERY_UNVERIFIED sha256=" + actual)
-        return
-    if not all((args.schedule, args.draft, args.shadow, args.history, args.projections, args.as_of, args.archive)):
-        raise SystemExit("BLOCKED: missing archive inputs")
-    now = dt.datetime.fromisoformat(args.as_of.replace("Z", "+00:00"))
-    if now.tzinfo is None:
-        raise SystemExit("BLOCKED: as-of timestamp must include timezone")
+def verified_actions_run(now):
     identity = {k: os.environ.get(k) for k in
                 ("REVIEW_RUN_ID", "REVIEW_RUN_ATTEMPT", "REVIEW_RUN_SHA")}
     if not all(identity.values()) or not identity["REVIEW_RUN_ID"].isdigit() or not identity["REVIEW_RUN_ATTEMPT"].isdigit():
@@ -149,6 +124,50 @@ def main():
     # attested attempt start. Retries remain DELIVERY_UNVERIFIED.
     if int(identity["REVIEW_RUN_ATTEMPT"]) != 1:
         raise SystemExit("BLOCKED: rerun attempt requires separate start proof")
+    return started_at, {
+        "runIdentitySelfAttested": identity,
+        "githubRunStartedAt": started_at.isoformat(),
+        "githubRunIdentityMatched": True,
+        "runAttemptStartIndependentlyVerified": False,
+    }
+
+
+def main():
+    p = argparse.ArgumentParser()
+    for name in ("schedule", "draft", "shadow", "history", "projections"):
+        p.add_argument("--" + name, type=Path)
+    p.add_argument("--market", type=Path)
+    p.add_argument("--as-of")
+    p.add_argument("--external-started-at")
+    p.add_argument("--external-revision")
+    p.add_argument("--archive", type=Path)
+    p.add_argument("--verify-complete", type=Path)
+    args = p.parse_args()
+    if args.verify_complete is not None:
+        target = args.verify_complete
+        marker = target.with_name(target.name + ".incomplete")
+        receipt = target.with_name(target.name + ".sha256")
+        if marker.exists() or not target.is_file() or not receipt.is_file():
+            raise SystemExit("BLOCKED: archive completion evidence missing or incomplete")
+        expected = receipt.read_text(encoding="ascii").strip()
+        actual = hashlib.sha256(target.read_bytes()).hexdigest()
+        if len(expected) != 64 or expected != actual:
+            raise SystemExit("BLOCKED: archive digest mismatch")
+        print("LOCAL_ARCHIVE_COMPLETE_REVIEW_ONLY DELIVERY_UNVERIFIED sha256=" + actual)
+        return
+    if not all((args.schedule, args.draft, args.shadow, args.history, args.projections, args.as_of, args.archive)):
+        raise SystemExit("BLOCKED: missing archive inputs")
+    now = dt.datetime.fromisoformat(args.as_of.replace("Z", "+00:00"))
+    if now.tzinfo is None:
+        raise SystemExit("BLOCKED: as-of timestamp must include timezone")
+    if args.external_started_at:
+        started_at = stamp(args.external_started_at)
+        if not args.external_revision or not started_at <= now:
+            raise ValueError("Invalid external preparation identity")
+        provenance = {"preparationStartedAt": started_at.isoformat(),
+                      "externalRevision": args.external_revision}
+    else:
+        started_at, provenance = verified_actions_run(now)
     sources = {name: getattr(args, name).read_bytes()
                for name in ("schedule", "draft", "shadow", "history", "projections")}
     parsed = {name: json.loads(data) for name, data in sources.items()}
@@ -178,11 +197,8 @@ def main():
                 "deliveryVerification": "DELIVERY_UNVERIFIED",
                 "historicalEligibilityVerified": False,
                 "artifactIntegrityIndependentlyVerified": False,
-                "runIdentitySelfAttested": identity,
                 "evaluatedAt": now.isoformat(),
-                "githubRunStartedAt": started_at.isoformat(),
-                "githubRunIdentityMatched": True,
-                "runAttemptStartIndependentlyVerified": False,
+                **provenance,
                 "members": {name: {"sha256": hashlib.sha256(data).hexdigest(), "bytes": len(data)}
                             for name, data in sorted(members.items())}}
     members["manifest.json"] = (json.dumps(manifest, sort_keys=True, indent=2) + "\n").encode()
