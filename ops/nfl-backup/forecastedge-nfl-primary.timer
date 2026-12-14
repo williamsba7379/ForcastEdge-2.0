@@ -1,0 +1,9 @@
+[Unit]
+Description=ForecastEdge NFL primary timer
+
+[Timer]
+OnCalendar=Wed *-*-* 11:00..06:00/15 America/New_York
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target

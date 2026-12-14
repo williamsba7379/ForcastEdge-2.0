@@ -193,7 +193,9 @@ def main():
     if market is not None:
         market_comparison = compare(copy.deepcopy(parsed["projections"]), market)
         members["market-comparison.json"] = (json.dumps(market_comparison, indent=2) + "\n").encode()
-    manifest = {"status": "REVIEW_ONLY_UNPUBLISHED",
+    degraded = Path(os.environ.get("FORECASTEDGE_DEGRADATIONS", "degradations.txt"))
+    manifest = {"degradations": degraded.read_text().splitlines() if degraded.is_file() else [],
+                "status": "REVIEW_ONLY_UNPUBLISHED",
                 "deliveryVerification": "DELIVERY_UNVERIFIED",
                 "historicalEligibilityVerified": False,
                 "artifactIntegrityIndependentlyVerified": False,

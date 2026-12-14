@@ -25,8 +25,8 @@ The timers and the service both use America/New_York.
 
 The checked-in units assume a checkout at `/opt/forecastedge-nfl`, a
 `forecastedge` service account, Python 3.11+, git, bash, a synchronized host
-clock, and persistent local storage managed by systemd. Put the three timers and
-four services in the unit search path. The publication service binds to loopback
+clock, and persistent local storage managed by systemd. Put all seven timers and
+eight services in the unit search path. The publication service binds to loopback
 on port 8765. For Actions access, place it behind an HTTPS reverse proxy that
 passes authenticated requests through to that port. Use one service database
 per environment and route both publishers to that database.
@@ -45,5 +45,59 @@ Without the repository variable, Actions retains the inherited artifact path.
 With it set, the shared service is the canonical publication destination.
 The 11:30 verifier checks the canonical receipt and records a failed unit for
 missing delivery on a scheduled slate. The receipt establishes archive
-availability and integrity. Recipient notification and a live host rehearsal
+availability and integrity. The live webhook and host rehearsal
 are outside this development branch.
+
+## Recovery 3 operational contract
+
+Stage on an isolated Linux host with its own secrets, test webhook and writable
+storage. This branch does not provision a host or enable timers. Keep the
+production endpoints disconnected until approval. Use a clean pinned checkout,
+a working ESPN connection and a clock synced to UTC. The primary and backup
+must share one publication service. Do not run artifact-only Actions as a
+second publisher alongside the host. Route both to the same service before
+enabling timers. For a host-only deployment disable the Actions publisher.
+
+The environment file also needs these settings.
+
+| Name | Purpose |
+| --- | --- |
+| FORECASTEDGE_DATABASE | /var/lib/forecastedge-nfl/publication.sqlite3, matching the service unit |
+| FORECASTEDGE_ARCHIVE_DIR | Absolute persistent directory for seal, receipt, history and grade records on a separate durable volume |
+| FORECASTEDGE_OUTBOX | Absolute persistent directory for alert events and acknowledgments |
+| FORECASTEDGE_ALERT_URL | HTTPS JSON webhook controlled by the operator, with Idempotency-Key support |
+
+The archive volume must support atomic hard links and fsync. Restrict directory
+access to the service account. Retain off-host immutable snapshots indefinitely.
+File protections prevent application overwrites but do not prevent administrator
+deletion. Use a fresh database and matching mirror for staging. A previous
+database without matching seal files requires reconciliation before cutover.
+On database loss, stop writers, preserve damaged state, and open a new database
+against the original mirror. A read or publish reconstructs that date under a
+transaction and rejects conflicting bytes. Never discard the receipt files.
+
+All times are Eastern. Preparation retries every five minutes from 10 AM until
+11 AM. First eligible seal wins. Primary retries every 15 seconds from 11 AM
+through 11:06. Backup checks every ten seconds and enforces the earlier kickoff
+rule above. A kickoff before preparation starts needs a separate earlier plan.
+The watchdog starts at 10:45, checks at 11:15 and 11:20, reports missed deadlines
+at 11:30 and continues through 11:55. An independent timer retries unsent webhook
+events every five minutes. A successful notification includes paths to the
+authenticated printable /report/YYYY-MM-DD and archive. No access token is sent.
+A 2xx webhook response acknowledges transport only. Configure external heartbeat
+monitoring for host outages and confirm receipt on the recipient device.
+
+Historical grading runs Monday, Tuesday, Wednesday and Friday at 04:10 ET for
+the season in the historical file. Confirm the active season before rollover.
+Frozen cards and sealed reviews are graded under separate paths. Grade files are
+content addressed. No late manual archive becomes official. The web dashboard
+and repository history are not updated by this service.
+
+Before cutover run python3 -m unittest discover -s tests -v, then each tests/*.py
+as a script. Check systemd-analyze verify against every service and timer.
+Rehearse a full Wednesday with live feeds, authenticated report access and
+alerts on staging. Verify primary, missed primary and missed deadline paths.
+Keep production disabled until the delivery receipt and actual recipient
+acknowledgment have been checked. Roll back by stopping the new timers and
+service together, preserving volumes and reconciling any published day before
+restoring an older workflow. Never issue a second receipt for the same day.

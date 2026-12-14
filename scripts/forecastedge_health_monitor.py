@@ -10,6 +10,7 @@ NOW = dt.datetime.now(dt.timezone.utc)
 REPO = os.environ["GH_REPOSITORY"]
 TOKEN = os.environ["GH_TOKEN"]
 WORKFLOWS = [
+    ("NFL Wednesday delivery", "model-c-draft.yml", 168, 169),
     ("NFL scoreboard", "forecastedge-scoreboard.yml", 3, 9),
     ("NFL schedule", "forecastedge-schedule.yml", 24, 48),
     ("Weekly prediction draft", "forecastedge-draft.yml", 168, 192),
@@ -31,6 +32,8 @@ for label, filename, cadence, stale_after in WORKFLOWS:
              "staleAfterHours": stale_after}
     try:
         runs = latest_run(filename)
+        if filename == "model-c-draft.yml":
+            runs = [r for r in runs if r.get("event") == "schedule"]
         completed = [r for r in runs if r.get("status") == "completed"]
         newest = runs[0] if runs else None
         last_success = next((r for r in completed if r.get("conclusion") == "success"), None)

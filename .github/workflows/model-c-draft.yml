@@ -87,21 +87,30 @@ jobs:
           python3 tests/test_model_c_espn_qb_status.py
           python3 tests/test_model_c_qb_depthcharts.py
           python3 tests/test_model_c_qb_shadow.py
+      - name: Clear stale optional snapshots and initialize input warnings
+        if: steps.schedule.outputs.has_slate == 'true'
+        run: |
+          rm -f data/model-c-injury-snapshot.json data/model-c-qb-depthcharts.json data/model-c-qb-performance.json data/model-c-qb-candidates.json
+          echo "FORECASTEDGE_DEGRADATIONS=$RUNNER_TEMP/nfl-input-warnings" >> "$GITHUB_ENV"
       - name: Retrieve injury-report snapshot (best effort)
         if: steps.schedule.outputs.has_slate == 'true'
-        continue-on-error: true
-        run: python3 scripts/model_c_injuries.py
+        run: |
+          python3 scripts/model_c_injuries.py || {
+            echo "scripts/model_c_injuries.py" >> "$FORECASTEDGE_DEGRADATIONS"
+            echo "::warning::Unavailable input model_c_injuries"
+          }
       - name: Collect completed-game QB passing statistics
         if: steps.schedule.outputs.has_slate == 'true'
-        continue-on-error: true
-        run: python3 scripts/model_c_qb_stats.py
+        run: |
+          python3 scripts/model_c_qb_stats.py || {
+            echo "scripts/model_c_qb_stats.py" >> "$FORECASTEDGE_DEGRADATIONS"
+            echo "::warning::Unavailable input model_c_qb_stats"
+          }
       - name: Collect historical QB game data (research only)
         if: steps.schedule.outputs.has_slate == 'true'
-        continue-on-error: true
         run: python3 scripts/model_c_historical_qb_games.py
       - name: Reconcile missing historical final scores (research only)
         if: steps.schedule.outputs.has_slate == 'true'
-        continue-on-error: true
         run: python3 scripts/model_c_historical_score_reconcile.py
       - name: Verify reconciled history against same-run ESPN final scores
         if: steps.schedule.outputs.has_slate == 'true'
@@ -113,12 +122,18 @@ jobs:
         run: python3 scripts/model_c_historical_qb_audit.py
       - name: Retrieve QB1 depth-chart candidates (best effort)
         if: steps.schedule.outputs.has_slate == 'true'
-        continue-on-error: true
-        run: python3 scripts/model_c_qb_depthcharts.py
+        run: |
+          python3 scripts/model_c_qb_depthcharts.py || {
+            echo "scripts/model_c_qb_depthcharts.py" >> "$FORECASTEDGE_DEGRADATIONS"
+            echo "::warning::Unavailable input model_c_qb_depthcharts"
+          }
       - name: Diagnose ESPN depth chart coverage (best effort)
         if: steps.schedule.outputs.has_slate == 'true'
-        continue-on-error: true
-        run: python3 scripts/model_c_depthchart_diagnostic.py
+        run: |
+          python3 scripts/model_c_depthchart_diagnostic.py || {
+            echo "scripts/model_c_depthchart_diagnostic.py" >> "$FORECASTEDGE_DEGRADATIONS"
+            echo "::warning::Unavailable input model_c_depthchart_diagnostic"
+          }
       - name: Validate reviewed official QB announcements
         if: steps.schedule.outputs.has_slate == 'true'
         run: python3 scripts/model_c_qb_verified_intake.py
@@ -138,10 +153,13 @@ jobs:
         run: python3 scripts/model_c_qb_shadow_validate.py
       - name: Collect sourced NFL market totals (best effort)
         if: steps.schedule.outputs.has_slate == 'true'
-        continue-on-error: true
         run: |
           python3 scripts/nfl_market_totals_feed.py \
-            --draft data/model-c-automated-draft.json --output "$REVIEW_DIR/market.json"
+            --draft data/model-c-automated-draft.json --output "$REVIEW_DIR/market.json" || {
+              rm -f "$REVIEW_DIR/market.json"
+              echo "scripts/nfl_market_totals_feed.py" >> "$FORECASTEDGE_DEGRADATIONS"
+              echo "::warning::Market totals unavailable"
+            }
       - name: Generate fresh four-model comparison from current pregame inputs
         if: steps.schedule.outputs.has_slate == 'true'
         run: |
@@ -202,7 +220,7 @@ jobs:
           name: ${{ steps.time.outputs.name }}-prepared-${{ env.PREP_SLOT }}
           path: ${{ env.REVIEW_DIR }}/four-model-review.tar.gz
           if-no-files-found: error
-          retention-days: 1
+          retention-days: 14
           compression-level: 0
 
       - name: Upload manual review-only archive
@@ -213,7 +231,7 @@ jobs:
           name: nfl-${{ env.LATE_REVIEW == 'true' && 'late-review-only' || 'review' }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ env.REVIEW_DIR }}/four-model-review.tar.gz
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 90
           compression-level: 0
       - name: Record the manual archive receipt
         if: env.FORECASTEDGE_PREPARE == '0' && steps.schedule.outputs.has_slate == 'true'
@@ -252,8 +270,11 @@ jobs:
           if [ -f data/model-c-espn-qb-status.json ]; then python3 scripts/model_c_espn_queue_validation.py; fi
       - name: Discover official team QB news links (pilot, best effort)
         if: steps.schedule.outputs.has_slate == 'true'
-        continue-on-error: true
-        run: python3 scripts/model_c_official_news.py
+        run: |
+          python3 scripts/model_c_official_news.py || {
+            echo "scripts/model_c_official_news.py" >> "$FORECASTEDGE_DEGRADATIONS"
+            echo "::warning::Unavailable input model_c_official_news"
+          }
       - name: Validate official news discovery snapshot
         if: steps.schedule.outputs.has_slate == 'true'
         run: python3 tests/test_model_c_discovery_snapshot.py
@@ -262,16 +283,22 @@ jobs:
         run: python3 scripts/model_c_news_ranking.py
       - name: Fetch official article publication metadata (best effort)
         if: steps.schedule.outputs.has_slate == 'true'
-        continue-on-error: true
-        run: python3 scripts/model_c_article_metadata.py
+        run: |
+          python3 scripts/model_c_article_metadata.py || {
+            echo "scripts/model_c_article_metadata.py" >> "$FORECASTEDGE_DEGRADATIONS"
+            echo "::warning::Unavailable input model_c_article_metadata"
+          }
       - name: Audit official article publication dates
         if: steps.schedule.outputs.has_slate == 'true'
         run: |
           if [ -f data/model-c-official-article-metadata.json ]; then python3 scripts/model_c_article_metadata_audit.py; fi
       - name: Extract QB passages from official articles
         if: steps.schedule.outputs.has_slate == 'true'
-        continue-on-error: true
-        run: python3 scripts/model_c_article_passages.py
+        run: |
+          python3 scripts/model_c_article_passages.py || {
+            echo "scripts/model_c_article_passages.py" >> "$FORECASTEDGE_DEGRADATIONS"
+            echo "::warning::Unavailable input model_c_article_passages"
+          }
       - name: Validate saved QB passage recency gate
         if: steps.schedule.outputs.has_slate == 'true'
         run: python3 scripts/model_c_passage_gate_validation.py
@@ -308,6 +335,7 @@ jobs:
           FORECASTEDGE_PUBLICATION_TOKEN: ${{ secrets.FORECASTEDGE_PUBLICATION_TOKEN }}
         run: |
           set -o pipefail
+          python3 scripts/nfl_wednesday_delivery.py gate "$SLOT"
           python3 scripts/nfl_backup_publication.py primary
           python3 scripts/nfl_backup_publication.py verify | tee -a "$GITHUB_STEP_SUMMARY"
       - id: time
@@ -324,7 +352,7 @@ jobs:
           name: ${{ steps.time.outputs.name }}
           path: ${{ runner.temp }}/four-model-review.tar.gz
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 90
           compression-level: 0
       - name: Verify publication receipt
         if: vars.FORECASTEDGE_PUBLICATION_URL == '' && steps.delivery.outputs.late_review != 'true'
@@ -358,7 +386,9 @@ jobs:
         env:
           FORECASTEDGE_PUBLICATION_URL: ${{ vars.FORECASTEDGE_PUBLICATION_URL }}
           FORECASTEDGE_PUBLICATION_TOKEN: ${{ secrets.FORECASTEDGE_PUBLICATION_TOKEN }}
-        run: python3 scripts/nfl_backup_publication.py verify
+        run: |
+          python3 scripts/nfl_wednesday_delivery.py gate "$SLOT"
+          python3 scripts/nfl_backup_publication.py verify
       - name: Independently verify delivery or fail the Actions check
         if: vars.FORECASTEDGE_PUBLICATION_URL == ''
         run: python3 scripts/nfl_wednesday_delivery.py verify "$SLOT"

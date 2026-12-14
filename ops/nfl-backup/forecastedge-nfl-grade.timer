@@ -1,0 +1,9 @@
+[Unit]
+Description=ForecastEdge NFL grade timer
+
+[Timer]
+OnCalendar=Mon,Tue,Wed,Fri *-*-* 04:10:00 America/New_York
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target

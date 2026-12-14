@@ -1,0 +1,10 @@
+[Unit]
+Description=ForecastEdge NFL watch timer
+
+[Timer]
+OnCalendar=Wed *-*-* 10:45,50,55:00 America/New_York
+OnCalendar=Wed *-*-* 11:00,07,15,20,25,30,35,45,55:00 America/New_York
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target

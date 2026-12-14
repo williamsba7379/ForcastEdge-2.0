@@ -28,19 +28,24 @@ python3 scripts/nfl_review_current_schedule.py --output data/nfl-schedule.json \
 if ! grep -qx 'has_slate=true' "$GITHUB_OUTPUT"; then
     exit 0
 fi
-python3 scripts/model_c_injuries.py || true
-python3 scripts/model_c_qb_stats.py || true
-python3 scripts/model_c_historical_qb_games.py || true
-python3 scripts/model_c_historical_score_reconcile.py || true
+optional() {
+    "$@" || printf '%s\n' "$2" >> "$FORECASTEDGE_DEGRADATIONS"
+}
+export FORECASTEDGE_DEGRADATIONS="$workdir/degradations.txt"
+rm -f data/model-c-injury-snapshot.json data/model-c-qb-depthcharts.json data/model-c-qb-performance.json data/model-c-qb-candidates.json
+optional python3 scripts/model_c_injuries.py
+optional python3 scripts/model_c_qb_stats.py
+python3 scripts/model_c_historical_qb_games.py
+python3 scripts/model_c_historical_score_reconcile.py
 python3 scripts/nfl_review_current_schedule.py --verify-history data/nfl-schedule.json data/nfl-historical-results.json
 python3 scripts/model_c_historical_qb_audit.py
-python3 scripts/model_c_qb_depthcharts.py || true
+optional python3 scripts/model_c_qb_depthcharts.py
 python3 scripts/model_c_qb_verified_intake.py
 rm -f data/model-c-automated-draft.json data/model-c-qb-shadow.json
 python3 scripts/model_c_engine.py --wednesday-review
 python3 scripts/model_c_qb_shadow.py
 python3 scripts/model_c_qb_shadow_validate.py
-python3 scripts/nfl_market_totals_feed.py --draft data/model-c-automated-draft.json --output market.json || true
+optional python3 scripts/nfl_market_totals_feed.py --draft data/model-c-automated-draft.json --output market.json
 python3 scripts/nfl_four_model_refresh.py --output refresh.json
 python3 scripts/nfl_four_model_totals_research.py --comparison refresh.json \
     --history data/nfl-historical-results.json --draft data/model-c-automated-draft.json --output projections.json

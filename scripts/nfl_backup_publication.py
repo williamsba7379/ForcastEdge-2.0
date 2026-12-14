@@ -1,8 +1,11 @@
 """Canonical Wednesday review publication shared by Actions and an external host."""
 import argparse
+import base64
+from nfl_recovery_store import journal, restore, check_live
 from contextlib import closing
 import datetime as dt
 import hashlib
+import io
 import hmac
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
@@ -32,7 +35,8 @@ def digest(blob):
 
 
 class Publication:
-    def __init__(self, database, clock=utcnow):
+    def __init__(self, database, clock=utcnow, mirror=None):
+        self.mirror = mirror
         self.database = database
         self.clock = clock
         with closing(self.connect()) as db:
@@ -56,25 +60,33 @@ class Publication:
     def seal(self, blob):
         times = slot_times(self.clock())
         kickoff = validate_archive(blob, times, self.clock())
+        if self.mirror:
+            check_live(blob, times)
         checksum = digest(blob)
         day = times[0].date().isoformat()
         with closing(self.connect()) as db, db:
             db.execute("BEGIN IMMEDIATE")
+            restore(db, self.mirror, day)
             existing = db.execute("SELECT sha256 FROM archives WHERE day = ?", (day,)).fetchone()
             if existing:
                 return {"status": "ALREADY_SEALED", "day": day, "sha256": existing[0]}
             now = self.clock()
             if not times[10] <= now < min(times[0], kickoff):
                 raise ValueError("Archive was not sealed before the cutoff and kickoff")
+            journal(self.mirror, day, "seal", dict(day=day, blob=base64.b64encode(blob).decode(),
+                    sha256=checksum, sealed_at=now.isoformat(), kickoff=kickoff.isoformat()))
             db.execute("INSERT INTO archives VALUES (?, ?, ?, ?, ?)",
                        (day, blob, checksum, now.isoformat(), kickoff.isoformat()))
         return {"status": "SEALED", "day": day, "sha256": checksum}
 
     def publish(self, source):
+        if source not in ("primary", "backup"):
+            raise ValueError("Unknown publication path")
         times = slot_times(self.clock())
         day = times[0].date().isoformat()
         with closing(self.connect()) as db, db:
             db.execute("BEGIN IMMEDIATE")
+            restore(db, self.mirror, day)
             row = db.execute("SELECT blob, sha256, sealed_at, kickoff FROM archives WHERE day = ?",
                              (day,)).fetchone()
             if not row:
@@ -94,6 +106,8 @@ class Publication:
                 return {"status": "DEADLINE_MISSED", "day": day, "deadline": deadline.isoformat()}
             if now < opening or now <= stamp(sealed_at):
                 return {"status": "WAITING", "day": day}
+            journal(self.mirror, day, "receipt", dict(day=day, sha256=checksum, source=source,
+                    published_at=now.isoformat()))
             db.execute("INSERT INTO receipts VALUES (?, ?, ?)", (day, source, now.isoformat()))
         return {"status": "PUBLISHED", "day": day, "source": source, "sha256": checksum,
                 "published_at": now.isoformat(), "download": f"/archive/{day}"}
@@ -101,7 +115,11 @@ class Publication:
     def read(self, day, download=False):
         cutoff = dt.datetime.combine(dt.date.fromisoformat(day), dt.time(11), ET)
         times = slot_times(cutoff)
-        with closing(self.connect()) as db:
+        if day != cutoff.date().isoformat():
+            raise ValueError("Invalid day")
+        with closing(self.connect()) as db, db:
+            db.execute("BEGIN IMMEDIATE")
+            restore(db, self.mirror, day)
             row = db.execute("""
                 SELECT blob, sha256, sealed_at, kickoff, source, published_at
                 FROM archives LEFT JOIN receipts USING (day) WHERE day = ?
@@ -112,7 +130,7 @@ class Publication:
         if digest(blob) != checksum:
             raise ValueError("Sealed archive digest mismatch")
         if published_at is None:
-            return {"status": "SEALED", "day": day}
+            return {"status": "SEALED", "day": day, "kickoff": kickoff, "sha256": checksum}
         deadline = min(times[30], stamp(kickoff))
         if not times[10] <= stamp(sealed_at) < min(cutoff, deadline):
             raise ValueError("Invalid seal timestamp")
@@ -126,12 +144,17 @@ class Publication:
 
 def handler(store, token, read_token=None):
     class Handler(BaseHTTPRequestHandler):
-        def reply(self, code, result):
+        def reply(self, code, result, printable=False):
             raw = isinstance(result, bytes)
             payload = result if raw else json.dumps(result).encode()
             self.send_response(code)
-            self.send_header("Content-Type", "application/gzip" if raw else "application/json")
-            if raw:
+            if printable:
+                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.send_header("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'")
+            elif not raw:
+                self.send_header("Content-Type", "application/json")
+            else:
+                self.send_header("Content-Type", "application/gzip")
                 self.send_header("Content-Disposition", 'attachment; filename="four-model-review.tar.gz"')
             self.send_header("Content-Length", str(len(payload)))
             self.send_header("Cache-Control", "no-store")
@@ -151,15 +174,19 @@ def handler(store, token, read_token=None):
             if not self.authorized(read=True):
                 return
             resource, _, day = self.path.lstrip("/").partition("/")
-            if resource not in ("receipt", "archive"):
+            if resource not in ("receipt", "archive", "report"):
                 self.reply(404, {"status": "NOT_FOUND"})
                 return
             try:
-                result = store.read(day, download=resource == "archive")
-            except (ValueError, sqlite3.Error):
+                result = store.read(day, download=resource != "receipt")
+                if resource == "report" and isinstance(result, bytes):
+                    with tarfile.open(fileobj=io.BytesIO(result), mode="r:gz") as archive:
+                        self.reply(200, archive.extractfile("report.html").read(), printable=True)
+                    return
+            except (ValueError, KeyError, TypeError, OSError, tarfile.TarError, sqlite3.Error):
                 self.reply(409, {"status": "UNVERIFIED"})
                 return
-            self.reply(404 if resource == "archive" and isinstance(result, dict) else 200, result)
+            self.reply(404 if resource != "receipt" and isinstance(result, dict) else 200, result)
 
         def do_POST(self):
             if not self.authorized():
@@ -204,6 +231,8 @@ def request(route, data=None):
     })
     try:
         with build_opener(NoRedirect()).open(query, timeout=15) as response:
+            if route.startswith("/archive/"):
+                return response.read(MAX_ARCHIVE + 1)
             return json.load(response)
     except HTTPError as error:
         result = json.load(error)
@@ -220,7 +249,8 @@ def main():
     if args.operation == "serve":
         if not args.database or not os.environ.get("FORECASTEDGE_PUBLICATION_TOKEN"):
             parser.error("serve requires --database and a publication token")
-        store = Publication(args.database)
+        os.environ["FORECASTEDGE_PREPARE"] = "1"
+        store = Publication(args.database, mirror=Path(os.environ["FORECASTEDGE_ARCHIVE_DIR"]))
         server = ThreadingHTTPServer(("127.0.0.1", args.port),
                                      handler(store, os.environ["FORECASTEDGE_PUBLICATION_TOKEN"],
                                              os.environ.get("FORECASTEDGE_PUBLICATION_READ_TOKEN")))
@@ -234,6 +264,8 @@ def main():
         result = request("/primary", b"")
     else:
         now = utcnow().astimezone(ET)
+        if now.weekday() != 2:
+            raise ValueError("Wednesday only")
         if args.operation == "tick":
             if now.weekday() != 2 or not dt.time(10) <= now.time() < dt.time(11, 30):
                 return
@@ -242,8 +274,11 @@ def main():
             result = request(f"/receipt/{now.date().isoformat()}")
     if args.operation == "needs-preparation":
         raise SystemExit(0 if result["status"] == "NO_ARCHIVE" else 3)
+    if args.operation == "verify" and result["status"] == "VERIFIED":
+        if result["day"] != now.date().isoformat() or digest(request("/archive/" + result["day"])) != result["sha256"]:
+            raise ValueError("Download does not match receipt")
     if args.operation == "verify" and result["status"] == "NO_ARCHIVE":
-        if confirm_empty_slate(slot_times(now)[0]):
+        if confirm_empty_slate(slot_times(now)[10]):
             return
     if args.operation == "verify" and result["status"] != "VERIFIED":
         status = "DEADLINE_MISSED" if now.time() >= dt.time(11, 30) else "PUBLICATION_UNVERIFIED"

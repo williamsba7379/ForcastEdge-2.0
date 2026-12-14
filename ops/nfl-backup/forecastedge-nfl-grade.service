@@ -1,0 +1,13 @@
+[Unit]
+Description=ForecastEdge independent NFL grade
+After=network-online.target
+
+[Service]
+User=forecastedge
+Type=oneshot
+UMask=0077
+WorkingDirectory=/opt/forecastedge-nfl
+EnvironmentFile=/etc/forecastedge-nfl.env
+ExecStart=/usr/bin/python3 scripts/nfl_archive_grades.py
+TimeoutStartSec=8min
+NoNewPrivileges=true

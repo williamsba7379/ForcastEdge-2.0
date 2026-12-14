@@ -22,6 +22,7 @@ def fetch_board(season, week):
 def upcoming_schedule(now, fetch=fetch_board):
     season = now.year - int(now.month < 3)
     weeks = []
+    byes = {}
     completed = {}
     seen = set()
     for week in WEEKS:
@@ -35,6 +36,7 @@ def upcoming_schedule(now, fetch=fetch_board):
         scheduled_teams = set(bye_teams)
         if len(scheduled_teams) != len(bye_teams) or len(events) * 2 + len(bye_teams) != NFL_TEAM_COUNT:
             raise ValueError(f"Incomplete NFL schedule for {season} week {week}")
+        byes[week] = bye_teams
         games = []
         for event in events:
             game_id = str(event["id"])
@@ -69,7 +71,7 @@ def upcoming_schedule(now, fetch=fetch_board):
         raise ValueError(f"Week {week} has already started")
     if first > now + dt.timedelta(days=7):
         return None
-    return {"season": season, "source": URL, "completedScores": completed,
+    return {"season": season, "source": URL, "byes": byes[week], "completedScores": completed,
             "weeks": [{"week": week, "games": [game for _, game in games]}]}
 
 
