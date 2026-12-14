@@ -1,0 +1,16 @@
+name: NFL Week 15 live staging feed
+on:
+  push:
+    branches: ['repair/nfl-recovery-3-1-20261214']
+    paths: ['ops/nfl-backup/week15_stage.py', '.github/workflows/nfl-week15-stage.yml']
+permissions:
+  contents: read
+jobs:
+  scoreboard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python3 ops/nfl-backup/week15_stage.py
