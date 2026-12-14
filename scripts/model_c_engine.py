@@ -34,7 +34,7 @@ def choose_wednesday_review_week(schedule, now):
     local = now.astimezone(ET)
     opening = local.replace(hour=11, minute=0, second=0, microsecond=0)
     if os.environ.get("FORECASTEDGE_PREPARE") == "1":
-        opening = opening.replace(hour=10, minute=17)
+        opening = opening.replace(hour=10, minute=0)
     if local.weekday() != 2 or local < opening:
         raise ValueError("Wednesday review handoff cannot precede 11 AM Eastern")
     day_start = local.replace(hour=0, minute=0, second=0, microsecond=0)

@@ -1,0 +1,9 @@
+[Unit]
+Description=Verify ForecastEdge NFL at the Wednesday delivery deadline
+
+[Timer]
+OnCalendar=Wed *-*-* 11:30:00 America/New_York
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target

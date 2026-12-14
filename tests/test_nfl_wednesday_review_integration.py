@@ -60,21 +60,24 @@ class WednesdayReviewIntegrationTests(unittest.TestCase):
         workflow = (ROOT / ".github/workflows/model-c-draft.yml").read_text()
         self.assertIn("\n  workflow_dispatch:", workflow)
         prepare, _ = workflow.split("\n  deliver:", 1)
-        self.assertIn("github.event_name == 'workflow_dispatch' ||", prepare)
-        self.assertIn("github.event_name == 'schedule' && '1' || '0'", prepare)
+        self.assertIn("inputs.operation == 'manual-review'", prepare)
+        self.assertIn("needs.deliver.outputs.late_review != 'true'", prepare)
         scheduled = prepare.split("Stage cutoff-eligible review archive", 1)[1]
         scheduled, manual = scheduled.split("Upload manual review-only archive", 1)
-        self.assertIn("github.event_name == 'schedule'", scheduled)
+        self.assertIn("env.FORECASTEDGE_PREPARE == '1'", scheduled)
         self.assertIn("steps.time.outputs.name }}-prepared", scheduled)
-        self.assertIn("github.event_name == 'workflow_dispatch'", manual)
-        self.assertIn("nfl-review-${{ github.run_id }}-${{ github.run_attempt }}", manual)
+        self.assertIn("env.FORECASTEDGE_PREPARE == '0'", manual)
+        self.assertIn("late-review-only", manual)
+        self.assertIn("${{ github.run_id }}-${{ github.run_attempt }}", manual)
         self.assertIn("artifact-digest", manual)
 
     def test_report_handoff_requires_verified_receipt(self):
         workflow = (ROOT / ".github/workflows/model-c-draft.yml").read_text()
         _, deliver = workflow.split("\n  deliver:", 1)
         deliver, _ = deliver.split("\n  verify:", 1)
-        self.assertIn("if: steps.delivery.outputs.upload == 'true'", deliver)
+        self.assertIn("if: vars.FORECASTEDGE_PUBLICATION_URL == '' && steps.delivery.outputs.upload == 'true'", deliver)
+        self.assertIn("python3 scripts/nfl_backup_publication.py primary", deliver)
+        self.assertIn("python3 scripts/nfl_backup_publication.py verify", deliver)
         self.assertLess(deliver.index("Upload the Wednesday review archive"),
                         deliver.index("Verify publication receipt"))
         self.assertLess(deliver.index('verify "$SLOT"'),

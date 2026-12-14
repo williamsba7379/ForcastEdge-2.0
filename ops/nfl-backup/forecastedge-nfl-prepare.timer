@@ -1,0 +1,9 @@
+[Unit]
+Description=Prepare and seal a ForecastEdge NFL Wednesday archive
+
+[Timer]
+OnCalendar=Wed *-*-* 10:00/5:00 America/New_York
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target
