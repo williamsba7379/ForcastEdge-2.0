@@ -2,30 +2,45 @@ name: Four-model NFL head-to-head
 on:
   workflow_dispatch:
   schedule:
-    - cron: '15 15 * * 3'
-    - cron: '15 16 * * 3'
-    - cron: '30 9 * * 2'
+    - cron: '30 13 * * 2,3,4,5'
 permissions:
   contents: write
+concurrency:
+  group: nfl-four-model-head-to-head
+  cancel-in-progress: false
 jobs:
   compare:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - name: Freeze or grade identical NFL games
-        run: python3 scripts/nfl_four_model_head_to_head.py
-      - name: Grade frozen four-model totals when final scores are available
-        run: |
-          if ls data/four-model-head-to-head/*-totals-market-comparison.json >/dev/null 2>&1; then
-            python3 scripts/nfl_four_model_totals_grade.py
-          fi
-      - name: Commit immutable picks and updated results
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Grade existing frozen four-model cards with refreshed finals
+        run: python3 scripts/nfl_four_model_head_to_head.py --grade-only
+      - name: Commit separate result snapshots
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/four-model-head-to-head/
+          git add data/four-model-grades/
           if ! git diff --cached --quiet; then
             git commit -m "Update frozen four-model NFL comparison"
             git pull --rebase
             git push
           fi
+  notify:
+    needs: compare
+    if: always() && needs.compare.result == 'failure'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Send failure alert
+        env:
+          FORECASTEDGE_ALERT_WEBHOOK: ${{ secrets.FORECASTEDGE_ALERT_WEBHOOK }}
+          ALERT_STATUS: four_model_grading_failed
+          WORKFLOW: ${{ github.workflow }}
+          EVENT: ${{ github.event_name }}
+          SCHEDULE: ${{ github.event.schedule }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python3 scripts/forecastedge_notify.py

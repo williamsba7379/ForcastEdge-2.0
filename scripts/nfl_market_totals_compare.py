@@ -32,6 +32,10 @@ def compare(research, market):
             prediction["marketSource"]=source
             prediction["marketProvider"]=quote.get("provider")
             prediction["marketCapturedAt"]=asof
+            prediction["marketCaptureClock"]=quote.get("captureClock","unknown")
+            prediction["marketQuoteTimeVerified"]=bool(quote.get("quoteTimeVerified", False))
+            prediction["marketQuoteTime"]=quote.get("providerQuoteTime")
+            prediction["marketStaleRisk"]=bool(quote.get("staleRisk", True))
             if projected is not None:
                 edge=round(projected-total,1)
                 prediction["totalDifference"]=edge

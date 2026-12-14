@@ -57,7 +57,7 @@ def snapshot(card, history, root, projections=None):
     verified = checked(card, history)
     graded = grade(copy.deepcopy(card), verified)
     result = dict(season=card["season"], week=card["week"], inputSHA256=fingerprint(card),
-                  finalsSHA256=fingerprint(verified), summary=graded["summary"], games=graded["games"])
+                  finalsSHA256=fingerprint(verified), summary=graded["summary"], statistics=graded["statistics"], games=graded["games"])
     if projections:
         result["totals"] = totals(copy.deepcopy(projections), verified)["gradingSummary"]
     save(root / f'{card["season"]}-w{card["week"]}-{fingerprint(result)}.json', result)

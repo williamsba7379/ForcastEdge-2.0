@@ -7,7 +7,7 @@ jobs:
   holdout:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Evaluate unchanged model against 2022 NFL season
         run: python3 scripts/nfl_holdout_2022.py
       - name: Publish independent historical holdout results

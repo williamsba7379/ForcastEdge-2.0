@@ -51,7 +51,7 @@ jobs:
       FORECASTEDGE_INDEPENDENT_DATE: ${{ inputs.operation == 'recovery-prepare' && inputs.eastern_date || '' }}
       LATE_REVIEW: ${{ needs.deliver.outputs.late_review }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
       - name: Check manual Wednesday review window
@@ -216,7 +216,7 @@ jobs:
         run: python3 scripts/nfl_backup_publication.py seal --archive "$REVIEW_DIR/four-model-review.tar.gz"
       - name: Stage cutoff-eligible review archive
         if: env.FORECASTEDGE_PREPARE == '1' && steps.schedule.outputs.has_slate == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: ${{ steps.time.outputs.name }}-prepared-${{ env.PREP_SLOT }}
           path: ${{ env.REVIEW_DIR }}/four-model-review.tar.gz
@@ -227,7 +227,7 @@ jobs:
       - name: Upload manual review-only archive
         id: manual_upload
         if: env.FORECASTEDGE_PREPARE == '0' && steps.schedule.outputs.has_slate == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: nfl-${{ env.LATE_REVIEW == 'true' && 'late-review-only' || 'review' }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ env.REVIEW_DIR }}/four-model-review.tar.gz
@@ -326,7 +326,7 @@ jobs:
       FORECASTEDGE_RECOVERY_ACTOR: ${{ vars.FORECASTEDGE_RECOVERY_ACTOR }}
       FORECASTEDGE_INDEPENDENT_DATE: ${{ inputs.eastern_date }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
       - name: Publish through the shared publication service
@@ -348,7 +348,7 @@ jobs:
       - name: Upload the Wednesday review archive
         id: publish
         if: vars.FORECASTEDGE_PUBLICATION_URL == '' && steps.delivery.outputs.upload == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: ${{ steps.time.outputs.name }}
           path: ${{ runner.temp }}/four-model-review.tar.gz
@@ -379,7 +379,7 @@ jobs:
       FORECASTEDGE_RECOVERY_ACTOR: ${{ vars.FORECASTEDGE_RECOVERY_ACTOR }}
       FORECASTEDGE_INDEPENDENT_DATE: ${{ inputs.eastern_date }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
       - name: Verify the shared publication receipt
@@ -393,3 +393,26 @@ jobs:
       - name: Independently verify delivery or fail the Actions check
         if: vars.FORECASTEDGE_PUBLICATION_URL == ''
         run: python3 scripts/nfl_wednesday_delivery.py verify "$SLOT"
+
+  notify:
+    needs: [prepare, deliver, verify]
+    if: >-
+      always() && (needs.prepare.result == 'failure' || needs.deliver.result == 'failure' ||
+      needs.verify.result == 'failure')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Send failure alert
+        env:
+          FORECASTEDGE_ALERT_WEBHOOK: ${{ secrets.FORECASTEDGE_ALERT_WEBHOOK }}
+          ALERT_STATUS: >-
+            ${{ needs.prepare.result == 'failure' && 'prepare_failed' ||
+            needs.deliver.result == 'failure' && 'deliver_failed' || 'verify_failed' }}
+          WORKFLOW: ${{ github.workflow }}
+          EVENT: ${{ github.event_name }}
+          SCHEDULE: ${{ github.event.schedule }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python3 scripts/forecastedge_notify.py

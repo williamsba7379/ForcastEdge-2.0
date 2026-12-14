@@ -53,6 +53,9 @@ def validate_archive(blob, times, uploaded):
                     "inputs/shadow.json", "inputs/history.json", "report.json", "report.html"}
         if not required <= manifest["members"].keys():
             raise ValueError("Archive manifest is incomplete")
+        names = archive.getnames()
+        if len(names) != len(set(names)) or set(names) != set(manifest["members"]) | {"manifest.json"}:
+            raise ValueError("Archive members do not match manifest")
         members = {}
         for name, info in manifest["members"].items():
             payload = archive.extractfile(name).read()
@@ -175,6 +178,12 @@ def confirm_empty_slate(cutoff):
     return True
 
 
+def _archive_degradations(blob):
+    with tarfile.open(fileobj=io.BytesIO(blob), mode="r:gz") as archive:
+        manifest = json.load(archive.extractfile("manifest.json"))
+    return [str(item) for item in manifest.get("degradations", [])]
+
+
 def output(key, value):
     with open(os.environ["GITHUB_OUTPUT"], "a") as out:
         print(f"{key}={value}", file=out)
@@ -201,8 +210,10 @@ def main():
         if stamp(published[2]["created_at"]) < times[0]:
             raise ValueError("Delivery artifact was published before the cutoff")
         item = published[2]
+        degradations = _archive_degradations(published[0])
         message = (f"DELIVERY_VERIFIED: Wednesday review archive, GitHub artifact {item['id']}, "
                    f"uploaded {item['created_at']}, transport {item.get('digest', 'unavailable')}; "
+                   f"degradations={','.join(degradations) if degradations else 'none'}; "
                    "archive members and printable report verified. Not an official frozen card.")
         print(message)
         if summary := os.environ.get("GITHUB_STEP_SUMMARY"):

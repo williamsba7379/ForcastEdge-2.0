@@ -21,8 +21,8 @@ class WednesdayReviewIntegrationTests(unittest.TestCase):
     def test_preflight_is_nonpublishing(self):
         workflow = (ROOT / ".github/workflows/nfl-four-model-review-preflight.yml").read_text()
         self.assertIn("contents: read", workflow)
-        self.assertIn("20 15 * * 3", workflow)
-        self.assertIn("20 16 * * 3", workflow)
+        self.assertIn("workflow_dispatch:", workflow)
+        self.assertNotIn("schedule:", workflow)
         self.assertNotIn("git push", workflow)
         self.assertNotIn("upload-artifact", workflow)
         self.assertNotIn("deploy-pages", workflow)

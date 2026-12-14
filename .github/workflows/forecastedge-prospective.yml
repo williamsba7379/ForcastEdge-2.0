@@ -22,7 +22,7 @@ jobs:
   head-to-head:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Determine run phase at 11 AM Eastern
         id: phase
         env:
@@ -41,7 +41,13 @@ jobs:
           fi
       - name: Freeze pregame predictions or grade completed games
         if: steps.phase.outputs.phase != 'skip'
-        run: python3 scripts/nfl_prospective_head_to_head.py "${{ steps.phase.outputs.phase }}"
+        env:
+          PHASE: ${{ steps.phase.outputs.phase }}
+        run: |
+          case "$PHASE" in
+            freeze|grade) python3 scripts/nfl_prospective_head_to_head.py "$PHASE" ;;
+            *) echo "::error::Unknown phase"; exit 1 ;;
+          esac
       - name: Save prospective records
         if: steps.phase.outputs.phase != 'skip'
         run: |

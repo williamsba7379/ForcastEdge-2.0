@@ -1,0 +1,26 @@
+name: NFL Recovery 3.1 isolated rehearsal
+on:
+  push:
+    branches: ['repair/nfl-recovery-3-1-20261214']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rehearsal:
+    if: github.ref_name == 'repair/nfl-recovery-3-1-20261214'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify timer syntax and phone actions
+        run: |
+          systemd-analyze verify ops/nfl-backup/*.timer ops/nfl-backup/*.service
+          node tests/next-step.cjs
+          python3 ops/nfl-backup/rehearse.py
+      - name: Test the dashboard at 375 and 430 CSS pixels with local fixtures
+        run: |
+          python3 -m venv "$RUNNER_TEMP/phone"
+          "$RUNNER_TEMP/phone/bin/pip" install playwright==1.55.0
+          "$RUNNER_TEMP/phone/bin/python" ops/nfl-backup/check_phone.py

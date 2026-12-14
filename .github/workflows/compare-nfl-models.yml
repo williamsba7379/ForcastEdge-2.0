@@ -1,22 +1,13 @@
 name: Grade frozen NFL Models A B C
 on:
-  push:
-    paths:
-      - 'scripts/compare_models_week7.py'
-      - '.github/workflows/compare-nfl-models.yml'
-      - 'data/prospective-head-to-head/2026-10-22.json'
-      - 'data/model-c-week7-2026.json'
-      - 'data/nfl-scoreboard.json'
   workflow_dispatch:
-  schedule:
-    - cron: '30 10 * * *'
 permissions:
   contents: write
 jobs:
   grade:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Grade identical frozen Week 7 games
         run: python3 scripts/compare_models_week7.py
       - name: Publish comparison results

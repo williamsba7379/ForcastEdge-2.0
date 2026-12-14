@@ -71,10 +71,16 @@ def build(draft,history,declarations,now):
                       "qbHomeEdgeAdjustment":delta,"experimentalHomeEdgePoints":edge,
                       "experimentalPick":g["home"] if edge>=0 else g["away"],
                       "qbAdjustments":sides,"rating":"NO BET","confidence":"UNVALIDATED"})
+    eligible=sum(s["status"]=="EXPERIMENTAL_APPLIED" for g in games for s in g["qbAdjustments"].values())
+    changed=sum(g["experimentalPick"]!=g["originalPick"] for g in games)
     return {"title":"Model C-QB — Experimental Shadow Test","season":draft["season"],"week":draft["week"],
             "generatedAt":now.isoformat(),"status":"EXPERIMENTAL_SHADOW_ONLY",
             "method":"Pre-kickoff game-level AYA differential * 0.35, capped at +/-3 points per team; not calibrated.",
-            "eligibleAdjustments":sum(s["status"]=="EXPERIMENTAL_APPLIED" for g in games for s in g["qbAdjustments"].values()),
+            "variantOf":"C","isIndependentModel":False,
+            "independentRuleCount":0,
+            "independenceNote":"C-QB is a variant of Model C. It equals Model C when eligibleAdjustments is 0. Do not count it as a separate model.",
+            "eligibleAdjustments":eligible,
+            "picksDifferentFromModelC":changed,
             "warning":"No retrospective grading against information published after kickoff. Original Model C predictions remain unchanged.",
             "games":games}
 

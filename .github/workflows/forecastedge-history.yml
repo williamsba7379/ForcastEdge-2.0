@@ -1,47 +1,52 @@
 name: Build NFL historical results dataset
 on:
+  schedule:
+    - cron: '17 8 * * 0,2,3,5'
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: forecastedge-history
+  cancel-in-progress: false
 jobs:
   history:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - name: Collect completed NFL regular-season games
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Refresh completed NFL regular-season games
+        run: python3 scripts/nfl_history_refresh.py
+      - name: Rebuild team-strength walk-forward artifact
+        run: python3 scripts/nfl_team_strength.py
+      - name: Verify committed artifacts match refreshed data
         run: |
-          python3 - <<'PY'
-          import datetime,json,pathlib,urllib.request
-          seasons=range(2023,2027)
-          base="https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard"
-          results=[]
-          for season in seasons:
-            for week in range(1,19):
-                req=urllib.request.Request(f"{base}?dates={season}&seasontype=2&week={week}",headers={"User-Agent":"ForecastEdge/2.0"})
-                with urllib.request.urlopen(req,timeout=30) as response: board=json.load(response)
-                for event in board.get("events",[]):
-                    if event.get("status",{}).get("type",{}).get("completed") is not True: continue
-                    sides=event.get("competitions",[{}])[0].get("competitors",[])
-                    home=next((c for c in sides if c.get("homeAway")=="home"),None)
-                    away=next((c for c in sides if c.get("homeAway")=="away"),None)
-                    if not home or not away: continue
-                    try: hs,aws=int(home["score"]),int(away["score"])
-                    except (ValueError,KeyError,TypeError): continue
-                    results.append({"season":season,"id":event["id"],"week":week,"date":event["date"],"home":home["team"]["displayName"],"away":away["team"]["displayName"],"homeScore":hs,"awayScore":aws,"winner":home["team"]["displayName"] if hs>aws else away["team"]["displayName"] if aws>hs else "TIE"})
-          if not results: raise ValueError("No completed games found")
-          results.sort(key=lambda g:(g["date"],g["id"]))
-          output={"season":2026,"seasons":list(seasons),"updatedAt":datetime.datetime.now(datetime.timezone.utc).isoformat(),"source":"ESPN public NFL scoreboard final scores","games":results}
-          path=pathlib.Path("data/nfl-historical-results.json")
-          path.parent.mkdir(exist_ok=True)
-          path.write_text(json.dumps(output,indent=2)+"\n")
-          print(f"Saved {len(results)} completed games across weeks {sorted(set(g['week'] for g in results))}")
-          PY
-      - name: Commit dataset
+          python3 -m json.tool data/nfl-historical-results.json > /dev/null
+          python3 scripts/nfl_team_strength.py --check
+      - name: Commit dataset and derived baseline
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/nfl-historical-results.json
+          git add data/nfl-historical-results.json data/nfl-team-strength.json
           if ! git diff --cached --quiet; then
-            git commit -m "Update historical NFL final-score dataset"
+            git commit -m "Refresh NFL finals and team-strength baseline"
+            git pull --rebase
             git push
           fi
+  notify:
+    needs: history
+    if: always() && needs.history.result == 'failure'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Send failure alert
+        env:
+          FORECASTEDGE_ALERT_WEBHOOK: ${{ secrets.FORECASTEDGE_ALERT_WEBHOOK }}
+          ALERT_STATUS: history_refresh_failed
+          WORKFLOW: ${{ github.workflow }}
+          EVENT: ${{ github.event_name }}
+          SCHEDULE: ${{ github.event.schedule }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python3 scripts/forecastedge_notify.py

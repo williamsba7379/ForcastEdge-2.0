@@ -30,7 +30,12 @@ if ! grep -qx 'has_slate=true' "$GITHUB_OUTPUT"; then
     exit 0
 fi
 optional() {
-    "$@" || printf '%s\n' "$2" >> "$FORECASTEDGE_DEGRADATIONS"
+    "$@" || {
+        printf '%s\n' "$2" >> "$FORECASTEDGE_DEGRADATIONS"
+        case " $* " in
+            *" --output market.json "*) rm -f market.json ;;
+        esac
+    }
 }
 export FORECASTEDGE_DEGRADATIONS="$workdir/degradations.txt"
 rm -f data/model-c-injury-snapshot.json data/model-c-qb-depthcharts.json data/model-c-qb-performance.json data/model-c-qb-candidates.json

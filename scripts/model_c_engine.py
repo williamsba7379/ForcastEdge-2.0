@@ -251,8 +251,10 @@ def main(wednesday_review=False):
           (["No verified quarterback/injury adjustment; NOT an injury-aware pick"] if not used else []),
           "reason":"70% season + 30% last-three scoring differential, +1.5 home points; explicit verified adjustments only. Not calibrated."})
     if len(games)<10:raise RuntimeError("Too few scheduled games; refusing to publish.")
+    adjusted_games=sum(bool(g['verifiedAdjustments']) for g in games)
     out={"title":"Model C — Automated Review Draft","season":year,"week":week,"generatedAt":now.isoformat(),
          "status":"AUTOMATED_REVIEW_ONLY","reviewRequired":True,
+         "variantOf":"A when no verified adjustment applies","verifiedAdjustedGames":adjusted_games,
          "method":"Point-differential baseline plus optional documented quarterback/injury adjustments; no unverified automatic injury claims.",
          "disclaimer":"Not the frozen Week 7 analyst pilot; not official pool picks; not betting recommendations. No calibrated win probabilities.",
          "games":games}

@@ -9,6 +9,12 @@ from pathlib import Path
 
 MODELS = ("A", "B", "C", "C-QB")
 MISSING = "NOT AVAILABLE"
+MODEL_NOTES = {
+    "A": "Independent rule: 30% recent scoring differential",
+    "B": "Independent rule: season-only scoring differential",
+    "C": "Variant of A plus verified adjustments; equals A when no adjustment applies",
+    "C-QB": "Variant of C plus sourced experimental QB adjustment; equals C when no adjustment applies",
+}
 
 
 def build(card, research=None):
@@ -36,6 +42,7 @@ def build(card, research=None):
                 "marketSource": extra.get("marketSource"),
                 "marketProvider": extra.get("marketProvider"),
                 "marketCapturedAt": extra.get("marketCapturedAt"),
+                "marketQuoteTimeVerified": extra.get("marketQuoteTimeVerified", False),
                 "projectedAway": extra.get("projectedAway", MISSING),
                 "projectedHome": extra.get("projectedHome", MISSING),
                 "confidence": MISSING, "wagerStatus": "NO BET",
@@ -44,7 +51,10 @@ def build(card, research=None):
     return {"season": card.get("season"), "week": card.get("week"),
             "sourceStatus": card.get("status", "UNVERIFIED"),
             "sourceFrozenAt": card.get("frozenAt"), "status": "REVIEW_ONLY_INCOMPLETE",
-            "notice": "Not official. Winner-only model comparisons; market lines, spread and total picks, and calibrated confidence are not supplied.",
+            "notice": "Not official. Winner-only model comparisons; market lines, spread and total picks, and calibrated confidence are not supplied. C and C-QB are variants of the same baseline rule unless a sourced adjustment applies.",
+            "wagerPolicy": "NO_BET_NO_CALIBRATED_EDGE",
+            "qualifiedWagers": [],
+            "modelNotes": MODEL_NOTES,
             "marketLinesAvailable": (research or {}).get("marketLinesAvailable", 0),
             "games": games}
 
@@ -63,6 +73,8 @@ def render(report):
              '<p class="warning">REVIEW ONLY — INCOMPLETE — NOT OFFICIAL — NO BET</p>',
              '<p>'+e(report["notice"])+'</p>',
              '<p>Season '+e(report["season"])+' · Week '+e(report["week"])+' · Source: '+e(report["sourceStatus"])+'</p>',
+             '<p>Wager policy: '+e(report.get("wagerPolicy", "NO_BET_NO_CALIBRATED_EDGE"))+' · Qualified wagers: 0</p>',
+             '<p><small>'+' · '.join(e(m)+': '+e(note) for m, note in MODEL_NOTES.items())+'</small></p>',
              '<button onclick="window.print()">Print report</button>']
     for game in report["games"]:
         lines.extend(['<h2>'+e(game["away"])+' @ '+e(game["home"])+'</h2>',
@@ -73,7 +85,8 @@ def render(report):
             score = e(row["projectedAway"])+' – '+e(row["projectedHome"])
             total = e(row.get("marketTotal", MISSING)) + ' / ' + e(row["overUnder"])
             if row.get("marketSource"):
-                total += '<br><small>' + e(row.get("marketProvider") or row["marketSource"]) + ' · ' + e(row["marketCapturedAt"]) + '</small>'
+                verification = "provider time verified" if row.get("marketQuoteTimeVerified") else "local capture clock; quote time unverified"
+                total += '<br><small>' + e(row.get("marketProvider") or row["marketSource"]) + ' · ' + e(row["marketCapturedAt"]) + ' (' + verification + ')</small>'
             lines.append('<tr><td>'+e(model)+'</td><td>'+e(row["winner"])+'</td><td>'+e(row["spread"])+'</td><td>'+total+'</td><td>'+score+'</td><td>'+e(row["confidence"])+'</td><td>NO BET · '+e(row["projectionStatus"])+'</td></tr>')
         lines.append('</tbody></table>')
     lines.append('</html>')
