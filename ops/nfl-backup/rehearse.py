@@ -8,8 +8,8 @@ sys.path.insert(0, str(root/"tests"))
 from test_nfl_recovery_3 import rehearsal, NOW, DAY, pub, watch, stamp
 def timer(name,base):
     calendar=next(l.split("=",1)[1] for l in Path('ops/nfl-backup/forecastedge-nfl-'+name+'.timer').read_text().splitlines() if l.startswith('OnCalendar='))
-    o=subprocess.check_output(['systemd-analyze','calendar',calendar,'--base-time='+base],text=True)
-    return dt.datetime.strptime(o.split('(in UTC): ')[1].splitlines()[0],'%a %Y-%m-%d %H:%M:%S UTC').replace(tzinfo=dt.timezone.utc)
+    o=subprocess.check_output(['systemd-analyze','calendar',calendar,'--base-time='+base],text=True,env=dict(os.environ,TZ='UTC',LC_ALL='C'))
+    return dt.datetime.strptime(o.split('Next elapse: ')[1].splitlines()[0],'%a %Y-%m-%d %H:%M:%S UTC').replace(tzinfo=dt.timezone.utc)
 with tempfile.TemporaryDirectory() as tmp:
     folder=Path(tmp)
     os.environ.update(FORECASTEDGE_PREPARE='1',FORECASTEDGE_PUBLICATION_TOKEN='simulation')

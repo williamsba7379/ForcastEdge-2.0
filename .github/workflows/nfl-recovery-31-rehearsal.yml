@@ -22,5 +22,11 @@ jobs:
       - name: Test the dashboard at 375 and 430 CSS pixels with local fixtures
         run: |
           python3 -m venv "$RUNNER_TEMP/phone"
-          "$RUNNER_TEMP/phone/bin/pip" install playwright==1.55.0
+          "$RUNNER_TEMP/phone/bin/pip" install playwright==1.55.0 PyYAML==6.0.2
           "$RUNNER_TEMP/phone/bin/python" ops/nfl-backup/check_phone.py
+      - name: Run discovery and standalone contracts
+        if: always()
+        run: |
+          source "$RUNNER_TEMP/phone/bin/activate"
+          python -m unittest discover -s tests -v
+          for test in tests/*.py; do timeout 90 python "$test"; done
