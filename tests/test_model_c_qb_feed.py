@@ -3,10 +3,12 @@
 import importlib.util
 import json
 import pathlib
+import sys
 import tempfile
 from unittest.mock import patch
 
 ROOT=pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
 spec=importlib.util.spec_from_file_location("qbfeed",ROOT/"scripts/model_c_qb_stats.py")
 mod=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(mod)

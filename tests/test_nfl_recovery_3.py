@@ -163,7 +163,7 @@ class Recovery(unittest.TestCase):
 
     def test_no_slate_and_missing_preparation(self):
         with patch.object(watch,"request",return_value=dict(day=DAY,status="NO_ARCHIVE")),patch.object(
-                watch,"confirm_empty_slate",side_effect=[False,True]):
+                watch,"upcoming_schedule",side_effect=[{"weeks":[{"games":[{"date":"2026-12-18T01:15Z"}]}]},None]):
             watch.watch(self.times[0],self.out)
             self.assertTrue((self.out/f"nfl-{DAY}-PREPARATION_MISSING.json").exists())
             watch.watch(self.times[30],self.root/"empty")

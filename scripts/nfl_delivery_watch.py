@@ -3,6 +3,7 @@ import datetime as dt
 import fcntl
 import json
 import os
+import signal
 from pathlib import Path
 import sys
 from urllib.request import Request, build_opener
@@ -10,7 +11,8 @@ from urllib.parse import urlsplit
 
 from nfl_backup_publication import NoRedirect, digest, request, utcnow
 from nfl_recovery_store import save, canonical, unpack
-from nfl_wednesday_delivery import ET, slot_times, stamp, confirm_empty_slate
+from nfl_wednesday_delivery import ET, slot_times, stamp
+from nfl_review_current_schedule import upcoming_schedule
 
 
 def send(url, event):
@@ -49,13 +51,37 @@ def event(root, day, code, **detail):
     print(json.dumps(message), flush=True)
 
 
+class WatchdogTimeout(RuntimeError):
+    pass
+
+
+def check_slate(opening):
+    # Bound the complete board scan so an upstream outage cannot occupy the
+    # watchdog through its next timer slot. This runs in the service main thread.
+    def expired(*_):
+        raise WatchdogTimeout("Schedule check timed out")
+    prior = signal.signal(signal.SIGALRM, expired)
+    try:
+        signal.alarm(25)
+        return upcoming_schedule(opening)
+    finally:
+        signal.alarm(0)
+        signal.signal(signal.SIGALRM, prior)
+
+
 def watch(now, root):
     local = now.astimezone(ET)
     day = local.date().isoformat()
     if local.weekday() != 2 or not dt.time(10) <= local.time() <= dt.time(11, 59, 59):
         return
     times = slot_times(local)
-    result = request("/receipt/" + day)
+    try:
+        result = request("/receipt/" + day)
+    except Exception:
+        if local >= times[30]:
+            event(root, day, "DEADLINE_UNVERIFIED")
+        event(root, day, "PUBLICATION_SERVICE_UNAVAILABLE")
+        raise
     if result["day"] != day:
         raise ValueError("Stale receipt")
     if result["status"] == "VERIFIED":
@@ -70,9 +96,26 @@ def watch(now, root):
         raise ValueError("Invalid receipt")
     deadline = min(times[30], stamp(result["kickoff"])) if "kickoff" in result else times[30]
     if result["status"] == "NO_ARCHIVE" and local >= times[0] - dt.timedelta(minutes=15):
-        if (root / (day + ".empty")).exists() or confirm_empty_slate(times[10]):
-            save(root / (day + ".empty"), {"day":day})
+        # A complete slate already observed remains expected even if ESPN goes down.
+        expected = root / (day + ".expected")
+        if expected.exists():
+            deadline = min(deadline, stamp(json.loads(expected.read_bytes())["kickoff"]))
+        elif (root / (day + ".empty")).exists():
             return
+        else:
+            try:
+                schedule = check_slate(times[10])
+            except Exception:
+                if local >= times[30]:
+                    event(root, day, "DEADLINE_UNVERIFIED")
+                event(root, day, "SCHEDULE_UNAVAILABLE")
+                raise
+            if schedule is None:
+                save(root / (day + ".empty"), {"day":day})
+                return
+            kickoff = min(stamp(g["date"]) for g in schedule["weeks"][0]["games"])
+            deadline = min(deadline, kickoff)
+            save(expected, {"kickoff":kickoff.isoformat()})
         event(root, day, "PREPARATION_MISSING")
     if local >= deadline:
         event(root, day, "DEADLINE_MISSED")

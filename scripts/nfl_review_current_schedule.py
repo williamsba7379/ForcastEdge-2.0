@@ -5,7 +5,8 @@ import datetime as dt
 import json
 from pathlib import Path
 from urllib.parse import urlencode
-from urllib.request import Request, urlopen
+from urllib.request import Request
+from nfl_feed_transport import fetch_json
 
 URL = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard"
 WEEKS = range(1, 19)
@@ -15,8 +16,7 @@ NFL_TEAM_COUNT = 32
 def fetch_board(season, week):
     query = urlencode({"dates": season, "seasontype": 2, "week": week})
     request = Request(f"{URL}?{query}", headers={"User-Agent": "ForecastEdge-Review"})
-    with urlopen(request, timeout=20) as response:
-        return json.load(response)
+    return fetch_json(request, timeout=10)
 
 
 def upcoming_schedule(now, fetch=fetch_board):
@@ -24,6 +24,7 @@ def upcoming_schedule(now, fetch=fetch_board):
     weeks = []
     byes = {}
     completed = {}
+    unfinished = []
     seen = set()
     for week in WEEKS:
         board = fetch(season, week)
@@ -55,10 +56,15 @@ def upcoming_schedule(now, fetch=fetch_board):
                 raise ValueError(f"Duplicate scheduled or bye team in {season} week {week}")
             scheduled_teams.update(teams.values())
             games.append((kickoff, {"id": game_id, "date": date, **teams}))
-            if event["status"]["type"]["completed"] is True:
-                completed[game_id] = {
-                    c["homeAway"]: int(c["score"]) for c in competition["competitors"]
-                }
+            if event["status"]["type"]["completed"] is not True:
+                if kickoff <= now:
+                    unfinished.append(game_id)
+                continue
+            if kickoff > now:
+                raise ValueError("Future game marked final " + game_id)
+            completed[game_id] = {
+                c["homeAway"]: int(c["score"]) for c in competition["competitors"]
+            }
         games.sort(key=lambda entry: entry[0])
         weeks.append((games[0][0], games[-1][0], week, games))
 
@@ -71,6 +77,8 @@ def upcoming_schedule(now, fetch=fetch_board):
         raise ValueError(f"Week {week} has already started")
     if first > now + dt.timedelta(days=7):
         return None
+    if unfinished:
+        raise ValueError("Earlier games still lack finals: " + ", ".join(unfinished))
     return {"season": season, "source": URL, "byes": byes[week], "completedScores": completed,
             "weeks": [{"week": week, "games": [game for _, game in games]}]}
 

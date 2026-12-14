@@ -101,3 +101,22 @@ Keep production disabled until the delivery receipt and actual recipient
 acknowledgment have been checked. Roll back by stopping the new timers and
 service together, preserving volumes and reconciling any published day before
 restoring an older workflow. Never issue a second receipt for the same day.
+
+### Week 15 repeatable rehearsal
+
+From the repository root on Linux with systemd-analyze installed, run
+`python3 ops/nfl-backup/rehearse.py`. The harness binds an ephemeral loopback
+port and uses only temporary state. It checks the actual primary, backup and
+verification CLI paths at times calculated from the unit files. The rehearsal
+uses the December 14 schedule fixture and the repository history by default.
+Set NFL_REHEARSAL_HISTORY to an absolute path to archived inputs/history.json
+for an alternate test. This is a transport rehearsal with incomplete historical
+inputs. It cannot authorize a live card.
+
+Each preparation job uses its own temporary directory for completed-game
+summary reuse. No schedule, injury or market feed is cached across jobs.
+A prior game still missing its final blocks the upcoming slate. The watchdog
+retains the expected first kickoff after a successful lookup and limits each
+subsequent missing-slate lookup to 25 seconds. If receipt verification or the
+schedule service is unreachable at 11:30, look for DEADLINE_UNVERIFIED in
+the webhook queue. Check the authenticated receipt before manual intervention.

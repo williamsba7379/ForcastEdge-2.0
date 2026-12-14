@@ -91,6 +91,7 @@ jobs:
         if: steps.schedule.outputs.has_slate == 'true'
         run: |
           rm -f data/model-c-injury-snapshot.json data/model-c-qb-depthcharts.json data/model-c-qb-performance.json data/model-c-qb-candidates.json
+          echo "FORECASTEDGE_RUN_SUMMARIES=$(mktemp -d "$RUNNER_TEMP/nfl-summaries.XXXXXX")" >> "$GITHUB_ENV"
           echo "FORECASTEDGE_DEGRADATIONS=$RUNNER_TEMP/nfl-input-warnings" >> "$GITHUB_ENV"
       - name: Retrieve injury-report snapshot (best effort)
         if: steps.schedule.outputs.has_slate == 'true'

@@ -6,14 +6,14 @@ import datetime as dt
 import json
 import pathlib
 import urllib.request
+from nfl_feed_transport import fetch_detail
 
 DATA=pathlib.Path(__file__).resolve().parents[1]/"data"
 BASE="https://site.api.espn.com/apis/site/v2/sports/football/nfl"
 
 def fetch(url):
     req=urllib.request.Request(url,headers={"User-Agent":"ForecastEdge/2.0"})
-    with urllib.request.urlopen(req,timeout=25) as response:
-        return json.load(response)
+    return fetch_detail(req, timeout=15)
 
 def main():
     schedule=json.loads((DATA/"nfl-schedule.json").read_text())

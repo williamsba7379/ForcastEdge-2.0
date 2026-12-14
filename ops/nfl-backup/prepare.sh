@@ -21,6 +21,7 @@ trap 'rm -rf -- "$workdir"' EXIT
 git archive "$revision" | tar -xf - -C "$workdir"
 cd "$workdir"
 export FORECASTEDGE_PREPARE=1
+export FORECASTEDGE_RUN_SUMMARIES="$workdir/summary-cache"
 export GITHUB_OUTPUT="$workdir/schedule-output"
 export GITHUB_STEP_SUMMARY="$workdir/schedule-summary"
 python3 scripts/nfl_review_current_schedule.py --output data/nfl-schedule.json \
