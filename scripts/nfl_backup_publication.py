@@ -1,7 +1,7 @@
 """Canonical Wednesday review publication shared by Actions and an external host."""
 import argparse
 import base64
-from nfl_recovery_store import journal, restore, check_live
+from nfl_recovery_store import journal, restore, check_live, save
 from contextlib import closing
 import datetime as dt
 import hashlib
@@ -14,7 +14,7 @@ from pathlib import Path
 import sqlite3
 import tarfile
 from urllib.error import HTTPError
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from nfl_wednesday_delivery import ET, confirm_empty_slate, slot_times, stamp, validate_archive
@@ -48,6 +48,19 @@ class Publication:
                 CREATE TABLE IF NOT EXISTS receipts (
                     day TEXT PRIMARY KEY REFERENCES archives(day),
                     source TEXT NOT NULL, published_at TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS emergency_archives (
+                    day TEXT PRIMARY KEY, blob BLOB NOT NULL, sha256 TEXT NOT NULL,
+                    sealed_at TEXT NOT NULL, kickoff TEXT NOT NULL, timing TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS emergency_receipts (
+                    day TEXT PRIMARY KEY REFERENCES emergency_archives(day),
+                    source TEXT NOT NULL, published_at TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS delivery_views (
+                    day TEXT NOT NULL, kind TEXT NOT NULL,
+                    first_viewed_at TEXT NOT NULL, confirmed_at TEXT,
+                    PRIMARY KEY (day, kind)
                 );
             """)
 
@@ -112,6 +125,111 @@ class Publication:
         return {"status": "PUBLISHED", "day": day, "source": source, "sha256": checksum,
                 "published_at": now.isoformat(), "download": f"/archive/{day}"}
 
+    def store_emergency(self, blob):
+        now = self.clock()
+        local = now.astimezone(ET)
+        day = local.date().isoformat()
+        if local.weekday() != 2 or local.time() < dt.time(10):
+            raise ValueError("Emergency delivery is only available on Wednesday from 10:00 AM Eastern")
+        info = _emergency_archive_info(blob, day, now)
+        checksum = digest(blob)
+        with closing(self.connect()) as db, db:
+            db.execute("BEGIN IMMEDIATE")
+            existing = db.execute("SELECT sha256 FROM emergency_archives WHERE day = ?", (day,)).fetchone()
+            if existing:
+                if existing[0] != checksum:
+                    raise ValueError("Conflicting emergency archive for " + day)
+                return {"status": "ALREADY_STORED", "day": day, "sha256": checksum, "timing": info["deliveryTiming"]}
+            if self.mirror:
+                save(Path(self.mirror) / f"{day}.emergency.json", {
+                    "day": day, "sha256": checksum, "sealed_at": now.isoformat(),
+                    "kickoff": info["kickoff"], "timing": info["deliveryTiming"],
+                    "blob": base64.b64encode(blob).decode()})
+            db.execute("INSERT INTO emergency_archives VALUES (?, ?, ?, ?, ?, ?)",
+                       (day, blob, checksum, now.isoformat(), info["kickoff"], info["deliveryTiming"]))
+        return {"status": "EMERGENCY_SEALED", "day": day, "sha256": checksum, "timing": info["deliveryTiming"]}
+
+    def publish_emergency(self, source="emergency"):
+        now = self.clock()
+        day = now.astimezone(ET).date().isoformat()
+        with closing(self.connect()) as db, db:
+            db.execute("BEGIN IMMEDIATE")
+            row = db.execute("SELECT sha256, kickoff, timing FROM emergency_archives WHERE day = ?", (day,)).fetchone()
+            if not row:
+                return {"status": "NO_ARCHIVE", "day": day}
+            checksum, kickoff, timing = row
+            if digest(db.execute("SELECT blob FROM emergency_archives WHERE day = ?", (day,)).fetchone()[0]) != checksum:
+                raise ValueError("Sealed emergency archive digest mismatch")
+            existing = db.execute("SELECT source FROM emergency_receipts WHERE day = ?", (day,)).fetchone()
+            if existing:
+                return {"status": "ALREADY_PUBLISHED", "day": day, "sha256": checksum, "timing": timing,
+                        "source": existing[0]}
+            if now >= stamp(kickoff):
+                return {"status": "DEADLINE_MISSED", "day": day, "kickoff": kickoff}
+            db.execute("INSERT INTO emergency_receipts VALUES (?, ?, ?)", (day, source, now.isoformat()))
+        return {"status": "PUBLISHED", "day": day, "source": source, "sha256": checksum,
+                "published_at": now.isoformat(), "timing": timing, "download": f"/emergency/archive/{day}",
+                "report": f"/emergency/report/{day}"}
+
+    def read_emergency(self, day, download=False):
+        with closing(self.connect()) as db, db:
+            db.execute("BEGIN IMMEDIATE")
+            row = db.execute("""SELECT a.blob, a.sha256, a.sealed_at, a.kickoff, a.timing,
+                r.source, r.published_at FROM emergency_archives a
+                LEFT JOIN emergency_receipts r USING (day) WHERE a.day = ?""", (day,)).fetchone()
+        if not row:
+            return {"status": "NO_ARCHIVE", "day": day}
+        blob, checksum, sealed_at, kickoff, timing, source, published_at = row
+        if digest(blob) != checksum:
+            raise ValueError("Emergency archive digest mismatch")
+        if published_at is None:
+            return blob if download else {"status": "EMERGENCY_SEALED", "day": day, "kickoff": kickoff,
+                                          "sha256": checksum, "timing": timing}
+        return blob if download else {"status": "VERIFIED", "day": day, "source": source, "sha256": checksum,
+                                      "sealed_at": sealed_at, "published_at": published_at, "timing": timing,
+                                      "kickoff": kickoff, "download": f"/emergency/archive/{day}"}
+
+    def get_delivery(self, day, kind):
+        if kind == "normal":
+            info = self.read(day, False)
+            if not isinstance(info, dict) or info.get("status") != "VERIFIED":
+                raise ValueError("Normal delivery is not verified")
+            return self.read(day, True), info
+        if kind == "emergency":
+            info = self.read_emergency(day, False)
+            if not isinstance(info, dict) or info.get("status") != "VERIFIED":
+                raise ValueError("Emergency delivery is not verified")
+            return self.read_emergency(day, True), info
+        raise ValueError("Unknown delivery kind")
+
+    def record_delivery_view(self, day, kind, now, confirmed=False):
+        self.get_delivery(day, kind)
+        at = now.isoformat()
+        with closing(self.connect()) as db, db:
+            db.execute("BEGIN IMMEDIATE")
+            db.execute("""INSERT INTO delivery_views(day, kind, first_viewed_at)
+                VALUES (?, ?, ?) ON CONFLICT(day, kind) DO NOTHING""", (day, kind, at))
+            if confirmed:
+                db.execute("""UPDATE delivery_views SET confirmed_at = COALESCE(confirmed_at, ?)
+                    WHERE day = ? AND kind = ?""", (at, day, kind))
+            row = db.execute("SELECT first_viewed_at, confirmed_at FROM delivery_views WHERE day=? AND kind=?",
+                             (day, kind)).fetchone()
+        return {"day": day, "kind": kind, "firstViewedAt": row[0], "confirmedAt": row[1],
+                "userConfirmed": row[1] is not None}
+
+    def delivery_receipt(self, day):
+        for kind in ("normal", "emergency"):
+            try:
+                _, info = self.get_delivery(day, kind)
+            except (ValueError, KeyError, TypeError):
+                continue
+            with closing(self.connect()) as db:
+                row = db.execute("SELECT first_viewed_at, confirmed_at FROM delivery_views WHERE day=? AND kind=?",
+                                 (day, kind)).fetchone()
+            return {**info, "kind": kind, "firstViewedAt": row[0] if row else None,
+                    "confirmedAt": row[1] if row else None, "userConfirmed": bool(row and row[1])}
+        return {"status": "NOT_DELIVERED", "day": day, "userConfirmed": False}
+
     def read(self, day, download=False):
         cutoff = dt.datetime.combine(dt.date.fromisoformat(day), dt.time(11), ET)
         times = slot_times(cutoff)
@@ -142,6 +260,37 @@ class Publication:
         }
 
 
+def delivery_signature(secret, day, kind, exp):
+    return hmac.new(secret.encode(), f"{day}|{kind}|{exp}".encode(), hashlib.sha256).hexdigest()
+
+
+def delivery_links(day, kind, base, secret, now, ttl_hours=168):
+    if kind not in ("normal", "emergency") or not secret:
+        raise ValueError("Delivery link needs a kind and secret")
+    exp = int(now.timestamp()) + int(ttl_hours * 3600)
+    sig = delivery_signature(secret, day, kind, exp)
+    root = base.rstrip("/") + f"/deliver/{day}"
+    query = f"?kind={kind}&exp={exp}&sig={sig}"
+    return {"reportUrl": root + query, "archiveUrl": root + "/archive" + query,
+            "confirmUrl": root + "/confirm" + query,
+            "expiresAt": dt.datetime.fromtimestamp(exp, dt.timezone.utc).isoformat()}
+
+
+def verify_delivery_signature(secret, day, kind, exp, sig, now):
+    try:
+        expiry = int(exp)
+    except (TypeError, ValueError):
+        return False
+    if not secret or expiry <= int(now.timestamp()):
+        return False
+    return hmac.compare_digest(delivery_signature(secret, day, kind, expiry), str(sig))
+
+
+def _emergency_archive_info(blob, day, now):
+    from nfl_emergency_delivery import validate_emergency_archive
+    return validate_emergency_archive(blob, day, now)
+
+
 def handler(store, token, read_token=None):
     class Handler(BaseHTTPRequestHandler):
         def reply(self, code, result, printable=False):
@@ -170,10 +319,73 @@ def handler(store, token, read_token=None):
             self.reply(401, {"status": "UNAUTHORIZED"})
             return False
 
+        def signed(self, day, kind, query):
+            secret = os.environ.get("FORECASTEDGE_DELIVERY_SECRET") or token
+            return verify_delivery_signature(secret, day, kind, query.get("exp", [""])[0],
+                                             query.get("sig", [""])[0], store.clock())
+
+        def report_from(self, blob, day, kind, query, expired=False):
+            with tarfile.open(fileobj=io.BytesIO(blob), mode="r:gz") as archive:
+                html = archive.extractfile("report.html").read()
+            secret = os.environ.get("FORECASTEDGE_DELIVERY_SECRET") or token
+            q = "kind={}&exp={}&sig={}".format(kind, query.get("exp", [""])[0], query.get("sig", [""])[0])
+            banner = (b"" if not expired else
+                      b'<p class="warning">This signed delivery link has expired; use the authenticated report endpoint.</p>')
+            form = (b'<hr><form method="post" action="/deliver/' + day.encode() + b'/confirm?' + q.encode()
+                    + b'"><button type="submit">Confirm receipt of these 64 predictions</button></form>')
+            return html.replace(b"</body>", banner + form + b"</body>") if b"</body>" in html else html + banner + form
+
         def do_GET(self):
+            parsed = urlsplit(self.path)
+            parts = [part for part in parsed.path.split("/") if part]
+            query = parse_qs(parsed.query)
+            if parts and parts[0] == "deliver":
+                if len(parts) not in (2, 3):
+                    self.reply(404, {"status": "NOT_FOUND"})
+                    return
+                day = parts[1]
+                kind = query.get("kind", ["normal"])[0]
+                if kind not in ("normal", "emergency") or not self.signed(day, kind, query):
+                    self.reply(403, {"status": "FORBIDDEN"})
+                    return
+                try:
+                    blob, meta = store.get_delivery(day, kind)
+                    if len(parts) == 3 and parts[2] == "archive":
+                        self.reply(200, blob)
+                        return
+                    if len(parts) == 3:
+                        self.reply(404, {"status": "NOT_FOUND"})
+                        return
+                    store.record_delivery_view(day, kind, store.clock())
+                    self.reply(200, self.report_from(blob, day, kind, query), printable=True)
+                except (ValueError, KeyError, TypeError, OSError, tarfile.TarError, sqlite3.Error):
+                    self.reply(409, {"status": "UNVERIFIED"})
+                return
             if not self.authorized(read=True):
                 return
-            resource, _, day = self.path.lstrip("/").partition("/")
+            if parsed.path.startswith("/emergency/"):
+                resource, _, day = parsed.path[len("/emergency/"):].partition("/")
+                if resource not in ("archive", "report"):
+                    self.reply(404, {"status": "NOT_FOUND"})
+                    return
+                try:
+                    result = store.read_emergency(day, download=resource != "receipt")
+                    if resource == "report" and isinstance(result, bytes):
+                        with tarfile.open(fileobj=io.BytesIO(result), mode="r:gz") as archive:
+                            self.reply(200, archive.extractfile("report.html").read(), printable=True)
+                        return
+                except (ValueError, KeyError, TypeError, OSError, tarfile.TarError, sqlite3.Error):
+                    self.reply(409, {"status": "UNVERIFIED"})
+                    return
+                self.reply(404 if isinstance(result, dict) else 200, result)
+                return
+            resource, _, day = parsed.path.lstrip("/").partition("/")
+            if resource == "delivery-receipt":
+                try:
+                    self.reply(200, store.delivery_receipt(day))
+                except (ValueError, KeyError, TypeError, sqlite3.Error):
+                    self.reply(409, {"status": "UNVERIFIED"})
+                return
             if resource not in ("receipt", "archive", "report"):
                 self.reply(404, {"status": "NOT_FOUND"})
                 return
@@ -189,17 +401,41 @@ def handler(store, token, read_token=None):
             self.reply(404 if resource != "receipt" and isinstance(result, dict) else 200, result)
 
         def do_POST(self):
+            parsed = urlsplit(self.path)
+            parts = [part for part in parsed.path.split("/") if part]
+            query = parse_qs(parsed.query)
+            if len(parts) == 3 and parts[0] == "deliver" and parts[2] == "confirm":
+                day = parts[1]
+                kind = query.get("kind", ["normal"])[0]
+                if kind not in ("normal", "emergency") or not self.signed(day, kind, query):
+                    self.reply(403, {"status": "FORBIDDEN"})
+                    return
+                try:
+                    result = store.record_delivery_view(day, kind, store.clock(), confirmed=True)
+                except (ValueError, KeyError, TypeError, sqlite3.Error):
+                    self.reply(409, {"status": "UNVERIFIED"})
+                    return
+                self.reply(200, result)
+                return
             if not self.authorized():
                 return
             try:
-                if self.path == "/seal":
+                if parsed.path == "/seal":
                     length = int(self.headers.get("Content-Length", "0"))
                     if not 0 < length <= MAX_ARCHIVE:
                         raise ValueError("Invalid archive length")
                     self.connection.settimeout(10)
                     result = store.seal(self.rfile.read(length))
-                elif self.path in ("/primary", "/backup"):
-                    result = store.publish(self.path[1:])
+                elif parsed.path == "/emergency/seal":
+                    length = int(self.headers.get("Content-Length", "0"))
+                    if not 0 < length <= MAX_ARCHIVE:
+                        raise ValueError("Invalid archive length")
+                    self.connection.settimeout(10)
+                    result = store.store_emergency(self.rfile.read(length))
+                elif parsed.path == "/emergency/publish":
+                    result = store.publish_emergency("emergency")
+                elif parsed.path in ("/primary", "/backup"):
+                    result = store.publish(parsed.path[1:])
                 else:
                     self.reply(404, {"status": "NOT_FOUND"})
                     return
@@ -231,7 +467,7 @@ def request(route, data=None):
     })
     try:
         with build_opener(NoRedirect()).open(query, timeout=15) as response:
-            if route.startswith("/archive/"):
+            if route.startswith("/archive/") or route.startswith("/emergency/archive/"):
                 return response.read(MAX_ARCHIVE + 1)
             return json.load(response)
     except HTTPError as error:

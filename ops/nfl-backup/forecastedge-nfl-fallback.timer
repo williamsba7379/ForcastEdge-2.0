@@ -1,0 +1,10 @@
+[Unit]
+Description=Run ForecastEdge NFL independent fallback if Wednesday delivery is missing
+
+[Timer]
+OnCalendar=Wed *-*-* 10:20..11:25/5:00 America/New_York
+Persistent=true
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target

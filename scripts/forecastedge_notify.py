@@ -1,18 +1,40 @@
 #!/usr/bin/env python3
 """Send a bounded failure alert to an operator HTTPS webhook. No credentials in code."""
 import datetime as dt
+import hashlib
 import json
 import os
 import sys
 import time
 import urllib.request
 from urllib.parse import urlsplit
+from zoneinfo import ZoneInfo
+
+ET = ZoneInfo("America/New_York")
 
 
 def validate_webhook(url):
     parts = urlsplit(url)
     if parts.scheme != "https" or not parts.hostname:
         raise ValueError("FORECASTEDGE_ALERT_WEBHOOK must be an https URL")
+
+
+def event_identity(env=None):
+    """Return a stable key for one failure class on one Eastern service day.
+
+    Repeated scheduled failure runs on the same day share one event id, so the
+    receiver can deduplicate them. A manual dispatch or explicit run stays
+    unique by its run URL.
+    """
+    env = os.environ if env is None else env
+    now = dt.datetime.now(dt.timezone.utc)
+    if env.get("EVENT") == "workflow_dispatch" and env.get("RUN_URL"):
+        return env["RUN_URL"]
+    day = now.astimezone(ET).date().isoformat()
+    key = "|".join([env.get("WORKFLOW", "unknown-workflow"),
+                    env.get("ALERT_STATUS", "failed"),
+                    env.get("SCHEDULE", ""), day])
+    return "fe-" + hashlib.sha256(key.encode()).hexdigest()[:24]
 
 
 def build_payload(env=None):
@@ -25,6 +47,7 @@ def build_payload(env=None):
         message += " " + run_url
     return {
         "event": "forecastedge.failure",
+        "eventId": event_identity(env),
         "workflow": workflow,
         "status": status,
         "runUrl": run_url,
@@ -46,7 +69,7 @@ def send(url, payload, attempts=3, timeout=10, opener=urllib.request.urlopen, sl
             headers={
                 "Content-Type": "application/json",
                 "User-Agent": "ForecastEdge-notify",
-                "Idempotency-Key": payload.get("runUrl") or payload.get("generatedAt", ""),
+                "Idempotency-Key": payload.get("eventId") or payload.get("runUrl") or payload.get("generatedAt", ""),
             },
         )
         try:
@@ -66,11 +89,11 @@ def main():
     url = os.environ.get("FORECASTEDGE_ALERT_WEBHOOK", "").strip()
     payload = build_payload()
     if not url:
-        print("ALERT_NOT_CONFIGURED: set repository secret FORECASTEDGE_ALERT_WEBHOOK to enable automatic failure notifications")
+        print("::error::ALERT_NOT_CONFIGURED: set repository secret FORECASTEDGE_ALERT_WEBHOOK to enable automatic failure notifications")
         print(json.dumps(payload, sort_keys=True))
-        return 0
+        return 1
     send(url, payload)
-    print("ALERT_SENT", payload["status"])
+    print("ALERT_SENT", payload["status"], payload["eventId"])
     return 0
 
 
@@ -78,5 +101,5 @@ if __name__ == "__main__":
     try:
         sys.exit(main())
     except Exception as exc:
-        print(f"::warning::Alert delivery failed: {exc}")
+        print(f"::error::Alert delivery failed: {exc}")
         sys.exit(1)

@@ -411,14 +411,14 @@ class ArchiveAndAlertTests(unittest.TestCase):
         self.assertEqual(calls[0], calls[1])
         self.assertEqual(calls[0]["event"], "forecastedge.failure")
         with patch.dict(os.environ, {}, clear=True):
-            self.assertEqual(notify.main(), 0)
+            self.assertEqual(notify.main(), 1)
 
     def test_primary_timer_and_unit_files_present(self):
         files = sorted(p.name for p in (ROOT / "ops/nfl-backup").iterdir())
         self.assertIn("forecastedge-nfl-publication.service", files)
         self.assertIn("forecastedge-nfl-grade.timer", files)
-        self.assertEqual(sum(name.endswith(".timer") for name in files), 7)
-        self.assertEqual(sum(name.endswith(".service") for name in files), 8)
+        self.assertEqual(sum(name.endswith(".timer") for name in files), 8)
+        self.assertEqual(sum(name.endswith(".service") for name in files), 9)
 
 
 class DashboardAndDocsTests(unittest.TestCase):

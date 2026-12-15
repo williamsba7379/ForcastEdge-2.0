@@ -40,7 +40,7 @@ def validate_projections(projections, card, draft, shadow, history, now):
                 raise ValueError("Invalid projected score")
 
 
-def prepare(schedule, draft, shadow, history, now, projections=None, market=None):
+def prepare(schedule, draft, shadow, history, now, projections=None, market=None, delivery_mode="normal"):
     if market is not None and projections is None:
         raise ValueError("Market comparison requires validated projections")
     selected = choose_wednesday_review_week(schedule, now)
@@ -91,6 +91,18 @@ def prepare(schedule, draft, shadow, history, now, projections=None, market=None
                             "Not a frozen card or verified on-time delivery. " + report["notice"])
     report["status"] = "REVIEW_ONLY_INCOMPLETE"
     report["deliveryVerification"] = "DELIVERY_UNVERIFIED"
+    if delivery_mode == "emergency":
+        report["deliveryMode"] = "EMERGENCY_DELIVERY"
+        report["emergencyDelivery"] = True
+        report["onTime"] = now < cutoff
+        if now >= cutoff:
+            report["notice"] = ("EMERGENCY DELIVERY AFTER THE 11 AM EASTERN CUTOFF - NOT AN ON-TIME FROZEN CARD. "
+                                "All four models, NO BET policy and original inputs are preserved. " + report["notice"])
+        else:
+            report["notice"] = ("EMERGENCY PREPARATION BEFORE THE 11 AM EASTERN CUTOFF. "
+                                "All four models, NO BET policy and original inputs are preserved. " + report["notice"])
+    elif delivery_mode != "normal":
+        raise ValueError("Unknown delivery mode")
     return report
 
 def verified_actions_run(now):
@@ -142,6 +154,7 @@ def main():
     p.add_argument("--external-revision")
     p.add_argument("--archive", type=Path)
     p.add_argument("--verify-complete", type=Path)
+    p.add_argument("--delivery-mode", choices=("normal", "emergency"), default="normal")
     args = p.parse_args()
     if args.verify_complete is not None:
         target = args.verify_complete
@@ -185,7 +198,7 @@ def main():
         if any(stamp(quote["capturedAt"]) < started_at for quote in market["games"]):
             raise ValueError("Market capture precedes this run")
     report = prepare(parsed["schedule"], parsed["draft"], parsed["shadow"], parsed["history"], now,
-                     parsed["projections"], market)
+                     parsed["projections"], market, delivery_mode=args.delivery_mode)
     report_bytes = (json.dumps(report, indent=2) + "\n").encode()
     html_bytes = render(report).encode()
     members = {"inputs/" + name + ".json": data for name, data in sources.items()}
@@ -194,8 +207,10 @@ def main():
         market_comparison = compare(copy.deepcopy(parsed["projections"]), market)
         members["market-comparison.json"] = (json.dumps(market_comparison, indent=2) + "\n").encode()
     degraded = Path(os.environ.get("FORECASTEDGE_DEGRADATIONS", "degradations.txt"))
+    emergency = args.delivery_mode == "emergency"
     manifest = {"degradations": degraded.read_text().splitlines() if degraded.is_file() else [],
-                "status": "REVIEW_ONLY_UNPUBLISHED",
+                "status": "EMERGENCY_DELIVERY" if emergency else "REVIEW_ONLY_UNPUBLISHED",
+                "deliveryMode": "EMERGENCY_DELIVERY" if emergency else "NORMAL",
                 "deliveryVerification": "DELIVERY_UNVERIFIED",
                 "historicalEligibilityVerified": False,
                 "artifactIntegrityIndependentlyVerified": False,
@@ -250,7 +265,10 @@ def main():
             os.fsync(dirfd)
         finally:
             os.close(dirfd)
-        print("REVIEW_ONLY_UNPUBLISHED DELIVERY_UNVERIFIED archive_sha256=" + digest)
+        if emergency:
+            print("EMERGENCY_DELIVERY archive_sha256=" + digest + " deliveryTiming=" + report["deliveryTiming"])
+        else:
+            print("REVIEW_ONLY_UNPUBLISHED DELIVERY_UNVERIFIED archive_sha256=" + digest)
     finally:
         if tmp is not None:
             Path(tmp).unlink(missing_ok=True)

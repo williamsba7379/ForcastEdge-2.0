@@ -9,7 +9,7 @@ import sys
 from urllib.request import Request, build_opener
 from urllib.parse import urlsplit
 
-from nfl_backup_publication import NoRedirect, digest, request, utcnow
+from nfl_backup_publication import NoRedirect, delivery_links, digest, request, utcnow
 from nfl_recovery_store import save, canonical, unpack
 from nfl_wednesday_delivery import ET, slot_times, stamp
 from nfl_review_current_schedule import upcoming_schedule
@@ -75,6 +75,27 @@ def watch(now, root):
     if local.weekday() != 2 or not dt.time(10) <= local.time() <= dt.time(11, 59, 59):
         return
     times = slot_times(local)
+    try:
+        delivery = request("/delivery-receipt/" + day)
+        if delivery.get("status") == "VERIFIED":
+            kind = delivery.get("kind", "normal")
+            blob = request("/archive/" + day if kind == "normal" else "/emergency/archive/" + day)
+            if digest(blob) != delivery["sha256"]:
+                raise ValueError("Archive digest mismatch")
+            links = None
+            base = os.environ.get("FORECASTEDGE_DELIVERY_BASE_URL") or os.environ.get("FORECASTEDGE_PUBLICATION_URL")
+            secret = os.environ.get("FORECASTEDGE_DELIVERY_SECRET") or os.environ.get("FORECASTEDGE_PUBLICATION_TOKEN")
+            if base and secret:
+                links = delivery_links(day, kind, base, secret, now)
+            event(root, day, "VERIFIED", source=delivery["source"], sha256=delivery["sha256"],
+                  published_at=delivery["published_at"], download=delivery["download"],
+                  report="/report/" + day, kind=kind, deliveryLinks=links,
+                  userConfirmed=delivery.get("userConfirmed", False),
+                  userReceiptStatus="CONFIRMED" if delivery.get("userConfirmed") else "AWAITING_USER_CONFIRMATION",
+                  degradations=unpack(blob)["manifest.json"].get("degradations", []))
+            return
+    except Exception:
+        pass
     try:
         result = request("/receipt/" + day)
     except Exception:
