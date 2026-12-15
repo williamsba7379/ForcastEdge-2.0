@@ -1,15 +1,19 @@
 [Unit]
 Description=ForecastEdge NFL independent emergency fallback
-Requires=forecastedge-nfl-publication.service
+Wants=forecastedge-nfl-publication.service
 After=network-online.target forecastedge-nfl-publication.service
 
 [Service]
 Type=oneshot
 User=forecastedge
 UMask=0077
+StateDirectory=forecastedge-nfl
+StateDirectoryMode=0700
 WorkingDirectory=/opt/forecastedge-nfl
 EnvironmentFile=/etc/forecastedge-nfl.env
 Environment=FORECASTEDGE_EMERGENCY_AUTO=1
+Environment=FORECASTEDGE_STATE_DIR=/var/lib/forecastedge-nfl
+Environment=FORECASTEDGE_EMERGENCY_OUT=/var/lib/forecastedge-nfl/emergency-out
 ExecStart=/usr/bin/python3 scripts/nfl_emergency_delivery.py auto
 TimeoutStartSec=35min
 NoNewPrivileges=true

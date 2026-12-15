@@ -311,11 +311,18 @@ class EmergencyDeliveryTests(unittest.TestCase):
         self.assertEqual(len(calls), 1)
         self.assertTrue(calls[0][0][1].endswith("ops/nfl-backup/emergency_delivery.sh"))
         self.assertEqual(calls[0][1]["FORECASTEDGE_EMERGENCY_DAY"], DAY)
+        confirmed_state = {"status": "VERIFIED", "userConfirmed": True,
+                           "channelStatus": "ACCEPTED", "deliveryStage": "USER_CONFIRMED",
+                           "stages": {"archivePublished": {"done": True},
+                                      "channelAccepted": {"done": True},
+                                      "reportOpened": {"done": True},
+                                      "userConfirmed": {"done": True}}}
         with patch.dict(os.environ, {"FORECASTEDGE_EMERGENCY_AUTO": "1",
                                      "FORECASTEDGE_STATE_DIR": str(self.root)}, clear=False), \
-             patch.object(emergency, "_delivery_state", return_value={"status": "VERIFIED"}):
+             patch.object(emergency, "_delivery_state", return_value=confirmed_state):
             done = emergency.auto_deliver(DAY, now=now, runner=Runner())
         self.assertEqual(done["status"], "ALREADY_DELIVERED")
+        self.assertTrue(done["userConfirmed"])
         self.assertEqual(len(calls), 1)
         with patch.dict(os.environ, {"FORECASTEDGE_EMERGENCY_AUTO": "1"}, clear=False):
             self.assertEqual(emergency.auto_deliver(DAY, now=stamp("2026-12-17T15:30:00Z"))["status"],
@@ -343,10 +350,17 @@ class EmergencyDeliveryTests(unittest.TestCase):
         self.assertIn("--delivery-mode emergency", script)
         self.assertIn("nfl_emergency_delivery.py deliver", script)
         timer = (ROOT / "ops/nfl-backup/forecastedge-nfl-fallback.timer").read_text()
-        self.assertIn("OnCalendar=Wed *-*-* 10:20..11:25/5:00 America/New_York", timer)
+        self.assertIn("OnCalendar=Wed *-*-* 10:20,25,30,35,40,45,50,55:00 America/New_York", timer)
+        self.assertIn("OnCalendar=Wed *-*-* 11:00,05,10,15,20,25:00 America/New_York", timer)
+        active_calendar = "\n".join(line for line in timer.splitlines() if line.startswith("OnCalendar="))
+        self.assertNotIn("10:20..11:25/5:00", active_calendar)
+        self.assertIn("Persistent=true", timer)
         service = (ROOT / "ops/nfl-backup/forecastedge-nfl-fallback.service").read_text()
         self.assertIn("FORECASTEDGE_EMERGENCY_AUTO=1", service)
         self.assertIn("nfl_emergency_delivery.py auto", service)
+        self.assertIn("path: emergency-public", workflow_path.read_text())
+        self.assertNotIn("path: emergency-out", workflow_path.read_text())
+        self.assertIn("nfl_emergency_delivery.py sanitize", workflow_path.read_text())
         # Existing weekly slots must remain present and unchanged in the main workflow.
         main_workflow = (ROOT / ".github/workflows/model-c-draft.yml").read_text()
         for cron in ("0 10 * * 3", "17 10 * * 3", "37 10 * * 3", "0 11 * * 3",

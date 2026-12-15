@@ -13,6 +13,7 @@ from nfl_backup_publication import NoRedirect, delivery_links, digest, request, 
 from nfl_recovery_store import save, canonical, unpack
 from nfl_wednesday_delivery import ET, slot_times, stamp
 from nfl_review_current_schedule import upcoming_schedule
+from forecastedge_notify import WebhookError, _classify, redact
 
 
 def send(url, event):
@@ -21,9 +22,38 @@ def send(url, event):
         raise ValueError("HTTPS required")
     req = Request(url, data=canonical(event), headers={"Content-Type": "application/json",
                   "Idempotency-Key": event["id"]})
-    with build_opener(NoRedirect()).open(req, timeout=5) as response:
-        if not 200 <= response.status < 300:
-            raise ValueError("Alert rejected")
+    try:
+        with build_opener(NoRedirect()).open(req, timeout=5) as response:
+            if not 200 <= response.status < 300:
+                raise WebhookError(f"HTTP {response.status}", outcome="REJECTED")
+    except WebhookError:
+        raise
+    except Exception as exc:
+        outcome = _classify(exc)
+        if getattr(exc, "code", None):
+            outcome = "REJECTED"
+        raise WebhookError(redact(str(exc)), outcome=outcome) from exc
+
+
+def _channel_claim(event_data):
+    base = os.environ.get("FORECASTEDGE_PUBLICATION_URL")
+    token = os.environ.get("FORECASTEDGE_PUBLICATION_TOKEN")
+    if not base or not token or not event_data.get("day"):
+        return None
+    kind = event_data.get("kind") if event_data.get("kind") in ("normal", "emergency") else "normal"
+    payload = {"action": "claim", "kind": kind, "eventId": event_data["id"], "channel": "webhook"}
+    return request("/delivery-channel/" + event_data["day"], json.dumps(payload).encode())
+
+
+def _channel_finish(event_data, status, detail=None):
+    base = os.environ.get("FORECASTEDGE_PUBLICATION_URL")
+    token = os.environ.get("FORECASTEDGE_PUBLICATION_TOKEN")
+    if not base or not token or not event_data.get("day"):
+        return None
+    kind = event_data.get("kind") if event_data.get("kind") in ("normal", "emergency") else "normal"
+    payload = {"action": "complete", "kind": kind, "eventId": event_data["id"],
+               "status": status, "detail": redact(detail) if detail else None}
+    return request("/delivery-channel/" + event_data["day"], json.dumps(payload).encode())
 
 
 def flush(root):
@@ -35,10 +65,39 @@ def flush(root):
             done = path.with_suffix(".sent")
             if done.exists():
                 continue
+            event_data = json.loads(path.read_bytes())
+            is_delivery = event_data.get("status") == "VERIFIED" and event_data.get("day")
+            claim = None
+            if is_delivery:
+                try:
+                    claim = _channel_claim(event_data)
+                except Exception:
+                    claim = None
+                if claim and claim.get("status") in ("ALREADY_ACCEPTED", "IN_PROGRESS", "OUTCOME_UNKNOWN"):
+                    save(done, {"id": path.stem, "duplicateBlocked": claim.get("status")})
+                    continue
+                if claim and claim.get("status") == "DEADLINE_MISSED":
+                    failed.append((path.stem, "DEADLINE_MISSED"))
+                    continue
             try:
-                send(os.environ["FORECASTEDGE_ALERT_URL"], json.loads(path.read_bytes()))
+                send(os.environ["FORECASTEDGE_ALERT_URL"], event_data)
                 save(done, {"id": path.stem})
+                if is_delivery and claim and claim.get("status") == "CLAIMED":
+                    try:
+                        _channel_finish(event_data, "ACCEPTED")
+                    except Exception:
+                        pass
             except Exception as exc:
+                outcome = getattr(exc, "outcome", "UNKNOWN")
+                if is_delivery and claim and claim.get("status") == "CLAIMED":
+                    status = "FAILED" if outcome in ("REJECTED", "UNREACHABLE") else "UNKNOWN"
+                    try:
+                        _channel_finish(event_data, status, str(exc))
+                    except Exception:
+                        pass
+                    if status == "UNKNOWN":
+                        save(done, {"id": path.stem, "outcome": "UNKNOWN"})
+                        continue
                 failed.append((path.stem, type(exc).__name__))
         if failed:
             raise RuntimeError(f"Webhook events pending {failed}")
@@ -48,7 +107,10 @@ def event(root, day, code, **detail):
     key = f"nfl-{day}-{code}"
     message = dict(id=key, day=day, status=code, **detail)
     save(root / (key + ".json"), message)
-    print(json.dumps(message), flush=True)
+    logged = {key: value for key, value in message.items() if key != "deliveryLinks"}
+    if "deliveryLinks" in message:
+        logged["hasSignedLinks"] = bool(message["deliveryLinks"])
+    print(json.dumps(logged), flush=True)
 
 
 class WatchdogTimeout(RuntimeError):
@@ -87,11 +149,17 @@ def watch(now, root):
             secret = os.environ.get("FORECASTEDGE_DELIVERY_SECRET") or os.environ.get("FORECASTEDGE_PUBLICATION_TOKEN")
             if base and secret:
                 links = delivery_links(day, kind, base, secret, now)
+            confirmed = bool(delivery.get("userConfirmed"))
             event(root, day, "VERIFIED", source=delivery["source"], sha256=delivery["sha256"],
                   published_at=delivery["published_at"], download=delivery["download"],
                   report="/report/" + day, kind=kind, deliveryLinks=links,
-                  userConfirmed=delivery.get("userConfirmed", False),
-                  userReceiptStatus="CONFIRMED" if delivery.get("userConfirmed") else "AWAITING_USER_CONFIRMATION",
+                  userConfirmed=confirmed,
+                  userReceiptStatus=("CONFIRMED" if confirmed else
+                                     delivery.get("userReceiptStatus", "AWAITING_USER_CONFIRMATION")),
+                  deliveryStage=delivery.get("deliveryStage", "PUBLISHED"),
+                  channelStatus=delivery.get("channelStatus", "NOT_SENT"),
+                  channelAcceptedAt=delivery.get("channelAcceptedAt"),
+                  stages=delivery.get("stages"),
                   degradations=unpack(blob)["manifest.json"].get("degradations", []))
             return
     except Exception:
@@ -111,7 +179,14 @@ def watch(now, root):
             raise ValueError("Archive digest mismatch")
         event(root, day, "VERIFIED", source=result["source"], sha256=result["sha256"],
               published_at=result["published_at"], download=result["download"],
-              report="/report/"+day, degradations=unpack(blob)["manifest.json"].get("degradations",[]))
+              report="/report/"+day, kind="normal", userConfirmed=False,
+              userReceiptStatus="AWAITING_USER_CONFIRMATION", deliveryStage="PUBLISHED",
+              channelStatus="NOT_SENT", channelAcceptedAt=None,
+              stages={"archivePublished": {"done": True, "at": result["published_at"]},
+                      "channelAccepted": {"done": False, "at": None},
+                      "reportOpened": {"done": False, "at": None},
+                      "userConfirmed": {"done": False, "at": None}},
+              degradations=unpack(blob)["manifest.json"].get("degradations",[]))
         return
     if result["status"] not in ("SEALED", "NO_ARCHIVE"):
         raise ValueError("Invalid receipt")

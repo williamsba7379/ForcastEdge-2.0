@@ -2,7 +2,10 @@
 Description=Run ForecastEdge NFL independent fallback if Wednesday delivery is missing
 
 [Timer]
-OnCalendar=Wed *-*-* 10:20..11:25/5:00 America/New_York
+# systemd does not accept 10:20..11:25/5:00 across an hour boundary.
+# Two explicit valid calendar lines cover 10:20-10:55 and 11:00-11:25 ET.
+OnCalendar=Wed *-*-* 10:20,25,30,35,40,45,50,55:00 America/New_York
+OnCalendar=Wed *-*-* 11:00,05,10,15,20,25:00 America/New_York
 Persistent=true
 AccuracySec=1s
 

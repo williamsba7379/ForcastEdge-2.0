@@ -1,76 +1,63 @@
-# Week 15 Emergency Delivery Runbook
+# Week 15 Emergency Delivery Runbook (Recovery 3.9)
 
-Target: Wednesday, December 16, 2026, 11:00 AM Eastern (16:00Z).
+Target: Wednesday, December 16, 2026, 11:00 AM Eastern cutoff (16:00Z), 11:30 AM Eastern hard delivery deadline (16:30Z).
 
-## Why this exists
+## Current status and honest limits
 
-The six scheduled `model-c-draft.yml` runs on `main` for December 9 were created about 14 hours late (December 10, 05:43-06:21Z) and all six failed. A manual `workflow_dispatch` with `operation: manual-review` creates only a review-only archive; it does not run the delivery job.
+The emergency GitHub workflow on branch `repair/nfl-recovery-3-7-buffy-20261215` (and the 3.9 branch) is dormant until it exists on the default `main` branch. GitHub does not dispatch `on.workflow_dispatch` workflows that are absent from the default branch. The main branch currently offers only review-only manual operation. This branch does not merge into `main`.
 
-This branch adds two honest delivery paths:
+**Therefore the host fallback is the primary emergency path for Week 15.** It uses the local publication service and a Linux systemd timer. The GitHub manual dispatch is a secondary path that works only after the owner merges the workflow to `main`.
 
-1. **Manual emergency delivery** - one GitHub Actions dispatch that runs the full preparation, validates all 64 predictions, publishes an emergency archive, and sends a user delivery message and signed report link.
-2. **Independent automatic fallback** - a systemd timer on your own Linux host checks for a missing delivery every 5 minutes from 10:20 to 11:25 AM Eastern and runs the same local pipeline without GitHub Actions or Supabase.
+This audit did not install or enable host services, set repository secrets, merge to `main`, query live ESPN/Supabase/Render, or deliver to the operator's phone. Those remain operator steps.
 
-Neither path fakes an on-time archive. An archive built at or after 11:00 AM Eastern is labelled `EMERGENCY_DELIVERY` and `AFTER_11AM_NOT_ON_TIME` with the LATE REVIEW ONLY notice.
+## Two delivery paths
 
-## What is required for delivery
+1. **Primary host fallback** - `forecastedge-nfl-fallback.timer` runs `scripts/nfl_emergency_delivery.py auto` on Wednesdays at 10:20, 10:25, ... 10:55 and 11:00, 11:05, ... 11:25 Eastern. It is independent of GitHub Actions and Supabase. From 11:00 onward it first checks for the original frozen normal archive and delivers that archive; it never regenerates picks when the original frozen archive exists. It regenerates an emergency archive only when no frozen archive is stored, and labels it `AFTER_11AM_NOT_ON_TIME` / `LATE REVIEW ONLY`.
+2. **Secondary GitHub manual dispatch** - `ForecastEdge NFL emergency delivery` (`workflow_dispatch` only). It works only once the workflow is merged to the default branch. It requires the Wednesday date and `EMERGENCY-DELIVER-ALL-64`, runs the same local pipeline, and uploads only a sanitized public receipt (`emergency-public`), never the full `emergency-out` directory.
+
+Neither path fakes an on-time archive. An emergency archive generated at or after 11:00 AM Eastern is labelled `EMERGENCY_DELIVERY` and `AFTER_11AM_NOT_ON_TIME` with the `LATE REVIEW ONLY` notice. The original pre-cutoff frozen archive retains `PRE_CUTOFF_PREPARATION` and `frozenArchive: true`.
+
+## Required for delivery
 
 - All Wednesday games on the selected slate (16 games in Week 15).
 - All four models A, B, C and C-QB for every game (64 predictions in Week 15).
 - Every row keeps `wagerStatus: NO BET`.
-- No projected-score tie.
-- No projected-score contradiction (winner must match the higher projected score).
+- No projected-score tie and no projected-score contradiction.
 - Archive generated before the earliest kickoff, and delivery sent before kickoff.
-- A configured user delivery webhook: `FORECASTEDGE_ALERT_WEBHOOK` or `FORECASTEDGE_DELIVERY_WEBHOOK`. The webhook message contains all 64 predictions in plain text plus a signed report link when a publication service is configured.
-- Optional publication service for a signed, expiring HTTPS report link and a confirm-receipt button:
+- A configured user delivery webhook: `FORECASTEDGE_DELIVERY_WEBHOOK` or `FORECASTEDGE_ALERT_WEBHOOK`. The message contains all 64 predictions plus a signed report link when a publication service is configured.
+- Optional publication service for signed, expiring HTTPS report links and staged receipts:
   - `FORECASTEDGE_PUBLICATION_URL`
   - `FORECASTEDGE_PUBLICATION_TOKEN`
-  - `FORECASTEDGE_DELIVERY_BASE_URL` (public HTTPS base if different from the publication URL)
+  - `FORECASTEDGE_DELIVERY_BASE_URL`
   - `FORECASTEDGE_DELIVERY_SECRET` (optional; defaults to the publication token)
 
-If no webhook is configured, the delivery fails closed with exit 1 and writes `delivery-failed.json`. A local file or a private database receipt is not counted as delivery.
+## Deadlines and dry-run safety
 
-## Manual emergency dispatch
+- Prediction cutoff: 11:00 AM Eastern. Anything generated at or after the cutoff is late review only.
+- Hard delivery deadline: 11:30 AM Eastern, or the earliest kickoff if earlier. The client checks the deadline before publication, before channel claim, before send and after send. The publication service also rejects a post-deadline channel claim.
+- An operation starting before 11:30 whose send finishes after 11:30 is reported as `DELIVERED_AFTER_DEADLINE_NOT_VERIFIED` with `success: false`, never on-time success.
+- A manual late review after the deadline requires explicit `--allow-after-deadline`, `FORECASTEDGE_ALLOW_AFTER_DEADLINE=1`, or the workflow `ALLOW-LATE-REVIEW-AFTER-DEADLINE` input. It is reported as `LATE_REVIEW_ONLY_AFTER_DEADLINE_SENT` with `success: false` and `AFTER_11AM_NOT_ON_TIME`.
+- `dry_run` validates the archive and writes local files only. It performs zero publication, channel-state and webhook writes.
 
-1. Open Actions -> **ForecastEdge NFL emergency delivery** -> Run workflow.
-2. Set `eastern_date` to the current Wednesday, for example `2026-12-16`.
-3. Set `confirm` to `EMERGENCY-DELIVER-ALL-64`.
-4. Start the run and watch the log.
+## Four delivery stages
 
-What the run does:
-- Refuses a non-Wednesday or a date mismatch.
-- Refuses before 10:00 AM Eastern.
-- Runs `ops/nfl-backup/emergency_delivery.sh`.
-- Runs `tests/test_nfl_emergency_delivery.py` first.
-- Builds the four-model archive with `--delivery-mode emergency`.
-- Validates 16 games, 64 rows, NO BET, zero ties, zero contradictions and timestamps.
-- Writes `emergency-out/delivery-receipt.json`, `report.html`, `predictions.txt` and the archive.
-- Uploads `emergency-out` as a 90-day artifact.
-- Sends the webhook delivery message (all 64 predictions plus signed link when publication is configured).
-- On failure, the workflow notify job sends a failure alert (missing webhook fails loudly in the job).
+A single `VERIFIED` publication status is not proof of user receipt. `delivery-receipt.json` and `GET /delivery-receipt/YYYY-MM-DD` track four separate stages:
 
-Receipt states:
-- `DELIVERED_TO_CHANNEL`: webhook accepted the message. `userConfirmed` is still `false` until the user confirms.
-- Open the signed report link on the phone and press **Confirm receipt**. The publication service records `firstViewedAt` and `confirmedAt`; `GET /delivery-receipt/YYYY-MM-DD` then returns `userConfirmed: true`.
-- If the user never confirms, do not claim receipt was confirmed.
+1. `archivePublished` - archive is published and digest verified.
+2. `channelAccepted` - the webhook endpoint accepted the delivery message.
+3. `reportOpened` - the operator opened the signed report link.
+4. `userConfirmed` - the operator pressed the confirm-receipt action.
 
-## Independent automatic fallback (no GitHub Actions, no Supabase)
+`DELIVERED_TO_CHANNEL` with `userConfirmed: false` means only stages 1 and 2 completed. Automatic fallback does not skip a delivery that is published-only; it reports `AWAITING_USER_CONFIRMATION` after channel acceptance and only reports `ALREADY_DELIVERED` when `userConfirmed` is true.
 
-A host with Python 3.11+, bash and git can run the existing preparation plus the new emergency fallback. The publication service uses SQLite and local files only; it has no Supabase dependency.
+Webhook outcomes are explicit: definite rejection/unreachable may be safely retried; an ambiguous timeout or unknown outcome is recorded as `CHANNEL_OUTCOME_UNKNOWN` and automatic resend is blocked to avoid duplicate delivery.
 
-Files:
-- `ops/nfl-backup/prepare.sh` - pre-cutoff preparation every 5 minutes from 10:00 to 10:55.
-- `ops/nfl-backup/forecastedge-nfl-primary.timer` - primary publication from 11:00.
-- `ops/nfl-backup/forecastedge-nfl-backup.timer` - backup publication tick every 10 seconds after 11:00.
-- `ops/nfl-backup/forecastedge-nfl-fallback.timer` - **new** weekly Wednesday timer, 10:20-11:25 every 5 minutes.
-- `ops/nfl-backup/forecastedge-nfl-fallback.service` - **new** runs `scripts/nfl_emergency_delivery.py auto`.
-- `ops/nfl-backup/forecastedge-nfl-publication.service` - local SQLite publication service on loopback port 8765.
-- `ops/nfl-backup/forecastedge-nfl-watch.timer` / `retry.timer` - watchdog and alert outbox retry.
+## Host installation outline
 
-Install outline (run only when you choose to enable the host; this audit did not install or enable any host service):
+Run only when you choose to enable the host; this audit did not install or enable any host service:
 
 ```bash
-# On a Linux host with systemd, checkout this branch at /opt/forecastedge-nfl
+# On a Linux host with systemd, checkout this branch at /opt/forecastedge-nfl.
 # Create /etc/forecastedge-nfl.env with root-only permissions:
 #   FORECASTEDGE_PUBLICATION_URL=http://127.0.0.1:8765
 #   FORECASTEDGE_PUBLICATION_TOKEN=<strong random token>
@@ -87,18 +74,28 @@ sudo systemctl enable --now forecastedge-nfl-prepare.timer forecastedge-nfl-prim
   forecastedge-nfl-retry.timer forecastedge-nfl-verify.timer
 ```
 
-Fallback behavior:
-- Only Wednesday 10:20-11:25 AM Eastern.
-- Checks `/delivery-receipt/YYYY-MM-DD` first. If a verified normal or emergency delivery exists, it exits with `ALREADY_DELIVERED`.
-- Uses a file lock so two fallback runs cannot prepare at the same time.
-- Calls `ops/nfl-backup/emergency_delivery.sh` in a disposable checkout copy; the pipeline runs without GitHub Actions and without Supabase.
-- If the fallback fails, the timer service exits nonzero and the existing alert path records/sends the failure; the watchdog continues to report missing receipts.
-- The fallback stops at 11:25 AM Eastern so it does not interfere with the 11:30 deadline; a manual emergency dispatch can still deliver after 11:30 and before kickoff with the honest late label.
+The fallback unit sets `StateDirectory=forecastedge-nfl`, `FORECASTEDGE_STATE_DIR=/var/lib/forecastedge-nfl`, `FORECASTEDGE_EMERGENCY_OUT=/var/lib/forecastedge-nfl/emergency-out`, `UMask=0077`, `TimeoutStartSec=35min`, and uses `Wants=` for the publication service so a failed publication unit does not block the emergency unit from starting. `Persistent=true` catches up a missed run after a host restart, but the 11:30 deadline still rejects an on-time claim if the catch-up is late.
+
+Timer schedule validation uses explicit calendar lines because systemd rejects `10:20..11:25/5:00` across an hour boundary:
+
+```
+OnCalendar=Wed *-*-* 10:20,25,30,35,40,45,50,55:00 America/New_York
+OnCalendar=Wed *-*-* 11:00,05,10,15,20,25:00 America/New_York
+```
+
+ChatGPT's proposed `11:07,12,17,22,27:00` parses, but it starts at 11:07 and misses the 10:20-11:06 window; it is not used.
+
+## Privacy and artifacts
+
+- Do not upload or print the full `emergency-out` directory. It contains `predictions.txt`, `report.html`, the archive and signed URLs.
+- The workflow uploads only `emergency-public/` containing sanitized `delivery-receipt.json` / `delivery-failed.json`. The `sanitize` CLI keeps only aggregate receipt fields and drops links, payload text, predictions, local paths and errors with URLs.
+- Signed links stay private in mode-0700 directories and mode-0600 files, and in the private webhook message.
+- Logs, workflow summaries and exception messages redact URLs, tokens and signed query values. The watcher prints sanitized events and keeps signed links only in its private event file.
 
 ## Honest limits
 
-- This audit cannot install the host timer, set repository secrets, or test live ESPN feeds, live Supabase, Render, or the operator's phone. Those remain operator verification steps.
-- A GitHub Actions delay still delays the manual GitHub path. Only the host fallback timer avoids GitHub scheduling.
+- The branch-only workflow cannot be dispatched until merged to the default branch; do not rely on it for Week 15 unless the owner merges it.
+- A complete GitHub outage blocks the GitHub path; the host fallback and local publication service remain independent of GitHub Actions and Supabase.
 - If the host is off or has no network, the fallback cannot run. Use a host that stays on Wednesday morning.
 - The emergency archive is not an official frozen card. It preserves all picks and NO BET labels and is labelled late when generated after 11:00 AM Eastern.
 - Signed links are delivered only when the publication service has a reachable HTTPS base URL. Without one, the webhook message still carries all 64 predictions.

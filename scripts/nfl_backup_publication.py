@@ -62,6 +62,13 @@ class Publication:
                     first_viewed_at TEXT NOT NULL, confirmed_at TEXT,
                     PRIMARY KEY (day, kind)
                 );
+                CREATE TABLE IF NOT EXISTS delivery_channels (
+                    day TEXT NOT NULL, kind TEXT NOT NULL,
+                    event_id TEXT NOT NULL, channel TEXT NOT NULL, status TEXT NOT NULL,
+                    attempted_at TEXT NOT NULL, updated_at TEXT NOT NULL,
+                    accepted_at TEXT, detail TEXT,
+                    PRIMARY KEY (day, kind)
+                );
             """)
 
     def connect(self):
@@ -149,9 +156,10 @@ class Publication:
                        (day, blob, checksum, now.isoformat(), info["kickoff"], info["deliveryTiming"]))
         return {"status": "EMERGENCY_SEALED", "day": day, "sha256": checksum, "timing": info["deliveryTiming"]}
 
-    def publish_emergency(self, source="emergency"):
+    def publish_emergency(self, source="emergency", allow_after_deadline=False):
         now = self.clock()
-        day = now.astimezone(ET).date().isoformat()
+        local = now.astimezone(ET)
+        day = local.date().isoformat()
         with closing(self.connect()) as db, db:
             db.execute("BEGIN IMMEDIATE")
             row = db.execute("SELECT sha256, kickoff, timing FROM emergency_archives WHERE day = ?", (day,)).fetchone()
@@ -164,8 +172,10 @@ class Publication:
             if existing:
                 return {"status": "ALREADY_PUBLISHED", "day": day, "sha256": checksum, "timing": timing,
                         "source": existing[0]}
-            if now >= stamp(kickoff):
-                return {"status": "DEADLINE_MISSED", "day": day, "kickoff": kickoff}
+            deadline = min(local.replace(hour=11, minute=30, second=0, microsecond=0), stamp(kickoff))
+            if now >= deadline and not allow_after_deadline:
+                return {"status": "DEADLINE_MISSED", "day": day, "kickoff": kickoff,
+                        "deadline": deadline.isoformat()}
             db.execute("INSERT INTO emergency_receipts VALUES (?, ?, ?)", (day, source, now.isoformat()))
         return {"status": "PUBLISHED", "day": day, "source": source, "sha256": checksum,
                 "published_at": now.isoformat(), "timing": timing, "download": f"/emergency/archive/{day}",
@@ -217,6 +227,72 @@ class Publication:
         return {"day": day, "kind": kind, "firstViewedAt": row[0], "confirmedAt": row[1],
                 "userConfirmed": row[1] is not None}
 
+    CHANNEL_LEASE = dt.timedelta(seconds=180)
+
+    def begin_channel(self, day, kind, event_id, channel, now, allow_after_deadline=False):
+        _blob, info = self.get_delivery(day, kind)
+        if kind not in ("normal", "emergency") or not event_id or not channel:
+            raise ValueError("Invalid channel claim")
+        at = now.isoformat()
+        local = now.astimezone(ET)
+        day_local = dt.datetime.combine(dt.date.fromisoformat(day), dt.time(11, 30), ET)
+        deadline = min(day_local, stamp(info["kickoff"])) if info.get("kickoff") else day_local
+        with closing(self.connect()) as db, db:
+            db.execute("BEGIN IMMEDIATE")
+            row = db.execute("""SELECT event_id, channel, status, attempted_at, accepted_at
+                FROM delivery_channels WHERE day=? AND kind=?""", (day, kind)).fetchone()
+            if row:
+                old_event, _old_channel, status, attempted, accepted = row
+                if status == "ACCEPTED":
+                    return {"status": "ALREADY_ACCEPTED", "day": day, "kind": kind,
+                            "eventId": old_event, "acceptedAt": accepted}
+                if status == "UNKNOWN":
+                    return {"status": "OUTCOME_UNKNOWN", "day": day, "kind": kind,
+                            "eventId": old_event, "attemptedAt": attempted}
+                if status == "SENDING":
+                    if stamp(attempted) + self.CHANNEL_LEASE > now:
+                        return {"status": "IN_PROGRESS", "day": day, "kind": kind,
+                                "eventId": old_event, "attemptedAt": attempted}
+                    db.execute("""UPDATE delivery_channels SET status='UNKNOWN', updated_at=?, detail='lease_expired'
+                        WHERE day=? AND kind=?""", (at, day, kind))
+                    return {"status": "OUTCOME_UNKNOWN", "day": day, "kind": kind,
+                            "eventId": old_event, "attemptedAt": attempted}
+            if now >= deadline and not allow_after_deadline:
+                return {"status": "DEADLINE_MISSED", "day": day, "kind": kind,
+                        "deadline": deadline.isoformat(), "localTime": local.isoformat()}
+            if row:
+                db.execute("""UPDATE delivery_channels SET event_id=?, channel=?, status='SENDING',
+                    attempted_at=?, updated_at=?, accepted_at=NULL, detail=NULL WHERE day=? AND kind=?""",
+                    (event_id, channel, at, at, day, kind))
+                return {"status": "CLAIMED", "day": day, "kind": kind, "eventId": event_id,
+                        "attemptedAt": at}
+            db.execute("""INSERT INTO delivery_channels(day, kind, event_id, channel, status, attempted_at, updated_at)
+                VALUES (?, ?, ?, ?, 'SENDING', ?, ?)""", (day, kind, event_id, channel, at, at))
+        return {"status": "CLAIMED", "day": day, "kind": kind, "eventId": event_id, "attemptedAt": at}
+
+    def finish_channel(self, day, kind, event_id, status, detail, now):
+        if kind not in ("normal", "emergency") or status not in ("ACCEPTED", "FAILED", "UNKNOWN"):
+            raise ValueError("Invalid channel completion")
+        at = now.isoformat()
+        with closing(self.connect()) as db, db:
+            db.execute("BEGIN IMMEDIATE")
+            row = db.execute("""SELECT event_id, status, attempted_at, accepted_at
+                FROM delivery_channels WHERE day=? AND kind=?""", (day, kind)).fetchone()
+            if not row:
+                raise ValueError("No channel attempt to complete")
+            old_event, old_status, attempted, accepted = row
+            if old_event != event_id:
+                return {"status": "STALE_EVENT", "day": day, "kind": kind, "eventId": old_event,
+                        "acceptedAt": accepted}
+            if old_status == "ACCEPTED":
+                return {"status": "ALREADY_ACCEPTED", "day": day, "kind": kind,
+                        "eventId": old_event, "acceptedAt": accepted}
+            accepted_at = at if status == "ACCEPTED" else accepted
+            db.execute("""UPDATE delivery_channels SET status=?, updated_at=?, accepted_at=?, detail=?
+                WHERE day=? AND kind=?""", (status, at, accepted_at, (detail or "")[:500] or None, day, kind))
+        return {"status": status, "day": day, "kind": kind, "eventId": event_id,
+                "acceptedAt": accepted_at, "attemptedAt": attempted}
+
     def delivery_receipt(self, day):
         for kind in ("normal", "emergency"):
             try:
@@ -224,11 +300,49 @@ class Publication:
             except (ValueError, KeyError, TypeError):
                 continue
             with closing(self.connect()) as db:
-                row = db.execute("SELECT first_viewed_at, confirmed_at FROM delivery_views WHERE day=? AND kind=?",
-                                 (day, kind)).fetchone()
-            return {**info, "kind": kind, "firstViewedAt": row[0] if row else None,
-                    "confirmedAt": row[1] if row else None, "userConfirmed": bool(row and row[1])}
-        return {"status": "NOT_DELIVERED", "day": day, "userConfirmed": False}
+                view = db.execute("SELECT first_viewed_at, confirmed_at FROM delivery_views WHERE day=? AND kind=?",
+                                  (day, kind)).fetchone()
+                channel = db.execute("""SELECT event_id, channel, status, accepted_at
+                    FROM delivery_channels WHERE day=? AND kind=?""", (day, kind)).fetchone()
+            first_viewed = view[0] if view else None
+            confirmed = view[1] if view else None
+            channel_status = channel[2] if channel else "NOT_SENT"
+            accepted_at = channel[3] if channel else None
+            if confirmed:
+                stage = "USER_CONFIRMED"
+            elif first_viewed:
+                stage = "REPORT_OPENED"
+            elif channel_status == "ACCEPTED":
+                stage = "CHANNEL_ACCEPTED"
+            else:
+                stage = "PUBLISHED"
+            if channel_status == "ACCEPTED":
+                receipt_status = "CONFIRMED" if confirmed else "AWAITING_USER_CONFIRMATION"
+            elif channel_status in ("UNKNOWN", "SENDING"):
+                receipt_status = "CHANNEL_OUTCOME_UNKNOWN" if channel_status == "UNKNOWN" else "CHANNEL_SENDING"
+            elif channel_status == "FAILED":
+                receipt_status = "CHANNEL_SEND_FAILED"
+            else:
+                receipt_status = "NOT_SENT_TO_CHANNEL"
+            return {**info, "kind": kind, "firstViewedAt": first_viewed,
+                    "confirmedAt": confirmed, "userConfirmed": bool(confirmed),
+                    "deliveryStage": stage, "deliveryComplete": bool(confirmed),
+                    "channelStatus": channel_status, "channelAcceptedAt": accepted_at,
+                    "deliveryChannelEventId": channel[0] if channel else None,
+                    "userReceiptStatus": receipt_status,
+                    "stages": {
+                        "archivePublished": {"done": True, "at": info.get("published_at")},
+                        "channelAccepted": {"done": channel_status == "ACCEPTED", "at": accepted_at},
+                        "reportOpened": {"done": first_viewed is not None, "at": first_viewed},
+                        "userConfirmed": {"done": bool(confirmed), "at": confirmed},
+                    }}
+        return {"status": "NOT_DELIVERED", "day": day, "userConfirmed": False,
+                "deliveryStage": "NOT_DELIVERED", "deliveryComplete": False,
+                "channelStatus": "NOT_SENT", "userReceiptStatus": "NOT_SENT_TO_CHANNEL",
+                "stages": {"archivePublished": {"done": False, "at": None},
+                           "channelAccepted": {"done": False, "at": None},
+                           "reportOpened": {"done": False, "at": None},
+                           "userConfirmed": {"done": False, "at": None}}}
 
     def read(self, day, download=False):
         cutoff = dt.datetime.combine(dt.date.fromisoformat(day), dt.time(11), ET)
@@ -256,7 +370,8 @@ class Publication:
             raise ValueError("Invalid publication timestamp")
         return blob if download else {
             "status": "VERIFIED", "day": day, "source": source, "sha256": checksum,
-            "sealed_at": sealed_at, "published_at": published_at, "download": f"/archive/{day}",
+            "sealed_at": sealed_at, "published_at": published_at, "kickoff": kickoff,
+            "download": f"/archive/{day}",
         }
 
 
@@ -365,11 +480,14 @@ def handler(store, token, read_token=None):
                 return
             if parsed.path.startswith("/emergency/"):
                 resource, _, day = parsed.path[len("/emergency/"):].partition("/")
-                if resource not in ("archive", "report"):
+                if resource not in ("archive", "report", "receipt"):
                     self.reply(404, {"status": "NOT_FOUND"})
                     return
                 try:
-                    result = store.read_emergency(day, download=resource != "receipt")
+                    if resource == "receipt":
+                        self.reply(200, store.read_emergency(day, download=False))
+                        return
+                    result = store.read_emergency(day, download=True)
                     if resource == "report" and isinstance(result, bytes):
                         with tarfile.open(fileobj=io.BytesIO(result), mode="r:gz") as archive:
                             self.reply(200, archive.extractfile("report.html").read(), printable=True)
@@ -433,7 +551,29 @@ def handler(store, token, read_token=None):
                     self.connection.settimeout(10)
                     result = store.store_emergency(self.rfile.read(length))
                 elif parsed.path == "/emergency/publish":
-                    result = store.publish_emergency("emergency")
+                    allow_after = parse_qs(parsed.query).get("allow_after_deadline", ["0"])[0] in ("1", "true")
+                    result = store.publish_emergency("emergency", allow_after_deadline=allow_after)
+                elif parsed.path.startswith("/delivery-channel/"):
+                    channel_parts = [part for part in parsed.path.split("/") if part]
+                    if len(channel_parts) != 2:
+                        raise ValueError("Invalid channel path")
+                    length = int(self.headers.get("Content-Length", "0"))
+                    if not 0 < length <= 65536:
+                        raise ValueError("Invalid channel request length")
+                    self.connection.settimeout(10)
+                    body = json.loads(self.rfile.read(length))
+                    kind = body.get("kind")
+                    event_id = body.get("eventId")
+                    action = body.get("action")
+                    if kind not in ("normal", "emergency") or not event_id or action not in ("claim", "complete"):
+                        raise ValueError("Invalid channel request")
+                    if action == "claim":
+                        result = store.begin_channel(channel_parts[1], kind, event_id,
+                                                     body.get("channel") or "webhook", store.clock(),
+                                                     allow_after_deadline=bool(body.get("allowAfterDeadline")))
+                    else:
+                        result = store.finish_channel(channel_parts[1], kind, event_id,
+                                                      body.get("status"), body.get("detail"), store.clock())
                 elif parsed.path in ("/primary", "/backup"):
                     result = store.publish(parsed.path[1:])
                 else:

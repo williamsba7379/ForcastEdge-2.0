@@ -3,6 +3,7 @@
 # It runs the same preparation contract as prepare.sh, reaches delivery in the
 # same run, and labels late archives EMERGENCY_DELIVERY with honest timing.
 set -euo pipefail
+umask 077
 root="$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
 cd "$root"
 read -r weekday local_date eastern_clock < <(TZ=America/New_York date '+%u %Y-%m-%d %H%M')
@@ -14,6 +15,10 @@ if [[ "$eastern_clock" < 1000 ]]; then
     echo "::error::Emergency delivery opens at 10:00 AM Eastern."
     exit 1
 fi
+if (( 10#$eastern_clock >= 1130 )) && [[ "${FORECASTEDGE_ALLOW_AFTER_DEADLINE:-0}" != "1" ]]; then
+    echo "::error::Emergency delivery deadline is 11:30 AM Eastern. Set FORECASTEDGE_ALLOW_AFTER_DEADLINE=1 only for an explicitly labelled late review."
+    exit 1
+fi
 day="${FORECASTEDGE_EMERGENCY_DAY:-$local_date}"
 if [[ "$day" != "$local_date" ]]; then
     echo "::error::Emergency delivery date $day does not match today ($local_date Eastern)."
@@ -22,6 +27,7 @@ fi
 revision="$(git rev-parse HEAD)"
 started="$(date -u +%Y-%m-%dT%H:%M:%S.%6NZ)"
 out_root="${FORECASTEDGE_EMERGENCY_OUT:-$root/emergency-out}"
+summary_original="${GITHUB_STEP_SUMMARY:-}"
 workdir="$(mktemp -d)"
 cleanup() { rm -rf -- "$workdir"; }
 trap cleanup EXIT
@@ -73,8 +79,12 @@ python3 scripts/nfl_current_week_review_handoff.py --schedule data/nfl-schedule.
     --external-revision "$revision" --delivery-mode emergency --archive four-model-review.tar.gz
 python3 scripts/nfl_current_week_review_handoff.py --verify-complete four-model-review.tar.gz
 mkdir -p "$out_root"
+allow_late=()
+if [[ "${FORECASTEDGE_ALLOW_AFTER_DEADLINE:-0}" == "1" ]]; then
+    allow_late=(--allow-after-deadline)
+fi
 python3 scripts/nfl_emergency_delivery.py deliver --archive four-model-review.tar.gz \
-    --day "$day" --out "$out_root"
-if [[ -f "$GITHUB_STEP_SUMMARY" ]]; then
-    cat "$GITHUB_STEP_SUMMARY" >> "${GITHUB_STEP_SUMMARY_ORIGINAL:-/dev/null}" 2>/dev/null || true
+    --day "$day" --out "$out_root" "${allow_late[@]}"
+if [[ -n "$summary_original" && -f "$GITHUB_STEP_SUMMARY" ]]; then
+    cat "$GITHUB_STEP_SUMMARY" >> "$summary_original" 2>/dev/null || true
 fi
