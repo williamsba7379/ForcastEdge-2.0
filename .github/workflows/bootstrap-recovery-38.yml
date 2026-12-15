@@ -30,14 +30,17 @@ jobs:
           echo "$PACKAGE_SHA256  /tmp/package.zip" | sha256sum -c -
           rm -rf /tmp/pkg
           unzip -q /tmp/package.zip -d /tmp/pkg
-      - name: Overlay tested files and commit to isolated branch
+      - name: Overlay tested non-workflow files and commit
         if: steps.guard.outputs.already_done != 'true'
         run: |
           set -euo pipefail
-          cp -a /tmp/pkg/FORECASTEDGE-BUFFY-RECOVERY-3.7-AUDIT/SOURCE/. .
-          git rm -q .github/workflows/bootstrap-recovery-38.yml
+          rm -rf /tmp/overlay
+          mkdir -p /tmp/overlay
+          cp -a /tmp/pkg/FORECASTEDGE-BUFFY-RECOVERY-3.7-AUDIT/SOURCE/. /tmp/overlay/
+          rm -rf /tmp/overlay/.github
+          cp -a /tmp/overlay/. .
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A
-          git commit -m 'Apply tested Recovery 3.7 and emergency 3.8 repairs from Buffy package'
+          if git diff --cached --quiet; then echo 'No source diff'; else git commit -m 'Apply tested Recovery 3.7 and emergency 3.8 source repairs'; fi
           git push origin HEAD:repair/nfl-recovery-3-7-buffy-20261215
