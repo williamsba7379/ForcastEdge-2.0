@@ -6,6 +6,10 @@ on:
       - 'scripts/nfl_four_model_totals_research.py'
       - 'tests/test_nfl_four_model_totals_grade.py'
       - 'tests/test_nfl_four_model_totals_research.py'
+      - 'tests/test_nfl_four_model_projection_consistency.py'
+      - 'tests/test_nfl_recovery_34.py'
+      - 'scripts/compare_models_week7.py'
+      - 'ops/nfl34/**'
       - '.github/workflows/nfl-four-model-grading-tests.yml'
   workflow_dispatch:
 permissions:
@@ -19,3 +23,5 @@ jobs:
         run: |
           python3 tests/test_nfl_four_model_totals_research.py
           python3 tests/test_nfl_four_model_totals_grade.py
+          python3 tests/test_nfl_four_model_projection_consistency.py
+          python3 tests/test_nfl_recovery_34.py

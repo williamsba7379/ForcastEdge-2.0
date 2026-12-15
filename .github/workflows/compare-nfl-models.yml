@@ -1,21 +1,56 @@
 name: Grade frozen NFL Models A B C
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/compare_models_week7.py'
+      - '.github/workflows/compare-nfl-models.yml'
+      - 'data/prospective-head-to-head/2026-10-22.json'
+      - 'data/model-c-week7-2026.json'
+      - 'data/nfl-historical-results.json'
+      - 'data/model-comparison-week7-2026.json'
   workflow_dispatch:
+  schedule:
+    - cron: '30 10 * * *'
 permissions:
   contents: write
+concurrency:
+  group: compare-nfl-models
+  cancel-in-progress: false
 jobs:
   grade:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Grade identical frozen Week 7 games
         run: python3 scripts/compare_models_week7.py
       - name: Publish comparison results
+        if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/model-comparison-week7-2026.json
+          git add data/four-model-grades/week7/
           if ! git diff --cached --quiet; then
             git commit -m "Grade frozen Week 7 A B C predictions"
+            git pull --rebase
             git push
           fi
+  notify:
+    needs: grade
+    if: always() && needs.grade.result == 'failure'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Send failure alert
+        env:
+          FORECASTEDGE_ALERT_WEBHOOK: ${{ secrets.FORECASTEDGE_ALERT_WEBHOOK }}
+          ALERT_STATUS: week7_model_grading_failed
+          WORKFLOW: ${{ github.workflow }}
+          EVENT: ${{ github.event_name }}
+          SCHEDULE: ${{ github.event.schedule }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python3 scripts/forecastedge_notify.py

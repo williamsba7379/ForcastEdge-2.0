@@ -196,6 +196,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--grade-only", action="store_true", help="Grade existing frozen cards without freezing from current draft")
     parser.add_argument("--no-refresh-history", action="store_true", help="Do not refresh history from ESPN in this run")
+    parser.add_argument("--history-out", type=pathlib.Path, help="Create a new run-local finals snapshot for totals grading")
     args = parser.parse_args()
     history, history_note = load_history(not args.no_refresh_history)
     OUT.mkdir(parents=True,exist_ok=True)
@@ -204,6 +205,9 @@ def main():
     if args.grade_only:
         if not args.no_refresh_history and not history_note["refreshed"]:
             raise ValueError("Grading blocked because the finals refresh failed")
+        if args.history_out:
+            with args.history_out.open("x") as out:
+                json.dump(history, out)
         paths = sorted(OUT.glob("*-week-*.json"))
         if not paths:
             raise ValueError("No frozen four-model cards to grade")

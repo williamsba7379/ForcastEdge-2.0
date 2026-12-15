@@ -75,11 +75,16 @@ class WorkflowRepairTests(unittest.TestCase):
                 self.assertNotIn("${{ steps.", script, name)
 
     def test_failing_schedules_disabled_and_grading_is_graded_only(self):
-        for name in ("compare-nfl-models.yml", "nfl-four-model-review-preflight.yml", "nfl-updates.yml"):
+        for name in ("nfl-four-model-review-preflight.yml", "nfl-updates.yml"):
             self.assertNotIn("schedule:", self.texts[name], name)
             self.assertIn("workflow_dispatch:", self.texts[name], name)
+        compare = self.texts["compare-nfl-models.yml"]
+        self.assertIn("schedule:", compare)
+        self.assertIn("workflow_dispatch:", compare)
+        self.assertIn("scripts/forecastedge_notify.py", compare)
         h2h = self.texts["nfl-four-model-head-to-head.yml"]
         self.assertIn("--grade-only", h2h)
+        self.assertIn("scripts/nfl_four_model_totals_grade.py", h2h)
         self.assertIn("nfl-four-model-head-to-head", self.texts["nfl-four-model-head-to-head.yml"])
 
     def test_delivery_has_no_continue_on_error_and_has_failure_alert(self):

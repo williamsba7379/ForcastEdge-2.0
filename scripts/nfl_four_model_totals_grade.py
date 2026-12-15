@@ -1,7 +1,17 @@
 #!/usr/bin/env python3
-"""Grade frozen NFL four-model winner and totals research predictions separately."""
+"""Grade frozen NFL four-model winner and totals research predictions separately.
+
+Explicit mode:
+  --comparison FILE --history FILE --output FILE
+Discovery mode (used by the scheduled workflow when final scores are available):
+  No comparison/output arguments. Grades every frozen
+  data/four-model-head-to-head/*-totals-market-comparison.json file with
+  data/nfl-historical-results.json. Writes separate derived results under
+  data/four-model-grades/totals/. It never changes frozen predictions.
+"""
 import argparse
 import json
+import os
 from pathlib import Path
 MODELS=("A","B","C","C-QB")
 
@@ -60,15 +70,56 @@ def grade(report,history):
     report["gradingStatus"]="COMPLETE" if completed==len(report["games"]) and completed else "PARTIALLY_GRADED" if completed else "PENDING_RESULTS"
     return report
 
+
+def grade_directory(data_dir, output_dir=None, history_path=None):
+    """Grade all frozen totals comparison files into a separate result folder."""
+    data_dir = Path(data_dir)
+    output_dir = Path(output_dir) if output_dir else data_dir / "four-model-grades" / "totals"
+    history_path = Path(history_path) if history_path else data_dir / "nfl-historical-results.json"
+    sources = sorted((data_dir / "four-model-head-to-head").glob("*-totals-market-comparison.json"))
+    if not sources:
+        print("No frozen four-model totals comparisons found; nothing to grade")
+        return []
+    if not history_path.exists():
+        raise FileNotFoundError("Missing historical results: " + str(history_path))
+    history = json.loads(history_path.read_text())
+    outputs = []
+    output_dir.mkdir(parents=True, exist_ok=True)
+    for source in sources:
+        report = json.loads(source.read_text())
+        graded = grade(report, history)
+        name = source.name.replace("-totals-market-comparison.json", "-totals-graded.json")
+        target = output_dir / name
+        data = json.dumps(graded, indent=2) + "\n"
+        if target.exists() and target.read_text() == data:
+            print(target, "UNCHANGED")
+            outputs.append({"path": str(target), "status": graded["gradingStatus"], "changed": False})
+            continue
+        temp = target.with_name("." + target.name + ".tmp")
+        temp.write_text(data)
+        os.replace(temp, target)
+        print(target, graded["gradingStatus"])
+        outputs.append({"path": str(target), "status": graded["gradingStatus"], "changed": True})
+    return outputs
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ("comparison", "history", "output"):
-        parser.add_argument("--" + name, type=Path, required=True)
+    parser.add_argument("--comparison", type=Path)
+    parser.add_argument("--history", type=Path)
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--data-dir", type=Path, default=Path("data"))
+    parser.add_argument("--output-dir", type=Path)
     args = parser.parse_args()
-    report = json.loads(args.comparison.read_text())
-    history = json.loads(args.history.read_text())
-    graded = grade(report, history)
-    with args.output.open("x") as out:
-        json.dump(graded, out, indent=2)
-    print(args.output, graded["gradingStatus"])
+    if args.comparison or args.output:
+        if not (args.comparison and args.history and args.output):
+            parser.error("--comparison, --history and --output are required together")
+        report = json.loads(args.comparison.read_text())
+        history = json.loads(args.history.read_text())
+        graded = grade(report, history)
+        with args.output.open("x") as out:
+            json.dump(graded, out, indent=2)
+        print(args.output, graded["gradingStatus"])
+        return
+    grade_directory(args.data_dir, args.output_dir, args.history)
 if __name__=="__main__":main()

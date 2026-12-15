@@ -15,7 +15,9 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Grade existing frozen four-model cards with refreshed finals
-        run: python3 scripts/nfl_four_model_head_to_head.py --grade-only
+        run: python3 scripts/nfl_four_model_head_to_head.py --grade-only --history-out "$RUNNER_TEMP/nfl-finals.json"
+      - name: Grade frozen four-model totals when final scores are available
+        run: python3 scripts/nfl_four_model_totals_grade.py --history "$RUNNER_TEMP/nfl-finals.json"
       - name: Commit separate result snapshots
         run: |
           git config user.name "github-actions[bot]"
