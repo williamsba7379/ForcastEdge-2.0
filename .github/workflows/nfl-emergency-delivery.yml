@@ -12,6 +12,12 @@ on:
         default: 'NO-CHANGE'
         type: choice
         options: [NO-CHANGE, EMERGENCY-DELIVER-ALL-64]
+      allow_after_deadline:
+        description: 'Only for an explicitly labelled late review after 11:30 AM Eastern'
+        required: false
+        type: choice
+        options: ['NO', 'ALLOW-LATE-REVIEW-AFTER-DEADLINE']
+        default: 'NO'
 permissions:
   contents: read
   actions: read
@@ -56,15 +62,28 @@ jobs:
           FORECASTEDGE_DELIVERY_SECRET: ${{ secrets.FORECASTEDGE_DELIVERY_SECRET }}
           FORECASTEDGE_ALERT_WEBHOOK: ${{ secrets.FORECASTEDGE_ALERT_WEBHOOK }}
           FORECASTEDGE_EMERGENCY_OUT: ${{ github.workspace }}/emergency-out
+          FORECASTEDGE_STATE_DIR: ${{ runner.temp }}/forecastedge-state
+          FORECASTEDGE_ALLOW_AFTER_DEADLINE: ${{ inputs.allow_after_deadline == 'ALLOW-LATE-REVIEW-AFTER-DEADLINE' && '1' || '0' }}
         run: |
           python3 tests/test_nfl_emergency_delivery.py
           bash ops/nfl-backup/emergency_delivery.sh
-      - name: Upload emergency delivery files and receipt
+      - name: Prepare sanitized receipt for artifact
+        if: always()
+        run: |
+          mkdir -p emergency-public
+          for name in delivery-receipt.json delivery-failed.json; do
+            if [ -f "emergency-out/$name" ]; then
+              python3 scripts/nfl_emergency_delivery.py sanitize \
+                --input "emergency-out/$name" \
+                --output "emergency-public/$name"
+            fi
+          done
+      - name: Upload sanitized delivery receipt
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: nfl-emergency-delivery-${{ github.run_id }}-${{ github.run_attempt }}
-          path: emergency-out
+          path: emergency-public
           if-no-files-found: warn
           retention-days: 90
       - name: Append delivery receipt to summary
@@ -74,13 +93,17 @@ jobs:
             python3 - <<'PY'
           import json, os
           r = json.load(open("emergency-out/delivery-receipt.json"))
+          stages = r.get("stages") or {}
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
-              out.write(f"**Emergency delivery status:** {r['status']}\\n\\n")
-              out.write(f"- Day: {r['day']}\\n- Games / predictions: {r['gameCount']} / {r['predictionCount']}\\n")
-              out.write(f"- NO BET: {r['noBet']}\\n- Timing: {r['deliveryTiming']}\\n")
-              out.write(f"- Archive SHA-256: `{r['archiveSHA256']}`\\n")
-              out.write(f"- Channel acceptance: {r.get('channelAcceptedAt', 'not sent')}\\n")
-              out.write(f"- User confirmed: {r['userConfirmed']} ({r['userReceiptStatus']})\\n")
+              out.write(f"**Emergency delivery status:** {r.get('status')}\n\n")
+              out.write(f"- Day: {r.get('day')}\n- Games / predictions: {r.get('gameCount')} / {r.get('predictionCount')}\n")
+              out.write(f"- NO BET: {r.get('noBet')}\n- Timing: {r.get('deliveryTiming')}\n")
+              out.write(f"- Archive SHA-256: `{r.get('archiveSHA256')}`\n")
+              out.write(f"- Published: {bool((stages.get('archivePublished') or {}).get('done'))}\n")
+              out.write(f"- Channel accepted: {r.get('channelAcceptedAt', 'not sent')}\n")
+              out.write(f"- Report opened: {bool((stages.get('reportOpened') or {}).get('done'))}\n")
+              out.write(f"- User confirmed: {r.get('userConfirmed')} ({r.get('userReceiptStatus')})\n")
+              out.write("- Signed links are not printed or uploaded; open the private webhook message on your device.\n")
           PY
           fi
       - name: Notify on emergency delivery failure
