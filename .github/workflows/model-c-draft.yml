@@ -168,10 +168,9 @@ jobs:
           python3 scripts/nfl_four_model_refresh.py --output "$REVIEW_DIR/refresh.json"
       - name: Generate experimental score and totals research (no market picks)
         if: steps.schedule.outputs.has_slate == 'true'
-        run: |
-          python3 scripts/nfl_four_model_totals_research.py \
-            --comparison "$REVIEW_DIR/refresh.json" --history data/nfl-historical-results.json \
-            --draft data/model-c-automated-draft.json --output "$REVIEW_DIR/projections.json"
+        run: python3 scripts/nfl_four_model_totals_research.py \
+          --comparison "$REVIEW_DIR/refresh.json" --history data/nfl-historical-results.json \
+          --draft data/model-c-automated-draft.json --output "$REVIEW_DIR/projections.json"
       - name: Test same-run review handoff
         if: steps.schedule.outputs.has_slate == 'true'
         run: python3 tests/test_nfl_current_week_review_handoff.py
@@ -379,7 +378,7 @@ jobs:
       FORECASTEDGE_RECOVERY_ACTOR: ${{ vars.FORECASTEDGE_RECOVERY_ACTOR }}
       FORECASTEDGE_INDEPENDENT_DATE: ${{ inputs.eastern_date }}
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf39b85af677262 # v4.4.0
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
       - name: Verify the shared publication receipt
@@ -403,7 +402,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf39b85af677262 # v4.4.0
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
       - name: Send failure alert
