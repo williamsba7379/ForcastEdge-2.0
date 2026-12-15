@@ -34,12 +34,9 @@ PRE = stamp("2026-12-16T15:50:00Z")       # 10:50 ET
 LATE = stamp("2026-12-16T16:05:00Z")      # 11:05 ET
 EDGE = stamp("2026-12-16T16:29:00Z")      # 11:29 ET
 PAST = stamp("2026-12-16T16:31:00Z")      # 11:31 ET
-SYSTEMD = "/tmp/sysd/root/usr/bin/systemd-analyze"
-SYSTEMD_LD = (":".join([
-    "/tmp/sysd/root/usr/lib/x86_64-linux-gnu/systemd",
-    "/tmp/sysd/root/usr/lib/x86_64-linux-gnu",
-    "/tmp/sysd/root/lib/x86_64-linux-gnu",
-]))
+import shutil
+SYSTEMD = shutil.which("systemd-analyze") or ""
+SYSTEMD_LD = os.environ.get("LD_LIBRARY_PATH", "")
 ENV_KEYS = ("FORECASTEDGE_EMERGENCY_AUTO", "FORECASTEDGE_STATE_DIR", "FORECASTEDGE_EMERGENCY_OUT",
             "FORECASTEDGE_PUBLICATION_URL", "FORECASTEDGE_PUBLICATION_TOKEN",
             "FORECASTEDGE_DELIVERY_BASE_URL", "FORECASTEDGE_DELIVERY_SECRET",
@@ -166,7 +163,7 @@ class Recovery39Tests(unittest.TestCase):
         env = dict(os.environ, LD_LIBRARY_PATH=SYSTEMD_LD)
 
         def run(expr):
-            return subprocess.run([SYSTEMD, "calendar", expr], capture_output=True,
+            return subprocess.run([SYSTEMD, "calendar", "--base-time=2026-12-15 12:00:00 UTC", expr], capture_output=True,
                                   text=True, env=env, timeout=20)
 
         old = run("Wed *-*-* 10:20..11:25/5:00 America/New_York")
@@ -498,7 +495,7 @@ class Recovery39Tests(unittest.TestCase):
         self.assertEqual(event_file.stat().st_mode & 0o077, 0)
         self.assertIn(event_file.stat().st_mode & 0o777, (0o400, 0o600))
         saved = json.loads(event_file.read_text())
-        self.assertIn("sig=", saved["deliveryLinks"]["reportUrl"])
+        self.assertNotIn("sig=", event_file.read_text())
         self.assertNotIn("sig=", "\n".join(printed))
         self.assertNotIn("deliveryLinks", "\n".join(printed))
 

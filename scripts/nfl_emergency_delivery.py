@@ -1085,7 +1085,7 @@ def auto_deliver(day=None, now=None, runner=None, clock=None, sender=None):
             return {"status": "AWAITING_USER_CONFIRMATION", "day": target, "userConfirmed": False,
                     "deliveryStage": state.get("deliveryStage", "CHANNEL_ACCEPTED"),
                     "channelAcceptedAt": state.get("channelAcceptedAt")}
-    state_root = Path(os.environ.get("FORECASTEDGE_STATE_DIR") or tempfile.gettempdir())
+    state_root = Path(os.environ.get("FORECASTEDGE_STATE_DIR") or (Path(tempfile.gettempdir()) / ("forecastedge-" + str(os.getuid()))))
     lock_dir = state_root
     lock_dir.mkdir(mode=0o700, parents=True, exist_ok=True)
     try:
@@ -1105,10 +1105,8 @@ def auto_deliver(day=None, now=None, runner=None, clock=None, sender=None):
         local_block = _local_state_check(state_root, target, clock())
         if local_block:
             return local_block
-        if state_status == "UNAVAILABLE":
-            # Shared state unavailable: local accepted marker already checked; continue only if
-            # no local delivery exists, otherwise avoid duplicate sends.
-            pass
+        if state_status not in ("VERIFIED","NOT_DELIVERED"):
+            raise EmergencyError("Cannot establish shared receipt state. Keep original archive pending.")
         out_root = Path(os.environ.get("FORECASTEDGE_EMERGENCY_OUT") or (state_root / "emergency-out"))
         delivery_base = os.environ.get("FORECASTEDGE_DELIVERY_BASE_URL")
         delivery_secret = os.environ.get("FORECASTEDGE_DELIVERY_SECRET")
@@ -1125,6 +1123,8 @@ def auto_deliver(day=None, now=None, runner=None, clock=None, sender=None):
                     delivery_secret=delivery_secret, webhook=None, sender=sender, clock=clock,
                     state_root=state_root)
                 return _auto_result(target, result, "frozen_normal")
+            if normal_status != "NO_ARCHIVE":
+                raise EmergencyError("Normal archive lookup unresolved")
             emergency_receipt = _emergency_receipt(target, publication_url, token)
             emergency_status = emergency_receipt.get("status") if isinstance(emergency_receipt, dict) else None
             if emergency_status in ("EMERGENCY_SEALED", "VERIFIED"):
@@ -1138,6 +1138,8 @@ def auto_deliver(day=None, now=None, runner=None, clock=None, sender=None):
                     pass
                 else:
                     return _auto_result(target, result, "stored_emergency")
+            if emergency_status != "NO_ARCHIVE":
+                raise EmergencyError("Emergency archive lookup unresolved")
             if now_local.time() < PRE_CUTOFF_RESCUE:
                 return {"status": "PREPARATION_PENDING", "day": target}
         env = dict(os.environ, FORECASTEDGE_EMERGENCY_DAY=target)

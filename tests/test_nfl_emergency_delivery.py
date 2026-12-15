@@ -290,7 +290,7 @@ class EmergencyDeliveryTests(unittest.TestCase):
         event = json.loads(events[0].read_text())
         self.assertEqual(event["status"], "VERIFIED")
         self.assertEqual(event["kind"], "emergency")
-        self.assertIn("/deliver/" + DAY, event["deliveryLinks"]["reportUrl"])
+        self.assertNotIn("deliveryLinks", event)
         self.assertFalse(event["userConfirmed"])
 
     def test_auto_fallback_skips_delivered_and_runs_when_missing(self):

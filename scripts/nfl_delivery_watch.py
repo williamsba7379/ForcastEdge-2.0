@@ -69,16 +69,22 @@ def flush(root):
             is_delivery = event_data.get("status") == "VERIFIED" and event_data.get("day")
             claim = None
             if is_delivery:
+                event_data.pop("deliveryLinks", None)
+                base = os.environ.get("FORECASTEDGE_DELIVERY_BASE_URL") or os.environ.get("FORECASTEDGE_PUBLICATION_URL")
+                secret = os.environ.get("FORECASTEDGE_DELIVERY_SECRET") or os.environ.get("FORECASTEDGE_PUBLICATION_TOKEN")
                 try:
                     claim = _channel_claim(event_data)
                 except Exception:
                     claim = None
-                if claim and claim.get("status") in ("ALREADY_ACCEPTED", "IN_PROGRESS", "OUTCOME_UNKNOWN"):
-                    save(done, {"id": path.stem, "duplicateBlocked": claim.get("status")})
+                status = (claim or {}).get("status")
+                if status == "ALREADY_ACCEPTED":
+                    save(done, {"id": path.stem, "duplicateBlocked": status})
                     continue
-                if claim and claim.get("status") == "DEADLINE_MISSED":
-                    failed.append((path.stem, "DEADLINE_MISSED"))
+                if status != "CLAIMED":
+                    failed.append((path.stem, "CLAIM_PENDING"))
                     continue
+                if base and secret:
+                    event_data["deliveryLinks"] = delivery_links(event_data["day"], event_data.get("kind","normal"), base, secret, utcnow())
             try:
                 send(os.environ["FORECASTEDGE_ALERT_URL"], event_data)
                 save(done, {"id": path.stem})
@@ -96,7 +102,7 @@ def flush(root):
                     except Exception:
                         pass
                     if status == "UNKNOWN":
-                        save(done, {"id": path.stem, "outcome": "UNKNOWN"})
+                        failed.append((path.stem, "UNKNOWN"))
                         continue
                 failed.append((path.stem, type(exc).__name__))
         if failed:
@@ -106,7 +112,7 @@ def flush(root):
 def event(root, day, code, **detail):
     key = f"nfl-{day}-{code}"
     message = dict(id=key, day=day, status=code, **detail)
-    save(root / (key + ".json"), message)
+    save(root / (key + ".json"), {k:v for k,v in message.items() if k != "deliveryLinks"})
     logged = {key: value for key, value in message.items() if key != "deliveryLinks"}
     if "deliveryLinks" in message:
         logged["hasSignedLinks"] = bool(message["deliveryLinks"])
