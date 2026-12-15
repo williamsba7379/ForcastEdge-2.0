@@ -10,6 +10,18 @@ on:
       - 'tests/test_nfl_recovery_34.py'
       - 'scripts/compare_models_week7.py'
       - 'ops/nfl34/**'
+      - 'ops/nfl35/**'
+      - 'ops/nfl36/**'
+      - 'ops/nfl37/**'
+      - 'scripts/forecastedge_notify.py'
+      - 'scripts/forecastedge_health_alert.py'
+      - 'scripts/forecastedge_health_monitor.py'
+      - 'scripts/nfl_archive_backup.py'
+      - 'tests/test_nfl_recovery_35.py'
+      - 'tests/test_nfl_recovery_37.py'
+      - '.github/workflows/model-c-draft.yml'
+      - '.github/workflows/forecastedge-health.yml'
+      - '.github/workflows/forecastedge-history.yml'
       - '.github/workflows/nfl-four-model-grading-tests.yml'
   workflow_dispatch:
 permissions:
@@ -25,3 +37,6 @@ jobs:
           python3 tests/test_nfl_four_model_totals_grade.py
           python3 tests/test_nfl_four_model_projection_consistency.py
           python3 tests/test_nfl_recovery_34.py
+          python3 tests/test_nfl_recovery_37.py
+      - name: Run full isolated regression suite
+        run: python3 -m unittest discover -s tests -v

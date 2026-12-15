@@ -1,0 +1,95 @@
+name: ForecastEdge NFL emergency delivery
+on:
+  workflow_dispatch:
+    inputs:
+      eastern_date:
+        description: 'Current Wednesday in YYYY-MM-DD (Eastern)'
+        required: true
+        type: string
+      confirm:
+        description: 'Type EMERGENCY-DELIVER-ALL-64 to build and deliver'
+        required: true
+        default: 'NO-CHANGE'
+        type: choice
+        options: [NO-CHANGE, EMERGENCY-DELIVER-ALL-64]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  emergency:
+    if: inputs.confirm == 'EMERGENCY-DELIVER-ALL-64'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    concurrency:
+      group: nfl-emergency-delivery-${{ github.ref }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Verify Wednesday date and confirmation
+        env:
+          TARGET_DAY: ${{ inputs.eastern_date }}
+          CONFIRM: ${{ inputs.confirm }}
+        run: |
+          python3 - <<'PY'
+          import datetime as dt, os, sys
+          from zoneinfo import ZoneInfo
+          now = dt.datetime.now(ZoneInfo("America/New_York"))
+          day = now.date().isoformat()
+          if now.weekday() != 2 or os.environ["TARGET_DAY"] != day:
+              print(f"::error::Emergency delivery requires Wednesday {day} Eastern; got {os.environ['TARGET_DAY']}.")
+              sys.exit(1)
+          if os.environ["CONFIRM"] != "EMERGENCY-DELIVER-ALL-64":
+              print("::error::Confirmation string is not EMERGENCY-DELIVER-ALL-64.")
+              sys.exit(1)
+          if now.time() < dt.time(10, 0):
+              print("::error::Emergency delivery opens at 10:00 AM Eastern.")
+              sys.exit(1)
+          print(f"Emergency delivery confirmed for {day}.")
+          PY
+      - name: Run emergency preparation and deliver all predictions
+        env:
+          FORECASTEDGE_PUBLICATION_URL: ${{ vars.FORECASTEDGE_PUBLICATION_URL }}
+          FORECASTEDGE_PUBLICATION_TOKEN: ${{ secrets.FORECASTEDGE_PUBLICATION_TOKEN }}
+          FORECASTEDGE_DELIVERY_BASE_URL: ${{ vars.FORECASTEDGE_DELIVERY_BASE_URL }}
+          FORECASTEDGE_DELIVERY_SECRET: ${{ secrets.FORECASTEDGE_DELIVERY_SECRET }}
+          FORECASTEDGE_ALERT_WEBHOOK: ${{ secrets.FORECASTEDGE_ALERT_WEBHOOK }}
+          FORECASTEDGE_EMERGENCY_OUT: ${{ github.workspace }}/emergency-out
+        run: |
+          python3 tests/test_nfl_emergency_delivery.py
+          bash ops/nfl-backup/emergency_delivery.sh
+      - name: Upload emergency delivery files and receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: nfl-emergency-delivery-${{ github.run_id }}-${{ github.run_attempt }}
+          path: emergency-out
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Append delivery receipt to summary
+        if: always()
+        run: |
+          if [ -f emergency-out/delivery-receipt.json ]; then
+            python3 - <<'PY'
+          import json, os
+          r = json.load(open("emergency-out/delivery-receipt.json"))
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
+              out.write(f"**Emergency delivery status:** {r['status']}\\n\\n")
+              out.write(f"- Day: {r['day']}\\n- Games / predictions: {r['gameCount']} / {r['predictionCount']}\\n")
+              out.write(f"- NO BET: {r['noBet']}\\n- Timing: {r['deliveryTiming']}\\n")
+              out.write(f"- Archive SHA-256: `{r['archiveSHA256']}`\\n")
+              out.write(f"- Channel acceptance: {r.get('channelAcceptedAt', 'not sent')}\\n")
+              out.write(f"- User confirmed: {r['userConfirmed']} ({r['userReceiptStatus']})\\n")
+          PY
+          fi
+      - name: Notify on emergency delivery failure
+        if: failure()
+        env:
+          FORECASTEDGE_ALERT_WEBHOOK: ${{ secrets.FORECASTEDGE_ALERT_WEBHOOK }}
+          WORKFLOW: ${{ github.workflow }}
+          EVENT: ${{ github.event_name }}
+          SCHEDULE: emergency-delivery
+          ALERT_STATUS: emergency_delivery_failed
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python3 scripts/forecastedge_notify.py

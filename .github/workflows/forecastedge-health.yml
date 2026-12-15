@@ -22,3 +22,7 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add data/forecastedge-health.json
           git diff --cached --quiet || (git commit -m 'Update health report' && git push)
+      - name: Alert on unhealthy workflow status
+        env:
+          FORECASTEDGE_ALERT_WEBHOOK: ${{ secrets.FORECASTEDGE_ALERT_WEBHOOK }}
+        run: python3 scripts/forecastedge_health_alert.py
