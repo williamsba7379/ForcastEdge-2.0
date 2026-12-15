@@ -379,7 +379,7 @@ jobs:
       FORECASTEDGE_RECOVERY_ACTOR: ${{ vars.FORECASTEDGE_RECOVERY_ACTOR }}
       FORECASTEDGE_INDEPENDENT_DATE: ${{ inputs.eastern_date }}
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@11d5960a326750d5838078e36cf39b85af677262 # v4.4.0
         with:
           persist-credentials: false
       - name: Verify the shared publication receipt
@@ -398,11 +398,12 @@ jobs:
     needs: [prepare, deliver, verify]
     if: >-
       always() && (needs.prepare.result == 'failure' || needs.deliver.result == 'failure' ||
-      needs.verify.result == 'failure')
+      needs.verify.result == 'failure' || needs.prepare.result == 'cancelled' ||
+      needs.deliver.result == 'cancelled' || needs.verify.result == 'cancelled')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@11d5960a326750d5838078e36cf39b85af677262 # v4.4.0
         with:
           persist-credentials: false
       - name: Send failure alert
@@ -410,7 +411,10 @@ jobs:
           FORECASTEDGE_ALERT_WEBHOOK: ${{ secrets.FORECASTEDGE_ALERT_WEBHOOK }}
           ALERT_STATUS: >-
             ${{ needs.prepare.result == 'failure' && 'prepare_failed' ||
-            needs.deliver.result == 'failure' && 'deliver_failed' || 'verify_failed' }}
+            needs.prepare.result == 'cancelled' && 'prepare_cancelled' ||
+            needs.deliver.result == 'failure' && 'deliver_failed' ||
+            needs.deliver.result == 'cancelled' && 'deliver_cancelled' ||
+            needs.verify.result == 'cancelled' && 'verify_cancelled' || 'verify_failed' }}
           WORKFLOW: ${{ github.workflow }}
           EVENT: ${{ github.event_name }}
           SCHEDULE: ${{ github.event.schedule }}
