@@ -1,0 +1,38 @@
+name: Recovery 3.9 temporary overlay
+on:
+  push:
+    branches: [repair/nfl-recovery-3-7-buffy-20261215]
+    paths: ['.github/workflows/recovery39-apply.yml']
+permissions:
+  contents: write
+jobs:
+  apply:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+      - name: Download verified Recovery 3.9 package
+        run: |
+          curl -fsSL -o /tmp/recovery39.zip "https://forecastedge-recovery-39-audit-g39pnb-preview.freebuff.site/download/FORECASTEDGE-BUFFY-RECOVERY-3.9-AUDIT.zip"
+          echo "1e4c7e9db383c8d13a02a5b10e6ae4030a3e575de4f9f9e55d3d9bdf44f643fe  /tmp/recovery39.zip" | sha256sum -c -
+          rm -rf /tmp/recovery39 && mkdir -p /tmp/recovery39
+          unzip -q /tmp/recovery39.zip -d /tmp/recovery39
+          SRC=$(find /tmp/recovery39 -maxdepth 2 -type d -name SOURCE | head -n 1)
+          test -n "$SRC"
+          (cd "$SRC" && find . -type f ! -path './.github/*' -print0 | tar --null -T - -cf -) | tar -xf - -C "$GITHUB_WORKSPACE"
+          git status --short
+      - name: Commit non-workflow files only
+        run: |
+          git config user.name "ForecastEdge Recovery Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A -- . ':!.github/workflows'
+          if git diff --cached --quiet; then
+            echo "No non-workflow changes to commit"
+            exit 0
+          fi
+          git commit -m "Recovery 3.9: apply verified package overlay [skip ci]"
+          git push origin HEAD:repair/nfl-recovery-3-7-buffy-20261215
