@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-15T23:46:09.826080+00:00",
+  "checkedAt": "2026-12-16T11:55:07.104520+00:00",
   "checks": [
     {
       "name": "NFL scoreboard",
@@ -7,12 +7,12 @@
       "cadenceHours": 3,
       "staleAfterHours": 9,
       "latestConclusion": "success",
-      "latestRunUrl": "https://github.com/williamsba7379/ForcastEdge-2.0/actions/runs/49534773954",
+      "latestRunUrl": "https://github.com/williamsba7379/ForcastEdge-2.0/actions/runs/49730258597",
       "latestRunStatus": "completed",
-      "lastSuccessAt": "2026-12-15T11:58:55Z",
-      "ageHours": 11.8,
-      "status": "delayed",
-      "reason": "Last successful run was 11.8 hours ago."
+      "lastSuccessAt": "2026-12-16T05:54:28Z",
+      "ageHours": 6.0,
+      "status": "healthy",
+      "reason": "Last successful run 6.0 hours ago."
     },
     {
       "name": "NFL schedule",
@@ -20,12 +20,12 @@
       "cadenceHours": 24,
       "staleAfterHours": 48,
       "latestConclusion": "success",
-      "latestRunUrl": "https://github.com/williamsba7379/ForcastEdge-2.0/actions/runs/49491852105",
+      "latestRunUrl": "https://github.com/williamsba7379/ForcastEdge-2.0/actions/runs/49721282179",
       "latestRunStatus": "completed",
-      "lastSuccessAt": "2026-12-15T07:51:58Z",
-      "ageHours": 15.9,
+      "lastSuccessAt": "2026-12-16T04:49:07Z",
+      "ageHours": 7.1,
       "status": "healthy",
-      "reason": "Last successful run 15.9 hours ago."
+      "reason": "Last successful run 7.1 hours ago."
     },
     {
       "name": "Weekly prediction draft",
@@ -36,9 +36,9 @@
       "latestRunUrl": "https://github.com/williamsba7379/ForcastEdge-2.0/actions/runs/48478807169",
       "latestRunStatus": "completed",
       "lastSuccessAt": "2026-12-10T05:20:37Z",
-      "ageHours": 138.4,
+      "ageHours": 150.6,
       "status": "healthy",
-      "reason": "Last successful run 138.4 hours ago."
+      "reason": "Last successful run 150.6 hours ago."
     }
   ],
   "note": "Workflow run checks, not a guarantee that published content is current."
