@@ -1,0 +1,23 @@
+{
+  "engine": "b2160ac49ec411ee204dad0166d7353f153b2c5e",
+  "manifest": {
+    "checked": 33,
+    "matched": 33,
+    "method": "GitHub exact commit UTF8 retrieval; PostgreSQL SHA256 comparison",
+    "batches": [
+      8,
+      8,
+      8,
+      9
+    ]
+  },
+  "archive": {
+    "readback": 2,
+    "verified": 2
+  },
+  "python": {
+    "independentRun": false,
+    "blocker": "git ls-remote failed DNS resolution exit 128"
+  },
+  "live": "NO-GO"
+}
