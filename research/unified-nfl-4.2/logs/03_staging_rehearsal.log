@@ -1,0 +1,30 @@
+{
+  "all_checks_passed": true,
+  "blocked_count": 0,
+  "checks": {
+    "16_games_research_only": true,
+    "authenticated_receipt_verified": true,
+    "conflicting_duplicate_rejected": true,
+    "deadline_boundary_rejected_atomically": true,
+    "exact_engine_and_selector_pins": true,
+    "exact_engine_select_matches_recorded_week15": true,
+    "http_health_ok": true,
+    "http_tick_authenticated_idle": true,
+    "http_tick_unauthenticated_rejected": true,
+    "hypothetical_kept_separate": true,
+    "identical_archive_replay_idempotent": true,
+    "injury_triage_kept_separate": true,
+    "jax_hou_matches_recorded_compat": true,
+    "job_enqueued": true,
+    "job_published_research_only": true,
+    "late_job_claimed_before_deadline": true,
+    "no_production_or_duplicate_rows": true,
+    "sealed_inside_deadline": true,
+    "supplements_separate": true
+  },
+  "count": 16,
+  "errors": [],
+  "receipt_id": "6403e3eb-bff4-40b9-a308-6bfd8e4a4426",
+  "selected_count": 16,
+  "status": "RESEARCH_ONLY"
+}

@@ -1,0 +1,47 @@
+{
+  "tests": [
+    {
+      "name": "valid",
+      "pass": true
+    },
+    {
+      "name": "late",
+      "pass": true
+    },
+    {
+      "name": "early kickoff",
+      "pass": true
+    },
+    {
+      "name": "missing official",
+      "pass": true
+    },
+    {
+      "name": "missing input",
+      "pass": true
+    },
+    {
+      "name": "wrong week",
+      "pass": true
+    },
+    {
+      "name": "bad receipt",
+      "pass": true
+    },
+    {
+      "name": "archive failure",
+      "pass": true
+    },
+    {
+      "name": "late receipt",
+      "pass": true
+    },
+    {
+      "name": "incomplete",
+      "pass": true
+    }
+  ],
+  "fixtureOnly": true,
+  "live": "BLOCKED",
+  "limitations": "Host evidence booleans and receipt are not authenticated by gate. Archive must enforce deadline atomically; no worker connection."
+}

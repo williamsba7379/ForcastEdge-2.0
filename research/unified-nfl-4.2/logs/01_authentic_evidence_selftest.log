@@ -1,0 +1,159 @@
+{
+  "all_checks_passed": true,
+  "analysis": "Unified NFL Research Integration 4.2 live free-source evidence self-test",
+  "checked_at_utc": "2026-12-17T21:27:25.164423Z",
+  "checks": {
+    "committed_evidence_hashes_match": true,
+    "jaguars_page_verified_pre_freeze": true,
+    "live_pages_not_used_as_engine_points": true,
+    "nflverse_authentic_cache_manifest_verified": true,
+    "texans_page_rejected_late": true,
+    "two_live_official_pages_fetched": true
+  },
+  "committed_evidence": {
+    "apply_to_engine": false,
+    "engine_points_applied": 0.0,
+    "evidence_entries": 2,
+    "injury_triage_players": 2,
+    "official_evidence_sha256": "de3cb5b38c4d2ce6793f635a6920832895dccfe604aa34f8d2576e36fa61979d",
+    "snapshot_sha256": "0c23e8caa0b72fd333d655eda254fd41501f279fccd48d62f2159a863d907156"
+  },
+  "errors": [],
+  "freeze_utc": "2026-12-16T16:00:00Z",
+  "live_sources": [
+    {
+      "bytes": 870862,
+      "final_url": "https://www.jaguars.com/news/tight-timeline-liam-coen-gives-update-on-trevor-lawrence-day-after-week-14-win-over-steelers",
+      "http_status": 200,
+      "key": "official_jaguars_lawrence",
+      "player": "Trevor Lawrence",
+      "pre_freeze": true,
+      "published": "2026-12-16T14:53:26.153000Z",
+      "reason": null,
+      "retrieved_at": "2026-12-17T21:27:25.289763Z",
+      "sha256": "a49fd111ea54eab1e6501477bad8c831995925c735fa6bc9348e96324967728d",
+      "status": "conditional_backup",
+      "team": "JAX",
+      "url": "https://www.jaguars.com/news/tight-timeline-liam-coen-gives-update-on-trevor-lawrence-day-after-week-14-win-over-steelers",
+      "verification": "VERIFIED"
+    },
+    {
+      "bytes": 416393,
+      "final_url": "https://www.houstontexans.com/news/week-15-injury-report-texans-vs-jaguars",
+      "http_status": 200,
+      "key": "official_texans_lawrence",
+      "player": "Trevor Lawrence",
+      "pre_freeze": false,
+      "published": "2026-12-16T23:13:38.486000Z",
+      "reason": "PUBLISHED_AT_OR_AFTER_CUTOFF",
+      "retrieved_at": "2026-12-17T21:27:25.433280Z",
+      "sha256": "7f310303e1aa88004bb2b152ed8b0205af8c4fcfd6eda5032bfded80b8a9cdb1",
+      "status": "injury_dnp",
+      "team": "HOU",
+      "url": "https://www.houstontexans.com/news/week-15-injury-report-texans-vs-jaguars",
+      "verification": "REJECTED_LATE"
+    }
+  ],
+  "nflverse_cache": {
+    "cache_dir": "/workspace/chats/f08de51b29bcc5f0a44bc618/modelb_work/cache_r2_6",
+    "entries": [
+      {
+        "bytes": 519017,
+        "evidence_key": "nflverse:games.csv.gz",
+        "sha256": "ca26344ffa25d3e825f4a1fa293a5281541137358b42e3de5d88bc1769e1c196"
+      },
+      {
+        "bytes": 76599,
+        "evidence_key": "nflverse:stats_team_week_2023.csv.gz",
+        "sha256": "7d63435f499c5c15d04128f0d383277b563ed4880f0ee144633c243bea3fa80b"
+      },
+      {
+        "bytes": 1237414,
+        "evidence_key": "nflverse:stats_player_week_2023.csv.gz",
+        "sha256": "22090e8576530480138c77f36a03a55ac044098b343a6025841fbcc19aab05fb"
+      },
+      {
+        "bytes": 500319,
+        "evidence_key": "nflverse:snap_counts_2023.csv.gz",
+        "sha256": "11fbfcfaaf3e0eeef4cbf159821a0e48d9824e84fccbab26b8e50c6f67ad8830"
+      },
+      {
+        "bytes": 140729,
+        "evidence_key": "nflverse:injuries_2023.csv.gz",
+        "sha256": "fc8468eeeaff24151ee94d5d718116cee2baceee07b3ee151c4d42a6aec763e2"
+      },
+      {
+        "bytes": 76775,
+        "evidence_key": "nflverse:stats_team_week_2024.csv.gz",
+        "sha256": "dd7fbd968faf0a4fb342d14e388a23734bf69ec2aeb02cb40f704760cbebc39f"
+      },
+      {
+        "bytes": 1243925,
+        "evidence_key": "nflverse:stats_player_week_2024.csv.gz",
+        "sha256": "ddbc59749c5573ee010bf1e77743dd6bb9625913ed72218a035760a7d0a066bf"
+      },
+      {
+        "bytes": 502822,
+        "evidence_key": "nflverse:snap_counts_2024.csv.gz",
+        "sha256": "fe1d819db55d6e333057a8efcec52e8506ef111c7961b0e0411310393bb912bb"
+      },
+      {
+        "bytes": 157383,
+        "evidence_key": "nflverse:injuries_2024.csv.gz",
+        "sha256": "7fe70c7b1ec165e2fcdf57f29034f8ec104875071600e30eafdb1849591e2a45"
+      },
+      {
+        "bytes": 76538,
+        "evidence_key": "nflverse:stats_team_week_2025.csv.gz",
+        "sha256": "ba9146b80301433caed848df7d03d53efd47607493c96971108eb29ade6af947"
+      },
+      {
+        "bytes": 1262001,
+        "evidence_key": "nflverse:stats_player_week_2025.csv.gz",
+        "sha256": "f1d4ae78726f8164b13ad60d1ee8c264753d92d266dc1f2f45a6086c0a21816a"
+      },
+      {
+        "bytes": 504063,
+        "evidence_key": "nflverse:snap_counts_2025.csv.gz",
+        "sha256": "66e3e0ff4c61856101718c770a6378112ad0788b10587d25cb574a6bfa17d6a8"
+      },
+      {
+        "bytes": 127360,
+        "evidence_key": "nflverse:injuries_2025.csv.gz",
+        "sha256": "6f1a882aa738b685dac09f15f67bc1f891c9bc258148c98138f8589c9b08300b"
+      },
+      {
+        "bytes": 56542,
+        "evidence_key": "nflverse:stats_team_week_2026.csv.gz",
+        "sha256": "8fc89ce74492b9a956880396524fd1658cc831f9e0f11c2f9617c4676dbd4e14"
+      },
+      {
+        "bytes": 935482,
+        "evidence_key": "nflverse:stats_player_week_2026.csv.gz",
+        "sha256": "8025e5a9114e564fb7892a68fbd4d0666a9938bcca02e6f3dd7896211e1b658b"
+      },
+      {
+        "bytes": 368173,
+        "evidence_key": "nflverse:snap_counts_2026.csv.gz",
+        "sha256": "9d574846b30420c2c171e7a4527f81b6ce9074bf0bcf5b96b575ad7575a45dac"
+      },
+      {
+        "bytes": 103211,
+        "evidence_key": "nflverse:injuries_2026.csv.gz",
+        "sha256": "d6cdbea5639bc238be39956c5dbd4c82cbd2587e94bb1debf90da42b7d35e6eb"
+      },
+      {
+        "bytes": 378727,
+        "evidence_key": "nflverse_weather:weather_pregame.json",
+        "sha256": "21363e589376e824c8b1e787f48a6cd8850ddffa2bbc6e41b2838b6c1fd11755"
+      }
+    ],
+    "files_verified": 18,
+    "manifest_sha256": "bf4bf3033b03ff02fbfdf283dd592454aa1ebf004e4b94aa771ce8da8d412bbf",
+    "retrieved_at_utc": "2026-12-17T18:46:20.509161+00:00"
+  },
+  "rejected_late_live_count": 1,
+  "research_only": true,
+  "verified_live_count": 1,
+  "wager": "NO BET"
+}

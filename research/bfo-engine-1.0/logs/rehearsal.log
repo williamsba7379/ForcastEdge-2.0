@@ -1,0 +1,259 @@
+$ python3 research/bfo-engine-1.0/prospective_rehearsal.py --season 2026 --week 15 --out-dir research/bfo-engine-1.0/rehearsal
+started_at_utc: 2026-12-17T17:59:14Z
+weather 2026 2026-12-18 2026-12-22 batch 1
+weather 2026 2026-12-18 2026-12-22 batch 2
+{
+  "all_checks_passed": true,
+  "audits": {
+    "all_evidence_before_freeze_games": 16,
+    "all_games_unplayed_in_source_cache": true,
+    "causal_violations": 0,
+    "forbidden_outcome_or_market_keys": 0,
+    "games": 16,
+    "injury_timestamp_verified_sides": 0,
+    "outcomes_read": false,
+    "timestamp_error_examples": [],
+    "timestamp_errors": 0,
+    "total_team_sides": 32,
+    "weather_available_games": 16
+  },
+  "csv_bytes": 6353,
+  "csv_file": "week15_predictions.csv",
+  "failed_checks": [],
+  "game_count": 16,
+  "games": [
+    {
+      "game_id": "2026_15_SF_LAC",
+      "picks": {
+        "b_fo": "SF",
+        "b_so": "SF",
+        "model_b": "SF"
+      },
+      "research_selector_pick": "SF",
+      "signed_margins": {
+        "b_fo": -19.3954,
+        "b_so": -19.3954,
+        "model_b": -17.43
+      }
+    },
+    {
+      "game_id": "2026_15_SEA_PHI",
+      "picks": {
+        "b_fo": "SEA",
+        "b_so": "SEA",
+        "model_b": "SEA"
+      },
+      "research_selector_pick": "SEA",
+      "signed_margins": {
+        "b_fo": -13.2961,
+        "b_so": -13.2961,
+        "model_b": -13.58
+      }
+    },
+    {
+      "game_id": "2026_15_CHI_BUF",
+      "picks": {
+        "b_fo": "BUF",
+        "b_so": "BUF",
+        "model_b": "BUF"
+      },
+      "research_selector_pick": "BUF",
+      "signed_margins": {
+        "b_fo": 1.9385,
+        "b_so": 1.9438,
+        "model_b": 2.73
+      }
+    },
+    {
+      "game_id": "2026_15_ATL_WAS",
+      "picks": {
+        "b_fo": "WAS",
+        "b_so": "WAS",
+        "model_b": "WAS"
+      },
+      "research_selector_pick": "WAS",
+      "signed_margins": {
+        "b_fo": 6.1457,
+        "b_so": 6.1457,
+        "model_b": 7.19
+      }
+    },
+    {
+      "game_id": "2026_15_BAL_PIT",
+      "picks": {
+        "b_fo": "PIT",
+        "b_so": "PIT",
+        "model_b": "PIT"
+      },
+      "research_selector_pick": "PIT",
+      "signed_margins": {
+        "b_fo": 5.3085,
+        "b_so": 5.3599,
+        "model_b": 7.35
+      }
+    },
+    {
+      "game_id": "2026_15_CIN_CAR",
+      "picks": {
+        "b_fo": "CIN",
+        "b_so": "CIN",
+        "model_b": "CIN"
+      },
+      "research_selector_pick": "CIN",
+      "signed_margins": {
+        "b_fo": -5.0409,
+        "b_so": -5.0409,
+        "model_b": -4.58
+      }
+    },
+    {
+      "game_id": "2026_15_CLE_NYG",
+      "picks": {
+        "b_fo": "CLE",
+        "b_so": "CLE",
+        "model_b": "NYG"
+      },
+      "research_selector_pick": "NYG",
+      "signed_margins": {
+        "b_fo": -0.787,
+        "b_so": -0.787,
+        "model_b": 0.12
+      }
+    },
+    {
+      "game_id": "2026_15_IND_TEN",
+      "picks": {
+        "b_fo": "IND",
+        "b_so": "IND",
+        "model_b": "IND"
+      },
+      "research_selector_pick": "IND",
+      "signed_margins": {
+        "b_fo": -0.8074,
+        "b_so": -0.8074,
+        "model_b": -2.11
+      }
+    },
+    {
+      "game_id": "2026_15_JAX_HOU",
+      "picks": {
+        "b_fo": "JAX",
+        "b_so": "JAX",
+        "model_b": "JAX"
+      },
+      "research_selector_pick": "JAX",
+      "signed_margins": {
+        "b_fo": -6.0987,
+        "b_so": -6.1008,
+        "model_b": -6.42
+      }
+    },
+    {
+      "game_id": "2026_15_MIA_GB",
+      "picks": {
+        "b_fo": "GB",
+        "b_so": "GB",
+        "model_b": "GB"
+      },
+      "research_selector_pick": "GB",
+      "signed_margins": {
+        "b_fo": 12.1684,
+        "b_so": 12.1684,
+        "model_b": 12.5
+      }
+    },
+    {
+      "game_id": "2026_15_NO_TB",
+      "picks": {
+        "b_fo": "TB",
+        "b_so": "TB",
+        "model_b": "TB"
+      },
+      "research_selector_pick": "TB",
+      "signed_margins": {
+        "b_fo": 7.3872,
+        "b_so": 7.3872,
+        "model_b": 8.19
+      }
+    },
+    {
+      "game_id": "2026_15_NYJ_ARI",
+      "picks": {
+        "b_fo": "NYJ",
+        "b_so": "NYJ",
+        "model_b": "NYJ"
+      },
+      "research_selector_pick": "NYJ",
+      "signed_margins": {
+        "b_fo": -6.156,
+        "b_so": -6.4691,
+        "model_b": -5.66
+      }
+    },
+    {
+      "game_id": "2026_15_DAL_LA",
+      "picks": {
+        "b_fo": "LA",
+        "b_so": "LA",
+        "model_b": "LA"
+      },
+      "research_selector_pick": "LA",
+      "signed_margins": {
+        "b_fo": 2.5081,
+        "b_so": 2.8167,
+        "model_b": 5.65
+      }
+    },
+    {
+      "game_id": "2026_15_DEN_LV",
+      "picks": {
+        "b_fo": "DEN",
+        "b_so": "DEN",
+        "model_b": "DEN"
+      },
+      "research_selector_pick": "DEN",
+      "signed_margins": {
+        "b_fo": -5.3105,
+        "b_so": -5.3105,
+        "model_b": -6.89
+      }
+    },
+    {
+      "game_id": "2026_15_DET_MIN",
+      "picks": {
+        "b_fo": "DET",
+        "b_so": "DET",
+        "model_b": "DET"
+      },
+      "research_selector_pick": "DET",
+      "signed_margins": {
+        "b_fo": -1.4623,
+        "b_so": -1.6166,
+        "model_b": -0.5
+      }
+    },
+    {
+      "game_id": "2026_15_NE_KC",
+      "picks": {
+        "b_fo": "KC",
+        "b_so": "KC",
+        "model_b": "KC"
+      },
+      "research_selector_pick": "KC",
+      "signed_margins": {
+        "b_fo": 6.4641,
+        "b_so": 6.6184,
+        "model_b": 8.97
+      }
+    }
+  ],
+  "season": 2026,
+  "summary_bytes": 13271,
+  "summary_file": "summary_week15.json",
+  "weather_fetched": true,
+  "weather_file_sha256": "712cefa871f9162898a7f5c8088e9af28e6f4b2d08627fda82425e02428e85d5",
+  "wednesday_freeze_local": "2026-12-16T11:00:00-05:00",
+  "wednesday_freeze_utc": "2026-12-16T16:00:00Z",
+  "week": 15
+}
+exit_code: 0

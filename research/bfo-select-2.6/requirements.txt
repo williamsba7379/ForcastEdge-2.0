@@ -1,0 +1,10 @@
+# Research 2.6 dependency requirements
+# Research only. NO BET.
+#
+# Python: >= 3.11 standard library only. No third-party Python packages are
+# required. The authenticated evidence acquisition uses free public HTTP
+# endpoints through urllib.request in scripts/model_b_research2_fetch.py and
+# research/selective-cohort-2.1/analyze_selective_cohort.py.
+# Node.js: >= 18 is required only to execute the unchanged exact B-FO Select
+# 2.4 rule at research/bfo-select-2.4/select.mjs. No npm packages are required.
+# No paid services or API keys are required.

@@ -1,0 +1,48 @@
+test_mcnemar_and_wilson (tests.test_model_b_research2.EvaluationTests.test_mcnemar_and_wilson) ... ok
+test_three_model_metrics_and_significance (tests.test_model_b_research2.EvaluationTests.test_three_model_metrics_and_significance) ... ok
+test_calibration_pin_and_causal_graph (tests.test_model_b_research2.EvidenceAndProvenanceTests.test_calibration_pin_and_causal_graph) ... ok
+test_evidence_validation_rejects_future_injury_or_weather (tests.test_model_b_research2.EvidenceAndProvenanceTests.test_evidence_validation_rejects_future_injury_or_weather) ... ok
+test_outcome_fields_do_not_change_prediction (tests.test_model_b_research2.EvidenceAndProvenanceTests.test_outcome_fields_do_not_change_prediction) ... ok
+test_prepare_injury_matching (tests.test_model_b_research2.EvidenceAndProvenanceTests.test_prepare_injury_matching) ... ok
+test_timestamp_filter_for_injury_rows (tests.test_model_b_research2.EvidenceAndProvenanceTests.test_timestamp_filter_for_injury_rows) ... ok
+test_b_fo_has_first_order_only_and_b_so_adds_increment (tests.test_model_b_research2.ModelBaselineAndCausalityTests.test_b_fo_has_first_order_only_and_b_so_adds_increment) ... ok
+test_caps (tests.test_model_b_research2.ModelBaselineAndCausalityTests.test_caps) ... ok
+test_completion_buffer_excludes_in_progress (tests.test_model_b_research2.ModelBaselineAndCausalityTests.test_completion_buffer_excludes_in_progress) ... ok
+test_exact_model_b_control (tests.test_model_b_research2.ModelBaselineAndCausalityTests.test_exact_model_b_control) ... ok
+test_identity_double_count_prevention (tests.test_model_b_research2.ModelBaselineAndCausalityTests.test_identity_double_count_prevention) ... ok
+test_indoor_weather_controlled (tests.test_model_b_research2.ModelBaselineAndCausalityTests.test_indoor_weather_controlled) ... ok
+test_missing_data_zero_adjustment_and_flags (tests.test_model_b_research2.ModelBaselineAndCausalityTests.test_missing_data_zero_adjustment_and_flags) ... ok
+test_oline_pressure_interaction_is_fraction_of_parent (tests.test_model_b_research2.ModelBaselineAndCausalityTests.test_oline_pressure_interaction_is_fraction_of_parent) ... ok
+test_provisional_practice_weight (tests.test_model_b_research2.ModelBaselineAndCausalityTests.test_provisional_practice_weight) ... ok
+test_receiver_backup_qb_interaction (tests.test_model_b_research2.ModelBaselineAndCausalityTests.test_receiver_backup_qb_interaction) ... ok
+test_requires_two_prior_games_per_team (tests.test_model_b_research2.ModelBaselineAndCausalityTests.test_requires_two_prior_games_per_team) ... ok
+test_second_order_is_zero_without_parents (tests.test_model_b_research2.ModelBaselineAndCausalityTests.test_second_order_is_zero_without_parents) ... ok
+test_short_rest_oline_interaction (tests.test_model_b_research2.ModelBaselineAndCausalityTests.test_short_rest_oline_interaction) ... ok
+test_unverified_injury_evidence_fails_closed (tests.test_model_b_research2.ModelBaselineAndCausalityTests.test_unverified_injury_evidence_fails_closed) ... ok
+test_weather_total_first_order_and_wind_pass_second_order (tests.test_model_b_research2.ModelBaselineAndCausalityTests.test_weather_total_first_order_and_wind_pass_second_order) ... ok
+test_bucket_overlap_detected (tests.test_model_b_independent_predictor.PredictorAndAuditTests.test_bucket_overlap_detected) ... ok
+test_causal_audit_flags_forced_parent_violation (tests.test_model_b_independent_predictor.PredictorAndAuditTests.test_causal_audit_flags_forced_parent_violation) ... ok
+test_duplicate_player_not_double_counted (tests.test_model_b_independent_predictor.PredictorAndAuditTests.test_duplicate_player_not_double_counted) ... ok
+test_future_weather_rejected (tests.test_model_b_independent_predictor.PredictorAndAuditTests.test_future_weather_rejected) ... ok
+test_leakage_scanner_and_missing (tests.test_model_b_independent_predictor.PredictorAndAuditTests.test_leakage_scanner_and_missing) ... ok
+test_predictor_baseline_and_causal_audit (tests.test_model_b_independent_predictor.PredictorAndAuditTests.test_predictor_baseline_and_causal_audit) ... ok
+test_timestamp_audit_reports_errors (tests.test_model_b_independent_predictor.PredictorAndAuditTests.test_timestamp_audit_reports_errors) ... ok
+test_unverified_injury_fails_closed (tests.test_model_b_independent_predictor.PredictorAndAuditTests.test_unverified_injury_fails_closed) ... ok
+test_wilson_and_mcnemar (tests.test_model_b_independent_predictor.PredictorAndAuditTests.test_wilson_and_mcnemar) ... ok
+test_calibration_pin_and_code_hashes (tests.test_bfo_engine_live.CalibrationAndEngineTests.test_calibration_pin_and_code_hashes) ... ok
+test_wednesday_freeze_uses_eastern_time_and_dst (tests.test_bfo_engine_live.CalibrationAndEngineTests.test_wednesday_freeze_uses_eastern_time_and_dst) ... ok
+test_live_cli_reads_snapshot_document_and_writes_output (tests.test_bfo_engine_live.LiveInterfaceTests.test_live_cli_reads_snapshot_document_and_writes_output) ... ok
+test_live_interface_rejects_forbidden_outcome_keys (tests.test_bfo_engine_live.LiveInterfaceTests.test_live_interface_rejects_forbidden_outcome_keys) ... ok
+test_live_prediction_has_complete_required_fields (tests.test_bfo_engine_live.LiveInterfaceTests.test_live_prediction_has_complete_required_fields) ... ok
+test_standard_mode_still_works (tests.test_bfo_engine_live.LiveInterfaceTests.test_standard_mode_still_works) ... ok
+test_unverified_injury_fails_closed_in_factor_states (tests.test_bfo_engine_live.LiveInterfaceTests.test_unverified_injury_fails_closed_in_factor_states) ... ok
+test_wednesday_validation_rejects_wrong_freeze_and_late_evidence (tests.test_bfo_engine_live.LiveInterfaceTests.test_wednesday_validation_rejects_wrong_freeze_and_late_evidence) ... ok
+test_pinned_matchup_rest_guard_cases (tests.test_bfo_engine_live.PinnedRuleTests.test_pinned_matchup_rest_guard_cases) ... ok
+test_rehearsal_artifact_is_research_only_and_unplayed (tests.test_bfo_engine_live.PinnedRuleTests.test_rehearsal_artifact_is_research_only_and_unplayed) ... ok
+test_reproduction_artifact_matches_578_of_894 (tests.test_bfo_engine_live.PinnedRuleTests.test_reproduction_artifact_matches_578_of_894) ... ok
+
+----------------------------------------------------------------------
+Ran 42 tests in 0.224s
+
+OK
+{"count": 1, "game_ids": ["2024_02_H_A"], "out": "/tmp/tmpi5v_es8g/out.json", "status": "RESEARCH_ONLY", "wager": "NO BET"}

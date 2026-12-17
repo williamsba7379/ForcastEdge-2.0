@@ -1,0 +1,44 @@
+# ForecastEdge Unified NFL Research Integration 4.2
+# Blueprint for one free Render Docker web service.
+# Research only. NO BET. No production service, paid plan, worker, cron job,
+# or persistent disk is configured. Auto-deploy is disabled.
+services:
+  - type: web
+    name: forecastedge-research-42-worker
+    runtime: docker
+    plan: free
+    region: oregon
+    branch: research/unified-nfl-4.2
+    dockerfilePath: ./research/unified-nfl-4.2/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeploy: false
+    envVars:
+      - key: PYTHONUNBUFFERED
+        value: "1"
+      - key: RESEARCH42_REHEARSAL_MODE
+        value: "0"
+      - key: RESEARCH42_SCHEMA
+        value: "bfo_research26"
+      - key: RESEARCH42_RECEIPT_KEY_ID
+        value: "bfo_research26-v1"
+      - key: RESEARCH42_POLL_SECONDS
+        value: "30"
+      - key: RESEARCH42_LEASE_SECONDS
+        value: "300"
+      - key: RESEARCH42_MAX_JOBS_PER_TICK
+        value: "1"
+      - key: RESEARCH42_LIVE_ACQUISITION
+        value: "1"
+      - key: RESEARCH42_WORK_DIR
+        value: "/tmp/research42"
+      - key: RESEARCH42_CACHE_DIR
+        value: "/tmp/research42/cache"
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: RESEARCH42_RECEIPT_KEY
+        sync: false
+      - key: RESEARCH42_WORKER_HMAC
+        sync: false

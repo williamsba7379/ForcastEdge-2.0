@@ -1,0 +1,176 @@
+{
+  "all_checks_passed": true,
+  "analysis": "ForecastEdge Unified NFL Research Integration 4.2 unattended staging rehearsal",
+  "archive_counts": {
+    "archive_cards": 1,
+    "archive_receipts": 1,
+    "audit_events": 10,
+    "evidence": 2,
+    "jobs": 2,
+    "supplements": 2
+  },
+  "bet": "NO BET",
+  "checks": {
+    "16_games_research_only": true,
+    "authenticated_receipt_verified": true,
+    "conflicting_duplicate_rejected": true,
+    "deadline_boundary_rejected_atomically": true,
+    "exact_engine_and_selector_pins": true,
+    "exact_engine_select_matches_recorded_week15": true,
+    "http_health_ok": true,
+    "http_tick_authenticated_idle": true,
+    "http_tick_unauthenticated_rejected": true,
+    "hypothetical_kept_separate": true,
+    "identical_archive_replay_idempotent": true,
+    "injury_triage_kept_separate": true,
+    "jax_hou_matches_recorded_compat": true,
+    "job_enqueued": true,
+    "job_published_research_only": true,
+    "late_job_claimed_before_deadline": true,
+    "no_production_or_duplicate_rows": true,
+    "sealed_inside_deadline": true,
+    "supplements_separate": true
+  },
+  "engine": {
+    "calibration_pin_sha256": "e29c296c8073b8ed20264070b249a3cb2f8f7b82449589844ce46a38bb38ca11",
+    "engine_manifest_files_verified": 33,
+    "select_2_4_sha256": "618e657e98978de15e7d82e63440547f15a8408c39e51c3b976ca8e087e63394"
+  },
+  "errors": [],
+  "live_supabase_connected": false,
+  "network_used": false,
+  "note": "Week 15 authentic snapshots are used strictly for local staging rehearsal. No live weekly prediction or production record was created.",
+  "production_changes": false,
+  "rehearsal_clock_start": "2026-12-16T16:10:00.000000Z",
+  "rehearsal_deadline_utc": "2026-12-16T16:30:00.000000Z",
+  "rehearsal_freeze_utc": "2026-12-16T16:00:00.000000Z",
+  "research_only": true,
+  "result": {
+    "bet": "NO BET",
+    "blocked_count": 0,
+    "card_sha256": "53950944492aaedaf9a00ca0ed04a6f07bd719caf214b1c8810654583dd40371",
+    "count": 16,
+    "hypothetical_qb_applied": false,
+    "hypothetical_qb_scenarios_separate": 1,
+    "injury_triage_separate": true,
+    "job_id": "961a0ba5-29ff-48c5-913c-db8bcd94699d",
+    "production_changes": false,
+    "receipt": {
+      "algorithm": "HMAC-SHA256",
+      "archive": "bfo_research26",
+      "bet": "NO BET",
+      "card_sha256": "53950944492aaedaf9a00ca0ed04a6f07bd719caf214b1c8810654583dd40371",
+      "deadline_at": "2026-12-16T16:30:00.000000Z",
+      "duplicate": false,
+      "freeze_at": "2026-12-16T16:00:00.000000Z",
+      "idempotency_key": "rehearsal-week15-20261216",
+      "job_id": "961a0ba5-29ff-48c5-913c-db8bcd94699d",
+      "key_id": "bfo_research26-v1",
+      "receipt_id": "6403e3eb-bff4-40b9-a308-6bfd8e4a4426",
+      "research_only": true,
+      "sealed_at": "2026-12-16T16:10:00.000000Z",
+      "season": 2026,
+      "signature": "b660f263184a914d7a79835501632ef1840a8921ea7846ab0068f812146f53f0",
+      "slot": "research-rehearsal-week15",
+      "verified": true,
+      "week": 15
+    },
+    "rehearsal_only": true,
+    "research_only": true,
+    "season": 2026,
+    "selected_count": 16,
+    "selected_winners": [
+      {
+        "game_id": "2026_15_SF_LAC",
+        "selected_status": "RESEARCH_ONLY",
+        "selected_winner": "SF"
+      },
+      {
+        "game_id": "2026_15_SEA_PHI",
+        "selected_status": "RESEARCH_ONLY",
+        "selected_winner": "SEA"
+      },
+      {
+        "game_id": "2026_15_CHI_BUF",
+        "selected_status": "RESEARCH_ONLY",
+        "selected_winner": "BUF"
+      },
+      {
+        "game_id": "2026_15_ATL_WAS",
+        "selected_status": "RESEARCH_ONLY",
+        "selected_winner": "WAS"
+      },
+      {
+        "game_id": "2026_15_BAL_PIT",
+        "selected_status": "RESEARCH_ONLY",
+        "selected_winner": "PIT"
+      },
+      {
+        "game_id": "2026_15_CIN_CAR",
+        "selected_status": "RESEARCH_ONLY",
+        "selected_winner": "CIN"
+      },
+      {
+        "game_id": "2026_15_CLE_NYG",
+        "selected_status": "RESEARCH_ONLY",
+        "selected_winner": "NYG"
+      },
+      {
+        "game_id": "2026_15_IND_TEN",
+        "selected_status": "RESEARCH_ONLY",
+        "selected_winner": "IND"
+      },
+      {
+        "game_id": "2026_15_JAX_HOU",
+        "selected_status": "RESEARCH_ONLY",
+        "selected_winner": "JAX"
+      },
+      {
+        "game_id": "2026_15_MIA_GB",
+        "selected_status": "RESEARCH_ONLY",
+        "selected_winner": "GB"
+      },
+      {
+        "game_id": "2026_15_NO_TB",
+        "selected_status": "RESEARCH_ONLY",
+        "selected_winner": "TB"
+      },
+      {
+        "game_id": "2026_15_NYJ_ARI",
+        "selected_status": "RESEARCH_ONLY",
+        "selected_winner": "NYJ"
+      },
+      {
+        "game_id": "2026_15_DAL_LA",
+        "selected_status": "RESEARCH_ONLY",
+        "selected_winner": "LA"
+      },
+      {
+        "game_id": "2026_15_DEN_LV",
+        "selected_status": "RESEARCH_ONLY",
+        "selected_winner": "DEN"
+      },
+      {
+        "game_id": "2026_15_DET_MIN",
+        "selected_status": "RESEARCH_ONLY",
+        "selected_winner": "DET"
+      },
+      {
+        "game_id": "2026_15_NE_KC",
+        "selected_status": "RESEARCH_ONLY",
+        "selected_winner": "KC"
+      }
+    ],
+    "slot": "research-rehearsal-week15",
+    "status": "RESEARCH_ONLY",
+    "wager": "NO BET",
+    "week": 15
+  },
+  "scope": "local staging rehearsal only; no Supabase connection; no network; no production write",
+  "source_commits": {
+    "injury_base": "b5897ee21cb6bea4f7282cdafcd5ea0dc09c2784",
+    "injury_intelligence_1_1": "18a013a3eac0b1cf87f32ccdebf817a5504e716c",
+    "unified_research_4_0": "d2a3e400a928c6cb05db85c8e2668021c55c1d4c"
+  },
+  "wager": "NO BET"
+}

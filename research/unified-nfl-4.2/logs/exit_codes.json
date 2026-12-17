@@ -1,0 +1,38 @@
+{
+  "analysis": "ForecastEdge Unified NFL Research Integration 4.2 actual check exit codes",
+  "research_only": true,
+  "wager": "NO BET",
+  "bet": "NO BET",
+  "production_deployed": false,
+  "paid_services_used": false,
+  "live_supabase_connected": false,
+  "commands": [
+    {
+      "log": "logs/01_authentic_evidence_selftest.log",
+      "command": "python3 selftest_evidence.py --nflverse-cache /workspace/chats/<chat>/modelb_work/cache_r2_6",
+      "exit_code": 0,
+      "all_checks_passed": true
+    },
+    {
+      "log": "logs/02_unit_tests.log",
+      "command": "python3 -m unittest discover -s tests -p 'test_unified_nfl_4_2.py' -v",
+      "exit_code": 0,
+      "tests_run": 34,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "log": "logs/03_staging_rehearsal.log",
+      "command": "python3 rehearsal.py",
+      "exit_code": 0,
+      "all_checks_passed": true
+    }
+  ],
+  "all_exit_codes_zero": true,
+  "notes": [
+    "No production deployment, paid service, or production write was used.",
+    "No live Supabase or Postgres server was available; migration SQL was statically checked and atomic behavior was exercised on local SQLite.",
+    "The completed Injury Intelligence 1.1 offline walk-forward regression was not rerun.",
+    "rehearsal.json and rehearsal.log hold the complete unattended Week 15 staging rehearsal record."
+  ]
+}

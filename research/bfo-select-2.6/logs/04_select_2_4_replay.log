@@ -1,0 +1,92 @@
+{
+  "all_checks_passed": true,
+  "analysis": "Research 2.6 exact B-FO Select 2.4 rule replay",
+  "baseline_correct": 568,
+  "blocked": 0,
+  "blocked_game_ids": [],
+  "by_season": [
+    {
+      "baseline_correct": 144,
+      "correct": 146,
+      "g_beneficial_selected": 6,
+      "graded": 240,
+      "h_harmful_selected": 4,
+      "y": 2023
+    },
+    {
+      "baseline_correct": 158,
+      "correct": 162,
+      "g_beneficial_selected": 8,
+      "graded": 240,
+      "h_harmful_selected": 4,
+      "y": 2024
+    },
+    {
+      "baseline_correct": 151,
+      "correct": 151,
+      "g_beneficial_selected": 6,
+      "graded": 239,
+      "h_harmful_selected": 6,
+      "y": 2025
+    },
+    {
+      "baseline_correct": 115,
+      "correct": 119,
+      "g_beneficial_selected": 5,
+      "graded": 175,
+      "h_harmful_selected": 1,
+      "y": 2026
+    }
+  ],
+  "checks": {
+    "baseline_568": true,
+    "blocked_rows_0": true,
+    "delta_10": true,
+    "disagreement_rows_replayed": true,
+    "graded_894": true,
+    "overrides_selected_40": true,
+    "select_rule_sha256_matches_frozen_rule": true,
+    "select_rule_uncompressed_source_present": true,
+    "total_578": true,
+    "validation_blocked_0": true,
+    "validation_stats_match": true,
+    "validation_total_578": true
+  },
+  "delta_correct": 10,
+  "disagreements": 60,
+  "graded": 894,
+  "overrides_selected": 40,
+  "research_only": true,
+  "rule_correct": 578,
+  "rule_ref": "fb9ba5a80242280933cf8d7d98628814fe1c0d20",
+  "select_rule_path": "research/bfo-select-2.4/select.mjs",
+  "select_rule_sha256": "618e657e98978de15e7d82e63440547f15a8408c39e51c3b976ca8e087e63394",
+  "validation_stats": [
+    {
+      "correct": 146,
+      "g_beneficial_selected": 6,
+      "h_harmful_selected": 4,
+      "y": 2023
+    },
+    {
+      "correct": 162,
+      "g_beneficial_selected": 8,
+      "h_harmful_selected": 4,
+      "y": 2024
+    },
+    {
+      "correct": 151,
+      "g_beneficial_selected": 6,
+      "h_harmful_selected": 6,
+      "y": 2025
+    },
+    {
+      "correct": 119,
+      "g_beneficial_selected": 5,
+      "h_harmful_selected": 1,
+      "y": 2026
+    }
+  ],
+  "wager": "NO BET",
+  "warning": "Research only. NO BET. Not for production, official picks, or stake changes."
+}

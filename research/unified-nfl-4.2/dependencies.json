@@ -1,0 +1,258 @@
+{
+  "analysis": "ForecastEdge Unified NFL Research Integration 4.2 dependency manifest",
+  "research_only": true,
+  "wager": "NO BET",
+  "source_commits": {
+    "injury_intelligence_1_1": "18a013a3eac0b1cf87f32ccdebf817a5504e716c",
+    "unified_research_4_0": "d2a3e400a928c6cb05db85c8e2668021c55c1d4c",
+    "injury_base": "b5897ee21cb6bea4f7282cdafcd5ea0dc09c2784"
+  },
+  "merge_commit_note": "The combined two-parent merge commit SHA is recorded in REPORT.md and OFFLINE_TESTING.md after the commit is created; this manifest cannot contain its own commit hash.",
+  "runtime": {
+    "python": ">=3.12",
+    "node": ">=18",
+    "third_party_python_packages": [],
+    "third_party_npm_packages": [],
+    "python_lock": "requirements.lock",
+    "npm_lock": "package-lock.json"
+  },
+  "paid_services_used": false,
+  "production_deployed": false,
+  "files": [
+    {
+      "path": "research/unified-nfl-4.2/archive_base.py",
+      "sha256": "298804029d8972df7c5acc240855e7f1eac85d237c854cc44985df77c14a71aa",
+      "bytes": 6593
+    },
+    {
+      "path": "research/unified-nfl-4.2/local_archive.py",
+      "sha256": "cfdf2e680afc849d61277dfebba079205e6b0953d1b187863f645dde213074d7",
+      "bytes": 27141
+    },
+    {
+      "path": "research/unified-nfl-4.2/supabase_archive.py",
+      "sha256": "e74869aeb35c7e14a43cd9ecf4156a00872608502d7fc0ed63bafdc848b27ec5",
+      "bytes": 8501
+    },
+    {
+      "path": "research/unified-nfl-4.2/pins.py",
+      "sha256": "adcd58f42f1970679eab46589218a5f2190adb565ae28baa3d4a0c39684aa54f",
+      "bytes": 6763
+    },
+    {
+      "path": "research/unified-nfl-4.2/evidence.py",
+      "sha256": "d86b72c444f4a5067fac768ccf58a88c0558ba0e9285e12ae00c924871431021",
+      "bytes": 32410
+    },
+    {
+      "path": "research/unified-nfl-4.2/gate.py",
+      "sha256": "c2fc743c93cbd305483dec164c704fce74305b829bcf8f2bde2bd2b624af4be4",
+      "bytes": 4871
+    },
+    {
+      "path": "research/unified-nfl-4.2/worker.py",
+      "sha256": "fbc0e9b9e5704fb5a0b24281d63ce22e5a857c766aead833bc64167e7d58fd18",
+      "bytes": 34429
+    },
+    {
+      "path": "research/unified-nfl-4.2/rehearsal.py",
+      "sha256": "609e944c1817ee97d1fba62826e32d642fc9754c8e99ba737e227c1ad4072290",
+      "bytes": 14604
+    },
+    {
+      "path": "research/unified-nfl-4.2/scenario_bridge.mjs",
+      "sha256": "c0cbb50a52d62f03760a7f6dc14b0a992c8290318caf026d61585228454a3fd9",
+      "bytes": 742
+    },
+    {
+      "path": "research/unified-nfl-4.2/run_offline.py",
+      "sha256": "1610edc85899042f0be5fc3cecbefd116b39cf1b3686ddaf4a59f114a1406657",
+      "bytes": 642
+    },
+    {
+      "path": "research/unified-nfl-4.2/selftest_evidence.py",
+      "sha256": "230acac6681d47dc8f7b7bf8b28226aef48ae4e6c20f4d37f3a611a106881282",
+      "bytes": 5614
+    },
+    {
+      "path": "research/unified-nfl-4.2/tests/test_unified_nfl_4_2.py",
+      "sha256": "70e63f8790f2db441256e7add89a91fcec05a0fd25e431873715908f24c2d346",
+      "bytes": 55109
+    },
+    {
+      "path": "research/unified-nfl-4.2/requirements.txt",
+      "sha256": "5f6488baeaca763cc4025d7772b73c8444418b008b6b7600fc617fa7bce1a782",
+      "bytes": 146
+    },
+    {
+      "path": "research/unified-nfl-4.2/requirements.lock",
+      "sha256": "052557ed5a38ee89ff39aa35c18e8a5cd803341e1c6adfba2780cc3d3a21c339",
+      "bytes": 184
+    },
+    {
+      "path": "research/unified-nfl-4.2/package.json",
+      "sha256": "7d2baeb4bcac9c233598f2a018fdacb034dd74cf1d37a929b6208a478d0efd8a",
+      "bytes": 334
+    },
+    {
+      "path": "research/unified-nfl-4.2/package-lock.json",
+      "sha256": "69be94970650cc13bdc4ba66e96f4281698df53526fa0f86adb629ea10a4d855",
+      "bytes": 340
+    },
+    {
+      "path": "research/unified-nfl-4.2/Dockerfile",
+      "sha256": "6cf20e7ae5fe3bcc3b6d527f4b22dc0b7d20459c3b90f7849adde53d352128b9",
+      "bytes": 1266
+    },
+    {
+      "path": "research/unified-nfl-4.2/render.yaml",
+      "sha256": "45cddab07de6890487593e4725b380f1a8f37156b35d7344e63d26e27c7c04dc",
+      "bytes": 1379
+    },
+    {
+      "path": "research/unified-nfl-4.2/migrations/001_bfo_research26_schema.sql",
+      "sha256": "9b07b4a1c6444fa432979963deca730257cf163c273d42266c24c4dd26c68b60",
+      "bytes": 8462
+    },
+    {
+      "path": "research/unified-nfl-4.2/migrations/002_bfo_research26_functions.sql",
+      "sha256": "972f576d5862d3e81846338f304c0e77ba05839f1c0206fd91532d05fcad87ec",
+      "bytes": 24111
+    },
+    {
+      "path": "research/unified-nfl-4.2/migrations/003_bfo_research26_smoke_test.sql",
+      "sha256": "c031968f230d428fe11e913c5c3d1bf611f82774bb69623ce46f2260c531ad73",
+      "bytes": 4486
+    },
+    {
+      "path": "research/unified-nfl-4.2/migrations/README.md",
+      "sha256": "79d733bdca235ab621258a0e76460a7089dfd116b0d8d5e62ab4a4cd995b086e",
+      "bytes": 4350
+    },
+    {
+      "path": "research/bfo-select-2.4/select.mjs",
+      "sha256": "618e657e98978de15e7d82e63440547f15a8408c39e51c3b976ca8e087e63394",
+      "bytes": 2052
+    },
+    {
+      "path": "research/bfo-select-2.4/SHADOW.md",
+      "sha256": "62f7c8119f90771fac374de110736dd8756c916fa0764e4f37cf2882bd3c50f4",
+      "bytes": 1244
+    },
+    {
+      "path": "research/bfo-select-2.4/validation.json",
+      "sha256": "816331bf1ad332cc1cdfc37642c144cb36b58f7bab936dbbede5dd7a0cdd85e7",
+      "bytes": 1441
+    },
+    {
+      "path": "research/bfo-select-2.6/run_wednesday_bfo.py",
+      "sha256": "632dd6b16f72ba065ff0574f587233f4654d2bd7f8d46b0f8ed689c48c0e2790",
+      "bytes": 11535
+    },
+    {
+      "path": "research/bfo-select-2.6/select_bridge.mjs",
+      "sha256": "f47f5030d72f8b86d372a3b03c4a1dc5bca664654bcb66b973929cdd078555d0",
+      "bytes": 511
+    },
+    {
+      "path": "research/bfo-engine-1.0/live_predict.py",
+      "sha256": "b7ed2b1a97b0d61050fb9597c31b985b798563b5d6f75f7be2cdd0fae1c08e6a",
+      "bytes": 15179
+    },
+    {
+      "path": "research/bfo-engine-1.0/engine_manifest.json",
+      "sha256": "41b38daa6e1cacf74ef3d9b00dc5f68da36469a6ae0003424e3642e5e53047da",
+      "bytes": 6365
+    },
+    {
+      "path": "research/independent-audit/provenance/calibration.json",
+      "sha256": "7837757d24f8fc22337591673f9d0a858e2c9930f46edc1547d10ac7173e1cf6",
+      "bytes": 6373
+    },
+    {
+      "path": "research/unified-nfl-4.0/scenario.mjs",
+      "sha256": "87cf7dc94ba8fab8c550991abd47610c42735a7ae721ab8a7fd9195a9a5630f4",
+      "bytes": 590
+    },
+    {
+      "path": "research/unified-nfl-4.0/verification.json",
+      "sha256": "615f2b073c08ab4282754811bccd729aa3b8e2728f01eca4428ba33f21b2866d",
+      "bytes": 678
+    },
+    {
+      "path": "research/bfo-select-3.0/gate.mjs",
+      "sha256": "c2ddc39de301307c7fbcd0767210523d5dddfe23223515437887b48dd2986f3e",
+      "bytes": 1277
+    },
+    {
+      "path": "research/bfo-select-3.0/gate-results.json",
+      "sha256": "b70767ae8d035a3d2e201f9c53d7471013022df2a2f9069316e5dca4eb5538d3",
+      "bytes": 822
+    },
+    {
+      "path": "research/injury-intelligence-1.1/scripts/injury_triage.py",
+      "sha256": "6470eb55cd06de74e6f75ec2316b45b44aad3ff0d839f879e483463d9298d33e",
+      "bytes": 5408
+    },
+    {
+      "path": "research/injury-intelligence-1.1/data/week15_official_evidence.json",
+      "sha256": "de3cb5b38c4d2ce6793f635a6920832895dccfe604aa34f8d2576e36fa61979d",
+      "bytes": 5412
+    },
+    {
+      "path": "research/injury-intelligence-1.1/data/sources_manifest.json",
+      "sha256": "f54157162ebfec8e6cf1598e93c62767c61ae20b4afcdf31d7c8b23c24ab14a7",
+      "bytes": 4978
+    },
+    {
+      "path": "research/injury-intelligence-1.1/data/dataset_manifest.json",
+      "sha256": "8f2d1a5a48cd3fa8206fc3cf9b721a69c25523609917925bbd707239ec41fbb5",
+      "bytes": 1009
+    },
+    {
+      "path": "research/injury-intelligence-1.1/inputs/bfo_week15_source.json",
+      "sha256": "0c23e8caa0b72fd333d655eda254fd41501f279fccd48d62f2159a863d907156",
+      "bytes": 115516
+    },
+    {
+      "path": "research/injury-intelligence-1.1/inputs/bfo_week15_integrated.json",
+      "sha256": "3a936d4199404cac3bbda955394b8c92b7bf0d7f7c2d80482d66b11adf9c41dd",
+      "bytes": 150219
+    },
+    {
+      "path": "data/model-c-official-team-domain-catalog.json",
+      "sha256": "78b227bc767c57010b6693e49aa332f99270e1b5483b0cb430a4ae82f751248d",
+      "bytes": 4390
+    },
+    {
+      "path": "data/nfl-draft-picks.json",
+      "sha256": "677341b032e6191363327a7222953330cb673c35fe1c6efaebda9998164b3779",
+      "bytes": 17973
+    },
+    {
+      "path": "data/model-c-qb-shadow.json",
+      "sha256": "0190ca82574b834efa0c10510f205c85b41d9393b99a0280b7dff6f7343e3061",
+      "bytes": 11776
+    },
+    {
+      "path": "data/model-c-automated-draft.json",
+      "sha256": "eaebc0f868da2402025860be45eb1bc492a4706dd19415cd7792f7c7634a87bf",
+      "bytes": 228614
+    },
+    {
+      "path": "data/four-model-head-to-head/2026-week-8.json",
+      "sha256": "c2c048593834e48a98435242400ccd51531bdb4f1582975e3d18e4d090653d5c",
+      "bytes": 11842
+    },
+    {
+      "path": "data/model-c-week7-2026.json",
+      "sha256": "e76040b4fa2967a40f5541f67903c3852c75a487d09b717ffeae69960b2f1520",
+      "bytes": 4483
+    },
+    {
+      "path": "data/original-forecastedge-week6-2026.json",
+      "sha256": "3e3af84025f6ce5b099a17e2ed54f0b68caac16fb8b32ae5b0ec743b2baf910f",
+      "bytes": 4581
+    }
+  ]
+}

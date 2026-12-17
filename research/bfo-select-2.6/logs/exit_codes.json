@@ -1,0 +1,67 @@
+{
+  "all_exit_codes_zero": true,
+  "analysis": "Research 2.6 actual execution logs exit codes",
+  "exit_codes_file": "research/bfo-select-2.6/logs/exit_codes.json",
+  "research_only": true,
+  "runs": [
+    {
+      "command": "python3 research/bfo-select-2.6/acquire_evidence.py --cache-dir ../modelb_work/cache_r2_6 --out-dir ../modelb_work/bfo26_work --weather-week 2026 15",
+      "exit_code": 0,
+      "id": "authentic_evidence_acquisition",
+      "log": "logs/01_authentic_evidence_acquisition.log",
+      "result": "Fresh separate cache acquired and verified from free public sources; 17 raw nflverse files plus weather cache, 0 manifest mismatches; 1024 pregame records prepared; Week 15 2026 live Open-Meteo fetch 16/16 games, outcomes empty."
+    },
+    {
+      "command": "python3 modelb_work/build_r26_snapshots.py",
+      "exit_code": 0,
+      "id": "week15_input_build",
+      "log": "logs/02_week15_input_build.log",
+      "result": "16 unplayed Week 15 2026 Wednesday snapshots built from fresh cache and live archived weather; 16/16 all evidence before freeze; 0 timestamp errors; 0 forbidden keys; outcomes_read false; freeze 2026-12-16T16:00:00Z."
+    },
+    {
+      "command": "python3 research/bfo-select-2.6/run_wednesday_bfo.py --snapshots ../modelb_work/bfo26_work/week15_snapshots.json --out ../modelb_work/bfo26_work/week15_entrypoint_output.json",
+      "exit_code": 0,
+      "id": "week15_run_wednesday_bfo",
+      "log": "logs/03_week15_entrypoint.log",
+      "result": "16 games, 16 RESEARCH_ONLY, 0 blocked, 16/16 select_2_4 decisions agree with pinned preview, all wagers NO BET, calibration pin and exact Select 2.4 SHA-256 verified."
+    },
+    {
+      "command": "python3 research/bfo-select-2.6/verify_select_2_4.py --out research/bfo-select-2.6/logs/select_2_4_replay.json",
+      "exit_code": 0,
+      "id": "exact_select_2_4_replay",
+      "log": "logs/04_select_2_4_replay.log",
+      "result": "60 disagreement rows, 0 blocked, 40 overrides (25 beneficial / 15 harmful), 894 graded, baseline 568, rule 578 (+10), validation stats match."
+    },
+    {
+      "command": "python3 -m unittest -v tests.test_model_b_research2 tests.test_model_b_independent_predictor tests.test_bfo_engine_live",
+      "exit_code": 0,
+      "id": "existing_unit_tests",
+      "log": "logs/05_existing_unit_tests.log",
+      "result": "42 tests OK."
+    },
+    {
+      "command": "python3 -m unittest discover -s research/bfo-select-2.6/tests -p 'test_*.py' -v",
+      "exit_code": 0,
+      "id": "r26_unit_tests",
+      "log": "logs/06_r26_unit_tests.log",
+      "result": "6 tests OK."
+    },
+    {
+      "command": "python3 research/bfo-select-2.6/verify_publication_2_6.py",
+      "exit_code": 0,
+      "id": "publication_verification_2_6",
+      "log": "logs/07_publication_verification.log",
+      "result": "verification OK; 0 errors; calibration pin and code hashes verified; exact Select 2.4 file hashes verified; dependency manifest hashes match; required files/logs present; no compressed archive in package; replay passes."
+    },
+    {
+      "command": "python3 research/bfo-engine-1.0/verify_publication.py",
+      "exit_code": 0,
+      "id": "engine_verification",
+      "log": "logs/08_engine_verification.log",
+      "result": "verification OK; 0 errors; prior engine manifest, calibration hashes, reproduction 578/894, and Week 15 rehearsal checks pass."
+    }
+  ],
+  "version": "1.0",
+  "wager": "NO BET",
+  "warning": "Research only. NO BET. Not for production, official picks, or stake changes."
+}
