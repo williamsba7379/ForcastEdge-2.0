@@ -1,0 +1,444 @@
+{
+  "week": "2026 NFL Week 15 \u2014 UNREVIEWED AUTO DRAFT",
+  "source": "Unvalidated baseline; not official ForecastEdge picks",
+  "reviewRequired": true,
+  "generatedAt": "2026-12-16T17:25:47.986297-05:00",
+  "mondayTiebreaker": 44,
+  "games": [
+    {
+      "date": "2026-12-17",
+      "time": "20:15",
+      "away": "San Francisco 49ers",
+      "home": "Los Angeles Chargers",
+      "winner": "San Francisco 49ers",
+      "winProbability": 0.5,
+      "scoreAway": 24,
+      "scoreHome": 20,
+      "rating": "NO BET",
+      "notes": "AUTOMATED REVIEW-ONLY BASELINE. Simple season-record comparison plus home-field assumption; no injuries, odds, calibrated probabilities or validated edge. Review before use."
+    },
+    {
+      "date": "2026-12-19",
+      "time": "17:00",
+      "away": "Seattle Seahawks",
+      "home": "Philadelphia Eagles",
+      "winner": "Seattle Seahawks",
+      "winProbability": 0.5,
+      "scoreAway": 24,
+      "scoreHome": 20,
+      "rating": "NO BET",
+      "notes": "AUTOMATED REVIEW-ONLY BASELINE. Simple season-record comparison plus home-field assumption; no injuries, odds, calibrated probabilities or validated edge. Review before use."
+    },
+    {
+      "date": "2026-12-19",
+      "time": "20:20",
+      "away": "Chicago Bears",
+      "home": "Buffalo Bills",
+      "winner": "Buffalo Bills",
+      "winProbability": 0.5,
+      "scoreAway": 20,
+      "scoreHome": 24,
+      "rating": "NO BET",
+      "notes": "AUTOMATED REVIEW-ONLY BASELINE. Simple season-record comparison plus home-field assumption; no injuries, odds, calibrated probabilities or validated edge. Review before use."
+    },
+    {
+      "date": "2026-12-20",
+      "time": "13:00",
+      "away": "Miami Dolphins",
+      "home": "Green Bay Packers",
+      "winner": "Green Bay Packers",
+      "winProbability": 0.5,
+      "scoreAway": 20,
+      "scoreHome": 24,
+      "rating": "NO BET",
+      "notes": "AUTOMATED REVIEW-ONLY BASELINE. Simple season-record comparison plus home-field assumption; no injuries, odds, calibrated probabilities or validated edge. Review before use."
+    },
+    {
+      "date": "2026-12-20",
+      "time": "13:00",
+      "away": "Indianapolis Colts",
+      "home": "Tennessee Titans",
+      "winner": "Indianapolis Colts",
+      "winProbability": 0.5,
+      "scoreAway": 24,
+      "scoreHome": 20,
+      "rating": "NO BET",
+      "notes": "AUTOMATED REVIEW-ONLY BASELINE. Simple season-record comparison plus home-field assumption; no injuries, odds, calibrated probabilities or validated edge. Review before use."
+    },
+    {
+      "date": "2026-12-20",
+      "time": "13:00",
+      "away": "Cleveland Browns",
+      "home": "New York Giants",
+      "winner": "New York Giants",
+      "winProbability": 0.5,
+      "scoreAway": 20,
+      "scoreHome": 24,
+      "rating": "NO BET",
+      "notes": "AUTOMATED REVIEW-ONLY BASELINE. Simple season-record comparison plus home-field assumption; no injuries, odds, calibrated probabilities or validated edge. Review before use."
+    },
+    {
+      "date": "2026-12-20",
+      "time": "13:00",
+      "away": "Baltimore Ravens",
+      "home": "Pittsburgh Steelers",
+      "winner": "Pittsburgh Steelers",
+      "winProbability": 0.5,
+      "scoreAway": 20,
+      "scoreHome": 24,
+      "rating": "NO BET",
+      "notes": "AUTOMATED REVIEW-ONLY BASELINE. Simple season-record comparison plus home-field assumption; no injuries, odds, calibrated probabilities or validated edge. Review before use."
+    },
+    {
+      "date": "2026-12-20",
+      "time": "13:00",
+      "away": "New Orleans Saints",
+      "home": "Tampa Bay Buccaneers",
+      "winner": "Tampa Bay Buccaneers",
+      "winProbability": 0.5,
+      "scoreAway": 20,
+      "scoreHome": 24,
+      "rating": "NO BET",
+      "notes": "AUTOMATED REVIEW-ONLY BASELINE. Simple season-record comparison plus home-field assumption; no injuries, odds, calibrated probabilities or validated edge. Review before use."
+    },
+    {
+      "date": "2026-12-20",
+      "time": "13:00",
+      "away": "Atlanta Falcons",
+      "home": "Washington Commanders",
+      "winner": "Washington Commanders",
+      "winProbability": 0.5,
+      "scoreAway": 20,
+      "scoreHome": 24,
+      "rating": "NO BET",
+      "notes": "AUTOMATED REVIEW-ONLY BASELINE. Simple season-record comparison plus home-field assumption; no injuries, odds, calibrated probabilities or validated edge. Review before use."
+    },
+    {
+      "date": "2026-12-20",
+      "time": "13:00",
+      "away": "Cincinnati Bengals",
+      "home": "Carolina Panthers",
+      "winner": "Cincinnati Bengals",
+      "winProbability": 0.5,
+      "scoreAway": 24,
+      "scoreHome": 20,
+      "rating": "NO BET",
+      "notes": "AUTOMATED REVIEW-ONLY BASELINE. Simple season-record comparison plus home-field assumption; no injuries, odds, calibrated probabilities or validated edge. Review before use."
+    },
+    {
+      "date": "2026-12-20",
+      "time": "13:00",
+      "away": "Jacksonville Jaguars",
+      "home": "Houston Texans",
+      "winner": "Jacksonville Jaguars",
+      "winProbability": 0.5,
+      "scoreAway": 24,
+      "scoreHome": 20,
+      "rating": "NO BET",
+      "notes": "AUTOMATED REVIEW-ONLY BASELINE. Simple season-record comparison plus home-field assumption; no injuries, odds, calibrated probabilities or validated edge. Review before use.",
+      "injuryTriage": {
+        "gameId": "2026_15_JAX_HOU",
+        "status": "UNCERTAIN",
+        "reviewRequired": true,
+        "officialStarterConfirmed": false,
+        "cutoffUtc": "2026-12-16T16:00:00Z",
+        "players": {
+          "Trevor Lawrence": {
+            "status": "UNCERTAIN",
+            "starterStatus": "UNCONFIRMED",
+            "officialStarterConfirmed": false,
+            "reviewRequired": true,
+            "evidence": [
+              {
+                "game": "2026_15_JAX_HOU",
+                "team": "JAX",
+                "player": "Trevor Lawrence",
+                "player_id": "00-0036971",
+                "status": "concussion_protocol",
+                "official": true,
+                "source": "https://www.jaguars.com/news/tight-timeline-liam-coen-gives-update-on-trevor-lawrence-day-after-week-14-win-over-steelers",
+                "published": "2026-12-16T14:53:26.153Z",
+                "evidence_text": "Lawrence, who completed 17 of 28 passes for 175 yards and a touchdown with one interception as the Jaguars pulled away from a 6-3 first-half deficit, entered concussion protocol after the game. Backup Quinn Ewers will start against the Houston Texans in Houston Sunday if Lawrence can't play.",
+                "evidence_type": "OFFICIAL_TEAM_ARTICLE"
+              }
+            ],
+            "rejectedEvidence": [
+              {
+                "reason": "PUBLISHED_AT_OR_AFTER_CUTOFF",
+                "event": {
+                  "game": "2026_15_JAX_HOU",
+                  "team": "JAX",
+                  "player": "Trevor Lawrence",
+                  "player_id": "00-0036971",
+                  "status": "injury_dnp",
+                  "official": true,
+                  "source": "https://www.houstontexans.com/news/week-15-injury-report-texans-vs-jaguars",
+                  "published": "2026-12-16T23:13:38.486Z",
+                  "evidence_text": "Week 15 injury report, Jacksonville Jaguars: QB Trevor Lawrence, Concussion, DNP.",
+                  "evidence_type": "OFFICIAL_TEAM_INJURY_REPORT",
+                  "post_freeze": true
+                }
+              }
+            ],
+            "rejectedLateCount": 1,
+            "points": null,
+            "bet": "NO BET"
+          },
+          "Quinn Ewers": {
+            "status": "MISSING",
+            "starterStatus": "CONDITIONAL_ONLY",
+            "officialStarterConfirmed": false,
+            "reviewRequired": true,
+            "evidence": [
+              {
+                "game": "2026_15_JAX_HOU",
+                "team": "JAX",
+                "player": "Quinn Ewers",
+                "player_id": "00-0040234",
+                "status": "conditional_backup",
+                "official": true,
+                "source": "https://www.jaguars.com/news/tight-timeline-liam-coen-gives-update-on-trevor-lawrence-day-after-week-14-win-over-steelers",
+                "published": "2026-12-16T14:53:26.153Z",
+                "evidence_text": "Backup Quinn Ewers will start against the Houston Texans in Houston Sunday if Lawrence can't play.",
+                "evidence_type": "OFFICIAL_TEAM_ARTICLE"
+              }
+            ],
+            "rejectedEvidence": [],
+            "rejectedLateCount": 0,
+            "points": null,
+            "bet": "NO BET"
+          }
+        },
+        "starterEvidence": [
+          {
+            "team": "HOU",
+            "player": "C.J. Stroud",
+            "player_id": "00-0039163",
+            "qb_depth_rank": 1,
+            "status": "QB1_LISTED",
+            "timestamp_utc": "2026-12-16T07:01:10Z",
+            "official_team_confirmation": false,
+            "source": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2026.csv.gz"
+          },
+          {
+            "team": "HOU",
+            "player": "Davis Mills",
+            "player_id": "00-0036898",
+            "qb_depth_rank": 2,
+            "status": "QB2_LISTED",
+            "timestamp_utc": "2026-12-16T07:01:10Z",
+            "official_team_confirmation": false,
+            "source": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2026.csv.gz"
+          },
+          {
+            "team": "JAX",
+            "player": "Trevor Lawrence",
+            "player_id": "00-0036971",
+            "qb_depth_rank": 1,
+            "status": "QB1_LISTED",
+            "timestamp_utc": "2026-12-16T07:01:10Z",
+            "official_team_confirmation": false,
+            "source": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2026.csv.gz"
+          },
+          {
+            "team": "JAX",
+            "player": "Quinn Ewers",
+            "player_id": "00-0040234",
+            "qb_depth_rank": 2,
+            "status": "QB2_LISTED",
+            "timestamp_utc": "2026-12-16T07:01:10Z",
+            "official_team_confirmation": false,
+            "source": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2026.csv.gz"
+          }
+        ],
+        "wager": "NO BET",
+        "points": null,
+        "note": "Timestamped triage added by Injury Intelligence 1.1. Original winner, scores, rating and NO BET unchanged."
+      }
+    },
+    {
+      "date": "2026-12-20",
+      "time": "16:05",
+      "away": "New York Jets",
+      "home": "Arizona Cardinals",
+      "winner": "Arizona Cardinals",
+      "winProbability": 0.5,
+      "scoreAway": 20,
+      "scoreHome": 24,
+      "rating": "NO BET",
+      "notes": "AUTOMATED REVIEW-ONLY BASELINE. Simple season-record comparison plus home-field assumption; no injuries, odds, calibrated probabilities or validated edge. Review before use."
+    },
+    {
+      "date": "2026-12-20",
+      "time": "16:25",
+      "away": "Denver Broncos",
+      "home": "Las Vegas Raiders",
+      "winner": "Denver Broncos",
+      "winProbability": 0.5,
+      "scoreAway": 24,
+      "scoreHome": 20,
+      "rating": "NO BET",
+      "notes": "AUTOMATED REVIEW-ONLY BASELINE. Simple season-record comparison plus home-field assumption; no injuries, odds, calibrated probabilities or validated edge. Review before use."
+    },
+    {
+      "date": "2026-12-20",
+      "time": "16:25",
+      "away": "Dallas Cowboys",
+      "home": "Los Angeles Rams",
+      "winner": "Los Angeles Rams",
+      "winProbability": 0.5,
+      "scoreAway": 20,
+      "scoreHome": 24,
+      "rating": "NO BET",
+      "notes": "AUTOMATED REVIEW-ONLY BASELINE. Simple season-record comparison plus home-field assumption; no injuries, odds, calibrated probabilities or validated edge. Review before use."
+    },
+    {
+      "date": "2026-12-20",
+      "time": "20:20",
+      "away": "Detroit Lions",
+      "home": "Minnesota Vikings",
+      "winner": "Minnesota Vikings",
+      "winProbability": 0.5,
+      "scoreAway": 20,
+      "scoreHome": 24,
+      "rating": "NO BET",
+      "notes": "AUTOMATED REVIEW-ONLY BASELINE. Simple season-record comparison plus home-field assumption; no injuries, odds, calibrated probabilities or validated edge. Review before use."
+    },
+    {
+      "date": "2026-12-21",
+      "time": "20:15",
+      "away": "New England Patriots",
+      "home": "Kansas City Chiefs",
+      "winner": "Kansas City Chiefs",
+      "winProbability": 0.5,
+      "scoreAway": 20,
+      "scoreHome": 24,
+      "rating": "NO BET",
+      "notes": "AUTOMATED REVIEW-ONLY BASELINE. Simple season-record comparison plus home-field assumption; no injuries, odds, calibrated probabilities or validated edge. Review before use."
+    }
+  ],
+  "results": [],
+  "injuryTriage": {
+    "version": "ForecastEdge NFL Injury Intelligence 1.1",
+    "status": "UNCERTAIN",
+    "reviewRequired": true,
+    "officialStarterConfirmed": false,
+    "wager": "NO BET",
+    "bet": "NO BET",
+    "points": null,
+    "pointsApplied": 0.0,
+    "cutoffUtc": "2026-12-16T16:00:00Z",
+    "evidenceFile": "research/injury-intelligence-1.1/data/week15_official_evidence.json",
+    "evidenceSha256": "de3cb5b38c4d2ce6793f635a6920832895dccfe604aa34f8d2576e36fa61979d",
+    "players": {
+      "Trevor Lawrence": {
+        "status": "UNCERTAIN",
+        "starterStatus": "UNCONFIRMED",
+        "officialStarterConfirmed": false,
+        "reviewRequired": true,
+        "evidence": [
+          {
+            "game": "2026_15_JAX_HOU",
+            "team": "JAX",
+            "player": "Trevor Lawrence",
+            "player_id": "00-0036971",
+            "status": "concussion_protocol",
+            "official": true,
+            "source": "https://www.jaguars.com/news/tight-timeline-liam-coen-gives-update-on-trevor-lawrence-day-after-week-14-win-over-steelers",
+            "published": "2026-12-16T14:53:26.153Z",
+            "evidence_text": "Lawrence, who completed 17 of 28 passes for 175 yards and a touchdown with one interception as the Jaguars pulled away from a 6-3 first-half deficit, entered concussion protocol after the game. Backup Quinn Ewers will start against the Houston Texans in Houston Sunday if Lawrence can't play.",
+            "evidence_type": "OFFICIAL_TEAM_ARTICLE"
+          }
+        ],
+        "rejectedEvidence": [
+          {
+            "reason": "PUBLISHED_AT_OR_AFTER_CUTOFF",
+            "event": {
+              "game": "2026_15_JAX_HOU",
+              "team": "JAX",
+              "player": "Trevor Lawrence",
+              "player_id": "00-0036971",
+              "status": "injury_dnp",
+              "official": true,
+              "source": "https://www.houstontexans.com/news/week-15-injury-report-texans-vs-jaguars",
+              "published": "2026-12-16T23:13:38.486Z",
+              "evidence_text": "Week 15 injury report, Jacksonville Jaguars: QB Trevor Lawrence, Concussion, DNP.",
+              "evidence_type": "OFFICIAL_TEAM_INJURY_REPORT",
+              "post_freeze": true
+            }
+          }
+        ],
+        "rejectedLateCount": 1,
+        "points": null,
+        "bet": "NO BET"
+      },
+      "Quinn Ewers": {
+        "status": "MISSING",
+        "starterStatus": "CONDITIONAL_ONLY",
+        "officialStarterConfirmed": false,
+        "reviewRequired": true,
+        "evidence": [
+          {
+            "game": "2026_15_JAX_HOU",
+            "team": "JAX",
+            "player": "Quinn Ewers",
+            "player_id": "00-0040234",
+            "status": "conditional_backup",
+            "official": true,
+            "source": "https://www.jaguars.com/news/tight-timeline-liam-coen-gives-update-on-trevor-lawrence-day-after-week-14-win-over-steelers",
+            "published": "2026-12-16T14:53:26.153Z",
+            "evidence_text": "Backup Quinn Ewers will start against the Houston Texans in Houston Sunday if Lawrence can't play.",
+            "evidence_type": "OFFICIAL_TEAM_ARTICLE"
+          }
+        ],
+        "rejectedEvidence": [],
+        "rejectedLateCount": 0,
+        "points": null,
+        "bet": "NO BET"
+      }
+    },
+    "starterEvidence": [
+      {
+        "team": "HOU",
+        "player": "C.J. Stroud",
+        "player_id": "00-0039163",
+        "qb_depth_rank": 1,
+        "status": "QB1_LISTED",
+        "timestamp_utc": "2026-12-16T07:01:10Z",
+        "official_team_confirmation": false,
+        "source": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2026.csv.gz"
+      },
+      {
+        "team": "HOU",
+        "player": "Davis Mills",
+        "player_id": "00-0036898",
+        "qb_depth_rank": 2,
+        "status": "QB2_LISTED",
+        "timestamp_utc": "2026-12-16T07:01:10Z",
+        "official_team_confirmation": false,
+        "source": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2026.csv.gz"
+      },
+      {
+        "team": "JAX",
+        "player": "Trevor Lawrence",
+        "player_id": "00-0036971",
+        "qb_depth_rank": 1,
+        "status": "QB1_LISTED",
+        "timestamp_utc": "2026-12-16T07:01:10Z",
+        "official_team_confirmation": false,
+        "source": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2026.csv.gz"
+      },
+      {
+        "team": "JAX",
+        "player": "Quinn Ewers",
+        "player_id": "00-0040234",
+        "qb_depth_rank": 2,
+        "status": "QB2_LISTED",
+        "timestamp_utc": "2026-12-16T07:01:10Z",
+        "official_team_confirmation": false,
+        "source": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2026.csv.gz"
+      }
+    ],
+    "note": "Official pre-freeze evidence shows Lawrence in concussion protocol and Ewers as conditional backup only. No starter is confirmed at the cutoff. No automatic points; NO BET."
+  }
+}

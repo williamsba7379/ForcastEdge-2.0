@@ -1,0 +1,67 @@
+{
+  "status": "INJURY_TRIAGE_INTEGRATED_INTO_STAGING_AND_BFO_INPUTS",
+  "research_only": true,
+  "wager": "NO BET",
+  "cutoff_utc": "2026-12-16T16:00:00Z",
+  "triage": {
+    "team_status": "UNCERTAIN",
+    "review_required": true,
+    "official_starter_confirmed": false,
+    "lawrence": {
+      "status": "UNCERTAIN",
+      "starter_status": "UNCONFIRMED",
+      "evidence_count": 1,
+      "rejected_late_count": 1,
+      "points": null,
+      "wager": "NO BET"
+    },
+    "ewers": {
+      "status": "MISSING",
+      "starter_status": "CONDITIONAL_ONLY",
+      "evidence_count": 1,
+      "rejected_late_count": 0,
+      "points": null,
+      "wager": "NO BET"
+    },
+    "late_evidence_rejected": {
+      "source": "https://www.houstontexans.com/news/week-15-injury-report-texans-vs-jaguars",
+      "published": "2026-12-16T23:13:38.486Z",
+      "reason": "PUBLISHED_AT_OR_AFTER_CUTOFF"
+    }
+  },
+  "staging": {
+    "source_sha256": "3276c3639a82cb50aa593e04ce368d210a101458359dc22bd9b3dfb08625651d",
+    "integrated_sha256": "677341b032e6191363327a7222953330cb673c35fe1c6efaebda9998164b3779",
+    "matched_games": 1,
+    "old_fields_preserved": true
+  },
+  "bfo": {
+    "source_sha256": "0c23e8caa0b72fd333d655eda254fd41501f279fccd48d62f2159a863d907156",
+    "integrated_sha256": "3a936d4199404cac3bbda955394b8c92b7bf0d7f7c2d80482d66b11adf9c41dd",
+    "game_id": "2026_15_JAX_HOU",
+    "side_counts_before": {
+      "injury_report_present": true,
+      "injury_rows_total": 7,
+      "injury_rows_timestamp_missing": 7
+    },
+    "side_counts_after": {
+      "injury_rows_total": 8,
+      "injury_rows_timestamp_verified": 1,
+      "injury_rows_timestamp_missing": 7,
+      "injury_rows_timestamp_late": 0,
+      "injury_evidence_timestamp_verified": true,
+      "injury_status_provisional": true,
+      "injury_mode": "provisional"
+    },
+    "other_games_unchanged": true,
+    "forbidden_keys": [],
+    "prediction_fields_changed": false
+  },
+  "preserved": {
+    "official_model_b_changed": false,
+    "frozen_predictions_changed": false,
+    "killa_b_changed": false,
+    "no_bet_preserved": true,
+    "production_deployed": false
+  }
+}

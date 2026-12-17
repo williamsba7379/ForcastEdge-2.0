@@ -1,0 +1,130 @@
+{
+  "status": "AUTHENTIC_PRE_FREEZE_EVIDENCE_ACQUIRED",
+  "fetched_at_utc": "2026-12-17T20:04:36Z",
+  "freeze_utc": "2026-12-16T16:00:00Z",
+  "game": {
+    "game_id": "2026_15_JAX_HOU",
+    "season": 2026,
+    "week": 15,
+    "away": "Jacksonville Jaguars",
+    "home": "Houston Texans",
+    "away_abbr": "JAX",
+    "home_abbr": "HOU",
+    "kickoff_utc": "2026-12-20T18:00:00Z"
+  },
+  "events": [
+    {
+      "game": "2026_15_JAX_HOU",
+      "team": "JAX",
+      "player": "Trevor Lawrence",
+      "player_id": "00-0036971",
+      "status": "concussion_protocol",
+      "official": true,
+      "source": "https://www.jaguars.com/news/tight-timeline-liam-coen-gives-update-on-trevor-lawrence-day-after-week-14-win-over-steelers",
+      "published": "2026-12-16T14:53:26.153Z",
+      "evidence_text": "Lawrence, who completed 17 of 28 passes for 175 yards and a touchdown with one interception as the Jaguars pulled away from a 6-3 first-half deficit, entered concussion protocol after the game. Backup Quinn Ewers will start against the Houston Texans in Houston Sunday if Lawrence can't play.",
+      "evidence_type": "OFFICIAL_TEAM_ARTICLE"
+    },
+    {
+      "game": "2026_15_JAX_HOU",
+      "team": "JAX",
+      "player": "Quinn Ewers",
+      "player_id": "00-0040234",
+      "status": "conditional_backup",
+      "official": true,
+      "source": "https://www.jaguars.com/news/tight-timeline-liam-coen-gives-update-on-trevor-lawrence-day-after-week-14-win-over-steelers",
+      "published": "2026-12-16T14:53:26.153Z",
+      "evidence_text": "Backup Quinn Ewers will start against the Houston Texans in Houston Sunday if Lawrence can't play.",
+      "evidence_type": "OFFICIAL_TEAM_ARTICLE"
+    },
+    {
+      "game": "2026_15_JAX_HOU",
+      "team": "JAX",
+      "player": "Trevor Lawrence",
+      "player_id": "00-0036971",
+      "status": "injury_dnp",
+      "official": true,
+      "source": "https://www.houstontexans.com/news/week-15-injury-report-texans-vs-jaguars",
+      "published": "2026-12-16T23:13:38.486Z",
+      "evidence_text": "Week 15 injury report, Jacksonville Jaguars: QB Trevor Lawrence, Concussion, DNP.",
+      "evidence_type": "OFFICIAL_TEAM_INJURY_REPORT",
+      "post_freeze": true
+    }
+  ],
+  "starter_evidence": [
+    {
+      "team": "HOU",
+      "player": "C.J. Stroud",
+      "player_id": "00-0039163",
+      "qb_depth_rank": 1,
+      "status": "QB1_LISTED",
+      "timestamp_utc": "2026-12-16T07:01:10Z",
+      "official_team_confirmation": false,
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2026.csv.gz"
+    },
+    {
+      "team": "HOU",
+      "player": "Davis Mills",
+      "player_id": "00-0036898",
+      "qb_depth_rank": 2,
+      "status": "QB2_LISTED",
+      "timestamp_utc": "2026-12-16T07:01:10Z",
+      "official_team_confirmation": false,
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2026.csv.gz"
+    },
+    {
+      "team": "JAX",
+      "player": "Trevor Lawrence",
+      "player_id": "00-0036971",
+      "qb_depth_rank": 1,
+      "status": "QB1_LISTED",
+      "timestamp_utc": "2026-12-16T07:01:10Z",
+      "official_team_confirmation": false,
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2026.csv.gz"
+    },
+    {
+      "team": "JAX",
+      "player": "Quinn Ewers",
+      "player_id": "00-0040234",
+      "qb_depth_rank": 2,
+      "status": "QB2_LISTED",
+      "timestamp_utc": "2026-12-16T07:01:10Z",
+      "official_team_confirmation": false,
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2026.csv.gz"
+    }
+  ],
+  "unverified_evidence": [
+    {
+      "game": "2026_15_JAX_HOU",
+      "team": "JAX",
+      "player": "Trevor Lawrence",
+      "player_id": "00-0036971",
+      "status": "injury_dnp",
+      "official": false,
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2026.csv",
+      "published": "",
+      "practice_status": "Did Not Participate In Practice",
+      "primary_injury": "Concussion",
+      "reason": "TIMESTAMP_MISSING"
+    }
+  ],
+  "source_fetches": [
+    {
+      "url": "https://www.jaguars.com/news/tight-timeline-liam-coen-gives-update-on-trevor-lawrence-day-after-week-14-win-over-steelers",
+      "published": "2026-12-16T14:53:26.153Z",
+      "html_sha256": "5889dee0f3691035a9bc5af75ffd818f330b9dbb4f52d5081cd5f579648c44f1",
+      "fetched_at_utc": "2026-12-17T20:04:36Z",
+      "pre_freeze": true
+    },
+    {
+      "url": "https://www.houstontexans.com/news/week-15-injury-report-texans-vs-jaguars",
+      "published": "2026-12-16T23:13:38.486Z",
+      "html_sha256": "c2d4ecbed3332e80ca0eb2b079c6945d0df6074ba38af3f332ba9fcc5b66adbe",
+      "fetched_at_utc": "2026-12-17T20:04:36Z",
+      "pre_freeze": false
+    }
+  ],
+  "cutoff_policy": "Only official team evidence with published timestamp strictly before 2026-12-16T16:00:00Z is used. The Texans report at 2026-12-16T23:13:38.486Z is retained but rejected as late.",
+  "verified_pre_freeze_starter_confirmation": false,
+  "verified_pre_freeze_summary": "Trevor Lawrence remained in concussion protocol at 2026-12-16T14:53:26.153Z. Jaguars head coach Liam Coen said Quinn Ewers will start if Lawrence cannot play. No pre-freeze official source confirms either quarterback as the Week 15 starter."
+}

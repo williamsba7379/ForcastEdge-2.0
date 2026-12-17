@@ -1,0 +1,96 @@
+test_missing_reported_name_never_becomes_verified (test_model_c_qb_injury_null_passer.NullHistoricalPasserTests.test_missing_reported_name_never_becomes_verified) ... ok
+test_null_historical_date_does_not_crash (test_model_c_qb_injury_null_passer.NullHistoricalPasserTests.test_null_historical_date_does_not_crash) ... ok
+test_null_historical_passer_does_not_crash_or_count (test_model_c_qb_injury_null_passer.NullHistoricalPasserTests.test_null_historical_passer_does_not_crash_or_count) ... ok
+test_all_four_models_preserved_as_review_only (test_nfl_current_week_review_handoff.HandoffTests.test_all_four_models_preserved_as_review_only) ... ok
+test_delayed_output_not_on_time (test_nfl_current_week_review_handoff.HandoffTests.test_delayed_output_not_on_time) ... ok
+test_espn_query_and_capture_timestamp (test_nfl_current_week_review_handoff.HandoffTests.test_espn_query_and_capture_timestamp) ... ok
+test_reject_altered_or_wrong_week_projections (test_nfl_current_week_review_handoff.HandoffTests.test_reject_altered_or_wrong_week_projections) ... ok
+test_reject_before_window (test_nfl_current_week_review_handoff.HandoffTests.test_reject_before_window) ... ok
+test_reject_future_projections (test_nfl_current_week_review_handoff.HandoffTests.test_reject_future_projections) ... ok
+test_reject_missing_game (test_nfl_current_week_review_handoff.HandoffTests.test_reject_missing_game) ... ok
+test_reject_stale_model_c (test_nfl_current_week_review_handoff.HandoffTests.test_reject_stale_model_c) ... ok
+test_reject_wrong_kickoff (test_nfl_current_week_review_handoff.HandoffTests.test_reject_wrong_kickoff) ... ok
+test_reject_wrong_week (test_nfl_current_week_review_handoff.HandoffTests.test_reject_wrong_week) ... ok
+test_review_contains_validated_experimental_scores (test_nfl_current_week_review_handoff.HandoffTests.test_review_contains_validated_experimental_scores) ... ok
+test_unusable_history_is_excluded_and_does_not_hide_winners (test_nfl_current_week_review_handoff.HandoffTests.test_unusable_history_is_excluded_and_does_not_hide_winners) ... ok
+test_validated_market_totals_appear_with_source_and_no_bet (test_nfl_current_week_review_handoff.HandoffTests.test_validated_market_totals_appear_with_source_and_no_bet) ... ok
+test_wednesday_evening_utc_rollover_and_kickoff_boundary (test_nfl_current_week_review_handoff.HandoffTests.test_wednesday_evening_utc_rollover_and_kickoff_boundary) ... ok
+test_four_model_import_has_no_top_level_directory_creation (test_nfl_delivery_static_readiness.StaticDeliveryReadinessTests.test_four_model_import_has_no_top_level_directory_creation) ... ok
+test_injury_audit_does_not_count_null_historical_qb (test_nfl_delivery_static_readiness.StaticDeliveryReadinessTests.test_injury_audit_does_not_count_null_historical_qb) ... ok
+test_model_c_archive_remains_after_injury_audit (test_nfl_delivery_static_readiness.StaticDeliveryReadinessTests.test_model_c_archive_remains_after_injury_audit) ... ok
+test_new_review_preflight_cannot_publish (test_nfl_delivery_static_readiness.StaticDeliveryReadinessTests.test_new_review_preflight_cannot_publish) ... ok
+test_four_independent_winners_retained (test_nfl_four_model_review_report.ReviewReportTests.test_four_independent_winners_retained) ... ok
+test_mismatched_research_rejected (test_nfl_four_model_review_report.ReviewReportTests.test_mismatched_research_rejected) ... ok
+test_missing_model_rejected (test_nfl_four_model_review_report.ReviewReportTests.test_missing_model_rejected) ... ok
+test_no_fabricated_lines_or_confidence (test_nfl_four_model_review_report.ReviewReportTests.test_no_fabricated_lines_or_confidence) ... ok
+test_optional_research_score_is_labeled (test_nfl_four_model_review_report.ReviewReportTests.test_optional_research_score_is_labeled) ... ok
+test_printable_html_escapes_input (test_nfl_four_model_review_report.ReviewReportTests.test_printable_html_escapes_input) ... ok
+test_current_week_already_started_fails_closed (test_nfl_review_current_schedule.CurrentSlateTests.test_current_week_already_started_fails_closed) ... ok
+test_duplicate_game_id_fails_closed (test_nfl_review_current_schedule.CurrentSlateTests.test_duplicate_game_id_fails_closed) ... ok
+test_history_accepts_same_run_scores (test_nfl_review_current_schedule.CurrentSlateTests.test_history_accepts_same_run_scores) ... ok
+test_history_rejects_missing_or_conflicting_finals (test_nfl_review_current_schedule.CurrentSlateTests.test_history_rejects_missing_or_conflicting_finals) ... ok
+test_incomplete_matchup_fails_closed (test_nfl_review_current_schedule.CurrentSlateTests.test_incomplete_matchup_fails_closed) ... ok
+test_missing_game_fails_closed_even_when_other_games_remain (test_nfl_review_current_schedule.CurrentSlateTests.test_missing_game_fails_closed_even_when_other_games_remain) ... ok
+test_outside_horizon_has_no_slate (test_nfl_review_current_schedule.CurrentSlateTests.test_outside_horizon_has_no_slate) ... ok
+test_select_next_complete_slate_by_kickoff (test_nfl_review_current_schedule.CurrentSlateTests.test_select_next_complete_slate_by_kickoff) ... ok
+test_team_cannot_play_twice_in_same_slate (test_nfl_review_current_schedule.CurrentSlateTests.test_team_cannot_play_twice_in_same_slate) ... ok
+test_week_redirect_fails_closed (test_nfl_review_current_schedule.CurrentSlateTests.test_week_redirect_fails_closed) ... ok
+test_archive_lookup_ignores_preparation_and_manual_names (test_nfl_wednesday_delivery.WednesdayDelivery.test_archive_lookup_ignores_preparation_and_manual_names) ... ok
+test_backup_does_not_duplicate_existing_delivery (test_nfl_wednesday_delivery.WednesdayDelivery.test_backup_does_not_duplicate_existing_delivery) ... ok
+test_confirmed_empty_slate_does_not_publish_or_fail_verification (test_nfl_wednesday_delivery.WednesdayDelivery.test_confirmed_empty_slate_does_not_publish_or_fail_verification) ... ok
+test_deadline_verifier_fails_when_both_triggers_missed (test_nfl_wednesday_delivery.WednesdayDelivery.test_deadline_verifier_fails_when_both_triggers_missed) ... ok
+test_delayed_delivery_cannot_start_at_deadline (test_nfl_wednesday_delivery.WednesdayDelivery.test_delayed_delivery_cannot_start_at_deadline) ... ok
+test_delayed_preparation_rejected (test_nfl_wednesday_delivery.WednesdayDelivery.test_delayed_preparation_rejected) ... ok
+test_delivery_at_early_kickoff_rejected (test_nfl_wednesday_delivery.WednesdayDelivery.test_delivery_at_early_kickoff_rejected) ... ok
+test_independent_verifier_downloads_and_checks_receipt_digest (test_nfl_wednesday_delivery.WednesdayDelivery.test_independent_verifier_downloads_and_checks_receipt_digest) ... ok
+test_invalid_first_preparation_can_fall_back_to_second (test_nfl_wednesday_delivery.WednesdayDelivery.test_invalid_first_preparation_can_fall_back_to_second) ... ok
+test_late_prediction_rejected (test_nfl_wednesday_delivery.WednesdayDelivery.test_late_prediction_rejected) ... ok
+test_late_verifier_rejects_late_artifact (test_nfl_wednesday_delivery.WednesdayDelivery.test_late_verifier_rejects_late_artifact) ... ok
+test_missed_primary_backup_publishes_prepared_archive (test_nfl_wednesday_delivery.WednesdayDelivery.test_missed_primary_backup_publishes_prepared_archive) ... ok
+test_missing_fourth_model_rejected (test_nfl_wednesday_delivery.WednesdayDelivery.test_missing_fourth_model_rejected) ... ok
+test_preparation_opt_in_preserves_existing_gate (test_nfl_wednesday_delivery.WednesdayDelivery.test_preparation_opt_in_preserves_existing_gate) ... ok
+test_schedule_source_error_cannot_confirm_empty_slate (test_nfl_wednesday_delivery.WednesdayDelivery.test_schedule_source_error_cannot_confirm_empty_slate) ... ok
+test_second_preparation_recovers_missing_first_preparation (test_nfl_wednesday_delivery.WednesdayDelivery.test_second_preparation_recovers_missing_first_preparation) ... ok
+test_standard_and_daylight_time (test_nfl_wednesday_delivery.WednesdayDelivery.test_standard_and_daylight_time) ... ok
+test_two_preparations_prefer_first_and_publish_only_once (test_nfl_wednesday_delivery.WednesdayDelivery.test_two_preparations_prefer_first_and_publish_only_once) ... ok
+test_dashboard_loads_only_explicit_review_file (test_nfl_wednesday_review_integration.WednesdayReviewIntegrationTests.test_dashboard_loads_only_explicit_review_file) ... ok
+test_dst_wednesday_cutoffs (test_nfl_wednesday_review_integration.WednesdayReviewIntegrationTests.test_dst_wednesday_cutoffs) ... ok
+test_manual_review_upload_is_separate_from_scheduled_receipts (test_nfl_wednesday_review_integration.WednesdayReviewIntegrationTests.test_manual_review_upload_is_separate_from_scheduled_receipts) ... ok
+test_only_integrated_workflow_schedules_wednesday_delivery (test_nfl_wednesday_review_integration.WednesdayReviewIntegrationTests.test_only_integrated_workflow_schedules_wednesday_delivery) ... ok
+test_preflight_is_nonpublishing (test_nfl_wednesday_review_integration.WednesdayReviewIntegrationTests.test_preflight_is_nonpublishing) ... ok
+test_report_does_not_change_input (test_nfl_wednesday_review_integration.WednesdayReviewIntegrationTests.test_report_does_not_change_input) ... ok
+test_report_handoff_requires_verified_receipt (test_nfl_wednesday_review_integration.WednesdayReviewIntegrationTests.test_report_handoff_requires_verified_receipt) ... ok
+test_scheduled_delivery_keeps_archive_on_critical_path (test_nfl_wednesday_review_integration.WednesdayReviewIntegrationTests.test_scheduled_delivery_keeps_archive_on_critical_path) ... ok
+test_incomplete_game_coverage_blocks (test_nfl_week12_source_preflight.SourcePreflightTests.test_incomplete_game_coverage_blocks) ... ok
+test_missing_starters_not_invented (test_nfl_week12_source_preflight.SourcePreflightTests.test_missing_starters_not_invented) ... ok
+test_present_sources_not_claimed_authenticated (test_nfl_week12_source_preflight.SourcePreflightTests.test_present_sources_not_claimed_authenticated) ... ok
+test_stale_history_blocks (test_nfl_week12_source_preflight.SourcePreflightTests.test_stale_history_blocks) ... ok
+test_week8_sources_block_week12 (test_nfl_week12_source_preflight.SourcePreflightTests.test_week8_sources_block_week12) ... ok
+
+----------------------------------------------------------------------
+Ran 68 tests in 0.045s
+
+OK
+PASS: publication date metadata and no starter confirmation
+PASS: own-QB passage extraction and photo-caption exclusion
+PASS: verified recency gate skips old articles and preserves review-only mode
+PASS: 32-team discovery snapshot complete; failures: []
+PASS: structured ESPN QB statuses are informational, never starter confirmations
+PASS: team mapping for nested/flat ESPN payloads; reject unassigned group
+PASS: relevance ranking, game dates and no automatic starter declarations
+PASS: official-domain isolation, dynamic QB names, review-only discovery and network fail-closed
+PASS: QB audit regression; no speculative score changes
+PASS: game-specific source filtering, historical isolation, search leads and no auto-confirmations
+PASS: ESPN injury flags assigned only to matching team
+PASS: QB injury urgency is review-only and candidate-aware
+PASS: matching indicators yield tentative expectation, never official confirmation
+PASS: conflicting QB indicators trigger review only
+PASS: depth-chart QB1 injury escalates review even when recent passer differs
+Model C-QB shadow guardrails passed
+PASS: synthetic official QB declaration accepted; 16 invalid declarations rejected.
+SKIP: historical week contains kicked-off games
+Verified 1 current-season final scores
+DELIVERY_VERIFIED: Wednesday review archive, GitHub artifact 1
+NO_SCHEDULED_GAMES: ESPN confirmed no eligible regular-season NFL slate.
+NO_SCHEDULED_GAMES: ESPN confirmed no eligible regular-season NFL slate.
+DELIVERY_VERIFIED: Wednesday review archive, GitHub artifact 1

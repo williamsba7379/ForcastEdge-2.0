@@ -1,0 +1,4520 @@
+{
+  "games": [
+    {
+      "away": "SF",
+      "baseline_metrics": {
+        "away": {
+          "games": 13,
+          "pointDifferential": 10.62,
+          "pointsAgainst": 19.85,
+          "pointsFor": 30.46,
+          "recentDifferential": 9.33,
+          "winPct": 0.9231
+        },
+        "home": {
+          "games": 13,
+          "pointDifferential": -8.31,
+          "pointsAgainst": 26.08,
+          "pointsFor": 17.77,
+          "recentDifferential": -3.33,
+          "winPct": 0.1538
+        },
+        "prior_games_count": 208,
+        "prior_league_total": 46.28
+      },
+      "date": "2026-12-18T01:15:00Z",
+      "evidence_timestamps": {
+        "all_evidence_before_cutoff": true,
+        "history_cutoff_utc": "2026-12-16T16:00:00Z",
+        "latest_prior_available_at_utc": "2026-12-15T04:30:00Z",
+        "latest_prior_kickoff_utc": "2026-12-15T01:15:00Z",
+        "max_injury_available_at_utc": null,
+        "target_kickoff_utc": "2026-12-18T01:15:00Z",
+        "weather_available_at_utc": "2026-12-16T01:00:00Z",
+        "weather_lead_time_hours": 48,
+        "weather_valid_at_utc": "2026-12-18T01:00:00Z",
+        "wednesday_freeze_utc": "2026-12-16T16:00:00Z"
+      },
+      "game_id": "2026_15_SF_LAC",
+      "home": "LAC",
+      "inputs": {
+        "league": {
+          "def_disruption_avg": 11.9892,
+          "def_disruption_std": 5.2801,
+          "pass_ypa": 7.1861,
+          "rush_ypc": 4.1828
+        },
+        "matchup": {
+          "components": {
+            "away": {
+              "computed_rest_days": 4,
+              "def_games_used": 13,
+              "def_pass_ypa_allowed": 6.5426,
+              "def_rush_ypc_allowed": 3.6568,
+              "off_pass_ypa": 8.7088,
+              "off_rush_ypc": 4.7567,
+              "prior_games_used": 13
+            },
+            "home": {
+              "computed_rest_days": 4,
+              "def_games_used": 13,
+              "def_pass_ypa_allowed": 7.7469,
+              "def_rush_ypc_allowed": 3.9335,
+              "off_pass_ypa": 6.8,
+              "off_rush_ypc": 4.2005,
+              "prior_games_used": 13
+            }
+          },
+          "home_pass_edge": -0.7045,
+          "home_rush_edge": -0.2795
+        },
+        "rest": {
+          "away_days": 4,
+          "home_days": 4,
+          "schedule_away_rest": 4,
+          "schedule_home_rest": 4,
+          "source": "derived from target kickoff minus last same-season prior kickoff before freeze"
+        },
+        "sides": {
+          "LAC": {
+            "def_disruption_avg": 10.5385,
+            "def_disruption_games": 13,
+            "def_disruption_z": -0.2101,
+            "injury_evidence_timestamp_verified": false,
+            "injury_mode": null,
+            "injury_report_present": true,
+            "injury_rows_timestamp_late": 0,
+            "injury_rows_timestamp_missing": 7,
+            "injury_rows_timestamp_verified": 0,
+            "injury_rows_total": 7,
+            "injury_status_provisional": false,
+            "oline": [
+              {
+                "name": "Cole Strange",
+                "offense_pct": 1.0,
+                "position": "G",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Jake Slaughter",
+                "offense_pct": 1.0,
+                "position": "OL",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Joe Alt",
+                "offense_pct": 1.0,
+                "position": "T",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Kayode Awosika",
+                "offense_pct": 1.0,
+                "position": "G",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Trey Pipkins",
+                "offense_pct": 1.0,
+                "position": "T",
+                "status": null,
+                "status_source": null
+              }
+            ],
+            "oline_known": true,
+            "oline_reference_game_id": "2026_14_LAC_LV",
+            "qb": {
+              "attempts_prior": 328.0,
+              "listed_game_starter": "Justin Herbert",
+              "listed_starter_change_not_admitted": false,
+              "name": "Justin Herbert",
+              "player_id": "00-0036355",
+              "status": null,
+              "status_source": null
+            },
+            "qb_known": true,
+            "receivers": [
+              {
+                "name": "Ladd McConkey",
+                "player_id": "00-0039915",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 30.0
+              },
+              {
+                "name": "Quentin Johnston",
+                "player_id": "00-0038544",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 17.0
+              },
+              {
+                "name": "David Njoku",
+                "player_id": "00-0033885",
+                "position": "TE",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 14.0
+              }
+            ],
+            "receivers_known": true
+          },
+          "SF": {
+            "def_disruption_avg": 12.6154,
+            "def_disruption_games": 13,
+            "def_disruption_z": 0.0907,
+            "injury_evidence_timestamp_verified": false,
+            "injury_mode": null,
+            "injury_report_present": true,
+            "injury_rows_timestamp_late": 0,
+            "injury_rows_timestamp_missing": 10,
+            "injury_rows_timestamp_verified": 0,
+            "injury_rows_total": 10,
+            "injury_status_provisional": false,
+            "oline": [
+              {
+                "name": "Connor Colby",
+                "offense_pct": 1.0,
+                "position": "OL",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Dominick Puni",
+                "offense_pct": 1.0,
+                "position": "OL",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Jake Brendel",
+                "offense_pct": 1.0,
+                "position": "OL",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Vederian Lowe",
+                "offense_pct": 1.0,
+                "position": "OL",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Trent Williams",
+                "offense_pct": 0.98,
+                "position": "T",
+                "status": null,
+                "status_source": null
+              }
+            ],
+            "oline_known": true,
+            "oline_reference_game_id": "2026_14_LA_SF",
+            "qb": {
+              "attempts_prior": 352.0,
+              "listed_game_starter": "Brock Purdy",
+              "listed_starter_change_not_admitted": false,
+              "name": "Brock Purdy",
+              "player_id": "00-0037834",
+              "status": null,
+              "status_source": null
+            },
+            "qb_known": true,
+            "receivers": [
+              {
+                "name": "Mike Evans",
+                "player_id": "00-0031408",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 24.0
+              },
+              {
+                "name": "Deebo Samuel Sr.",
+                "player_id": "00-0035719",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 20.0
+              },
+              {
+                "name": "George Kittle",
+                "player_id": "00-0033288",
+                "position": "TE",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 20.0
+              }
+            ],
+            "receivers_known": true
+          }
+        },
+        "weather": {
+          "available_at_utc": "2026-12-16T01:00Z",
+          "forecast_hour_utc": "2026-12-18T01:00Z",
+          "home": "LAC",
+          "lead_days": 2,
+          "lead_time_hours": 48,
+          "model": "jma_seamless",
+          "precip_mm": 0.0,
+          "source": "Open-Meteo Previous Runs API archived forecast selected before the Wednesday 11:00 America/New_York freeze; not in-game observations",
+          "temp_f": 71.7,
+          "wind_mph": 2.6
+        }
+      },
+      "roof": "dome",
+      "season": 2026,
+      "weather_rejected_future": false,
+      "week": 15
+    },
+    {
+      "away": "SEA",
+      "baseline_metrics": {
+        "away": {
+          "games": 13,
+          "pointDifferential": 7.62,
+          "pointsAgainst": 16.54,
+          "pointsFor": 24.15,
+          "recentDifferential": 17.0,
+          "winPct": 0.6154
+        },
+        "home": {
+          "games": 13,
+          "pointDifferential": -7.46,
+          "pointsAgainst": 26.23,
+          "pointsFor": 18.77,
+          "recentDifferential": -9.0,
+          "winPct": 0.3077
+        },
+        "prior_games_count": 208,
+        "prior_league_total": 46.28
+      },
+      "date": "2026-12-19T22:00:00Z",
+      "evidence_timestamps": {
+        "all_evidence_before_cutoff": true,
+        "history_cutoff_utc": "2026-12-16T16:00:00Z",
+        "latest_prior_available_at_utc": "2026-12-15T04:30:00Z",
+        "latest_prior_kickoff_utc": "2026-12-15T01:15:00Z",
+        "max_injury_available_at_utc": null,
+        "target_kickoff_utc": "2026-12-19T22:00:00Z",
+        "weather_available_at_utc": "2026-12-15T22:00:00Z",
+        "weather_lead_time_hours": 96,
+        "weather_valid_at_utc": "2026-12-19T22:00:00Z",
+        "wednesday_freeze_utc": "2026-12-16T16:00:00Z"
+      },
+      "game_id": "2026_15_SEA_PHI",
+      "home": "PHI",
+      "inputs": {
+        "league": {
+          "def_disruption_avg": 11.9892,
+          "def_disruption_std": 5.2801,
+          "pass_ypa": 7.1861,
+          "rush_ypc": 4.1828
+        },
+        "matchup": {
+          "components": {
+            "away": {
+              "computed_rest_days": 6,
+              "def_games_used": 13,
+              "def_pass_ypa_allowed": 5.6792,
+              "def_rush_ypc_allowed": 3.4149,
+              "off_pass_ypa": 7.9536,
+              "off_rush_ypc": 4.1183,
+              "prior_games_used": 13
+            },
+            "home": {
+              "computed_rest_days": 6,
+              "def_games_used": 13,
+              "def_pass_ypa_allowed": 7.4778,
+              "def_rush_ypc_allowed": 4.1418,
+              "off_pass_ypa": 6.0709,
+              "off_rush_ypc": 3.9155,
+              "prior_games_used": 13
+            }
+          },
+          "home_pass_edge": -0.0841,
+          "home_rush_edge": 0.5241
+        },
+        "rest": {
+          "away_days": 6,
+          "home_days": 6,
+          "schedule_away_rest": 6,
+          "schedule_home_rest": 6,
+          "source": "derived from target kickoff minus last same-season prior kickoff before freeze"
+        },
+        "sides": {
+          "PHI": {
+            "def_disruption_avg": 10.5385,
+            "def_disruption_games": 13,
+            "def_disruption_z": -0.2101,
+            "injury_evidence_timestamp_verified": false,
+            "injury_mode": null,
+            "injury_report_present": true,
+            "injury_rows_timestamp_late": 0,
+            "injury_rows_timestamp_missing": 17,
+            "injury_rows_timestamp_verified": 0,
+            "injury_rows_total": 17,
+            "injury_status_provisional": false,
+            "oline": [
+              {
+                "name": "Markel Bell",
+                "offense_pct": 1.0,
+                "position": "T",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Tyler Steen",
+                "offense_pct": 1.0,
+                "position": "G",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Drew Kendall",
+                "offense_pct": 0.76,
+                "position": "C",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Jordan Mailata",
+                "offense_pct": 0.76,
+                "position": "T",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Landon Dickerson",
+                "offense_pct": 0.76,
+                "position": "G",
+                "status": null,
+                "status_source": null
+              }
+            ],
+            "oline_known": true,
+            "oline_reference_game_id": "2026_14_IND_PHI",
+            "qb": {
+              "attempts_prior": 132.0,
+              "listed_game_starter": "Joe Milton III",
+              "listed_starter_change_not_admitted": false,
+              "name": "Joe Milton III",
+              "player_id": "00-0039398",
+              "status": null,
+              "status_source": null
+            },
+            "qb_known": true,
+            "receivers": [
+              {
+                "name": "DeVonta Smith",
+                "player_id": "00-0036912",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 38.0
+              },
+              {
+                "name": "Makai Lemon",
+                "player_id": "00-0040867",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 18.0
+              },
+              {
+                "name": "Darius Cooper",
+                "player_id": "00-0040024",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 15.0
+              }
+            ],
+            "receivers_known": true
+          },
+          "SEA": {
+            "def_disruption_avg": 14.7308,
+            "def_disruption_games": 13,
+            "def_disruption_z": 0.3971,
+            "injury_evidence_timestamp_verified": false,
+            "injury_mode": null,
+            "injury_report_present": true,
+            "injury_rows_timestamp_late": 0,
+            "injury_rows_timestamp_missing": 12,
+            "injury_rows_timestamp_verified": 0,
+            "injury_rows_total": 12,
+            "injury_status_provisional": false,
+            "oline": [
+              {
+                "name": "Charles Cross",
+                "offense_pct": 1.0,
+                "position": "T",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Grey Zabel",
+                "offense_pct": 1.0,
+                "position": "G",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Jalen Sundell",
+                "offense_pct": 1.0,
+                "position": "C",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Josh Jones",
+                "offense_pct": 1.0,
+                "position": "G",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Quenton Nelson",
+                "offense_pct": 0.84,
+                "position": "G",
+                "status": null,
+                "status_source": null
+              }
+            ],
+            "oline_known": true,
+            "oline_reference_game_id": "2026_14_NYG_SEA",
+            "qb": {
+              "attempts_prior": 270.0,
+              "listed_game_starter": "Sam Darnold",
+              "listed_starter_change_not_admitted": false,
+              "name": "Sam Darnold",
+              "player_id": "00-0034869",
+              "status": null,
+              "status_source": null
+            },
+            "qb_known": true,
+            "receivers": [
+              {
+                "name": "Jaxon Smith-Njigba",
+                "player_id": "00-0038543",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 30.0
+              },
+              {
+                "name": "AJ Barner",
+                "player_id": "00-0039793",
+                "position": "TE",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 13.0
+              },
+              {
+                "name": "Cooper Kupp",
+                "player_id": "00-0033908",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 8.0
+              }
+            ],
+            "receivers_known": true
+          }
+        },
+        "weather": {
+          "available_at_utc": "2026-12-15T22:00Z",
+          "forecast_hour_utc": "2026-12-19T22:00Z",
+          "home": "PHI",
+          "lead_days": 4,
+          "lead_time_hours": 96,
+          "model": "jma_seamless",
+          "precip_mm": 0.0,
+          "source": "Open-Meteo Previous Runs API archived forecast selected before the Wednesday 11:00 America/New_York freeze; not in-game observations",
+          "temp_f": 39.2,
+          "wind_mph": 1.4
+        }
+      },
+      "roof": "outdoors",
+      "season": 2026,
+      "weather_rejected_future": false,
+      "week": 15
+    },
+    {
+      "away": "CHI",
+      "baseline_metrics": {
+        "away": {
+          "games": 13,
+          "pointDifferential": 7.15,
+          "pointsAgainst": 20.31,
+          "pointsFor": 27.46,
+          "recentDifferential": 9.33,
+          "winPct": 0.8462
+        },
+        "home": {
+          "games": 13,
+          "pointDifferential": 8.38,
+          "pointsAgainst": 21.62,
+          "pointsFor": 30.0,
+          "recentDifferential": 1.33,
+          "winPct": 0.8462
+        },
+        "prior_games_count": 208,
+        "prior_league_total": 46.28
+      },
+      "date": "2026-12-20T01:20:00Z",
+      "evidence_timestamps": {
+        "all_evidence_before_cutoff": true,
+        "history_cutoff_utc": "2026-12-16T16:00:00Z",
+        "latest_prior_available_at_utc": "2026-12-15T04:30:00Z",
+        "latest_prior_kickoff_utc": "2026-12-15T01:15:00Z",
+        "max_injury_available_at_utc": null,
+        "target_kickoff_utc": "2026-12-20T01:20:00Z",
+        "weather_available_at_utc": "2026-12-16T01:00:00Z",
+        "weather_lead_time_hours": 96,
+        "weather_valid_at_utc": "2026-12-20T01:00:00Z",
+        "wednesday_freeze_utc": "2026-12-16T16:00:00Z"
+      },
+      "game_id": "2026_15_CHI_BUF",
+      "home": "BUF",
+      "inputs": {
+        "league": {
+          "def_disruption_avg": 11.9892,
+          "def_disruption_std": 5.2801,
+          "pass_ypa": 7.1861,
+          "rush_ypc": 4.1828
+        },
+        "matchup": {
+          "components": {
+            "away": {
+              "computed_rest_days": 6,
+              "def_games_used": 13,
+              "def_pass_ypa_allowed": 7.4086,
+              "def_rush_ypc_allowed": 4.7842,
+              "off_pass_ypa": 7.516,
+              "off_rush_ypc": 4.2464,
+              "prior_games_used": 13
+            },
+            "home": {
+              "computed_rest_days": 6,
+              "def_games_used": 13,
+              "def_pass_ypa_allowed": 6.7603,
+              "def_rush_ypc_allowed": 4.2085,
+              "off_pass_ypa": 7.9974,
+              "off_rush_ypc": 4.5803,
+              "prior_games_used": 13
+            }
+          },
+          "home_pass_edge": -0.1669,
+          "home_rush_edge": -0.2418
+        },
+        "rest": {
+          "away_days": 6,
+          "home_days": 6,
+          "schedule_away_rest": 6,
+          "schedule_home_rest": 6,
+          "source": "derived from target kickoff minus last same-season prior kickoff before freeze"
+        },
+        "sides": {
+          "BUF": {
+            "def_disruption_avg": 12.1923,
+            "def_disruption_games": 13,
+            "def_disruption_z": 0.0294,
+            "injury_evidence_timestamp_verified": false,
+            "injury_mode": null,
+            "injury_report_present": true,
+            "injury_rows_timestamp_late": 0,
+            "injury_rows_timestamp_missing": 4,
+            "injury_rows_timestamp_verified": 0,
+            "injury_rows_total": 4,
+            "injury_status_provisional": false,
+            "oline": [
+              {
+                "name": "Alec Anderson",
+                "offense_pct": 1.0,
+                "position": "C",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Dion Dawkins",
+                "offense_pct": 1.0,
+                "position": "T",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "O'Cyrus Torrence",
+                "offense_pct": 1.0,
+                "position": "G",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Spencer Brown",
+                "offense_pct": 1.0,
+                "position": "T",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Connor McGovern",
+                "offense_pct": 0.83,
+                "position": "C",
+                "status": null,
+                "status_source": null
+              }
+            ],
+            "oline_known": true,
+            "oline_reference_game_id": "2026_14_BUF_GB",
+            "qb": {
+              "attempts_prior": 388.0,
+              "listed_game_starter": "Josh Allen",
+              "listed_starter_change_not_admitted": false,
+              "name": "Josh Allen",
+              "player_id": "00-0034857",
+              "status": null,
+              "status_source": null
+            },
+            "qb_known": true,
+            "receivers": [
+              {
+                "name": "Khalil Shakir",
+                "player_id": "00-0037261",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 31.0
+              },
+              {
+                "name": "DJ Moore",
+                "player_id": "00-0034827",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 29.0
+              },
+              {
+                "name": "Dalton Kincaid",
+                "player_id": "00-0038933",
+                "position": "TE",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 14.0
+              }
+            ],
+            "receivers_known": true
+          },
+          "CHI": {
+            "def_disruption_avg": 13.3846,
+            "def_disruption_games": 13,
+            "def_disruption_z": 0.2021,
+            "injury_evidence_timestamp_verified": false,
+            "injury_mode": null,
+            "injury_report_present": true,
+            "injury_rows_timestamp_late": 0,
+            "injury_rows_timestamp_missing": 8,
+            "injury_rows_timestamp_verified": 0,
+            "injury_rows_total": 8,
+            "injury_status_provisional": false,
+            "oline": [
+              {
+                "name": "Darnell Wright",
+                "offense_pct": 1.0,
+                "position": "OL",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Garrett Bradbury",
+                "offense_pct": 1.0,
+                "position": "OL",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Joe Thuney",
+                "offense_pct": 1.0,
+                "position": "OL",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Jonah Jackson",
+                "offense_pct": 1.0,
+                "position": "OL",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Theo Benedet",
+                "offense_pct": 0.82,
+                "position": "OL",
+                "status": null,
+                "status_source": null
+              }
+            ],
+            "oline_known": true,
+            "oline_reference_game_id": "2026_14_CHI_MIA",
+            "qb": {
+              "attempts_prior": 321.0,
+              "listed_game_starter": "Caleb Williams",
+              "listed_starter_change_not_admitted": false,
+              "name": "Caleb Williams",
+              "player_id": "00-0039918",
+              "status": null,
+              "status_source": null
+            },
+            "qb_known": true,
+            "receivers": [
+              {
+                "name": "Rome Odunze",
+                "player_id": "00-0039919",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 26.0
+              },
+              {
+                "name": "Luther Burden III",
+                "player_id": "00-0040735",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 21.0
+              },
+              {
+                "name": "Kalif Raymond",
+                "player_id": "00-0032464",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 20.0
+              }
+            ],
+            "receivers_known": true
+          }
+        },
+        "weather": {
+          "available_at_utc": "2026-12-16T01:00Z",
+          "forecast_hour_utc": "2026-12-20T01:00Z",
+          "home": "BUF",
+          "lead_days": 4,
+          "lead_time_hours": 96,
+          "model": "jma_seamless",
+          "precip_mm": 0.0,
+          "source": "Open-Meteo Previous Runs API archived forecast selected before the Wednesday 11:00 America/New_York freeze; not in-game observations",
+          "temp_f": 33.1,
+          "wind_mph": 10.4
+        }
+      },
+      "roof": "outdoors",
+      "season": 2026,
+      "weather_rejected_future": false,
+      "week": 15
+    },
+    {
+      "away": "ATL",
+      "baseline_metrics": {
+        "away": {
+          "games": 13,
+          "pointDifferential": -7.15,
+          "pointsAgainst": 25.62,
+          "pointsFor": 18.46,
+          "recentDifferential": -12.0,
+          "winPct": 0.2308
+        },
+        "home": {
+          "games": 13,
+          "pointDifferential": -1.46,
+          "pointsAgainst": 23.54,
+          "pointsFor": 22.08,
+          "recentDifferential": 2.0,
+          "winPct": 0.5
+        },
+        "prior_games_count": 208,
+        "prior_league_total": 46.28
+      },
+      "date": "2026-12-20T18:00:00Z",
+      "evidence_timestamps": {
+        "all_evidence_before_cutoff": true,
+        "history_cutoff_utc": "2026-12-16T16:00:00Z",
+        "latest_prior_available_at_utc": "2026-12-15T04:30:00Z",
+        "latest_prior_kickoff_utc": "2026-12-15T01:15:00Z",
+        "max_injury_available_at_utc": null,
+        "target_kickoff_utc": "2026-12-20T18:00:00Z",
+        "weather_available_at_utc": "2026-12-15T18:00:00Z",
+        "weather_lead_time_hours": 120,
+        "weather_valid_at_utc": "2026-12-20T18:00:00Z",
+        "wednesday_freeze_utc": "2026-12-16T16:00:00Z"
+      },
+      "game_id": "2026_15_ATL_WAS",
+      "home": "WAS",
+      "inputs": {
+        "league": {
+          "def_disruption_avg": 11.9892,
+          "def_disruption_std": 5.2801,
+          "pass_ypa": 7.1861,
+          "rush_ypc": 4.1828
+        },
+        "matchup": {
+          "components": {
+            "away": {
+              "computed_rest_days": 7,
+              "def_games_used": 13,
+              "def_pass_ypa_allowed": 7.2027,
+              "def_rush_ypc_allowed": 4.2589,
+              "off_pass_ypa": 6.791,
+              "off_rush_ypc": 4.6279,
+              "prior_games_used": 13
+            },
+            "home": {
+              "computed_rest_days": 7,
+              "def_games_used": 13,
+              "def_pass_ypa_allowed": 7.0611,
+              "def_rush_ypc_allowed": 3.6958,
+              "off_pass_ypa": 6.8289,
+              "off_rush_ypc": 4.6106,
+              "prior_games_used": 13
+            }
+          },
+          "home_pass_edge": -0.1037,
+          "home_rush_edge": -0.5804
+        },
+        "rest": {
+          "away_days": 7,
+          "home_days": 7,
+          "schedule_away_rest": 7,
+          "schedule_home_rest": 7,
+          "source": "derived from target kickoff minus last same-season prior kickoff before freeze"
+        },
+        "sides": {
+          "ATL": {
+            "def_disruption_avg": 11.3077,
+            "def_disruption_games": 13,
+            "def_disruption_z": -0.0987,
+            "injury_evidence_timestamp_verified": false,
+            "injury_mode": null,
+            "injury_report_present": true,
+            "injury_rows_timestamp_late": 0,
+            "injury_rows_timestamp_missing": 10,
+            "injury_rows_timestamp_verified": 0,
+            "injury_rows_total": 10,
+            "injury_status_provisional": false,
+            "oline": [
+              {
+                "name": "Chris Lindstrom",
+                "offense_pct": 1.0,
+                "position": "G",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Corey Levin",
+                "offense_pct": 1.0,
+                "position": "C",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Jake Matthews",
+                "offense_pct": 1.0,
+                "position": "T",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Jawaan Taylor",
+                "offense_pct": 1.0,
+                "position": "T",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Matthew Bergeron",
+                "offense_pct": 1.0,
+                "position": "OL",
+                "status": null,
+                "status_source": null
+              }
+            ],
+            "oline_known": true,
+            "oline_reference_game_id": "2026_14_ATL_CLE",
+            "qb": {
+              "attempts_prior": 81.0,
+              "listed_game_starter": "Andy Dalton",
+              "listed_starter_change_not_admitted": false,
+              "name": "Andy Dalton",
+              "player_id": "00-0027973",
+              "status": null,
+              "status_source": null
+            },
+            "qb_known": true,
+            "receivers": [
+              {
+                "name": "Drake London",
+                "player_id": "00-0037238",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 45.0
+              },
+              {
+                "name": "Kyle Pitts",
+                "player_id": "00-0036970",
+                "position": "TE",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 23.0
+              },
+              {
+                "name": "Jahan Dotson",
+                "player_id": "00-0037741",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 10.0
+              }
+            ],
+            "receivers_known": true
+          },
+          "WAS": {
+            "def_disruption_avg": 11.7308,
+            "def_disruption_games": 13,
+            "def_disruption_z": -0.0374,
+            "injury_evidence_timestamp_verified": false,
+            "injury_mode": null,
+            "injury_report_present": true,
+            "injury_rows_timestamp_late": 0,
+            "injury_rows_timestamp_missing": 13,
+            "injury_rows_timestamp_verified": 0,
+            "injury_rows_total": 13,
+            "injury_status_provisional": false,
+            "oline": [
+              {
+                "name": "Brandon Coleman",
+                "offense_pct": 1.0,
+                "position": "T",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Chris Paul",
+                "offense_pct": 1.0,
+                "position": "G",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Josh Conerly",
+                "offense_pct": 1.0,
+                "position": "T",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Lucas Patrick",
+                "offense_pct": 1.0,
+                "position": "G",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Samuel Cosmi",
+                "offense_pct": 0.75,
+                "position": "G",
+                "status": null,
+                "status_source": null
+              }
+            ],
+            "oline_known": true,
+            "oline_reference_game_id": "2026_14_HOU_WAS",
+            "qb": {
+              "attempts_prior": 299.0,
+              "listed_game_starter": "Jayden Daniels",
+              "listed_starter_change_not_admitted": false,
+              "name": "Jayden Daniels",
+              "player_id": "00-0039910",
+              "status": null,
+              "status_source": null
+            },
+            "qb_known": true,
+            "receivers": [
+              {
+                "name": "Chig Okonkwo",
+                "player_id": "00-0037809",
+                "position": "TE",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 24.0
+              },
+              {
+                "name": "Stefon Diggs",
+                "player_id": "00-0031588",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 23.0
+              },
+              {
+                "name": "Antonio Williams",
+                "player_id": "00-0041040",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 15.0
+              }
+            ],
+            "receivers_known": true
+          }
+        },
+        "weather": {
+          "available_at_utc": "2026-12-15T18:00Z",
+          "forecast_hour_utc": "2026-12-20T18:00Z",
+          "home": "WAS",
+          "lead_days": 5,
+          "lead_time_hours": 120,
+          "model": "jma_seamless",
+          "precip_mm": 0.0,
+          "source": "Open-Meteo Previous Runs API archived forecast selected before the Wednesday 11:00 America/New_York freeze; not in-game observations",
+          "temp_f": 48.7,
+          "wind_mph": 7.3
+        }
+      },
+      "roof": "outdoors",
+      "season": 2026,
+      "weather_rejected_future": false,
+      "week": 15
+    },
+    {
+      "away": "BAL",
+      "baseline_metrics": {
+        "away": {
+          "games": 13,
+          "pointDifferential": -4.31,
+          "pointsAgainst": 27.15,
+          "pointsFor": 22.85,
+          "recentDifferential": -2.0,
+          "winPct": 0.3077
+        },
+        "home": {
+          "games": 13,
+          "pointDifferential": 1.54,
+          "pointsAgainst": 18.69,
+          "pointsFor": 20.23,
+          "recentDifferential": 2.33,
+          "winPct": 0.6154
+        },
+        "prior_games_count": 208,
+        "prior_league_total": 46.28
+      },
+      "date": "2026-12-20T18:00:00Z",
+      "evidence_timestamps": {
+        "all_evidence_before_cutoff": true,
+        "history_cutoff_utc": "2026-12-16T16:00:00Z",
+        "latest_prior_available_at_utc": "2026-12-15T04:30:00Z",
+        "latest_prior_kickoff_utc": "2026-12-15T01:15:00Z",
+        "max_injury_available_at_utc": null,
+        "target_kickoff_utc": "2026-12-20T18:00:00Z",
+        "weather_available_at_utc": "2026-12-15T18:00:00Z",
+        "weather_lead_time_hours": 120,
+        "weather_valid_at_utc": "2026-12-20T18:00:00Z",
+        "wednesday_freeze_utc": "2026-12-16T16:00:00Z"
+      },
+      "game_id": "2026_15_BAL_PIT",
+      "home": "PIT",
+      "inputs": {
+        "league": {
+          "def_disruption_avg": 11.9892,
+          "def_disruption_std": 5.2801,
+          "pass_ypa": 7.1861,
+          "rush_ypc": 4.1828
+        },
+        "matchup": {
+          "components": {
+            "away": {
+              "computed_rest_days": 7,
+              "def_games_used": 13,
+              "def_pass_ypa_allowed": 7.5755,
+              "def_rush_ypc_allowed": 3.7068,
+              "off_pass_ypa": 7.7429,
+              "off_rush_ypc": 4.5961,
+              "prior_games_used": 13
+            },
+            "home": {
+              "computed_rest_days": 6,
+              "def_games_used": 13,
+              "def_pass_ypa_allowed": 6.7876,
+              "def_rush_ypc_allowed": 3.5224,
+              "off_pass_ypa": 6.5955,
+              "off_rush_ypc": 4.288,
+              "prior_games_used": 13
+            }
+          },
+          "home_pass_edge": -1.9353,
+          "home_rush_edge": -0.4925
+        },
+        "rest": {
+          "away_days": 7,
+          "home_days": 6,
+          "schedule_away_rest": 7,
+          "schedule_home_rest": 6,
+          "source": "derived from target kickoff minus last same-season prior kickoff before freeze"
+        },
+        "sides": {
+          "BAL": {
+            "def_disruption_avg": 13.3846,
+            "def_disruption_games": 13,
+            "def_disruption_z": 0.2021,
+            "injury_evidence_timestamp_verified": false,
+            "injury_mode": null,
+            "injury_report_present": true,
+            "injury_rows_timestamp_late": 0,
+            "injury_rows_timestamp_missing": 15,
+            "injury_rows_timestamp_verified": 0,
+            "injury_rows_total": 15,
+            "injury_status_provisional": false,
+            "oline": [
+              {
+                "name": "Cam Jurgens",
+                "offense_pct": 1.0,
+                "position": "C",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "John Simpson",
+                "offense_pct": 1.0,
+                "position": "G",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Roger Rosengarten",
+                "offense_pct": 1.0,
+                "position": "T",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Ronnie Stanley",
+                "offense_pct": 1.0,
+                "position": "T",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Chuma Edoga",
+                "offense_pct": 0.68,
+                "position": "T",
+                "status": null,
+                "status_source": null
+              }
+            ],
+            "oline_known": true,
+            "oline_reference_game_id": "2026_14_TB_BAL",
+            "qb": {
+              "attempts_prior": 141.0,
+              "listed_game_starter": "Jacoby Brissett",
+              "listed_starter_change_not_admitted": false,
+              "name": "Jacoby Brissett",
+              "player_id": "00-0033119",
+              "status": null,
+              "status_source": null
+            },
+            "qb_known": true,
+            "receivers": [
+              {
+                "name": "Zay Flowers",
+                "player_id": "00-0039064",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 34.0
+              },
+              {
+                "name": "Mark Andrews",
+                "player_id": "00-0034753",
+                "position": "TE",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 16.0
+              },
+              {
+                "name": "Ja'Kobi Lane",
+                "player_id": "00-0040870",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 15.0
+              }
+            ],
+            "receivers_known": true
+          },
+          "PIT": {
+            "def_disruption_avg": 13.1154,
+            "def_disruption_games": 13,
+            "def_disruption_z": 0.1631,
+            "injury_evidence_timestamp_verified": false,
+            "injury_mode": null,
+            "injury_report_present": true,
+            "injury_rows_timestamp_late": 0,
+            "injury_rows_timestamp_missing": 10,
+            "injury_rows_timestamp_verified": 0,
+            "injury_rows_total": 10,
+            "injury_status_provisional": false,
+            "oline": [
+              {
+                "name": "Brock Hoffman",
+                "offense_pct": 1.0,
+                "position": "G",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Max Iheanachor",
+                "offense_pct": 1.0,
+                "position": "T",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Spencer Anderson",
+                "offense_pct": 1.0,
+                "position": "OL",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Troy Fautanu",
+                "offense_pct": 1.0,
+                "position": "T",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Zach Frazier",
+                "offense_pct": 1.0,
+                "position": "C",
+                "status": null,
+                "status_source": null
+              }
+            ],
+            "oline_known": true,
+            "oline_reference_game_id": "2026_14_PIT_JAX",
+            "qb": {
+              "attempts_prior": 78.0,
+              "listed_game_starter": "Mason Rudolph",
+              "listed_starter_change_not_admitted": false,
+              "name": "Mason Rudolph",
+              "player_id": "00-0034771",
+              "status": null,
+              "status_source": null
+            },
+            "qb_known": true,
+            "receivers": [
+              {
+                "name": "DK Metcalf",
+                "player_id": "00-0035640",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 21.0
+              },
+              {
+                "name": "Germie Bernard",
+                "player_id": "00-0041489",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 18.0
+              },
+              {
+                "name": "Pat Freiermuth",
+                "player_id": "00-0036894",
+                "position": "TE",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 16.0
+              }
+            ],
+            "receivers_known": true
+          }
+        },
+        "weather": {
+          "available_at_utc": "2026-12-15T18:00Z",
+          "forecast_hour_utc": "2026-12-20T18:00Z",
+          "home": "PIT",
+          "lead_days": 5,
+          "lead_time_hours": 120,
+          "model": "jma_seamless",
+          "precip_mm": 0.0,
+          "source": "Open-Meteo Previous Runs API archived forecast selected before the Wednesday 11:00 America/New_York freeze; not in-game observations",
+          "temp_f": 44.2,
+          "wind_mph": 7.4
+        }
+      },
+      "roof": "outdoors",
+      "season": 2026,
+      "weather_rejected_future": false,
+      "week": 15
+    },
+    {
+      "away": "CIN",
+      "baseline_metrics": {
+        "away": {
+          "games": 13,
+          "pointDifferential": 6.62,
+          "pointsAgainst": 20.85,
+          "pointsFor": 27.46,
+          "recentDifferential": 1.0,
+          "winPct": 0.6923
+        },
+        "home": {
+          "games": 13,
+          "pointDifferential": 0.54,
+          "pointsAgainst": 27.23,
+          "pointsFor": 27.77,
+          "recentDifferential": 7.33,
+          "winPct": 0.5385
+        },
+        "prior_games_count": 208,
+        "prior_league_total": 46.28
+      },
+      "date": "2026-12-20T18:00:00Z",
+      "evidence_timestamps": {
+        "all_evidence_before_cutoff": true,
+        "history_cutoff_utc": "2026-12-16T16:00:00Z",
+        "latest_prior_available_at_utc": "2026-12-15T04:30:00Z",
+        "latest_prior_kickoff_utc": "2026-12-15T01:15:00Z",
+        "max_injury_available_at_utc": null,
+        "target_kickoff_utc": "2026-12-20T18:00:00Z",
+        "weather_available_at_utc": "2026-12-15T18:00:00Z",
+        "weather_lead_time_hours": 120,
+        "weather_valid_at_utc": "2026-12-20T18:00:00Z",
+        "wednesday_freeze_utc": "2026-12-16T16:00:00Z"
+      },
+      "game_id": "2026_15_CIN_CAR",
+      "home": "CAR",
+      "inputs": {
+        "league": {
+          "def_disruption_avg": 11.9892,
+          "def_disruption_std": 5.2801,
+          "pass_ypa": 7.1861,
+          "rush_ypc": 4.1828
+        },
+        "matchup": {
+          "components": {
+            "away": {
+              "computed_rest_days": 7,
+              "def_games_used": 13,
+              "def_pass_ypa_allowed": 7.1728,
+              "def_rush_ypc_allowed": 4.855,
+              "off_pass_ypa": 7.9287,
+              "off_rush_ypc": 3.7918,
+              "prior_games_used": 13
+            },
+            "home": {
+              "computed_rest_days": 7,
+              "def_games_used": 13,
+              "def_pass_ypa_allowed": 6.9112,
+              "def_rush_ypc_allowed": 4.7289,
+              "off_pass_ypa": 7.5936,
+              "off_rush_ypc": 4.4675,
+              "prior_games_used": 13
+            }
+          },
+          "home_pass_edge": -0.5967,
+          "home_rush_edge": 0.5496
+        },
+        "rest": {
+          "away_days": 7,
+          "home_days": 7,
+          "schedule_away_rest": 7,
+          "schedule_home_rest": 7,
+          "source": "derived from target kickoff minus last same-season prior kickoff before freeze"
+        },
+        "sides": {
+          "CAR": {
+            "def_disruption_avg": 11.1923,
+            "def_disruption_games": 13,
+            "def_disruption_z": -0.1154,
+            "injury_evidence_timestamp_verified": false,
+            "injury_mode": null,
+            "injury_report_present": true,
+            "injury_rows_timestamp_late": 0,
+            "injury_rows_timestamp_missing": 10,
+            "injury_rows_timestamp_verified": 0,
+            "injury_rows_total": 10,
+            "injury_status_provisional": false,
+            "oline": [
+              {
+                "name": "Damien Lewis",
+                "offense_pct": 1.0,
+                "position": "G",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Luke Fortner",
+                "offense_pct": 1.0,
+                "position": "C",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Monroe Freeling",
+                "offense_pct": 1.0,
+                "position": "T",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Rasheed Walker",
+                "offense_pct": 1.0,
+                "position": "T",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Robert Hunt",
+                "offense_pct": 1.0,
+                "position": "G",
+                "status": null,
+                "status_source": null
+              }
+            ],
+            "oline_known": true,
+            "oline_reference_game_id": "2026_14_NO_CAR",
+            "qb": {
+              "attempts_prior": 465.0,
+              "listed_game_starter": "Bryce Young",
+              "listed_starter_change_not_admitted": false,
+              "name": "Bryce Young",
+              "player_id": "00-0039150",
+              "status": null,
+              "status_source": null
+            },
+            "qb_known": true,
+            "receivers": [
+              {
+                "name": "Tetairoa McMillan",
+                "player_id": "00-0040124",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 31.0
+              },
+              {
+                "name": "Jalen Coker",
+                "player_id": "00-0039491",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 28.0
+              },
+              {
+                "name": "Tommy Tremble",
+                "player_id": "00-0037005",
+                "position": "TE",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 15.0
+              }
+            ],
+            "receivers_known": true
+          },
+          "CIN": {
+            "def_disruption_avg": 12.3462,
+            "def_disruption_games": 13,
+            "def_disruption_z": 0.0517,
+            "injury_evidence_timestamp_verified": false,
+            "injury_mode": null,
+            "injury_report_present": true,
+            "injury_rows_timestamp_late": 0,
+            "injury_rows_timestamp_missing": 3,
+            "injury_rows_timestamp_verified": 0,
+            "injury_rows_total": 3,
+            "injury_status_provisional": false,
+            "oline": [
+              {
+                "name": "Amarius Mims",
+                "offense_pct": 1.0,
+                "position": "T",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Dalton Risner",
+                "offense_pct": 1.0,
+                "position": "G",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Dylan Fairchild",
+                "offense_pct": 1.0,
+                "position": "G",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Orlando Brown Jr.",
+                "offense_pct": 1.0,
+                "position": "T",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Ted Karras",
+                "offense_pct": 1.0,
+                "position": "C",
+                "status": null,
+                "status_source": null
+              }
+            ],
+            "oline_known": true,
+            "oline_reference_game_id": "2026_14_KC_CIN",
+            "qb": {
+              "attempts_prior": 476.0,
+              "listed_game_starter": "Joe Burrow",
+              "listed_starter_change_not_admitted": false,
+              "name": "Joe Burrow",
+              "player_id": "00-0036442",
+              "status": null,
+              "status_source": null
+            },
+            "qb_known": true,
+            "receivers": [
+              {
+                "name": "Ja'Marr Chase",
+                "player_id": "00-0036900",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 45.0
+              },
+              {
+                "name": "Mike Gesicki",
+                "player_id": "00-0034829",
+                "position": "TE",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 13.0
+              },
+              {
+                "name": "Jack Endries",
+                "player_id": "00-0041116",
+                "position": "TE",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 11.0
+              }
+            ],
+            "receivers_known": true
+          }
+        },
+        "weather": {
+          "available_at_utc": "2026-12-15T18:00Z",
+          "forecast_hour_utc": "2026-12-20T18:00Z",
+          "home": "CAR",
+          "lead_days": 5,
+          "lead_time_hours": 120,
+          "model": "jma_seamless",
+          "precip_mm": 0.0,
+          "source": "Open-Meteo Previous Runs API archived forecast selected before the Wednesday 11:00 America/New_York freeze; not in-game observations",
+          "temp_f": 53.6,
+          "wind_mph": 3.0
+        }
+      },
+      "roof": "outdoors",
+      "season": 2026,
+      "weather_rejected_future": false,
+      "week": 15
+    },
+    {
+      "away": "CLE",
+      "baseline_metrics": {
+        "away": {
+          "games": 13,
+          "pointDifferential": -0.31,
+          "pointsAgainst": 19.92,
+          "pointsFor": 19.62,
+          "recentDifferential": 9.33,
+          "winPct": 0.6154
+        },
+        "home": {
+          "games": 13,
+          "pointDifferential": -1.69,
+          "pointsAgainst": 24.23,
+          "pointsFor": 22.54,
+          "recentDifferential": -11.33,
+          "winPct": 0.5769
+        },
+        "prior_games_count": 208,
+        "prior_league_total": 46.28
+      },
+      "date": "2026-12-20T18:00:00Z",
+      "evidence_timestamps": {
+        "all_evidence_before_cutoff": true,
+        "history_cutoff_utc": "2026-12-16T16:00:00Z",
+        "latest_prior_available_at_utc": "2026-12-15T04:30:00Z",
+        "latest_prior_kickoff_utc": "2026-12-15T01:15:00Z",
+        "max_injury_available_at_utc": null,
+        "target_kickoff_utc": "2026-12-20T18:00:00Z",
+        "weather_available_at_utc": "2026-12-15T18:00:00Z",
+        "weather_lead_time_hours": 120,
+        "weather_valid_at_utc": "2026-12-20T18:00:00Z",
+        "wednesday_freeze_utc": "2026-12-16T16:00:00Z"
+      },
+      "game_id": "2026_15_CLE_NYG",
+      "home": "NYG",
+      "inputs": {
+        "league": {
+          "def_disruption_avg": 11.9892,
+          "def_disruption_std": 5.2801,
+          "pass_ypa": 7.1861,
+          "rush_ypc": 4.1828
+        },
+        "matchup": {
+          "components": {
+            "away": {
+              "computed_rest_days": 7,
+              "def_games_used": 13,
+              "def_pass_ypa_allowed": 6.726,
+              "def_rush_ypc_allowed": 4.3142,
+              "off_pass_ypa": 7.5446,
+              "off_rush_ypc": 4.0376,
+              "prior_games_used": 13
+            },
+            "home": {
+              "computed_rest_days": 7,
+              "def_games_used": 13,
+              "def_pass_ypa_allowed": 6.8224,
+              "def_rush_ypc_allowed": 4.6158,
+              "off_pass_ypa": 7.0651,
+              "off_rush_ypc": 3.8852,
+              "prior_games_used": 13
+            }
+          },
+          "home_pass_edge": -0.3831,
+          "home_rush_edge": 0.1492
+        },
+        "rest": {
+          "away_days": 7,
+          "home_days": 7,
+          "schedule_away_rest": 7,
+          "schedule_home_rest": 7,
+          "source": "derived from target kickoff minus last same-season prior kickoff before freeze"
+        },
+        "sides": {
+          "CLE": {
+            "def_disruption_avg": 14.6923,
+            "def_disruption_games": 13,
+            "def_disruption_z": 0.3915,
+            "injury_evidence_timestamp_verified": false,
+            "injury_mode": null,
+            "injury_report_present": true,
+            "injury_rows_timestamp_late": 0,
+            "injury_rows_timestamp_missing": 8,
+            "injury_rows_timestamp_verified": 0,
+            "injury_rows_total": 8,
+            "injury_status_provisional": false,
+            "oline": [
+              {
+                "name": "Austin Barber",
+                "offense_pct": 1.0,
+                "position": "T",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Elgton Jenkins",
+                "offense_pct": 1.0,
+                "position": "C",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Spencer Fano",
+                "offense_pct": 1.0,
+                "position": "T",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Tytus Howard",
+                "offense_pct": 1.0,
+                "position": "T",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Zion Johnson",
+                "offense_pct": 1.0,
+                "position": "G",
+                "status": null,
+                "status_source": null
+              }
+            ],
+            "oline_known": true,
+            "oline_reference_game_id": "2026_14_ATL_CLE",
+            "qb": {
+              "attempts_prior": 89.0,
+              "listed_game_starter": "Shedeur Sanders",
+              "listed_starter_change_not_admitted": false,
+              "name": "Shedeur Sanders",
+              "player_id": "00-0040668",
+              "status": null,
+              "status_source": null
+            },
+            "qb_known": true,
+            "receivers": [
+              {
+                "name": "Harold Fannin Jr.",
+                "player_id": "00-0040663",
+                "position": "TE",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 32.0
+              },
+              {
+                "name": "KC Concepcion",
+                "player_id": "00-0041547",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 29.0
+              },
+              {
+                "name": "Jerry Jeudy",
+                "player_id": "00-0036407",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 18.0
+              }
+            ],
+            "receivers_known": true
+          },
+          "NYG": {
+            "def_disruption_avg": 10.1154,
+            "def_disruption_games": 13,
+            "def_disruption_z": -0.2714,
+            "injury_evidence_timestamp_verified": false,
+            "injury_mode": null,
+            "injury_report_present": true,
+            "injury_rows_timestamp_late": 0,
+            "injury_rows_timestamp_missing": 8,
+            "injury_rows_timestamp_verified": 0,
+            "injury_rows_total": 8,
+            "injury_status_provisional": false,
+            "oline": [
+              {
+                "name": "Andrew Thomas",
+                "offense_pct": 1.0,
+                "position": "T",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Bryan Hudson",
+                "offense_pct": 1.0,
+                "position": "C",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Francis Mauigoa",
+                "offense_pct": 1.0,
+                "position": "OL",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Jermaine Eluemunor",
+                "offense_pct": 1.0,
+                "position": "OL",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Jon Runyan Jr.",
+                "offense_pct": 1.0,
+                "position": "G",
+                "status": null,
+                "status_source": null
+              }
+            ],
+            "oline_known": true,
+            "oline_reference_game_id": "2026_14_NYG_SEA",
+            "qb": {
+              "attempts_prior": 228.0,
+              "listed_game_starter": "J.J. McCarthy",
+              "listed_starter_change_not_admitted": false,
+              "name": "J.J. McCarthy",
+              "player_id": "00-0039923",
+              "status": null,
+              "status_source": null
+            },
+            "qb_known": true,
+            "receivers": [
+              {
+                "name": "Malik Nabers",
+                "player_id": "00-0039337",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 33.0
+              },
+              {
+                "name": "Isaiah Likely",
+                "player_id": "00-0037838",
+                "position": "TE",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 28.0
+              },
+              {
+                "name": "Malachi Fields",
+                "player_id": "00-0041042",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 24.0
+              }
+            ],
+            "receivers_known": true
+          }
+        },
+        "weather": {
+          "available_at_utc": "2026-12-15T18:00Z",
+          "forecast_hour_utc": "2026-12-20T18:00Z",
+          "home": "NYG",
+          "lead_days": 5,
+          "lead_time_hours": 120,
+          "model": "jma_seamless",
+          "precip_mm": 0.0,
+          "source": "Open-Meteo Previous Runs API archived forecast selected before the Wednesday 11:00 America/New_York freeze; not in-game observations",
+          "temp_f": 43.6,
+          "wind_mph": 9.9
+        }
+      },
+      "roof": "outdoors",
+      "season": 2026,
+      "weather_rejected_future": false,
+      "week": 15
+    },
+    {
+      "away": "IND",
+      "baseline_metrics": {
+        "away": {
+          "games": 13,
+          "pointDifferential": -4.85,
+          "pointsAgainst": 25.46,
+          "pointsFor": 20.62,
+          "recentDifferential": 0.0,
+          "winPct": 0.3077
+        },
+        "home": {
+          "games": 13,
+          "pointDifferential": -8.46,
+          "pointsAgainst": 29.08,
+          "pointsFor": 20.62,
+          "recentDifferential": -5.67,
+          "winPct": 0.1538
+        },
+        "prior_games_count": 208,
+        "prior_league_total": 46.28
+      },
+      "date": "2026-12-20T18:00:00Z",
+      "evidence_timestamps": {
+        "all_evidence_before_cutoff": true,
+        "history_cutoff_utc": "2026-12-16T16:00:00Z",
+        "latest_prior_available_at_utc": "2026-12-15T04:30:00Z",
+        "latest_prior_kickoff_utc": "2026-12-15T01:15:00Z",
+        "max_injury_available_at_utc": null,
+        "target_kickoff_utc": "2026-12-20T18:00:00Z",
+        "weather_available_at_utc": "2026-12-15T18:00:00Z",
+        "weather_lead_time_hours": 120,
+        "weather_valid_at_utc": "2026-12-20T18:00:00Z",
+        "wednesday_freeze_utc": "2026-12-16T16:00:00Z"
+      },
+      "game_id": "2026_15_IND_TEN",
+      "home": "TEN",
+      "inputs": {
+        "league": {
+          "def_disruption_avg": 11.9892,
+          "def_disruption_std": 5.2801,
+          "pass_ypa": 7.1861,
+          "rush_ypc": 4.1828
+        },
+        "matchup": {
+          "components": {
+            "away": {
+              "computed_rest_days": 7,
+              "def_games_used": 13,
+              "def_pass_ypa_allowed": 7.9731,
+              "def_rush_ypc_allowed": 4.7472,
+              "off_pass_ypa": 5.8151,
+              "off_rush_ypc": 4.2876,
+              "prior_games_used": 13
+            },
+            "home": {
+              "computed_rest_days": 7,
+              "def_games_used": 13,
+              "def_pass_ypa_allowed": 8.4365,
+              "def_rush_ypc_allowed": 4.1391,
+              "off_pass_ypa": 6.5933,
+              "off_rush_ypc": 4.1148,
+              "prior_games_used": 13
+            }
+          },
+          "home_pass_edge": 1.2416,
+          "home_rush_edge": -0.7809
+        },
+        "rest": {
+          "away_days": 7,
+          "home_days": 7,
+          "schedule_away_rest": 7,
+          "schedule_home_rest": 7,
+          "source": "derived from target kickoff minus last same-season prior kickoff before freeze"
+        },
+        "sides": {
+          "IND": {
+            "def_disruption_avg": 9.9615,
+            "def_disruption_games": 13,
+            "def_disruption_z": -0.2937,
+            "injury_evidence_timestamp_verified": false,
+            "injury_mode": null,
+            "injury_report_present": true,
+            "injury_rows_timestamp_late": 0,
+            "injury_rows_timestamp_missing": 9,
+            "injury_rows_timestamp_verified": 0,
+            "injury_rows_total": 9,
+            "injury_status_provisional": false,
+            "oline": [
+              {
+                "name": "Bernhard Raimann",
+                "offense_pct": 1.0,
+                "position": "T",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Jalen Farmer",
+                "offense_pct": 1.0,
+                "position": "G",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Jalen Travis",
+                "offense_pct": 1.0,
+                "position": "T",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Matt Goncalves",
+                "offense_pct": 1.0,
+                "position": "G",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Tanor Bortolini",
+                "offense_pct": 1.0,
+                "position": "C",
+                "status": null,
+                "status_source": null
+              }
+            ],
+            "oline_known": true,
+            "oline_reference_game_id": "2026_14_IND_PHI",
+            "qb": {
+              "attempts_prior": 60.0,
+              "listed_game_starter": "Anthony Richardson",
+              "listed_starter_change_not_admitted": false,
+              "name": "Anthony Richardson",
+              "player_id": "00-0039164",
+              "status": null,
+              "status_source": null
+            },
+            "qb_known": true,
+            "receivers": [
+              {
+                "name": "Tyler Warren",
+                "player_id": "00-0040128",
+                "position": "TE",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 23.0
+              },
+              {
+                "name": "Anthony Gould",
+                "player_id": "00-0039816",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 14.0
+              },
+              {
+                "name": "Laquon Treadwell",
+                "player_id": "00-0032951",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 14.0
+              }
+            ],
+            "receivers_known": true
+          },
+          "TEN": {
+            "def_disruption_avg": 9.8462,
+            "def_disruption_games": 13,
+            "def_disruption_z": -0.3104,
+            "injury_evidence_timestamp_verified": false,
+            "injury_mode": null,
+            "injury_report_present": true,
+            "injury_rows_timestamp_late": 0,
+            "injury_rows_timestamp_missing": 12,
+            "injury_rows_timestamp_verified": 0,
+            "injury_rows_total": 12,
+            "injury_status_provisional": false,
+            "oline": [
+              {
+                "name": "Atonio Mafi",
+                "offense_pct": 1.0,
+                "position": "G",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Austin Schlottmann",
+                "offense_pct": 1.0,
+                "position": "C",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Chandler Zavala",
+                "offense_pct": 1.0,
+                "position": "G",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "James Hudson",
+                "offense_pct": 1.0,
+                "position": "T",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "JC Latham",
+                "offense_pct": 0.65,
+                "position": "T",
+                "status": null,
+                "status_source": null
+              }
+            ],
+            "oline_known": true,
+            "oline_reference_game_id": "2026_14_TEN_DET",
+            "qb": {
+              "attempts_prior": 418.0,
+              "listed_game_starter": "Cam Ward",
+              "listed_starter_change_not_admitted": false,
+              "name": "Cam Ward",
+              "player_id": "00-0040676",
+              "status": null,
+              "status_source": null
+            },
+            "qb_known": true,
+            "receivers": [
+              {
+                "name": "Carnell Tate",
+                "player_id": "00-0041438",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 34.0
+              },
+              {
+                "name": "Gunnar Helm",
+                "player_id": "00-0040584",
+                "position": "TE",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 18.0
+              },
+              {
+                "name": "Chimere Dike",
+                "player_id": "00-0040705",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 15.0
+              }
+            ],
+            "receivers_known": true
+          }
+        },
+        "weather": {
+          "available_at_utc": "2026-12-15T18:00Z",
+          "forecast_hour_utc": "2026-12-20T18:00Z",
+          "home": "TEN",
+          "lead_days": 5,
+          "lead_time_hours": 120,
+          "model": "jma_seamless",
+          "precip_mm": 0.0,
+          "source": "Open-Meteo Previous Runs API archived forecast selected before the Wednesday 11:00 America/New_York freeze; not in-game observations",
+          "temp_f": 52.4,
+          "wind_mph": 4.5
+        }
+      },
+      "roof": "outdoors",
+      "season": 2026,
+      "weather_rejected_future": false,
+      "week": 15
+    },
+    {
+      "away": "JAX",
+      "baseline_metrics": {
+        "away": {
+          "games": 13,
+          "pointDifferential": 10.54,
+          "pointsAgainst": 17.15,
+          "pointsFor": 27.69,
+          "recentDifferential": 5.67,
+          "winPct": 0.6923
+        },
+        "home": {
+          "games": 13,
+          "pointDifferential": 2.62,
+          "pointsAgainst": 21.54,
+          "pointsFor": 24.15,
+          "recentDifferential": -1.0,
+          "winPct": 0.3846
+        },
+        "prior_games_count": 208,
+        "prior_league_total": 46.28
+      },
+      "date": "2026-12-20T18:00:00Z",
+      "evidence_timestamps": {
+        "all_evidence_before_cutoff": true,
+        "history_cutoff_utc": "2026-12-16T16:00:00Z",
+        "latest_prior_available_at_utc": "2026-12-15T04:30:00Z",
+        "latest_prior_kickoff_utc": "2026-12-15T01:15:00Z",
+        "max_injury_available_at_utc": "2026-12-16T14:53:26.153Z",
+        "target_kickoff_utc": "2026-12-20T18:00:00Z",
+        "weather_available_at_utc": "2026-12-15T18:00:00Z",
+        "weather_lead_time_hours": 120,
+        "weather_valid_at_utc": "2026-12-20T18:00:00Z",
+        "wednesday_freeze_utc": "2026-12-16T16:00:00Z",
+        "injury_evidence_cutoff_utc": "2026-12-16T16:00:00Z",
+        "injury_triage_evidence_sha256": "de3cb5b38c4d2ce6793f635a6920832895dccfe604aa34f8d2576e36fa61979d"
+      },
+      "game_id": "2026_15_JAX_HOU",
+      "home": "HOU",
+      "inputs": {
+        "league": {
+          "def_disruption_avg": 11.9892,
+          "def_disruption_std": 5.2801,
+          "pass_ypa": 7.1861,
+          "rush_ypc": 4.1828
+        },
+        "matchup": {
+          "components": {
+            "away": {
+              "computed_rest_days": 6,
+              "def_games_used": 13,
+              "def_pass_ypa_allowed": 6.8998,
+              "def_rush_ypc_allowed": 3.7157,
+              "off_pass_ypa": 7.8202,
+              "off_rush_ypc": 3.9973,
+              "prior_games_used": 13
+            },
+            "home": {
+              "computed_rest_days": 7,
+              "def_games_used": 13,
+              "def_pass_ypa_allowed": 7.4833,
+              "def_rush_ypc_allowed": 4.049,
+              "off_pass_ypa": 7.2842,
+              "off_rush_ypc": 3.5518,
+              "prior_games_used": 13
+            }
+          },
+          "home_pass_edge": 0.0475,
+          "home_rush_edge": -0.1122
+        },
+        "rest": {
+          "away_days": 6,
+          "home_days": 7,
+          "schedule_away_rest": 6,
+          "schedule_home_rest": 7,
+          "source": "derived from target kickoff minus last same-season prior kickoff before freeze"
+        },
+        "sides": {
+          "HOU": {
+            "def_disruption_avg": 12.8846,
+            "def_disruption_games": 13,
+            "def_disruption_z": 0.1297,
+            "injury_evidence_timestamp_verified": false,
+            "injury_mode": null,
+            "injury_report_present": true,
+            "injury_rows_timestamp_late": 0,
+            "injury_rows_timestamp_missing": 12,
+            "injury_rows_timestamp_verified": 0,
+            "injury_rows_total": 12,
+            "injury_status_provisional": false,
+            "oline": [
+              {
+                "name": "Braden Smith",
+                "offense_pct": 1.0,
+                "position": "T",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Evan Brown",
+                "offense_pct": 1.0,
+                "position": "C",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Keylan Rutledge",
+                "offense_pct": 1.0,
+                "position": "C",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Blake Fisher",
+                "offense_pct": 0.82,
+                "position": "T",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Ed Ingram",
+                "offense_pct": 0.68,
+                "position": "G",
+                "status": null,
+                "status_source": null
+              }
+            ],
+            "oline_known": true,
+            "oline_reference_game_id": "2026_14_HOU_WAS",
+            "qb": {
+              "attempts_prior": 478.0,
+              "listed_game_starter": "C.J. Stroud",
+              "listed_starter_change_not_admitted": false,
+              "name": "C.J. Stroud",
+              "player_id": "00-0039163",
+              "status": null,
+              "status_source": null
+            },
+            "qb_known": true,
+            "receivers": [
+              {
+                "name": "Nico Collins",
+                "player_id": "00-0036554",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 29.0
+              },
+              {
+                "name": "Xavier Hutchinson",
+                "player_id": "00-0038618",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 23.0
+              },
+              {
+                "name": "Marvin Harrison Jr.",
+                "player_id": "00-0039849",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 18.0
+              }
+            ],
+            "receivers_known": true
+          },
+          "JAX": {
+            "def_disruption_avg": 10.6923,
+            "def_disruption_games": 13,
+            "def_disruption_z": -0.1878,
+            "injury_evidence_timestamp_verified": true,
+            "injury_mode": "provisional",
+            "injury_report_present": true,
+            "injury_rows_timestamp_late": 0,
+            "injury_rows_timestamp_missing": 7,
+            "injury_rows_timestamp_verified": 1,
+            "injury_rows_total": 8,
+            "injury_status_provisional": true,
+            "oline": [
+              {
+                "name": "Cole Van Lanen",
+                "offense_pct": 1.0,
+                "position": "OL",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Daniel Faalele",
+                "offense_pct": 1.0,
+                "position": "OL",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Emmanuel Pregnon",
+                "offense_pct": 1.0,
+                "position": "OL",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Ezra Cleveland",
+                "offense_pct": 1.0,
+                "position": "OL",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Jonah Monheim",
+                "offense_pct": 1.0,
+                "position": "OL",
+                "status": null,
+                "status_source": null
+              }
+            ],
+            "oline_known": true,
+            "oline_reference_game_id": "2026_14_PIT_JAX",
+            "qb": {
+              "attempts_prior": 403.0,
+              "listed_game_starter": "Trevor Lawrence",
+              "listed_starter_change_not_admitted": false,
+              "name": "Trevor Lawrence",
+              "player_id": "00-0036971",
+              "status": "Concussion protocol (no final game status)",
+              "status_source": "practice_report_provisional"
+            },
+            "qb_known": true,
+            "receivers": [
+              {
+                "name": "Jakobi Meyers",
+                "player_id": "00-0034960",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 45.0
+              },
+              {
+                "name": "Josh Cameron",
+                "player_id": "00-0041100",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 25.0
+              },
+              {
+                "name": "Parker Washington",
+                "player_id": "00-0038606",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 17.0
+              }
+            ],
+            "receivers_known": true,
+            "injury_triage_verified_rows": [
+              {
+                "season": 2026,
+                "season_type": "REG",
+                "game_type": "REG",
+                "team": "JAX",
+                "week": 15,
+                "gsis_id": "00-0036971",
+                "position": "QB",
+                "full_name": "Trevor Lawrence",
+                "report_primary_injury": "Concussion",
+                "report_secondary_injury": "",
+                "report_status": "",
+                "practice_primary_injury": "Concussion",
+                "practice_secondary_injury": "",
+                "practice_status": "Concussion protocol (no final game status)",
+                "date_modified": "2026-12-16T14:53:26.153Z",
+                "source": "https://www.jaguars.com/news/tight-timeline-liam-coen-gives-update-on-trevor-lawrence-day-after-week-14-win-over-steelers",
+                "evidence_classification": "OFFICIAL_PRE_FREEZE_TRIAGE"
+              }
+            ],
+            "injury_triage_cutoff_utc": "2026-12-16T16:00:00Z",
+            "injury_triage_note": "Verified pre-freeze official triage for Trevor Lawrence; no final game status; B-FO remains fail-closed and NO BET."
+          }
+        },
+        "weather": {
+          "available_at_utc": "2026-12-15T18:00Z",
+          "forecast_hour_utc": "2026-12-20T18:00Z",
+          "home": "HOU",
+          "lead_days": 5,
+          "lead_time_hours": 120,
+          "model": "jma_seamless",
+          "precip_mm": 0.0,
+          "source": "Open-Meteo Previous Runs API archived forecast selected before the Wednesday 11:00 America/New_York freeze; not in-game observations",
+          "temp_f": 63.2,
+          "wind_mph": 5.9
+        }
+      },
+      "roof": "",
+      "season": 2026,
+      "weather_rejected_future": false,
+      "week": 15,
+      "injury_triage": {
+        "version": "ForecastEdge NFL Injury Intelligence 1.1",
+        "status": "UNCERTAIN",
+        "reviewRequired": true,
+        "officialStarterConfirmed": false,
+        "wager": "NO BET",
+        "bet": "NO BET",
+        "points": null,
+        "pointsApplied": 0.0,
+        "cutoffUtc": "2026-12-16T16:00:00Z",
+        "evidenceFile": "research/injury-intelligence-1.1/data/week15_official_evidence.json",
+        "evidenceSha256": "de3cb5b38c4d2ce6793f635a6920832895dccfe604aa34f8d2576e36fa61979d",
+        "players": {
+          "Trevor Lawrence": {
+            "status": "UNCERTAIN",
+            "starterStatus": "UNCONFIRMED",
+            "officialStarterConfirmed": false,
+            "reviewRequired": true,
+            "evidence": [
+              {
+                "game": "2026_15_JAX_HOU",
+                "team": "JAX",
+                "player": "Trevor Lawrence",
+                "player_id": "00-0036971",
+                "status": "concussion_protocol",
+                "official": true,
+                "source": "https://www.jaguars.com/news/tight-timeline-liam-coen-gives-update-on-trevor-lawrence-day-after-week-14-win-over-steelers",
+                "published": "2026-12-16T14:53:26.153Z",
+                "evidence_text": "Lawrence, who completed 17 of 28 passes for 175 yards and a touchdown with one interception as the Jaguars pulled away from a 6-3 first-half deficit, entered concussion protocol after the game. Backup Quinn Ewers will start against the Houston Texans in Houston Sunday if Lawrence can't play.",
+                "evidence_type": "OFFICIAL_TEAM_ARTICLE"
+              }
+            ],
+            "rejectedEvidence": [
+              {
+                "reason": "PUBLISHED_AT_OR_AFTER_CUTOFF",
+                "event": {
+                  "game": "2026_15_JAX_HOU",
+                  "team": "JAX",
+                  "player": "Trevor Lawrence",
+                  "player_id": "00-0036971",
+                  "status": "injury_dnp",
+                  "official": true,
+                  "source": "https://www.houstontexans.com/news/week-15-injury-report-texans-vs-jaguars",
+                  "published": "2026-12-16T23:13:38.486Z",
+                  "evidence_text": "Week 15 injury report, Jacksonville Jaguars: QB Trevor Lawrence, Concussion, DNP.",
+                  "evidence_type": "OFFICIAL_TEAM_INJURY_REPORT",
+                  "post_freeze": true
+                }
+              }
+            ],
+            "rejectedLateCount": 1,
+            "points": null,
+            "bet": "NO BET"
+          },
+          "Quinn Ewers": {
+            "status": "MISSING",
+            "starterStatus": "CONDITIONAL_ONLY",
+            "officialStarterConfirmed": false,
+            "reviewRequired": true,
+            "evidence": [
+              {
+                "game": "2026_15_JAX_HOU",
+                "team": "JAX",
+                "player": "Quinn Ewers",
+                "player_id": "00-0040234",
+                "status": "conditional_backup",
+                "official": true,
+                "source": "https://www.jaguars.com/news/tight-timeline-liam-coen-gives-update-on-trevor-lawrence-day-after-week-14-win-over-steelers",
+                "published": "2026-12-16T14:53:26.153Z",
+                "evidence_text": "Backup Quinn Ewers will start against the Houston Texans in Houston Sunday if Lawrence can't play.",
+                "evidence_type": "OFFICIAL_TEAM_ARTICLE"
+              }
+            ],
+            "rejectedEvidence": [],
+            "rejectedLateCount": 0,
+            "points": null,
+            "bet": "NO BET"
+          }
+        },
+        "starterEvidence": [
+          {
+            "team": "HOU",
+            "player": "C.J. Stroud",
+            "player_id": "00-0039163",
+            "qb_depth_rank": 1,
+            "status": "QB1_LISTED",
+            "timestamp_utc": "2026-12-16T07:01:10Z",
+            "official_team_confirmation": false,
+            "source": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2026.csv.gz"
+          },
+          {
+            "team": "HOU",
+            "player": "Davis Mills",
+            "player_id": "00-0036898",
+            "qb_depth_rank": 2,
+            "status": "QB2_LISTED",
+            "timestamp_utc": "2026-12-16T07:01:10Z",
+            "official_team_confirmation": false,
+            "source": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2026.csv.gz"
+          },
+          {
+            "team": "JAX",
+            "player": "Trevor Lawrence",
+            "player_id": "00-0036971",
+            "qb_depth_rank": 1,
+            "status": "QB1_LISTED",
+            "timestamp_utc": "2026-12-16T07:01:10Z",
+            "official_team_confirmation": false,
+            "source": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2026.csv.gz"
+          },
+          {
+            "team": "JAX",
+            "player": "Quinn Ewers",
+            "player_id": "00-0040234",
+            "qb_depth_rank": 2,
+            "status": "QB2_LISTED",
+            "timestamp_utc": "2026-12-16T07:01:10Z",
+            "official_team_confirmation": false,
+            "source": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2026.csv.gz"
+          }
+        ],
+        "note": "Official pre-freeze evidence shows Lawrence in concussion protocol and Ewers as conditional backup only. No starter is confirmed at the cutoff. No automatic points; NO BET."
+      }
+    },
+    {
+      "away": "MIA",
+      "baseline_metrics": {
+        "away": {
+          "games": 13,
+          "pointDifferential": -10.85,
+          "pointsAgainst": 26.38,
+          "pointsFor": 15.54,
+          "recentDifferential": -16.0,
+          "winPct": 0.0769
+        },
+        "home": {
+          "games": 13,
+          "pointDifferential": 0.15,
+          "pointsAgainst": 23.62,
+          "pointsFor": 23.77,
+          "recentDifferential": -1.0,
+          "winPct": 0.5385
+        },
+        "prior_games_count": 208,
+        "prior_league_total": 46.28
+      },
+      "date": "2026-12-20T18:00:00Z",
+      "evidence_timestamps": {
+        "all_evidence_before_cutoff": true,
+        "history_cutoff_utc": "2026-12-16T16:00:00Z",
+        "latest_prior_available_at_utc": "2026-12-15T04:30:00Z",
+        "latest_prior_kickoff_utc": "2026-12-15T01:15:00Z",
+        "max_injury_available_at_utc": null,
+        "target_kickoff_utc": "2026-12-20T18:00:00Z",
+        "weather_available_at_utc": "2026-12-15T18:00:00Z",
+        "weather_lead_time_hours": 120,
+        "weather_valid_at_utc": "2026-12-20T18:00:00Z",
+        "wednesday_freeze_utc": "2026-12-16T16:00:00Z"
+      },
+      "game_id": "2026_15_MIA_GB",
+      "home": "GB",
+      "inputs": {
+        "league": {
+          "def_disruption_avg": 11.9892,
+          "def_disruption_std": 5.2801,
+          "pass_ypa": 7.1861,
+          "rush_ypc": 4.1828
+        },
+        "matchup": {
+          "components": {
+            "away": {
+              "computed_rest_days": 7,
+              "def_games_used": 13,
+              "def_pass_ypa_allowed": 8.1534,
+              "def_rush_ypc_allowed": 3.7431,
+              "off_pass_ypa": 6.4635,
+              "off_rush_ypc": 4.0697,
+              "prior_games_used": 13
+            },
+            "home": {
+              "computed_rest_days": 7,
+              "def_games_used": 13,
+              "def_pass_ypa_allowed": 6.4165,
+              "def_rush_ypc_allowed": 4.4399,
+              "off_pass_ypa": 7.8817,
+              "off_rush_ypc": 3.3439,
+              "prior_games_used": 13
+            }
+          },
+          "home_pass_edge": -0.3187,
+          "home_rush_edge": -0.029
+        },
+        "rest": {
+          "away_days": 7,
+          "home_days": 7,
+          "schedule_away_rest": 7,
+          "schedule_home_rest": 7,
+          "source": "derived from target kickoff minus last same-season prior kickoff before freeze"
+        },
+        "sides": {
+          "GB": {
+            "def_disruption_avg": 14.2308,
+            "def_disruption_games": 13,
+            "def_disruption_z": 0.3246,
+            "injury_evidence_timestamp_verified": false,
+            "injury_mode": null,
+            "injury_report_present": true,
+            "injury_rows_timestamp_late": 0,
+            "injury_rows_timestamp_missing": 9,
+            "injury_rows_timestamp_verified": 0,
+            "injury_rows_total": 9,
+            "injury_status_provisional": false,
+            "oline": [
+              {
+                "name": "Anthony Belton",
+                "offense_pct": 1.0,
+                "position": "G",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Jordan Morgan",
+                "offense_pct": 1.0,
+                "position": "T",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Kevin Zeitler",
+                "offense_pct": 1.0,
+                "position": "G",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Laken Tomlinson",
+                "offense_pct": 1.0,
+                "position": "G",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Sean Rhyan",
+                "offense_pct": 1.0,
+                "position": "C",
+                "status": null,
+                "status_source": null
+              }
+            ],
+            "oline_known": true,
+            "oline_reference_game_id": "2026_14_BUF_GB",
+            "qb": {
+              "attempts_prior": 463.0,
+              "listed_game_starter": "Jordan Love",
+              "listed_starter_change_not_admitted": false,
+              "name": "Jordan Love",
+              "player_id": "00-0036264",
+              "status": null,
+              "status_source": null
+            },
+            "qb_known": true,
+            "receivers": [
+              {
+                "name": "Matthew Golden",
+                "player_id": "00-0040667",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 29.0
+              },
+              {
+                "name": "Christian Watson",
+                "player_id": "00-0038124",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 27.0
+              },
+              {
+                "name": "Tucker Kraft",
+                "player_id": "00-0038996",
+                "position": "TE",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 15.0
+              }
+            ],
+            "receivers_known": true
+          },
+          "MIA": {
+            "def_disruption_avg": 9.8462,
+            "def_disruption_games": 13,
+            "def_disruption_z": -0.3104,
+            "injury_evidence_timestamp_verified": false,
+            "injury_mode": null,
+            "injury_report_present": true,
+            "injury_rows_timestamp_late": 0,
+            "injury_rows_timestamp_missing": 14,
+            "injury_rows_timestamp_verified": 0,
+            "injury_rows_total": 14,
+            "injury_status_provisional": false,
+            "oline": [
+              {
+                "name": "Aaron Brewer",
+                "offense_pct": 1.0,
+                "position": "C",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Jonah Savaiinaea",
+                "offense_pct": 1.0,
+                "position": "G",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Kadyn Proctor",
+                "offense_pct": 1.0,
+                "position": "G",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Patrick Paul",
+                "offense_pct": 1.0,
+                "position": "T",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Caedan Wallace",
+                "offense_pct": 0.87,
+                "position": "G",
+                "status": null,
+                "status_source": null
+              }
+            ],
+            "oline_known": true,
+            "oline_reference_game_id": "2026_14_CHI_MIA",
+            "qb": {
+              "attempts_prior": 174.0,
+              "listed_game_starter": "Kyle McCord",
+              "listed_starter_change_not_admitted": false,
+              "name": "Kyle McCord",
+              "player_id": "00-0040014",
+              "status": null,
+              "status_source": null
+            },
+            "qb_known": true,
+            "receivers": [
+              {
+                "name": "Caleb Douglas",
+                "player_id": "00-0041523",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 29.0
+              },
+              {
+                "name": "Greg Dulcich",
+                "player_id": "00-0037252",
+                "position": "TE",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 22.0
+              },
+              {
+                "name": "Chris Bell",
+                "player_id": "00-0041525",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 20.0
+              }
+            ],
+            "receivers_known": true
+          }
+        },
+        "weather": {
+          "available_at_utc": "2026-12-15T18:00Z",
+          "forecast_hour_utc": "2026-12-20T18:00Z",
+          "home": "GB",
+          "lead_days": 5,
+          "lead_time_hours": 120,
+          "model": "jma_seamless",
+          "precip_mm": 0.22,
+          "source": "Open-Meteo Previous Runs API archived forecast selected before the Wednesday 11:00 America/New_York freeze; not in-game observations",
+          "temp_f": 35.0,
+          "wind_mph": 9.8
+        }
+      },
+      "roof": "outdoors",
+      "season": 2026,
+      "weather_rejected_future": false,
+      "week": 15
+    },
+    {
+      "away": "NO",
+      "baseline_metrics": {
+        "away": {
+          "games": 13,
+          "pointDifferential": -6.31,
+          "pointsAgainst": 27.77,
+          "pointsFor": 21.46,
+          "recentDifferential": -13.33,
+          "winPct": 0.2308
+        },
+        "home": {
+          "games": 13,
+          "pointDifferential": 0.38,
+          "pointsAgainst": 22.38,
+          "pointsFor": 22.77,
+          "recentDifferential": -3.0,
+          "winPct": 0.3846
+        },
+        "prior_games_count": 208,
+        "prior_league_total": 46.28
+      },
+      "date": "2026-12-20T18:00:00Z",
+      "evidence_timestamps": {
+        "all_evidence_before_cutoff": true,
+        "history_cutoff_utc": "2026-12-16T16:00:00Z",
+        "latest_prior_available_at_utc": "2026-12-15T04:30:00Z",
+        "latest_prior_kickoff_utc": "2026-12-15T01:15:00Z",
+        "max_injury_available_at_utc": null,
+        "target_kickoff_utc": "2026-12-20T18:00:00Z",
+        "weather_available_at_utc": "2026-12-15T18:00:00Z",
+        "weather_lead_time_hours": 120,
+        "weather_valid_at_utc": "2026-12-20T18:00:00Z",
+        "wednesday_freeze_utc": "2026-12-16T16:00:00Z"
+      },
+      "game_id": "2026_15_NO_TB",
+      "home": "TB",
+      "inputs": {
+        "league": {
+          "def_disruption_avg": 11.9892,
+          "def_disruption_std": 5.2801,
+          "pass_ypa": 7.1861,
+          "rush_ypc": 4.1828
+        },
+        "matchup": {
+          "components": {
+            "away": {
+              "computed_rest_days": 7,
+              "def_games_used": 13,
+              "def_pass_ypa_allowed": 8.1802,
+              "def_rush_ypc_allowed": 4.297,
+              "off_pass_ypa": 6.3512,
+              "off_rush_ypc": 3.9399,
+              "prior_games_used": 13
+            },
+            "home": {
+              "computed_rest_days": 7,
+              "def_games_used": 13,
+              "def_pass_ypa_allowed": 7.399,
+              "def_rush_ypc_allowed": 3.9437,
+              "off_pass_ypa": 6.2766,
+              "off_rush_ypc": 4.8296,
+              "prior_games_used": 13
+            }
+          },
+          "home_pass_edge": -0.8558,
+          "home_rush_edge": 0.5364
+        },
+        "rest": {
+          "away_days": 7,
+          "home_days": 7,
+          "schedule_away_rest": 7,
+          "schedule_home_rest": 7,
+          "source": "derived from target kickoff minus last same-season prior kickoff before freeze"
+        },
+        "sides": {
+          "NO": {
+            "def_disruption_avg": 11.0,
+            "def_disruption_games": 13,
+            "def_disruption_z": -0.1433,
+            "injury_evidence_timestamp_verified": false,
+            "injury_mode": null,
+            "injury_report_present": true,
+            "injury_rows_timestamp_late": 0,
+            "injury_rows_timestamp_missing": 11,
+            "injury_rows_timestamp_verified": 0,
+            "injury_rows_total": 11,
+            "injury_status_provisional": false,
+            "oline": [
+              {
+                "name": "Cesar Ruiz",
+                "offense_pct": 1.0,
+                "position": "G",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "David Edwards",
+                "offense_pct": 1.0,
+                "position": "G",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Erik McCoy",
+                "offense_pct": 1.0,
+                "position": "C",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Kelvin Banks",
+                "offense_pct": 1.0,
+                "position": "T",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Taliese Fuaga",
+                "offense_pct": 1.0,
+                "position": "T",
+                "status": null,
+                "status_source": null
+              }
+            ],
+            "oline_known": true,
+            "oline_reference_game_id": "2026_14_NO_CAR",
+            "qb": {
+              "attempts_prior": 60.0,
+              "listed_game_starter": "Spencer Rattler",
+              "listed_starter_change_not_admitted": false,
+              "name": "Spencer Rattler",
+              "player_id": "00-0039376",
+              "status": null,
+              "status_source": null
+            },
+            "qb_known": true,
+            "receivers": [
+              {
+                "name": "Chris Olave",
+                "player_id": "00-0037239",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 44.0
+              },
+              {
+                "name": "Devaughn Vele",
+                "player_id": "00-0039424",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 24.0
+              },
+              {
+                "name": "Jordyn Tyson",
+                "player_id": "00-0041029",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 16.0
+              }
+            ],
+            "receivers_known": true
+          },
+          "TB": {
+            "def_disruption_avg": 12.3077,
+            "def_disruption_games": 13,
+            "def_disruption_z": 0.0461,
+            "injury_evidence_timestamp_verified": false,
+            "injury_mode": null,
+            "injury_report_present": true,
+            "injury_rows_timestamp_late": 0,
+            "injury_rows_timestamp_missing": 12,
+            "injury_rows_timestamp_verified": 0,
+            "injury_rows_total": 12,
+            "injury_status_provisional": false,
+            "oline": [
+              {
+                "name": "Ben Bredeson",
+                "offense_pct": 1.0,
+                "position": "G",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Cody Mauch",
+                "offense_pct": 1.0,
+                "position": "G",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Graham Barton",
+                "offense_pct": 1.0,
+                "position": "C",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Luke Goedeke",
+                "offense_pct": 1.0,
+                "position": "T",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Tristan Wirfs",
+                "offense_pct": 1.0,
+                "position": "T",
+                "status": null,
+                "status_source": null
+              }
+            ],
+            "oline_known": true,
+            "oline_reference_game_id": "2026_14_TB_BAL",
+            "qb": {
+              "attempts_prior": 295.0,
+              "listed_game_starter": "Baker Mayfield",
+              "listed_starter_change_not_admitted": false,
+              "name": "Baker Mayfield",
+              "player_id": "00-0034855",
+              "status": null,
+              "status_source": null
+            },
+            "qb_known": true,
+            "receivers": [
+              {
+                "name": "Emeka Egbuka",
+                "player_id": "00-0040129",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 27.0
+              },
+              {
+                "name": "Ted Hurst III",
+                "player_id": "00-0041048",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 25.0
+              },
+              {
+                "name": "Cade Otton",
+                "player_id": "00-0038129",
+                "position": "TE",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 24.0
+              }
+            ],
+            "receivers_known": true
+          }
+        },
+        "weather": {
+          "available_at_utc": "2026-12-15T18:00Z",
+          "forecast_hour_utc": "2026-12-20T18:00Z",
+          "home": "TB",
+          "lead_days": 5,
+          "lead_time_hours": 120,
+          "model": "jma_seamless",
+          "precip_mm": 0.0,
+          "source": "Open-Meteo Previous Runs API archived forecast selected before the Wednesday 11:00 America/New_York freeze; not in-game observations",
+          "temp_f": 59.9,
+          "wind_mph": 2.9
+        }
+      },
+      "roof": "outdoors",
+      "season": 2026,
+      "weather_rejected_future": false,
+      "week": 15
+    },
+    {
+      "away": "NYJ",
+      "baseline_metrics": {
+        "away": {
+          "games": 13,
+          "pointDifferential": -3.69,
+          "pointsAgainst": 24.15,
+          "pointsFor": 20.46,
+          "recentDifferential": 4.0,
+          "winPct": 0.3077
+        },
+        "home": {
+          "games": 13,
+          "pointDifferential": -10.85,
+          "pointsAgainst": 29.85,
+          "pointsFor": 19.0,
+          "recentDifferential": -12.0,
+          "winPct": 0.3077
+        },
+        "prior_games_count": 208,
+        "prior_league_total": 46.28
+      },
+      "date": "2026-12-20T21:05:00Z",
+      "evidence_timestamps": {
+        "all_evidence_before_cutoff": true,
+        "history_cutoff_utc": "2026-12-16T16:00:00Z",
+        "latest_prior_available_at_utc": "2026-12-15T04:30:00Z",
+        "latest_prior_kickoff_utc": "2026-12-15T01:15:00Z",
+        "max_injury_available_at_utc": null,
+        "target_kickoff_utc": "2026-12-20T21:05:00Z",
+        "weather_available_at_utc": "2026-12-15T21:00:00Z",
+        "weather_lead_time_hours": 120,
+        "weather_valid_at_utc": "2026-12-20T21:00:00Z",
+        "wednesday_freeze_utc": "2026-12-16T16:00:00Z"
+      },
+      "game_id": "2026_15_NYJ_ARI",
+      "home": "ARI",
+      "inputs": {
+        "league": {
+          "def_disruption_avg": 11.9892,
+          "def_disruption_std": 5.2801,
+          "pass_ypa": 7.1861,
+          "rush_ypc": 4.1828
+        },
+        "matchup": {
+          "components": {
+            "away": {
+              "computed_rest_days": 7,
+              "def_games_used": 13,
+              "def_pass_ypa_allowed": 7.1157,
+              "def_rush_ypc_allowed": 4.2694,
+              "off_pass_ypa": 7.4949,
+              "off_rush_ypc": 4.0714,
+              "prior_games_used": 13
+            },
+            "home": {
+              "computed_rest_days": 14,
+              "def_games_used": 13,
+              "def_pass_ypa_allowed": 7.7592,
+              "def_rush_ypc_allowed": 4.1323,
+              "off_pass_ypa": 6.1481,
+              "off_rush_ypc": 4.1027,
+              "prior_games_used": 13
+            }
+          },
+          "home_pass_edge": -0.7033,
+          "home_rush_edge": -0.1058
+        },
+        "rest": {
+          "away_days": 7,
+          "home_days": 14,
+          "schedule_away_rest": 7,
+          "schedule_home_rest": 14,
+          "source": "derived from target kickoff minus last same-season prior kickoff before freeze"
+        },
+        "sides": {
+          "ARI": {
+            "def_disruption_avg": 9.8846,
+            "def_disruption_games": 13,
+            "def_disruption_z": -0.3048,
+            "injury_evidence_timestamp_verified": false,
+            "injury_mode": null,
+            "injury_report_present": true,
+            "injury_rows_timestamp_late": 0,
+            "injury_rows_timestamp_missing": 11,
+            "injury_rows_timestamp_verified": 0,
+            "injury_rows_total": 11,
+            "injury_status_provisional": false,
+            "oline": [
+              {
+                "name": "Hjalte Froholdt",
+                "offense_pct": 1.0,
+                "position": "OL",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Isaac Seumalo",
+                "offense_pct": 1.0,
+                "position": "OL",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Isaiah Adams",
+                "offense_pct": 1.0,
+                "position": "OL",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Jayden Williams",
+                "offense_pct": 1.0,
+                "position": "OL",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Josh Fryar",
+                "offense_pct": 1.0,
+                "position": "OL",
+                "status": null,
+                "status_source": null
+              }
+            ],
+            "oline_known": true,
+            "oline_reference_game_id": "2026_13_PHI_ARI",
+            "qb": {
+              "attempts_prior": 34.0,
+              "listed_game_starter": "Kedon Slovis",
+              "listed_starter_change_not_admitted": false,
+              "name": "Kedon Slovis",
+              "player_id": "00-0039577",
+              "status": null,
+              "status_source": null
+            },
+            "qb_known": true,
+            "receivers": [
+              {
+                "name": "Trey McBride",
+                "player_id": "00-0037744",
+                "position": "TE",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 32.0
+              },
+              {
+                "name": "Harrison Wallace III",
+                "player_id": "00-0041368",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 23.0
+              },
+              {
+                "name": "Simi Fehoko",
+                "player_id": "00-0036646",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 15.0
+              }
+            ],
+            "receivers_known": true
+          },
+          "NYJ": {
+            "def_disruption_avg": 12.1538,
+            "def_disruption_games": 13,
+            "def_disruption_z": 0.0238,
+            "injury_evidence_timestamp_verified": false,
+            "injury_mode": null,
+            "injury_report_present": true,
+            "injury_rows_timestamp_late": 0,
+            "injury_rows_timestamp_missing": 6,
+            "injury_rows_timestamp_verified": 0,
+            "injury_rows_total": 6,
+            "injury_status_provisional": false,
+            "oline": [
+              {
+                "name": "Armand Membou",
+                "offense_pct": 1.0,
+                "position": "T",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Dylan Parham",
+                "offense_pct": 1.0,
+                "position": "OL",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Joe Tippmann",
+                "offense_pct": 1.0,
+                "position": "C",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Josh Myers",
+                "offense_pct": 1.0,
+                "position": "C",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Olu Fashanu",
+                "offense_pct": 1.0,
+                "position": "OL",
+                "status": null,
+                "status_source": null
+              }
+            ],
+            "oline_known": true,
+            "oline_reference_game_id": "2026_14_DEN_NYJ",
+            "qb": {
+              "attempts_prior": 374.0,
+              "listed_game_starter": "Geno Smith",
+              "listed_starter_change_not_admitted": false,
+              "name": "Geno Smith",
+              "player_id": "00-0030565",
+              "status": null,
+              "status_source": null
+            },
+            "qb_known": true,
+            "receivers": [
+              {
+                "name": "Garrett Wilson",
+                "player_id": "00-0037740",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 32.0
+              },
+              {
+                "name": "Adonai Mitchell",
+                "player_id": "00-0039890",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 21.0
+              },
+              {
+                "name": "Mason Taylor",
+                "player_id": "00-0040736",
+                "position": "TE",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 14.0
+              }
+            ],
+            "receivers_known": true
+          }
+        },
+        "weather": {
+          "available_at_utc": "2026-12-15T21:00Z",
+          "forecast_hour_utc": "2026-12-20T21:00Z",
+          "home": "ARI",
+          "lead_days": 5,
+          "lead_time_hours": 120,
+          "model": "jma_seamless",
+          "precip_mm": 0.0,
+          "source": "Open-Meteo Previous Runs API archived forecast selected before the Wednesday 11:00 America/New_York freeze; not in-game observations",
+          "temp_f": 66.2,
+          "wind_mph": 3.3
+        }
+      },
+      "roof": "",
+      "season": 2026,
+      "weather_rejected_future": false,
+      "week": 15
+    },
+    {
+      "away": "DAL",
+      "baseline_metrics": {
+        "away": {
+          "games": 13,
+          "pointDifferential": -0.15,
+          "pointsAgainst": 29.77,
+          "pointsFor": 29.62,
+          "recentDifferential": -2.0,
+          "winPct": 0.3846
+        },
+        "home": {
+          "games": 13,
+          "pointDifferential": 4.0,
+          "pointsAgainst": 18.77,
+          "pointsFor": 22.77,
+          "recentDifferential": -3.0,
+          "winPct": 0.5385
+        },
+        "prior_games_count": 208,
+        "prior_league_total": 46.28
+      },
+      "date": "2026-12-20T21:25:00Z",
+      "evidence_timestamps": {
+        "all_evidence_before_cutoff": true,
+        "history_cutoff_utc": "2026-12-16T16:00:00Z",
+        "latest_prior_available_at_utc": "2026-12-15T04:30:00Z",
+        "latest_prior_kickoff_utc": "2026-12-15T01:15:00Z",
+        "max_injury_available_at_utc": null,
+        "target_kickoff_utc": "2026-12-20T21:25:00Z",
+        "weather_available_at_utc": "2026-12-15T21:00:00Z",
+        "weather_lead_time_hours": 120,
+        "weather_valid_at_utc": "2026-12-20T21:00:00Z",
+        "wednesday_freeze_utc": "2026-12-16T16:00:00Z"
+      },
+      "game_id": "2026_15_DAL_LA",
+      "home": "LA",
+      "inputs": {
+        "league": {
+          "def_disruption_avg": 11.9892,
+          "def_disruption_std": 5.2801,
+          "pass_ypa": 7.1861,
+          "rush_ypc": 4.1828
+        },
+        "matchup": {
+          "components": {
+            "away": {
+              "computed_rest_days": 13,
+              "def_games_used": 13,
+              "def_pass_ypa_allowed": 8.1153,
+              "def_rush_ypc_allowed": 5.0864,
+              "off_pass_ypa": 7.48,
+              "off_rush_ypc": 4.0171,
+              "prior_games_used": 13
+            },
+            "home": {
+              "computed_rest_days": 7,
+              "def_games_used": 13,
+              "def_pass_ypa_allowed": 6.618,
+              "def_rush_ypc_allowed": 3.9498,
+              "off_pass_ypa": 6.9119,
+              "off_rush_ypc": 4.8184,
+              "prior_games_used": 13
+            }
+          },
+          "home_pass_edge": -2.0654,
+          "home_rush_edge": -0.3353
+        },
+        "rest": {
+          "away_days": 13,
+          "home_days": 7,
+          "schedule_away_rest": 13,
+          "schedule_home_rest": 7,
+          "source": "derived from target kickoff minus last same-season prior kickoff before freeze"
+        },
+        "sides": {
+          "DAL": {
+            "def_disruption_avg": 11.1538,
+            "def_disruption_games": 13,
+            "def_disruption_z": -0.121,
+            "injury_evidence_timestamp_verified": false,
+            "injury_mode": null,
+            "injury_report_present": true,
+            "injury_rows_timestamp_late": 0,
+            "injury_rows_timestamp_missing": 6,
+            "injury_rows_timestamp_verified": 0,
+            "injury_rows_total": 6,
+            "injury_status_provisional": false,
+            "oline": [
+              {
+                "name": "Cooper Beebe",
+                "offense_pct": 1.0,
+                "position": "C",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Terence Steele",
+                "offense_pct": 1.0,
+                "position": "T",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Tyler Guyton",
+                "offense_pct": 1.0,
+                "position": "T",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Tyler Smith",
+                "offense_pct": 1.0,
+                "position": "G",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Tyler Booker",
+                "offense_pct": 0.86,
+                "position": "G",
+                "status": null,
+                "status_source": null
+              }
+            ],
+            "oline_known": true,
+            "oline_reference_game_id": "2026_13_DAL_SEA",
+            "qb": {
+              "attempts_prior": 472.0,
+              "listed_game_starter": "Dak Prescott",
+              "listed_starter_change_not_admitted": false,
+              "name": "Dak Prescott",
+              "player_id": "00-0033077",
+              "status": null,
+              "status_source": null
+            },
+            "qb_known": true,
+            "receivers": [
+              {
+                "name": "CeeDee Lamb",
+                "player_id": "00-0036358",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 44.0
+              },
+              {
+                "name": "George Pickens",
+                "player_id": "00-0037247",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 42.0
+              },
+              {
+                "name": "Ryan Flournoy",
+                "player_id": "00-0039410",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 13.0
+              }
+            ],
+            "receivers_known": true
+          },
+          "LA": {
+            "def_disruption_avg": 10.0,
+            "def_disruption_games": 13,
+            "def_disruption_z": -0.2881,
+            "injury_evidence_timestamp_verified": false,
+            "injury_mode": null,
+            "injury_report_present": true,
+            "injury_rows_timestamp_late": 0,
+            "injury_rows_timestamp_missing": 7,
+            "injury_rows_timestamp_verified": 0,
+            "injury_rows_total": 7,
+            "injury_status_provisional": false,
+            "oline": [
+              {
+                "name": "Alaric Jackson",
+                "offense_pct": 1.0,
+                "position": "OL",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Coleman Shelton",
+                "offense_pct": 1.0,
+                "position": "OL",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Kevin Dotson",
+                "offense_pct": 1.0,
+                "position": "OL",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Steve Avila",
+                "offense_pct": 1.0,
+                "position": "OL",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Warren McClendon",
+                "offense_pct": 1.0,
+                "position": "OL",
+                "status": null,
+                "status_source": null
+              }
+            ],
+            "oline_known": true,
+            "oline_reference_game_id": "2026_14_LA_SF",
+            "qb": {
+              "attempts_prior": 451.0,
+              "listed_game_starter": "Matthew Stafford",
+              "listed_starter_change_not_admitted": false,
+              "name": "Matthew Stafford",
+              "player_id": "00-0026498",
+              "status": null,
+              "status_source": null
+            },
+            "qb_known": true,
+            "receivers": [
+              {
+                "name": "Konata Mumpfield",
+                "player_id": "00-0040590",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 20.0
+              },
+              {
+                "name": "Tyler Higbee",
+                "player_id": "00-0033110",
+                "position": "TE",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 19.0
+              },
+              {
+                "name": "Colby Parkinson",
+                "player_id": "00-0036244",
+                "position": "TE",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 14.0
+              }
+            ],
+            "receivers_known": true
+          }
+        },
+        "weather": {
+          "available_at_utc": "2026-12-15T21:00Z",
+          "forecast_hour_utc": "2026-12-20T21:00Z",
+          "home": "LAR",
+          "lead_days": 5,
+          "lead_time_hours": 120,
+          "model": "jma_seamless",
+          "precip_mm": 0.0,
+          "source": "Open-Meteo Previous Runs API archived forecast selected before the Wednesday 11:00 America/New_York freeze; not in-game observations",
+          "temp_f": 62.0,
+          "wind_mph": 4.8
+        }
+      },
+      "roof": "dome",
+      "season": 2026,
+      "weather_rejected_future": false,
+      "week": 15
+    },
+    {
+      "away": "DEN",
+      "baseline_metrics": {
+        "away": {
+          "games": 13,
+          "pointDifferential": 2.85,
+          "pointsAgainst": 20.69,
+          "pointsFor": 23.54,
+          "recentDifferential": 3.67,
+          "winPct": 0.7692
+        },
+        "home": {
+          "games": 13,
+          "pointDifferential": -5.54,
+          "pointsAgainst": 29.31,
+          "pointsFor": 23.77,
+          "recentDifferential": -11.33,
+          "winPct": 0.3846
+        },
+        "prior_games_count": 208,
+        "prior_league_total": 46.28
+      },
+      "date": "2026-12-20T21:25:00Z",
+      "evidence_timestamps": {
+        "all_evidence_before_cutoff": true,
+        "history_cutoff_utc": "2026-12-16T16:00:00Z",
+        "latest_prior_available_at_utc": "2026-12-15T04:30:00Z",
+        "latest_prior_kickoff_utc": "2026-12-15T01:15:00Z",
+        "max_injury_available_at_utc": null,
+        "target_kickoff_utc": "2026-12-20T21:25:00Z",
+        "weather_available_at_utc": "2026-12-15T21:00:00Z",
+        "weather_lead_time_hours": 120,
+        "weather_valid_at_utc": "2026-12-20T21:00:00Z",
+        "wednesday_freeze_utc": "2026-12-16T16:00:00Z"
+      },
+      "game_id": "2026_15_DEN_LV",
+      "home": "LV",
+      "inputs": {
+        "league": {
+          "def_disruption_avg": 11.9892,
+          "def_disruption_std": 5.2801,
+          "pass_ypa": 7.1861,
+          "rush_ypc": 4.1828
+        },
+        "matchup": {
+          "components": {
+            "away": {
+              "computed_rest_days": 7,
+              "def_games_used": 13,
+              "def_pass_ypa_allowed": 6.5022,
+              "def_rush_ypc_allowed": 4.4444,
+              "off_pass_ypa": 6.3318,
+              "off_rush_ypc": 3.5523,
+              "prior_games_used": 13
+            },
+            "home": {
+              "computed_rest_days": 7,
+              "def_games_used": 13,
+              "def_pass_ypa_allowed": 8.2152,
+              "def_rush_ypc_allowed": 4.7165,
+              "off_pass_ypa": 7.3016,
+              "off_rush_ypc": 3.2,
+              "prior_games_used": 13
+            }
+          },
+          "home_pass_edge": 2.6828,
+          "home_rush_edge": -0.0802
+        },
+        "rest": {
+          "away_days": 7,
+          "home_days": 7,
+          "schedule_away_rest": 7,
+          "schedule_home_rest": 7,
+          "source": "derived from target kickoff minus last same-season prior kickoff before freeze"
+        },
+        "sides": {
+          "DEN": {
+            "def_disruption_avg": 13.7308,
+            "def_disruption_games": 13,
+            "def_disruption_z": 0.2522,
+            "injury_evidence_timestamp_verified": false,
+            "injury_mode": null,
+            "injury_report_present": true,
+            "injury_rows_timestamp_late": 0,
+            "injury_rows_timestamp_missing": 8,
+            "injury_rows_timestamp_verified": 0,
+            "injury_rows_total": 8,
+            "injury_status_provisional": false,
+            "oline": [
+              {
+                "name": "Garett Bolles",
+                "offense_pct": 1.0,
+                "position": "T",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Mike McGlinchey",
+                "offense_pct": 1.0,
+                "position": "T",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Quinn Meinerz",
+                "offense_pct": 1.0,
+                "position": "G",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Luke Wattenberg",
+                "offense_pct": 0.86,
+                "position": "C",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Matt Peart",
+                "offense_pct": 0.54,
+                "position": "T",
+                "status": null,
+                "status_source": null
+              }
+            ],
+            "oline_known": true,
+            "oline_reference_game_id": "2026_14_DEN_NYJ",
+            "qb": {
+              "attempts_prior": 426.0,
+              "listed_game_starter": "Bo Nix",
+              "listed_starter_change_not_admitted": false,
+              "name": "Bo Nix",
+              "player_id": "00-0039732",
+              "status": null,
+              "status_source": null
+            },
+            "qb_known": true,
+            "receivers": [
+              {
+                "name": "Pat Bryant",
+                "player_id": "00-0040134",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 25.0
+              },
+              {
+                "name": "Jaylen Waddle",
+                "player_id": "00-0036613",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 23.0
+              },
+              {
+                "name": "Courtland Sutton",
+                "player_id": "00-0034348",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 16.0
+              }
+            ],
+            "receivers_known": true
+          },
+          "LV": {
+            "def_disruption_avg": 10.9615,
+            "def_disruption_games": 13,
+            "def_disruption_z": -0.1488,
+            "injury_evidence_timestamp_verified": false,
+            "injury_mode": null,
+            "injury_report_present": true,
+            "injury_rows_timestamp_late": 0,
+            "injury_rows_timestamp_missing": 8,
+            "injury_rows_timestamp_verified": 0,
+            "injury_rows_total": 8,
+            "injury_status_provisional": false,
+            "oline": [
+              {
+                "name": "Delmar Glaze",
+                "offense_pct": 1.0,
+                "position": "T",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Kolton Miller",
+                "offense_pct": 1.0,
+                "position": "T",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Trey Zuhn",
+                "offense_pct": 1.0,
+                "position": "G",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Tyler Linderbaum",
+                "offense_pct": 1.0,
+                "position": "C",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Spencer Burford",
+                "offense_pct": 0.74,
+                "position": "G",
+                "status": null,
+                "status_source": null
+              }
+            ],
+            "oline_known": true,
+            "oline_reference_game_id": "2026_14_LAC_LV",
+            "qb": {
+              "attempts_prior": 122.0,
+              "listed_game_starter": "Fernando Mendoza",
+              "listed_starter_change_not_admitted": false,
+              "name": "Fernando Mendoza",
+              "player_id": "00-0041562",
+              "status": null,
+              "status_source": null
+            },
+            "qb_known": true,
+            "receivers": [
+              {
+                "name": "Tre Tucker",
+                "player_id": "00-0038563",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 21.0
+              },
+              {
+                "name": "Jack Bech",
+                "player_id": "00-0040729",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 19.0
+              },
+              {
+                "name": "Michael Mayer",
+                "player_id": "00-0039066",
+                "position": "TE",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 18.0
+              }
+            ],
+            "receivers_known": true
+          }
+        },
+        "weather": {
+          "available_at_utc": "2026-12-15T21:00Z",
+          "forecast_hour_utc": "2026-12-20T21:00Z",
+          "home": "LV",
+          "lead_days": 5,
+          "lead_time_hours": 120,
+          "model": "jma_seamless",
+          "precip_mm": 0.0,
+          "source": "Open-Meteo Previous Runs API archived forecast selected before the Wednesday 11:00 America/New_York freeze; not in-game observations",
+          "temp_f": 59.4,
+          "wind_mph": 2.5
+        }
+      },
+      "roof": "dome",
+      "season": 2026,
+      "weather_rejected_future": false,
+      "week": 15
+    },
+    {
+      "away": "DET",
+      "baseline_metrics": {
+        "away": {
+          "games": 13,
+          "pointDifferential": 6.08,
+          "pointsAgainst": 22.69,
+          "pointsFor": 28.77,
+          "recentDifferential": 3.67,
+          "winPct": 0.7692
+        },
+        "home": {
+          "games": 13,
+          "pointDifferential": 4.08,
+          "pointsAgainst": 15.46,
+          "pointsFor": 19.54,
+          "recentDifferential": 9.33,
+          "winPct": 0.7692
+        },
+        "prior_games_count": 208,
+        "prior_league_total": 46.28
+      },
+      "date": "2026-12-21T01:20:00Z",
+      "evidence_timestamps": {
+        "all_evidence_before_cutoff": true,
+        "history_cutoff_utc": "2026-12-16T16:00:00Z",
+        "latest_prior_available_at_utc": "2026-12-15T04:30:00Z",
+        "latest_prior_kickoff_utc": "2026-12-15T01:15:00Z",
+        "max_injury_available_at_utc": null,
+        "target_kickoff_utc": "2026-12-21T01:20:00Z",
+        "weather_available_at_utc": "2026-12-16T01:00:00Z",
+        "weather_lead_time_hours": 120,
+        "weather_valid_at_utc": "2026-12-21T01:00:00Z",
+        "wednesday_freeze_utc": "2026-12-16T16:00:00Z"
+      },
+      "game_id": "2026_15_DET_MIN",
+      "home": "MIN",
+      "inputs": {
+        "league": {
+          "def_disruption_avg": 11.9892,
+          "def_disruption_std": 5.2801,
+          "pass_ypa": 7.1861,
+          "rush_ypc": 4.1828
+        },
+        "matchup": {
+          "components": {
+            "away": {
+              "computed_rest_days": 7,
+              "def_games_used": 13,
+              "def_pass_ypa_allowed": 6.8838,
+              "def_rush_ypc_allowed": 3.9901,
+              "off_pass_ypa": 8.3164,
+              "off_rush_ypc": 4.5452,
+              "prior_games_used": 13
+            },
+            "home": {
+              "computed_rest_days": 10,
+              "def_games_used": 13,
+              "def_pass_ypa_allowed": 6.7304,
+              "def_rush_ypc_allowed": 4.1265,
+              "off_pass_ypa": 6.7206,
+              "off_rush_ypc": 3.9222,
+              "prior_games_used": 13
+            }
+          },
+          "home_pass_edge": -1.7492,
+          "home_rush_edge": -0.4866
+        },
+        "rest": {
+          "away_days": 7,
+          "home_days": 10,
+          "schedule_away_rest": 7,
+          "schedule_home_rest": 10,
+          "source": "derived from target kickoff minus last same-season prior kickoff before freeze"
+        },
+        "sides": {
+          "DET": {
+            "def_disruption_avg": 13.9231,
+            "def_disruption_games": 13,
+            "def_disruption_z": 0.2801,
+            "injury_evidence_timestamp_verified": false,
+            "injury_mode": null,
+            "injury_report_present": true,
+            "injury_rows_timestamp_late": 0,
+            "injury_rows_timestamp_missing": 7,
+            "injury_rows_timestamp_verified": 0,
+            "injury_rows_total": 7,
+            "injury_status_provisional": false,
+            "oline": [
+              {
+                "name": "Christian Mahogany",
+                "offense_pct": 1.0,
+                "position": "OL",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Juice Scruggs",
+                "offense_pct": 1.0,
+                "position": "OL",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Larry Borom",
+                "offense_pct": 1.0,
+                "position": "OL",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Tate Ratledge",
+                "offense_pct": 1.0,
+                "position": "OL",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Devin Cochran",
+                "offense_pct": 0.92,
+                "position": "OL",
+                "status": null,
+                "status_source": null
+              }
+            ],
+            "oline_known": true,
+            "oline_reference_game_id": "2026_14_TEN_DET",
+            "qb": {
+              "attempts_prior": 430.0,
+              "listed_game_starter": "Jared Goff",
+              "listed_starter_change_not_admitted": false,
+              "name": "Jared Goff",
+              "player_id": "00-0033106",
+              "status": null,
+              "status_source": null
+            },
+            "qb_known": true,
+            "receivers": [
+              {
+                "name": "Amon-Ra St. Brown",
+                "player_id": "00-0036963",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 38.0
+              },
+              {
+                "name": "Jameson Williams",
+                "player_id": "00-0037240",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 25.0
+              },
+              {
+                "name": "Sam LaPorta",
+                "player_id": "00-0039065",
+                "position": "TE",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 22.0
+              }
+            ],
+            "receivers_known": true
+          },
+          "MIN": {
+            "def_disruption_avg": 16.1538,
+            "def_disruption_games": 13,
+            "def_disruption_z": 0.6032,
+            "injury_evidence_timestamp_verified": false,
+            "injury_mode": null,
+            "injury_report_present": true,
+            "injury_rows_timestamp_late": 0,
+            "injury_rows_timestamp_missing": 4,
+            "injury_rows_timestamp_verified": 0,
+            "injury_rows_total": 4,
+            "injury_status_provisional": false,
+            "oline": [
+              {
+                "name": "Blake Brandel",
+                "offense_pct": 1.0,
+                "position": "C",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Brian O'Neill",
+                "offense_pct": 1.0,
+                "position": "T",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Christian Darrisaw",
+                "offense_pct": 1.0,
+                "position": "T",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Joe Huber",
+                "offense_pct": 1.0,
+                "position": "G",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Will Fries",
+                "offense_pct": 1.0,
+                "position": "G",
+                "status": null,
+                "status_source": null
+              }
+            ],
+            "oline_known": true,
+            "oline_reference_game_id": "2026_14_MIN_NE",
+            "qb": {
+              "attempts_prior": 178.0,
+              "listed_game_starter": "Kirk Cousins",
+              "listed_starter_change_not_admitted": false,
+              "name": "Kirk Cousins",
+              "player_id": "00-0029604",
+              "status": null,
+              "status_source": null
+            },
+            "qb_known": true,
+            "receivers": [
+              {
+                "name": "Justin Jefferson",
+                "player_id": "00-0036322",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 55.0
+              },
+              {
+                "name": "T.J. Hockenson",
+                "player_id": "00-0035229",
+                "position": "TE",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 25.0
+              },
+              {
+                "name": "Tai Felton",
+                "player_id": "00-0040154",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 16.0
+              }
+            ],
+            "receivers_known": true
+          }
+        },
+        "weather": {
+          "available_at_utc": "2026-12-16T01:00Z",
+          "forecast_hour_utc": "2026-12-21T01:00Z",
+          "home": "MIN",
+          "lead_days": 5,
+          "lead_time_hours": 120,
+          "model": "jma_seamless",
+          "precip_mm": 0.0,
+          "source": "Open-Meteo Previous Runs API archived forecast selected before the Wednesday 11:00 America/New_York freeze; not in-game observations",
+          "temp_f": 29.7,
+          "wind_mph": 0.8
+        }
+      },
+      "roof": "dome",
+      "season": 2026,
+      "weather_rejected_future": false,
+      "week": 15
+    },
+    {
+      "away": "NE",
+      "baseline_metrics": {
+        "away": {
+          "games": 13,
+          "pointDifferential": 0.38,
+          "pointsAgainst": 22.0,
+          "pointsFor": 22.38,
+          "recentDifferential": 8.67,
+          "winPct": 0.5385
+        },
+        "home": {
+          "games": 13,
+          "pointDifferential": 7.85,
+          "pointsAgainst": 16.62,
+          "pointsFor": 24.46,
+          "recentDifferential": -2.0,
+          "winPct": 0.6923
+        },
+        "prior_games_count": 208,
+        "prior_league_total": 46.28
+      },
+      "date": "2026-12-22T01:15:00Z",
+      "evidence_timestamps": {
+        "all_evidence_before_cutoff": true,
+        "history_cutoff_utc": "2026-12-16T16:00:00Z",
+        "latest_prior_available_at_utc": "2026-12-15T04:30:00Z",
+        "latest_prior_kickoff_utc": "2026-12-15T01:15:00Z",
+        "max_injury_available_at_utc": null,
+        "target_kickoff_utc": "2026-12-22T01:15:00Z",
+        "weather_available_at_utc": "2026-12-16T01:00:00Z",
+        "weather_lead_time_hours": 144,
+        "weather_valid_at_utc": "2026-12-22T01:00:00Z",
+        "wednesday_freeze_utc": "2026-12-16T16:00:00Z"
+      },
+      "game_id": "2026_15_NE_KC",
+      "home": "KC",
+      "inputs": {
+        "league": {
+          "def_disruption_avg": 11.9892,
+          "def_disruption_std": 5.2801,
+          "pass_ypa": 7.1861,
+          "rush_ypc": 4.1828
+        },
+        "matchup": {
+          "components": {
+            "away": {
+              "computed_rest_days": 11,
+              "def_games_used": 13,
+              "def_pass_ypa_allowed": 7.6698,
+              "def_rush_ypc_allowed": 4.1079,
+              "off_pass_ypa": 7.9537,
+              "off_rush_ypc": 4.0909,
+              "prior_games_used": 13
+            },
+            "home": {
+              "computed_rest_days": 8,
+              "def_games_used": 13,
+              "def_pass_ypa_allowed": 6.2005,
+              "def_rush_ypc_allowed": 3.8852,
+              "off_pass_ypa": 7.75,
+              "off_rush_ypc": 4.5942,
+              "prior_games_used": 13
+            }
+          },
+          "home_pass_edge": -1.673,
+          "home_rush_edge": 0.2806
+        },
+        "rest": {
+          "away_days": 11,
+          "home_days": 8,
+          "schedule_away_rest": 11,
+          "schedule_home_rest": 8,
+          "source": "derived from target kickoff minus last same-season prior kickoff before freeze"
+        },
+        "sides": {
+          "KC": {
+            "def_disruption_avg": 11.2308,
+            "def_disruption_games": 13,
+            "def_disruption_z": -0.1098,
+            "injury_evidence_timestamp_verified": false,
+            "injury_mode": null,
+            "injury_report_present": false,
+            "injury_rows_timestamp_late": 0,
+            "injury_rows_timestamp_missing": 0,
+            "injury_rows_timestamp_verified": 0,
+            "injury_rows_total": 0,
+            "injury_status_provisional": false,
+            "oline": [
+              {
+                "name": "Creed Humphrey",
+                "offense_pct": 1.0,
+                "position": "C",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Jaylon Moore",
+                "offense_pct": 1.0,
+                "position": "OL",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Joshua Ezeudu",
+                "offense_pct": 1.0,
+                "position": "OL",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Kingsley Suamataia",
+                "offense_pct": 1.0,
+                "position": "OL",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Trey Smith",
+                "offense_pct": 1.0,
+                "position": "G",
+                "status": null,
+                "status_source": null
+              }
+            ],
+            "oline_known": true,
+            "oline_reference_game_id": "2026_14_KC_CIN",
+            "qb": {
+              "attempts_prior": 443.0,
+              "listed_game_starter": "Patrick Mahomes",
+              "listed_starter_change_not_admitted": false,
+              "name": "Patrick Mahomes",
+              "player_id": "00-0033873",
+              "status": null,
+              "status_source": null
+            },
+            "qb_known": true,
+            "receivers": [
+              {
+                "name": "Travis Kelce",
+                "player_id": "00-0030506",
+                "position": "TE",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 31.0
+              },
+              {
+                "name": "Josh Downs",
+                "player_id": "00-0038997",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 24.0
+              },
+              {
+                "name": "Rashee Rice",
+                "player_id": "00-0039067",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 22.0
+              }
+            ],
+            "receivers_known": true
+          },
+          "NE": {
+            "def_disruption_avg": 11.8077,
+            "def_disruption_games": 13,
+            "def_disruption_z": -0.0263,
+            "injury_evidence_timestamp_verified": false,
+            "injury_mode": null,
+            "injury_report_present": false,
+            "injury_rows_timestamp_late": 0,
+            "injury_rows_timestamp_missing": 0,
+            "injury_rows_timestamp_verified": 0,
+            "injury_rows_total": 0,
+            "injury_status_provisional": false,
+            "oline": [
+              {
+                "name": "Alijah Vera-Tucker",
+                "offense_pct": 1.0,
+                "position": "G",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Jared Wilson",
+                "offense_pct": 1.0,
+                "position": "OL",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Will Campbell",
+                "offense_pct": 1.0,
+                "position": "T",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Matt Pryor",
+                "offense_pct": 0.98,
+                "position": "OL",
+                "status": null,
+                "status_source": null
+              },
+              {
+                "name": "Morgan Moses",
+                "offense_pct": 0.97,
+                "position": "T",
+                "status": null,
+                "status_source": null
+              }
+            ],
+            "oline_known": true,
+            "oline_reference_game_id": "2026_14_MIN_NE",
+            "qb": {
+              "attempts_prior": 112.0,
+              "listed_game_starter": "Tommy DeVito",
+              "listed_starter_change_not_admitted": false,
+              "name": "Tommy DeVito",
+              "player_id": "00-0038476",
+              "status": null,
+              "status_source": null
+            },
+            "qb_known": true,
+            "receivers": [
+              {
+                "name": "Mack Hollins",
+                "player_id": "00-0033555",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 23.0
+              },
+              {
+                "name": "DeMario Douglas",
+                "player_id": "00-0038621",
+                "position": "WR",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 17.0
+              },
+              {
+                "name": "Hunter Henry",
+                "player_id": "00-0033090",
+                "position": "TE",
+                "status": null,
+                "status_source": null,
+                "targets_prior": 16.0
+              }
+            ],
+            "receivers_known": true
+          }
+        },
+        "weather": {
+          "available_at_utc": "2026-12-16T01:00Z",
+          "forecast_hour_utc": "2026-12-22T01:00Z",
+          "home": "KC",
+          "lead_days": 6,
+          "lead_time_hours": 144,
+          "model": "jma_seamless",
+          "precip_mm": 0.0,
+          "source": "Open-Meteo Previous Runs API archived forecast selected before the Wednesday 11:00 America/New_York freeze; not in-game observations",
+          "temp_f": 52.6,
+          "wind_mph": 14.1
+        }
+      },
+      "roof": "outdoors",
+      "season": 2026,
+      "weather_rejected_future": false,
+      "week": 15
+    }
+  ]
+}

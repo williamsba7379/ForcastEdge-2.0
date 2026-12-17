@@ -1,0 +1,127 @@
+{
+  "status": "AUTHENTIC_FREE_SOURCES_ACQUIRED",
+  "provider": "nflverse-data public GitHub releases (free, public, no credentials)",
+  "files": [
+    {
+      "file": "depth_charts_2023.csv",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2023.csv",
+      "bytes": 3426502,
+      "sha256": "583f83842590e7e7d3417e0cd9c5c9e38f8696353bb754561d80e5583d2a98cf",
+      "cached": true
+    },
+    {
+      "file": "depth_charts_2024.csv.gz",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2024.csv.gz",
+      "bytes": 240789,
+      "sha256": "fd915fd5a0f85a195eada8d2d2e2ce68aa1902d11d22b8c0918cf16ae5a59ef0",
+      "cached": true
+    },
+    {
+      "file": "depth_charts_2025.csv.gz",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2025.csv.gz",
+      "bytes": 10645149,
+      "sha256": "5cbc4d088a05c1c7b047ebdd2bacb480c97aac5849d46fc631fa041d09dd8ef7",
+      "cached": true
+    },
+    {
+      "file": "depth_charts_2026.csv.gz",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2026.csv.gz",
+      "bytes": 17720491,
+      "sha256": "2ebaf62a9e4bc611983c46c30485c93093f1818d77d7152b880b387365730b19",
+      "cached": true
+    },
+    {
+      "file": "games.csv",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv",
+      "bytes": 2195210,
+      "sha256": "19d0c9833cc470c03ecfee4d7f1c5cbe9e248eaa8198dae689d8c5082a18833c",
+      "cached": true
+    },
+    {
+      "file": "injuries_2023.csv",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2023.csv",
+      "bytes": 738501,
+      "sha256": "16b04e21da5aa3944cfa9c22cafcc84ed7e6d9866eaddf0344e9b8cbf2f63afe",
+      "cached": true
+    },
+    {
+      "file": "injuries_2024.csv",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2024.csv",
+      "bytes": 816989,
+      "sha256": "498bce8e13cb64b2ab9bb0ad6cb81d0a63c2ddb24016c9fc90c2de2126fae449",
+      "cached": true
+    },
+    {
+      "file": "injuries_2025.csv",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2025.csv",
+      "bytes": 696006,
+      "sha256": "873ca1606dd575bd01152508a243ef6b3a0f8f97b90b707217e62ee8c7ceb735",
+      "cached": true
+    },
+    {
+      "file": "injuries_2026.csv",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2026.csv",
+      "bytes": 546872,
+      "sha256": "092d00ed681b0dde53210b9b15c05875ef6bb7782bf81fae3a802966180bfc02",
+      "cached": true
+    },
+    {
+      "file": "roster_weekly_2023.csv.gz",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2023.csv.gz",
+      "bytes": 691539,
+      "sha256": "3cfcb63311630874438344a7fb9f83118ea8ae29118742e41171ba065d142144",
+      "cached": true
+    },
+    {
+      "file": "roster_weekly_2024.csv.gz",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2024.csv.gz",
+      "bytes": 724353,
+      "sha256": "44536d30b3f9ff67178be173a5cebe281eedfd87940283eea86216a20fc6fa76",
+      "cached": true
+    },
+    {
+      "file": "roster_weekly_2025.csv.gz",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2025.csv.gz",
+      "bytes": 727545,
+      "sha256": "32184fd4be417ce5cdb5db208fe19a456bcfe1caf7d86bbc46378af2ea0c9acb",
+      "cached": true
+    },
+    {
+      "file": "roster_weekly_2026.csv.gz",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2026.csv.gz",
+      "bytes": 671725,
+      "sha256": "5fa4f252b85badc54ddea1774259db8746939d2e707582d2724d0aeb12b3abdf",
+      "cached": true
+    },
+    {
+      "file": "stats_player_week_2023.csv",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2023.csv",
+      "bytes": 8326739,
+      "sha256": "fb8918dfbfe11e39250f3a053abafb5f91377cb945da9ca73a1b755e53433587",
+      "cached": true
+    },
+    {
+      "file": "stats_player_week_2024.csv",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2024.csv",
+      "bytes": 8464043,
+      "sha256": "c5157f045df4dfefe25ebe915f54980d712299551fa27e4c8cd48a2be5d0518e",
+      "cached": true
+    },
+    {
+      "file": "stats_player_week_2025.csv",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2025.csv",
+      "bytes": 8650419,
+      "sha256": "a188e8e99a825beb9c7a4f54b56c02cb224ecb9e9cb371f62bb85d2feb97d861",
+      "cached": true
+    },
+    {
+      "file": "stats_player_week_2026.csv",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv",
+      "bytes": 6417398,
+      "sha256": "556d5e054ed922fea644f89d8ed6edd8242b523ae3688e8daf200d0c6b18d55f",
+      "cached": true
+    }
+  ],
+  "total_bytes": 71700270,
+  "file_count": 17
+}

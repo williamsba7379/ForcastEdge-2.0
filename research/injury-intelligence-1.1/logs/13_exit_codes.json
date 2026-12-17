@@ -1,0 +1,16 @@
+{
+  "research_only": true,
+  "wager": "NO BET",
+  "exit_codes": {
+    "acquire_data.py": 0,
+    "build_dataset.py": 0,
+    "acquire_evidence.py": 0,
+    "run_regression.py": 0,
+    "integrate_inputs.py": 0,
+    "run_offline.py": 0,
+    "existing_repository_tests": 0,
+    "bfo_engine_compat_source": 0,
+    "bfo_engine_compat_integrated": 0
+  },
+  "note": "All recorded commands completed with exit code 0. Actual logs are in logs/."
+}

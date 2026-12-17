@@ -1,0 +1,20 @@
+test_four_seasons_and_required_stat_families (test_injury_intelligence_1_1.DatasetAuthenticityTests.test_four_seasons_and_required_stat_families) ... ok
+test_team_changes_and_scenario_players_present (test_injury_intelligence_1_1.DatasetAuthenticityTests.test_team_changes_and_scenario_players_present) ... ok
+test_timestamped_starter_evidence_and_sources (test_injury_intelligence_1_1.DatasetAuthenticityTests.test_timestamped_starter_evidence_and_sources) ... ok
+test_cutoff_exact_and_filtering (test_injury_intelligence_1_1.EvidenceAndTriageTests.test_cutoff_exact_and_filtering) ... ok
+test_lawrence_and_ewers_fail_closed_triage (test_injury_intelligence_1_1.EvidenceAndTriageTests.test_lawrence_and_ewers_fail_closed_triage) ... ok
+test_official_article_pre_freeze_and_texans_post_freeze (test_injury_intelligence_1_1.EvidenceAndTriageTests.test_official_article_pre_freeze_and_texans_post_freeze) ... ok
+test_bfo_integration_preserves_other_games_and_inputs (test_injury_intelligence_1_1.IntegrationAndPreservationTests.test_bfo_integration_preserves_other_games_and_inputs) ... ok
+test_integration_log_and_bfo_compat_log (test_injury_intelligence_1_1.IntegrationAndPreservationTests.test_integration_log_and_bfo_compat_log) ... ok
+test_protected_files_unchanged (test_injury_intelligence_1_1.IntegrationAndPreservationTests.test_protected_files_unchanged) ... ok
+test_staging_integration_preserves_original_fields (test_injury_intelligence_1_1.IntegrationAndPreservationTests.test_staging_integration_preserves_original_fields) ... ok
+test_chronological_backtest_and_small_sample_protection (test_injury_intelligence_1_1.RegressionAndScenarioTests.test_chronological_backtest_and_small_sample_protection) ... ok
+test_existing_cqb_formula_helper (test_injury_intelligence_1_1.RegressionAndScenarioTests.test_existing_cqb_formula_helper) ... ok
+test_final_coefficients_and_leakage_controls (test_injury_intelligence_1_1.RegressionAndScenarioTests.test_final_coefficients_and_leakage_controls) ... ok
+test_lawrence_ewers_scenarios (test_injury_intelligence_1_1.RegressionAndScenarioTests.test_lawrence_ewers_scenarios) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.189s
+
+OK
+Injury Intelligence 1.1 offline test summary: ran=14 failures=0 errors=0 skipped=0

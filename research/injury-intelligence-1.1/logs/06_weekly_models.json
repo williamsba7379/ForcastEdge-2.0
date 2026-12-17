@@ -1,0 +1,6454 @@
+{
+  "weekly_models": [
+    {
+      "season": 2024,
+      "week": 1,
+      "week_start_utc": "2024-09-06T00:20:00Z",
+      "train_rows": 544,
+      "context_model": {
+        "n": 544,
+        "p": 5,
+        "r2": 0.070121,
+        "rmse_in_sample": 9.654259,
+        "sigma": 9.698934,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 20.463628,
+            "std_error": 0.588314,
+            "t_stat": 34.7835,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.413516,
+            "std_error": 0.079003,
+            "t_stat": 5.2342,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.169985,
+            "std_error": 0.127523,
+            "t_stat": 1.333,
+            "p_normal_approx": 0.182539
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": 0.231278,
+            "std_error": 8.634863,
+            "t_stat": 0.0268,
+            "p_normal_approx": 0.978632
+          },
+          {
+            "term": "home",
+            "coefficient": 2.689219,
+            "std_error": 0.83196,
+            "t_stat": 3.2324,
+            "p_normal_approx": 0.001228
+          }
+        ]
+      },
+      "full_model": {
+        "n": 544,
+        "p": 10,
+        "r2": 0.090686,
+        "rmse_in_sample": 9.546906,
+        "sigma": 9.635882,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 17.444515,
+            "std_error": 1.816285,
+            "t_stat": 9.6045,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.201683,
+            "std_error": 0.111401,
+            "t_stat": 1.8104,
+            "p_normal_approx": 0.070229
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.147089,
+            "std_error": 0.126889,
+            "t_stat": 1.1592,
+            "p_normal_approx": 0.246376
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": 2.774789,
+            "std_error": 8.611843,
+            "t_stat": 0.3222,
+            "p_normal_approx": 0.747296
+          },
+          {
+            "term": "home",
+            "coefficient": 2.617647,
+            "std_error": 0.82751,
+            "t_stat": 3.1633,
+            "p_normal_approx": 0.00156
+          },
+          {
+            "term": "starter_pass_epa_shrunk",
+            "coefficient": 23.182086,
+            "std_error": 7.234353,
+            "t_stat": 3.2044,
+            "p_normal_approx": 0.001353
+          },
+          {
+            "term": "starter_rush_epa_shrunk",
+            "coefficient": -5.474523,
+            "std_error": 3.349481,
+            "t_stat": -1.6344,
+            "p_normal_approx": 0.102167
+          },
+          {
+            "term": "starter_sack_rate_shrunk",
+            "coefficient": 46.061106,
+            "std_error": 25.156426,
+            "t_stat": 1.831,
+            "p_normal_approx": 0.067102
+          },
+          {
+            "term": "starter_team_changed",
+            "coefficient": 0.0,
+            "std_error": 9635.882013,
+            "t_stat": 0.0,
+            "p_normal_approx": 1.0
+          },
+          {
+            "term": "starter_pass_epa_x_changed",
+            "coefficient": 0.0,
+            "std_error": 9635.882013,
+            "t_stat": 0.0,
+            "p_normal_approx": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "season": 2024,
+      "week": 2,
+      "week_start_utc": "2024-09-13T00:15:00Z",
+      "train_rows": 576,
+      "context_model": {
+        "n": 576,
+        "p": 5,
+        "r2": 0.077509,
+        "rmse_in_sample": 9.566432,
+        "sigma": 9.608225,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 20.5239,
+            "std_error": 0.566434,
+            "t_stat": 36.2335,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.435153,
+            "std_error": 0.076889,
+            "t_stat": 5.6595,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.207891,
+            "std_error": 0.124714,
+            "t_stat": 1.6669,
+            "p_normal_approx": 0.095525
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -1.227242,
+            "std_error": 8.335774,
+            "t_stat": -0.1472,
+            "p_normal_approx": 0.882954
+          },
+          {
+            "term": "home",
+            "coefficient": 2.698218,
+            "std_error": 0.800907,
+            "t_stat": 3.369,
+            "p_normal_approx": 0.000755
+          }
+        ]
+      },
+      "full_model": {
+        "n": 576,
+        "p": 10,
+        "r2": 0.101735,
+        "rmse_in_sample": 9.439984,
+        "sigma": 9.523011,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 17.805741,
+            "std_error": 1.770515,
+            "t_stat": 10.0568,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.184698,
+            "std_error": 0.108899,
+            "t_stat": 1.696,
+            "p_normal_approx": 0.089877
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.179713,
+            "std_error": 0.123854,
+            "t_stat": 1.451,
+            "p_normal_approx": 0.146778
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": 1.427727,
+            "std_error": 8.291071,
+            "t_stat": 0.1722,
+            "p_normal_approx": 0.86328
+          },
+          {
+            "term": "home",
+            "coefficient": 2.57423,
+            "std_error": 0.796544,
+            "t_stat": 3.2317,
+            "p_normal_approx": 0.00123
+          },
+          {
+            "term": "starter_pass_epa_shrunk",
+            "coefficient": 25.258418,
+            "std_error": 7.006017,
+            "t_stat": 3.6052,
+            "p_normal_approx": 0.000312
+          },
+          {
+            "term": "starter_rush_epa_shrunk",
+            "coefficient": -5.129504,
+            "std_error": 3.19089,
+            "t_stat": -1.6075,
+            "p_normal_approx": 0.107935
+          },
+          {
+            "term": "starter_sack_rate_shrunk",
+            "coefficient": 42.038613,
+            "std_error": 24.493685,
+            "t_stat": 1.7163,
+            "p_normal_approx": 0.086106
+          },
+          {
+            "term": "starter_team_changed",
+            "coefficient": -3.984202,
+            "std_error": 4.460577,
+            "t_stat": -0.8932,
+            "p_normal_approx": 0.371748
+          },
+          {
+            "term": "starter_pass_epa_x_changed",
+            "coefficient": -44.002647,
+            "std_error": 62.588426,
+            "t_stat": -0.703,
+            "p_normal_approx": 0.482026
+          }
+        ]
+      }
+    },
+    {
+      "season": 2024,
+      "week": 3,
+      "week_start_utc": "2024-09-20T00:15:00Z",
+      "train_rows": 608,
+      "context_model": {
+        "n": 608,
+        "p": 5,
+        "r2": 0.070658,
+        "rmse_in_sample": 9.5428,
+        "sigma": 9.582282,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 20.564043,
+            "std_error": 0.549792,
+            "t_stat": 37.4033,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.425469,
+            "std_error": 0.07538,
+            "t_stat": 5.6443,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.220492,
+            "std_error": 0.122853,
+            "t_stat": 1.7948,
+            "p_normal_approx": 0.072692
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -2.915202,
+            "std_error": 8.113521,
+            "t_stat": -0.3593,
+            "p_normal_approx": 0.719369
+          },
+          {
+            "term": "home",
+            "coefficient": 2.396705,
+            "std_error": 0.777464,
+            "t_stat": 3.0827,
+            "p_normal_approx": 0.002051
+          }
+        ]
+      },
+      "full_model": {
+        "n": 608,
+        "p": 10,
+        "r2": 0.093295,
+        "rmse_in_sample": 9.425858,
+        "sigma": 9.504343,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 18.322811,
+            "std_error": 1.735453,
+            "t_stat": 10.5579,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.169241,
+            "std_error": 0.107249,
+            "t_stat": 1.578,
+            "p_normal_approx": 0.114559
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.196055,
+            "std_error": 0.122094,
+            "t_stat": 1.6058,
+            "p_normal_approx": 0.108324
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -0.493006,
+            "std_error": 8.076394,
+            "t_stat": -0.061,
+            "p_normal_approx": 0.951325
+          },
+          {
+            "term": "home",
+            "coefficient": 2.282199,
+            "std_error": 0.773501,
+            "t_stat": 2.9505,
+            "p_normal_approx": 0.003173
+          },
+          {
+            "term": "starter_pass_epa_shrunk",
+            "coefficient": 24.5431,
+            "std_error": 6.831476,
+            "t_stat": 3.5926,
+            "p_normal_approx": 0.000327
+          },
+          {
+            "term": "starter_rush_epa_shrunk",
+            "coefficient": -4.820101,
+            "std_error": 3.06704,
+            "t_stat": -1.5716,
+            "p_normal_approx": 0.116048
+          },
+          {
+            "term": "starter_sack_rate_shrunk",
+            "coefficient": 34.934903,
+            "std_error": 24.043083,
+            "t_stat": 1.453,
+            "p_normal_approx": 0.14622
+          },
+          {
+            "term": "starter_team_changed",
+            "coefficient": -2.997583,
+            "std_error": 3.010887,
+            "t_stat": -0.9956,
+            "p_normal_approx": 0.319453
+          },
+          {
+            "term": "starter_pass_epa_x_changed",
+            "coefficient": -21.717953,
+            "std_error": 48.493758,
+            "t_stat": -0.4479,
+            "p_normal_approx": 0.654261
+          }
+        ]
+      }
+    },
+    {
+      "season": 2024,
+      "week": 4,
+      "week_start_utc": "2024-09-27T00:15:00Z",
+      "train_rows": 640,
+      "context_model": {
+        "n": 640,
+        "p": 5,
+        "r2": 0.066944,
+        "rmse_in_sample": 9.578702,
+        "sigma": 9.61634,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 20.499711,
+            "std_error": 0.537774,
+            "t_stat": 38.1196,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.415365,
+            "std_error": 0.074404,
+            "t_stat": 5.5825,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.206603,
+            "std_error": 0.121977,
+            "t_stat": 1.6938,
+            "p_normal_approx": 0.090306
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -2.023548,
+            "std_error": 7.961178,
+            "t_stat": -0.2542,
+            "p_normal_approx": 0.799359
+          },
+          {
+            "term": "home",
+            "coefficient": 2.418633,
+            "std_error": 0.76043,
+            "t_stat": 3.1806,
+            "p_normal_approx": 0.00147
+          }
+        ]
+      },
+      "full_model": {
+        "n": 640,
+        "p": 10,
+        "r2": 0.088557,
+        "rmse_in_sample": 9.467111,
+        "sigma": 9.541951,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 18.31888,
+            "std_error": 1.716589,
+            "t_stat": 10.6717,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.155892,
+            "std_error": 0.105203,
+            "t_stat": 1.4818,
+            "p_normal_approx": 0.138386
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.185444,
+            "std_error": 0.121196,
+            "t_stat": 1.5301,
+            "p_normal_approx": 0.125989
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": 0.021411,
+            "std_error": 7.918871,
+            "t_stat": 0.0027,
+            "p_normal_approx": 0.997843
+          },
+          {
+            "term": "home",
+            "coefficient": 2.320107,
+            "std_error": 0.755674,
+            "t_stat": 3.0702,
+            "p_normal_approx": 0.002139
+          },
+          {
+            "term": "starter_pass_epa_shrunk",
+            "coefficient": 24.764406,
+            "std_error": 6.681956,
+            "t_stat": 3.7062,
+            "p_normal_approx": 0.00021
+          },
+          {
+            "term": "starter_rush_epa_shrunk",
+            "coefficient": -3.846316,
+            "std_error": 3.008201,
+            "t_stat": -1.2786,
+            "p_normal_approx": 0.201034
+          },
+          {
+            "term": "starter_sack_rate_shrunk",
+            "coefficient": 33.745624,
+            "std_error": 23.768928,
+            "t_stat": 1.4197,
+            "p_normal_approx": 0.155684
+          },
+          {
+            "term": "starter_team_changed",
+            "coefficient": -2.257186,
+            "std_error": 2.481245,
+            "t_stat": -0.9097,
+            "p_normal_approx": 0.362981
+          },
+          {
+            "term": "starter_pass_epa_x_changed",
+            "coefficient": -25.463601,
+            "std_error": 41.975995,
+            "t_stat": -0.6066,
+            "p_normal_approx": 0.544101
+          }
+        ]
+      }
+    },
+    {
+      "season": 2024,
+      "week": 5,
+      "week_start_utc": "2024-10-04T00:15:00Z",
+      "train_rows": 672,
+      "context_model": {
+        "n": 672,
+        "p": 5,
+        "r2": 0.066295,
+        "rmse_in_sample": 9.546437,
+        "sigma": 9.582151,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 20.575535,
+            "std_error": 0.522917,
+            "t_stat": 39.3476,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.416738,
+            "std_error": 0.073078,
+            "t_stat": 5.7026,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.196632,
+            "std_error": 0.120454,
+            "t_stat": 1.6324,
+            "p_normal_approx": 0.102589
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -0.047108,
+            "std_error": 7.773738,
+            "t_stat": -0.0061,
+            "p_normal_approx": 0.995165
+          },
+          {
+            "term": "home",
+            "coefficient": 2.371661,
+            "std_error": 0.739426,
+            "t_stat": 3.2074,
+            "p_normal_approx": 0.001339
+          }
+        ]
+      },
+      "full_model": {
+        "n": 672,
+        "p": 10,
+        "r2": 0.091248,
+        "rmse_in_sample": 9.418014,
+        "sigma": 9.48888,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 17.831649,
+            "std_error": 1.675793,
+            "t_stat": 10.6407,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.157935,
+            "std_error": 0.101947,
+            "t_stat": 1.5492,
+            "p_normal_approx": 0.121336
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.180204,
+            "std_error": 0.119458,
+            "t_stat": 1.5085,
+            "p_normal_approx": 0.131423
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": 1.37348,
+            "std_error": 7.712531,
+            "t_stat": 0.1781,
+            "p_normal_approx": 0.858657
+          },
+          {
+            "term": "home",
+            "coefficient": 2.244121,
+            "std_error": 0.73365,
+            "t_stat": 3.0588,
+            "p_normal_approx": 0.002222
+          },
+          {
+            "term": "starter_pass_epa_shrunk",
+            "coefficient": 25.792961,
+            "std_error": 6.419142,
+            "t_stat": 4.0181,
+            "p_normal_approx": 5.9e-05
+          },
+          {
+            "term": "starter_rush_epa_shrunk",
+            "coefficient": -5.10181,
+            "std_error": 2.926672,
+            "t_stat": -1.7432,
+            "p_normal_approx": 0.081297
+          },
+          {
+            "term": "starter_sack_rate_shrunk",
+            "coefficient": 42.0217,
+            "std_error": 23.203705,
+            "t_stat": 1.811,
+            "p_normal_approx": 0.070142
+          },
+          {
+            "term": "starter_team_changed",
+            "coefficient": -2.085812,
+            "std_error": 2.136766,
+            "t_stat": -0.9762,
+            "p_normal_approx": 0.328988
+          },
+          {
+            "term": "starter_pass_epa_x_changed",
+            "coefficient": -18.612411,
+            "std_error": 38.233569,
+            "t_stat": -0.4868,
+            "p_normal_approx": 0.626394
+          }
+        ]
+      }
+    },
+    {
+      "season": 2024,
+      "week": 6,
+      "week_start_utc": "2024-10-11T00:15:00Z",
+      "train_rows": 700,
+      "context_model": {
+        "n": 700,
+        "p": 5,
+        "r2": 0.066681,
+        "rmse_in_sample": 9.522774,
+        "sigma": 9.556967,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 20.626244,
+            "std_error": 0.511013,
+            "t_stat": 40.3634,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.416326,
+            "std_error": 0.072006,
+            "t_stat": 5.7818,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.205583,
+            "std_error": 0.119289,
+            "t_stat": 1.7234,
+            "p_normal_approx": 0.084815
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -1.270391,
+            "std_error": 7.621956,
+            "t_stat": -0.1667,
+            "p_normal_approx": 0.867626
+          },
+          {
+            "term": "home",
+            "coefficient": 2.490388,
+            "std_error": 0.722721,
+            "t_stat": 3.4459,
+            "p_normal_approx": 0.000569
+          }
+        ]
+      },
+      "full_model": {
+        "n": 700,
+        "p": 10,
+        "r2": 0.088516,
+        "rmse_in_sample": 9.410718,
+        "sigma": 9.478667,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 18.153331,
+            "std_error": 1.645369,
+            "t_stat": 11.033,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.182844,
+            "std_error": 0.099717,
+            "t_stat": 1.8336,
+            "p_normal_approx": 0.066708
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.190337,
+            "std_error": 0.118489,
+            "t_stat": 1.6064,
+            "p_normal_approx": 0.108194
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": 0.381397,
+            "std_error": 7.578354,
+            "t_stat": 0.0503,
+            "p_normal_approx": 0.959862
+          },
+          {
+            "term": "home",
+            "coefficient": 2.356991,
+            "std_error": 0.718249,
+            "t_stat": 3.2816,
+            "p_normal_approx": 0.001032
+          },
+          {
+            "term": "starter_pass_epa_shrunk",
+            "coefficient": 23.427844,
+            "std_error": 6.233936,
+            "t_stat": 3.7581,
+            "p_normal_approx": 0.000171
+          },
+          {
+            "term": "starter_rush_epa_shrunk",
+            "coefficient": -4.76759,
+            "std_error": 2.877944,
+            "t_stat": -1.6566,
+            "p_normal_approx": 0.097601
+          },
+          {
+            "term": "starter_sack_rate_shrunk",
+            "coefficient": 37.826027,
+            "std_error": 22.787805,
+            "t_stat": 1.6599,
+            "p_normal_approx": 0.09693
+          },
+          {
+            "term": "starter_team_changed",
+            "coefficient": -1.930148,
+            "std_error": 1.849629,
+            "t_stat": -1.0435,
+            "p_normal_approx": 0.296702
+          },
+          {
+            "term": "starter_pass_epa_x_changed",
+            "coefficient": 7.403065,
+            "std_error": 33.987392,
+            "t_stat": 0.2178,
+            "p_normal_approx": 0.827571
+          }
+        ]
+      }
+    },
+    {
+      "season": 2024,
+      "week": 7,
+      "week_start_utc": "2024-10-18T00:15:00Z",
+      "train_rows": 728,
+      "context_model": {
+        "n": 728,
+        "p": 5,
+        "r2": 0.062297,
+        "rmse_in_sample": 9.599923,
+        "sigma": 9.633061,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 20.913098,
+            "std_error": 0.505056,
+            "t_stat": 41.4075,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.423345,
+            "std_error": 0.071693,
+            "t_stat": 5.905,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.213909,
+            "std_error": 0.119312,
+            "t_stat": 1.7929,
+            "p_normal_approx": 0.072997
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -2.068489,
+            "std_error": 7.548141,
+            "t_stat": -0.274,
+            "p_normal_approx": 0.784054
+          },
+          {
+            "term": "home",
+            "coefficient": 2.133364,
+            "std_error": 0.714256,
+            "t_stat": 2.9868,
+            "p_normal_approx": 0.002819
+          }
+        ]
+      },
+      "full_model": {
+        "n": 728,
+        "p": 10,
+        "r2": 0.088629,
+        "rmse_in_sample": 9.464172,
+        "sigma": 9.529851,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 18.247535,
+            "std_error": 1.634637,
+            "t_stat": 11.1631,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.168785,
+            "std_error": 0.098703,
+            "t_stat": 1.71,
+            "p_normal_approx": 0.08726
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.194039,
+            "std_error": 0.118208,
+            "t_stat": 1.6415,
+            "p_normal_approx": 0.100692
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": 0.060844,
+            "std_error": 7.488939,
+            "t_stat": 0.0081,
+            "p_normal_approx": 0.993518
+          },
+          {
+            "term": "home",
+            "coefficient": 2.004969,
+            "std_error": 0.70784,
+            "t_stat": 2.8325,
+            "p_normal_approx": 0.004618
+          },
+          {
+            "term": "starter_pass_epa_shrunk",
+            "coefficient": 25.73497,
+            "std_error": 6.142795,
+            "t_stat": 4.1895,
+            "p_normal_approx": 2.8e-05
+          },
+          {
+            "term": "starter_rush_epa_shrunk",
+            "coefficient": -5.462964,
+            "std_error": 2.852183,
+            "t_stat": -1.9154,
+            "p_normal_approx": 0.055446
+          },
+          {
+            "term": "starter_sack_rate_shrunk",
+            "coefficient": 39.889497,
+            "std_error": 22.626928,
+            "t_stat": 1.7629,
+            "p_normal_approx": 0.077914
+          },
+          {
+            "term": "starter_team_changed",
+            "coefficient": -1.178657,
+            "std_error": 1.785126,
+            "t_stat": -0.6603,
+            "p_normal_approx": 0.509083
+          },
+          {
+            "term": "starter_pass_epa_x_changed",
+            "coefficient": 9.741005,
+            "std_error": 32.451827,
+            "t_stat": 0.3002,
+            "p_normal_approx": 0.764049
+          }
+        ]
+      }
+    },
+    {
+      "season": 2024,
+      "week": 8,
+      "week_start_utc": "2024-10-25T00:15:00Z",
+      "train_rows": 758,
+      "context_model": {
+        "n": 758,
+        "p": 5,
+        "r2": 0.063601,
+        "rmse_in_sample": 9.604132,
+        "sigma": 9.635966,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 20.955876,
+            "std_error": 0.495109,
+            "t_stat": 42.3258,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.440096,
+            "std_error": 0.070952,
+            "t_stat": 6.2027,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.222035,
+            "std_error": 0.118504,
+            "t_stat": 1.8736,
+            "p_normal_approx": 0.060979
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -4.074966,
+            "std_error": 7.441324,
+            "t_stat": -0.5476,
+            "p_normal_approx": 0.583958
+          },
+          {
+            "term": "home",
+            "coefficient": 2.067491,
+            "std_error": 0.70015,
+            "t_stat": 2.9529,
+            "p_normal_approx": 0.003148
+          }
+        ]
+      },
+      "full_model": {
+        "n": 758,
+        "p": 10,
+        "r2": 0.090832,
+        "rmse_in_sample": 9.463458,
+        "sigma": 9.526506,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 18.382638,
+            "std_error": 1.607116,
+            "t_stat": 11.4383,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.17314,
+            "std_error": 0.0972,
+            "t_stat": 1.7813,
+            "p_normal_approx": 0.074867
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.204714,
+            "std_error": 0.117339,
+            "t_stat": 1.7446,
+            "p_normal_approx": 0.08105
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -2.112653,
+            "std_error": 7.377827,
+            "t_stat": -0.2864,
+            "p_normal_approx": 0.774609
+          },
+          {
+            "term": "home",
+            "coefficient": 1.939749,
+            "std_error": 0.693382,
+            "t_stat": 2.7975,
+            "p_normal_approx": 0.00515
+          },
+          {
+            "term": "starter_pass_epa_shrunk",
+            "coefficient": 26.583023,
+            "std_error": 6.01845,
+            "t_stat": 4.4169,
+            "p_normal_approx": 1e-05
+          },
+          {
+            "term": "starter_rush_epa_shrunk",
+            "coefficient": -4.955919,
+            "std_error": 2.80743,
+            "t_stat": -1.7653,
+            "p_normal_approx": 0.077516
+          },
+          {
+            "term": "starter_sack_rate_shrunk",
+            "coefficient": 38.372235,
+            "std_error": 22.298386,
+            "t_stat": 1.7209,
+            "p_normal_approx": 0.085278
+          },
+          {
+            "term": "starter_team_changed",
+            "coefficient": -1.264557,
+            "std_error": 1.646152,
+            "t_stat": -0.7682,
+            "p_normal_approx": 0.442375
+          },
+          {
+            "term": "starter_pass_epa_x_changed",
+            "coefficient": 2.682488,
+            "std_error": 27.080389,
+            "t_stat": 0.0991,
+            "p_normal_approx": 0.921093
+          }
+        ]
+      }
+    },
+    {
+      "season": 2024,
+      "week": 9,
+      "week_start_utc": "2024-11-01T00:15:00Z",
+      "train_rows": 790,
+      "context_model": {
+        "n": 790,
+        "p": 5,
+        "r2": 0.065993,
+        "rmse_in_sample": 9.540866,
+        "sigma": 9.571203,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 21.028649,
+            "std_error": 0.481713,
+            "t_stat": 43.6539,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.449259,
+            "std_error": 0.069607,
+            "t_stat": 6.4542,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.221819,
+            "std_error": 0.116871,
+            "t_stat": 1.898,
+            "p_normal_approx": 0.057698
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -3.736539,
+            "std_error": 7.282929,
+            "t_stat": -0.5131,
+            "p_normal_approx": 0.607913
+          },
+          {
+            "term": "home",
+            "coefficient": 2.110895,
+            "std_error": 0.681232,
+            "t_stat": 3.0986,
+            "p_normal_approx": 0.001944
+          }
+        ]
+      },
+      "full_model": {
+        "n": 790,
+        "p": 10,
+        "r2": 0.094668,
+        "rmse_in_sample": 9.39327,
+        "sigma": 9.453291,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 18.841724,
+            "std_error": 1.573389,
+            "t_stat": 11.9752,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.168924,
+            "std_error": 0.095259,
+            "t_stat": 1.7733,
+            "p_normal_approx": 0.076176
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.203463,
+            "std_error": 0.115622,
+            "t_stat": 1.7597,
+            "p_normal_approx": 0.078455
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -1.77447,
+            "std_error": 7.217523,
+            "t_stat": -0.2459,
+            "p_normal_approx": 0.805794
+          },
+          {
+            "term": "home",
+            "coefficient": 1.945781,
+            "std_error": 0.673966,
+            "t_stat": 2.8871,
+            "p_normal_approx": 0.003889
+          },
+          {
+            "term": "starter_pass_epa_shrunk",
+            "coefficient": 26.834023,
+            "std_error": 5.836015,
+            "t_stat": 4.598,
+            "p_normal_approx": 4e-06
+          },
+          {
+            "term": "starter_rush_epa_shrunk",
+            "coefficient": -4.814367,
+            "std_error": 2.721585,
+            "t_stat": -1.769,
+            "p_normal_approx": 0.076901
+          },
+          {
+            "term": "starter_sack_rate_shrunk",
+            "coefficient": 32.561588,
+            "std_error": 21.825299,
+            "t_stat": 1.4919,
+            "p_normal_approx": 0.13572
+          },
+          {
+            "term": "starter_team_changed",
+            "coefficient": -0.959546,
+            "std_error": 1.525558,
+            "t_stat": -0.629,
+            "p_normal_approx": 0.529362
+          },
+          {
+            "term": "starter_pass_epa_x_changed",
+            "coefficient": 2.77478,
+            "std_error": 25.797062,
+            "t_stat": 0.1076,
+            "p_normal_approx": 0.914343
+          }
+        ]
+      }
+    },
+    {
+      "season": 2024,
+      "week": 10,
+      "week_start_utc": "2024-11-08T01:15:00Z",
+      "train_rows": 820,
+      "context_model": {
+        "n": 820,
+        "p": 5,
+        "r2": 0.067933,
+        "rmse_in_sample": 9.462574,
+        "sigma": 9.491556,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 20.999484,
+            "std_error": 0.468853,
+            "t_stat": 44.789,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.453205,
+            "std_error": 0.068303,
+            "t_stat": 6.6352,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.229173,
+            "std_error": 0.115218,
+            "t_stat": 1.989,
+            "p_normal_approx": 0.046697
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -4.581934,
+            "std_error": 7.130621,
+            "t_stat": -0.6426,
+            "p_normal_approx": 0.520502
+          },
+          {
+            "term": "home",
+            "coefficient": 2.22225,
+            "std_error": 0.663057,
+            "t_stat": 3.3515,
+            "p_normal_approx": 0.000804
+          }
+        ]
+      },
+      "full_model": {
+        "n": 820,
+        "p": 10,
+        "r2": 0.097116,
+        "rmse_in_sample": 9.313262,
+        "sigma": 9.370575,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 18.730548,
+            "std_error": 1.540438,
+            "t_stat": 12.1592,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.160295,
+            "std_error": 0.093592,
+            "t_stat": 1.7127,
+            "p_normal_approx": 0.086768
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.208241,
+            "std_error": 0.11394,
+            "t_stat": 1.8276,
+            "p_normal_approx": 0.067605
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -2.430986,
+            "std_error": 7.061924,
+            "t_stat": -0.3442,
+            "p_normal_approx": 0.730667
+          },
+          {
+            "term": "home",
+            "coefficient": 2.080601,
+            "std_error": 0.65558,
+            "t_stat": 3.1737,
+            "p_normal_approx": 0.001505
+          },
+          {
+            "term": "starter_pass_epa_shrunk",
+            "coefficient": 27.505644,
+            "std_error": 5.700389,
+            "t_stat": 4.8252,
+            "p_normal_approx": 1e-06
+          },
+          {
+            "term": "starter_rush_epa_shrunk",
+            "coefficient": -4.468479,
+            "std_error": 2.635239,
+            "t_stat": -1.6957,
+            "p_normal_approx": 0.08995
+          },
+          {
+            "term": "starter_sack_rate_shrunk",
+            "coefficient": 33.430971,
+            "std_error": 21.36233,
+            "t_stat": 1.5649,
+            "p_normal_approx": 0.117595
+          },
+          {
+            "term": "starter_team_changed",
+            "coefficient": -1.275275,
+            "std_error": 1.431661,
+            "t_stat": -0.8908,
+            "p_normal_approx": 0.373055
+          },
+          {
+            "term": "starter_pass_epa_x_changed",
+            "coefficient": -3.044057,
+            "std_error": 24.395574,
+            "t_stat": -0.1248,
+            "p_normal_approx": 0.900698
+          }
+        ]
+      }
+    },
+    {
+      "season": 2024,
+      "week": 11,
+      "week_start_utc": "2024-11-15T01:15:00Z",
+      "train_rows": 848,
+      "context_model": {
+        "n": 848,
+        "p": 5,
+        "r2": 0.067334,
+        "rmse_in_sample": 9.434684,
+        "sigma": 9.462622,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 21.017239,
+            "std_error": 0.459636,
+            "t_stat": 45.7259,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.457421,
+            "std_error": 0.067354,
+            "t_stat": 6.7913,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.248341,
+            "std_error": 0.114371,
+            "t_stat": 2.1714,
+            "p_normal_approx": 0.029904
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -6.535015,
+            "std_error": 7.050661,
+            "t_stat": -0.9269,
+            "p_normal_approx": 0.353996
+          },
+          {
+            "term": "home",
+            "coefficient": 2.068579,
+            "std_error": 0.650019,
+            "t_stat": 3.1823,
+            "p_normal_approx": 0.001461
+          }
+        ]
+      },
+      "full_model": {
+        "n": 848,
+        "p": 10,
+        "r2": 0.098438,
+        "rmse_in_sample": 9.276026,
+        "sigma": 9.331208,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 18.625298,
+            "std_error": 1.515495,
+            "t_stat": 12.2899,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.152261,
+            "std_error": 0.092298,
+            "t_stat": 1.6497,
+            "p_normal_approx": 0.099011
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.2267,
+            "std_error": 0.112932,
+            "t_stat": 2.0074,
+            "p_normal_approx": 0.044706
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -4.377066,
+            "std_error": 6.971298,
+            "t_stat": -0.6279,
+            "p_normal_approx": 0.530089
+          },
+          {
+            "term": "home",
+            "coefficient": 1.952865,
+            "std_error": 0.641613,
+            "t_stat": 3.0437,
+            "p_normal_approx": 0.002337
+          },
+          {
+            "term": "starter_pass_epa_shrunk",
+            "coefficient": 28.296185,
+            "std_error": 5.563448,
+            "t_stat": 5.0861,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "starter_rush_epa_shrunk",
+            "coefficient": -3.675896,
+            "std_error": 2.565707,
+            "t_stat": -1.4327,
+            "p_normal_approx": 0.151943
+          },
+          {
+            "term": "starter_sack_rate_shrunk",
+            "coefficient": 34.874593,
+            "std_error": 20.975237,
+            "t_stat": 1.6627,
+            "p_normal_approx": 0.096381
+          },
+          {
+            "term": "starter_team_changed",
+            "coefficient": -1.66711,
+            "std_error": 1.35558,
+            "t_stat": -1.2298,
+            "p_normal_approx": 0.218767
+          },
+          {
+            "term": "starter_pass_epa_x_changed",
+            "coefficient": 1.278298,
+            "std_error": 22.491372,
+            "t_stat": 0.0568,
+            "p_normal_approx": 0.954677
+          }
+        ]
+      }
+    },
+    {
+      "season": 2024,
+      "week": 12,
+      "week_start_utc": "2024-11-22T01:15:00Z",
+      "train_rows": 876,
+      "context_model": {
+        "n": 876,
+        "p": 5,
+        "r2": 0.06914,
+        "rmse_in_sample": 9.437128,
+        "sigma": 9.464176,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 20.98116,
+            "std_error": 0.452326,
+            "t_stat": 46.385,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.461314,
+            "std_error": 0.066793,
+            "t_stat": 6.9066,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.257147,
+            "std_error": 0.11382,
+            "t_stat": 2.2592,
+            "p_normal_approx": 0.023869
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -6.625288,
+            "std_error": 6.98888,
+            "t_stat": -0.948,
+            "p_normal_approx": 0.343142
+          },
+          {
+            "term": "home",
+            "coefficient": 2.215521,
+            "std_error": 0.639657,
+            "t_stat": 3.4636,
+            "p_normal_approx": 0.000533
+          }
+        ]
+      },
+      "full_model": {
+        "n": 876,
+        "p": 10,
+        "r2": 0.102966,
+        "rmse_in_sample": 9.264074,
+        "sigma": 9.317408,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 18.681578,
+            "std_error": 1.493178,
+            "t_stat": 12.5113,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.141233,
+            "std_error": 0.091314,
+            "t_stat": 1.5467,
+            "p_normal_approx": 0.121944
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.237189,
+            "std_error": 0.112185,
+            "t_stat": 2.1143,
+            "p_normal_approx": 0.034493
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -4.705447,
+            "std_error": 6.897449,
+            "t_stat": -0.6822,
+            "p_normal_approx": 0.495112
+          },
+          {
+            "term": "home",
+            "coefficient": 2.081445,
+            "std_error": 0.630522,
+            "t_stat": 3.3011,
+            "p_normal_approx": 0.000963
+          },
+          {
+            "term": "starter_pass_epa_shrunk",
+            "coefficient": 28.928093,
+            "std_error": 5.458044,
+            "t_stat": 5.3001,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "starter_rush_epa_shrunk",
+            "coefficient": -3.967587,
+            "std_error": 2.508797,
+            "t_stat": -1.5815,
+            "p_normal_approx": 0.113771
+          },
+          {
+            "term": "starter_sack_rate_shrunk",
+            "coefficient": 34.151784,
+            "std_error": 20.673099,
+            "t_stat": 1.652,
+            "p_normal_approx": 0.098536
+          },
+          {
+            "term": "starter_team_changed",
+            "coefficient": -2.246375,
+            "std_error": 1.277064,
+            "t_stat": -1.759,
+            "p_normal_approx": 0.078575
+          },
+          {
+            "term": "starter_pass_epa_x_changed",
+            "coefficient": 0.704384,
+            "std_error": 20.754796,
+            "t_stat": 0.0339,
+            "p_normal_approx": 0.972926
+          }
+        ]
+      }
+    },
+    {
+      "season": 2024,
+      "week": 13,
+      "week_start_utc": "2024-11-28T17:30:00Z",
+      "train_rows": 902,
+      "context_model": {
+        "n": 902,
+        "p": 5,
+        "r2": 0.068442,
+        "rmse_in_sample": 9.427873,
+        "sigma": 9.454113,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 21.080558,
+            "std_error": 0.445235,
+            "t_stat": 47.347,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.466346,
+            "std_error": 0.066121,
+            "t_stat": 7.053,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.262567,
+            "std_error": 0.113105,
+            "t_stat": 2.3215,
+            "p_normal_approx": 0.020263
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -7.176054,
+            "std_error": 6.930106,
+            "t_stat": -1.0355,
+            "p_normal_approx": 0.30044
+          },
+          {
+            "term": "home",
+            "coefficient": 2.120157,
+            "std_error": 0.62964,
+            "t_stat": 3.3673,
+            "p_normal_approx": 0.000759
+          }
+        ]
+      },
+      "full_model": {
+        "n": 902,
+        "p": 10,
+        "r2": 0.10112,
+        "rmse_in_sample": 9.261037,
+        "sigma": 9.312804,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 18.941825,
+            "std_error": 1.468115,
+            "t_stat": 12.9021,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.150967,
+            "std_error": 0.09042,
+            "t_stat": 1.6696,
+            "p_normal_approx": 0.094994
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.242767,
+            "std_error": 0.111552,
+            "t_stat": 2.1763,
+            "p_normal_approx": 0.029536
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -5.324427,
+            "std_error": 6.847111,
+            "t_stat": -0.7776,
+            "p_normal_approx": 0.436795
+          },
+          {
+            "term": "home",
+            "coefficient": 1.980023,
+            "std_error": 0.620963,
+            "t_stat": 3.1886,
+            "p_normal_approx": 0.001429
+          },
+          {
+            "term": "starter_pass_epa_shrunk",
+            "coefficient": 28.136142,
+            "std_error": 5.366295,
+            "t_stat": 5.2431,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "starter_rush_epa_shrunk",
+            "coefficient": -4.051086,
+            "std_error": 2.4682,
+            "t_stat": -1.6413,
+            "p_normal_approx": 0.100733
+          },
+          {
+            "term": "starter_sack_rate_shrunk",
+            "coefficient": 31.67927,
+            "std_error": 20.302527,
+            "t_stat": 1.5604,
+            "p_normal_approx": 0.118675
+          },
+          {
+            "term": "starter_team_changed",
+            "coefficient": -2.062316,
+            "std_error": 1.23693,
+            "t_stat": -1.6673,
+            "p_normal_approx": 0.095457
+          },
+          {
+            "term": "starter_pass_epa_x_changed",
+            "coefficient": 2.178043,
+            "std_error": 20.557522,
+            "t_stat": 0.1059,
+            "p_normal_approx": 0.915623
+          }
+        ]
+      }
+    },
+    {
+      "season": 2024,
+      "week": 14,
+      "week_start_utc": "2024-12-06T01:15:00Z",
+      "train_rows": 934,
+      "context_model": {
+        "n": 934,
+        "p": 5,
+        "r2": 0.067321,
+        "rmse_in_sample": 9.393399,
+        "sigma": 9.418643,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 21.143528,
+            "std_error": 0.435903,
+            "t_stat": 48.5052,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.458051,
+            "std_error": 0.065217,
+            "t_stat": 7.0235,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.280646,
+            "std_error": 0.112042,
+            "t_stat": 2.5048,
+            "p_normal_approx": 0.012251
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -8.374461,
+            "std_error": 6.837323,
+            "t_stat": -1.2248,
+            "p_normal_approx": 0.220645
+          },
+          {
+            "term": "home",
+            "coefficient": 2.136588,
+            "std_error": 0.616421,
+            "t_stat": 3.4661,
+            "p_normal_approx": 0.000528
+          }
+        ]
+      },
+      "full_model": {
+        "n": 934,
+        "p": 10,
+        "r2": 0.095685,
+        "rmse_in_sample": 9.249464,
+        "sigma": 9.29938,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 19.152726,
+            "std_error": 1.451741,
+            "t_stat": 13.1929,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.154024,
+            "std_error": 0.089455,
+            "t_stat": 1.7218,
+            "p_normal_approx": 0.085105
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.261041,
+            "std_error": 0.110768,
+            "t_stat": 2.3566,
+            "p_normal_approx": 0.018441
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -6.502648,
+            "std_error": 6.772107,
+            "t_stat": -0.9602,
+            "p_normal_approx": 0.336949
+          },
+          {
+            "term": "home",
+            "coefficient": 2.022648,
+            "std_error": 0.60952,
+            "t_stat": 3.3184,
+            "p_normal_approx": 0.000905
+          },
+          {
+            "term": "starter_pass_epa_shrunk",
+            "coefficient": 26.907434,
+            "std_error": 5.272493,
+            "t_stat": 5.1034,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "starter_rush_epa_shrunk",
+            "coefficient": -2.679058,
+            "std_error": 2.407469,
+            "t_stat": -1.1128,
+            "p_normal_approx": 0.26579
+          },
+          {
+            "term": "starter_sack_rate_shrunk",
+            "coefficient": 28.341038,
+            "std_error": 20.037815,
+            "t_stat": 1.4144,
+            "p_normal_approx": 0.157251
+          },
+          {
+            "term": "starter_team_changed",
+            "coefficient": -1.542058,
+            "std_error": 1.196346,
+            "t_stat": -1.289,
+            "p_normal_approx": 0.197407
+          },
+          {
+            "term": "starter_pass_epa_x_changed",
+            "coefficient": -0.962727,
+            "std_error": 20.122976,
+            "t_stat": -0.0478,
+            "p_normal_approx": 0.961842
+          }
+        ]
+      }
+    },
+    {
+      "season": 2024,
+      "week": 15,
+      "week_start_utc": "2024-12-13T01:15:00Z",
+      "train_rows": 960,
+      "context_model": {
+        "n": 960,
+        "p": 5,
+        "r2": 0.070865,
+        "rmse_in_sample": 9.399083,
+        "sigma": 9.423656,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 21.156382,
+            "std_error": 0.430212,
+            "t_stat": 49.1766,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.4755,
+            "std_error": 0.064778,
+            "t_stat": 7.3405,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.279123,
+            "std_error": 0.111434,
+            "t_stat": 2.5048,
+            "p_normal_approx": 0.012251
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -8.747231,
+            "std_error": 6.780797,
+            "t_stat": -1.29,
+            "p_normal_approx": 0.197051
+          },
+          {
+            "term": "home",
+            "coefficient": 2.192413,
+            "std_error": 0.608359,
+            "t_stat": 3.6038,
+            "p_normal_approx": 0.000314
+          }
+        ]
+      },
+      "full_model": {
+        "n": 960,
+        "p": 10,
+        "r2": 0.102338,
+        "rmse_in_sample": 9.238521,
+        "sigma": 9.287017,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 19.209778,
+            "std_error": 1.430839,
+            "t_stat": 13.4255,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.157495,
+            "std_error": 0.088698,
+            "t_stat": 1.7756,
+            "p_normal_approx": 0.075796
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.260956,
+            "std_error": 0.109976,
+            "t_stat": 2.3728,
+            "p_normal_approx": 0.017652
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -6.77934,
+            "std_error": 6.707048,
+            "t_stat": -1.0108,
+            "p_normal_approx": 0.312122
+          },
+          {
+            "term": "home",
+            "coefficient": 2.057202,
+            "std_error": 0.600375,
+            "t_stat": 3.4265,
+            "p_normal_approx": 0.000611
+          },
+          {
+            "term": "starter_pass_epa_shrunk",
+            "coefficient": 27.777238,
+            "std_error": 5.200177,
+            "t_stat": 5.3416,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "starter_rush_epa_shrunk",
+            "coefficient": -2.309767,
+            "std_error": 2.355766,
+            "t_stat": -0.9805,
+            "p_normal_approx": 0.326852
+          },
+          {
+            "term": "starter_sack_rate_shrunk",
+            "coefficient": 27.441343,
+            "std_error": 19.779522,
+            "t_stat": 1.3874,
+            "p_normal_approx": 0.165332
+          },
+          {
+            "term": "starter_team_changed",
+            "coefficient": -1.558472,
+            "std_error": 1.144109,
+            "t_stat": -1.3622,
+            "p_normal_approx": 0.173144
+          },
+          {
+            "term": "starter_pass_epa_x_changed",
+            "coefficient": 7.409081,
+            "std_error": 18.889596,
+            "t_stat": 0.3922,
+            "p_normal_approx": 0.694888
+          }
+        ]
+      }
+    },
+    {
+      "season": 2024,
+      "week": 16,
+      "week_start_utc": "2024-12-20T01:15:00Z",
+      "train_rows": 992,
+      "context_model": {
+        "n": 992,
+        "p": 5,
+        "r2": 0.071507,
+        "rmse_in_sample": 9.429679,
+        "sigma": 9.453534,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 21.242658,
+            "std_error": 0.424538,
+            "t_stat": 50.0371,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.493582,
+            "std_error": 0.064363,
+            "t_stat": 7.6688,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.279276,
+            "std_error": 0.111123,
+            "t_stat": 2.5132,
+            "p_normal_approx": 0.011963
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -8.32758,
+            "std_error": 6.740819,
+            "t_stat": -1.2354,
+            "p_normal_approx": 0.216683
+          },
+          {
+            "term": "home",
+            "coefficient": 2.033607,
+            "std_error": 0.600349,
+            "t_stat": 3.3874,
+            "p_normal_approx": 0.000706
+          }
+        ]
+      },
+      "full_model": {
+        "n": 992,
+        "p": 10,
+        "r2": 0.102116,
+        "rmse_in_sample": 9.272943,
+        "sigma": 9.320038,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 19.714014,
+            "std_error": 1.407151,
+            "t_stat": 14.0099,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.173579,
+            "std_error": 0.088301,
+            "t_stat": 1.9658,
+            "p_normal_approx": 0.049327
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.265842,
+            "std_error": 0.109689,
+            "t_stat": 2.4236,
+            "p_normal_approx": 0.015368
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -6.672539,
+            "std_error": 6.668667,
+            "t_stat": -1.0006,
+            "p_normal_approx": 0.31703
+          },
+          {
+            "term": "home",
+            "coefficient": 1.927141,
+            "std_error": 0.592347,
+            "t_stat": 3.2534,
+            "p_normal_approx": 0.00114
+          },
+          {
+            "term": "starter_pass_epa_shrunk",
+            "coefficient": 26.800902,
+            "std_error": 5.131873,
+            "t_stat": 5.2224,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "starter_rush_epa_shrunk",
+            "coefficient": -2.111581,
+            "std_error": 2.311339,
+            "t_stat": -0.9136,
+            "p_normal_approx": 0.36094
+          },
+          {
+            "term": "starter_sack_rate_shrunk",
+            "coefficient": 21.369793,
+            "std_error": 19.43842,
+            "t_stat": 1.0994,
+            "p_normal_approx": 0.271612
+          },
+          {
+            "term": "starter_team_changed",
+            "coefficient": -1.819933,
+            "std_error": 1.105187,
+            "t_stat": -1.6467,
+            "p_normal_approx": 0.099616
+          },
+          {
+            "term": "starter_pass_epa_x_changed",
+            "coefficient": 8.771417,
+            "std_error": 18.111552,
+            "t_stat": 0.4843,
+            "p_normal_approx": 0.628173
+          }
+        ]
+      }
+    },
+    {
+      "season": 2024,
+      "week": 17,
+      "week_start_utc": "2024-12-25T18:00:00Z",
+      "train_rows": 1024,
+      "context_model": {
+        "n": 1024,
+        "p": 5,
+        "r2": 0.073885,
+        "rmse_in_sample": 9.416501,
+        "sigma": 9.439575,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 21.217649,
+            "std_error": 0.417227,
+            "t_stat": 50.854,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.498981,
+            "std_error": 0.063653,
+            "t_stat": 7.8391,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.280555,
+            "std_error": 0.110342,
+            "t_stat": 2.5426,
+            "p_normal_approx": 0.011003
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -7.971999,
+            "std_error": 6.67273,
+            "t_stat": -1.1947,
+            "p_normal_approx": 0.232199
+          },
+          {
+            "term": "home",
+            "coefficient": 2.199161,
+            "std_error": 0.59,
+            "t_stat": 3.7274,
+            "p_normal_approx": 0.000193
+          }
+        ]
+      },
+      "full_model": {
+        "n": 1024,
+        "p": 10,
+        "r2": 0.107511,
+        "rmse_in_sample": 9.243969,
+        "sigma": 9.289439,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 19.714439,
+            "std_error": 1.380201,
+            "t_stat": 14.2837,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.166611,
+            "std_error": 0.087011,
+            "t_stat": 1.9148,
+            "p_normal_approx": 0.055516
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.265182,
+            "std_error": 0.108715,
+            "t_stat": 2.4392,
+            "p_normal_approx": 0.014718
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -5.936218,
+            "std_error": 6.590563,
+            "t_stat": -0.9007,
+            "p_normal_approx": 0.36774
+          },
+          {
+            "term": "home",
+            "coefficient": 2.058258,
+            "std_error": 0.581432,
+            "t_stat": 3.54,
+            "p_normal_approx": 0.0004
+          },
+          {
+            "term": "starter_pass_epa_shrunk",
+            "coefficient": 27.417391,
+            "std_error": 4.996528,
+            "t_stat": 5.4873,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "starter_rush_epa_shrunk",
+            "coefficient": -1.993759,
+            "std_error": 2.257393,
+            "t_stat": -0.8832,
+            "p_normal_approx": 0.377121
+          },
+          {
+            "term": "starter_sack_rate_shrunk",
+            "coefficient": 21.051765,
+            "std_error": 19.0733,
+            "t_stat": 1.1037,
+            "p_normal_approx": 0.26971
+          },
+          {
+            "term": "starter_team_changed",
+            "coefficient": -1.870217,
+            "std_error": 1.069118,
+            "t_stat": -1.7493,
+            "p_normal_approx": 0.080238
+          },
+          {
+            "term": "starter_pass_epa_x_changed",
+            "coefficient": 13.153568,
+            "std_error": 17.219702,
+            "t_stat": 0.7639,
+            "p_normal_approx": 0.444946
+          }
+        ]
+      }
+    },
+    {
+      "season": 2024,
+      "week": 18,
+      "week_start_utc": "2025-01-04T21:30:00Z",
+      "train_rows": 1056,
+      "context_model": {
+        "n": 1056,
+        "p": 5,
+        "r2": 0.075767,
+        "rmse_in_sample": 9.528323,
+        "sigma": 9.550961,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 21.245838,
+            "std_error": 0.415703,
+            "t_stat": 51.1083,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.51616,
+            "std_error": 0.063812,
+            "t_stat": 8.0888,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.31117,
+            "std_error": 0.111031,
+            "t_stat": 2.8026,
+            "p_normal_approx": 0.00507
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -9.508357,
+            "std_error": 6.699993,
+            "t_stat": -1.4192,
+            "p_normal_approx": 0.155853
+          },
+          {
+            "term": "home",
+            "coefficient": 2.148236,
+            "std_error": 0.587856,
+            "t_stat": 3.6544,
+            "p_normal_approx": 0.000258
+          }
+        ]
+      },
+      "full_model": {
+        "n": 1056,
+        "p": 10,
+        "r2": 0.108552,
+        "rmse_in_sample": 9.357795,
+        "sigma": 9.40242,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 19.835247,
+            "std_error": 1.375937,
+            "t_stat": 14.4158,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.163549,
+            "std_error": 0.086867,
+            "t_stat": 1.8827,
+            "p_normal_approx": 0.059735
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.295018,
+            "std_error": 0.109486,
+            "t_stat": 2.6946,
+            "p_normal_approx": 0.007048
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -7.297823,
+            "std_error": 6.621753,
+            "t_stat": -1.1021,
+            "p_normal_approx": 0.270419
+          },
+          {
+            "term": "home",
+            "coefficient": 2.052008,
+            "std_error": 0.579124,
+            "t_stat": 3.5433,
+            "p_normal_approx": 0.000395
+          },
+          {
+            "term": "starter_pass_epa_shrunk",
+            "coefficient": 28.928671,
+            "std_error": 4.94632,
+            "t_stat": 5.8485,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "starter_rush_epa_shrunk",
+            "coefficient": -1.905574,
+            "std_error": 2.250549,
+            "t_stat": -0.8467,
+            "p_normal_approx": 0.397154
+          },
+          {
+            "term": "starter_sack_rate_shrunk",
+            "coefficient": 18.419022,
+            "std_error": 19.05453,
+            "t_stat": 0.9666,
+            "p_normal_approx": 0.33372
+          },
+          {
+            "term": "starter_team_changed",
+            "coefficient": -1.179062,
+            "std_error": 1.034157,
+            "t_stat": -1.1401,
+            "p_normal_approx": 0.254237
+          },
+          {
+            "term": "starter_pass_epa_x_changed",
+            "coefficient": -6.858592,
+            "std_error": 16.307325,
+            "t_stat": -0.4206,
+            "p_normal_approx": 0.674059
+          }
+        ]
+      }
+    },
+    {
+      "season": 2025,
+      "week": 1,
+      "week_start_utc": "2025-09-05T00:20:00Z",
+      "train_rows": 1088,
+      "context_model": {
+        "n": 1088,
+        "p": 5,
+        "r2": 0.073678,
+        "rmse_in_sample": 9.543731,
+        "sigma": 9.565736,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 21.233609,
+            "std_error": 0.410182,
+            "t_stat": 51.7663,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.503071,
+            "std_error": 0.063289,
+            "t_stat": 7.9488,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.311615,
+            "std_error": 0.110623,
+            "t_stat": 2.8169,
+            "p_normal_approx": 0.004849
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -9.825969,
+            "std_error": 6.664049,
+            "t_stat": -1.4745,
+            "p_normal_approx": 0.140354
+          },
+          {
+            "term": "home",
+            "coefficient": 2.265147,
+            "std_error": 0.580053,
+            "t_stat": 3.9051,
+            "p_normal_approx": 9.4e-05
+          }
+        ]
+      },
+      "full_model": {
+        "n": 1088,
+        "p": 10,
+        "r2": 0.106873,
+        "rmse_in_sample": 9.37117,
+        "sigma": 9.414535,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 20.146374,
+            "std_error": 1.366445,
+            "t_stat": 14.7436,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.144723,
+            "std_error": 0.085702,
+            "t_stat": 1.6887,
+            "p_normal_approx": 0.091283
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.292118,
+            "std_error": 0.109057,
+            "t_stat": 2.6786,
+            "p_normal_approx": 0.007393
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -7.259797,
+            "std_error": 6.586434,
+            "t_stat": -1.1022,
+            "p_normal_approx": 0.27036
+          },
+          {
+            "term": "home",
+            "coefficient": 2.109313,
+            "std_error": 0.571791,
+            "t_stat": 3.689,
+            "p_normal_approx": 0.000225
+          },
+          {
+            "term": "starter_pass_epa_shrunk",
+            "coefficient": 28.768904,
+            "std_error": 4.886914,
+            "t_stat": 5.8869,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "starter_rush_epa_shrunk",
+            "coefficient": -1.313729,
+            "std_error": 2.23588,
+            "t_stat": -0.5876,
+            "p_normal_approx": 0.556823
+          },
+          {
+            "term": "starter_sack_rate_shrunk",
+            "coefficient": 14.84605,
+            "std_error": 18.89335,
+            "t_stat": 0.7858,
+            "p_normal_approx": 0.431995
+          },
+          {
+            "term": "starter_team_changed",
+            "coefficient": -1.683439,
+            "std_error": 0.976746,
+            "t_stat": -1.7235,
+            "p_normal_approx": 0.084795
+          },
+          {
+            "term": "starter_pass_epa_x_changed",
+            "coefficient": -13.16344,
+            "std_error": 14.888217,
+            "t_stat": -0.8842,
+            "p_normal_approx": 0.376614
+          }
+        ]
+      }
+    },
+    {
+      "season": 2025,
+      "week": 2,
+      "week_start_utc": "2025-09-12T00:15:00Z",
+      "train_rows": 1120,
+      "context_model": {
+        "n": 1120,
+        "p": 5,
+        "r2": 0.07502,
+        "rmse_in_sample": 9.510579,
+        "sigma": 9.531879,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 21.149786,
+            "std_error": 0.40284,
+            "t_stat": 52.5017,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.509532,
+            "std_error": 0.062517,
+            "t_stat": 8.1503,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.304036,
+            "std_error": 0.109665,
+            "t_stat": 2.7724,
+            "p_normal_approx": 0.005565
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -10.499271,
+            "std_error": 6.597244,
+            "t_stat": -1.5915,
+            "p_normal_approx": 0.111505
+          },
+          {
+            "term": "home",
+            "coefficient": 2.333062,
+            "std_error": 0.569681,
+            "t_stat": 4.0954,
+            "p_normal_approx": 4.2e-05
+          }
+        ]
+      },
+      "full_model": {
+        "n": 1120,
+        "p": 10,
+        "r2": 0.104783,
+        "rmse_in_sample": 9.356317,
+        "sigma": 9.398368,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 20.100658,
+            "std_error": 1.350882,
+            "t_stat": 14.8797,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.165296,
+            "std_error": 0.084892,
+            "t_stat": 1.9471,
+            "p_normal_approx": 0.051519
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.283923,
+            "std_error": 0.108306,
+            "t_stat": 2.6215,
+            "p_normal_approx": 0.008754
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -7.86949,
+            "std_error": 6.53333,
+            "t_stat": -1.2045,
+            "p_normal_approx": 0.228391
+          },
+          {
+            "term": "home",
+            "coefficient": 2.217271,
+            "std_error": 0.562349,
+            "t_stat": 3.9429,
+            "p_normal_approx": 8.1e-05
+          },
+          {
+            "term": "starter_pass_epa_shrunk",
+            "coefficient": 27.527945,
+            "std_error": 4.813065,
+            "t_stat": 5.7194,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "starter_rush_epa_shrunk",
+            "coefficient": -0.813482,
+            "std_error": 2.194572,
+            "t_stat": -0.3707,
+            "p_normal_approx": 0.710876
+          },
+          {
+            "term": "starter_sack_rate_shrunk",
+            "coefficient": 13.309698,
+            "std_error": 18.677356,
+            "t_stat": 0.7126,
+            "p_normal_approx": 0.476086
+          },
+          {
+            "term": "starter_team_changed",
+            "coefficient": -1.389892,
+            "std_error": 0.951814,
+            "t_stat": -1.4603,
+            "p_normal_approx": 0.14422
+          },
+          {
+            "term": "starter_pass_epa_x_changed",
+            "coefficient": -16.870427,
+            "std_error": 14.521525,
+            "t_stat": -1.1618,
+            "p_normal_approx": 0.245336
+          }
+        ]
+      }
+    },
+    {
+      "season": 2025,
+      "week": 3,
+      "week_start_utc": "2025-09-19T00:15:00Z",
+      "train_rows": 1152,
+      "context_model": {
+        "n": 1152,
+        "p": 5,
+        "r2": 0.076408,
+        "rmse_in_sample": 9.502773,
+        "sigma": 9.523463,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 21.276821,
+            "std_error": 0.396871,
+            "t_stat": 53.6114,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.518112,
+            "std_error": 0.061919,
+            "t_stat": 8.3676,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.331091,
+            "std_error": 0.109,
+            "t_stat": 3.0375,
+            "p_normal_approx": 0.002385
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -11.818552,
+            "std_error": 6.549834,
+            "t_stat": -1.8044,
+            "p_normal_approx": 0.071168
+          },
+          {
+            "term": "home",
+            "coefficient": 2.225935,
+            "std_error": 0.561213,
+            "t_stat": 3.9663,
+            "p_normal_approx": 7.3e-05
+          }
+        ]
+      },
+      "full_model": {
+        "n": 1152,
+        "p": 10,
+        "r2": 0.107146,
+        "rmse_in_sample": 9.343302,
+        "sigma": 9.38412,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 20.205193,
+            "std_error": 1.33374,
+            "t_stat": 15.1493,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.164674,
+            "std_error": 0.084082,
+            "t_stat": 1.9585,
+            "p_normal_approx": 0.050173
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.309655,
+            "std_error": 0.107584,
+            "t_stat": 2.8783,
+            "p_normal_approx": 0.003999
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -9.160597,
+            "std_error": 6.483361,
+            "t_stat": -1.4129,
+            "p_normal_approx": 0.157674
+          },
+          {
+            "term": "home",
+            "coefficient": 2.118731,
+            "std_error": 0.553557,
+            "t_stat": 3.8275,
+            "p_normal_approx": 0.000129
+          },
+          {
+            "term": "starter_pass_epa_shrunk",
+            "coefficient": 28.123042,
+            "std_error": 4.745095,
+            "t_stat": 5.9268,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "starter_rush_epa_shrunk",
+            "coefficient": -0.901067,
+            "std_error": 2.156425,
+            "t_stat": -0.4179,
+            "p_normal_approx": 0.676055
+          },
+          {
+            "term": "starter_sack_rate_shrunk",
+            "coefficient": 13.187918,
+            "std_error": 18.453327,
+            "t_stat": 0.7147,
+            "p_normal_approx": 0.474817
+          },
+          {
+            "term": "starter_team_changed",
+            "coefficient": -1.314123,
+            "std_error": 0.924865,
+            "t_stat": -1.4209,
+            "p_normal_approx": 0.155351
+          },
+          {
+            "term": "starter_pass_epa_x_changed",
+            "coefficient": -20.263758,
+            "std_error": 14.209009,
+            "t_stat": -1.4261,
+            "p_normal_approx": 0.153834
+          }
+        ]
+      }
+    },
+    {
+      "season": 2025,
+      "week": 4,
+      "week_start_utc": "2025-09-26T00:15:00Z",
+      "train_rows": 1184,
+      "context_model": {
+        "n": 1184,
+        "p": 5,
+        "r2": 0.07821,
+        "rmse_in_sample": 9.53388,
+        "sigma": 9.554075,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 21.223431,
+            "std_error": 0.392716,
+            "t_stat": 54.0427,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.524579,
+            "std_error": 0.061589,
+            "t_stat": 8.5174,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.331799,
+            "std_error": 0.1088,
+            "t_stat": 3.0496,
+            "p_normal_approx": 0.002291
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -12.047405,
+            "std_error": 6.532355,
+            "t_stat": -1.8443,
+            "p_normal_approx": 0.065144
+          },
+          {
+            "term": "home",
+            "coefficient": 2.375237,
+            "std_error": 0.555348,
+            "t_stat": 4.277,
+            "p_normal_approx": 1.9e-05
+          }
+        ]
+      },
+      "full_model": {
+        "n": 1184,
+        "p": 10,
+        "r2": 0.106256,
+        "rmse_in_sample": 9.387725,
+        "sigma": 9.427622,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 19.656739,
+            "std_error": 1.324497,
+            "t_stat": 14.8409,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.190072,
+            "std_error": 0.083772,
+            "t_stat": 2.2689,
+            "p_normal_approx": 0.023273
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.310569,
+            "std_error": 0.107523,
+            "t_stat": 2.8884,
+            "p_normal_approx": 0.003872
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -9.27596,
+            "std_error": 6.47301,
+            "t_stat": -1.433,
+            "p_normal_approx": 0.151852
+          },
+          {
+            "term": "home",
+            "coefficient": 2.290311,
+            "std_error": 0.548427,
+            "t_stat": 4.1761,
+            "p_normal_approx": 3e-05
+          },
+          {
+            "term": "starter_pass_epa_shrunk",
+            "coefficient": 27.669123,
+            "std_error": 4.711186,
+            "t_stat": 5.8731,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "starter_rush_epa_shrunk",
+            "coefficient": -1.074414,
+            "std_error": 2.133493,
+            "t_stat": -0.5036,
+            "p_normal_approx": 0.614547
+          },
+          {
+            "term": "starter_sack_rate_shrunk",
+            "coefficient": 19.428457,
+            "std_error": 18.33979,
+            "t_stat": 1.0594,
+            "p_normal_approx": 0.289435
+          },
+          {
+            "term": "starter_team_changed",
+            "coefficient": -0.822617,
+            "std_error": 0.904773,
+            "t_stat": -0.9092,
+            "p_normal_approx": 0.363246
+          },
+          {
+            "term": "starter_pass_epa_x_changed",
+            "coefficient": -18.635353,
+            "std_error": 14.069832,
+            "t_stat": -1.3245,
+            "p_normal_approx": 0.18534
+          }
+        ]
+      }
+    },
+    {
+      "season": 2025,
+      "week": 5,
+      "week_start_utc": "2025-10-03T00:15:00Z",
+      "train_rows": 1216,
+      "context_model": {
+        "n": 1216,
+        "p": 5,
+        "r2": 0.081006,
+        "rmse_in_sample": 9.511194,
+        "sigma": 9.530809,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 21.195064,
+            "std_error": 0.38659,
+            "t_stat": 54.8257,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.526478,
+            "std_error": 0.060935,
+            "t_stat": 8.64,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.348442,
+            "std_error": 0.10805,
+            "t_stat": 3.2248,
+            "p_normal_approx": 0.00126
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -12.611871,
+            "std_error": 6.482955,
+            "t_stat": -1.9454,
+            "p_normal_approx": 0.051728
+          },
+          {
+            "term": "home",
+            "coefficient": 2.533795,
+            "std_error": 0.546694,
+            "t_stat": 4.6348,
+            "p_normal_approx": 4e-06
+          }
+        ]
+      },
+      "full_model": {
+        "n": 1216,
+        "p": 10,
+        "r2": 0.110527,
+        "rmse_in_sample": 9.357181,
+        "sigma": 9.395896,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 19.822568,
+            "std_error": 1.307886,
+            "t_stat": 15.1562,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.178783,
+            "std_error": 0.082879,
+            "t_stat": 2.1571,
+            "p_normal_approx": 0.030994
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.323685,
+            "std_error": 0.1067,
+            "t_stat": 3.0336,
+            "p_normal_approx": 0.002417
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -9.601023,
+            "std_error": 6.418978,
+            "t_stat": -1.4957,
+            "p_normal_approx": 0.134725
+          },
+          {
+            "term": "home",
+            "coefficient": 2.415644,
+            "std_error": 0.539588,
+            "t_stat": 4.4768,
+            "p_normal_approx": 8e-06
+          },
+          {
+            "term": "starter_pass_epa_shrunk",
+            "coefficient": 28.209568,
+            "std_error": 4.639018,
+            "t_stat": 6.0809,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "starter_rush_epa_shrunk",
+            "coefficient": -0.721571,
+            "std_error": 2.09472,
+            "t_stat": -0.3445,
+            "p_normal_approx": 0.730492
+          },
+          {
+            "term": "starter_sack_rate_shrunk",
+            "coefficient": 16.250119,
+            "std_error": 18.076384,
+            "t_stat": 0.899,
+            "p_normal_approx": 0.368669
+          },
+          {
+            "term": "starter_team_changed",
+            "coefficient": -0.767009,
+            "std_error": 0.882877,
+            "t_stat": -0.8688,
+            "p_normal_approx": 0.384978
+          },
+          {
+            "term": "starter_pass_epa_x_changed",
+            "coefficient": -18.749888,
+            "std_error": 13.786925,
+            "t_stat": -1.36,
+            "p_normal_approx": 0.173838
+          }
+        ]
+      }
+    },
+    {
+      "season": 2025,
+      "week": 6,
+      "week_start_utc": "2025-10-10T00:15:00Z",
+      "train_rows": 1244,
+      "context_model": {
+        "n": 1244,
+        "p": 5,
+        "r2": 0.078682,
+        "rmse_in_sample": 9.512998,
+        "sigma": 9.532173,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 21.305872,
+            "std_error": 0.382254,
+            "t_stat": 55.7375,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.525229,
+            "std_error": 0.060456,
+            "t_stat": 8.6878,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.345908,
+            "std_error": 0.107633,
+            "t_stat": 3.2138,
+            "p_normal_approx": 0.00131
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -12.923364,
+            "std_error": 6.451528,
+            "t_stat": -2.0031,
+            "p_normal_approx": 0.045161
+          },
+          {
+            "term": "home",
+            "coefficient": 2.406854,
+            "std_error": 0.540559,
+            "t_stat": 4.4525,
+            "p_normal_approx": 8e-06
+          }
+        ]
+      },
+      "full_model": {
+        "n": 1244,
+        "p": 10,
+        "r2": 0.107711,
+        "rmse_in_sample": 9.36193,
+        "sigma": 9.399787,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 19.769867,
+            "std_error": 1.296929,
+            "t_stat": 15.2436,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.184231,
+            "std_error": 0.082075,
+            "t_stat": 2.2447,
+            "p_normal_approx": 0.02479
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.319885,
+            "std_error": 0.106311,
+            "t_stat": 3.0089,
+            "p_normal_approx": 0.002622
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -9.890525,
+            "std_error": 6.389037,
+            "t_stat": -1.548,
+            "p_normal_approx": 0.121611
+          },
+          {
+            "term": "home",
+            "coefficient": 2.318987,
+            "std_error": 0.533453,
+            "t_stat": 4.3471,
+            "p_normal_approx": 1.4e-05
+          },
+          {
+            "term": "starter_pass_epa_shrunk",
+            "coefficient": 28.033767,
+            "std_error": 4.581402,
+            "t_stat": 6.119,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "starter_rush_epa_shrunk",
+            "coefficient": -0.466361,
+            "std_error": 2.063915,
+            "t_stat": -0.226,
+            "p_normal_approx": 0.821233
+          },
+          {
+            "term": "starter_sack_rate_shrunk",
+            "coefficient": 18.263739,
+            "std_error": 17.904671,
+            "t_stat": 1.0201,
+            "p_normal_approx": 0.307703
+          },
+          {
+            "term": "starter_team_changed",
+            "coefficient": -0.766145,
+            "std_error": 0.861906,
+            "t_stat": -0.8889,
+            "p_normal_approx": 0.374059
+          },
+          {
+            "term": "starter_pass_epa_x_changed",
+            "coefficient": -19.237284,
+            "std_error": 13.5446,
+            "t_stat": -1.4203,
+            "p_normal_approx": 0.155523
+          }
+        ]
+      }
+    },
+    {
+      "season": 2025,
+      "week": 7,
+      "week_start_utc": "2025-10-17T00:15:00Z",
+      "train_rows": 1274,
+      "context_model": {
+        "n": 1274,
+        "p": 5,
+        "r2": 0.076589,
+        "rmse_in_sample": 9.479409,
+        "sigma": 9.498065,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 21.246098,
+            "std_error": 0.376362,
+            "t_stat": 56.4512,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.511639,
+            "std_error": 0.059753,
+            "t_stat": 8.5626,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.351548,
+            "std_error": 0.106826,
+            "t_stat": 3.2908,
+            "p_normal_approx": 0.000999
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -13.055247,
+            "std_error": 6.397066,
+            "t_stat": -2.0408,
+            "p_normal_approx": 0.041269
+          },
+          {
+            "term": "home",
+            "coefficient": 2.456469,
+            "std_error": 0.532241,
+            "t_stat": 4.6153,
+            "p_normal_approx": 4e-06
+          }
+        ]
+      },
+      "full_model": {
+        "n": 1274,
+        "p": 10,
+        "r2": 0.106419,
+        "rmse_in_sample": 9.325038,
+        "sigma": 9.361852,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 19.481263,
+            "std_error": 1.279001,
+            "t_stat": 15.2316,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.172455,
+            "std_error": 0.081031,
+            "t_stat": 2.1283,
+            "p_normal_approx": 0.033315
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.323913,
+            "std_error": 0.105461,
+            "t_stat": 3.0714,
+            "p_normal_approx": 0.002131
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -9.845309,
+            "std_error": 6.333265,
+            "t_stat": -1.5545,
+            "p_normal_approx": 0.120056
+          },
+          {
+            "term": "home",
+            "coefficient": 2.378241,
+            "std_error": 0.524924,
+            "t_stat": 4.5306,
+            "p_normal_approx": 6e-06
+          },
+          {
+            "term": "starter_pass_epa_shrunk",
+            "coefficient": 28.275129,
+            "std_error": 4.509939,
+            "t_stat": 6.2695,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "starter_rush_epa_shrunk",
+            "coefficient": -0.240703,
+            "std_error": 2.02485,
+            "t_stat": -0.1189,
+            "p_normal_approx": 0.905375
+          },
+          {
+            "term": "starter_sack_rate_shrunk",
+            "coefficient": 21.546649,
+            "std_error": 17.653269,
+            "t_stat": 1.2205,
+            "p_normal_approx": 0.222257
+          },
+          {
+            "term": "starter_team_changed",
+            "coefficient": -0.910624,
+            "std_error": 0.833208,
+            "t_stat": -1.0929,
+            "p_normal_approx": 0.274432
+          },
+          {
+            "term": "starter_pass_epa_x_changed",
+            "coefficient": -18.05302,
+            "std_error": 13.257295,
+            "t_stat": -1.3617,
+            "p_normal_approx": 0.173279
+          }
+        ]
+      }
+    },
+    {
+      "season": 2025,
+      "week": 8,
+      "week_start_utc": "2025-10-24T00:15:00Z",
+      "train_rows": 1304,
+      "context_model": {
+        "n": 1304,
+        "p": 5,
+        "r2": 0.076164,
+        "rmse_in_sample": 9.501315,
+        "sigma": 9.519583,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 21.247964,
+            "std_error": 0.372853,
+            "t_stat": 56.9875,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.514976,
+            "std_error": 0.059534,
+            "t_stat": 8.6501,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.346478,
+            "std_error": 0.106698,
+            "t_stat": 3.2473,
+            "p_normal_approx": 0.001165
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -12.363511,
+            "std_error": 6.386385,
+            "t_stat": -1.9359,
+            "p_normal_approx": 0.052878
+          },
+          {
+            "term": "home",
+            "coefficient": 2.470581,
+            "std_error": 0.527266,
+            "t_stat": 4.6856,
+            "p_normal_approx": 3e-06
+          }
+        ]
+      },
+      "full_model": {
+        "n": 1304,
+        "p": 10,
+        "r2": 0.105199,
+        "rmse_in_sample": 9.350815,
+        "sigma": 9.386877,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 19.579267,
+            "std_error": 1.27019,
+            "t_stat": 15.4144,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.177733,
+            "std_error": 0.080711,
+            "t_stat": 2.2021,
+            "p_normal_approx": 0.027659
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.316494,
+            "std_error": 0.105387,
+            "t_stat": 3.0032,
+            "p_normal_approx": 0.002672
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -9.116814,
+            "std_error": 6.324283,
+            "t_stat": -1.4416,
+            "p_normal_approx": 0.149427
+          },
+          {
+            "term": "home",
+            "coefficient": 2.410193,
+            "std_error": 0.520127,
+            "t_stat": 4.6339,
+            "p_normal_approx": 4e-06
+          },
+          {
+            "term": "starter_pass_epa_shrunk",
+            "coefficient": 27.929133,
+            "std_error": 4.474026,
+            "t_stat": 6.2425,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "starter_rush_epa_shrunk",
+            "coefficient": 0.104359,
+            "std_error": 2.009161,
+            "t_stat": 0.0519,
+            "p_normal_approx": 0.958575
+          },
+          {
+            "term": "starter_sack_rate_shrunk",
+            "coefficient": 19.690346,
+            "std_error": 17.529437,
+            "t_stat": 1.1233,
+            "p_normal_approx": 0.261322
+          },
+          {
+            "term": "starter_team_changed",
+            "coefficient": -0.83934,
+            "std_error": 0.812871,
+            "t_stat": -1.0326,
+            "p_normal_approx": 0.301809
+          },
+          {
+            "term": "starter_pass_epa_x_changed",
+            "coefficient": -18.700642,
+            "std_error": 13.018501,
+            "t_stat": -1.4365,
+            "p_normal_approx": 0.15087
+          }
+        ]
+      }
+    },
+    {
+      "season": 2025,
+      "week": 9,
+      "week_start_utc": "2025-10-31T00:15:00Z",
+      "train_rows": 1330,
+      "context_model": {
+        "n": 1330,
+        "p": 5,
+        "r2": 0.078604,
+        "rmse_in_sample": 9.536172,
+        "sigma": 9.554148,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 21.271475,
+            "std_error": 0.370538,
+            "t_stat": 57.4069,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.523765,
+            "std_error": 0.05941,
+            "t_stat": 8.8161,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.375263,
+            "std_error": 0.106712,
+            "t_stat": 3.5166,
+            "p_normal_approx": 0.000437
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -13.204381,
+            "std_error": 6.38569,
+            "t_stat": -2.0678,
+            "p_normal_approx": 0.038658
+          },
+          {
+            "term": "home",
+            "coefficient": 2.520915,
+            "std_error": 0.523995,
+            "t_stat": 4.8109,
+            "p_normal_approx": 2e-06
+          }
+        ]
+      },
+      "full_model": {
+        "n": 1330,
+        "p": 10,
+        "r2": 0.1088,
+        "rmse_in_sample": 9.378615,
+        "sigma": 9.414073,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 19.545948,
+            "std_error": 1.263201,
+            "t_stat": 15.4733,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.179023,
+            "std_error": 0.080145,
+            "t_stat": 2.2337,
+            "p_normal_approx": 0.025501
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.341353,
+            "std_error": 0.105347,
+            "t_stat": 3.2403,
+            "p_normal_approx": 0.001194
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -9.642908,
+            "std_error": 6.320148,
+            "t_stat": -1.5257,
+            "p_normal_approx": 0.127074
+          },
+          {
+            "term": "home",
+            "coefficient": 2.472429,
+            "std_error": 0.516504,
+            "t_stat": 4.7869,
+            "p_normal_approx": 2e-06
+          },
+          {
+            "term": "starter_pass_epa_shrunk",
+            "coefficient": 28.777379,
+            "std_error": 4.441833,
+            "t_stat": 6.4787,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "starter_rush_epa_shrunk",
+            "coefficient": 0.417425,
+            "std_error": 1.993229,
+            "t_stat": 0.2094,
+            "p_normal_approx": 0.834119
+          },
+          {
+            "term": "starter_sack_rate_shrunk",
+            "coefficient": 19.570293,
+            "std_error": 17.40426,
+            "t_stat": 1.1245,
+            "p_normal_approx": 0.26082
+          },
+          {
+            "term": "starter_team_changed",
+            "coefficient": -0.603862,
+            "std_error": 0.800724,
+            "t_stat": -0.7541,
+            "p_normal_approx": 0.450763
+          },
+          {
+            "term": "starter_pass_epa_x_changed",
+            "coefficient": -22.659771,
+            "std_error": 12.949096,
+            "t_stat": -1.7499,
+            "p_normal_approx": 0.080134
+          }
+        ]
+      }
+    },
+    {
+      "season": 2025,
+      "week": 10,
+      "week_start_utc": "2025-11-07T01:15:00Z",
+      "train_rows": 1358,
+      "context_model": {
+        "n": 1358,
+        "p": 5,
+        "r2": 0.075805,
+        "rmse_in_sample": 9.540694,
+        "sigma": 9.558307,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 21.37418,
+            "std_error": 0.366853,
+            "t_stat": 58.2636,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.517834,
+            "std_error": 0.059067,
+            "t_stat": 8.7669,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.3836,
+            "std_error": 0.106495,
+            "t_stat": 3.6021,
+            "p_normal_approx": 0.000316
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -12.863421,
+            "std_error": 6.373859,
+            "t_stat": -2.0182,
+            "p_normal_approx": 0.043575
+          },
+          {
+            "term": "home",
+            "coefficient": 2.393175,
+            "std_error": 0.518784,
+            "t_stat": 4.613,
+            "p_normal_approx": 4e-06
+          }
+        ]
+      },
+      "full_model": {
+        "n": 1358,
+        "p": 10,
+        "r2": 0.103581,
+        "rmse_in_sample": 9.396231,
+        "sigma": 9.431019,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 19.638746,
+            "std_error": 1.25266,
+            "t_stat": 15.6776,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.190376,
+            "std_error": 0.079764,
+            "t_stat": 2.3867,
+            "p_normal_approx": 0.016999
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.350863,
+            "std_error": 0.10528,
+            "t_stat": 3.3327,
+            "p_normal_approx": 0.00086
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -9.430535,
+            "std_error": 6.316858,
+            "t_stat": -1.4929,
+            "p_normal_approx": 0.135459
+          },
+          {
+            "term": "home",
+            "coefficient": 2.325626,
+            "std_error": 0.512161,
+            "t_stat": 4.5408,
+            "p_normal_approx": 6e-06
+          },
+          {
+            "term": "starter_pass_epa_shrunk",
+            "coefficient": 27.599365,
+            "std_error": 4.39909,
+            "t_stat": 6.2739,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "starter_rush_epa_shrunk",
+            "coefficient": 0.498299,
+            "std_error": 1.974509,
+            "t_stat": 0.2524,
+            "p_normal_approx": 0.800758
+          },
+          {
+            "term": "starter_sack_rate_shrunk",
+            "coefficient": 19.223704,
+            "std_error": 17.254942,
+            "t_stat": 1.1141,
+            "p_normal_approx": 0.265237
+          },
+          {
+            "term": "starter_team_changed",
+            "coefficient": -0.200893,
+            "std_error": 0.785888,
+            "t_stat": -0.2556,
+            "p_normal_approx": 0.798241
+          },
+          {
+            "term": "starter_pass_epa_x_changed",
+            "coefficient": -19.930277,
+            "std_error": 12.851845,
+            "t_stat": -1.5508,
+            "p_normal_approx": 0.120956
+          }
+        ]
+      }
+    },
+    {
+      "season": 2025,
+      "week": 11,
+      "week_start_utc": "2025-11-14T01:15:00Z",
+      "train_rows": 1386,
+      "context_model": {
+        "n": 1386,
+        "p": 5,
+        "r2": 0.075237,
+        "rmse_in_sample": 9.555221,
+        "sigma": 9.572503,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 21.398483,
+            "std_error": 0.363671,
+            "t_stat": 58.8403,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.520841,
+            "std_error": 0.058782,
+            "t_stat": 8.8605,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.381562,
+            "std_error": 0.106354,
+            "t_stat": 3.5877,
+            "p_normal_approx": 0.000334
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -12.112631,
+            "std_error": 6.357664,
+            "t_stat": -1.9052,
+            "p_normal_approx": 0.056754
+          },
+          {
+            "term": "home",
+            "coefficient": 2.366403,
+            "std_error": 0.514279,
+            "t_stat": 4.6014,
+            "p_normal_approx": 4e-06
+          }
+        ]
+      },
+      "full_model": {
+        "n": 1386,
+        "p": 10,
+        "r2": 0.102808,
+        "rmse_in_sample": 9.411699,
+        "sigma": 9.445837,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 19.475311,
+            "std_error": 1.241156,
+            "t_stat": 15.6913,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.194239,
+            "std_error": 0.079366,
+            "t_stat": 2.4474,
+            "p_normal_approx": 0.014389
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.351511,
+            "std_error": 0.105142,
+            "t_stat": 3.3432,
+            "p_normal_approx": 0.000828
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -8.842802,
+            "std_error": 6.300446,
+            "t_stat": -1.4035,
+            "p_normal_approx": 0.160462
+          },
+          {
+            "term": "home",
+            "coefficient": 2.316231,
+            "std_error": 0.507679,
+            "t_stat": 4.5624,
+            "p_normal_approx": 5e-06
+          },
+          {
+            "term": "starter_pass_epa_shrunk",
+            "coefficient": 27.685371,
+            "std_error": 4.357923,
+            "t_stat": 6.3529,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "starter_rush_epa_shrunk",
+            "coefficient": -0.348455,
+            "std_error": 1.956566,
+            "t_stat": -0.1781,
+            "p_normal_approx": 0.858648
+          },
+          {
+            "term": "starter_sack_rate_shrunk",
+            "coefficient": 22.003007,
+            "std_error": 17.091141,
+            "t_stat": 1.2874,
+            "p_normal_approx": 0.197958
+          },
+          {
+            "term": "starter_team_changed",
+            "coefficient": -0.163365,
+            "std_error": 0.772528,
+            "t_stat": -0.2115,
+            "p_normal_approx": 0.832522
+          },
+          {
+            "term": "starter_pass_epa_x_changed",
+            "coefficient": -18.865783,
+            "std_error": 12.712203,
+            "t_stat": -1.4841,
+            "p_normal_approx": 0.137791
+          }
+        ]
+      }
+    },
+    {
+      "season": 2025,
+      "week": 12,
+      "week_start_utc": "2025-11-21T01:15:00Z",
+      "train_rows": 1416,
+      "context_model": {
+        "n": 1416,
+        "p": 5,
+        "r2": 0.074696,
+        "rmse_in_sample": 9.542796,
+        "sigma": 9.559689,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 21.375036,
+            "std_error": 0.359311,
+            "t_stat": 59.489,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.520216,
+            "std_error": 0.058317,
+            "t_stat": 8.9204,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.3798,
+            "std_error": 0.105834,
+            "t_stat": 3.5886,
+            "p_normal_approx": 0.000332
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -11.806435,
+            "std_error": 6.321992,
+            "t_stat": -1.8675,
+            "p_normal_approx": 0.061829
+          },
+          {
+            "term": "home",
+            "coefficient": 2.388225,
+            "std_error": 0.508131,
+            "t_stat": 4.7,
+            "p_normal_approx": 3e-06
+          }
+        ]
+      },
+      "full_model": {
+        "n": 1416,
+        "p": 10,
+        "r2": 0.102141,
+        "rmse_in_sample": 9.40021,
+        "sigma": 9.433579,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 19.684045,
+            "std_error": 1.228751,
+            "t_stat": 16.0196,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.191484,
+            "std_error": 0.078814,
+            "t_stat": 2.4296,
+            "p_normal_approx": 0.015117
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.349238,
+            "std_error": 0.104629,
+            "t_stat": 3.3379,
+            "p_normal_approx": 0.000844
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -8.602528,
+            "std_error": 6.263853,
+            "t_stat": -1.3734,
+            "p_normal_approx": 0.16964
+          },
+          {
+            "term": "home",
+            "coefficient": 2.351446,
+            "std_error": 0.501602,
+            "t_stat": 4.6879,
+            "p_normal_approx": 3e-06
+          },
+          {
+            "term": "starter_pass_epa_shrunk",
+            "coefficient": 27.280614,
+            "std_error": 4.299834,
+            "t_stat": 6.3446,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "starter_rush_epa_shrunk",
+            "coefficient": 0.411955,
+            "std_error": 1.932474,
+            "t_stat": 0.2132,
+            "p_normal_approx": 0.831191
+          },
+          {
+            "term": "starter_sack_rate_shrunk",
+            "coefficient": 18.145182,
+            "std_error": 16.908706,
+            "t_stat": 1.0731,
+            "p_normal_approx": 0.283214
+          },
+          {
+            "term": "starter_team_changed",
+            "coefficient": -0.193382,
+            "std_error": 0.757872,
+            "t_stat": -0.2552,
+            "p_normal_approx": 0.798597
+          },
+          {
+            "term": "starter_pass_epa_x_changed",
+            "coefficient": -18.065807,
+            "std_error": 12.520271,
+            "t_stat": -1.4429,
+            "p_normal_approx": 0.149042
+          }
+        ]
+      }
+    },
+    {
+      "season": 2025,
+      "week": 13,
+      "week_start_utc": "2025-11-27T18:00:00Z",
+      "train_rows": 1444,
+      "context_model": {
+        "n": 1444,
+        "p": 5,
+        "r2": 0.07464,
+        "rmse_in_sample": 9.507131,
+        "sigma": 9.523634,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 21.355839,
+            "std_error": 0.354475,
+            "t_stat": 60.2463,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.51857,
+            "std_error": 0.057718,
+            "t_stat": 8.9846,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.377649,
+            "std_error": 0.105067,
+            "t_stat": 3.5944,
+            "p_normal_approx": 0.000325
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -11.188362,
+            "std_error": 6.272005,
+            "t_stat": -1.7839,
+            "p_normal_approx": 0.074447
+          },
+          {
+            "term": "home",
+            "coefficient": 2.385507,
+            "std_error": 0.501281,
+            "t_stat": 4.7588,
+            "p_normal_approx": 2e-06
+          }
+        ]
+      },
+      "full_model": {
+        "n": 1444,
+        "p": 10,
+        "r2": 0.102001,
+        "rmse_in_sample": 9.365526,
+        "sigma": 9.398124,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 19.665879,
+            "std_error": 1.217186,
+            "t_stat": 16.1568,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.189443,
+            "std_error": 0.078013,
+            "t_stat": 2.4284,
+            "p_normal_approx": 0.015167
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.342948,
+            "std_error": 0.103892,
+            "t_stat": 3.301,
+            "p_normal_approx": 0.000963
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -7.876148,
+            "std_error": 6.215646,
+            "t_stat": -1.2671,
+            "p_normal_approx": 0.205102
+          },
+          {
+            "term": "home",
+            "coefficient": 2.33927,
+            "std_error": 0.494905,
+            "t_stat": 4.7267,
+            "p_normal_approx": 2e-06
+          },
+          {
+            "term": "starter_pass_epa_shrunk",
+            "coefficient": 27.142786,
+            "std_error": 4.238491,
+            "t_stat": 6.4039,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "starter_rush_epa_shrunk",
+            "coefficient": 0.068768,
+            "std_error": 1.909052,
+            "t_stat": 0.036,
+            "p_normal_approx": 0.971265
+          },
+          {
+            "term": "starter_sack_rate_shrunk",
+            "coefficient": 18.245221,
+            "std_error": 16.748645,
+            "t_stat": 1.0894,
+            "p_normal_approx": 0.275997
+          },
+          {
+            "term": "starter_team_changed",
+            "coefficient": -0.1751,
+            "std_error": 0.743405,
+            "t_stat": -0.2355,
+            "p_normal_approx": 0.813791
+          },
+          {
+            "term": "starter_pass_epa_x_changed",
+            "coefficient": -17.792633,
+            "std_error": 12.363151,
+            "t_stat": -1.4392,
+            "p_normal_approx": 0.150103
+          }
+        ]
+      }
+    },
+    {
+      "season": 2025,
+      "week": 14,
+      "week_start_utc": "2025-12-05T01:15:00Z",
+      "train_rows": 1476,
+      "context_model": {
+        "n": 1476,
+        "p": 5,
+        "r2": 0.073723,
+        "rmse_in_sample": 9.486704,
+        "sigma": 9.502813,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 21.372103,
+            "std_error": 0.349836,
+            "t_stat": 61.0919,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.518604,
+            "std_error": 0.057234,
+            "t_stat": 9.0612,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.384589,
+            "std_error": 0.104482,
+            "t_stat": 3.6809,
+            "p_normal_approx": 0.000232
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -11.68879,
+            "std_error": 6.231161,
+            "t_stat": -1.8759,
+            "p_normal_approx": 0.060674
+          },
+          {
+            "term": "home",
+            "coefficient": 2.306257,
+            "std_error": 0.494716,
+            "t_stat": 4.6618,
+            "p_normal_approx": 3e-06
+          }
+        ]
+      },
+      "full_model": {
+        "n": 1476,
+        "p": 10,
+        "r2": 0.101596,
+        "rmse_in_sample": 9.342883,
+        "sigma": 9.374694,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 19.795873,
+            "std_error": 1.206022,
+            "t_stat": 16.4142,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.182714,
+            "std_error": 0.077397,
+            "t_stat": 2.3607,
+            "p_normal_approx": 0.018239
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.347008,
+            "std_error": 0.103304,
+            "t_stat": 3.3591,
+            "p_normal_approx": 0.000782
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -8.26633,
+            "std_error": 6.174476,
+            "t_stat": -1.3388,
+            "p_normal_approx": 0.180639
+          },
+          {
+            "term": "home",
+            "coefficient": 2.265808,
+            "std_error": 0.488235,
+            "t_stat": 4.6408,
+            "p_normal_approx": 3e-06
+          },
+          {
+            "term": "starter_pass_epa_shrunk",
+            "coefficient": 27.239078,
+            "std_error": 4.19038,
+            "t_stat": 6.5004,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "starter_rush_epa_shrunk",
+            "coefficient": 0.100675,
+            "std_error": 1.882154,
+            "t_stat": 0.0535,
+            "p_normal_approx": 0.957342
+          },
+          {
+            "term": "starter_sack_rate_shrunk",
+            "coefficient": 16.490849,
+            "std_error": 16.613401,
+            "t_stat": 0.9926,
+            "p_normal_approx": 0.320894
+          },
+          {
+            "term": "starter_team_changed",
+            "coefficient": -0.297725,
+            "std_error": 0.732209,
+            "t_stat": -0.4066,
+            "p_normal_approx": 0.684293
+          },
+          {
+            "term": "starter_pass_epa_x_changed",
+            "coefficient": -17.685612,
+            "std_error": 12.228672,
+            "t_stat": -1.4462,
+            "p_normal_approx": 0.14811
+          }
+        ]
+      }
+    },
+    {
+      "season": 2025,
+      "week": 15,
+      "week_start_utc": "2025-12-12T01:15:00Z",
+      "train_rows": 1504,
+      "context_model": {
+        "n": 1504,
+        "p": 5,
+        "r2": 0.074309,
+        "rmse_in_sample": 9.502297,
+        "sigma": 9.518132,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 21.460563,
+            "std_error": 0.347132,
+            "t_stat": 61.8225,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.526286,
+            "std_error": 0.057043,
+            "t_stat": 9.2262,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.403077,
+            "std_error": 0.104344,
+            "t_stat": 3.863,
+            "p_normal_approx": 0.000112
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -11.816139,
+            "std_error": 6.216476,
+            "t_stat": -1.9008,
+            "p_normal_approx": 0.057331
+          },
+          {
+            "term": "home",
+            "coefficient": 2.216286,
+            "std_error": 0.490887,
+            "t_stat": 4.5149,
+            "p_normal_approx": 6e-06
+          }
+        ]
+      },
+      "full_model": {
+        "n": 1504,
+        "p": 10,
+        "r2": 0.100639,
+        "rmse_in_sample": 9.366181,
+        "sigma": 9.397475,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 19.928926,
+            "std_error": 1.204384,
+            "t_stat": 16.547,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.197529,
+            "std_error": 0.077225,
+            "t_stat": 2.5578,
+            "p_normal_approx": 0.010533
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.36863,
+            "std_error": 0.103234,
+            "t_stat": 3.5708,
+            "p_normal_approx": 0.000356
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -8.507,
+            "std_error": 6.165088,
+            "t_stat": -1.3799,
+            "p_normal_approx": 0.167628
+          },
+          {
+            "term": "home",
+            "coefficient": 2.169545,
+            "std_error": 0.484844,
+            "t_stat": 4.4747,
+            "p_normal_approx": 8e-06
+          },
+          {
+            "term": "starter_pass_epa_shrunk",
+            "coefficient": 26.460513,
+            "std_error": 4.169262,
+            "t_stat": 6.3466,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "starter_rush_epa_shrunk",
+            "coefficient": -0.258851,
+            "std_error": 1.86826,
+            "t_stat": -0.1386,
+            "p_normal_approx": 0.889804
+          },
+          {
+            "term": "starter_sack_rate_shrunk",
+            "coefficient": 16.14107,
+            "std_error": 16.590836,
+            "t_stat": 0.9729,
+            "p_normal_approx": 0.330608
+          },
+          {
+            "term": "starter_team_changed",
+            "coefficient": -0.286965,
+            "std_error": 0.725275,
+            "t_stat": -0.3957,
+            "p_normal_approx": 0.692353
+          },
+          {
+            "term": "starter_pass_epa_x_changed",
+            "coefficient": -14.91808,
+            "std_error": 12.173698,
+            "t_stat": -1.2254,
+            "p_normal_approx": 0.220411
+          }
+        ]
+      }
+    },
+    {
+      "season": 2025,
+      "week": 16,
+      "week_start_utc": "2025-12-19T01:15:00Z",
+      "train_rows": 1536,
+      "context_model": {
+        "n": 1536,
+        "p": 5,
+        "r2": 0.075956,
+        "rmse_in_sample": 9.526025,
+        "sigma": 9.541568,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 21.463945,
+            "std_error": 0.344354,
+            "t_stat": 62.331,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.533597,
+            "std_error": 0.056833,
+            "t_stat": 9.3889,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.407154,
+            "std_error": 0.104246,
+            "t_stat": 3.9057,
+            "p_normal_approx": 9.4e-05
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -11.352301,
+            "std_error": 6.20424,
+            "t_stat": -1.8298,
+            "p_normal_approx": 0.067285
+          },
+          {
+            "term": "home",
+            "coefficient": 2.298196,
+            "std_error": 0.486958,
+            "t_stat": 4.7195,
+            "p_normal_approx": 2e-06
+          }
+        ]
+      },
+      "full_model": {
+        "n": 1536,
+        "p": 10,
+        "r2": 0.101484,
+        "rmse_in_sample": 9.393522,
+        "sigma": 9.42425,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 19.938406,
+            "std_error": 1.202002,
+            "t_stat": 16.5877,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.207747,
+            "std_error": 0.077007,
+            "t_stat": 2.6978,
+            "p_normal_approx": 0.006981
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.376305,
+            "std_error": 0.103147,
+            "t_stat": 3.6482,
+            "p_normal_approx": 0.000264
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -8.320089,
+            "std_error": 6.152762,
+            "t_stat": -1.3523,
+            "p_normal_approx": 0.176294
+          },
+          {
+            "term": "home",
+            "coefficient": 2.23632,
+            "std_error": 0.481161,
+            "t_stat": 4.6478,
+            "p_normal_approx": 3e-06
+          },
+          {
+            "term": "starter_pass_epa_shrunk",
+            "coefficient": 26.061124,
+            "std_error": 4.142101,
+            "t_stat": 6.2918,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "starter_rush_epa_shrunk",
+            "coefficient": -0.023353,
+            "std_error": 1.852705,
+            "t_stat": -0.0126,
+            "p_normal_approx": 0.989943
+          },
+          {
+            "term": "starter_sack_rate_shrunk",
+            "coefficient": 16.257169,
+            "std_error": 16.550511,
+            "t_stat": 0.9823,
+            "p_normal_approx": 0.325964
+          },
+          {
+            "term": "starter_team_changed",
+            "coefficient": -0.424655,
+            "std_error": 0.720164,
+            "t_stat": -0.5897,
+            "p_normal_approx": 0.555416
+          },
+          {
+            "term": "starter_pass_epa_x_changed",
+            "coefficient": -13.550291,
+            "std_error": 12.084104,
+            "t_stat": -1.1213,
+            "p_normal_approx": 0.262147
+          }
+        ]
+      }
+    },
+    {
+      "season": 2025,
+      "week": 17,
+      "week_start_utc": "2025-12-25T18:00:00Z",
+      "train_rows": 1568,
+      "context_model": {
+        "n": 1568,
+        "p": 5,
+        "r2": 0.074327,
+        "rmse_in_sample": 9.523199,
+        "sigma": 9.538419,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 21.555878,
+            "std_error": 0.34069,
+            "t_stat": 63.2712,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.53444,
+            "std_error": 0.05646,
+            "t_stat": 9.4657,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.404495,
+            "std_error": 0.103848,
+            "t_stat": 3.8951,
+            "p_normal_approx": 9.8e-05
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -11.383614,
+            "std_error": 6.174639,
+            "t_stat": -1.8436,
+            "p_normal_approx": 0.06524
+          },
+          {
+            "term": "home",
+            "coefficient": 2.19315,
+            "std_error": 0.481777,
+            "t_stat": 4.5522,
+            "p_normal_approx": 5e-06
+          }
+        ]
+      },
+      "full_model": {
+        "n": 1568,
+        "p": 10,
+        "r2": 0.101097,
+        "rmse_in_sample": 9.384484,
+        "sigma": 9.414553,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 19.988801,
+            "std_error": 1.195165,
+            "t_stat": 16.7247,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.201262,
+            "std_error": 0.07657,
+            "t_stat": 2.6285,
+            "p_normal_approx": 0.008577
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.373202,
+            "std_error": 0.102688,
+            "t_stat": 3.6343,
+            "p_normal_approx": 0.000279
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -8.28568,
+            "std_error": 6.119325,
+            "t_stat": -1.354,
+            "p_normal_approx": 0.17573
+          },
+          {
+            "term": "home",
+            "coefficient": 2.142092,
+            "std_error": 0.475677,
+            "t_stat": 4.5033,
+            "p_normal_approx": 7e-06
+          },
+          {
+            "term": "starter_pass_epa_shrunk",
+            "coefficient": 26.525435,
+            "std_error": 4.104998,
+            "t_stat": 6.4617,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "starter_rush_epa_shrunk",
+            "coefficient": 0.029984,
+            "std_error": 1.83607,
+            "t_stat": 0.0163,
+            "p_normal_approx": 0.986971
+          },
+          {
+            "term": "starter_sack_rate_shrunk",
+            "coefficient": 16.488823,
+            "std_error": 16.453333,
+            "t_stat": 1.0022,
+            "p_normal_approx": 0.316268
+          },
+          {
+            "term": "starter_team_changed",
+            "coefficient": -0.417356,
+            "std_error": 0.711168,
+            "t_stat": -0.5869,
+            "p_normal_approx": 0.557298
+          },
+          {
+            "term": "starter_pass_epa_x_changed",
+            "coefficient": -10.897387,
+            "std_error": 11.96662,
+            "t_stat": -0.9106,
+            "p_normal_approx": 0.362481
+          }
+        ]
+      }
+    },
+    {
+      "season": 2025,
+      "week": 18,
+      "week_start_utc": "2026-01-03T21:30:00Z",
+      "train_rows": 1600,
+      "context_model": {
+        "n": 1600,
+        "p": 5,
+        "r2": 0.071785,
+        "rmse_in_sample": 9.544486,
+        "sigma": 9.559434,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 21.607477,
+            "std_error": 0.337999,
+            "t_stat": 63.9276,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.532752,
+            "std_error": 0.056249,
+            "t_stat": 9.4714,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.398445,
+            "std_error": 0.10372,
+            "t_stat": 3.8416,
+            "p_normal_approx": 0.000122
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -10.120507,
+            "std_error": 6.159255,
+            "t_stat": -1.6431,
+            "p_normal_approx": 0.100354
+          },
+          {
+            "term": "home",
+            "coefficient": 2.079431,
+            "std_error": 0.477983,
+            "t_stat": 4.3504,
+            "p_normal_approx": 1.4e-05
+          }
+        ]
+      },
+      "full_model": {
+        "n": 1600,
+        "p": 10,
+        "r2": 0.099098,
+        "rmse_in_sample": 9.403012,
+        "sigma": 9.432535,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 19.858154,
+            "std_error": 1.185976,
+            "t_stat": 16.7441,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.196589,
+            "std_error": 0.076236,
+            "t_stat": 2.5787,
+            "p_normal_approx": 0.009917
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.365584,
+            "std_error": 0.102539,
+            "t_stat": 3.5653,
+            "p_normal_approx": 0.000363
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -6.958221,
+            "std_error": 6.103223,
+            "t_stat": -1.1401,
+            "p_normal_approx": 0.254249
+          },
+          {
+            "term": "home",
+            "coefficient": 2.042802,
+            "std_error": 0.471757,
+            "t_stat": 4.3302,
+            "p_normal_approx": 1.5e-05
+          },
+          {
+            "term": "starter_pass_epa_shrunk",
+            "coefficient": 26.865311,
+            "std_error": 4.066496,
+            "t_stat": 6.6065,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "starter_rush_epa_shrunk",
+            "coefficient": -0.006444,
+            "std_error": 1.825442,
+            "t_stat": -0.0035,
+            "p_normal_approx": 0.997183
+          },
+          {
+            "term": "starter_sack_rate_shrunk",
+            "coefficient": 19.259525,
+            "std_error": 16.305578,
+            "t_stat": 1.1812,
+            "p_normal_approx": 0.237538
+          },
+          {
+            "term": "starter_team_changed",
+            "coefficient": -0.600669,
+            "std_error": 0.704387,
+            "t_stat": -0.8528,
+            "p_normal_approx": 0.393795
+          },
+          {
+            "term": "starter_pass_epa_x_changed",
+            "coefficient": -11.245285,
+            "std_error": 11.897052,
+            "t_stat": -0.9452,
+            "p_normal_approx": 0.344549
+          }
+        ]
+      }
+    },
+    {
+      "season": 2026,
+      "week": 1,
+      "week_start_utc": "2026-09-10T00:20:00Z",
+      "train_rows": 1632,
+      "context_model": {
+        "n": 1632,
+        "p": 5,
+        "r2": 0.072359,
+        "rmse_in_sample": 9.560902,
+        "sigma": 9.575582,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 21.482605,
+            "std_error": 0.335242,
+            "t_stat": 64.0809,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.529346,
+            "std_error": 0.056019,
+            "t_stat": 9.4495,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.405702,
+            "std_error": 0.103563,
+            "t_stat": 3.9174,
+            "p_normal_approx": 8.9e-05
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -9.801886,
+            "std_error": 6.141484,
+            "t_stat": -1.596,
+            "p_normal_approx": 0.110486
+          },
+          {
+            "term": "home",
+            "coefficient": 2.210526,
+            "std_error": 0.474082,
+            "t_stat": 4.6628,
+            "p_normal_approx": 3e-06
+          }
+        ]
+      },
+      "full_model": {
+        "n": 1632,
+        "p": 10,
+        "r2": 0.100496,
+        "rmse_in_sample": 9.414785,
+        "sigma": 9.443762,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 19.951246,
+            "std_error": 1.180783,
+            "t_stat": 16.8966,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.192687,
+            "std_error": 0.075828,
+            "t_stat": 2.5411,
+            "p_normal_approx": 0.01105
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.372741,
+            "std_error": 0.102319,
+            "t_stat": 3.6429,
+            "p_normal_approx": 0.00027
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -6.845669,
+            "std_error": 6.082047,
+            "t_stat": -1.1256,
+            "p_normal_approx": 0.260355
+          },
+          {
+            "term": "home",
+            "coefficient": 2.138068,
+            "std_error": 0.467783,
+            "t_stat": 4.5706,
+            "p_normal_approx": 5e-06
+          },
+          {
+            "term": "starter_pass_epa_shrunk",
+            "coefficient": 26.434087,
+            "std_error": 4.02446,
+            "t_stat": 6.5684,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "starter_rush_epa_shrunk",
+            "coefficient": 0.241787,
+            "std_error": 1.811222,
+            "t_stat": 0.1335,
+            "p_normal_approx": 0.893803
+          },
+          {
+            "term": "starter_sack_rate_shrunk",
+            "coefficient": 16.631011,
+            "std_error": 16.221873,
+            "t_stat": 1.0252,
+            "p_normal_approx": 0.305259
+          },
+          {
+            "term": "starter_team_changed",
+            "coefficient": -0.713247,
+            "std_error": 0.695234,
+            "t_stat": -1.0259,
+            "p_normal_approx": 0.304935
+          },
+          {
+            "term": "starter_pass_epa_x_changed",
+            "coefficient": -5.06593,
+            "std_error": 11.322785,
+            "t_stat": -0.4474,
+            "p_normal_approx": 0.654579
+          }
+        ]
+      }
+    },
+    {
+      "season": 2026,
+      "week": 2,
+      "week_start_utc": "2026-09-18T00:15:00Z",
+      "train_rows": 1664,
+      "context_model": {
+        "n": 1664,
+        "p": 5,
+        "r2": 0.071797,
+        "rmse_in_sample": 9.593404,
+        "sigma": 9.607849,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 21.535418,
+            "std_error": 0.333125,
+            "t_stat": 64.6467,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.531057,
+            "std_error": 0.055905,
+            "t_stat": 9.4993,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.414873,
+            "std_error": 0.103586,
+            "t_stat": 4.0051,
+            "p_normal_approx": 6.2e-05
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -10.033706,
+            "std_error": 6.134644,
+            "t_stat": -1.6356,
+            "p_normal_approx": 0.101927
+          },
+          {
+            "term": "home",
+            "coefficient": 2.187783,
+            "std_error": 0.471091,
+            "t_stat": 4.6441,
+            "p_normal_approx": 3e-06
+          }
+        ]
+      },
+      "full_model": {
+        "n": 1664,
+        "p": 10,
+        "r2": 0.099153,
+        "rmse_in_sample": 9.450982,
+        "sigma": 9.479509,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 20.109924,
+            "std_error": 1.175684,
+            "t_stat": 17.1049,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.196905,
+            "std_error": 0.075769,
+            "t_stat": 2.5988,
+            "p_normal_approx": 0.009356
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.382742,
+            "std_error": 0.102377,
+            "t_stat": 3.7386,
+            "p_normal_approx": 0.000185
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -7.155278,
+            "std_error": 6.076501,
+            "t_stat": -1.1775,
+            "p_normal_approx": 0.238983
+          },
+          {
+            "term": "home",
+            "coefficient": 2.127655,
+            "std_error": 0.46504,
+            "t_stat": 4.5752,
+            "p_normal_approx": 5e-06
+          },
+          {
+            "term": "starter_pass_epa_shrunk",
+            "coefficient": 26.007812,
+            "std_error": 4.006897,
+            "t_stat": 6.4908,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "starter_rush_epa_shrunk",
+            "coefficient": 0.859101,
+            "std_error": 1.799347,
+            "t_stat": 0.4775,
+            "p_normal_approx": 0.633041
+          },
+          {
+            "term": "starter_sack_rate_shrunk",
+            "coefficient": 14.463599,
+            "std_error": 16.128739,
+            "t_stat": 0.8968,
+            "p_normal_approx": 0.369847
+          },
+          {
+            "term": "starter_team_changed",
+            "coefficient": -0.668956,
+            "std_error": 0.69072,
+            "t_stat": -0.9685,
+            "p_normal_approx": 0.3328
+          },
+          {
+            "term": "starter_pass_epa_x_changed",
+            "coefficient": -5.305854,
+            "std_error": 11.135519,
+            "t_stat": -0.4765,
+            "p_normal_approx": 0.633732
+          }
+        ]
+      }
+    },
+    {
+      "season": 2026,
+      "week": 3,
+      "week_start_utc": "2026-09-25T00:15:00Z",
+      "train_rows": 1696,
+      "context_model": {
+        "n": 1696,
+        "p": 5,
+        "r2": 0.07173,
+        "rmse_in_sample": 9.608276,
+        "sigma": 9.62247,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 21.520802,
+            "std_error": 0.330478,
+            "t_stat": 65.1202,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.536973,
+            "std_error": 0.055685,
+            "t_stat": 9.6431,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.412707,
+            "std_error": 0.103447,
+            "t_stat": 3.9895,
+            "p_normal_approx": 6.6e-05
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -9.692787,
+            "std_error": 6.119167,
+            "t_stat": -1.584,
+            "p_normal_approx": 0.113193
+          },
+          {
+            "term": "home",
+            "coefficient": 2.12615,
+            "std_error": 0.467345,
+            "t_stat": 4.5494,
+            "p_normal_approx": 5e-06
+          }
+        ]
+      },
+      "full_model": {
+        "n": 1696,
+        "p": 10,
+        "r2": 0.097467,
+        "rmse_in_sample": 9.474141,
+        "sigma": 9.502196,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 20.401672,
+            "std_error": 1.167837,
+            "t_stat": 17.4696,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.211628,
+            "std_error": 0.075566,
+            "t_stat": 2.8006,
+            "p_normal_approx": 0.005101
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.381738,
+            "std_error": 0.102339,
+            "t_stat": 3.7301,
+            "p_normal_approx": 0.000191
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -6.895116,
+            "std_error": 6.066424,
+            "t_stat": -1.1366,
+            "p_normal_approx": 0.255704
+          },
+          {
+            "term": "home",
+            "coefficient": 2.060812,
+            "std_error": 0.461769,
+            "t_stat": 4.4629,
+            "p_normal_approx": 8e-06
+          },
+          {
+            "term": "starter_pass_epa_shrunk",
+            "coefficient": 24.745846,
+            "std_error": 3.980607,
+            "t_stat": 6.2166,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "starter_rush_epa_shrunk",
+            "coefficient": 1.112805,
+            "std_error": 1.785438,
+            "t_stat": 0.6233,
+            "p_normal_approx": 0.533109
+          },
+          {
+            "term": "starter_sack_rate_shrunk",
+            "coefficient": 10.140876,
+            "std_error": 15.996984,
+            "t_stat": 0.6339,
+            "p_normal_approx": 0.52613
+          },
+          {
+            "term": "starter_team_changed",
+            "coefficient": -0.699506,
+            "std_error": 0.687024,
+            "t_stat": -1.0182,
+            "p_normal_approx": 0.308598
+          },
+          {
+            "term": "starter_pass_epa_x_changed",
+            "coefficient": -3.308008,
+            "std_error": 11.001406,
+            "t_stat": -0.3007,
+            "p_normal_approx": 0.763651
+          }
+        ]
+      }
+    },
+    {
+      "season": 2026,
+      "week": 4,
+      "week_start_utc": "2026-10-02T00:15:00Z",
+      "train_rows": 1728,
+      "context_model": {
+        "n": 1728,
+        "p": 5,
+        "r2": 0.071722,
+        "rmse_in_sample": 9.591883,
+        "sigma": 9.605791,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 21.546006,
+            "std_error": 0.326833,
+            "t_stat": 65.9237,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.539167,
+            "std_error": 0.055289,
+            "t_stat": 9.7518,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.408901,
+            "std_error": 0.102966,
+            "t_stat": 3.9712,
+            "p_normal_approx": 7.2e-05
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -9.375869,
+            "std_error": 6.082502,
+            "t_stat": -1.5414,
+            "p_normal_approx": 0.123207
+          },
+          {
+            "term": "home",
+            "coefficient": 2.114642,
+            "std_error": 0.462182,
+            "t_stat": 4.5753,
+            "p_normal_approx": 5e-06
+          }
+        ]
+      },
+      "full_model": {
+        "n": 1728,
+        "p": 10,
+        "r2": 0.097021,
+        "rmse_in_sample": 9.46027,
+        "sigma": 9.487763,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 20.712668,
+            "std_error": 1.156014,
+            "t_stat": 17.9173,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.207861,
+            "std_error": 0.075143,
+            "t_stat": 2.7662,
+            "p_normal_approx": 0.005671
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.379022,
+            "std_error": 0.101883,
+            "t_stat": 3.7202,
+            "p_normal_approx": 0.000199
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -6.688573,
+            "std_error": 6.029864,
+            "t_stat": -1.1092,
+            "p_normal_approx": 0.267326
+          },
+          {
+            "term": "home",
+            "coefficient": 2.053498,
+            "std_error": 0.456737,
+            "t_stat": 4.496,
+            "p_normal_approx": 7e-06
+          },
+          {
+            "term": "starter_pass_epa_shrunk",
+            "coefficient": 24.510943,
+            "std_error": 3.947692,
+            "t_stat": 6.2089,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "starter_rush_epa_shrunk",
+            "coefficient": 0.886968,
+            "std_error": 1.765304,
+            "t_stat": 0.5024,
+            "p_normal_approx": 0.615354
+          },
+          {
+            "term": "starter_sack_rate_shrunk",
+            "coefficient": 5.828656,
+            "std_error": 15.830004,
+            "t_stat": 0.3682,
+            "p_normal_approx": 0.712722
+          },
+          {
+            "term": "starter_team_changed",
+            "coefficient": -0.62708,
+            "std_error": 0.679504,
+            "t_stat": -0.9228,
+            "p_normal_approx": 0.356086
+          },
+          {
+            "term": "starter_pass_epa_x_changed",
+            "coefficient": -5.123936,
+            "std_error": 10.827941,
+            "t_stat": -0.4732,
+            "p_normal_approx": 0.63606
+          }
+        ]
+      }
+    },
+    {
+      "season": 2026,
+      "week": 5,
+      "week_start_utc": "2026-10-09T00:15:00Z",
+      "train_rows": 1760,
+      "context_model": {
+        "n": 1760,
+        "p": 5,
+        "r2": 0.070013,
+        "rmse_in_sample": 9.56549,
+        "sigma": 9.579106,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 21.58868,
+            "std_error": 0.322947,
+            "t_stat": 66.849,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.531106,
+            "std_error": 0.054835,
+            "t_stat": 9.6855,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.413367,
+            "std_error": 0.102397,
+            "t_stat": 4.0369,
+            "p_normal_approx": 5.4e-05
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -9.69843,
+            "std_error": 6.039733,
+            "t_stat": -1.6058,
+            "p_normal_approx": 0.108324
+          },
+          {
+            "term": "home",
+            "coefficient": 2.075605,
+            "std_error": 0.456688,
+            "t_stat": 4.5449,
+            "p_normal_approx": 5e-06
+          }
+        ]
+      },
+      "full_model": {
+        "n": 1760,
+        "p": 10,
+        "r2": 0.095204,
+        "rmse_in_sample": 9.435043,
+        "sigma": 9.461962,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 20.88519,
+            "std_error": 1.143344,
+            "t_stat": 18.2668,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.197561,
+            "std_error": 0.074638,
+            "t_stat": 2.6469,
+            "p_normal_approx": 0.008123
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.384461,
+            "std_error": 0.101323,
+            "t_stat": 3.7944,
+            "p_normal_approx": 0.000148
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -7.019301,
+            "std_error": 5.987537,
+            "t_stat": -1.1723,
+            "p_normal_approx": 0.241069
+          },
+          {
+            "term": "home",
+            "coefficient": 2.018427,
+            "std_error": 0.451297,
+            "t_stat": 4.4725,
+            "p_normal_approx": 8e-06
+          },
+          {
+            "term": "starter_pass_epa_shrunk",
+            "coefficient": 24.258405,
+            "std_error": 3.908374,
+            "t_stat": 6.2068,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "starter_rush_epa_shrunk",
+            "coefficient": 0.984885,
+            "std_error": 1.743072,
+            "t_stat": 0.565,
+            "p_normal_approx": 0.572055
+          },
+          {
+            "term": "starter_sack_rate_shrunk",
+            "coefficient": 4.001054,
+            "std_error": 15.657648,
+            "t_stat": 0.2555,
+            "p_normal_approx": 0.798311
+          },
+          {
+            "term": "starter_team_changed",
+            "coefficient": -0.749215,
+            "std_error": 0.672592,
+            "t_stat": -1.1139,
+            "p_normal_approx": 0.265313
+          },
+          {
+            "term": "starter_pass_epa_x_changed",
+            "coefficient": -6.086089,
+            "std_error": 10.7249,
+            "t_stat": -0.5675,
+            "p_normal_approx": 0.570393
+          }
+        ]
+      }
+    },
+    {
+      "season": 2026,
+      "week": 6,
+      "week_start_utc": "2026-10-16T00:15:00Z",
+      "train_rows": 1790,
+      "context_model": {
+        "n": 1790,
+        "p": 5,
+        "r2": 0.071554,
+        "rmse_in_sample": 9.555233,
+        "sigma": 9.568607,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 21.634595,
+            "std_error": 0.319871,
+            "t_stat": 67.6354,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.543094,
+            "std_error": 0.05451,
+            "t_stat": 9.9633,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.415931,
+            "std_error": 0.10205,
+            "t_stat": 4.0757,
+            "p_normal_approx": 4.6e-05
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -8.916413,
+            "std_error": 6.00863,
+            "t_stat": -1.4839,
+            "p_normal_approx": 0.137826
+          },
+          {
+            "term": "home",
+            "coefficient": 2.034634,
+            "std_error": 0.452346,
+            "t_stat": 4.498,
+            "p_normal_approx": 7e-06
+          }
+        ]
+      },
+      "full_model": {
+        "n": 1790,
+        "p": 10,
+        "r2": 0.098158,
+        "rmse_in_sample": 9.417342,
+        "sigma": 9.443758,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 20.817667,
+            "std_error": 1.131963,
+            "t_stat": 18.3908,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.198237,
+            "std_error": 0.074115,
+            "t_stat": 2.6747,
+            "p_normal_approx": 0.00748
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.386297,
+            "std_error": 0.100894,
+            "t_stat": 3.8287,
+            "p_normal_approx": 0.000129
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -6.152345,
+            "std_error": 5.952136,
+            "t_stat": -1.0336,
+            "p_normal_approx": 0.301306
+          },
+          {
+            "term": "home",
+            "coefficient": 1.965835,
+            "std_error": 0.44666,
+            "t_stat": 4.4012,
+            "p_normal_approx": 1.1e-05
+          },
+          {
+            "term": "starter_pass_epa_shrunk",
+            "coefficient": 25.174266,
+            "std_error": 3.875933,
+            "t_stat": 6.495,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "starter_rush_epa_shrunk",
+            "coefficient": 0.870969,
+            "std_error": 1.725371,
+            "t_stat": 0.5048,
+            "p_normal_approx": 0.613699
+          },
+          {
+            "term": "starter_sack_rate_shrunk",
+            "coefficient": 5.461719,
+            "std_error": 15.506388,
+            "t_stat": 0.3522,
+            "p_normal_approx": 0.72467
+          },
+          {
+            "term": "starter_team_changed",
+            "coefficient": -0.789387,
+            "std_error": 0.666451,
+            "t_stat": -1.1845,
+            "p_normal_approx": 0.236229
+          },
+          {
+            "term": "starter_pass_epa_x_changed",
+            "coefficient": -7.258286,
+            "std_error": 10.659651,
+            "t_stat": -0.6809,
+            "p_normal_approx": 0.495927
+          }
+        ]
+      }
+    },
+    {
+      "season": 2026,
+      "week": 7,
+      "week_start_utc": "2026-10-23T00:15:00Z",
+      "train_rows": 1818,
+      "context_model": {
+        "n": 1818,
+        "p": 5,
+        "r2": 0.069664,
+        "rmse_in_sample": 9.532771,
+        "sigma": 9.545906,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 21.642616,
+            "std_error": 0.316652,
+            "t_stat": 68.3482,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.534083,
+            "std_error": 0.054145,
+            "t_stat": 9.8639,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.416303,
+            "std_error": 0.101539,
+            "t_stat": 4.0999,
+            "p_normal_approx": 4.1e-05
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -8.923922,
+            "std_error": 5.969901,
+            "t_stat": -1.4948,
+            "p_normal_approx": 0.134962
+          },
+          {
+            "term": "home",
+            "coefficient": 1.996991,
+            "std_error": 0.447792,
+            "t_stat": 4.4596,
+            "p_normal_approx": 8e-06
+          }
+        ]
+      },
+      "full_model": {
+        "n": 1818,
+        "p": 10,
+        "r2": 0.096057,
+        "rmse_in_sample": 9.39658,
+        "sigma": 9.42253,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 20.937989,
+            "std_error": 1.124242,
+            "t_stat": 18.6241,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.191957,
+            "std_error": 0.073586,
+            "t_stat": 2.6086,
+            "p_normal_approx": 0.009092
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.388867,
+            "std_error": 0.100393,
+            "t_stat": 3.8735,
+            "p_normal_approx": 0.000107
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -6.362808,
+            "std_error": 5.912577,
+            "t_stat": -1.0761,
+            "p_normal_approx": 0.281861
+          },
+          {
+            "term": "home",
+            "coefficient": 1.918593,
+            "std_error": 0.442278,
+            "t_stat": 4.338,
+            "p_normal_approx": 1.4e-05
+          },
+          {
+            "term": "starter_pass_epa_shrunk",
+            "coefficient": 24.807187,
+            "std_error": 3.845455,
+            "t_stat": 6.451,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "starter_rush_epa_shrunk",
+            "coefficient": 1.087328,
+            "std_error": 1.708649,
+            "t_stat": 0.6364,
+            "p_normal_approx": 0.524537
+          },
+          {
+            "term": "starter_sack_rate_shrunk",
+            "coefficient": 3.622522,
+            "std_error": 15.385585,
+            "t_stat": 0.2354,
+            "p_normal_approx": 0.81386
+          },
+          {
+            "term": "starter_team_changed",
+            "coefficient": -0.729071,
+            "std_error": 0.662419,
+            "t_stat": -1.1006,
+            "p_normal_approx": 0.271062
+          },
+          {
+            "term": "starter_pass_epa_x_changed",
+            "coefficient": -6.292899,
+            "std_error": 10.61141,
+            "t_stat": -0.593,
+            "p_normal_approx": 0.55316
+          }
+        ]
+      }
+    },
+    {
+      "season": 2026,
+      "week": 8,
+      "week_start_utc": "2026-10-30T00:15:00Z",
+      "train_rows": 1846,
+      "context_model": {
+        "n": 1846,
+        "p": 5,
+        "r2": 0.068031,
+        "rmse_in_sample": 9.52869,
+        "sigma": 9.541621,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 21.694258,
+            "std_error": 0.314096,
+            "t_stat": 69.0688,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.531547,
+            "std_error": 0.053893,
+            "t_stat": 9.863,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.417108,
+            "std_error": 0.101244,
+            "t_stat": 4.1198,
+            "p_normal_approx": 3.8e-05
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -8.507459,
+            "std_error": 5.945574,
+            "t_stat": -1.4309,
+            "p_normal_approx": 0.152462
+          },
+          {
+            "term": "home",
+            "coefficient": 1.894902,
+            "std_error": 0.444181,
+            "t_stat": 4.2661,
+            "p_normal_approx": 2e-05
+          }
+        ]
+      },
+      "full_model": {
+        "n": 1846,
+        "p": 10,
+        "r2": 0.094474,
+        "rmse_in_sample": 9.392537,
+        "sigma": 9.418081,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 20.915206,
+            "std_error": 1.117273,
+            "t_stat": 18.7199,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.186319,
+            "std_error": 0.073225,
+            "t_stat": 2.5445,
+            "p_normal_approx": 0.010944
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.390403,
+            "std_error": 0.100083,
+            "t_stat": 3.9008,
+            "p_normal_approx": 9.6e-05
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -5.996597,
+            "std_error": 5.887441,
+            "t_stat": -1.0185,
+            "p_normal_approx": 0.308421
+          },
+          {
+            "term": "home",
+            "coefficient": 1.829786,
+            "std_error": 0.438676,
+            "t_stat": 4.1712,
+            "p_normal_approx": 3e-05
+          },
+          {
+            "term": "starter_pass_epa_shrunk",
+            "coefficient": 25.085479,
+            "std_error": 3.821891,
+            "t_stat": 6.5636,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "starter_rush_epa_shrunk",
+            "coefficient": 0.92814,
+            "std_error": 1.697542,
+            "t_stat": 0.5468,
+            "p_normal_approx": 0.584547
+          },
+          {
+            "term": "starter_sack_rate_shrunk",
+            "coefficient": 4.445459,
+            "std_error": 15.284464,
+            "t_stat": 0.2908,
+            "p_normal_approx": 0.771167
+          },
+          {
+            "term": "starter_team_changed",
+            "coefficient": -0.688438,
+            "std_error": 0.65624,
+            "t_stat": -1.0491,
+            "p_normal_approx": 0.294148
+          },
+          {
+            "term": "starter_pass_epa_x_changed",
+            "coefficient": -7.712782,
+            "std_error": 10.518674,
+            "t_stat": -0.7332,
+            "p_normal_approx": 0.463408
+          }
+        ]
+      }
+    },
+    {
+      "season": 2026,
+      "week": 9,
+      "week_start_utc": "2026-11-06T01:15:00Z",
+      "train_rows": 1874,
+      "context_model": {
+        "n": 1874,
+        "p": 5,
+        "r2": 0.067787,
+        "rmse_in_sample": 9.552299,
+        "sigma": 9.565068,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 21.664398,
+            "std_error": 0.312512,
+            "t_stat": 69.3235,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.525332,
+            "std_error": 0.0538,
+            "t_stat": 9.7645,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.429569,
+            "std_error": 0.101264,
+            "t_stat": 4.2421,
+            "p_normal_approx": 2.2e-05
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -8.74897,
+            "std_error": 5.940428,
+            "t_stat": -1.4728,
+            "p_normal_approx": 0.140809
+          },
+          {
+            "term": "home",
+            "coefficient": 1.974368,
+            "std_error": 0.44193,
+            "t_stat": 4.4676,
+            "p_normal_approx": 8e-06
+          }
+        ]
+      },
+      "full_model": {
+        "n": 1874,
+        "p": 10,
+        "r2": 0.094078,
+        "rmse_in_sample": 9.416637,
+        "sigma": 9.441862,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 21.064204,
+            "std_error": 1.113116,
+            "t_stat": 18.9236,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.179274,
+            "std_error": 0.073172,
+            "t_stat": 2.45,
+            "p_normal_approx": 0.014284
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.403847,
+            "std_error": 0.100104,
+            "t_stat": 4.0343,
+            "p_normal_approx": 5.5e-05
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -6.282581,
+            "std_error": 5.882285,
+            "t_stat": -1.0681,
+            "p_normal_approx": 0.285497
+          },
+          {
+            "term": "home",
+            "coefficient": 1.901541,
+            "std_error": 0.436512,
+            "t_stat": 4.3562,
+            "p_normal_approx": 1.3e-05
+          },
+          {
+            "term": "starter_pass_epa_shrunk",
+            "coefficient": 24.818445,
+            "std_error": 3.810584,
+            "t_stat": 6.513,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "starter_rush_epa_shrunk",
+            "coefficient": 1.161931,
+            "std_error": 1.687922,
+            "t_stat": 0.6884,
+            "p_normal_approx": 0.491214
+          },
+          {
+            "term": "starter_sack_rate_shrunk",
+            "coefficient": 1.515336,
+            "std_error": 15.227679,
+            "t_stat": 0.0995,
+            "p_normal_approx": 0.920732
+          },
+          {
+            "term": "starter_team_changed",
+            "coefficient": -0.597041,
+            "std_error": 0.653316,
+            "t_stat": -0.9139,
+            "p_normal_approx": 0.360789
+          },
+          {
+            "term": "starter_pass_epa_x_changed",
+            "coefficient": -6.604448,
+            "std_error": 10.504085,
+            "t_stat": -0.6288,
+            "p_normal_approx": 0.529512
+          }
+        ]
+      }
+    },
+    {
+      "season": 2026,
+      "week": 10,
+      "week_start_utc": "2026-11-13T01:15:00Z",
+      "train_rows": 1904,
+      "context_model": {
+        "n": 1904,
+        "p": 5,
+        "r2": 0.066285,
+        "rmse_in_sample": 9.565055,
+        "sigma": 9.577639,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 21.707155,
+            "std_error": 0.310451,
+            "t_stat": 69.9214,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.52576,
+            "std_error": 0.05364,
+            "t_stat": 9.8016,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.426728,
+            "std_error": 0.101149,
+            "t_stat": 4.2188,
+            "p_normal_approx": 2.5e-05
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -8.604291,
+            "std_error": 5.928059,
+            "t_stat": -1.4515,
+            "p_normal_approx": 0.146654
+          },
+          {
+            "term": "home",
+            "coefficient": 1.872123,
+            "std_error": 0.43902,
+            "t_stat": 4.2643,
+            "p_normal_approx": 2e-05
+          }
+        ]
+      },
+      "full_model": {
+        "n": 1904,
+        "p": 10,
+        "r2": 0.094406,
+        "rmse_in_sample": 9.419919,
+        "sigma": 9.444754,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 21.277503,
+            "std_error": 1.104265,
+            "t_stat": 19.2685,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.16502,
+            "std_error": 0.072806,
+            "t_stat": 2.2666,
+            "p_normal_approx": 0.023415
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.400976,
+            "std_error": 0.099872,
+            "t_stat": 4.0149,
+            "p_normal_approx": 5.9e-05
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -6.150214,
+            "std_error": 5.8633,
+            "t_stat": -1.0489,
+            "p_normal_approx": 0.294209
+          },
+          {
+            "term": "home",
+            "coefficient": 1.800421,
+            "std_error": 0.433159,
+            "t_stat": 4.1565,
+            "p_normal_approx": 3.2e-05
+          },
+          {
+            "term": "starter_pass_epa_shrunk",
+            "coefficient": 25.375027,
+            "std_error": 3.780091,
+            "t_stat": 6.7128,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "starter_rush_epa_shrunk",
+            "coefficient": 1.469566,
+            "std_error": 1.674292,
+            "t_stat": 0.8777,
+            "p_normal_approx": 0.380094
+          },
+          {
+            "term": "starter_sack_rate_shrunk",
+            "coefficient": -1.051136,
+            "std_error": 15.113819,
+            "t_stat": -0.0695,
+            "p_normal_approx": 0.944553
+          },
+          {
+            "term": "starter_team_changed",
+            "coefficient": -0.792127,
+            "std_error": 0.647121,
+            "t_stat": -1.2241,
+            "p_normal_approx": 0.220922
+          },
+          {
+            "term": "starter_pass_epa_x_changed",
+            "coefficient": -8.543373,
+            "std_error": 10.391499,
+            "t_stat": -0.8222,
+            "p_normal_approx": 0.410991
+          }
+        ]
+      }
+    },
+    {
+      "season": 2026,
+      "week": 11,
+      "week_start_utc": "2026-11-20T01:15:00Z",
+      "train_rows": 1932,
+      "context_model": {
+        "n": 1932,
+        "p": 5,
+        "r2": 0.067321,
+        "rmse_in_sample": 9.564635,
+        "sigma": 9.577036,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 21.775834,
+            "std_error": 0.308156,
+            "t_stat": 70.6649,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.537294,
+            "std_error": 0.053396,
+            "t_stat": 10.0625,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.427545,
+            "std_error": 0.100897,
+            "t_stat": 4.2374,
+            "p_normal_approx": 2.3e-05
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -7.8557,
+            "std_error": 5.907234,
+            "t_stat": -1.3298,
+            "p_normal_approx": 0.18357
+          },
+          {
+            "term": "home",
+            "coefficient": 1.780465,
+            "std_error": 0.43578,
+            "t_stat": 4.0857,
+            "p_normal_approx": 4.4e-05
+          }
+        ]
+      },
+      "full_model": {
+        "n": 1932,
+        "p": 10,
+        "r2": 0.095739,
+        "rmse_in_sample": 9.417792,
+        "sigma": 9.44226,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 21.333555,
+            "std_error": 1.098226,
+            "t_stat": 19.4255,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.173816,
+            "std_error": 0.072437,
+            "t_stat": 2.3996,
+            "p_normal_approx": 0.016415
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.401496,
+            "std_error": 0.099605,
+            "t_stat": 4.0309,
+            "p_normal_approx": 5.6e-05
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -5.403735,
+            "std_error": 5.840955,
+            "t_stat": -0.9251,
+            "p_normal_approx": 0.35489
+          },
+          {
+            "term": "home",
+            "coefficient": 1.722503,
+            "std_error": 0.429816,
+            "t_stat": 4.0075,
+            "p_normal_approx": 6.1e-05
+          },
+          {
+            "term": "starter_pass_epa_shrunk",
+            "coefficient": 25.484147,
+            "std_error": 3.754571,
+            "t_stat": 6.7875,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "starter_rush_epa_shrunk",
+            "coefficient": 1.5008,
+            "std_error": 1.659297,
+            "t_stat": 0.9045,
+            "p_normal_approx": 0.365741
+          },
+          {
+            "term": "starter_sack_rate_shrunk",
+            "coefficient": -1.064871,
+            "std_error": 15.037782,
+            "t_stat": -0.0708,
+            "p_normal_approx": 0.943547
+          },
+          {
+            "term": "starter_team_changed",
+            "coefficient": -0.839825,
+            "std_error": 0.642921,
+            "t_stat": -1.3063,
+            "p_normal_approx": 0.191463
+          },
+          {
+            "term": "starter_pass_epa_x_changed",
+            "coefficient": -8.600175,
+            "std_error": 10.343311,
+            "t_stat": -0.8315,
+            "p_normal_approx": 0.405707
+          }
+        ]
+      }
+    },
+    {
+      "season": 2026,
+      "week": 12,
+      "week_start_utc": "2026-11-26T01:00:00Z",
+      "train_rows": 1958,
+      "context_model": {
+        "n": 1958,
+        "p": 5,
+        "r2": 0.069018,
+        "rmse_in_sample": 9.564915,
+        "sigma": 9.577152,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 21.728919,
+            "std_error": 0.30611,
+            "t_stat": 70.984,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.53889,
+            "std_error": 0.053179,
+            "t_stat": 10.1336,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.431681,
+            "std_error": 0.100771,
+            "t_stat": 4.2838,
+            "p_normal_approx": 1.8e-05
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -7.217102,
+            "std_error": 5.895296,
+            "t_stat": -1.2242,
+            "p_normal_approx": 0.220872
+          },
+          {
+            "term": "home",
+            "coefficient": 1.898898,
+            "std_error": 0.432884,
+            "t_stat": 4.3866,
+            "p_normal_approx": 1.2e-05
+          }
+        ]
+      },
+      "full_model": {
+        "n": 1958,
+        "p": 10,
+        "r2": 0.097865,
+        "rmse_in_sample": 9.415564,
+        "sigma": 9.4397,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 21.322799,
+            "std_error": 1.094269,
+            "t_stat": 19.4859,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.171458,
+            "std_error": 0.072168,
+            "t_stat": 2.3758,
+            "p_normal_approx": 0.017509
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.405299,
+            "std_error": 0.099451,
+            "t_stat": 4.0753,
+            "p_normal_approx": 4.6e-05
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -4.814541,
+            "std_error": 5.826538,
+            "t_stat": -0.8263,
+            "p_normal_approx": 0.408627
+          },
+          {
+            "term": "home",
+            "coefficient": 1.828105,
+            "std_error": 0.42685,
+            "t_stat": 4.2828,
+            "p_normal_approx": 1.8e-05
+          },
+          {
+            "term": "starter_pass_epa_shrunk",
+            "coefficient": 25.674381,
+            "std_error": 3.735695,
+            "t_stat": 6.8727,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "starter_rush_epa_shrunk",
+            "coefficient": 1.76725,
+            "std_error": 1.647246,
+            "t_stat": 1.0729,
+            "p_normal_approx": 0.283338
+          },
+          {
+            "term": "starter_sack_rate_shrunk",
+            "coefficient": -1.877405,
+            "std_error": 14.989752,
+            "t_stat": -0.1252,
+            "p_normal_approx": 0.900329
+          },
+          {
+            "term": "starter_team_changed",
+            "coefficient": -0.791732,
+            "std_error": 0.636987,
+            "t_stat": -1.2429,
+            "p_normal_approx": 0.213893
+          },
+          {
+            "term": "starter_pass_epa_x_changed",
+            "coefficient": -9.138138,
+            "std_error": 10.310669,
+            "t_stat": -0.8863,
+            "p_normal_approx": 0.375467
+          }
+        ]
+      }
+    },
+    {
+      "season": 2026,
+      "week": 13,
+      "week_start_utc": "2026-12-04T01:15:00Z",
+      "train_rows": 1990,
+      "context_model": {
+        "n": 1990,
+        "p": 5,
+        "r2": 0.068248,
+        "rmse_in_sample": 9.570636,
+        "sigma": 9.582682,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 21.754787,
+            "std_error": 0.303821,
+            "t_stat": 71.6039,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.536957,
+            "std_error": 0.052978,
+            "t_stat": 10.1356,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.436157,
+            "std_error": 0.10059,
+            "t_stat": 4.336,
+            "p_normal_approx": 1.5e-05
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -7.0074,
+            "std_error": 5.876223,
+            "t_stat": -1.1925,
+            "p_normal_approx": 0.233065
+          },
+          {
+            "term": "home",
+            "coefficient": 1.85525,
+            "std_error": 0.429644,
+            "t_stat": 4.3181,
+            "p_normal_approx": 1.6e-05
+          }
+        ]
+      },
+      "full_model": {
+        "n": 1990,
+        "p": 10,
+        "r2": 0.095324,
+        "rmse_in_sample": 9.430552,
+        "sigma": 9.454336,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 21.059207,
+            "std_error": 1.08613,
+            "t_stat": 19.3892,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.176962,
+            "std_error": 0.071942,
+            "t_stat": 2.4598,
+            "p_normal_approx": 0.013902
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.410676,
+            "std_error": 0.099363,
+            "t_stat": 4.1331,
+            "p_normal_approx": 3.6e-05
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -4.584572,
+            "std_error": 5.812429,
+            "t_stat": -0.7888,
+            "p_normal_approx": 0.430256
+          },
+          {
+            "term": "home",
+            "coefficient": 1.788352,
+            "std_error": 0.424146,
+            "t_stat": 4.2164,
+            "p_normal_approx": 2.5e-05
+          },
+          {
+            "term": "starter_pass_epa_shrunk",
+            "coefficient": 25.716419,
+            "std_error": 3.713019,
+            "t_stat": 6.926,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "starter_rush_epa_shrunk",
+            "coefficient": 1.547743,
+            "std_error": 1.635529,
+            "t_stat": 0.9463,
+            "p_normal_approx": 0.343983
+          },
+          {
+            "term": "starter_sack_rate_shrunk",
+            "coefficient": 2.062603,
+            "std_error": 14.869381,
+            "t_stat": 0.1387,
+            "p_normal_approx": 0.889676
+          },
+          {
+            "term": "starter_team_changed",
+            "coefficient": -0.602957,
+            "std_error": 0.631447,
+            "t_stat": -0.9549,
+            "p_normal_approx": 0.339637
+          },
+          {
+            "term": "starter_pass_epa_x_changed",
+            "coefficient": -13.043718,
+            "std_error": 10.189195,
+            "t_stat": -1.2802,
+            "p_normal_approx": 0.200492
+          }
+        ]
+      }
+    },
+    {
+      "season": 2026,
+      "week": 14,
+      "week_start_utc": "2026-12-11T01:15:00Z",
+      "train_rows": 2018,
+      "context_model": {
+        "n": 2018,
+        "p": 5,
+        "r2": 0.068495,
+        "rmse_in_sample": 9.569416,
+        "sigma": 9.581293,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 21.702901,
+            "std_error": 0.301656,
+            "t_stat": 71.9458,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.532757,
+            "std_error": 0.052783,
+            "t_stat": 10.0934,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.441122,
+            "std_error": 0.10037,
+            "t_stat": 4.395,
+            "p_normal_approx": 1.1e-05
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -6.183854,
+            "std_error": 5.856116,
+            "t_stat": -1.056,
+            "p_normal_approx": 0.290984
+          },
+          {
+            "term": "home",
+            "coefficient": 1.93837,
+            "std_error": 0.426585,
+            "t_stat": 4.5439,
+            "p_normal_approx": 6e-06
+          }
+        ]
+      },
+      "full_model": {
+        "n": 2018,
+        "p": 10,
+        "r2": 0.094711,
+        "rmse_in_sample": 9.433795,
+        "sigma": 9.457256,
+        "coefficients": [
+          {
+            "term": "intercept",
+            "coefficient": 20.907391,
+            "std_error": 1.078481,
+            "t_stat": 19.386,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "team_off_points_rel",
+            "coefficient": 0.176496,
+            "std_error": 0.07177,
+            "t_stat": 2.4592,
+            "p_normal_approx": 0.013925
+          },
+          {
+            "term": "opp_def_points_rel",
+            "coefficient": 0.414381,
+            "std_error": 0.099193,
+            "t_stat": 4.1775,
+            "p_normal_approx": 2.9e-05
+          },
+          {
+            "term": "opp_def_pass_epa_rel",
+            "coefficient": -3.690425,
+            "std_error": 5.795389,
+            "t_stat": -0.6368,
+            "p_normal_approx": 0.524264
+          },
+          {
+            "term": "home",
+            "coefficient": 1.886836,
+            "std_error": 0.421301,
+            "t_stat": 4.4786,
+            "p_normal_approx": 8e-06
+          },
+          {
+            "term": "starter_pass_epa_shrunk",
+            "coefficient": 25.538775,
+            "std_error": 3.687612,
+            "t_stat": 6.9256,
+            "p_normal_approx": 0.0
+          },
+          {
+            "term": "starter_rush_epa_shrunk",
+            "coefficient": 1.493019,
+            "std_error": 1.621878,
+            "t_stat": 0.9205,
+            "p_normal_approx": 0.357286
+          },
+          {
+            "term": "starter_sack_rate_shrunk",
+            "coefficient": 3.219557,
+            "std_error": 14.765419,
+            "t_stat": 0.218,
+            "p_normal_approx": 0.827392
+          },
+          {
+            "term": "starter_team_changed",
+            "coefficient": -0.49412,
+            "std_error": 0.628551,
+            "t_stat": -0.7861,
+            "p_normal_approx": 0.431794
+          },
+          {
+            "term": "starter_pass_epa_x_changed",
+            "coefficient": -13.681423,
+            "std_error": 10.099644,
+            "t_stat": -1.3546,
+            "p_normal_approx": 0.175531
+          }
+        ]
+      }
+    }
+  ]
+}

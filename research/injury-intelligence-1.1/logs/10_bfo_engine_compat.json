@@ -1,0 +1,38 @@
+{
+  "status": "BFO_ENGINE_COMPATIBILITY_VERIFIED",
+  "research_only": true,
+  "wager": "NO BET",
+  "engine": "research/bfo-engine-1.0/live_predict.py from origin/research/bfo-select-2.8@c1d69addb3eb5be10d167c9db5ac4fd33f4aeb4f",
+  "cutoff_mode": "wednesday_1100_et",
+  "source_sha256": "0c23e8caa0b72fd333d655eda254fd41501f279fccd48d62f2159a863d907156",
+  "integrated_sha256": "3a936d4199404cac3bbda955394b8c92b7bf0d7f7c2d80482d66b11adf9c41dd",
+  "source_games": 16,
+  "integrated_games": 16,
+  "engine_status": "RESEARCH_ONLY",
+  "engine_wager": "NO BET",
+  "interface": "ForecastEdge calibrated B-FO live prediction interface 1.0",
+  "pick_margin_total_adjustment_diffs": 0,
+  "diff_details": [],
+  "jax_hou_picks": {
+    "b_fo": "JAX",
+    "b_so": "JAX",
+    "model_b": "JAX"
+  },
+  "jax_hou_signed_margins": {
+    "b_fo": -6.0987,
+    "b_so": -6.1008,
+    "model_b": -6.42
+  },
+  "jax_hou_source_missing_flags": [
+    "HOU:injury_timestamp_unavailable",
+    "JAX:injury_timestamp_unavailable",
+    "roof_status_missing"
+  ],
+  "jax_hou_integrated_missing_flags": [
+    "HOU:injury_timestamp_unavailable",
+    "JAX:injury_final_status_pending_practice_used",
+    "roof_status_missing"
+  ],
+  "jax_hou_injury_rows_timestamp_verified": 1,
+  "note": "Actual B-FO engine accepts the enriched input. JAX side moves from injury_timestamp_unavailable to injury_final_status_pending_practice_used (fail-closed). No pick, margin, total, or adjustment changed; all games remain RESEARCH_ONLY and NO BET."
+}

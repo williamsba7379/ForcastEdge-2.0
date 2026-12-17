@@ -1,0 +1,408 @@
+{
+  "status": "CHRONOLOGICAL_WALK_FORWARD_COMPLETE",
+  "research_only": true,
+  "wager": "NO BET",
+  "design": {
+    "train": "Expanding window of all completed team-games strictly before the target week's first kickoff.",
+    "out_of_sample": "2024 Week 1 through 2026 Week 14; weekly refit with no future data.",
+    "target": "Team points scored in the game.",
+    "context_model_features": [
+      "team_off_points_rel",
+      "opp_def_points_rel",
+      "opp_def_pass_epa_rel",
+      "home"
+    ],
+    "new_model_features": [
+      "team_off_points_rel",
+      "opp_def_points_rel",
+      "opp_def_pass_epa_rel",
+      "home",
+      "starter_pass_epa_shrunk",
+      "starter_rush_epa_shrunk",
+      "starter_sack_rate_shrunk",
+      "starter_team_changed",
+      "starter_pass_epa_x_changed"
+    ],
+    "new_adjustment": "Difference in predicted team points between the replacement QB and the team's baseline QB, using prior cross-team QB history shrunk toward league mean; capped at +/-3 points; zero unless the starter changed and both QBs have >=24 prior dropbacks.",
+    "existing_c_qb_formula": "Same-team prior AYA difference * 0.35, 80 same-team attempt minimum for both QBs, capped +/-3; exact existing formula.",
+    "event_definition": "Listed game starter differs from the team's previous game starter (or prior-season mode starter in Week 1)."
+  },
+  "coverage": {
+    "out_of_sample_team_games": 1504,
+    "qb_change_team_game_events": 203,
+    "new_model_eligible_events": 173,
+    "existing_c_qb_eligible_events": 82,
+    "common_eligible_events": 82,
+    "new_model_coverage_pct_of_events": 85.22,
+    "existing_c_qb_coverage_pct_of_events": 40.39
+  },
+  "metrics": {
+    "all_out_of_sample_team_games": {
+      "label": "all out-of-sample team-games",
+      "n": 1504,
+      "base_context": {
+        "n": 1504,
+        "mae": 7.6901,
+        "rmse": 9.5905,
+        "bias_pred_minus_actual": -0.646
+      },
+      "existing_c_qb": {
+        "n": 1504,
+        "mae": 7.6859,
+        "rmse": 9.5842,
+        "bias_pred_minus_actual": -0.6482
+      },
+      "new_cross_team_adjustment": {
+        "n": 1504,
+        "mae": 7.6777,
+        "rmse": 9.5662,
+        "bias_pred_minus_actual": -0.6844
+      },
+      "mean_new_adjustment": -0.0384,
+      "mean_c_qb_adjustment": -0.0022,
+      "mean_residual_actual_minus_base": 0.646
+    },
+    "all_qb_change_events": {
+      "label": "all QB change events (ineligible methods receive zero adjustment)",
+      "n": 203,
+      "base_context": {
+        "n": 203,
+        "mae": 8.2759,
+        "rmse": 10.0556,
+        "bias_pred_minus_actual": 1.8007
+      },
+      "existing_c_qb": {
+        "n": 203,
+        "mae": 8.2452,
+        "rmse": 10.0108,
+        "bias_pred_minus_actual": 1.7844
+      },
+      "new_cross_team_adjustment": {
+        "n": 203,
+        "mae": 8.1845,
+        "rmse": 9.8825,
+        "bias_pred_minus_actual": 1.5162
+      },
+      "mean_new_adjustment": -0.2845,
+      "mean_c_qb_adjustment": -0.0163,
+      "mean_residual_actual_minus_base": -1.8007
+    },
+    "new_model_eligible_events": {
+      "label": "new model eligible QB change events",
+      "n": 173,
+      "base_context": {
+        "n": 173,
+        "mae": 8.4951,
+        "rmse": 10.2074,
+        "bias_pred_minus_actual": 1.5046
+      },
+      "existing_c_qb": {
+        "n": 173,
+        "mae": 8.459,
+        "rmse": 10.1556,
+        "bias_pred_minus_actual": 1.4855
+      },
+      "new_cross_team_adjustment": {
+        "n": 173,
+        "mae": 8.3879,
+        "rmse": 10.0071,
+        "bias_pred_minus_actual": 1.1708
+      },
+      "mean_new_adjustment": -0.3338,
+      "mean_c_qb_adjustment": -0.0191,
+      "mean_residual_actual_minus_base": -1.5046
+    },
+    "existing_c_qb_eligible_events": {
+      "label": "existing C-QB eligible QB change events",
+      "n": 82,
+      "base_context": {
+        "n": 82,
+        "mae": 8.1852,
+        "rmse": 9.671,
+        "bias_pred_minus_actual": 1.3138
+      },
+      "existing_c_qb": {
+        "n": 82,
+        "mae": 8.109,
+        "rmse": 9.5553,
+        "bias_pred_minus_actual": 1.2734
+      },
+      "new_cross_team_adjustment": {
+        "n": 82,
+        "mae": 7.9456,
+        "rmse": 9.5092,
+        "bias_pred_minus_actual": 1.0729
+      },
+      "mean_new_adjustment": -0.2409,
+      "mean_c_qb_adjustment": -0.0404,
+      "mean_residual_actual_minus_base": -1.3138
+    },
+    "common_eligible_events": {
+      "label": "common eligible QB change events",
+      "n": 82,
+      "base_context": {
+        "n": 82,
+        "mae": 8.1852,
+        "rmse": 9.671,
+        "bias_pred_minus_actual": 1.3138
+      },
+      "existing_c_qb": {
+        "n": 82,
+        "mae": 8.109,
+        "rmse": 9.5553,
+        "bias_pred_minus_actual": 1.2734
+      },
+      "new_cross_team_adjustment": {
+        "n": 82,
+        "mae": 7.9456,
+        "rmse": 9.5092,
+        "bias_pred_minus_actual": 1.0729
+      },
+      "mean_new_adjustment": -0.2409,
+      "mean_c_qb_adjustment": -0.0404,
+      "mean_residual_actual_minus_base": -1.3138
+    }
+  },
+  "by_season": [
+    {
+      "season": 2024,
+      "all_team_games": {
+        "label": "2024 all team-games",
+        "n": 544,
+        "base_context": {
+          "n": 544,
+          "mae": 7.4955,
+          "rmse": 9.4548,
+          "bias_pred_minus_actual": -0.8852
+        },
+        "existing_c_qb": {
+          "n": 544,
+          "mae": 7.4895,
+          "rmse": 9.4468,
+          "bias_pred_minus_actual": -0.8945
+        },
+        "new_cross_team_adjustment": {
+          "n": 544,
+          "mae": 7.4559,
+          "rmse": 9.4041,
+          "bias_pred_minus_actual": -0.9323
+        },
+        "mean_new_adjustment": -0.0471,
+        "mean_c_qb_adjustment": -0.0092,
+        "mean_residual_actual_minus_base": 0.8852
+      },
+      "qb_change_events": {
+        "label": "2024 QB change events",
+        "n": 83,
+        "base_context": {
+          "n": 83,
+          "mae": 8.0302,
+          "rmse": 10.0968,
+          "bias_pred_minus_actual": 2.2981
+        },
+        "existing_c_qb": {
+          "n": 83,
+          "mae": 7.9913,
+          "rmse": 10.0475,
+          "bias_pred_minus_actual": 2.2375
+        },
+        "new_cross_team_adjustment": {
+          "n": 83,
+          "mae": 7.7709,
+          "rmse": 9.7817,
+          "bias_pred_minus_actual": 1.9893
+        },
+        "mean_new_adjustment": -0.3088,
+        "mean_c_qb_adjustment": -0.0606,
+        "mean_residual_actual_minus_base": -2.2981
+      },
+      "common_eligible_events": {
+        "label": "2024 common eligible events",
+        "n": 32,
+        "base_context": {
+          "n": 32,
+          "mae": 7.9583,
+          "rmse": 9.8101,
+          "bias_pred_minus_actual": 2.1844
+        },
+        "existing_c_qb": {
+          "n": 32,
+          "mae": 7.8573,
+          "rmse": 9.678,
+          "bias_pred_minus_actual": 2.0272
+        },
+        "new_cross_team_adjustment": {
+          "n": 32,
+          "mae": 7.8117,
+          "rmse": 9.7941,
+          "bias_pred_minus_actual": 1.5825
+        },
+        "mean_new_adjustment": -0.6019,
+        "mean_c_qb_adjustment": -0.1572,
+        "mean_residual_actual_minus_base": -2.1844
+      }
+    },
+    {
+      "season": 2025,
+      "all_team_games": {
+        "label": "2025 all team-games",
+        "n": 544,
+        "base_context": {
+          "n": 544,
+          "mae": 7.7026,
+          "rmse": 9.6098,
+          "bias_pred_minus_actual": -0.5095
+        },
+        "existing_c_qb": {
+          "n": 544,
+          "mae": 7.7016,
+          "rmse": 9.6062,
+          "bias_pred_minus_actual": -0.5104
+        },
+        "new_cross_team_adjustment": {
+          "n": 544,
+          "mae": 7.7042,
+          "rmse": 9.5869,
+          "bias_pred_minus_actual": -0.5686
+        },
+        "mean_new_adjustment": -0.059,
+        "mean_c_qb_adjustment": -0.0008,
+        "mean_residual_actual_minus_base": 0.5095
+      },
+      "qb_change_events": {
+        "label": "2025 QB change events",
+        "n": 66,
+        "base_context": {
+          "n": 66,
+          "mae": 8.1208,
+          "rmse": 10.0178,
+          "bias_pred_minus_actual": 1.4961
+        },
+        "existing_c_qb": {
+          "n": 66,
+          "mae": 8.1129,
+          "rmse": 9.9891,
+          "bias_pred_minus_actual": 1.4892
+        },
+        "new_cross_team_adjustment": {
+          "n": 66,
+          "mae": 8.1343,
+          "rmse": 9.8346,
+          "bias_pred_minus_actual": 1.0095
+        },
+        "mean_new_adjustment": -0.4867,
+        "mean_c_qb_adjustment": -0.007,
+        "mean_residual_actual_minus_base": -1.4961
+      },
+      "common_eligible_events": {
+        "label": "2025 common eligible events",
+        "n": 22,
+        "base_context": {
+          "n": 22,
+          "mae": 8.5397,
+          "rmse": 10.0421,
+          "bias_pred_minus_actual": 1.8961
+        },
+        "existing_c_qb": {
+          "n": 22,
+          "mae": 8.516,
+          "rmse": 9.956,
+          "bias_pred_minus_actual": 1.8752
+        },
+        "new_cross_team_adjustment": {
+          "n": 22,
+          "mae": 8.4542,
+          "rmse": 9.8502,
+          "bias_pred_minus_actual": 1.5979
+        },
+        "mean_new_adjustment": -0.2982,
+        "mean_c_qb_adjustment": -0.0209,
+        "mean_residual_actual_minus_base": -1.8961
+      }
+    },
+    {
+      "season": 2026,
+      "all_team_games": {
+        "label": "2026 all team-games",
+        "n": 416,
+        "base_context": {
+          "n": 416,
+          "mae": 7.9282,
+          "rmse": 9.7404,
+          "bias_pred_minus_actual": -0.5117
+        },
+        "existing_c_qb": {
+          "n": 416,
+          "mae": 7.9221,
+          "rmse": 9.7327,
+          "bias_pred_minus_actual": -0.5064
+        },
+        "new_cross_team_adjustment": {
+          "n": 416,
+          "mae": 7.9331,
+          "rmse": 9.7477,
+          "bias_pred_minus_actual": -0.5117
+        },
+        "mean_new_adjustment": 0.0,
+        "mean_c_qb_adjustment": 0.0052,
+        "mean_residual_actual_minus_base": 0.5117
+      },
+      "qb_change_events": {
+        "label": "2026 QB change events",
+        "n": 54,
+        "base_context": {
+          "n": 54,
+          "mae": 8.8433,
+          "rmse": 10.0384,
+          "bias_pred_minus_actual": 1.4083
+        },
+        "existing_c_qb": {
+          "n": 54,
+          "mae": 8.797,
+          "rmse": 9.9809,
+          "bias_pred_minus_actual": 1.4487
+        },
+        "new_cross_team_adjustment": {
+          "n": 54,
+          "mae": 8.8816,
+          "rmse": 10.0929,
+          "bias_pred_minus_actual": 1.4083
+        },
+        "mean_new_adjustment": 0.0,
+        "mean_c_qb_adjustment": 0.0404,
+        "mean_residual_actual_minus_base": -1.4083
+      },
+      "common_eligible_events": {
+        "label": "2026 common eligible events",
+        "n": 28,
+        "base_context": {
+          "n": 28,
+          "mae": 8.1661,
+          "rmse": 9.2024,
+          "bias_pred_minus_actual": -0.1387
+        },
+        "existing_c_qb": {
+          "n": 28,
+          "mae": 8.0768,
+          "rmse": 9.0809,
+          "bias_pred_minus_actual": -0.0608
+        },
+        "new_cross_team_adjustment": {
+          "n": 28,
+          "mae": 7.699,
+          "rmse": 8.8857,
+          "bias_pred_minus_actual": 0.0781
+        },
+        "mean_new_adjustment": 0.2168,
+        "mean_c_qb_adjustment": 0.0779,
+        "mean_residual_actual_minus_base": 0.1387
+      }
+    }
+  ],
+  "limitations": [
+    "Observational backtest; QB changes are not randomized and can correlate with injuries, opponent, and roster context.",
+    "Team points regression is a research model, not a calibrated betting model; no market line or win probability is inferred.",
+    "The existing C-QB comparison uses its exact 80 same-team attempt gate; cross-team backups are more often blocked by that gate.",
+    "Sample sizes for common eligible events are modest; report uncertainty and do not promote to production."
+  ]
+}

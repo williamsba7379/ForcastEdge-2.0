@@ -1,0 +1,36 @@
+{
+  "created_at_utc": "2026-12-17T19:57:54Z",
+  "seasons": [
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "completed_games": 1024,
+  "qb_game_rows": 2480,
+  "team_game_rows": 2048,
+  "starter_evidence_rows": 39354,
+  "team_change_rows": 197,
+  "files": {
+    "qb_game_level_2023_2026.csv": {
+      "bytes": 616558,
+      "sha256": "4d1549ba9b9bf7a969a88aa5dec79d27d17bdf08e6f9d2d8cd2ff9117c570420"
+    },
+    "team_game_level_2023_2026.csv": {
+      "bytes": 851350,
+      "sha256": "ddceaaa89832dda2a7466e79e60939cb3784e2a69a7ebe6d80605c1db714ef8f"
+    },
+    "starter_evidence_2023_2026.csv": {
+      "bytes": 8377862,
+      "sha256": "386584cefc365fd61b2ec30e563de24ba13241a77031ebe1843d05e65c49aabb"
+    },
+    "qb_team_changes_2023_2026.csv": {
+      "bytes": 8987,
+      "sha256": "58233c8b175a6c846f055d67d167cccfd82a9b4810ee94c6bf0b2b82d06e885a"
+    },
+    "sources_manifest.json": {
+      "bytes": 4978,
+      "sha256": "f54157162ebfec8e6cf1598e93c62767c61ae20b4afcdf31d7c8b23c24ab14a7"
+    }
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "status": "FINAL_MODEL_FIT_BEFORE_WEDNESDAY_FREEZE",
+  "freeze_utc": "2026-12-16T16:00:00Z",
+  "training_rows": 2048,
+  "seasons": [
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "target": "points_for (team points scored)",
+  "new_model": {
+    "n": 2048,
+    "p": 10,
+    "r2": 0.093967,
+    "rmse_in_sample": 9.461903,
+    "sigma": 9.485088,
+    "coefficients": [
+      {
+        "term": "intercept",
+        "coefficient": 21.028844,
+        "std_error": 1.069849,
+        "t_stat": 19.6559,
+        "p_normal_approx": 0.0
+      },
+      {
+        "term": "team_off_points_rel",
+        "coefficient": 0.184525,
+        "std_error": 0.07167,
+        "t_stat": 2.5747,
+        "p_normal_approx": 0.010034
+      },
+      {
+        "term": "opp_def_points_rel",
+        "coefficient": 0.416692,
+        "std_error": 0.099261,
+        "t_stat": 4.198,
+        "p_normal_approx": 2.7e-05
+      },
+      {
+        "term": "opp_def_pass_epa_rel",
+        "coefficient": -3.752398,
+        "std_error": 5.796006,
+        "t_stat": -0.6474,
+        "p_normal_approx": 0.517366
+      },
+      {
+        "term": "home",
+        "coefficient": 1.912205,
+        "std_error": 0.419369,
+        "t_stat": 4.5597,
+        "p_normal_approx": 5e-06
+      },
+      {
+        "term": "starter_pass_epa_shrunk",
+        "coefficient": 24.771664,
+        "std_error": 3.667243,
+        "t_stat": 6.7548,
+        "p_normal_approx": 0.0
+      },
+      {
+        "term": "starter_rush_epa_shrunk",
+        "coefficient": 2.029146,
+        "std_error": 1.612982,
+        "t_stat": 1.258,
+        "p_normal_approx": 0.208389
+      },
+      {
+        "term": "starter_sack_rate_shrunk",
+        "coefficient": 1.960866,
+        "std_error": 14.664048,
+        "t_stat": 0.1337,
+        "p_normal_approx": 0.893625
+      },
+      {
+        "term": "starter_team_changed",
+        "coefficient": -0.66791,
+        "std_error": 0.624394,
+        "t_stat": -1.0697,
+        "p_normal_approx": 0.284757
+      },
+      {
+        "term": "starter_pass_epa_x_changed",
+        "coefficient": -10.898129,
+        "std_error": 10.039697,
+        "t_stat": -1.0855,
+        "p_normal_approx": 0.277699
+      }
+    ]
+  },
+  "context_model": {
+    "n": 2048,
+    "p": 5,
+    "r2": 0.068208,
+    "rmse_in_sample": 9.59546,
+    "sigma": 9.607195,
+    "coefficients": [
+      {
+        "term": "intercept",
+        "coefficient": 21.724465,
+        "std_error": 0.300247,
+        "t_stat": 72.3554,
+        "p_normal_approx": 0.0
+      },
+      {
+        "term": "team_off_points_rel",
+        "coefficient": 0.534201,
+        "std_error": 0.052717,
+        "t_stat": 10.1334,
+        "p_normal_approx": 0.0
+      },
+      {
+        "term": "opp_def_points_rel",
+        "coefficient": 0.44045,
+        "std_error": 0.100427,
+        "t_stat": 4.3858,
+        "p_normal_approx": 1.2e-05
+      },
+      {
+        "term": "opp_def_pass_epa_rel",
+        "coefficient": -6.031667,
+        "std_error": 5.854991,
+        "t_stat": -1.0302,
+        "p_normal_approx": 0.302928
+      },
+      {
+        "term": "home",
+        "coefficient": 1.958513,
+        "std_error": 0.424587,
+        "t_stat": 4.6127,
+        "p_normal_approx": 4e-06
+      }
+    ]
+  },
+  "leakage_controls": [
+    "All QB features use only QB game rows with kickoff strictly before the target kickoff.",
+    "League means and shrinkage baselines use only prior QB rows.",
+    "Team and opponent scoring/defense features use only completed games strictly before kickoff.",
+    "Team-change flag uses prior-season team identity only; no future roster or outcome data.",
+    "Final scenario profiles use only games strictly before 2026-12-16T16:00:00Z."
+  ],
+  "small_sample_protection": {
+    "pass_epa_shrinkage_dropbacks": 100.0,
+    "rush_epa_shrinkage_carries": 40.0,
+    "sack_rate_shrinkage_dropbacks": 100.0,
+    "minimum_prior_dropbacks_for_adjustment": 24.0,
+    "max_abs_team_points": 3.0,
+    "note": "Empirical-Bayes-style shrinkage toward prior league means plus a minimum sample gate and safety cap."
+  }
+}

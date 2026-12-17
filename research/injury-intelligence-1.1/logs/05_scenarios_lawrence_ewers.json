@@ -1,0 +1,168 @@
+{
+  "game_id": "2026_15_JAX_HOU",
+  "matchup": "Jacksonville Jaguars at Houston Texans",
+  "kickoff_utc": "2026-12-20T18:00:00Z",
+  "wednesday_freeze_utc": "2026-12-16T16:00:00Z",
+  "research_only": true,
+  "wager": "NO BET",
+  "preserved": {
+    "official_model_b_changed": false,
+    "frozen_predictions_changed": false,
+    "killa_b_changed": false,
+    "no_bet_preserved": true,
+    "production_deployed": false
+  },
+  "context_at_freeze": {
+    "team_off_points_rel": 1.240234,
+    "opp_def_points_rel": 0.240234,
+    "opp_def_pass_epa_rel": -0.048477,
+    "home": 0.0
+  },
+  "profiles": {
+    "Trevor Lawrence": {
+      "player_id": "00-0036971",
+      "prior_games": 56,
+      "prior_dropbacks": 1925.0,
+      "prior_attempts": 1811.0,
+      "prior_carries": 220.0,
+      "prior_sacks": 114.0,
+      "prior_passing_epa": 99.132024,
+      "prior_rushing_epa": 44.51316,
+      "pass_epa_raw_per_db": 0.051497,
+      "rush_epa_raw_per_carry": 0.202333,
+      "pass_epa_pdb_shrunk": 0.050145,
+      "rush_epa_pc_shrunk": 0.181967,
+      "sack_rate_shrunk": 0.059716,
+      "team_changed": 0,
+      "prior_teams": [
+        "JAX"
+      ],
+      "same_team_attempts": 1811.0,
+      "same_team_aya": 7.142463,
+      "cross_team_attempts": 1811.0,
+      "cross_team_aya": 7.142463,
+      "league_pass_epa_pdb": 0.024111,
+      "league_rush_epa_pc": 0.069957,
+      "league_sack_rate": 0.069253
+    },
+    "Quinn Ewers": {
+      "player_id": "00-0040234",
+      "prior_games": 5,
+      "prior_dropbacks": 94.0,
+      "prior_attempts": 86.0,
+      "prior_carries": 8.0,
+      "prior_sacks": 8.0,
+      "prior_passing_epa": -3.520947,
+      "prior_rushing_epa": -4.245864,
+      "pass_epa_raw_per_db": -0.037457,
+      "rush_epa_raw_per_carry": -0.530733,
+      "pass_epa_pdb_shrunk": -0.005721,
+      "rush_epa_pc_shrunk": -0.030158,
+      "sack_rate_shrunk": 0.076934,
+      "team_changed": 1,
+      "prior_teams": [
+        "JAX",
+        "MIA"
+      ],
+      "same_team_attempts": 3.0,
+      "same_team_aya": 2.666667,
+      "cross_team_attempts": 86.0,
+      "cross_team_aya": 6.453488,
+      "league_pass_epa_pdb": 0.024111,
+      "league_rush_epa_pc": 0.069957,
+      "league_sack_rate": 0.069253
+    }
+  },
+  "model_prediction_team_points_JAX": {
+    "context_with_Lawrence_baseline": 23.2682,
+    "context_with_Ewers_replacement": 20.8821,
+    "new_cross_team_adjustment_points": {
+      "eligible": true,
+      "raw_points": -2.386126,
+      "points": -2.39,
+      "capped": false,
+      "contributions": {
+        "starter_pass_epa_shrunk": -1.383894,
+        "starter_rush_epa_shrunk": -0.430433,
+        "starter_sack_rate_shrunk": 0.033762,
+        "starter_team_changed": -0.66791,
+        "starter_pass_epa_x_changed": 0.062348
+      }
+    },
+    "Lawrence_scenario_JAX_points": 23.27,
+    "Ewers_scenario_JAX_points": 20.88,
+    "note": "Team-points prediction is research context only; not a win probability or wager."
+  },
+  "existing_c_qb_formula": {
+    "eligible": false,
+    "points": 0.0,
+    "reason": "Fewer than 80 prior same-team passing attempts for baseline or replacement",
+    "baseline_same_team_attempts": 1811.0,
+    "replacement_same_team_attempts": 3.0,
+    "note": "Exact existing C-QB formula requires >=80 same-team attempts for both quarterbacks. Ewers has only 3 JAX attempts in 2026, so no adjustment is produced."
+  },
+  "cross_team_AYA_sensitivity": {
+    "label": "sensitivity_only_not_existing_C_QB",
+    "cross_team_AYA_baseline_Lawrence": 7.142463,
+    "cross_team_AYA_replacement_Ewers": 6.453488,
+    "raw_points": -0.241141,
+    "capped_points": -0.24,
+    "note": "Descriptive sensitivity only; existing C-QB formula requires same-team 80-attempt samples and returns no adjustment here."
+  },
+  "injury_triage": {
+    "cutoff_utc": "2026-12-16T16:00:00Z",
+    "team_status": "UNCERTAIN",
+    "official_starter_confirmed": false,
+    "review_required": true,
+    "Lawrence": {
+      "health_status": "UNCERTAIN",
+      "starter_status": "UNCONFIRMED",
+      "evidence_count": 1,
+      "rejected_late_count": 1,
+      "points": null,
+      "wager": "NO BET"
+    },
+    "Ewers": {
+      "health_status": "MISSING",
+      "starter_status": "CONDITIONAL_ONLY",
+      "evidence_count": 1,
+      "rejected_late_count": 0,
+      "points": null,
+      "wager": "NO BET"
+    },
+    "policy": "Official team evidence before the Wednesday 11:00 America/New_York freeze only; no starter confirmed; NO BET."
+  },
+  "scenarios": [
+    {
+      "name": "LAWRENCE_CLEARED_AND_STARTS",
+      "starter": "Trevor Lawrence",
+      "condition": "Conditional on Lawrence clearing concussion protocol before kickoff. No pre-freeze evidence confirms clearance or a start.",
+      "injury_triage_status_pre_freeze": "UNCERTAIN",
+      "starter_status_pre_freeze": "UNCONFIRMED",
+      "baseline_qb": "Trevor Lawrence",
+      "replacement_qb": null,
+      "new_cross_team_adjustment_points": 0.0,
+      "existing_c_qb_adjustment_points": 0.0,
+      "conditional_JAX_team_points": 23.27,
+      "wager": "NO BET",
+      "note": "Lawrence is the baseline starter, so no QB replacement adjustment applies. No starter confirmation exists before the freeze."
+    },
+    {
+      "name": "LAWRENCE_NOT_CLEARED_EWERS_STARTS",
+      "starter": "Quinn Ewers",
+      "condition": "Conditional on Lawrence not clearing protocol; official team article says Ewers will start if Lawrence cannot play. Not a pre-freeze confirmed starter.",
+      "injury_triage_status_pre_freeze": "UNCERTAIN",
+      "health_status_pre_freeze": "MISSING",
+      "starter_status_pre_freeze": "CONDITIONAL_ONLY",
+      "baseline_qb": "Trevor Lawrence",
+      "replacement_qb": "Quinn Ewers",
+      "new_cross_team_adjustment_points": -2.39,
+      "new_cross_team_adjustment_raw_points": -2.386126,
+      "existing_c_qb_adjustment_points": 0.0,
+      "conditional_JAX_team_points": 20.88,
+      "wager": "NO BET",
+      "note": "Research scenario only. The replacement has 86 cross-team attempts (2025 MIA plus 2026 JAX) and 24+ prior dropbacks, so the cross-team model uses shrunk evidence; the existing same-team C-QB formula blocks the adjustment."
+    }
+  ],
+  "no_production_action": "No confirmed starter exists at the pre-freeze cutoff. Staging and B-FO inputs receive timestamped triage metadata only; official picks, Model B, frozen predictions, KILLA B, and NO BET are unchanged."
+}

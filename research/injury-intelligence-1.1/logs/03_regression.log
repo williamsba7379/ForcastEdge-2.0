@@ -1,0 +1,55 @@
+ForecastEdge NFL Injury Intelligence 1.1 — chronological regression log
+Research only. NO BET. No production deployment.
+
+Completed games processed: 1024
+Team-games: 2048
+QB game rows: 2480
+Out-of-sample team-games: 1504
+QB change events: 203
+New model eligible events: 173 (85.22%)
+Existing C-QB eligible events: 82 (40.39%)
+Common eligible events: 82
+
+Backtest metrics by slice:
+  all_out_of_sample_team_games: n=1504
+    base_context: MAE=7.6901 RMSE=9.5905 bias=-0.646
+    existing_c_qb: MAE=7.6859 RMSE=9.5842 bias=-0.6482
+    new_cross_team_adjustment: MAE=7.6777 RMSE=9.5662 bias=-0.6844
+  all_qb_change_events: n=203
+    base_context: MAE=8.2759 RMSE=10.0556 bias=1.8007
+    existing_c_qb: MAE=8.2452 RMSE=10.0108 bias=1.7844
+    new_cross_team_adjustment: MAE=8.1845 RMSE=9.8825 bias=1.5162
+  new_model_eligible_events: n=173
+    base_context: MAE=8.4951 RMSE=10.2074 bias=1.5046
+    existing_c_qb: MAE=8.459 RMSE=10.1556 bias=1.4855
+    new_cross_team_adjustment: MAE=8.3879 RMSE=10.0071 bias=1.1708
+  existing_c_qb_eligible_events: n=82
+    base_context: MAE=8.1852 RMSE=9.671 bias=1.3138
+    existing_c_qb: MAE=8.109 RMSE=9.5553 bias=1.2734
+    new_cross_team_adjustment: MAE=7.9456 RMSE=9.5092 bias=1.0729
+  common_eligible_events: n=82
+    base_context: MAE=8.1852 RMSE=9.671 bias=1.3138
+    existing_c_qb: MAE=8.109 RMSE=9.5553 bias=1.2734
+    new_cross_team_adjustment: MAE=7.9456 RMSE=9.5092 bias=1.0729
+
+Final model before freeze (train rows=2048):
+  intercept: coef=21.028844 se=1.069849 t=19.6559 p~0.0
+  team_off_points_rel: coef=0.184525 se=0.07167 t=2.5747 p~0.010034
+  opp_def_points_rel: coef=0.416692 se=0.099261 t=4.198 p~2.7e-05
+  opp_def_pass_epa_rel: coef=-3.752398 se=5.796006 t=-0.6474 p~0.517366
+  home: coef=1.912205 se=0.419369 t=4.5597 p~5e-06
+  starter_pass_epa_shrunk: coef=24.771664 se=3.667243 t=6.7548 p~0.0
+  starter_rush_epa_shrunk: coef=2.029146 se=1.612982 t=1.258 p~0.208389
+  starter_sack_rate_shrunk: coef=1.960866 se=14.664048 t=0.1337 p~0.893625
+  starter_team_changed: coef=-0.66791 se=0.624394 t=-1.0697 p~0.284757
+  starter_pass_epa_x_changed: coef=-10.898129 se=10.039697 t=-1.0855 p~0.277699
+  In-sample R2=0.093967 RMSE=9.461903
+
+Lawrence vs Ewers scenarios:
+  New cross-team adjustment (Ewers replaces Lawrence): -2.39 points
+  Existing C-QB exact adjustment: 0.0 (Fewer than 80 prior same-team passing attempts for baseline or replacement)
+  Lawrence pre-freeze status: UNCERTAIN
+  Ewers conditional pre-freeze status: UNCERTAIN
+  Both scenarios remain RESEARCH_ONLY and NO BET.
+
+All metrics are observational research evidence, not a calibrated betting claim.
