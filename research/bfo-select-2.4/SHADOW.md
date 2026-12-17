@@ -1,0 +1,6 @@
+# Prospective shadow protocol — Research 2.4
+Research only. NO BET. Rule pinned at fb9ba5a80242280933cf8d7d98628814fe1c0d20.
+Weeks 16–18: Dec 23, Dec 30, Jan 6, Wednesday 11:00 America/New_York.
+Official delivery always takes priority. No production writes.
+For each verified scheduled game obtain original frozen B and independently executed B-FO with authentic pre-freeze evidence, factor states, signed margins, teams and exact game ID. Invoke select.mjs only on verified inputs. Record B, B-FO, Select winner, status, reason, evidence timestamps, source SHA and actual execution timestamp. Missing input or unavailable upstream execution: BLOCKED, no invented winner. Do not backdate. Preserve immutable research records before kickoff; late execution must be explicitly labeled and not counted as prospective. Grade against verified finals on identical covered games, separately report coverage, beneficial/harmful changes and net wins. No retuning. 
+This protocol is not a deployed scheduler or upstream prediction adapter. The selector checks supplied timestamps and states, not source authenticity. Verify correct game-week freeze and evidence provenance upstream. Live execution and independent archival receipt remain unverified.
