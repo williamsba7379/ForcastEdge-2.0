@@ -16,7 +16,7 @@ export function select(r) {
  const keys=["b_margin","b_fo_margin","matchup","rest"];
  if(keys.some(k=>r[k]===undefined||r[k]===null||String(r[k]).trim()===""||!Number.isFinite(Number(r[k]))))return blocked("missing margin or factor");
  const [b,fo,m,rest]=keys.map(k=>Number(r[k]));
- if(!b||!fo||(b>0?r.home:r.away)!==r.b_pick||(fo>0?r.home:r.away)!==r.b_fo_pick)return blocked("inconsistent margin");
+ if(!fo||(b>=0?r.home:r.away)!==r.b_pick||(fo>0?r.home:r.away)!==r.b_fo_pick)return blocked("inconsistent margin");
  const states=String(r.factor_states||"").split("|");
  if(states.length!==13||![4,5].every((i)=>states[i]===(Number(r[i===4?"rest":"matchup"])===0?"VZ":"NZ")))return blocked("unverified matchup or rest");
  const d=Math.sign(fo);
