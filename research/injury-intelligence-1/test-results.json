@@ -1,0 +1,70 @@
+{
+  "tests": [
+    {
+      "name": "concussion",
+      "pass": true
+    },
+    {
+      "name": "missing",
+      "pass": true
+    },
+    {
+      "name": "late",
+      "pass": true
+    },
+    {
+      "name": "exact cutoff",
+      "pass": true
+    },
+    {
+      "name": "unofficial",
+      "pass": true
+    },
+    {
+      "name": "wrong game",
+      "pass": true
+    },
+    {
+      "name": "out",
+      "pass": true
+    },
+    {
+      "name": "clearance",
+      "pass": true
+    },
+    {
+      "name": "conditional only",
+      "pass": true
+    },
+    {
+      "name": "questionable",
+      "pass": true
+    },
+    {
+      "name": "doubtful",
+      "pass": true
+    },
+    {
+      "name": "invalid timestamp",
+      "pass": true
+    }
+  ],
+  "actual": {
+    "status": "UNCERTAIN",
+    "review": true,
+    "evidence": [
+      {
+        "game": "JAX-HOU-W15",
+        "team": "JAX",
+        "player": "Trevor Lawrence",
+        "official": true,
+        "source": "https://www.jaguars.com/news/tight-timeline-liam-coen-gives-update-on-trevor-lawrence-day-after-week-14-win-over-steelers",
+        "published": "2026-12-16T14:53:00Z",
+        "status": "concussion_protocol"
+      }
+    ],
+    "bet": "NO BET",
+    "points": null
+  },
+  "limitations": "Reference logic only; official flag supplied by reviewer; no live acquisition or model integration."
+}
