@@ -1,0 +1,456 @@
+{
+  "analysis": "ForecastEdge Research 2.6 dependency manifest",
+  "api_keys_required": false,
+  "branch": "research/bfo-select-2.6",
+  "calibration": {
+    "artifact_path": "research/independent-audit/provenance/calibration.json",
+    "artifact_sha256": "7837757d24f8fc22337591673f9d0a858e2c9930f46edc1547d10ac7173e1cf6",
+    "calibration_id": "forecastedge-model-b-research2-prespecified-v1",
+    "fit_rows": 0,
+    "outcome_data_used_for_calibration": false,
+    "pin_sha256": "e29c296c8073b8ed20264070b249a3cb2f8f7b82449589844ce46a38bb38ca11"
+  },
+  "compressed_archive_added": false,
+  "entry_point": {
+    "command": "python3 research/bfo-select-2.6/run_wednesday_bfo.py --snapshots <snapshots.json> --out <output.json>",
+    "exact_selector_import": "research/bfo-select-2.4/select.mjs",
+    "path": "research/bfo-select-2.6/run_wednesday_bfo.py",
+    "selector_bridge": "research/bfo-select-2.6/select_bridge.mjs"
+  },
+  "external_free_sources": [
+    {
+      "authentication": "none",
+      "integrity": "raw bytes unchanged; SHA-256 and published GitHub release digest/size metadata verified",
+      "name": "nflverse-data GitHub releases",
+      "paid": false,
+      "urls": [
+        "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv.gz",
+        "https://github.com/nflverse/nflverse-data/releases/download/stats_team/stats_team_week_<year>.csv.gz",
+        "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_<year>.csv.gz",
+        "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_<year>.csv.gz",
+        "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_<year>.csv.gz"
+      ],
+      "used_by": "scripts/model_b_research2_fetch.py via acquire_evidence.py"
+    },
+    {
+      "authentication": "none",
+      "integrity": "archived forecast with explicit lead time before Wednesday 11:00 America/New_York freeze; not in-game observations",
+      "name": "Open-Meteo Previous Runs API",
+      "paid": false,
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast",
+      "used_by": "research/selective-cohort-2.1/analyze_selective_cohort.py and scripts/model_b_research2_fetch.py via acquire_evidence.py"
+    }
+  ],
+  "file_count": 48,
+  "files": [
+    {
+      "bytes": 8923,
+      "path": "research/bfo-engine-1.0/README.md",
+      "role": "Published calibrated B-FO engine package, live interface, reproduction, rehearsal, or logs",
+      "runtime": "text",
+      "sha256": "547f97677dd6da077b23ffbee1868cbef85068f85e78bcdd62c5e089b27c13e3",
+      "source": "unchanged prior published calibrated engine package (commit b2160ac49ec411ee204dad0166d7353f153b2c5e)"
+    },
+    {
+      "bytes": 6365,
+      "path": "research/bfo-engine-1.0/engine_manifest.json",
+      "role": "Published calibrated B-FO engine package, live interface, reproduction, rehearsal, or logs",
+      "runtime": "json",
+      "sha256": "41b38daa6e1cacf74ef3d9b00dc5f68da36469a6ae0003424e3642e5e53047da",
+      "source": "unchanged prior published calibrated engine package (commit b2160ac49ec411ee204dad0166d7353f153b2c5e)"
+    },
+    {
+      "bytes": 15179,
+      "path": "research/bfo-engine-1.0/live_predict.py",
+      "role": "Published calibrated B-FO engine package, live interface, reproduction, rehearsal, or logs",
+      "runtime": "python",
+      "sha256": "b7ed2b1a97b0d61050fb9597c31b985b798563b5d6f75f7be2cdd0fae1c08e6a",
+      "source": "unchanged prior published calibrated engine package (commit b2160ac49ec411ee204dad0166d7353f153b2c5e)"
+    },
+    {
+      "bytes": 503,
+      "path": "research/bfo-engine-1.0/logs/engine_execution_check.log",
+      "role": "Published calibrated B-FO engine package, live interface, reproduction, rehearsal, or logs",
+      "runtime": "text",
+      "sha256": "0b6e4939f8e3e014bb207e9530a1fd40adc00be13ae354b8b56e0ff82d979f0b",
+      "source": "unchanged prior published calibrated engine package (commit b2160ac49ec411ee204dad0166d7353f153b2c5e)"
+    },
+    {
+      "bytes": 172,
+      "path": "research/bfo-engine-1.0/logs/exit_codes.json",
+      "role": "Published calibrated B-FO engine package, live interface, reproduction, rehearsal, or logs",
+      "runtime": "json",
+      "sha256": "5ead24744b7050ee741ba9e55bdc5e86167ec1fabd6bb650f8a7946814a7c683",
+      "source": "unchanged prior published calibrated engine package (commit b2160ac49ec411ee204dad0166d7353f153b2c5e)"
+    },
+    {
+      "bytes": 5794,
+      "path": "research/bfo-engine-1.0/logs/rehearsal.log",
+      "role": "Published calibrated B-FO engine package, live interface, reproduction, rehearsal, or logs",
+      "runtime": "text",
+      "sha256": "d54eda4cd8bae7744ef622301c2001eb1e5e9c3a0eedd23ee9c45b0c8a951780",
+      "source": "unchanged prior published calibrated engine package (commit b2160ac49ec411ee204dad0166d7353f153b2c5e)"
+    },
+    {
+      "bytes": 874,
+      "path": "research/bfo-engine-1.0/logs/reproduction.log",
+      "role": "Published calibrated B-FO engine package, live interface, reproduction, rehearsal, or logs",
+      "runtime": "text",
+      "sha256": "da9308cc227e77b43f2bd340c6f4b6f1797cfa37b6a607217fbd602aac5e54b0",
+      "source": "unchanged prior published calibrated engine package (commit b2160ac49ec411ee204dad0166d7353f153b2c5e)"
+    },
+    {
+      "bytes": 4716,
+      "path": "research/bfo-engine-1.0/logs/reproduction_results.json",
+      "role": "Published calibrated B-FO engine package, live interface, reproduction, rehearsal, or logs",
+      "runtime": "json",
+      "sha256": "cb28b01f226d147258dff7a1206dd4d6cc818e718cc9201f857f2fb8b5f8257d",
+      "source": "unchanged prior published calibrated engine package (commit b2160ac49ec411ee204dad0166d7353f153b2c5e)"
+    },
+    {
+      "bytes": 6548,
+      "path": "research/bfo-engine-1.0/logs/unit_tests.log",
+      "role": "Published calibrated B-FO engine package, live interface, reproduction, rehearsal, or logs",
+      "runtime": "text",
+      "sha256": "12446105a2ec6f9f469c50705e17056259cffe438e527a912112514c7d699f5c",
+      "source": "unchanged prior published calibrated engine package (commit b2160ac49ec411ee204dad0166d7353f153b2c5e)"
+    },
+    {
+      "bytes": 4649,
+      "path": "research/bfo-engine-1.0/logs/verification.log",
+      "role": "Published calibrated B-FO engine package, live interface, reproduction, rehearsal, or logs",
+      "runtime": "text",
+      "sha256": "d40c8d60402ce5a35d765c2e28d31d2c750be9a363b8eed407f63c03d76e82b7",
+      "source": "unchanged prior published calibrated engine package (commit b2160ac49ec411ee204dad0166d7353f153b2c5e)"
+    },
+    {
+      "bytes": 17380,
+      "path": "research/bfo-engine-1.0/prospective_rehearsal.py",
+      "role": "Published calibrated B-FO engine package, live interface, reproduction, rehearsal, or logs",
+      "runtime": "python",
+      "sha256": "55a850d90c3bd0afbda34747e1a8b3f77e3b96a0304349b0429fea66b3a2e37b",
+      "source": "unchanged prior published calibrated engine package (commit b2160ac49ec411ee204dad0166d7353f153b2c5e)"
+    },
+    {
+      "bytes": 13271,
+      "path": "research/bfo-engine-1.0/rehearsal/summary_week15.json",
+      "role": "Published calibrated B-FO engine package, live interface, reproduction, rehearsal, or logs",
+      "runtime": "json",
+      "sha256": "04efb70b81734b32dac9ed3090c07b53b26ecbcf8789d26cd66e42750dbc08f4",
+      "source": "unchanged prior published calibrated engine package (commit b2160ac49ec411ee204dad0166d7353f153b2c5e)"
+    },
+    {
+      "bytes": 7546,
+      "path": "research/bfo-engine-1.0/rehearsal/weather_2026_week15.json",
+      "role": "Published calibrated B-FO engine package, live interface, reproduction, rehearsal, or logs",
+      "runtime": "json",
+      "sha256": "712cefa871f9162898a7f5c8088e9af28e6f4b2d08627fda82425e02428e85d5",
+      "source": "unchanged prior published calibrated engine package (commit b2160ac49ec411ee204dad0166d7353f153b2c5e)"
+    },
+    {
+      "bytes": 6353,
+      "path": "research/bfo-engine-1.0/rehearsal/week15_predictions.csv",
+      "role": "Published calibrated B-FO engine package, live interface, reproduction, rehearsal, or logs",
+      "runtime": "text",
+      "sha256": "e9d3e677b906427ed8b7ea17bc2bdcdef66e80912465c125fdecd0cda2463179",
+      "source": "unchanged prior published calibrated engine package (commit b2160ac49ec411ee204dad0166d7353f153b2c5e)"
+    },
+    {
+      "bytes": 15725,
+      "path": "research/bfo-engine-1.0/reproduce_bfo_select.py",
+      "role": "Published calibrated B-FO engine package, live interface, reproduction, rehearsal, or logs",
+      "runtime": "python",
+      "sha256": "53e6193d779bda131d440170c16630b7cfb00a94656c66e1444249452f6ae208",
+      "source": "unchanged prior published calibrated engine package (commit b2160ac49ec411ee204dad0166d7353f153b2c5e)"
+    },
+    {
+      "bytes": 6126,
+      "path": "research/bfo-engine-1.0/verify_publication.py",
+      "role": "Published calibrated B-FO engine package, live interface, reproduction, rehearsal, or logs",
+      "runtime": "python",
+      "sha256": "3a0b8dbf3c3ae4b612308b5e31fc6c5fc5697bf99eede3bded189323d17773f2",
+      "source": "unchanged prior published calibrated engine package (commit b2160ac49ec411ee204dad0166d7353f153b2c5e)"
+    },
+    {
+      "bytes": 59134,
+      "path": "research/causal-factor-attribution-2.3/analyze_causal_attribution.py",
+      "role": "Python dependency: factor states, causal attribution, disagreement rows",
+      "runtime": "python",
+      "sha256": "780abbe7a8ace2003f4a5c13f0d86ba9f94a95c7b34cbd3f31fcb4dd2d0effdf",
+      "source": "unchanged prior published calibrated engine package (commit b2160ac49ec411ee204dad0166d7353f153b2c5e)"
+    },
+    {
+      "bytes": 5320,
+      "path": "research/independent-audit/audit_causal.py",
+      "role": "Python dependency: independent audit, first/second-order factors, evidence validation, or calibration",
+      "runtime": "python",
+      "sha256": "13323c32d801273a18a93879ea6a976a03940944e17bee6bdd34fabab5e8b60a",
+      "source": "unchanged prior published calibrated engine package (commit b2160ac49ec411ee204dad0166d7353f153b2c5e)"
+    },
+    {
+      "bytes": 4720,
+      "path": "research/independent-audit/audit_core.py",
+      "role": "Python dependency: independent audit, first/second-order factors, evidence validation, or calibration",
+      "runtime": "python",
+      "sha256": "feb0732f95f12bb3aeeb9942613e10dfdf618f348a04a489dd1ebe4129223978",
+      "source": "unchanged prior published calibrated engine package (commit b2160ac49ec411ee204dad0166d7353f153b2c5e)"
+    },
+    {
+      "bytes": 7330,
+      "path": "research/independent-audit/audit_evidence.py",
+      "role": "Python dependency: independent audit, first/second-order factors, evidence validation, or calibration",
+      "runtime": "python",
+      "sha256": "6fc4c533ca5b39114ba57da0a234f56817f656c51ce2af8813b637cffa8df7f1",
+      "source": "unchanged prior published calibrated engine package (commit b2160ac49ec411ee204dad0166d7353f153b2c5e)"
+    },
+    {
+      "bytes": 6375,
+      "path": "research/independent-audit/audit_first_order.py",
+      "role": "Python dependency: independent audit, first/second-order factors, evidence validation, or calibration",
+      "runtime": "python",
+      "sha256": "855cfabfdd0cb4474936dd1ce418224364f6313e299ab9a0adc2e7f27cf65825",
+      "source": "unchanged prior published calibrated engine package (commit b2160ac49ec411ee204dad0166d7353f153b2c5e)"
+    },
+    {
+      "bytes": 3077,
+      "path": "research/independent-audit/audit_fixture.py",
+      "role": "Python dependency: independent audit, first/second-order factors, evidence validation, or calibration",
+      "runtime": "python",
+      "sha256": "a2daa1b199e2dcd4b56174217356e168f69a4a6773abc5ad09c2b8227173a4cf",
+      "source": "unchanged prior published calibrated engine package (commit b2160ac49ec411ee204dad0166d7353f153b2c5e)"
+    },
+    {
+      "bytes": 1613,
+      "path": "research/independent-audit/audit_parents.py",
+      "role": "Python dependency: independent audit, first/second-order factors, evidence validation, or calibration",
+      "runtime": "python",
+      "sha256": "8f9e7aac386ab1250287b2d289beef7b04055c4637efed74d721b32cf73c61b6",
+      "source": "unchanged prior published calibrated engine package (commit b2160ac49ec411ee204dad0166d7353f153b2c5e)"
+    },
+    {
+      "bytes": 534,
+      "path": "research/independent-audit/audit_predict.py",
+      "role": "Python dependency: independent audit, first/second-order factors, evidence validation, or calibration",
+      "runtime": "python",
+      "sha256": "39ae4fe63b864d0ab8af5633d4521334a2fde6d0b943250e0c07204de01f23a6",
+      "source": "unchanged prior published calibrated engine package (commit b2160ac49ec411ee204dad0166d7353f153b2c5e)"
+    },
+    {
+      "bytes": 8194,
+      "path": "research/independent-audit/audit_second_order.py",
+      "role": "Python dependency: independent audit, first/second-order factors, evidence validation, or calibration",
+      "runtime": "python",
+      "sha256": "445f1398109710476fca77cb4fc3f9e7016ccbe46425fc11bd375cf2a7b742e9",
+      "source": "unchanged prior published calibrated engine package (commit b2160ac49ec411ee204dad0166d7353f153b2c5e)"
+    },
+    {
+      "bytes": 7986,
+      "path": "research/independent-audit/audit_spec.py",
+      "role": "Python dependency: independent audit, first/second-order factors, evidence validation, or calibration",
+      "runtime": "python",
+      "sha256": "4b5e64aea39519c6161dd59eb835d1bb695f64ab14a39e7b46097d9a451eed18",
+      "source": "unchanged prior published calibrated engine package (commit b2160ac49ec411ee204dad0166d7353f153b2c5e)"
+    },
+    {
+      "bytes": 6373,
+      "path": "research/independent-audit/provenance/calibration.json",
+      "role": "Python dependency: independent audit, first/second-order factors, evidence validation, or calibration",
+      "runtime": "json",
+      "sha256": "7837757d24f8fc22337591673f9d0a858e2c9930f46edc1547d10ac7173e1cf6",
+      "source": "unchanged prior published calibrated engine package (commit b2160ac49ec411ee204dad0166d7353f153b2c5e)"
+    },
+    {
+      "bytes": 47750,
+      "path": "research/selective-cohort-2.1/analyze_selective_cohort.py",
+      "role": "Python dependency: Wednesday 11:00 America/New_York freeze, features, weather fetch",
+      "runtime": "python",
+      "sha256": "c1120f3c2585ccf588662ab62dfc1d256aed36b9d21980e87c3774d37e9f948e",
+      "source": "unchanged prior published calibrated engine package (commit b2160ac49ec411ee204dad0166d7353f153b2c5e)"
+    },
+    {
+      "bytes": 58036,
+      "path": "scripts/model_b_research2.py",
+      "role": "Python dependency: research data fetch, preparation, verification, or model engine",
+      "runtime": "python",
+      "sha256": "cc63b612d5d35f5f0c642343afc410a0151113cdda166aa16c4413dff52d4af1",
+      "source": "unchanged prior published calibrated engine package (commit b2160ac49ec411ee204dad0166d7353f153b2c5e)"
+    },
+    {
+      "bytes": 13415,
+      "path": "scripts/model_b_research2_fetch.py",
+      "role": "Python dependency: research data fetch, preparation, verification, or model engine",
+      "runtime": "python",
+      "sha256": "0f57726ccbbfcefb7a8bf310f84aa5b2033ade073303b25217fde80ff707fd16",
+      "source": "unchanged prior published calibrated engine package (commit b2160ac49ec411ee204dad0166d7353f153b2c5e)"
+    },
+    {
+      "bytes": 29875,
+      "path": "scripts/model_b_research2_prepare.py",
+      "role": "Python dependency: research data fetch, preparation, verification, or model engine",
+      "runtime": "python",
+      "sha256": "2064277fdf29df3cafca15a4fff1466308e0a0bb5f128c913402858ec9fbbcd7",
+      "source": "unchanged prior published calibrated engine package (commit b2160ac49ec411ee204dad0166d7353f153b2c5e)"
+    },
+    {
+      "bytes": 11353,
+      "path": "scripts/model_b_research2_verify.py",
+      "role": "Python dependency: research data fetch, preparation, verification, or model engine",
+      "runtime": "python",
+      "sha256": "6befbda5c77c1e224fcea476c6a59dd88fb88c7f31b89879af43d30887c03c03",
+      "source": "unchanged prior published calibrated engine package (commit b2160ac49ec411ee204dad0166d7353f153b2c5e)"
+    },
+    {
+      "bytes": 11540,
+      "path": "tests/test_bfo_engine_live.py",
+      "role": "Existing Python regression tests for research engine and live interface",
+      "runtime": "python",
+      "sha256": "dd6d9acfafc7964cab0b85d6c90116901362322d252dd2e75d1ff7ca0b41c272",
+      "source": "unchanged prior published calibrated engine package (commit b2160ac49ec411ee204dad0166d7353f153b2c5e)"
+    },
+    {
+      "bytes": 4277,
+      "path": "tests/test_model_b_independent_predictor.py",
+      "role": "Existing Python regression tests for research engine and live interface",
+      "runtime": "python",
+      "sha256": "96f7439c6fb632e164499752fee890e35efe04c72a8adf640b6af41d47bf2c50",
+      "source": "unchanged prior published calibrated engine package (commit b2160ac49ec411ee204dad0166d7353f153b2c5e)"
+    },
+    {
+      "bytes": 22387,
+      "path": "tests/test_model_b_research2.py",
+      "role": "Existing Python regression tests for research engine and live interface",
+      "runtime": "python",
+      "sha256": "db268ad32de82066a52316c75d72be5ea9910f8dfb5ced97d4169b04ddd8ae0e",
+      "source": "unchanged prior published calibrated engine package (commit b2160ac49ec411ee204dad0166d7353f153b2c5e)"
+    },
+    {
+      "bytes": 2052,
+      "path": "research/bfo-select-2.4/select.mjs",
+      "role": "Exact unchanged B-FO Select 2.4 rule source (rule ref fb9ba5a80242280933cf8d7d98628814fe1c0d20)",
+      "runtime": "node",
+      "sha256": "618e657e98978de15e7d82e63440547f15a8408c39e51c3b976ca8e087e63394",
+      "source": "unchanged Research 2.4/2.5 rule files (commit e742008d9f4e924d8bd9f715e36bdc45a1ce3e0e)"
+    },
+    {
+      "bytes": 1244,
+      "path": "research/bfo-select-2.4/SHADOW.md",
+      "role": "Exact unchanged B-FO Select 2.4 shadow protocol",
+      "runtime": "text",
+      "sha256": "62f7c8119f90771fac374de110736dd8756c916fa0764e4f37cf2882bd3c50f4",
+      "source": "unchanged Research 2.4/2.5 rule files (commit e742008d9f4e924d8bd9f715e36bdc45a1ce3e0e)"
+    },
+    {
+      "bytes": 1441,
+      "path": "research/bfo-select-2.4/validation.json",
+      "role": "Exact unchanged B-FO Select 2.4 validation record (60 rows, 0 blocked, total 578)",
+      "runtime": "json",
+      "sha256": "816331bf1ad332cc1cdfc37642c144cb36b58f7bab936dbbede5dd7a0cdd85e7",
+      "source": "unchanged Research 2.4/2.5 rule files (commit e742008d9f4e924d8bd9f715e36bdc45a1ce3e0e)"
+    },
+    {
+      "bytes": 11535,
+      "path": "research/bfo-select-2.6/run_wednesday_bfo.py",
+      "role": "Runnable Research 2.6 entry point: calibration check, calibrated engine, exact Select 2.4 bridge",
+      "runtime": "python",
+      "sha256": "632dd6b16f72ba065ff0574f587233f4654d2bd7f8d46b0f8ed689c48c0e2790",
+      "source": "Research 2.6 new uncompressed source file"
+    },
+    {
+      "bytes": 511,
+      "path": "research/bfo-select-2.6/select_bridge.mjs",
+      "role": "Thin JSON bridge importing exact unchanged ../bfo-select-2.4/select.mjs",
+      "runtime": "node",
+      "sha256": "f47f5030d72f8b86d372a3b03c4a1dc5bca664654bcb66b973929cdd078555d0",
+      "source": "Research 2.6 new uncompressed source file"
+    },
+    {
+      "bytes": 7645,
+      "path": "research/bfo-select-2.6/acquire_evidence.py",
+      "role": "Authentic free public evidence acquisition wrapper (nflverse-data releases + Open-Meteo Previous Runs)",
+      "runtime": "python",
+      "sha256": "30e2ea784d3dca07b63aa5f7981ee648cb7ca2663f9e3a50af08d544d24e3905",
+      "source": "Research 2.6 new uncompressed source file"
+    },
+    {
+      "bytes": 7021,
+      "path": "research/bfo-select-2.6/verify_select_2_4.py",
+      "role": "Exact Select 2.4 replay over 60 disagreements and 894-game baseline totals",
+      "runtime": "python",
+      "sha256": "1af7b82f31fabac2e019aa166de983b37eb8055f472bc6ad111f8c5c447b3026",
+      "source": "Research 2.6 new uncompressed source file"
+    },
+    {
+      "bytes": 8287,
+      "path": "research/bfo-select-2.6/verify_publication_2_6.py",
+      "role": "Read-only package, calibration pin, selector hash, manifest, log, and replay verification",
+      "runtime": "python",
+      "sha256": "565e607563b76402251b301315b49d8209d0d3509e24063a2d30b67abb445699",
+      "source": "Research 2.6 new uncompressed source file"
+    },
+    {
+      "bytes": 1191,
+      "path": "research/bfo-select-2.6/calibration_pin.json",
+      "role": "Pinned calibration reference (fit_rows 0, no outcome data)",
+      "runtime": "json",
+      "sha256": "593ac1eb7ee5d64cd4c2a35973ae2b64b56385331c9d79ae8d4f384c8b659529",
+      "source": "Research 2.6 new uncompressed source file"
+    },
+    {
+      "bytes": 555,
+      "path": "research/bfo-select-2.6/requirements.txt",
+      "role": "Python runtime requirements: >=3.11 standard library only",
+      "runtime": "text",
+      "sha256": "140dc1b2959fb8458969434265e2bd0c19b8d5e9dfc6454ba19f45b5a3436cd0",
+      "source": "Research 2.6 new uncompressed source file"
+    },
+    {
+      "bytes": 292,
+      "path": "research/bfo-select-2.6/package.json",
+      "role": "Node runtime requirements: >=18, empty dependencies",
+      "runtime": "json",
+      "sha256": "729b432e1e97280b33bebd57245589b6d03e282c74755a370df15d8ce03db7d7",
+      "source": "Research 2.6 new uncompressed source file"
+    },
+    {
+      "bytes": 6958,
+      "path": "research/bfo-select-2.6/README.md",
+      "role": "Research 2.6 package documentation and commands",
+      "runtime": "markdown",
+      "sha256": "6acf1e2a7144e8c2ca0fe68482339ad9e545092157f1c6c83fe596cc4d4d92e7",
+      "source": "Research 2.6 new uncompressed source file"
+    },
+    {
+      "bytes": 4436,
+      "path": "research/bfo-select-2.6/tests/test_bfo_select_2_6.py",
+      "role": "Research 2.6 unit tests for pin, exact Select 2.4, entry point, replay",
+      "runtime": "python",
+      "sha256": "32bc30e31e50a58b04f2ac7c3e65bd0e586cb7413b216d9d7202516c2b2c7e99",
+      "source": "Research 2.6 new uncompressed source file"
+    }
+  ],
+  "paid_services_used": false,
+  "research_only": true,
+  "runtimes": {
+    "node": {
+      "minimum": "18",
+      "npm_packages": [],
+      "package_file": "research/bfo-select-2.6/package.json",
+      "purpose": "Execute the exact unchanged B-FO Select 2.4 rule source"
+    },
+    "python": {
+      "minimum": "3.11",
+      "requirements_file": "research/bfo-select-2.6/requirements.txt",
+      "third_party_packages": []
+    }
+  },
+  "select_2_4_preservation": {
+    "invocation": "direct import by select_bridge.mjs; file is byte-for-byte unchanged",
+    "path": "research/bfo-select-2.4/select.mjs",
+    "rule_ref": "fb9ba5a80242280933cf8d7d98628814fe1c0d20",
+    "sha256": "618e657e98978de15e7d82e63440547f15a8408c39e51c3b976ca8e087e63394",
+    "validation": "research/bfo-select-2.4/validation.json"
+  },
+  "version": "1.0",
+  "wager": "NO BET",
+  "warning": "Research only. NO BET. Not for production, official picks, or stake changes."
+}

@@ -1,0 +1,20 @@
+{
+  "analysis": "Research 2.6 pinned calibration reference",
+  "research_only": true,
+  "wager": "NO BET",
+  "warning": "Research only. NO BET. Not for production, official picks, or stake changes.",
+  "calibration_id": "forecastedge-model-b-research2-prespecified-v1",
+  "pin_sha256": "e29c296c8073b8ed20264070b249a3cb2f8f7b82449589844ce46a38bb38ca11",
+  "canonical_hash_verified": true,
+  "artifact_path": "research/independent-audit/provenance/calibration.json",
+  "artifact_sha256": "7837757d24f8fc22337591673f9d0a858e2c9930f46edc1547d10ac7173e1cf6",
+  "fit_rows": 0,
+  "outcome_data_used_for_calibration": false,
+  "code_file_sha256": {
+    "scripts/model_b_research2.py": "cc63b612d5d35f5f0c642343afc410a0151113cdda166aa16c4413dff52d4af1",
+    "scripts/model_b_research2_prepare.py": "2064277fdf29df3cafca15a4fff1466308e0a0bb5f128c913402858ec9fbbcd7",
+    "scripts/model_b_research2_fetch.py": "0f57726ccbbfcefb7a8bf310f84aa5b2033ade073303b25217fde80ff707fd16",
+    "scripts/model_b_research2_verify.py": "6befbda5c77c1e224fcea476c6a59dd88fb88c7f31b89879af43d30887c03c03",
+    "tests/test_model_b_research2.py": "db268ad32de82066a52316c75d72be5ea9910f8dfb5ced97d4169b04ddd8ae0e"
+  }
+}

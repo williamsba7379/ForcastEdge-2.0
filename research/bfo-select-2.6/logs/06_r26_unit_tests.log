@@ -1,0 +1,29 @@
+test_calibration_pin_verified (test_bfo_select_2_6.Research26EntryPointTests.test_calibration_pin_verified) ... ok
+test_entry_point_cli_writes_output_and_summary (test_bfo_select_2_6.Research26EntryPointTests.test_entry_point_cli_writes_output_and_summary) ... ok
+test_entry_point_runs_engine_and_select_2_4 (test_bfo_select_2_6.Research26EntryPointTests.test_entry_point_runs_engine_and_select_2_4) ... ok
+test_exact_select_2_4_replays_578_of_894 (test_bfo_select_2_6.Research26EntryPointTests.test_exact_select_2_4_replays_578_of_894) ... ok
+test_exact_select_2_4_rule_sha256 (test_bfo_select_2_6.Research26EntryPointTests.test_exact_select_2_4_rule_sha256) ... ok
+test_selector_blocks_wrong_freeze (test_bfo_select_2_6.Research26EntryPointTests.test_selector_blocks_wrong_freeze) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.177s
+
+OK
+{
+  "blocked_count": 0,
+  "calibration_pin_sha256": "e29c296c8073b8ed20264070b249a3cb2f8f7b82449589844ce46a38bb38ca11",
+  "count": 1,
+  "games": [
+    {
+      "game_id": "2024_02_H_A",
+      "select_2_4_reason": null,
+      "selected_status": "RESEARCH_ONLY",
+      "selected_winner": "H"
+    }
+  ],
+  "out": "/tmp/tmp3m_fhmn_/out.json",
+  "select_2_4_sha256": "618e657e98978de15e7d82e63440547f15a8408c39e51c3b976ca8e087e63394",
+  "selected_count": 1,
+  "status": "RESEARCH_ONLY",
+  "wager": "NO BET"
+}

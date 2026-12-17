@@ -1,0 +1,83 @@
+OK games.csv.gz 519017 digest_match True
+OK stats_team_week_2023.csv.gz 76599 digest_match True
+OK stats_player_week_2023.csv.gz 1237414 digest_match True
+OK snap_counts_2023.csv.gz 500319 digest_match True
+OK injuries_2023.csv.gz 140729 digest_match None
+OK stats_team_week_2024.csv.gz 76775 digest_match True
+OK stats_player_week_2024.csv.gz 1243925 digest_match True
+OK snap_counts_2024.csv.gz 502822 digest_match True
+OK injuries_2024.csv.gz 157383 digest_match None
+OK stats_team_week_2025.csv.gz 76538 digest_match True
+OK stats_player_week_2025.csv.gz 1262001 digest_match True
+OK snap_counts_2025.csv.gz 504063 digest_match True
+OK injuries_2025.csv.gz 127360 digest_match True
+OK stats_team_week_2026.csv.gz 56542 digest_match True
+OK stats_player_week_2026.csv.gz 935482 digest_match True
+OK snap_counts_2026.csv.gz 368173 digest_match True
+OK injuries_2026.csv.gz 103211 digest_match True
+weather 2023 2023-09-07 2024-01-07 batch 1
+weather 2023 2023-09-07 2024-01-07 batch 2
+weather 2023 2023-09-07 2024-01-07 batch 3
+weather 2023 2023-09-07 2024-01-07 batch 4
+weather mapped 2023 272
+weather 2024 2024-09-05 2025-01-05 batch 1
+weather 2024 2024-09-05 2025-01-05 batch 2
+weather 2024 2024-09-05 2025-01-05 batch 3
+weather 2024 2024-09-05 2025-01-05 batch 4
+weather mapped 2024 272
+weather 2025 2025-09-04 2026-01-04 batch 1
+weather 2025 2025-09-04 2026-01-04 batch 2
+weather 2025 2025-09-04 2026-01-04 batch 3
+weather 2025 2025-09-04 2026-01-04 batch 4
+weather mapped 2025 272
+weather 2026 2026-09-09 2026-12-14 batch 1
+weather 2026 2026-09-09 2026-12-14 batch 2
+weather 2026 2026-09-09 2026-12-14 batch 3
+weather 2026 2026-09-09 2026-12-14 batch 4
+weather mapped 2026 208
+weather_games 1024 canonical_sha256 f882d74cf0383e4ebd861bc6e7db4701b5d29ab3ff6f7810bd041f7d5e626078
+{"all_evidence_before_cutoff": 1024, "pregame_records": 1024, "weather_games_loaded": 1024}
+weather 2026 2026-12-18 2026-12-22 batch 1
+weather 2026 2026-12-18 2026-12-22 batch 2
+{
+  "analysis": "Research 2.6 authentic evidence acquisition",
+  "cache_dir": "/workspace/chats/f08de51b29bcc5f0a44bc618/modelb_work/cache_r2_6",
+  "cache_manifest_verification": {
+    "files_verified": 18,
+    "manifest_sha256": "bf4bf3033b03ff02fbfdf283dd592454aa1ebf004e4b94aa771ce8da8d412bbf",
+    "mismatches": [],
+    "weather_games": 1024,
+    "weather_source": "Open-Meteo Previous Runs API archived forecast with fixed 24-hour lead time"
+  },
+  "fetch_ran": true,
+  "free_public_sources_only": true,
+  "out_dir": "/workspace/chats/f08de51b29bcc5f0a44bc618/modelb_work/bfo26_work",
+  "paid_services_used": false,
+  "prepare_metadata": {
+    "all_evidence_before_cutoff": 1024,
+    "completed_games": 1024,
+    "generated_at_utc": "2026-12-17T18:47:02.809907+00:00",
+    "injury_timestamp_verified_team_games": 1086,
+    "pregame_records": 1024,
+    "total_team_games": 2048,
+    "weather_games_loaded": 1024
+  },
+  "prepare_ran": true,
+  "research_only": true,
+  "wager": "NO BET",
+  "warning": "Research only. NO BET. Not for production, official picks, or stake changes.",
+  "weather_week": {
+    "lead_time_rule": "smallest N in 1..7 with forecast_valid_hour - N*24h < Wednesday freeze",
+    "model": "jma_seamless",
+    "outcomes_empty": true,
+    "retrieval_log_entries": 2,
+    "season": 2026,
+    "source": "Open-Meteo Previous Runs API archived forecast selected before the Wednesday 11:00 America/New_York freeze; not in-game observations",
+    "target_games": 16,
+    "weather_available_before_freeze": 16,
+    "weather_file": "/workspace/chats/f08de51b29bcc5f0a44bc618/modelb_work/bfo26_work/weather_2026_week15_live.json",
+    "weather_file_sha256": "c2627c9624463350a95320a35808682bacea1c35f53d71c632f3ddcb1d4a77bf",
+    "weather_games": 16,
+    "week": 15
+  }
+}

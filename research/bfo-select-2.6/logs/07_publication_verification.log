@@ -1,0 +1,72 @@
+{
+  "analysis": "Research 2.6 publication verification",
+  "calibration_pin_sha256": "e29c296c8073b8ed20264070b249a3cb2f8f7b82449589844ce46a38bb38ca11",
+  "checks": {
+    "calibration_code_file_hashes": {
+      "scripts/model_b_research2.py": {
+        "actual": "cc63b612d5d35f5f0c642343afc410a0151113cdda166aa16c4413dff52d4af1",
+        "expected": "cc63b612d5d35f5f0c642343afc410a0151113cdda166aa16c4413dff52d4af1",
+        "match": true
+      },
+      "scripts/model_b_research2_fetch.py": {
+        "actual": "0f57726ccbbfcefb7a8bf310f84aa5b2033ade073303b25217fde80ff707fd16",
+        "expected": "0f57726ccbbfcefb7a8bf310f84aa5b2033ade073303b25217fde80ff707fd16",
+        "match": true
+      },
+      "scripts/model_b_research2_prepare.py": {
+        "actual": "2064277fdf29df3cafca15a4fff1466308e0a0bb5f128c913402858ec9fbbcd7",
+        "expected": "2064277fdf29df3cafca15a4fff1466308e0a0bb5f128c913402858ec9fbbcd7",
+        "match": true
+      },
+      "scripts/model_b_research2_verify.py": {
+        "actual": "6befbda5c77c1e224fcea476c6a59dd88fb88c7f31b89879af43d30887c03c03",
+        "expected": "6befbda5c77c1e224fcea476c6a59dd88fb88c7f31b89879af43d30887c03c03",
+        "match": true
+      },
+      "tests/test_model_b_research2.py": {
+        "actual": "db268ad32de82066a52316c75d72be5ea9910f8dfb5ced97d4169b04ddd8ae0e",
+        "expected": "db268ad32de82066a52316c75d72be5ea9910f8dfb5ced97d4169b04ddd8ae0e",
+        "match": true
+      }
+    },
+    "calibration_pin_matches": true,
+    "compressed_files_in_package": [],
+    "dependency_files_checked": 48,
+    "dependency_hash_mismatches": [],
+    "dependency_manifest_no_paid_services": true,
+    "entry_point_calibration_verify": true,
+    "entry_point_select_rule_sha256": true,
+    "missing_required": [],
+    "no_new_compressed_archive_in_package": true,
+    "required_files_and_logs_present": true,
+    "select_2_4_exact_files_unchanged": true,
+    "select_2_4_file_sha256": {
+      "research/bfo-select-2.4/SHADOW.md": {
+        "actual": "62f7c8119f90771fac374de110736dd8756c916fa0764e4f37cf2882bd3c50f4",
+        "expected": "62f7c8119f90771fac374de110736dd8756c916fa0764e4f37cf2882bd3c50f4",
+        "match": true
+      },
+      "research/bfo-select-2.4/select.mjs": {
+        "actual": "618e657e98978de15e7d82e63440547f15a8408c39e51c3b976ca8e087e63394",
+        "expected": "618e657e98978de15e7d82e63440547f15a8408c39e51c3b976ca8e087e63394",
+        "match": true
+      },
+      "research/bfo-select-2.4/validation.json": {
+        "actual": "816331bf1ad332cc1cdfc37642c144cb36b58f7bab936dbbede5dd7a0cdd85e7",
+        "expected": "816331bf1ad332cc1cdfc37642c144cb36b58f7bab936dbbede5dd7a0cdd85e7",
+        "match": true
+      }
+    },
+    "select_2_4_replay_all_checks": true,
+    "select_2_4_replay_baseline_correct": 568,
+    "select_2_4_replay_disagreements": 60,
+    "select_2_4_replay_overrides": 40,
+    "select_2_4_replay_rule_correct": 578
+  },
+  "errors": [],
+  "research_only": true,
+  "select_2_4_sha256": "618e657e98978de15e7d82e63440547f15a8408c39e51c3b976ca8e087e63394",
+  "verification": "OK",
+  "wager": "NO BET",
+  "warning": "Research only. NO BET. Not for production, official picks, or stake changes."
+}

@@ -1,0 +1,188 @@
+{
+  "model_version": "Research 2.0",
+  "calibration_id": "forecastedge-model-b-research2-prespecified-v1",
+  "status": "prespecified_non_fitted",
+  "provenance_recorded_at_utc": "2026-12-17T13:53:26.142790+00:00",
+  "outcome_data_used_for_calibration": false,
+  "fit_rows": 0,
+  "feature_selection_used_outcomes": false,
+  "post_backtest_coefficient_changes": false,
+  "source_basis": "Model B-FO research conventions from 1.0; second-order terms prespecified as bounded fractions/modifiers of first-order parent effects",
+  "calibration_sha256": "e29c296c8073b8ed20264070b249a3cb2f8f7b82449589844ce46a38bb38ca11",
+  "config": {
+    "qb_out_points": 3.0,
+    "ol_out_points_each": 0.55,
+    "ol_out_max_players": 3,
+    "receiver_out_points_each": 0.35,
+    "receiver_out_max_players": 3,
+    "def_disruption_points_per_z": 0.55,
+    "def_disruption_cap": 1.5,
+    "matchup_pass_points_per_yd_per_att": 2.0,
+    "matchup_rush_points_per_yd_per_carry": 1.5,
+    "matchup_cap": 1.8,
+    "rest_points_per_day": 0.22,
+    "rest_cap": 1.25,
+    "first_order_cap": 7.0,
+    "second_order_cap": 1.5,
+    "final_adjustment_cap": 8.5,
+    "provisional_practice_weight": 0.5,
+    "weather_wind_per_mph_over_10": 0.15,
+    "weather_cold_per_degree_under_32": 0.06,
+    "weather_precip_per_mm_over_0_5": 0.2,
+    "weather_total_cap": 5.0,
+    "weather_pass_damping_per_mph_over_10": 0.04,
+    "weather_pass_damping_floor": 0.5,
+    "weather_x_pass_cap": 0.6,
+    "qb_x_opp_disruption_fraction_per_z": 0.12,
+    "qb_x_opp_disruption_cap": 0.7,
+    "ol_x_opp_disruption_fraction_per_z": 0.45,
+    "ol_x_opp_disruption_cap": 0.75,
+    "receiver_x_qb_fraction_per_qb_weight": 0.57,
+    "receiver_x_qb_cap": 0.6,
+    "rest_x_ol_short_week_days": 6,
+    "rest_x_ol_fraction_per_missing_day": 0.22,
+    "rest_x_ol_cap": 0.5,
+    "rest_x_matchup_fraction_per_week": 0.2,
+    "rest_x_matchup_cap": 0.4
+  },
+  "evidence_policy": {
+    "completion_buffer_minutes": 195,
+    "prior_history_rule": "same season; prior kickoff + 195 minutes strictly before target kickoff",
+    "injury_rule": "row date_modified must be present and strictly before target kickoff; otherwise fail closed",
+    "injury_timestamp_column": "date_modified",
+    "unverified_injury_rows_admitted": false,
+    "unverified_listed_starter_change_admitted": false,
+    "weather_rule": "Open-Meteo Previous Runs API archived forecast, fixed 24-hour lead time; valid hour - 24h < kickoff",
+    "weather_model": "jma_seamless",
+    "weather_lead_time_hours": 24,
+    "rest_rule": "derived from target kickoff minus last same-season prior kickoff; no postgame fields",
+    "missing_data_rule": "affected adjustment is zero and an explicit flag is emitted; no outcome-based imputation",
+    "market_data_rule": "evaluation label only; never a model input"
+  },
+  "causal_graph": {
+    "first_order": {
+      "qb_availability": {
+        "evidence": [
+          "verified_qb_availability"
+        ],
+        "parents": [
+          "evidence:verified_qb_availability"
+        ],
+        "target": "margin",
+        "owner": "availability"
+      },
+      "oline_injuries": {
+        "evidence": [
+          "verified_ol_availability"
+        ],
+        "parents": [
+          "evidence:verified_ol_availability"
+        ],
+        "target": "margin",
+        "owner": "availability"
+      },
+      "receivers": {
+        "evidence": [
+          "verified_receiver_availability"
+        ],
+        "parents": [
+          "evidence:verified_receiver_availability"
+        ],
+        "target": "margin",
+        "owner": "availability"
+      },
+      "defensive_disruption": {
+        "evidence": [
+          "prior_defensive_disruption"
+        ],
+        "parents": [
+          "evidence:prior_defensive_disruption"
+        ],
+        "target": "margin",
+        "owner": "defense"
+      },
+      "rest": {
+        "evidence": [
+          "schedule_rest_days"
+        ],
+        "parents": [
+          "evidence:schedule_rest_days"
+        ],
+        "target": "margin",
+        "owner": "rest"
+      },
+      "matchup": {
+        "evidence": [
+          "prior_pass_rush_efficiency"
+        ],
+        "parents": [
+          "evidence:prior_pass_rush_efficiency"
+        ],
+        "target": "margin",
+        "owner": "matchup"
+      }
+    },
+    "second_order": {
+      "qb_x_opp_disruption": {
+        "parents": [
+          "qb_availability",
+          "defensive_disruption"
+        ],
+        "form": "fraction_of_parent_team_penalty"
+      },
+      "oline_x_opp_disruption": {
+        "parents": [
+          "oline_injuries",
+          "defensive_disruption"
+        ],
+        "form": "fraction_of_parent_team_penalty"
+      },
+      "receivers_x_qb": {
+        "parents": [
+          "receivers",
+          "qb_availability"
+        ],
+        "form": "fraction_of_parent_team_penalty"
+      },
+      "weather_x_pass_matchup": {
+        "parents": [
+          "matchup"
+        ],
+        "moderator": "weather_wind",
+        "form": "damped_pass_component_minus_first_order_matchup"
+      },
+      "rest_x_oline": {
+        "parents": [
+          "rest",
+          "oline_injuries"
+        ],
+        "form": "fraction_of_parent_team_penalty"
+      },
+      "rest_x_matchup": {
+        "parents": [
+          "rest",
+          "matchup"
+        ],
+        "form": "fraction_of_parent_matchup_component"
+      }
+    },
+    "totals": {
+      "weather_total": {
+        "parents": [
+          "evidence:prior_weather_total"
+        ],
+        "target": "total",
+        "owner": "weather"
+      }
+    }
+  },
+  "code_file_sha256": {
+    "scripts/model_b_research2.py": "cc63b612d5d35f5f0c642343afc410a0151113cdda166aa16c4413dff52d4af1",
+    "scripts/model_b_research2_prepare.py": "2064277fdf29df3cafca15a4fff1466308e0a0bb5f128c913402858ec9fbbcd7",
+    "scripts/model_b_research2_fetch.py": "0f57726ccbbfcefb7a8bf310f84aa5b2033ade073303b25217fde80ff707fd16",
+    "scripts/model_b_research2_verify.py": "6befbda5c77c1e224fcea476c6a59dd88fb88c7f31b89879af43d30887c03c03",
+    "tests/test_model_b_research2.py": "db268ad32de82066a52316c75d72be5ea9910f8dfb5ced97d4169b04ddd8ae0e"
+  },
+  "raw_input_manifest_sha256": "dd8dc73f831bcad2ad11cf27cf6f3e7c2185d002a05ae84f30a61a247900f3e4",
+  "note": "Hash-authenticated provenance: engine pin, artifact hash, raw-source hashes, and repository commit anchor. Not third-party notarized."
+}

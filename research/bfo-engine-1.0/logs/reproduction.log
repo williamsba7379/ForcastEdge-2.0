@@ -1,0 +1,35 @@
+$ python3 research/bfo-engine-1.0/reproduce_bfo_select.py --out research/bfo-engine-1.0/logs/reproduction_results.json
+started_at_utc: 2026-12-17T17:57:35Z
+{
+  "all_checks_passed": true,
+  "baseline_correct": 568,
+  "beneficial_selected": 25,
+  "cohort": {
+    "completed_games": 1024,
+    "graded_games": 894,
+    "skipped_insufficient_history": 128,
+    "ties_excluded": 2
+  },
+  "delta_correct": 10,
+  "development_2023_2025": {
+    "baseline_correct": 453,
+    "delta_correct": 6,
+    "graded": 719,
+    "rule_correct": 459
+  },
+  "disagreements": 60,
+  "failed_checks": [],
+  "graded": 894,
+  "harmful_selected": 15,
+  "later_2026_check": {
+    "baseline_correct": 115,
+    "delta_correct": 4,
+    "graded": 175,
+    "rule_correct": 119
+  },
+  "overrides_selected": 40,
+  "rule_correct": 578,
+  "rule_id": "matchup_rest_guard",
+  "threshold_points": 1.5
+}
+exit_code: 0
