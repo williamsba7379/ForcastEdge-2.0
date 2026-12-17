@@ -1,0 +1,92 @@
+{
+  "ref": "fb9ba5a80242280933cf8d7d98628814fe1c0d20",
+  "sourceExact": true,
+  "rows": 60,
+  "blocked": 0,
+  "stats": [
+    {
+      "y": 2023,
+      "g": 6,
+      "h": 4,
+      "correct": 146
+    },
+    {
+      "y": 2024,
+      "g": 8,
+      "h": 4,
+      "correct": 162
+    },
+    {
+      "y": 2025,
+      "g": 6,
+      "h": 6,
+      "correct": 151
+    },
+    {
+      "y": 2026,
+      "g": 5,
+      "h": 1,
+      "correct": 119
+    }
+  ],
+  "logs": [
+    {
+      "name": "valid",
+      "pass": true
+    },
+    {
+      "name": "boundary",
+      "pass": true
+    },
+    {
+      "name": "below",
+      "pass": true
+    },
+    {
+      "name": "opposed matchup",
+      "pass": true
+    },
+    {
+      "name": "rest conflict",
+      "pass": true
+    },
+    {
+      "name": "missing rest",
+      "pass": true
+    },
+    {
+      "name": "missing history",
+      "pass": true
+    },
+    {
+      "name": "late weather",
+      "pass": true
+    },
+    {
+      "name": "wrong freeze",
+      "pass": true
+    },
+    {
+      "name": "direction",
+      "pass": true
+    },
+    {
+      "name": "unverified",
+      "pass": true
+    },
+    {
+      "name": "missing states",
+      "pass": true
+    },
+    {
+      "name": "zero margin",
+      "pass": true
+    },
+    {
+      "name": "zero margin wrong winner",
+      "pass": true
+    }
+  ],
+  "total": 578,
+  "scope": "60 disagreement rows plus previously verified baseline totals; not full engine execution"
+}
