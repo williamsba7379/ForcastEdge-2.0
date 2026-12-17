@@ -1,0 +1,99 @@
+{
+  "ref": "6042be87b8102403e43aa07925882740c2aeffa7",
+  "fixtureOnly": true,
+  "logs": [
+    {
+      "name": "complete fixture",
+      "pass": true,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "name": "official priority",
+      "pass": true,
+      "status": "BLOCKED",
+      "reason": "official priority"
+    },
+    {
+      "name": "missing row",
+      "pass": true,
+      "status": "BLOCKED",
+      "reason": "coverage"
+    },
+    {
+      "name": "duplicate rows",
+      "pass": true,
+      "status": "BLOCKED",
+      "reason": "coverage"
+    },
+    {
+      "name": "unverified evidence",
+      "pass": true,
+      "status": "BLOCKED",
+      "reason": "unverified slate"
+    },
+    {
+      "name": "missing history",
+      "pass": true,
+      "status": "BLOCKED",
+      "reason": "missing or late history_evidence_ts"
+    },
+    {
+      "name": "wrong week",
+      "pass": true,
+      "status": "BLOCKED",
+      "reason": "scope or early kickoff"
+    },
+    {
+      "name": "wrong Wednesday",
+      "pass": true,
+      "status": "BLOCKED",
+      "reason": "scope or early kickoff"
+    },
+    {
+      "name": "early kickoff",
+      "pass": true,
+      "status": "BLOCKED",
+      "reason": "scope or early kickoff"
+    },
+    {
+      "name": "upstream exception",
+      "pass": true,
+      "status": "BLOCKED",
+      "reason": "upstream or archive failure: Error: offline"
+    },
+    {
+      "name": "archive failure",
+      "pass": true,
+      "status": "BLOCKED",
+      "reason": "archive not verified"
+    },
+    {
+      "name": "late execution",
+      "pass": true,
+      "status": "BLOCKED",
+      "reason": "execution window"
+    },
+    {
+      "name": "archive overwrite",
+      "pass": true,
+      "status": "BLOCKED",
+      "reason": "archive not verified"
+    },
+    {
+      "name": "identical retry",
+      "pass": true,
+      "status": "RESEARCH_ONLY"
+    },
+    {
+      "name": "DST summer",
+      "pass": true
+    },
+    {
+      "name": "DST winter",
+      "pass": true
+    }
+  ],
+  "passed": 16,
+  "total": 16,
+  "live": "BLOCKED: authentic upstream verifier and persistent archive not connected"
+}
