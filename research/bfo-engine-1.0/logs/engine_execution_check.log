@@ -1,0 +1,14 @@
+$ python3 research/selective-cohort-2.1/analyze_selective_cohort.py --out-dir research/selective-cohort-2.1/_exec_check
+started_at_utc: 2026-12-17T18:00:17Z
+r21_exit_code: 0
+$ python3 research/causal-factor-attribution-2.3/analyze_causal_attribution.py
+r23_exit_code: 0
+{
+  "all_match": true,
+  "r21_csv_count": 19,
+  "r21_csv_files_match": true,
+  "r21_results_match_ignoring_generated_at": true,
+  "r23_data_files_match": true,
+  "r23_summary_match_ignoring_generated_at": true
+}
+compare_exit_code: 0

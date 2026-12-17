@@ -1,0 +1,531 @@
+            "definition": "On B-FO disagreement games, use the B-FO pick only when abs(matchup contribution) >= 1.5 points, the matchup contribution sign matches the override direction, and no nonzero first-order factor opposes the override; otherwise keep Model B. On games where B and B-FO agree, the pick is unchanged.",
+            "condition": lambda r: (
+                abs(r["prediction"]["adjustments"]["first_order"]["matchup"]) >= 1.5 - 1e-9
+                and r["_match_same"] and not r["_opposing_factors"]
+            ),
+        },
+    ]
+    dev_rows = [r for r in enriched if r["season"] in DEV_SEASONS]
+    later_rows = [r for r in enriched if r["season"] == LATER_SEASON]
+    results = []
+    for rule in rules:
+        results.append({
+            "rule_id": rule["rule_id"],
+            "definition": rule["definition"],
+            "development_seasons": list(DEV_SEASONS),
+            "development": evaluate_rule(rule["condition"], dev_rows),
+            "later_2026_check": evaluate_rule(rule["condition"], later_rows),
+            "all_894": evaluate_rule(rule["condition"], enriched),
+        })
+    baseline = {
+        "development": {
+            "graded": len(dev_rows),
+            "baseline_correct": sum(int(r["b_correct"]) for r in dev_rows),
+            "baseline_accuracy_pct": round(100.0 * sum(int(r["b_correct"]) for r in dev_rows) / len(dev_rows), 3),
+        },
+        "later_2026_check": {
+            "graded": len(later_rows),
+            "baseline_correct": sum(int(r["b_correct"]) for r in later_rows),
+            "baseline_accuracy_pct": round(100.0 * sum(int(r["b_correct"]) for r in later_rows) / len(later_rows), 3),
+        },
+        "all_894": {
+            "graded": len(enriched),
+            "baseline_correct": sum(int(r["b_correct"]) for r in enriched),
+            "baseline_accuracy_pct": round(100.0 * sum(int(r["b_correct"]) for r in enriched) / len(enriched), 3),
+        },
+    }
+    return {
+        "development_seasons": list(DEV_SEASONS),
+        "later_check_season": LATER_SEASON,
+        "note": "Rule definitions and thresholds use only pregame causal features and were set from the 2023-2025 development seasons. The 2026 result is a later-season check, not a production recommendation.",
+        "baseline": baseline,
+        "rules": results,
+    }
+
+
+def five_under_one_details(rows: Sequence[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    out = []
+    for r in rows:
+        if not (r["season"] == 2026 and abs(r["original_predicted_margin"]) < 1
+                and r["beneficial"]):
+            continue
+        pred = r["prediction"]
+        adj = pred["adjustments"]
+        fo = adj["first_order"]
+        so = adj["second_order"]
+        states = feature_evidence_states(r)
+        all_factor_order = [name for name, *_ in FACTOR_CATALOG]
+        second_order_names = [name for name, layer, *_ in FACTOR_CATALOG if layer == "second_order"]
+        all_missing_evidence = [
+            name for name in all_factor_order if states[name]["state"] == "missing_fail_closed"
+        ]
+        all_verified_zero = [
+            name for name in all_factor_order if states[name]["state"] == "verified_zero"
+        ]
+        override_dir = sign(r["b_fo_predicted_margin"] - r["original_predicted_margin"])
+        def pick_for_margin(m: float) -> str:
+            return r["home"] if m >= 0 else r["away"]
+        contributions = []
+        for name in ("qb_availability", "oline_injuries", "receivers",
+                     "defensive_disruption", "rest", "matchup"):
+            val = float(fo[name])
+            st = states[name]
+            role = "verified_zero" if abs(val) <= 1e-12 else (
+                "aligned" if sign(val) == override_dir else "opposing"
+            )
+            alone_flip = False
+            if abs(val) > 1e-12:
+                alone_flip = pick_for_margin(r["original_predicted_margin"] + val) != r["b_winner"]
+            contributions.append({
+                "factor": name,
+                "contribution_points": clean_num(val),
+                "evidence_state": st["state"],
+                "role": role,
+                "alone_flips_pick": alone_flip,
+            })
+        primary = [c["factor"] for c in contributions if c["alone_flips_pick"]]
+        aligned = [c["factor"] for c in contributions
+                   if c["role"] == "aligned" and not c["alone_flips_pick"]]
+        opposing = [c["factor"] for c in contributions if c["role"] == "opposing"]
+        missing_evidence_factors = [c["factor"] for c in contributions if c["evidence_state"] == "missing_fail_closed"]
+        verified_zero = [c["factor"] for c in contributions if c["evidence_state"] == "verified_zero"]
+        second_order = {k: clean_num(v) for k, v in so.items()}
+        out.append({
+            "game_id": r["game_id"],
+            "season": r["season"],
+            "week": r["week"],
+            "home": r["home"],
+            "away": r["away"],
+            "kickoff_utc": r["kickoff_utc"],
+            "wednesday_freeze_utc": r["wednesday_freeze_utc"],
+            "roof": r["roof"],
+            "original_predicted_margin": clean_num(r["original_predicted_margin"]),
+            "b_pick": r["b_winner"],
+            "b_fo_predicted_margin": clean_num(r["b_fo_predicted_margin"]),
+            "b_fo_pick": r["b_fo_winner"],
+            "actual_winner": r["actual_winner"],
+            "override_direction": "home" if override_dir > 0 else "away",
+            "b_fo_first_order_total": clean_num(adj["first_order_total"]),
+            "b_fo_second_order_total": clean_num(adj["second_order_total"]),
+            "b_fo_total_adjustment_so": clean_num(adj["total_adjustment_so"]),
+            "first_order_factors": {k: clean_num(v) for k, v in fo.items()},
+            "second_order_factors": second_order,
+            "weather_total_penalty": clean_num(adj["weather_total_penalty"]),
+            "weather": pred["team_evidence"].get("weather"),
+            "team_evidence": {
+                "home_defensive_disruption_z": pred["team_evidence"]["home"]["defensive_disruption_z"],
+                "away_defensive_disruption_z": pred["team_evidence"]["away"]["defensive_disruption_z"],
+                "home_rest_days": pred["team_evidence"]["home"]["rest_days"],
+                "away_rest_days": pred["team_evidence"]["away"]["rest_days"],
+                "home_pass_edge": pred["team_evidence"]["matchup"]["home_pass_edge"],
+                "home_rush_edge": pred["team_evidence"]["matchup"]["home_rush_edge"],
+            },
+            "evidence_timestamps": pred["evidence_timestamps"],
+            "missing_flags": list(pred.get("missing") or []),
+            "factor_responsibility": {
+                "primary_flip_factors": primary,
+                "supporting_aligned_factors": aligned,
+                "opposing_offset_factors": opposing,
+                "missing_evidence_factors": missing_evidence_factors,
+                "verified_zero_factors": verified_zero,
+                "factor_details": contributions,
+                "missing_evidence_factors_all_layers": all_missing_evidence,
+                "verified_zero_factors_all_layers": all_verified_zero,
+                "second_order_evidence_states": {k: states[k]["state"] for k in second_order_names},
+                "weather_total_penalty_state": states["weather_total_penalty"]["state"],
+            },
+        })
+    if len(out) != 5:
+        raise RuntimeError(f"expected five 2026 successful under-1 overrides, got {len(out)}")
+    return out
+
+
+def main() -> int:
+    rows = build_rows()
+    disagreements = [r for r in rows if r["disagreement"]]
+    if len(disagreements) != 60:
+        raise RuntimeError(f"expected 60 disagreements, got {len(disagreements)}")
+    if sum(1 for r in disagreements if r["beneficial"]) != 31:
+        raise RuntimeError("expected 31 beneficial overrides")
+    if sum(1 for r in disagreements if r["harmful"]) != 29:
+        raise RuntimeError("expected 29 harmful overrides")
+
+    factor_rows: List[Dict[str, Any]] = []
+    for r in disagreements:
+        factor_rows.extend(factor_rows_for_game(r))
+
+    # Evidence and double-count audits.
+    ev_audit = evidence_audit(disagreements)
+    if ev_audit["timestamp_errors"] != 0:
+        raise RuntimeError(f"timestamp errors: {ev_audit['timestamp_error_examples']}")
+    dc_audit = double_count_checks(disagreements)
+    if dc_audit["player_bucket_overlaps"] != 0 or dc_audit["forbidden_outcome_or_market_keys"] != 0:
+        raise RuntimeError("player bucket or forbidden key audit failed")
+
+    # Aggregate factor summary across the 60 disagreements.
+    factor_summary: Dict[str, Dict[str, Any]] = {}
+    for name, layer, label, source, is_so in FACTOR_CATALOG:
+        rows_f = [fr for fr in factor_rows if fr["factor"] == name]
+        assert len(rows_f) == len(disagreements)
+        meta = FACTOR_META[name]
+        factor_summary[name] = {
+            "label": label,
+            "layer": layer,
+            "enters_bf_margin": meta["enters_bf_margin"],
+            "enters_bs_margin": meta["enters_bs_margin"],
+            "enters_total": meta["enters_total"],
+            "nonzero_games": sum(1 for x in rows_f if x["evidence_state"] == "nonzero"),
+            "verified_zero_games": sum(1 for x in rows_f if x["evidence_state"] == "verified_zero"),
+            "missing_fail_closed_games": sum(1 for x in rows_f if x["evidence_state"] == "missing_fail_closed"),
+            "sum_points": clean_num(sum(x["contribution_points"] for x in rows_f)),
+            "sum_abs_points": clean_num(sum(abs(x["contribution_points"]) for x in rows_f)),
+            "sum_points_in_beneficial_games": clean_num(sum(
+                x["contribution_points"] for x in rows_f
+                if next(r for r in disagreements if r["game_id"] == x["game_id"])["beneficial"])),
+            "sum_points_in_harmful_games": clean_num(sum(
+                x["contribution_points"] for x in rows_f
+                if next(r for r in disagreements if r["game_id"] == x["game_id"])["harmful"])),
+        }
+
+    five = five_under_one_details(rows)
+    rules = candidate_rules(rows)
+
+    # Write disagreements CSV parts (20 games per part).
+    ROWS_DIR.mkdir(parents=True, exist_ok=True)
+    dis_header = [
+        "game_id", "season", "week", "kickoff", "wednesday_freeze", "home", "away",
+        "b_margin", "b_pick", "b_fo_margin", "b_fo_pick", "b_so_pick", "actual_winner",
+        "override_result", "under_1", "all_evidence_before_freeze",
+        "history_evidence_ts", "latest_prior_kickoff_ts", "weather_evidence_ts",
+        "weather_valid_ts", "weather_lead_days", "weather_lead_h", "injury_evidence_ts",
+        "injury_verified_sides", "b_fo_first_order_total", "b_fo_first_order_raw",
+        "b_fo_second_order_total", "b_fo_total_adjustment_so", "weather_total_penalty",
+        "missing_flags",
+    ]
+    dis_records = []
+    for r in disagreements:
+        pred = r["prediction"]
+        ev = pred["evidence_timestamps"]
+        adj = pred["adjustments"]
+        sides = pred["team_evidence"]
+        verified_sides = sum(int(bool(sides[s]["injury_evidence_timestamp_verified"])) for s in ("home", "away"))
+        weather = pred["team_evidence"].get("weather") or {}
+        dis_records.append({
+            "game_id": r["game_id"], "season": r["season"], "week": r["week"],
+            "kickoff": short_ts(r["kickoff_utc"]),
+            "wednesday_freeze": short_ts(r["wednesday_freeze_utc"]),
+            "home": r["home"], "away": r["away"],
+            "b_margin": short_number(r["original_predicted_margin"]),
+            "b_pick": r["b_winner"],
+            "b_fo_margin": short_number(r["b_fo_predicted_margin"]),
+            "b_fo_pick": r["b_fo_winner"],
+            "b_so_pick": r["b_so_winner"],
+            "actual_winner": r["actual_winner"],
+            "override_result": "beneficial" if r["beneficial"] else "harmful",
+            "under_1": int(abs(r["original_predicted_margin"]) < 1),
+            "all_evidence_before_freeze": str(bool(ev.get("all_evidence_before_cutoff"))).lower(),
+            "history_evidence_ts": short_ts(ev.get("latest_prior_available_at_utc")),
+            "latest_prior_kickoff_ts": short_ts(ev.get("latest_prior_kickoff_utc")),
+            "weather_evidence_ts": short_ts(ev.get("weather_available_at_utc")),
+            "weather_valid_ts": short_ts(ev.get("weather_valid_at_utc")),
+            "weather_lead_days": weather.get("lead_days", ""),
+            "weather_lead_h": ev.get("weather_lead_time_hours", ""),
+            "injury_evidence_ts": short_ts(ev.get("max_injury_available_at_utc"), seconds=True),
+            "injury_verified_sides": verified_sides,
+            "b_fo_first_order_total": short_number(adj["first_order_total"]),
+            "b_fo_first_order_raw": short_number(adj["first_order_raw"]),
+            "b_fo_second_order_total": short_number(adj["second_order_total"]),
+            "b_fo_total_adjustment_so": short_number(adj["total_adjustment_so"]),
+            "weather_total_penalty": short_number(adj["weather_total_penalty"]),
+            "missing_flags": ";".join(pred.get("missing") or []),
+        })
+    file_manifest: List[Dict[str, Any]] = []
+    dis_chunks = chunk_csv_records(dis_header, dis_records, max_bytes=16000)
+    for i, chunk in enumerate(dis_chunks, start=1):
+        file_manifest.append(write_csv(
+            ROWS_DIR / f"disagreements_part{i:02d}.csv", dis_header,
+            [[row.get(h, "") for h in dis_header] for row in chunk],
+        ))
+
+    # Write long-format factor contribution rows, chunked by whole games.
+    fac_header = [
+        "game_id", "season", "week", "layer", "factor", "contribution_points",
+        "evidence_state", "missing_flag", "evidence_source", "parent_factors",
+        "enters_bf_margin", "enters_bs_margin", "enters_total",
+    ]
+    fac_records = []
+    for fr in factor_rows:
+        fac_records.append({h: fr.get(h, "") for h in fac_header})
+    # Chunk by whole game: each game has 13 rows.
+    fac_chunks = chunk_game_groups(fac_header, fac_records, len(FACTOR_CATALOG), max_bytes=16000)
+    for i, chunk in enumerate(fac_chunks, start=1):
+        file_manifest.append(write_csv(
+            ROWS_DIR / f"factor_contributions_part{i:02d}.csv", fac_header,
+            [[x.get(h, "") for h in fac_header] for x in chunk],
+        ))
+
+    # Five 2026 under-1 overrides wide CSV.
+    five_header = [
+        "game_id", "season", "week", "kickoff", "wednesday_freeze", "home", "away",
+        "orig_margin", "b_pick", "b_fo_margin", "b_fo_pick", "actual_winner",
+        "first_order_total", "qb_availability", "oline_injuries", "receivers",
+        "defensive_disruption", "rest", "matchup", "weather_total_penalty",
+        "second_order_total", "qb_x_opp_disruption", "oline_x_opp_disruption",
+        "receivers_x_qb", "weather_x_pass_matchup", "rest_x_oline", "rest_x_matchup",
+        "primary_flip_factors", "supporting_aligned_factors", "opposing_offset_factors",
+        "missing_evidence_factors", "verified_zero_factors", "missing_flags",
+    ]
+    five_rows = []
+    for g in five:
+        row_map = {
+            "game_id": g["game_id"], "season": g["season"], "week": g["week"],
+            "kickoff": short_ts(g["kickoff_utc"]),
+            "wednesday_freeze": short_ts(g["wednesday_freeze_utc"]),
+            "home": g["home"], "away": g["away"],
+            "orig_margin": short_number(g["original_predicted_margin"]),
+            "b_pick": g["b_pick"],
+            "b_fo_margin": short_number(g["b_fo_predicted_margin"]),
+            "b_fo_pick": g["b_fo_pick"], "actual_winner": g["actual_winner"],
+            "first_order_total": short_number(g["b_fo_first_order_total"]),
+            "second_order_total": short_number(g["b_fo_second_order_total"]),
+            "primary_flip_factors": ";".join(g["factor_responsibility"]["primary_flip_factors"]),
+            "supporting_aligned_factors": ";".join(g["factor_responsibility"]["supporting_aligned_factors"]),
+            "opposing_offset_factors": ";".join(g["factor_responsibility"]["opposing_offset_factors"]),
+            "missing_evidence_factors": ";".join(g["factor_responsibility"]["missing_evidence_factors"]),
+            "verified_zero_factors": ";".join(g["factor_responsibility"]["verified_zero_factors"]),
+            "missing_flags": ";".join(g["missing_flags"]),
+        }
+        for k, v in g["first_order_factors"].items():
+            row_map[k] = short_number(v)
+        for k, v in g["second_order_factors"].items():
+            row_map[k] = short_number(v)
+        row_map["weather_total_penalty"] = short_number(g["weather_total_penalty"])
+        five_rows.append(row_map)
+    file_manifest.append(write_csv(
+        OUT_DIR / "five_2026_under1_overrides.csv", five_header,
+        [[r.get(h, "") for h in five_header] for r in five_rows],
+    ))
+
+    # Candidate rules CSV.
+    rule_header = [
+        "rule_id", "definition", "development_seasons",
+        "development_graded", "development_baseline_correct", "development_rule_correct",
+        "development_delta", "development_overrides", "development_beneficial", "development_harmful",
+        "later_2026_graded", "later_2026_baseline_correct", "later_2026_rule_correct",
+        "later_2026_delta", "later_2026_overrides", "later_2026_beneficial", "later_2026_harmful",
+        "five_2026_under1_selected", "all_graded", "all_baseline_correct", "all_rule_correct", "all_delta",
+    ]
+    rule_records = []
+    for rule in rules["rules"]:
+        d, h, a = rule["development"], rule["later_2026_check"], rule["all_894"]
+        rule_records.append({
+            "rule_id": rule["rule_id"], "definition": rule["definition"],
+            "development_seasons": "2023-2025",
+            "development_graded": d["graded"],
+            "development_baseline_correct": d["baseline_correct"],
+            "development_rule_correct": d["rule_correct"],
+            "development_delta": d["delta_correct"],
+            "development_overrides": d["overrides_selected"],
+            "development_beneficial": d["beneficial_selected"],
+            "development_harmful": d["harmful_selected"],
+            "later_2026_graded": h["graded"],
+            "later_2026_baseline_correct": h["baseline_correct"],
+            "later_2026_rule_correct": h["rule_correct"],
+            "later_2026_delta": h["delta_correct"],
+            "later_2026_overrides": h["overrides_selected"],
+            "later_2026_beneficial": h["beneficial_selected"],
+            "later_2026_harmful": h["harmful_selected"],
+            "five_2026_under1_selected": h["five_2026_under1_selected"],
+            "all_graded": a["graded"], "all_baseline_correct": a["baseline_correct"],
+            "all_rule_correct": a["rule_correct"], "all_delta": a["delta_correct"],
+        })
+    file_manifest.append(write_csv(
+        OUT_DIR / "candidate_rules.csv", rule_header,
+        [[r.get(h, "") for h in rule_header] for r in rule_records],
+    ))
+
+    # Final compact publication CSV: one row per disagreement with metadata,
+    # all 13 factor contributions, evidence-state codes, and missing flags.
+    wide_header = [
+        "game_id", "season", "week", "kickoff", "wednesday_freeze", "home", "away", "roof",
+        "b_margin", "b_pick", "b_fo_margin", "b_fo_pick", "b_so_pick", "actual_winner",
+        "override_result", "under_1", "all_evidence_before_freeze",
+        "history_evidence_ts", "latest_prior_kickoff_ts", "weather_evidence_ts",
+        "weather_valid_ts", "weather_lead_days", "weather_lead_h", "injury_evidence_ts",
+        "injury_verified_sides", "first_order_total", "second_order_total", "total_adjustment_so",
+        "qb_availability", "oline_injuries", "defensive_disruption", "receivers", "rest", "matchup",
+        "weather_total_penalty", "qb_x_opp_disruption", "oline_x_opp_disruption",
+        "receivers_x_qb", "weather_x_pass_matchup", "rest_x_oline", "rest_x_matchup",
+        "factor_states", "missing_flags",
+    ]
+    state_order = [name for name, *_ in FACTOR_CATALOG]
+    state_codes = {"nonzero": "NZ", "verified_zero": "VZ", "missing_fail_closed": "MZ"}
+    wide_records = []
+    for r in disagreements:
+        pred = r["prediction"]
+        ev = pred["evidence_timestamps"]
+        adj = pred["adjustments"]
+        states = feature_evidence_states(r)
+        sides = pred["team_evidence"]
+        verified_sides = sum(int(bool(sides[s]["injury_evidence_timestamp_verified"])) for s in ("home", "away"))
+        weather = pred["team_evidence"].get("weather") or {}
+        row_map: Dict[str, Any] = {
+            "game_id": r["game_id"], "season": r["season"], "week": r["week"],
+            "kickoff": short_ts(r["kickoff_utc"]),
+            "wednesday_freeze": short_ts(r["wednesday_freeze_utc"]),
+            "home": r["home"], "away": r["away"], "roof": r["roof"],
+            "b_margin": short_number(r["original_predicted_margin"]),
+            "b_pick": r["b_winner"],
+            "b_fo_margin": short_number(r["b_fo_predicted_margin"]),
+            "b_fo_pick": r["b_fo_winner"], "b_so_pick": r["b_so_winner"],
+            "actual_winner": r["actual_winner"],
+            "override_result": "beneficial" if r["beneficial"] else "harmful",
+            "under_1": int(abs(r["original_predicted_margin"]) < 1),
+            "all_evidence_before_freeze": str(bool(ev.get("all_evidence_before_cutoff"))).lower(),
+            "history_evidence_ts": short_ts(ev.get("latest_prior_available_at_utc")),
+            "latest_prior_kickoff_ts": short_ts(ev.get("latest_prior_kickoff_utc")),
+            "weather_evidence_ts": short_ts(ev.get("weather_available_at_utc")),
+            "weather_valid_ts": short_ts(ev.get("weather_valid_at_utc")),
+            "weather_lead_days": weather.get("lead_days", ""),
+            "weather_lead_h": ev.get("weather_lead_time_hours", ""),
+            "injury_evidence_ts": short_ts(ev.get("max_injury_available_at_utc"), seconds=True),
+            "injury_verified_sides": verified_sides,
+            "first_order_total": short_number(adj["first_order_total"]),
+            "second_order_total": short_number(adj["second_order_total"]),
+            "total_adjustment_so": short_number(adj["total_adjustment_so"]),
+            "weather_total_penalty": short_number(adj["weather_total_penalty"]),
+            "factor_states": "|".join(state_codes[states[n]["state"]] for n in state_order),
+            "missing_flags": ";".join(pred.get("missing") or []),
+        }
+        for name, layer, label, source, is_so in FACTOR_CATALOG:
+            if layer == "first_order":
+                val = adj["first_order"][name]
+            elif layer == "second_order":
+                val = adj["second_order"][name]
+            else:
+                val = adj["weather_total_penalty"]
+            row_map[name] = short_number(val)
+        wide_records.append(row_map)
+    final_manifest: List[Dict[str, Any]] = []
+    wide_chunks = chunk_csv_records(wide_header, wide_records, max_bytes=17000)
+    for i, chunk in enumerate(wide_chunks, start=1):
+        final_manifest.append(write_csv(
+            ROWS_DIR / f"disagreements_factor_contributions_part{i:02d}.csv", wide_header,
+            [[row.get(h, "") for h in wide_header] for row in chunk],
+        ))
+
+    # Five-game JSON.
+    FIVE_JSON.write_text(wrap_json({
+        "analysis": "ForecastEdge Research 2.3 five 2026 successful under-one-point overrides",
+        "research_only": True,
+        "warning": "Research only. NO BET. Not for production, official picks, or stake changes.",
+        "selection": "2026 graded games with abs(original Model B margin) < 1 where B-FO changed the pick and was correct.",
+        "count": len(five),
+        "games": five,
+    }), encoding="utf-8")
+    final_manifest.append({
+        "path": FIVE_JSON.relative_to(REPO_ROOT).as_posix(),
+        "bytes": FIVE_JSON.stat().st_size,
+        "sha256": sha256_file(FIVE_JSON),
+        "rows": len(five),
+    })
+    file_manifest.append({
+        "path": FIVE_JSON.relative_to(REPO_ROOT).as_posix(),
+        "bytes": FIVE_JSON.stat().st_size,
+        "sha256": sha256_file(FIVE_JSON),
+        "rows": len(five),
+    })
+
+    # Summary JSON.
+    by_season = {str(s): sum(1 for r in disagreements if r["season"] == s) for s in sorted({r["season"] for r in disagreements})}
+    ben_by_season = {str(s): sum(1 for r in disagreements if r["season"] == s and r["beneficial"]) for s in sorted({r["season"] for r in disagreements})}
+    harm_by_season = {str(s): sum(1 for r in disagreements if r["season"] == s and r["harmful"]) for s in sorted({r["season"] for r in disagreements})}
+    missing_flag_counts = Counter()
+    for r in disagreements:
+        for flag in r["prediction"].get("missing") or []:
+            missing_flag_counts[flag.split(":", 1)[-1]] += 1
+    game_ids_sha = sha256_bytes("\n".join(sorted(r["game_id"] for r in disagreements)).encode("utf-8"))
+    summary = {
+        "analysis": "ForecastEdge Research 2.3 causal-factor attribution",
+        "version": "Research 2.3",
+        "generated_at_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "branch": "research/model-b-first-order-1",
+        "research_only": True,
+        "warning": "Research only. NO BET. Not for production, official picks, or stake changes.",
+        "cohort": {
+            "source": "Research 2.1 Wednesday 11:00 America/New_York graded predictions",
+            "graded_games": len(rows),
+            "b_fo_disagreements": len(disagreements),
+            "beneficial_overrides": sum(1 for r in disagreements if r["beneficial"]),
+            "harmful_overrides": sum(1 for r in disagreements if r["harmful"]),
+            "disagreements_by_season": by_season,
+            "beneficial_by_season": ben_by_season,
+            "harmful_by_season": harm_by_season,
+            "disagreement_game_ids_sha256": game_ids_sha,
+        },
+        "definitions": {
+            "contribution_points": "signed points toward home margin; positive favors home; weather_total_penalty is an unsigned total-only penalty",
+            "first_order": "enters B-FO margin and first-order part of B-SO",
+            "second_order": "incremental modifier for B-SO only; not added to B-FO margin",
+            "weather_total_penalty": "total only; not margin; weather margin effect is weather_x_pass_matchup in B-SO",
+            "missing_fail_closed": "evidence unavailable; zero used but marked missing, not verified zero",
+            "verified_zero": "required evidence verified and implemented contribution is zero",
+            "csv_factor_states": "factor_states aligns with factor columns after totals; NZ=nonzero, VZ=verified_zero, MZ=missing_fail_closed zero",
+        },
+        "factor_catalog": [
+            {"factor": name, "label": label, "layer": layer,
+             "parent_factors": PARENTS.get(name, "")}
+            for name, layer, label, source, is_so in FACTOR_CATALOG
+        ],
+        "factor_summary": factor_summary,
+        "evidence_audit": ev_audit,
+        "missing_flag_category_counts": dict(sorted(missing_flag_counts.items())),
+        "double_counting_audit": dc_audit,
+        "five_2026_under_one_overrides": [
+            {
+                "game_id": g["game_id"], "week": g["week"], "home": g["home"], "away": g["away"],
+                "original_predicted_margin": g["original_predicted_margin"],
+                "b_fo_predicted_margin": g["b_fo_predicted_margin"],
+                "b_pick": g["b_pick"], "b_fo_pick": g["b_fo_pick"], "actual_winner": g["actual_winner"],
+                "nonzero_first_order": {k: v for k, v in g["first_order_factors"].items() if abs(v) > 1e-12},
+                "weather_total_penalty": g["weather_total_penalty"],
+                "nonzero_second_order": {k: v for k, v in g["second_order_factors"].items() if abs(v) > 1e-12},
+                "factor_responsibility": {
+                    k: g["factor_responsibility"][k] for k in (
+                        "primary_flip_factors", "supporting_aligned_factors",
+                        "opposing_offset_factors", "missing_evidence_factors",
+                        "verified_zero_factors")
+                },
+            }
+            for g in five
+        ],
+        "candidate_rules": rules,
+        "published_files": final_manifest,
+        "provenance": {
+            "calibration_pin_sha256": audit_spec.CALIBRATION_PIN_SHA256,
+            "calibration_verified": True,
+            "raw_input_manifest_sha256": sha256_file(WORK_ROOT / "modelb_work" / "cache_r2" / "input_manifest.json"),
+            "weather_cache_sha256": sha256_file(WORK_ROOT / "modelb_work" / "cache_r2" / "weather_wednesday_1100et.json"),
+            "weather_model": "jma_seamless",
+            "weather_rule": "smallest N in 1..7 with forecast_valid_hour - N*24h < Wednesday freeze",
+            "source_script": str(Path(__file__).resolve().relative_to(REPO_ROOT)),
+        },
+    }
+    OUT_JSON.write_text(wrap_json(summary), encoding="utf-8")
+
+    print(json.dumps({
+        "disagreements": len(disagreements),
+        "beneficial": summary["cohort"]["beneficial_overrides"],
+        "harmful": summary["cohort"]["harmful_overrides"],
+        "timestamp_errors": ev_audit["timestamp_errors"],
+        "player_bucket_overlaps": dc_audit["player_bucket_overlaps"],
+        "five": [g["game_id"] for g in five],
+        "files": [m["path"] for m in final_manifest],
+        "summary_bytes": OUT_JSON.stat().st_size,
+        "five_json_bytes": FIVE_JSON.stat().st_size,
+    }, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

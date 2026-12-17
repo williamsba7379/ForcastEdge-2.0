@@ -1,0 +1,51 @@
+name: Assemble BFO source files
+on:
+  push:
+    branches:
+      - research/model-b-first-order-1
+    paths:
+      - '.github/workflows/bfo-source-assembly.yml'
+      - 'research/bfo-engine-1.0/_assembly/**'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/model-b-first-order-1
+          fetch-depth: 0
+      - name: Assemble exact source files
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib
+          jobs = {
+              "scripts/model_b_research2.py": (
+                  ["research/bfo-engine-1.0/_assembly/model_b_research2.part1",
+                   "research/bfo-engine-1.0/_assembly/model_b_research2.part2"],
+                  "cc63b612d5d35f5f0c642343afc410a0151113cdda166aa16c4413dff52d4af1",
+              ),
+              "research/causal-factor-attribution-2.3/analyze_causal_attribution.py": (
+                  ["research/bfo-engine-1.0/_assembly/analyze_causal_attribution.part1",
+                   "research/bfo-engine-1.0/_assembly/analyze_causal_attribution.part2"],
+                  "780abbe7a8ace2003f4a5c13f0d86ba9f94a95c7b34cbd3f31fcb4dd2d0effdf",
+              ),
+          }
+          for target, (parts, expected) in jobs.items():
+              data = b"".join(Path(p).read_bytes() for p in parts)
+              actual = hashlib.sha256(data).hexdigest()
+              if actual != expected:
+                  raise SystemExit(f"{target}: sha256 mismatch {actual}")
+              Path(target).write_bytes(data)
+              print(f"{target}: {len(data)} bytes {actual}")
+          PY
+          git rm -r research/bfo-engine-1.0/_assembly
+          git rm .github/workflows/bfo-source-assembly.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add scripts/model_b_research2.py research/causal-factor-attribution-2.3/analyze_causal_attribution.py
+          git commit -m 'Publish exact calibrated B-FO engine source files for Research 2.1 and 2.3'
+          git push origin HEAD:research/model-b-first-order-1

@@ -1,0 +1,576 @@
+            (hp["oline_weight"] > 0 and hr is not None and float(hr) < cfg["rest_x_ol_short_week_days"])
+            or (ap["oline_weight"] > 0 and ar is not None and float(ar) < cfg["rest_x_ol_short_week_days"])),
+        "rest_x_matchup": abs(second_parts["rest_x_matchup"]) <= 1e-12 or (
+            abs(rest_diff) > 1e-12 and abs(matchup_adj) > 1e-12),
+    }
+    causal_violations = [k for k, ok in parent_checks.items() if not ok]
+
+    return {
+        "game_id": pregame["game_id"], "season": pregame["season"], "week": pregame["week"],
+        "date": pregame["date"], "home": home, "away": away,
+        "status": "PREDICTED", "missing": sorted(set(missing)),
+        "evidence_timestamps": pregame.get("evidence_timestamps"),
+        "baseline": {
+            "pick": base["pick"], "predicted_margin": round(base["home_edge"], 4),
+            "predicted_total": round(base_total, 4),
+            "predicted_home_score": round(base["home_score"], 4),
+            "predicted_away_score": round(base["away_score"], 4),
+            "home_metrics": base["home_metrics"], "away_metrics": base["away_metrics"],
+        },
+        "b_fo": {
+            "pick": pick_fo, "predicted_margin": round(margin_fo, 4),
+            "predicted_total": round(total_fo, 4),
+            "predicted_home_score": round(home_fo, 4),
+            "predicted_away_score": round(away_fo, 4),
+            "weather_total_penalty": round(total_penalty, 4),
+            "wind_mph": round(wind_mph, 2), "wind_factor": round(wind_factor, 4),
+        },
+        "b_so": {
+            "pick": pick_so, "predicted_margin": round(margin_so, 4),
+            "predicted_total": round(total_so, 4),
+            "predicted_home_score": round(home_so, 4),
+            "predicted_away_score": round(away_so, 4),
+            "weather_total_penalty": round(total_penalty, 4),
+            "wind_mph": round(wind_mph, 2), "wind_factor": round(wind_factor, 4),
+        },
+        "adjustments": {
+            "first_order": first_order_parts,
+            "first_order_raw": round(first_order_raw, 4),
+            "first_order_total": round(first_order_total, 4),
+            "second_order": second_parts_scaled,
+            "second_order_raw": round(second_raw, 4),
+            "second_order_total": round(second_total, 4),
+            "weather_total_penalty": round(total_penalty, 4),
+            "total_adjustment_fo": round(first_order_total, 4),
+            "total_adjustment_so": round(adjustment_so, 4),
+            "clamped_first_order": abs(first_order_raw) > cfg["first_order_cap"] + 1e-9,
+            "clamped_second_order": abs(second_raw) > cfg["second_order_cap"] + 1e-9,
+            "clamped_total_adjustment_so": abs(adjustment_so_raw) > cfg["final_adjustment_cap"] + 1e-9,
+        },
+        "causal_audit": {
+            "second_order_parent_checks": parent_checks,
+            "violations": causal_violations,
+            "player_buckets_exclusive": True,
+            "first_order_evidence_disjoint": True,
+            "second_order_is_incremental_modifier": True,
+        },
+        "team_evidence": {
+            "home": {
+                "availability": {k: hp[k] for k in ("qb_weight", "qb_penalty", "oline_weight", "oline_penalty",
+                                                     "receiver_weight", "receiver_penalty", "oline_injured", "receivers_out")},
+                "defensive_disruption_z": round(def_z[home], 4), "rest_days": hr,
+                "injury_evidence_timestamp_verified": bool(home_side.get("injury_evidence_timestamp_verified")),
+            },
+            "away": {
+                "availability": {k: ap[k] for k in ("qb_weight", "qb_penalty", "oline_weight", "oline_penalty",
+                                                     "receiver_weight", "receiver_penalty", "oline_injured", "receivers_out")},
+                "defensive_disruption_z": round(def_z[away], 4), "rest_days": ar,
+                "injury_evidence_timestamp_verified": bool(away_side.get("injury_evidence_timestamp_verified")),
+            },
+            "matchup": {"home_pass_edge": pass_edge, "home_rush_edge": rush_edge},
+            "weather": weather, "roof": roof,
+        },
+        "disagreements": {
+            "fo_vs_baseline": pick_fo != base["pick"],
+            "so_vs_baseline": pick_so != base["pick"],
+            "so_vs_fo": pick_so != pick_fo,
+        },
+    }
+
+
+# ---------------------------------------------------------------------------
+# Evaluation
+# ---------------------------------------------------------------------------
+
+def wilson_interval(k: int, n: int, z: float = 1.959963984540054) -> Optional[List[float]]:
+    if n <= 0:
+        return None
+    p = k / n
+    denom = 1 + z * z / n
+    center = (p + z * z / (2 * n)) / denom
+    half = z * math.sqrt((p * (1 - p) + z * z / (4 * n)) / n) / denom
+    return [round(max(0.0, center - half) * 100, 3), round(min(1.0, center + half) * 100, 3)]
+
+
+def mcnemar_exact(a_only: int, b_only: int) -> Optional[float]:
+    """Exact two-sided McNemar p-value (binomial test on discordant pairs)."""
+    n = a_only + b_only
+    if n == 0:
+        return 1.0
+    tail = sum(math.comb(n, k) for k in range(0, min(a_only, b_only) + 1)) / (2 ** n)
+    return round(min(1.0, 2.0 * tail), 6)
+
+
+def _paired_bootstrap_ci(rows: Sequence[Dict[str, Any]], fn, n_boot: int = 2000,
+                         seed: int = 20261217) -> Optional[List[float]]:
+    if not rows:
+        return None
+    rng = random.Random(seed)
+    n = len(rows)
+    values = []
+    for _ in range(n_boot):
+        sample = [rows[rng.randrange(n)] for _ in range(n)]
+        values.append(fn(sample))
+    values.sort()
+    return [round(values[int(0.025 * (len(values) - 1))], 4),
+            round(values[int(0.975 * (len(values) - 1))], 4)]
+
+
+def _score_summary(rows: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
+    n = len(rows)
+    if not n:
+        return {"n": 0, "correct": 0, "accuracy_pct": None, "accuracy_ci95_pct": None,
+                "margin_mae": None, "margin_rmse": None, "score_mae": None,
+                "score_rmse": None, "total_mae": None, "total_rmse": None}
+    wins = sum(1 for r in rows if r["correct"])
+    margin_errs = [abs(r["pred_margin"] - r["actual_margin"]) for r in rows]
+    score_errs = []
+    for r in rows:
+        score_errs.append(abs(r["pred_home"] - r["actual_home"]))
+        score_errs.append(abs(r["pred_away"] - r["actual_away"]))
+    total_errs = [abs((r["pred_home"] + r["pred_away"]) - (r["actual_home"] + r["actual_away"])) for r in rows]
+    return {
+        "n": n, "correct": wins,
+        "accuracy_pct": round(100.0 * wins / n, 3),
+        "accuracy_ci95_pct": wilson_interval(wins, n),
+        "margin_mae": round(sum(margin_errs) / n, 3),
+        "margin_rmse": round((sum(e * e for e in margin_errs) / n) ** 0.5, 3),
+        "score_mae": round(sum(score_errs) / len(score_errs), 3),
+        "score_rmse": round((sum(e * e for e in score_errs) / len(score_errs)) ** 0.5, 3),
+        "total_mae": round(sum(total_errs) / n, 3),
+        "total_rmse": round((sum(e * e for e in total_errs) / n) ** 0.5, 3),
+    }
+
+
+def _model_rows(records: Sequence[Dict[str, Any]], outcomes: Dict[str, Dict[str, Any]],
+                model_key: str) -> List[Dict[str, Any]]:
+    rows = []
+    for rec in records:
+        if rec.get("status") != "PREDICTED":
+            continue
+        outcome = outcomes.get(str(rec["game_id"]))
+        if not outcome or outcome.get("home_score") is None or outcome.get("away_score") is None:
+            continue
+        hs = float(outcome["home_score"])
+        aws = float(outcome["away_score"])
+        if hs == aws:
+            continue
+        pred = rec.get(model_key) or {}
+        pick = pred.get("pick")
+        margin = pred.get("predicted_margin")
+        home_score = pred.get("predicted_home_score")
+        away_score = pred.get("predicted_away_score")
+        if pick not in (rec["home"], rec["away"]) or margin is None:
+            continue
+        actual_winner = rec["home"] if hs > aws else rec["away"]
+        spread = outcome.get("spread_line")
+        favorite = None
+        if spread not in (None, ""):
+            try:
+                sp = float(spread)
+                if sp > 0:
+                    favorite = rec["home"]
+                elif sp < 0:
+                    favorite = rec["away"]
+            except (TypeError, ValueError):
+                favorite = None
+        underdog = (rec["away"] if favorite == rec["home"] else rec["home"]) if favorite else None
+        rows.append({
+            "game_id": rec["game_id"], "season": rec["season"], "week": rec["week"],
+            "home": rec["home"], "away": rec["away"],
+            "pred_pick": pick, "actual_winner": actual_winner, "correct": pick == actual_winner,
+            "pred_margin": float(margin), "actual_margin": hs - aws,
+            "pred_home": float(home_score), "pred_away": float(away_score),
+            "actual_home": hs, "actual_away": aws,
+            "actual_abs_margin": abs(hs - aws),
+            "market_favorite": favorite, "market_underdog": underdog,
+            "model_pick_is_market_underdog": bool(underdog and pick == underdog),
+            "upset": bool(underdog and actual_winner == underdog),
+        })
+    return rows
+
+
+def _pairwise_summary(rows_a: List[Dict[str, Any]], rows_b: List[Dict[str, Any]],
+                      label_a: str, label_b: str) -> Dict[str, Any]:
+    """Compare model B (later) minus model A (earlier) on aligned rows."""
+    a_by = {r["game_id"]: r for r in rows_a}
+    b_by = {r["game_id"]: r for r in rows_b}
+    ids = sorted(set(a_by) & set(b_by))
+    a = [a_by[i] for i in ids]
+    b = [b_by[i] for i in ids]
+
+    def accuracy_diff(sample):
+        if not sample:
+            return 0.0
+        ca = sum(1 for r in sample if a_by[r["game_id"]]["correct"])
+        cb = sum(1 for r in sample if r["correct"])
+        return (cb - ca) / len(sample) * 100.0
+
+    def margin_mae_diff(sample):
+        if not sample:
+            return 0.0
+        ma = sum(abs(a_by[r["game_id"]]["pred_margin"] - r["actual_margin"]) for r in sample) / len(sample)
+        mb = sum(abs(r["pred_margin"] - r["actual_margin"]) for r in sample) / len(sample)
+        return mb - ma
+
+    def score_mae_diff(sample):
+        if not sample:
+            return 0.0
+        def sm(rows):
+            vals = []
+            for r in rows:
+                vals.extend([abs(r["pred_home"] - r["actual_home"]), abs(r["pred_away"] - r["actual_away"])])
+            return sum(vals) / len(vals)
+        return sm(sample) - sm([a_by[r["game_id"]] for r in sample])
+
+    def total_mae_diff(sample):
+        if not sample:
+            return 0.0
+        def tm(rows):
+            return sum(abs((r["pred_home"] + r["pred_away"]) - (r["actual_home"] + r["actual_away"])) for r in rows) / len(rows)
+        return tm(sample) - tm([a_by[r["game_id"]] for r in sample])
+
+    a_only = sum(1 for x, y in zip(a, b) if x["correct"] and not y["correct"])
+    b_only = sum(1 for x, y in zip(a, b) if not x["correct"] and y["correct"])
+    both = sum(1 for x, y in zip(a, b) if x["correct"] and y["correct"])
+    neither = len(ids) - a_only - b_only - both
+    disagreement_ids = {x["game_id"] for x in a if x["pred_pick"] != b_by[x["game_id"]]["pred_pick"]}
+
+    def disagreement_summary(rows):
+        vals = [r for r in rows if r["game_id"] in disagreement_ids]
+        wins = sum(1 for r in vals if r["correct"])
+        return {"n": len(vals), "correct": wins,
+                "accuracy_pct": round(100.0 * wins / len(vals), 3) if vals else None,
+                "accuracy_ci95_pct": wilson_interval(wins, len(vals)) if vals else None}
+
+    return {
+        "direction": f"{label_b} minus {label_a}",
+        "n": len(ids),
+        "accuracy_diff_pp": round(accuracy_diff(b), 3),
+        "accuracy_diff_pp_bootstrap_ci95": _paired_bootstrap_ci(b, accuracy_diff),
+        "mcnemar_exact_p_two_sided": mcnemar_exact(a_only, b_only),
+        "discordant_counts": {
+            f"{label_a}_only_correct": a_only, f"{label_b}_only_correct": b_only,
+            "both_correct": both, "both_wrong": neither,
+        },
+        "margin_mae_diff": round(margin_mae_diff(b), 3),
+        "margin_mae_diff_bootstrap_ci95": _paired_bootstrap_ci(b, margin_mae_diff),
+        "score_mae_diff": round(score_mae_diff(b), 3),
+        "score_mae_diff_bootstrap_ci95": _paired_bootstrap_ci(b, score_mae_diff),
+        "total_mae_diff": round(total_mae_diff(b), 3),
+        "total_mae_diff_bootstrap_ci95": _paired_bootstrap_ci(b, total_mae_diff),
+        "disagreements": {
+            "total": len(disagreement_ids),
+            label_a: disagreement_summary(a),
+            label_b: disagreement_summary(b),
+        },
+    }
+
+
+def _missing_counts(records: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
+    counts: Dict[str, int] = {}
+    predicted = skipped = 0
+    for rec in records:
+        if rec.get("status") != "PREDICTED":
+            skipped += 1
+        else:
+            predicted += 1
+        for flag in rec.get("missing") or []:
+            counts[flag] = counts.get(flag, 0) + 1
+    categories: Dict[str, int] = {}
+    for flag, n in counts.items():
+        category = flag.split(":", 1)[1] if ":" in flag else flag
+        categories[category] = categories.get(category, 0) + n
+    return {
+        "predicted_games": predicted, "skipped_games": skipped,
+        "games_with_any_missing": sum(1 for r in records if (r.get("missing") or [])),
+        "flag_counts": dict(sorted(counts.items())),
+        "flag_category_totals": dict(sorted(categories.items())),
+    }
+
+
+def _timestamp_audit(records: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
+    predicted = [r for r in records if r.get("status") == "PREDICTED"]
+    all_before = sum(1 for r in predicted if (r.get("evidence_timestamps") or {}).get("all_evidence_before_cutoff") is True)
+    weather_ok = sum(1 for r in predicted if (r.get("evidence_timestamps") or {}).get("weather_available_at_utc"))
+    injury_team_games = sum(
+        1 for r in predicted for side in ("home", "away")
+        if (r.get("team_evidence") or {}).get(side, {}).get("injury_evidence_timestamp_verified")
+    )
+    total_team_games = 2 * len(predicted)
+    by_season = {}
+    for season in sorted({str(r["season"]) for r in predicted}):
+        recs = [r for r in predicted if str(r["season"]) == season]
+        by_season[season] = {
+            "predicted": len(recs),
+            "all_evidence_before_cutoff": sum(1 for r in recs if (r.get("evidence_timestamps") or {}).get("all_evidence_before_cutoff") is True),
+            "weather_available_before_kickoff": sum(1 for r in recs if (r.get("evidence_timestamps") or {}).get("weather_available_at_utc")),
+            "injury_verified_team_games": sum(
+                1 for r in recs for side in ("home", "away")
+                if (r.get("team_evidence") or {}).get(side, {}).get("injury_evidence_timestamp_verified")
+            ),
+            "team_games": 2 * len(recs),
+        }
+    return {
+        "predicted_games": len(predicted),
+        "all_evidence_before_cutoff_games": all_before,
+        "weather_available_before_kickoff_games": weather_ok,
+        "injury_timestamp_verified_team_games": injury_team_games,
+        "total_team_games": total_team_games,
+        "injury_timestamp_unverified_team_games": total_team_games - injury_team_games,
+        "by_season": by_season,
+        "note": "2025-2026 nflverse injury files lack row timestamps; those rows are excluded and flagged (fail closed).",
+    }
+
+
+def _adjustment_diagnostics(records: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
+    predicted = [r for r in records if r.get("status") == "PREDICTED"]
+    fo_components = ["qb_availability", "oline_injuries", "receivers", "defensive_disruption", "rest", "matchup"]
+    so_components = ["qb_x_opp_disruption", "oline_x_opp_disruption", "receivers_x_qb",
+                     "weather_x_pass_matchup", "rest_x_oline", "rest_x_matchup"]
+    fo_counts = {k: 0 for k in fo_components}
+    so_counts = {k: 0 for k in so_components}
+    fo_abs, so_abs, total_so_abs = [], [], []
+    clamped_fo = clamped_so = clamped_total_so = 0
+    violations = 0
+    for r in predicted:
+        adj = r.get("adjustments") or {}
+        fo = adj.get("first_order") or {}
+        so = adj.get("second_order") or {}
+        for k in fo_components:
+            if abs(float(fo.get(k, 0.0))) > 1e-9:
+                fo_counts[k] += 1
+        for k in so_components:
+            if abs(float(so.get(k, 0.0))) > 1e-9:
+                so_counts[k] += 1
+        fo_abs.append(abs(float(adj.get("first_order_total", 0.0))))
+        so_abs.append(abs(float(adj.get("second_order_total", 0.0))))
+        total_so_abs.append(abs(float(adj.get("total_adjustment_so", 0.0))))
+        clamped_fo += int(bool(adj.get("clamped_first_order")))
+        clamped_so += int(bool(adj.get("clamped_second_order")))
+        clamped_total_so += int(bool(adj.get("clamped_total_adjustment_so")))
+        violations += len((r.get("causal_audit") or {}).get("violations") or [])
+    n = len(predicted) or 1
+    return {
+        "predicted_games": len(predicted),
+        "first_order_nonzero_counts": fo_counts,
+        "second_order_nonzero_counts": so_counts,
+        "mean_abs_first_order_adjustment_points": round(sum(fo_abs) / n, 4),
+        "max_abs_first_order_adjustment_points": round(max(fo_abs) if fo_abs else 0.0, 4),
+        "mean_abs_second_order_adjustment_points": round(sum(so_abs) / n, 4),
+        "max_abs_second_order_adjustment_points": round(max(so_abs) if so_abs else 0.0, 4),
+        "mean_abs_total_so_adjustment_points": round(sum(total_so_abs) / n, 4),
+        "max_abs_total_so_adjustment_points": round(max(total_so_abs) if total_so_abs else 0.0, 4),
+        "clamped_first_order_games": clamped_fo,
+        "clamped_second_order_games": clamped_so,
+        "clamped_total_so_games": clamped_total_so,
+        "causal_parent_violations": violations,
+    }
+
+
+def evaluate(records: Sequence[Dict[str, Any]], outcomes: Dict[str, Dict[str, Any]]) -> Tuple[Dict[str, Any], Dict[str, List[Dict[str, Any]]]]:
+    """Grade all three models on identical games with significance and consistency."""
+    base_rows = _model_rows(records, outcomes, "baseline")
+    fo_rows = _model_rows(records, outcomes, "b_fo")
+    so_rows = _model_rows(records, outcomes, "b_so")
+    base_by = {r["game_id"]: r for r in base_rows}
+    fo_by = {r["game_id"]: r for r in fo_rows}
+    so_by = {r["game_id"]: r for r in so_rows}
+    common_ids = sorted(set(base_by) & set(fo_by) & set(so_by))
+    base = [base_by[i] for i in common_ids]
+    fo = [fo_by[i] for i in common_ids]
+    so = [so_by[i] for i in common_ids]
+
+    pair_specs = [
+        ("b_fo_minus_baseline", base, fo, "baseline", "b_fo"),
+        ("b_so_minus_baseline", base, so, "baseline", "b_so"),
+        ("b_so_minus_b_fo", fo, so, "b_fo", "b_so"),
+    ]
+    pairwise = {name: _pairwise_summary(a, b, la, lb) for name, a, b, la, lb in pair_specs}
+
+    def ids_where(rows, fn):
+        return {r["game_id"] for r in rows if fn(r)}
+
+    close3_ids = ids_where(so, lambda r: r["actual_abs_margin"] <= 3)
+    close7_ids = ids_where(so, lambda r: r["actual_abs_margin"] <= 7)
+    upset_ids = ids_where(so, lambda r: r["upset"])
+
+    def subset(rows, ids):
+        return [r for r in rows if r["game_id"] in ids]
+
+    def all_models_subset(ids):
+        return {"n": len(ids), "baseline": _score_summary(subset(base, ids)),
+                "b_fo": _score_summary(subset(fo, ids)), "b_so": _score_summary(subset(so, ids))}
+
+    def pairwise_subset(ids):
+        b_sub, f_sub, s_sub = subset(base, ids), subset(fo, ids), subset(so, ids)
+        return {
+            "b_fo_minus_baseline": _pairwise_summary(b_sub, f_sub, "baseline", "b_fo"),
+            "b_so_minus_baseline": _pairwise_summary(b_sub, s_sub, "baseline", "b_so"),
+            "b_so_minus_b_fo": _pairwise_summary(f_sub, s_sub, "b_fo", "b_so"),
+        }
+
+    by_season = {}
+    seasons = sorted({str(r["season"]) for r in so})
+    for season in seasons:
+        b = [r for r in base if str(r["season"]) == season]
+        f = [r for r in fo if str(r["season"]) == season]
+        s = [r for r in so if str(r["season"]) == season]
+        s_by = {r["game_id"]: r for r in s}
+        b_by = {r["game_id"]: r for r in b}
+        f_by = {r["game_id"]: r for r in f}
+        by_season[season] = {
+            "n": len(s),
+            "baseline": _score_summary(b), "b_fo": _score_summary(f), "b_so": _score_summary(s),
+            "close_games_le_3_n": sum(1 for r in s if r["actual_abs_margin"] <= 3),
+            "close_games_le_7_n": sum(1 for r in s if r["actual_abs_margin"] <= 7),
+            "close_le_3_metrics": all_models_subset({r["game_id"] for r in s if r["actual_abs_margin"] <= 3}),
+            "close_le_7_metrics": all_models_subset({r["game_id"] for r in s if r["actual_abs_margin"] <= 7}),
+            "disagreements": {
+                "b_fo_vs_baseline_n": sum(1 for r in s if b_by[r["game_id"]]["pred_pick"] != f_by[r["game_id"]]["pred_pick"]),
+                "b_so_vs_baseline_n": sum(1 for r in s if b_by[r["game_id"]]["pred_pick"] != r["pred_pick"]),
+                "b_so_vs_b_fo_n": sum(1 for r in s if f_by[r["game_id"]]["pred_pick"] != r["pred_pick"]),
+            },
+            "accuracy_diff_pp": {
+                "b_fo_minus_baseline": round(_score_summary(f)["accuracy_pct"] - _score_summary(b)["accuracy_pct"], 3),
+                "b_so_minus_baseline": round(_score_summary(s)["accuracy_pct"] - _score_summary(b)["accuracy_pct"], 3),
+                "b_so_minus_b_fo": round(_score_summary(s)["accuracy_pct"] - _score_summary(f)["accuracy_pct"], 3),
+            },
+        }
+
+    def seasonal_consistency(earlier_rows, later_rows):
+        e_by = {r["game_id"]: r for r in earlier_rows}
+        out = {}
+        diffs = []
+        for season in seasons:
+            e = [r for r in earlier_rows if str(r["season"]) == season]
+            l = [r for r in later_rows if str(r["season"]) == season]
+            ae = sum(1 for r in e if r["correct"]) / len(e) * 100.0
+            al = sum(1 for r in l if r["correct"]) / len(l) * 100.0
+            d = round(al - ae, 3)
+            out[season] = d
+            diffs.append(d)
+        return {
+            "accuracy_diff_pp_by_season": out,
+            "seasons_improved": sum(1 for d in diffs if d > 1e-9),
+            "seasons_tied": sum(1 for d in diffs if abs(d) <= 1e-9),
+            "seasons_worse": sum(1 for d in diffs if d < -1e-9),
+            "all_seasons_nonnegative": all(d >= -1e-9 for d in diffs),
+            "mean_season_diff_pp": round(sum(diffs) / len(diffs), 3),
+            "min_season_diff_pp": round(min(diffs), 3),
+            "max_season_diff_pp": round(max(diffs), 3),
+        }
+
+    summary = {
+        "model_version": VERSION,
+        "calibration_id": CALIBRATION_ID,
+        "calibration_sha256": calibration_sha256(),
+        "evaluation_note": (
+            "All three models are graded on identical games; ties skipped. Market spread is used only "
+            "for evaluation labels (favorite/underdog), never as a model input."
+        ),
+        "sample_sizes": {
+            "completed_records": len(records),
+            "graded_games": len(so),
+            "skipped_insufficient_history": sum(1 for r in records if r.get("status") == "SKIPPED_INSUFFICIENT_HISTORY"),
+            "skipped_ties": len(records) - len(so) - sum(1 for r in records if r.get("status") == "SKIPPED_INSUFFICIENT_HISTORY"),
+        },
+        "models": {"baseline": _score_summary(base), "b_fo": _score_summary(fo), "b_so": _score_summary(so)},
+        "close_game_threshold_counts": {
+            "margin_le_1": sum(1 for r in so if r["actual_abs_margin"] <= 1),
+            "margin_le_2": sum(1 for r in so if r["actual_abs_margin"] <= 2),
+            "margin_le_3": len(close3_ids),
+            "margin_le_4": sum(1 for r in so if r["actual_abs_margin"] <= 4),
+            "margin_le_5": sum(1 for r in so if r["actual_abs_margin"] <= 5),
+            "margin_le_6": sum(1 for r in so if r["actual_abs_margin"] <= 6),
+            "margin_le_7": len(close7_ids),
+        },
+        "close_games_primary_le_3": {
+            **all_models_subset(close3_ids),
+            "pairwise_comparisons": pairwise_subset(close3_ids),
+            "requested_prior_close_games_n": 228,
+            "current_snapshot_close_le_3_n": len(close3_ids),
+            "reconciliation_note": (
+                "The previously reported n=228 close-game list is not present in this branch or chat. "
+                "The current strict eligible snapshot gives n=%d at actual margin <=3. No games were "
+                "added or imputed to force n=228." % len(close3_ids)
+            ),
+        },
+        "close_games_sensitivity_le_7": {**all_models_subset(close7_ids), "pairwise_comparisons": pairwise_subset(close7_ids)},
+        "upset_games_market_underdog_won": {**all_models_subset(upset_ids), "pairwise_comparisons": pairwise_subset(upset_ids)},
+        "model_underdog_picks": {
+            "baseline": {
+                "n": sum(1 for r in base if r["model_pick_is_market_underdog"]),
+                "correct": sum(1 for r in base if r["model_pick_is_market_underdog"] and r["correct"]),
+                "accuracy_pct": round(100.0 * sum(1 for r in base if r["model_pick_is_market_underdog"] and r["correct"]) /
+                                      max(1, sum(1 for r in base if r["model_pick_is_market_underdog"])), 3),
+            },
+            "b_fo": {
+                "n": sum(1 for r in fo if r["model_pick_is_market_underdog"]),
+                "correct": sum(1 for r in fo if r["model_pick_is_market_underdog"] and r["correct"]),
+                "accuracy_pct": round(100.0 * sum(1 for r in fo if r["model_pick_is_market_underdog"] and r["correct"]) /
+                                      max(1, sum(1 for r in fo if r["model_pick_is_market_underdog"])), 3),
+            },
+            "b_so": {
+                "n": sum(1 for r in so if r["model_pick_is_market_underdog"]),
+                "correct": sum(1 for r in so if r["model_pick_is_market_underdog"] and r["correct"]),
+                "accuracy_pct": round(100.0 * sum(1 for r in so if r["model_pick_is_market_underdog"] and r["correct"]) /
+                                      max(1, sum(1 for r in so if r["model_pick_is_market_underdog"])), 3),
+            },
+        },
+        "pairwise_comparisons": pairwise,
+        "by_season": by_season,
+        "seasonal_consistency": {
+            "b_fo_minus_baseline": seasonal_consistency(base, fo),
+            "b_so_minus_baseline": seasonal_consistency(base, so),
+            "b_so_minus_b_fo": seasonal_consistency(fo, so),
+        },
+        "missing_data": _missing_counts(records),
+        "adjustment_diagnostics": _adjustment_diagnostics(records),
+        "timestamp_audit": _timestamp_audit(records),
+    }
+    return summary, {"baseline": base, "b_fo": fo, "b_so": so}
+
+
+def main(argv: Optional[Sequence[str]] = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--pregame", type=Path, required=True)
+    parser.add_argument("--outcomes", type=Path, required=True)
+    parser.add_argument("--out", type=Path, required=True)
+    args = parser.parse_args(argv)
+
+    pregame_doc = json.loads(args.pregame.read_text(encoding="utf-8"))
+    records = pregame_doc["games"] if isinstance(pregame_doc, dict) else pregame_doc
+    outcomes_doc = json.loads(args.outcomes.read_text(encoding="utf-8"))
+    outcomes = outcomes_doc["games"] if isinstance(outcomes_doc, dict) else outcomes_doc
+
+    graph_errors = validate_causal_graph()
+    if graph_errors:
+        raise SystemExit("causal graph invalid: " + "; ".join(graph_errors))
+    predicted = [predict_research2(rec) for rec in records]
+    summary, rows = evaluate(predicted, outcomes)
+    output = {
+        "model_version": VERSION, "calibration_id": CALIBRATION_ID,
+        "calibration_sha256": calibration_sha256(),
+        "generated_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
+        "summary": summary, "games": predicted,
+    }
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(json.dumps(output, indent=2) + "\n", encoding="utf-8")
+    line = {
+        "model_version": VERSION,
+        "calibration_sha256": calibration_sha256(),
+        "graded_games": summary["sample_sizes"]["graded_games"],
+        "baseline_accuracy_pct": summary["models"]["baseline"]["accuracy_pct"],
+        "b_fo_accuracy_pct": summary["models"]["b_fo"]["accuracy_pct"],
+        "b_so_accuracy_pct": summary["models"]["b_so"]["accuracy_pct"],
+        "close_le_3_n": summary["close_games_primary_le_3"]["n"],
+        "b_so_minus_baseline_accuracy_pp": summary["pairwise_comparisons"]["b_so_minus_baseline"]["accuracy_diff_pp"],
+        "b_so_minus_baseline_mcnemar_p": summary["pairwise_comparisons"]["b_so_minus_baseline"]["mcnemar_exact_p_two_sided"],
+    }
+    print(json.dumps(line, sort_keys=True))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

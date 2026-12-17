@@ -1,0 +1,70 @@
+$ python3 research/bfo-engine-1.0/verify_publication.py
+started_at_utc: 2026-12-17T18:01:55Z
+{
+  "checks": {
+    "calibration_canonical_hash_matches": true,
+    "calibration_code_file_hashes": {
+      "scripts/model_b_research2.py": {
+        "actual": "cc63b612d5d35f5f0c642343afc410a0151113cdda166aa16c4413dff52d4af1",
+        "expected": "cc63b612d5d35f5f0c642343afc410a0151113cdda166aa16c4413dff52d4af1",
+        "match": true
+      },
+      "scripts/model_b_research2_fetch.py": {
+        "actual": "0f57726ccbbfcefb7a8bf310f84aa5b2033ade073303b25217fde80ff707fd16",
+        "expected": "0f57726ccbbfcefb7a8bf310f84aa5b2033ade073303b25217fde80ff707fd16",
+        "match": true
+      },
+      "scripts/model_b_research2_prepare.py": {
+        "actual": "2064277fdf29df3cafca15a4fff1466308e0a0bb5f128c913402858ec9fbbcd7",
+        "expected": "2064277fdf29df3cafca15a4fff1466308e0a0bb5f128c913402858ec9fbbcd7",
+        "match": true
+      },
+      "scripts/model_b_research2_verify.py": {
+        "actual": "6befbda5c77c1e224fcea476c6a59dd88fb88c7f31b89879af43d30887c03c03",
+        "expected": "6befbda5c77c1e224fcea476c6a59dd88fb88c7f31b89879af43d30887c03c03",
+        "match": true
+      },
+      "tests/test_model_b_research2.py": {
+        "actual": "db268ad32de82066a52316c75d72be5ea9910f8dfb5ced97d4169b04ddd8ae0e",
+        "expected": "db268ad32de82066a52316c75d72be5ea9910f8dfb5ced97d4169b04ddd8ae0e",
+        "match": true
+      }
+    },
+    "calibration_pin_sha256": "e29c296c8073b8ed20264070b249a3cb2f8f7b82449589844ce46a38bb38ca11",
+    "engine_file_sha256": {
+      "research/bfo-engine-1.0/live_predict.py": "b7ed2b1a97b0d61050fb9597c31b985b798563b5d6f75f7be2cdd0fae1c08e6a",
+      "research/bfo-engine-1.0/prospective_rehearsal.py": "55a850d90c3bd0afbda34747e1a8b3f77e3b96a0304349b0429fea66b3a2e37b",
+      "research/bfo-engine-1.0/reproduce_bfo_select.py": "53e6193d779bda131d440170c16630b7cfb00a94656c66e1444249452f6ae208",
+      "research/bfo-engine-1.0/verify_publication.py": "3a0b8dbf3c3ae4b612308b5e31fc6c5fc5697bf99eede3bded189323d17773f2",
+      "research/causal-factor-attribution-2.3/analyze_causal_attribution.py": "780abbe7a8ace2003f4a5c13f0d86ba9f94a95c7b34cbd3f31fcb4dd2d0effdf",
+      "research/independent-audit/audit_causal.py": "13323c32d801273a18a93879ea6a976a03940944e17bee6bdd34fabab5e8b60a",
+      "research/independent-audit/audit_core.py": "feb0732f95f12bb3aeeb9942613e10dfdf618f348a04a489dd1ebe4129223978",
+      "research/independent-audit/audit_evidence.py": "6fc4c533ca5b39114ba57da0a234f56817f656c51ce2af8813b637cffa8df7f1",
+      "research/independent-audit/audit_first_order.py": "855cfabfdd0cb4474936dd1ce418224364f6313e299ab9a0adc2e7f27cf65825",
+      "research/independent-audit/audit_fixture.py": "a2daa1b199e2dcd4b56174217356e168f69a4a6773abc5ad09c2b8227173a4cf",
+      "research/independent-audit/audit_parents.py": "8f9e7aac386ab1250287b2d289beef7b04055c4637efed74d721b32cf73c61b6",
+      "research/independent-audit/audit_predict.py": "39ae4fe63b864d0ab8af5633d4521334a2fde6d0b943250e0c07204de01f23a6",
+      "research/independent-audit/audit_second_order.py": "445f1398109710476fca77cb4fc3f9e7016ccbe46425fc11bd375cf2a7b742e9",
+      "research/independent-audit/audit_spec.py": "4b5e64aea39519c6161dd59eb835d1bb695f64ab14a39e7b46097d9a451eed18",
+      "research/independent-audit/provenance/calibration.json": "7837757d24f8fc22337591673f9d0a858e2c9930f46edc1547d10ac7173e1cf6",
+      "research/selective-cohort-2.1/analyze_selective_cohort.py": "c1120f3c2585ccf588662ab62dfc1d256aed36b9d21980e87c3774d37e9f948e",
+      "scripts/model_b_research2.py": "cc63b612d5d35f5f0c642343afc410a0151113cdda166aa16c4413dff52d4af1",
+      "scripts/model_b_research2_fetch.py": "0f57726ccbbfcefb7a8bf310f84aa5b2033ade073303b25217fde80ff707fd16",
+      "scripts/model_b_research2_prepare.py": "2064277fdf29df3cafca15a4fff1466308e0a0bb5f128c913402858ec9fbbcd7",
+      "scripts/model_b_research2_verify.py": "6befbda5c77c1e224fcea476c6a59dd88fb88c7f31b89879af43d30887c03c03",
+      "tests/test_bfo_engine_live.py": "dd6d9acfafc7964cab0b85d6c90116901362322d252dd2e75d1ff7ca0b41c272",
+      "tests/test_model_b_independent_predictor.py": "96f7439c6fb632e164499752fee890e35efe04c72a8adf640b6af41d47bf2c50",
+      "tests/test_model_b_research2.py": "db268ad32de82066a52316c75d72be5ea9910f8dfb5ced97d4169b04ddd8ae0e"
+    },
+    "engine_files_present": true,
+    "manifest_entries_checked": 33,
+    "manifest_hash_mismatches": [],
+    "prospective_rehearsal_week15": true,
+    "reproduction_578_of_894": true
+  },
+  "errors": [],
+  "research_only": true,
+  "verification": "OK",
+  "wager": "NO BET"
+}
+exit_code: 0
