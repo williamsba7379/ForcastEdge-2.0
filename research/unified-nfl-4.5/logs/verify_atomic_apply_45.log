@@ -1,0 +1,93 @@
+PASS naive apply leaves service_role schema usage + execute open after 002 before 004 :: {"schema_usage":true,"function_execute":true}
+PASS naive apply only closes service_role after 004 commits separately
+PASS atomic SQL has one outer BEGIN and one outer COMMIT
+PASS atomic migration transaction committed on PostgreSQL engine
+PASS selfcheck reports 4.5 and all broad roles revoked :: {"anon":false,"service_role":false,"authenticated":false}
+PASS restricted worker and enqueuer roles exist after atomic commit :: bfo_research_enqueuer,bfo_research_worker
+PASS 003 smoke probe rows rolled back inside the savepoint (all tables empty) :: {"jobs":0,"evidence":0,"archive_cards":0,"archive_receipts":0,"supplements":0,"audit_events":0,"runtime_config":0,"scheduler_config":0}
+PASS service_role cannot read tables or call research RPCs after atomic apply :: permission denied for schema bfo_research26
+PASS anon cannot read tables or call research RPCs after atomic apply :: permission denied for schema bfo_research26
+PASS authenticated cannot read tables or call research RPCs after atomic apply :: permission denied for schema bfo_research26
+PASS scheduler job scheduled after atomic apply
+PASS atomic SQL contains 004 marker for failure injection
+PASS injected failure before 004 aborts the atomic transaction :: INJECTED_FAILURE_BEFORE_004
+PASS failed atomic migration leaves no schema and no restricted roles (no committed service_role window) :: {"schemaExists":false,"workerExists":false}
+{
+  "engine": "PGlite PostgreSQL 19 WASM + local HMAC shim + local pg_cron/pg_net stubs",
+  "live_supabase": false,
+  "atomic_builder": "live_staging.build_atomic_migration_sql",
+  "passed": 14,
+  "total": 14,
+  "checks": [
+    {
+      "name": "naive apply leaves service_role schema usage + execute open after 002 before 004",
+      "ok": true,
+      "detail": "{\"schema_usage\":true,\"function_execute\":true}"
+    },
+    {
+      "name": "naive apply only closes service_role after 004 commits separately",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "atomic SQL has one outer BEGIN and one outer COMMIT",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "atomic migration transaction committed on PostgreSQL engine",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "selfcheck reports 4.5 and all broad roles revoked",
+      "ok": true,
+      "detail": "{\"anon\":false,\"service_role\":false,\"authenticated\":false}"
+    },
+    {
+      "name": "restricted worker and enqueuer roles exist after atomic commit",
+      "ok": true,
+      "detail": "bfo_research_enqueuer,bfo_research_worker"
+    },
+    {
+      "name": "003 smoke probe rows rolled back inside the savepoint (all tables empty)",
+      "ok": true,
+      "detail": "{\"jobs\":0,\"evidence\":0,\"archive_cards\":0,\"archive_receipts\":0,\"supplements\":0,\"audit_events\":0,\"runtime_config\":0,\"scheduler_config\":0}"
+    },
+    {
+      "name": "service_role cannot read tables or call research RPCs after atomic apply",
+      "ok": true,
+      "detail": "permission denied for schema bfo_research26"
+    },
+    {
+      "name": "anon cannot read tables or call research RPCs after atomic apply",
+      "ok": true,
+      "detail": "permission denied for schema bfo_research26"
+    },
+    {
+      "name": "authenticated cannot read tables or call research RPCs after atomic apply",
+      "ok": true,
+      "detail": "permission denied for schema bfo_research26"
+    },
+    {
+      "name": "scheduler job scheduled after atomic apply",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "atomic SQL contains 004 marker for failure injection",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "injected failure before 004 aborts the atomic transaction",
+      "ok": true,
+      "detail": "INJECTED_FAILURE_BEFORE_004"
+    },
+    {
+      "name": "failed atomic migration leaves no schema and no restricted roles (no committed service_role window)",
+      "ok": true,
+      "detail": "{\"schemaExists\":false,\"workerExists\":false}"
+    }
+  ]
+}

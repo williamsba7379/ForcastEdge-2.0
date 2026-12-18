@@ -157,6 +157,13 @@ begin
             'enqueuer_present', exists (select 1 from pg_roles where rolname = 'bfo_research_enqueuer')
         ),
         'service_role_schema_usage', has_schema_privilege('service_role', 'bfo_research26', 'USAGE'),
+        'anon_schema_usage', has_schema_privilege('anon', 'bfo_research26', 'USAGE'),
+        'authenticated_schema_usage', has_schema_privilege('authenticated', 'bfo_research26', 'USAGE'),
+        'broad_roles_schema_usage', jsonb_build_object(
+            'service_role', has_schema_privilege('service_role', 'bfo_research26', 'USAGE'),
+            'anon', has_schema_privilege('anon', 'bfo_research26', 'USAGE'),
+            'authenticated', has_schema_privilege('authenticated', 'bfo_research26', 'USAGE')
+        ),
         'vault_available', to_regclass('vault.decrypted_secrets') is not null,
         'receipt_key_available', bfo_research26.receipt_key_value() is not null,
         'server_time', to_char(clock_timestamp() at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"'),

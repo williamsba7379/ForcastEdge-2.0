@@ -29,6 +29,7 @@ import argparse
 import datetime as dt
 import json
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -205,56 +206,252 @@ def preflight(cfg: StagingEnv, archive: Optional[SupabaseArchive] = None) -> Dic
     }
 
 
-def apply_migrations(cfg: StagingEnv) -> Dict[str, Any]:
-    result: Dict[str, Any] = {"action": "apply-migrations", "migrations": [], "ok": False}
-    files = [
-        "001_bfo_research26_schema.sql",
-        "002_bfo_research26_functions.sql",
-        "003_bfo_research26_smoke_test.sql",
-        "004_bfo_research26_restricted_roles.sql",
-        "005_bfo_research26_scheduler_pg_cron.sql",
+MIGRATION_FILES = (
+    "001_bfo_research26_schema.sql",
+    "002_bfo_research26_functions.sql",
+    "003_bfo_research26_smoke_test.sql",
+    "004_bfo_research26_restricted_roles.sql",
+    "005_bfo_research26_scheduler_pg_cron.sql",
+)
+BROAD_ROLES = ("service_role", "anon", "authenticated")
+
+# Read-only verification run after the atomic migration transaction commits.
+# Confirms service_role, anon, and authenticated have no access to bfo_research26.
+POST_MIGRATION_CHECK_SQL = """
+select jsonb_build_object(
+    'schema', 'bfo_research26',
+    'roles_present', jsonb_build_object(
+        'service_role', exists(select 1 from pg_roles where rolname = 'service_role'),
+        'anon', exists(select 1 from pg_roles where rolname = 'anon'),
+        'authenticated', exists(select 1 from pg_roles where rolname = 'authenticated')
+    ),
+    'schema_usage', jsonb_build_object(
+        'service_role', coalesce((select has_schema_privilege('service_role', 'bfo_research26', 'USAGE') from pg_roles where rolname = 'service_role'), false),
+        'anon', coalesce((select has_schema_privilege('anon', 'bfo_research26', 'USAGE') from pg_roles where rolname = 'anon'), false),
+        'authenticated', coalesce((select has_schema_privilege('authenticated', 'bfo_research26', 'USAGE') from pg_roles where rolname = 'authenticated'), false)
+    ),
+    'schema_create', jsonb_build_object(
+        'service_role', coalesce((select has_schema_privilege('service_role', 'bfo_research26', 'CREATE') from pg_roles where rolname = 'service_role'), false),
+        'anon', coalesce((select has_schema_privilege('anon', 'bfo_research26', 'CREATE') from pg_roles where rolname = 'anon'), false),
+        'authenticated', coalesce((select has_schema_privilege('authenticated', 'bfo_research26', 'CREATE') from pg_roles where rolname = 'authenticated'), false)
+    ),
+    'table_privileges', jsonb_build_object(
+        'service_role', coalesce((select exists(
+            select 1 from pg_class c join pg_namespace n on n.oid = c.relnamespace
+            where n.nspname = 'bfo_research26' and (
+                (c.relkind = 'r' and has_table_privilege('service_role', c.oid, 'SELECT, INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER'))
+                or (c.relkind = 'S' and has_table_privilege('service_role', c.oid, 'USAGE, SELECT, UPDATE'))
+            )
+        ) from pg_roles where rolname = 'service_role'), false),
+        'anon', coalesce((select exists(
+            select 1 from pg_class c join pg_namespace n on n.oid = c.relnamespace
+            where n.nspname = 'bfo_research26' and (
+                (c.relkind = 'r' and has_table_privilege('anon', c.oid, 'SELECT, INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER'))
+                or (c.relkind = 'S' and has_table_privilege('anon', c.oid, 'USAGE, SELECT, UPDATE'))
+            )
+        ) from pg_roles where rolname = 'anon'), false),
+        'authenticated', coalesce((select exists(
+            select 1 from pg_class c join pg_namespace n on n.oid = c.relnamespace
+            where n.nspname = 'bfo_research26' and (
+                (c.relkind = 'r' and has_table_privilege('authenticated', c.oid, 'SELECT, INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER'))
+                or (c.relkind = 'S' and has_table_privilege('authenticated', c.oid, 'USAGE, SELECT, UPDATE'))
+            )
+        ) from pg_roles where rolname = 'authenticated'), false)
+    ),
+    'function_execute', jsonb_build_object(
+        'service_role', coalesce((select exists(
+            select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+            where n.nspname = 'bfo_research26' and has_function_privilege('service_role', p.oid, 'EXECUTE')
+        ) from pg_roles where rolname = 'service_role'), false),
+        'anon', coalesce((select exists(
+            select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+            where n.nspname = 'bfo_research26' and has_function_privilege('anon', p.oid, 'EXECUTE')
+        ) from pg_roles where rolname = 'anon'), false),
+        'authenticated', coalesce((select exists(
+            select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+            where n.nspname = 'bfo_research26' and has_function_privilege('authenticated', p.oid, 'EXECUTE')
+        ) from pg_roles where rolname = 'authenticated'), false)
+    )
+) as post_migration_check
+"""
+
+
+def build_atomic_migration_sql(migrations_dir: Optional[Path] = None) -> str:
+    """Build the 001-005 migration set as one PostgreSQL transaction.
+
+    Migration 001/002 grant service_role access and migration 004 revokes it.
+    Applying the files separately leaves a window where service_role has
+    privileges. This script wraps all files in BEGIN/COMMIT so no intermediate
+    grant state is ever committed, and any error rolls back the whole set.
+
+    Migration 003 is copied unchanged from 4.4 and has its own BEGIN/ROLLBACK
+    around the smoke test. Inside the atomic transaction those two standalone
+    statements are removed and the 003 smoke block runs in a savepoint that is
+    rolled back immediately, so its probe rows never persist.
+    """
+    root = Path(migrations_dir) if migrations_dir is not None else (PKG / "migrations")
+    parts = [
+        "-- ForecastEdge Unified NFL Research 4.5 atomic migration set (001-005).",
+        "-- One transaction: no committed state where service_role/anon/authenticated hold access.",
+        "begin;",
     ]
+    for name in MIGRATION_FILES:
+        sql = (root / name).read_text(encoding="utf-8")
+        if name.startswith("003_"):
+            sql = re.sub(r"(?im)^[ \t]*begin[ \t]*;[ \t]*$", "", sql)
+            sql = re.sub(r"(?im)^[ \t]*rollback[ \t]*;[ \t]*$", "", sql)
+            parts.append(f"-- {name} (read-only checks plus smoke block in a rolled-back savepoint)")
+            parts.append("savepoint bfo_research26_smoke;")
+            parts.append(sql)
+            parts.append("rollback to savepoint bfo_research26_smoke;")
+            parts.append("release savepoint bfo_research26_smoke;")
+        else:
+            parts.append(f"-- {name}")
+            parts.append(sql)
+    parts.append("commit;")
+    return "\n".join(parts) + "\n"
+
+
+def _extract_check_doc(payload: Any) -> Dict[str, Any]:
+    if isinstance(payload, list) and payload:
+        payload = payload[0]
+    if isinstance(payload, dict):
+        if "post_migration_check" in payload:
+            value = payload["post_migration_check"]
+            if isinstance(value, str):
+                value = json.loads(value)
+            if isinstance(value, dict):
+                return value
+        if len(payload) == 1:
+            value = next(iter(payload.values()))
+            if isinstance(value, str):
+                try:
+                    value = json.loads(value)
+                except Exception:
+                    value = None
+            if isinstance(value, dict):
+                return value
+        return payload
+    if isinstance(payload, str):
+        return json.loads(payload)
+    raise ArchiveError("POST_MIGRATION_CHECK_INVALID", "verification query returned no object")
+
+
+def check_broad_roles_revoked(doc: Dict[str, Any]) -> Dict[str, Any]:
+    roles_present = doc.get("roles_present") or {}
+    maps = {
+        "schema_usage": doc.get("schema_usage") or {},
+        "schema_create": doc.get("schema_create") or {},
+        "table_privileges": doc.get("table_privileges") or {},
+        "function_execute": doc.get("function_execute") or {},
+    }
+    problems: List[str] = []
+    for role in BROAD_ROLES:
+        if roles_present.get(role) is not True:
+            problems.append(f"{role} role not found")
+        for label, mapping in maps.items():
+            if mapping.get(role) is not False:
+                problems.append(f"{role} {label}={mapping.get(role)!r}")
+    return {
+        "ok": not problems,
+        "problems": problems,
+        "checked_roles": list(BROAD_ROLES),
+        "schema": doc.get("schema"),
+        "roles_present": roles_present,
+        **maps,
+    }
+
+
+def apply_migrations(cfg: StagingEnv) -> Dict[str, Any]:
+    result: Dict[str, Any] = {
+        "action": "apply-migrations", "migrations": [], "atomic_transaction": True,
+        "migration_files": list(MIGRATION_FILES), "ok": False,
+    }
+    try:
+        atomic_sql = build_atomic_migration_sql()
+    except Exception as exc:
+        result["error"] = redact(f"{type(exc).__name__}: {exc}")
+        return result
     if cfg.access_token and cfg.project_ref:
         base = f"https://api.supabase.com/v1/projects/{urllib.parse.quote(cfg.project_ref)}/database/query"
-        for name in files:
-            sql = (PKG / "migrations" / name).read_text(encoding="utf-8")
-            try:
-                body = json.dumps({"query": sql, "read_only": False}).encode("utf-8")
-                status, raw = http_request("POST", base, headers={
-                    "Authorization": f"Bearer {cfg.access_token}",
-                    "Content-Type": "application/json",
-                    "User-Agent": "ForecastEdge-Unified-Research-4.5",
-                }, body=body, timeout=90)
-                result["migrations"].append({"file": name, "ok": 200 <= status < 300, "http_status": status})
-            except ArchiveError as exc:
-                result["migrations"].append({"file": name, "ok": False, "error": redact(exc)})
-                break
-        result["ok"] = bool(result["migrations"]) and all(m.get("ok") for m in result["migrations"])
-        result["method"] = "supabase_management_api"
+        headers = {
+            "Authorization": f"Bearer {cfg.access_token}",
+            "Content-Type": "application/json",
+            "User-Agent": "ForecastEdge-Unified-Research-4.5",
+        }
+        try:
+            body = json.dumps({"query": atomic_sql, "read_only": False}).encode("utf-8")
+            status, raw = http_request("POST", base, headers=headers, body=body, timeout=120)
+            entry = {"file": "001-005 (atomic)", "files": list(MIGRATION_FILES),
+                     "atomic_transaction": True, "ok": 200 <= status < 300, "http_status": status}
+            result["migrations"].append(entry)
+            if entry["ok"]:
+                try:
+                    vbody = json.dumps({"query": POST_MIGRATION_CHECK_SQL, "read_only": True}).encode("utf-8")
+                    vstatus, vraw = http_request("POST", base, headers=headers, body=vbody, timeout=45)
+                    payload = json.loads(vraw.decode("utf-8")) if vraw else None
+                    verified = check_broad_roles_revoked(_extract_check_doc(payload))
+                    verified["http_status"] = vstatus
+                    result["post_migration_verification"] = verified
+                except Exception as exc:
+                    result["post_migration_verification"] = {
+                        "ok": False, "error": redact(f"{type(exc).__name__}: {exc}"),
+                    }
+        except ArchiveError as exc:
+            result["migrations"].append({"file": "001-005 (atomic)", "files": list(MIGRATION_FILES),
+                                         "atomic_transaction": True, "ok": False, "error": redact(exc)})
+            result["post_migration_verification"] = {"ok": False, "error": "not run: migration transaction failed"}
+        result["ok"] = (bool(result["migrations"]) and all(m.get("ok") for m in result["migrations"])
+                        and bool((result.get("post_migration_verification") or {}).get("ok")))
+        result["method"] = "supabase_management_api_atomic"
         if not result["ok"]:
-            result["next_step"] = ("If the Management API rejects multi-statement SQL, open the staging SQL editor "
-                                   "and run 001, 002, then 003 in order without splitting 003's BEGIN/ROLLBACK block.")
+            result["next_step"] = (
+                "The Management API rejected the single-transaction script or the post-check failed. "
+                "Do not apply files one by one: that leaves a service_role access window. "
+                "Set SUPABASE_DB_URL and rerun apply-migrations with psycopg installed to run one PostgreSQL transaction."
+            )
         return result
     if cfg.db_url:
         try:
             import psycopg  # type: ignore
-        except Exception:
-            result["error"] = ("SUPABASE_DB_URL is set but psycopg is not installed. Install psycopg in a scratch "
-                               "venv or use SUPABASE_ACCESS_TOKEN + SUPABASE_PROJECT_REF.")
-            return result
-        try:
-            with psycopg.connect(cfg.db_url, autocommit=True) as conn:
-                for name in files:
-                    sql = (PKG / "migrations" / name).read_text(encoding="utf-8")
-                    # Simple-query protocol supports the multi-statement migration files.
-                    conn.pgconn.exec_(sql.encode("utf-8"))
-                    if conn.pgconn.result.status != 1:
-                        raise ArchiveError("MIGRATION_FAILED", f"{name}: DB error")
-                    result["migrations"].append({"file": name, "ok": True})
-            result["ok"] = True
-            result["method"] = "psycopg_direct"
+            conn = psycopg.connect(cfg.db_url, autocommit=True)
         except Exception as exc:
             result["error"] = redact(f"{type(exc).__name__}: {exc}")
+            return result
+        try:
+            res = conn.pgconn.exec_(atomic_sql.encode("utf-8"))
+            error_text = ""
+            try:
+                error_text = conn.pgconn.error_message.decode("utf-8", "replace") if conn.pgconn.error_message else ""
+            except Exception:
+                error_text = ""
+            if res is None or res.status != 1:
+                raise ArchiveError("MIGRATION_FAILED", "atomic migration transaction failed: " + (error_text[:500] or "DB error"))
+            result["migrations"].append({"file": "001-005 (atomic)", "files": list(MIGRATION_FILES),
+                                         "atomic_transaction": True, "ok": True})
+            try:
+                cur = conn.execute(POST_MIGRATION_CHECK_SQL)
+                row = cur.fetchone()
+                doc = _extract_check_doc(row[0] if row else None)
+                result["post_migration_verification"] = check_broad_roles_revoked(doc)
+                result["ok"] = bool(result["post_migration_verification"].get("ok"))
+            except Exception as exc:
+                result["post_migration_verification"] = {
+                    "ok": False, "error": redact(f"{type(exc).__name__}: {exc}"),
+                }
+                result["ok"] = False
+        except Exception as exc:
+            result["migrations"].append({"file": "001-005 (atomic)", "files": list(MIGRATION_FILES),
+                                         "atomic_transaction": True, "ok": False,
+                                         "error": redact(f"{type(exc).__name__}: {exc}")})
+            result["post_migration_verification"] = {"ok": False, "error": "not run: migration transaction failed"}
+            result["ok"] = False
+        finally:
+            try:
+                conn.close()
+            except Exception:
+                pass
+        result["method"] = "psycopg_direct_atomic"
         return result
     result["error"] = "No migration credential: set SUPABASE_ACCESS_TOKEN + SUPABASE_PROJECT_REF or SUPABASE_DB_URL."
     return result
@@ -275,7 +472,13 @@ def verify_schema(archive: SupabaseArchive) -> Dict[str, Any]:
         not t.get("anon_select") and not t.get("authenticated_select") and not t.get("service_role_select")
         and not t.get("worker_select") and not t.get("enqueuer_select")
         for t in tables.values())})
-    checks.append({"check": "service_role_schema_usage_revoked", "ok": sc.get("service_role_schema_usage") is False})
+    checks.append({"check": "broad_roles_schema_usage_revoked",
+                   "ok": sc.get("service_role_schema_usage") is False
+                   and sc.get("anon_schema_usage") is False
+                   and sc.get("authenticated_schema_usage") is False,
+                   "service_role": sc.get("service_role_schema_usage"),
+                   "anon": sc.get("anon_schema_usage"),
+                   "authenticated": sc.get("authenticated_schema_usage")})
     funcs = sc.get("functions") or {}
     expected_rpcs = {"enqueue_research_job", "claim_research_job", "claim_research_job_by_id", "record_research_evidence",
                      "record_research_supplement", "archive_research_card", "block_research_job",

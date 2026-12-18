@@ -12,10 +12,13 @@ Intelligence 1.1, frozen predictions, and NO BET records are unchanged.
 - **Ran locally on a real PostgreSQL engine (PGlite 19 WASM + local HMAC and
   pg_cron/pg_net stubs):** migrations 001-005 apply, restricted-role grants
   block the broad paths, the pg_cron wake call is signed correctly, and old
-  4.2 archive rows are byte-for-byte unchanged. Not live Supabase. Logs:
-  `logs/verify_migrations_45.log` (46/46),
+  4.2 archive rows are byte-for-byte unchanged. The atomic apply transaction
+  (001-005 together) leaves service_role, anon, and authenticated with no
+  access and rolls back completely on failure. Not live Supabase. Logs:
+  `logs/verify_migrations_45.log` (47/47),
+  `logs/verify_atomic_apply_45.log` (14/14),
   `logs/verify_migration_compat_42_to_45.log` (21/21).
-- **Ran locally (Python unit tests):** 4.5 suite 20/20, 4.4 regression 5/5,
+- **Ran locally (Python unit tests):** 4.5 suite 28/28, 4.4 regression 5/5,
   4.2 regression 34/34. Logs: `logs/local_tests_45.log`,
   `logs/regression_44_tests.log`, `logs/regression_42_tests.log`.
 - **Blocked live work:** staging Supabase connection, real migration apply,
@@ -49,8 +52,13 @@ Intelligence 1.1, frozen predictions, and NO BET records are unchanged.
 
 ### Exact setup steps (staging Supabase only)
 
-1. Apply migrations 001-005 to the isolated staging project. Migration 004
-   creates the two roles and removes `service_role` access.
+1. Apply migrations 001-005 to the isolated staging project. `live_staging.py
+   apply-migrations` runs the whole set as one PostgreSQL transaction so
+   `service_role`, `anon`, and `authenticated` are never left with an
+   intermediate committed grant from 001/002. Migration 004 creates the two
+   roles and removes broad-role access; the harness then runs a read-only
+   check that proves all three broad roles have no schema, table, or function
+   access.
 2. Keep `bfo_research26` in the staging project exposed PostgREST schemas.
    Never expose it to a public client.
 3. Mint the two tokens with the staging project JWT secret (Project Settings
@@ -153,7 +161,7 @@ The 4.4 Cloudflare scheduler files are not copied into 4.5.
 cd research/unified-nfl-4.5
 python3 run_offline.py
 python3 live_staging.py preflight
-python3 live_staging.py apply-migrations
+python3 live_staging.py apply-migrations  # one transaction for 001-005
 python3 live_staging.py verify-schema
 python3 live_staging.py contract-tests
 python3 live_staging.py delivery

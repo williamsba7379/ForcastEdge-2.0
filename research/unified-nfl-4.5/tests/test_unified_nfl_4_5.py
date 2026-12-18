@@ -17,8 +17,10 @@ import re
 import subprocess
 import sys
 import tempfile
+import types
 import unittest
 from pathlib import Path
+from unittest import mock
 
 PKG = Path(__file__).resolve().parents[1]
 for p in (str(PKG),):
@@ -363,7 +365,9 @@ class FakeSchemaArchive:
                               "worker_execute": f in worker_rpcs,
                               "enqueuer_execute": f in enqueuer_rpcs} for f in rpcs},
             "roles": {"worker_present": True, "enqueuer_present": True},
-            "service_role_schema_usage": False,
+            "service_role_schema_usage": False, "anon_schema_usage": False,
+            "authenticated_schema_usage": False,
+            "broad_roles_schema_usage": {"service_role": False, "anon": False, "authenticated": False},
             "vault_available": True, "receipt_key_available": True,
             "server_time": "2026-12-18T12:00:00.000000Z", "pgcrypto_schema": "extensions",
         }
@@ -403,6 +407,14 @@ class LiveHarnessTests(unittest.TestCase):
         result = live_staging.verify_schema(FakeSchemaArchive())
         self.assertTrue(result["ok"], json.dumps(result["checks"], indent=2))
 
+    def test_verify_schema_rejects_anon_schema_access(self):
+        bad = FakeSchemaArchive({"selfcheck.anon_schema_usage": True})
+        failed = [c["check"] for c in live_staging.verify_schema(bad)["checks"] if not c["ok"]]
+        self.assertIn("broad_roles_schema_usage_revoked", failed)
+        bad2 = FakeSchemaArchive({"selfcheck.authenticated_schema_usage": True})
+        failed2 = [c["check"] for c in live_staging.verify_schema(bad2)["checks"] if not c["ok"]]
+        self.assertIn("broad_roles_schema_usage_revoked", failed2)
+
     def test_verify_schema_rejects_service_role_grant_or_open_scheduler(self):
         bad = FakeSchemaArchive({
             "selfcheck.functions": {**FakeSchemaArchive().selfcheck_doc["functions"]},
@@ -436,6 +448,210 @@ class LiveHarnessTests(unittest.TestCase):
             self.assertIn("RESEARCH45_WORKER_KEY", blocker_env)
             self.assertIn("RESEARCH45_ENQUEUER_KEY", blocker_env)
             self.assertNotIn("SUPABASE_SERVICE_ROLE_KEY", blocker_env)
+
+
+GOOD_POST_CHECK = {
+    "schema": "bfo_research26",
+    "roles_present": {"service_role": True, "anon": True, "authenticated": True},
+    "schema_usage": {"service_role": False, "anon": False, "authenticated": False},
+    "schema_create": {"service_role": False, "anon": False, "authenticated": False},
+    "table_privileges": {"service_role": False, "anon": False, "authenticated": False},
+    "function_execute": {"service_role": False, "anon": False, "authenticated": False},
+}
+
+
+def _staging_cfg(**overrides) -> live_staging.StagingEnv:
+    values = dict(
+        supabase_url="", worker_key="", enqueuer_key="", receipt_key="", key_id="bfo_research26-v1",
+        tick_key="", access_token="mgmt-token", project_ref="lsedvcyicbsjtehtnqox", db_url="", render_url="",
+    )
+    values.update(overrides)
+    return live_staging.StagingEnv(**values)
+
+
+class AtomicMigrationApplyTests(unittest.TestCase):
+    def test_atomic_migration_sql_is_one_transaction_and_orders_004_before_commit(self):
+        sql = live_staging.build_atomic_migration_sql()
+        body = "\n".join(line for line in sql.splitlines() if not line.strip().startswith("--"))
+        lower = body.lower()
+        self.assertTrue(lower.lstrip().startswith("begin;"))
+        self.assertTrue(lower.rstrip().endswith("commit;"))
+        tx = re.findall(r"(?im)^\s*(begin|commit|rollback)\s*;", body)
+        self.assertEqual(tx, ["begin", "commit"])
+        positions = {
+            "m001": lower.index("create table if not exists bfo_research26.jobs"),
+            "m002": lower.index("create or replace function bfo_research26.archive_research_card"),
+            "smoke_savepoint": lower.index("savepoint bfo_research26_smoke;"),
+            "smoke_probe": lower.index("smoke-test-week16-rollback"),
+            "smoke_rollback": lower.index("rollback to savepoint bfo_research26_smoke;"),
+            "m004_role": lower.index("create role bfo_research_worker nologin noinherit"),
+            "m004_revoke": lower.index("revoke all on schema bfo_research26 from public, anon, authenticated, service_role;"),
+            "m005_cron": lower.index("cron.schedule("),
+            "commit": lower.rindex("commit;"),
+        }
+        self.assertEqual(list(positions.values()), sorted(positions.values()), positions)
+        for name in live_staging.MIGRATION_FILES:
+            self.assertIn(name, sql)
+        # Migration 003's standalone ROLLBACK must not end the outer transaction early.
+        self.assertNotRegex(body, r"(?im)^\s*rollback\s*;")
+
+    def test_post_migration_check_requires_all_three_broad_roles_revoked(self):
+        self.assertTrue(live_staging.check_broad_roles_revoked(GOOD_POST_CHECK)["ok"])
+        for role in ("service_role", "anon", "authenticated"):
+            for label in ("schema_usage", "schema_create", "table_privileges", "function_execute"):
+                bad = json.loads(json.dumps(GOOD_POST_CHECK))
+                bad[label][role] = True
+                result = live_staging.check_broad_roles_revoked(bad)
+                self.assertFalse(result["ok"], f"{role} {label} must fail verification")
+                self.assertTrue(any(role in p for p in result["problems"]))
+
+    def test_management_api_apply_is_one_atomic_request_then_checks_roles(self):
+        calls = []
+
+        def fake_http(method, url, headers=None, body=None, timeout=45):
+            calls.append({"method": method, "url": url, "body": json.loads(body.decode("utf-8"))})
+            if len(calls) == 1:
+                return 201, b"[]"
+            return 200, json.dumps([{"post_migration_check": GOOD_POST_CHECK}]).encode("utf-8")
+
+        with mock.patch.object(live_staging, "http_request", side_effect=fake_http):
+            result = live_staging.apply_migrations(_staging_cfg())
+        self.assertTrue(result["ok"], json.dumps(result, indent=2))
+        self.assertEqual(result["method"], "supabase_management_api_atomic")
+        self.assertTrue(result["atomic_transaction"])
+        self.assertEqual(len(calls), 2)
+        migration_query = calls[0]["body"]["query"]
+        self.assertEqual(migration_query.count("begin;"), 1)
+        self.assertEqual(migration_query.count("commit;"), 1)
+        self.assertIn("create role bfo_research_worker nologin noinherit", migration_query)
+        self.assertLess(migration_query.index("create role bfo_research_worker"), migration_query.rindex("commit;"))
+        self.assertIn("has_schema_privilege", calls[1]["body"]["query"])
+        self.assertTrue(calls[1]["body"]["read_only"])
+
+    def test_management_api_apply_fails_when_broad_role_still_has_access(self):
+        bad = json.loads(json.dumps(GOOD_POST_CHECK))
+        bad["schema_usage"]["service_role"] = True
+
+        def fake_http(method, url, headers=None, body=None, timeout=45):
+            if json.loads(body.decode("utf-8"))["read_only"] is False:
+                return 201, b"[]"
+            return 200, json.dumps([{"post_migration_check": bad}]).encode("utf-8")
+
+        with mock.patch.object(live_staging, "http_request", side_effect=fake_http):
+            result = live_staging.apply_migrations(_staging_cfg())
+        self.assertFalse(result["ok"])
+        self.assertFalse(result["post_migration_verification"]["ok"])
+
+    def test_management_api_apply_does_not_use_multiple_requests_on_error(self):
+        calls = []
+
+        def fake_http(method, url, headers=None, body=None, timeout=45):
+            calls.append(json.loads(body.decode("utf-8")))
+            raise ArchiveError("HTTP_ERROR", "400 bad transaction")
+
+        with mock.patch.object(live_staging, "http_request", side_effect=fake_http):
+            result = live_staging.apply_migrations(_staging_cfg())
+        self.assertFalse(result["ok"])
+        self.assertEqual(len(calls), 1)
+        self.assertFalse(result["post_migration_verification"]["ok"])
+        self.assertIn("not run", result["post_migration_verification"]["error"])
+
+    def test_psycopg_direct_apply_runs_one_transaction_and_checks_roles(self):
+        class FakeResult:
+            status = 1
+
+        class FakePgConn:
+            def __init__(self, status=1):
+                self.executed = []
+                self.error_message = b""
+                self.result = FakeResult()
+                self.result.status = status
+
+            def exec_(self, data):
+                self.executed.append(data.decode("utf-8"))
+                return self.result
+
+        class FakeCursor:
+            def __init__(self, doc):
+                self.doc = doc
+
+            def fetchone(self):
+                return (self.doc,)
+
+        class FakeConn:
+            def __init__(self, status=1):
+                self.pgconn = FakePgConn(status)
+                self.executed = []
+                self.closed = False
+
+            def execute(self, sql):
+                self.executed.append(sql)
+                return FakeCursor(GOOD_POST_CHECK)
+
+            def close(self):
+                self.closed = True
+
+        conn = FakeConn()
+        seen = {}
+
+        def fake_connect(url, autocommit=False):
+            seen["url"] = url
+            seen["autocommit"] = autocommit
+            return conn
+
+        fake_psycopg = types.SimpleNamespace(connect=fake_connect)
+        with mock.patch.dict(sys.modules, {"psycopg": fake_psycopg}):
+            result = live_staging.apply_migrations(_staging_cfg(access_token="", project_ref="", db_url="postgresql://staging.invalid/db"))
+        self.assertTrue(result["ok"], json.dumps(result, indent=2))
+        self.assertEqual(result["method"], "psycopg_direct_atomic")
+        self.assertTrue(seen["autocommit"])
+        self.assertEqual(len(conn.pgconn.executed), 1)
+        sql = conn.pgconn.executed[0]
+        body = "\n".join(line for line in sql.splitlines() if not line.strip().startswith("--"))
+        self.assertTrue(body.lstrip().startswith("begin;"))
+        self.assertTrue(body.rstrip().endswith("commit;"))
+        self.assertIn("create role bfo_research_worker nologin noinherit", sql)
+        self.assertEqual(len(conn.executed), 1)
+        self.assertIn("has_schema_privilege", conn.executed[0])
+        self.assertTrue(conn.closed)
+
+    def test_psycopg_direct_apply_rolls_back_and_skips_check_on_failure(self):
+        class FakeResult:
+            status = 2
+
+        class FakePgConn:
+            error_message = b"injected failure"
+
+            def __init__(self):
+                self.executed = []
+                self.result = FakeResult()
+
+            def exec_(self, data):
+                self.executed.append(data.decode("utf-8"))
+                return self.result
+
+        class FakeConn:
+            def __init__(self):
+                self.pgconn = FakePgConn()
+                self.executed = []
+                self.closed = False
+
+            def execute(self, sql):
+                self.executed.append(sql)
+                raise AssertionError("post-check must not run after failed migration")
+
+            def close(self):
+                self.closed = True
+
+        conn = FakeConn()
+        fake_psycopg = types.SimpleNamespace(connect=lambda url, autocommit=False: conn)
+        with mock.patch.dict(sys.modules, {"psycopg": fake_psycopg}):
+            result = live_staging.apply_migrations(_staging_cfg(access_token="", project_ref="", db_url="postgresql://staging.invalid/db"))
+        self.assertFalse(result["ok"])
+        self.assertEqual(result["migrations"][0]["ok"], False)
+        self.assertEqual(conn.executed, [])
+        self.assertFalse(result["post_migration_verification"]["ok"])
+        self.assertTrue(conn.closed)
 
 
 if __name__ == "__main__":

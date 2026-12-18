@@ -15,8 +15,9 @@ pg_cron/pg_net stubs; it is not Supabase.
 
 | Check | Environment | Result | Log |
 | --- | --- | --- | --- |
-| 4.5 unit suite (restricted JWT auth, migration safety, scheduler contract, staging worker, blocked preflight) | Local Python | 20/20 passed | `logs/local_tests_45.log` |
-| 4.5 migrations 001-005 + role enforcement + scheduler signature | Local PGlite 19 WASM + local HMAC + local pg_cron/pg_net stubs | 46/46 passed | `logs/verify_migrations_45.log` |
+| 4.5 unit suite (restricted JWT auth, atomic migration apply, migration safety, scheduler contract, staging worker, blocked preflight) | Local Python | 28/28 passed | `logs/local_tests_45.log` |
+| 4.5 migrations 001-005 + role enforcement + scheduler signature | Local PGlite 19 WASM + local HMAC + local pg_cron/pg_net stubs | 47/47 passed | `logs/verify_migrations_45.log` |
+| Atomic 001-005 apply ordering, broad-role revocation, 003 smoke rollback, failure rollback | Local PGlite 19 WASM + local stubs | 14/14 passed | `logs/verify_atomic_apply_45.log` |
 | Old 4.2 archive with historical rows -> 4.5 migrations -> rows unchanged | Local PGlite 19 WASM + local stubs | 21/21 passed | `logs/verify_migration_compat_42_to_45.log` |
 | 4.4 regression suite | Local Python | 5/5 passed | `logs/regression_44_tests.log` |
 | 4.2 regression suite | Local Python | 34/34 passed | `logs/regression_42_tests.log` |
@@ -24,6 +25,19 @@ pg_cron/pg_net stubs; it is not Supabase.
 | Live Supabase migrations, PostgREST JWT roles, contract tests, delivery | Real staging | Not run | - |
 | Live pg_cron + pg_net wake to Render `/tick` | Real staging | Not run | - |
 | Live Render `/health` and `/tick` | Real staging | Not run | - |
+
+### Atomic live migration apply (2026-12-18 update)
+
+Migration 001/002 grants `service_role` access and migration 004 revokes it.
+`live_staging.apply_migrations` now builds one atomic `BEGIN; ... COMMIT;`
+script for 001-005 (single Management API request or one psycopg direct
+transaction), removes 003's standalone transaction control inside the wrapper,
+and runs the 003 smoke block in a rolled-back savepoint. After commit it runs
+a read-only check that requires `service_role`, `anon`, and `authenticated` to
+have no schema usage/create, table/sequence privilege, or function execute
+access. `staging_selfcheck()` 4.5 now also reports `anon_schema_usage` and
+`authenticated_schema_usage`. Live staging credentials were still absent at
+this step, so no live Supabase or Render call was made.
 
 ### Proven locally
 

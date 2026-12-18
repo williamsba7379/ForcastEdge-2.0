@@ -10,6 +10,7 @@ PASS migration 005 re-applies safely
 PASS selfcheck version 4.5 :: 4.5
 PASS restricted roles present
 PASS service_role schema usage revoked
+PASS anon and authenticated schema usage revoked
 PASS all tables have RLS enabled
 PASS no direct table access for any API role
 PASS scheduler_config table present and locked
@@ -38,7 +39,7 @@ PASS scheduler selfcheck sees configured URL and HMAC without exposing values
 PASS scheduler_wake_worker queues one pg_net POST /tick :: {"wager":"NO BET","requested":true,"request_id":1,"research_only":true}
 PASS pg_net request targets the configured /tick URL over https
 PASS request header carries X-Research42-Signature
-PASS pg_cron HMAC signature matches Node HMAC-SHA256 over the exact request body :: {"nonce": "46124925-c4c6-4b52-8e2f-e88e9fe91dbf", "issued": 1797600969}
+PASS pg_cron HMAC signature matches Node HMAC-SHA256 over the exact request body :: {"nonce": "084ac85f-b76a-4fce-a9c3-24b4c0d6494f", "issued": 1797604492}
 PASS request body matches worker /tick contract and is fresh
 PASS worker /tick accepts this signature (local contract proof)
 PASS scheduler falls back to restricted scheduler_config without Vault
@@ -48,8 +49,8 @@ PASS worker role cannot trigger scheduler_wake_worker :: permission denied for f
 {
   "engine": "PGlite PostgreSQL 19 WASM + local HMAC shim + local pg_cron/pg_net stubs",
   "live_supabase": false,
-  "passed": 46,
-  "total": 46,
+  "passed": 47,
+  "total": 47,
   "checks": [
     {
       "name": "local hmac shim matches Node HMAC-SHA256",
@@ -103,6 +104,11 @@ PASS worker role cannot trigger scheduler_wake_worker :: permission denied for f
     },
     {
       "name": "service_role schema usage revoked",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "anon and authenticated schema usage revoked",
       "ok": true,
       "detail": ""
     },
@@ -249,7 +255,7 @@ PASS worker role cannot trigger scheduler_wake_worker :: permission denied for f
     {
       "name": "pg_cron HMAC signature matches Node HMAC-SHA256 over the exact request body",
       "ok": true,
-      "detail": "{\"nonce\": \"46124925-c4c6-4b52-8e2f-e88e9fe91dbf\", \"issued\": 1797600969}"
+      "detail": "{\"nonce\": \"084ac85f-b76a-4fce-a9c3-24b4c0d6494f\", \"issued\": 1797604492}"
     },
     {
       "name": "request body matches worker /tick contract and is fresh",

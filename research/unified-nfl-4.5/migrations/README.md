@@ -10,6 +10,18 @@ rewrite, or delete historical archive rows.
 
 ## Apply order
 
+**Atomic apply required:** files 001-005 must be applied in one transaction.
+`live_staging.py apply-migrations` builds one `BEGIN; ... COMMIT;` script for
+the whole set (via `build_atomic_migration_sql()`), so the `service_role`
+grant in 001/002 is revoked by 004 before any state is committed. Any error
+rolls back all five files. Do not apply them as separate transactions: that
+leaves a window where `service_role` has access. Inside the atomic script,
+migration 003's standalone `BEGIN;`/`ROLLBACK;` is removed and its smoke block
+runs in a savepoint that is rolled back immediately. After commit, the harness
+runs a read-only query and requires `service_role`, `anon`, and
+`authenticated` to have no schema, table, or function access to
+`bfo_research26`.
+
 1. `001_bfo_research26_schema.sql` (from 4.4, unchanged)
    - Ensures pgcrypto and creates `bfo_research26.hmac_sha256_hex`.
    - Creates tables `jobs`, `evidence`, `archive_cards`, `archive_receipts`,
@@ -82,6 +94,10 @@ enqueuer uses a JWT with role `bfo_research_enqueuer`. See `../README.md`.
 
 - `tools/verify_migrations_45.mjs`: fresh PostgreSQL engine (PGlite 19 WASM
   with local HMAC and pg_cron/pg_net stubs), all 001-005 checks.
+- `tools/verify_atomic_apply_45.mjs`: proves naive file-by-file apply leaves a
+  `service_role` window, the atomic 001-005 transaction commits with all three
+  broad roles revoked and 003 smoke rows rolled back, and an injected failure
+  before 004 leaves no schema or roles.
 - `tools/verify_migration_compat_42_to_45.mjs`: builds the old 4.2 archive,
   inserts historical rows through old 4.2 RPCs, applies 4.5 migrations
   001-005, re-applies 001/004/005, and proves every historical row is

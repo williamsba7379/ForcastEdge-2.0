@@ -126,6 +126,9 @@ const sc = (await db.query('select bfo_research26.staging_selfcheck() as s')).ro
 check('selfcheck version 4.5', sc.migration_version === '4.5', sc.migration_version);
 check('restricted roles present', sc.roles.worker_present && sc.roles.enqueuer_present);
 check('service_role schema usage revoked', sc.service_role_schema_usage === false);
+check('anon and authenticated schema usage revoked', sc.anon_schema_usage === false && sc.authenticated_schema_usage === false &&
+  sc.broad_roles_schema_usage && sc.broad_roles_schema_usage.service_role === false &&
+  sc.broad_roles_schema_usage.anon === false && sc.broad_roles_schema_usage.authenticated === false);
 check('all tables have RLS enabled', Object.values(sc.tables).every((t) => t.rls_enabled));
 check('no direct table access for any API role',
   Object.values(sc.tables).every((t) => !t.anon_select && !t.authenticated_select && !t.service_role_select && !t.worker_select && !t.enqueuer_select));
