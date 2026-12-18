@@ -1,0 +1,225 @@
+PASS 001-006 apply before 4.6 rollback regression
+PASS 4.6 rollback regression passes 19 assertions (001-006)
+PASS 4.6 rollback regression leaves zero test rows :: {"jobs":0,"evidence":0,"archive_cards":0,"archive_receipts":0,"supplements":0,"audit_events":0,"runtime_config":0,"scheduler_config":0}
+PASS 4.5 migration 001 applies
+PASS 4.5 migration 002 applies
+PASS 4.5 migration 003 applies
+PASS 4.5 migration 004 applies
+PASS 4.5 migration 005 applies
+PASS 4.7 fresh migration 006 applies
+PASS 4.7 fresh migration 007 applies
+PASS 4.7 fresh migration 007 re-applies safely
+PASS 4.5 selfcheck still reports 4.5 and broad roles revoked
+PASS guard46 functions preserved after 007 :: 3
+PASS guard47 functions present :: 3
+PASS worker RPC grant is exact least privilege (11 RPCs) :: ["archive_research_card","block_research_job","claim_research_job","claim_research_job_by_id","get_research_evidence","get_research_receipt","record_research_evidence","record_research_supplement","research_server_time","scheduler_selfcheck","staging_selfcheck"]
+PASS enqueuer RPC grant is exact least privilege (2 RPCs) :: ["enqueue_research_job","research_server_time"]
+PASS anon/authenticated/service_role have zero RPC execute grants :: {"anon":0,"authenticated":0,"service_role":0}
+PASS no schema exposure: only worker/enqueuer have schema USAGE, no role has CREATE :: {"anon":false,"worker":true,"enqueuer":true,"service_role":false,"authenticated":false}
+PASS no direct table access for any API role (including source_manifest) :: {"anon":false,"worker":false,"enqueuer":false,"service_role":false,"authenticated":false}
+PASS source_manifest is RLS-locked and unreadable by every API role :: {"anon":false,"worker":false,"enqueuer":false,"service_role":false,"authenticated":false}
+PASS guard47 helper/trigger functions have zero API execute grants :: {"anon":false,"worker":false,"enqueuer":false,"service_role":false,"authenticated":false}
+PASS source manifest seeded with approved hosts and no example.invalid :: 36
+PASS worker role cannot call enqueue_research_job at DB layer :: permission denied for function enqueue_research_job
+PASS worker role cannot read source_manifest table directly :: permission denied for table source_manifest
+PASS enqueuer role cannot claim or read evidence :: permission denied for function get_research_evidence
+PASS service_role has no archive RPC or table access :: permission denied for schema bfo_research26
+PASS 4.7 rollback regression passes 10 assertions
+PASS 4.7 valid week 16 job enqueues
+PASS worker claims job by id
+PASS guard47 rejects unauthenticated host example.invalid :: G47_EVIDENCE_UNAUTHENTICATED
+PASS worker role records authenticated evidence before freeze
+PASS worker role reads evidence through get_research_evidence RPC
+PASS append-only trigger blocks evidence update :: BFO_RESEARCH26_APPEND_ONLY
+PASS append-only trigger blocks job delete :: BFO_RESEARCH26_APPEND_ONLY
+PASS valid card with pre-freeze authenticated evidence passes guards 46 and 47
+PASS zero remaining test rows after migration checks rollback :: {"jobs":0,"evidence":0,"archive_cards":0,"archive_receipts":0,"supplements":0,"audit_events":0,"runtime_config":0,"scheduler_config":0}
+{
+  "engine": "PGlite PostgreSQL 19 WASM + local HMAC shim + local pg_cron/pg_net stubs",
+  "live_supabase": false,
+  "fresh_migrations": "001-007",
+  "passed": 36,
+  "total": 36,
+  "checks": [
+    {
+      "name": "001-006 apply before 4.6 rollback regression",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "4.6 rollback regression passes 19 assertions (001-006)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "4.6 rollback regression leaves zero test rows",
+      "ok": true,
+      "detail": "{\"jobs\":0,\"evidence\":0,\"archive_cards\":0,\"archive_receipts\":0,\"supplements\":0,\"audit_events\":0,\"runtime_config\":0,\"scheduler_config\":0}"
+    },
+    {
+      "name": "4.5 migration 001 applies",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "4.5 migration 002 applies",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "4.5 migration 003 applies",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "4.5 migration 004 applies",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "4.5 migration 005 applies",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "4.7 fresh migration 006 applies",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "4.7 fresh migration 007 applies",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "4.7 fresh migration 007 re-applies safely",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "4.5 selfcheck still reports 4.5 and broad roles revoked",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "guard46 functions preserved after 007",
+      "ok": true,
+      "detail": "3"
+    },
+    {
+      "name": "guard47 functions present",
+      "ok": true,
+      "detail": "3"
+    },
+    {
+      "name": "worker RPC grant is exact least privilege (11 RPCs)",
+      "ok": true,
+      "detail": "[\"archive_research_card\",\"block_research_job\",\"claim_research_job\",\"claim_research_job_by_id\",\"get_research_evidence\",\"get_research_receipt\",\"record_research_evidence\",\"record_research_supplement\",\"research_server_time\",\"scheduler_selfcheck\",\"staging_selfcheck\"]"
+    },
+    {
+      "name": "enqueuer RPC grant is exact least privilege (2 RPCs)",
+      "ok": true,
+      "detail": "[\"enqueue_research_job\",\"research_server_time\"]"
+    },
+    {
+      "name": "anon/authenticated/service_role have zero RPC execute grants",
+      "ok": true,
+      "detail": "{\"anon\":0,\"authenticated\":0,\"service_role\":0}"
+    },
+    {
+      "name": "no schema exposure: only worker/enqueuer have schema USAGE, no role has CREATE",
+      "ok": true,
+      "detail": "{\"anon\":false,\"worker\":true,\"enqueuer\":true,\"service_role\":false,\"authenticated\":false}"
+    },
+    {
+      "name": "no direct table access for any API role (including source_manifest)",
+      "ok": true,
+      "detail": "{\"anon\":false,\"worker\":false,\"enqueuer\":false,\"service_role\":false,\"authenticated\":false}"
+    },
+    {
+      "name": "source_manifest is RLS-locked and unreadable by every API role",
+      "ok": true,
+      "detail": "{\"anon\":false,\"worker\":false,\"enqueuer\":false,\"service_role\":false,\"authenticated\":false}"
+    },
+    {
+      "name": "guard47 helper/trigger functions have zero API execute grants",
+      "ok": true,
+      "detail": "{\"anon\":false,\"worker\":false,\"enqueuer\":false,\"service_role\":false,\"authenticated\":false}"
+    },
+    {
+      "name": "source manifest seeded with approved hosts and no example.invalid",
+      "ok": true,
+      "detail": "36"
+    },
+    {
+      "name": "worker role cannot call enqueue_research_job at DB layer",
+      "ok": true,
+      "detail": "permission denied for function enqueue_research_job"
+    },
+    {
+      "name": "worker role cannot read source_manifest table directly",
+      "ok": true,
+      "detail": "permission denied for table source_manifest"
+    },
+    {
+      "name": "enqueuer role cannot claim or read evidence",
+      "ok": true,
+      "detail": "permission denied for function get_research_evidence"
+    },
+    {
+      "name": "service_role has no archive RPC or table access",
+      "ok": true,
+      "detail": "permission denied for schema bfo_research26"
+    },
+    {
+      "name": "4.7 rollback regression passes 10 assertions",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "4.7 valid week 16 job enqueues",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "worker claims job by id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "guard47 rejects unauthenticated host example.invalid",
+      "ok": true,
+      "detail": "G47_EVIDENCE_UNAUTHENTICATED"
+    },
+    {
+      "name": "worker role records authenticated evidence before freeze",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "worker role reads evidence through get_research_evidence RPC",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "append-only trigger blocks evidence update",
+      "ok": true,
+      "detail": "BFO_RESEARCH26_APPEND_ONLY"
+    },
+    {
+      "name": "append-only trigger blocks job delete",
+      "ok": true,
+      "detail": "BFO_RESEARCH26_APPEND_ONLY"
+    },
+    {
+      "name": "valid card with pre-freeze authenticated evidence passes guards 46 and 47",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "zero remaining test rows after migration checks rollback",
+      "ok": true,
+      "detail": "{\"jobs\":0,\"evidence\":0,\"archive_cards\":0,\"archive_receipts\":0,\"supplements\":0,\"audit_events\":0,\"runtime_config\":0,\"scheduler_config\":0}"
+    }
+  ]
+}

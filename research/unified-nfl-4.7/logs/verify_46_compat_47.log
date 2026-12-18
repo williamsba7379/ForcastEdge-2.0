@@ -1,0 +1,45 @@
+PASS 4.6 rollback regression executes on fresh 001-006 (19 assertions)
+PASS 4.6 rollback regression leaves zero rows in all archive tables :: {"jobs":0,"evidence":0,"archive_cards":0,"archive_receipts":0,"supplements":0,"audit_events":0,"runtime_config":0,"scheduler_config":0}
+PASS guard46 still rejects wrong freeze after 007 :: G46_WRONG_FREEZE
+PASS guard46 accepts valid week 16 job and guard47 preserves it
+PASS 007 closes the 4.6 example.invalid source-authenticity gap :: G47_EVIDENCE_UNAUTHENTICATED
+PASS zero test rows remain after 4.6 compatibility rollback :: {"jobs":0,"evidence":0,"archive_cards":0,"archive_receipts":0,"supplements":0,"audit_events":0,"runtime_config":0,"scheduler_config":0}
+{
+  "engine": "PGlite PostgreSQL 19 WASM + local HMAC shim + local pg_cron/pg_net stubs",
+  "live_supabase": false,
+  "compatibility": "4.6 guards and rollback regression with 4.7 migration 007",
+  "passed": 6,
+  "total": 6,
+  "checks": [
+    {
+      "name": "4.6 rollback regression executes on fresh 001-006 (19 assertions)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "4.6 rollback regression leaves zero rows in all archive tables",
+      "ok": true,
+      "detail": "{\"jobs\":0,\"evidence\":0,\"archive_cards\":0,\"archive_receipts\":0,\"supplements\":0,\"audit_events\":0,\"runtime_config\":0,\"scheduler_config\":0}"
+    },
+    {
+      "name": "guard46 still rejects wrong freeze after 007",
+      "ok": true,
+      "detail": "G46_WRONG_FREEZE"
+    },
+    {
+      "name": "guard46 accepts valid week 16 job and guard47 preserves it",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "007 closes the 4.6 example.invalid source-authenticity gap",
+      "ok": true,
+      "detail": "G47_EVIDENCE_UNAUTHENTICATED"
+    },
+    {
+      "name": "zero test rows remain after 4.6 compatibility rollback",
+      "ok": true,
+      "detail": "{\"jobs\":0,\"evidence\":0,\"archive_cards\":0,\"archive_receipts\":0,\"supplements\":0,\"audit_events\":0,\"runtime_config\":0,\"scheduler_config\":0}"
+    }
+  ]
+}

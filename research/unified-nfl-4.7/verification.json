@@ -1,0 +1,50 @@
+{
+  "research_version": "4.7",
+  "status": "LOCAL_GO_LIVE_STAGING_NO_GO",
+  "research_only": true,
+  "wager": "NO BET",
+  "parent": {
+    "branch": "research/unified-nfl-4.6",
+    "commit": "12004ba6946149a2e3a7143e624b8e556f16e1df"
+  },
+  "branch": "research/unified-nfl-4.7",
+  "main_sha_unchanged": "ab9a1ac6a290c6b44d64010fd1a248b733ad1153",
+  "live_calls_made": false,
+  "production_changes": false,
+  "local_tests": {
+    "research_4_7_suite": {"passed": 40, "total": 40, "log": "logs/local_tests_47.log"},
+    "http_permission_matrix": {"passed": 12, "total": 12, "log": "logs/http_permission_matrix_47.log"},
+    "source_authentication": {"passed": 11, "total": 11, "log": "logs/source_authentication_47.log"},
+    "prefreeze_evidence": {"passed": 6, "total": 6, "log": "logs/prefreeze_evidence_47.log"},
+    "regression_4_2": {"passed": 34, "total": 34, "log": "logs/regression_42_tests.log"},
+    "regression_4_4": {"passed": 5, "total": 5, "log": "logs/regression_44_tests.log"},
+    "regression_4_5": {"passed": 34, "total": 34, "log": "logs/regression_45_tests.log"}
+  },
+  "pglite": {
+    "engine": "PGlite PostgreSQL 19 WASM + local HMAC shim + local pg_cron/pg_net stubs",
+    "live_supabase": false,
+    "fresh_001_007": {"passed": 36, "total": 36, "log": "logs/verify_migrations_47.log"},
+    "upgrade_001_006_to_007": {"passed": 18, "total": 18, "log": "logs/verify_upgrade_006_to_007.log"},
+    "compat_4_6_guards_rollback": {"passed": 6, "total": 6, "log": "logs/verify_46_compat_47.log"},
+    "least_privilege_roles": true,
+    "append_only_rows": true,
+    "historical_archive_unchanged": true,
+    "no_schema_exposure": true,
+    "zero_remaining_test_rows": true
+  },
+  "gates": {
+    "http_permission_isolation": "GO_LOCAL",
+    "prefreeze_evidence_integration": "GO_LOCAL",
+    "source_authentication": "GO_LOCAL",
+    "worker_compatibility": "GO_LOCAL",
+    "publishable_key_header": "GO_LOCAL",
+    "overall_live_staging": "NO_GO"
+  },
+  "unresolved": [
+    "No live JWT authentication or end-to-end publication test.",
+    "Migration 007 not applied to live staging and not verified there.",
+    "No live pg_cron or Render /health and /tick wake check.",
+    "Live staging needs the project sb_publishable_... key; legacy anon JWT in apikey is rejected by 4.7.",
+    "Live staging is NO-GO until Brian separately approves live checks."
+  ]
+}
