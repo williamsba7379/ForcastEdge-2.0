@@ -91,22 +91,27 @@ Intelligence 1.1, frozen predictions, and NO BET records are unchanged.
    curl -fsSL https://raw.githubusercontent.com/williamsba7379/ForcastEdge-2.0/research/unified-nfl-4.5/research/unified-nfl-4.5/tools/mint_research_jwt_iphone.py -o mint.py
    ```
 
-   The helper is noninteractive and mints one 30-day token per command. For
-   each role, copy the legacy JWT secret with the Copy button on the Supabase
-   dashboard JWT Keys > Legacy JWT Secret page (`/settings/jwt/legacy`), then
-   switch to a-Shell and run one command:
+   The helper is noninteractive and mints one 30-day token per command. It
+   reads the secret from standard input and writes only the token to standard
+   output. It does not call `pbpaste` or `pbcopy` from Python, because
+   `subprocess` clipboard calls fail in a-Shell. For each role, copy the
+   legacy JWT secret with the Copy button on the Supabase dashboard JWT Keys >
+   Legacy JWT Secret page (`/settings/jwt/legacy`), then switch to a-Shell
+   and run one pipeline:
 
    ```bash
-   python3 mint.py bfo_research_worker
-   python3 mint.py bfo_research_enqueuer
+   pbpaste | python3 mint.py bfo_research_worker | pbcopy
+   pbpaste | python3 mint.py bfo_research_enqueuer | pbcopy
    ```
 
-   Each run reads the secret with `pbpaste`, clears the clipboard immediately,
-   never prints the secret or token, and copies only that role's 30-day token.
-   Save the worker token in Freebuff Secrets and Render, or the enqueuer token
-   in Freebuff Secrets. After saving each token, clear the clipboard with
-   `printf '' | pbcopy`. The helper makes no network call. Do not rotate or
-   revoke signing keys.
+   The shell `pbpaste` command reads the clipboard, the helper writes only that
+   role's 30-day token to standard output, and the shell `pbcopy` command
+   replaces the clipboard with the token. On bad input the helper writes no
+   standard output, so `pbcopy` clears the clipboard. The secret and token are
+   not printed to the terminal. Save the worker token in Freebuff Secrets and
+   Render, or the enqueuer token in Freebuff Secrets. After saving each token,
+   clear the clipboard with `pbcopy < /dev/null` (no `printf` needed). The
+   helper makes no network call. Do not rotate or revoke signing keys.
 4. Save the tokens in Freebuff Settings -> Project settings -> Secrets as
    `RESEARCH45_WORKER_KEY` and `RESEARCH45_ENQUEUER_KEY`. Also set
    `SUPABASE_PUBLISHABLE_KEY` to the staging project public key

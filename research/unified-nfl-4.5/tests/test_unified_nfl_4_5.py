@@ -120,43 +120,40 @@ class RestrictedAuthTests(unittest.TestCase):
 
     def test_iphone_clipboard_helper_mints_30_day_tokens_one_role_at_a_time(self):
         secret = "unit-test-only-legacy-jwt-secret-00000000000000000000"
+        helper = PKG / "tools" / "mint_research_jwt_iphone.py"
+        self.assertNotIn("import subprocess", helper.read_text(encoding="utf-8"))
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
             clipboard = tmp_path / "clipboard.txt"
-            copied_log = tmp_path / "copied.log"
             bin_dir = tmp_path / "bin"
             bin_dir.mkdir()
             pbpaste = bin_dir / "pbpaste"
             pbpaste.write_text(f'#!/bin/sh\ncat "{clipboard}"\n', encoding="utf-8")
             pbcopy = bin_dir / "pbcopy"
-            pbcopy.write_text(
-                f'#!/bin/sh\ncat > "{clipboard}"\nprintf "%s\\n" "$(cat "{clipboard}")" >> "{copied_log}"\n',
-                encoding="utf-8",
-            )
+            pbcopy.write_text(f'#!/bin/sh\ncat > "{clipboard}"\n', encoding="utf-8")
             pbpaste.chmod(0o755)
             pbcopy.chmod(0o755)
             run_env = {"PATH": f"{bin_dir}:{os.environ.get('PATH', '')}", "HOME": str(tmp_path)}
             for role, env_name in (("bfo_research_worker", "RESEARCH45_WORKER_KEY"),
                                    ("bfo_research_enqueuer", "RESEARCH45_ENQUEUER_KEY")):
                 clipboard.write_text(secret + "\n", encoding="utf-8")
-                copied_log.write_text("", encoding="utf-8")
+                pipeline = f'"{pbpaste}" | "{sys.executable}" "{helper}" {role} | "{pbcopy}"'
                 proc = subprocess.run(
-                    [sys.executable, str(PKG / "tools" / "mint_research_jwt_iphone.py"), role],
-                    stdin=subprocess.DEVNULL, env=run_env, capture_output=True, text=True, timeout=30,
+                    ["sh", "-c", pipeline], stdin=subprocess.DEVNULL, env=run_env,
+                    capture_output=True, text=True, timeout=30,
                 )
                 self.assertEqual(proc.returncode, 0, proc.stderr)
-                self.assertNotIn(secret, proc.stdout)
-                self.assertNotIn(secret, proc.stderr)
+                self.assertEqual(proc.stdout, "")
+                self.assertNotIn(secret, proc.stdout + proc.stderr)
                 token = clipboard.read_text(encoding="utf-8").strip()
-                self.assertNotIn(token, proc.stdout)
-                self.assertNotIn(token, proc.stderr)
-                self.assertIn(role, proc.stdout)
-                self.assertIn(env_name, proc.stdout)
-                self.assertIn("30-day expiry", proc.stdout)
-                self.assertIn("printf '' | pbcopy", proc.stdout)
-                # The helper clears the secret first, then copies only this role token.
-                copies = copied_log.read_text(encoding="utf-8").splitlines()
-                self.assertEqual(copies, ["", token])
+                self.assertTrue(token)
+                self.assertNotIn(token, proc.stdout + proc.stderr)
+                self.assertIn(role, proc.stderr)
+                self.assertIn(env_name, proc.stderr)
+                self.assertIn("30-day expiry", proc.stderr)
+                self.assertIn("pbcopy < /dev/null", proc.stderr)
+                # The shell pipeline replaces the secret with only this role token.
+                self.assertEqual(token.count("."), 2)
 
                 def decode(part):
                     return json.loads(base64.urlsafe_b64decode(part + "=" * (-len(part) % 4)))
@@ -177,44 +174,53 @@ class RestrictedAuthTests(unittest.TestCase):
 
     def test_iphone_clipboard_helper_rejects_bad_input_and_clears_clipboard(self):
         secret = "unit-test-only-legacy-jwt-secret-00000000000000000000"
+        helper = PKG / "tools" / "mint_research_jwt_iphone.py"
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
             clipboard = tmp_path / "clipboard.txt"
-            copied_log = tmp_path / "copied.log"
             bin_dir = tmp_path / "bin"
             bin_dir.mkdir()
-            (bin_dir / "pbpaste").write_text(f'#!/bin/sh\ncat "{clipboard}"\n', encoding="utf-8")
-            (bin_dir / "pbcopy").write_text(
-                f'#!/bin/sh\ncat > "{clipboard}"\nprintf "%s\\n" "$(cat "{clipboard}")" >> "{copied_log}"\n',
-                encoding="utf-8",
-            )
-            (bin_dir / "pbpaste").chmod(0o755)
-            (bin_dir / "pbcopy").chmod(0o755)
+            pbpaste = bin_dir / "pbpaste"
+            pbpaste.write_text(f'#!/bin/sh\ncat "{clipboard}"\n', encoding="utf-8")
+            pbcopy = bin_dir / "pbcopy"
+            pbcopy.write_text(f'#!/bin/sh\ncat > "{clipboard}"\n', encoding="utf-8")
+            pbpaste.chmod(0o755)
+            pbcopy.chmod(0o755)
             run_env = {"PATH": f"{bin_dir}:{os.environ.get('PATH', '')}", "HOME": str(tmp_path)}
 
-            def run(argv, initial):
+            def run_pipeline(argv, initial):
                 clipboard.write_text(initial, encoding="utf-8")
-                copied_log.write_text("", encoding="utf-8")
-                return subprocess.run(
-                    [sys.executable, str(PKG / "tools" / "mint_research_jwt_iphone.py"), *argv],
-                    stdin=subprocess.DEVNULL, env=run_env, capture_output=True, text=True, timeout=30,
+                args = " ".join(argv)
+                pipeline = f'"{pbpaste}" | "{sys.executable}" "{helper}" {args} | "{pbcopy}"'
+                proc = subprocess.run(
+                    ["sh", "-c", pipeline], stdin=subprocess.DEVNULL, env=run_env,
+                    capture_output=True, text=True, timeout=30,
                 )
+                direct = subprocess.run(
+                    [sys.executable, str(helper), *argv], input=initial, env=run_env,
+                    capture_output=True, text=True, timeout=30,
+                )
+                return proc, direct
 
             for bad in ("", "sb_publishable_not_a_secret_1234567890", "short"):
-                proc = run(["bfo_research_worker"], bad)
-                self.assertEqual(proc.returncode, 2)
+                proc, direct = run_pipeline(["bfo_research_worker"], bad)
+                self.assertEqual(direct.returncode, 2)
+                self.assertEqual(direct.stdout, "")
                 self.assertEqual(proc.stdout, "")
                 if bad:
-                    self.assertNotIn(bad, proc.stdout + proc.stderr)
+                    self.assertNotIn(bad, proc.stdout + proc.stderr + direct.stdout + direct.stderr)
                 self.assertEqual(clipboard.read_text(encoding="utf-8"), "")
-                self.assertEqual(copied_log.read_text(encoding="utf-8").strip(), "")
             for argv in ([], ["service_role"], ["bfo_research_worker", "extra"]):
-                proc = run(argv, secret)
-                self.assertEqual(proc.returncode, 2)
+                proc, direct = run_pipeline(argv, secret)
+                self.assertEqual(direct.returncode, 2)
+                self.assertEqual(direct.stdout, "")
                 self.assertEqual(proc.stdout, "")
-                self.assertNotIn(secret, proc.stdout + proc.stderr)
+                self.assertNotIn(secret, proc.stdout + proc.stderr + direct.stdout + direct.stderr)
                 self.assertEqual(clipboard.read_text(encoding="utf-8"), "")
-                self.assertEqual(copied_log.read_text(encoding="utf-8").strip(), "")
+            # The no-printf clear command also leaves the clipboard empty.
+            clipboard.write_text(secret, encoding="utf-8")
+            subprocess.run(["sh", "-c", f'"{pbcopy}" < /dev/null'], env=run_env, check=True, timeout=30)
+            self.assertEqual(clipboard.read_text(encoding="utf-8"), "")
 
     def test_service_role_and_broad_keys_are_rejected(self):
         for role in ("service_role", "anon", "authenticated", "postgres", "supabase_admin"):

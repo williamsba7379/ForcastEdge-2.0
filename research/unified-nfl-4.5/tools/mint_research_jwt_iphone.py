@@ -3,15 +3,16 @@
 
 Usage inside the free a-Shell app on iPhone/iPad:
 
-  python3 mint.py bfo_research_worker
-  python3 mint.py bfo_research_enqueuer
+  pbpaste | python3 mint.py bfo_research_worker | pbcopy
+  pbpaste | python3 mint.py bfo_research_enqueuer | pbcopy
 
 Before each command, copy the staging legacy JWT secret with the Copy button
-on the Supabase dashboard JWT Keys > Legacy JWT Secret page. The helper reads
-the secret from the iOS clipboard with `pbpaste`, immediately clears the
-clipboard with `pbcopy`, never prints or logs the secret or token, and copies
-only the requested role token to the clipboard. No prompt and no network call
-are used.
+on the Supabase dashboard JWT Keys > Legacy JWT Secret page. The shell reads
+the clipboard with `pbpaste` and sends it to this helper on standard input.
+The helper writes only the token to standard output, and the shell sends that
+to `pbcopy`. On bad input the helper writes no standard output, so `pbcopy`
+replaces the clipboard with empty text. This avoids Python subprocess calls,
+which fail with `pbpaste` in a-Shell. No prompt and no network call are used.
 
 Tokens are HS256 JWTs signed with the legacy JWT secret. Their payload is
 {"iss":"supabase","role":<role>,"iat":<now>,"exp":<now + 30 days>} and matches
@@ -21,7 +22,7 @@ Paste the copied token only into Freebuff Project Secrets
 (RESEARCH45_WORKER_KEY or RESEARCH45_ENQUEUER_KEY) or the Render staging
 service environment. After saving the token, clear the clipboard with:
 
-  printf '' | pbcopy
+  pbcopy < /dev/null
 
 Never paste a token in chat, Git, or logs.
 """
@@ -31,7 +32,6 @@ import base64
 import hashlib
 import hmac
 import json
-import subprocess
 import sys
 import time
 
@@ -67,43 +67,22 @@ def mint(role: str, secret: str, now: int | None = None) -> str:
     return f"{signing_input}.{signature}"
 
 
-def paste_clipboard() -> str:
-    proc = subprocess.run(["pbpaste"], capture_output=True, text=True, check=False)
-    if proc.returncode != 0:
-        raise RuntimeError("pbpaste failed; run this helper inside a-Shell on iPhone")
-    return proc.stdout.strip()
-
-
-def copy_clipboard(text: str) -> None:
-    proc = subprocess.run(["pbcopy"], input=text, text=True, check=False)
-    if proc.returncode != 0:
-        raise RuntimeError("pbcopy failed; run this helper inside a-Shell on iPhone")
-
-
-def clear_clipboard_quietly() -> None:
-    try:
-        copy_clipboard("")
-    except RuntimeError:
-        pass
-
-
 def main(argv=None) -> int:
     args = list(sys.argv[1:] if argv is None else argv)
     if len(args) != 1 or args[0] not in ROLES:
-        clear_clipboard_quietly()
-        print("ERROR: usage: python3 mint.py bfo_research_worker|bfo_research_enqueuer", file=sys.stderr)
+        print("ERROR: usage: pbpaste | python3 mint.py bfo_research_worker|bfo_research_enqueuer | pbcopy", file=sys.stderr)
         return 2
+    try:
+        if sys.stdin.isatty():
+            print("ERROR: pipe the clipboard into this helper: pbpaste | python3 mint.py ROLE | pbcopy", file=sys.stderr)
+            return 2
+    except Exception:
+        pass
     role = args[0]
     try:
-        secret = paste_clipboard()
-    except RuntimeError as exc:
-        print(f"ERROR: {exc}", file=sys.stderr)
-        return 2
-    try:
-        # Clear the secret from the clipboard before validating or minting.
-        copy_clipboard("")
-    except RuntimeError as exc:
-        print(f"ERROR: {exc}; the clipboard was not cleared", file=sys.stderr)
+        secret = sys.stdin.read().strip()
+    except UnicodeError:
+        print("ERROR: clipboard is not valid UTF-8 text", file=sys.stderr)
         return 2
     if len(secret) < 16 or secret.startswith("sb_"):
         print("ERROR: clipboard does not hold the legacy JWT secret. Copy it from Supabase JWT Keys > Legacy JWT Secret first.", file=sys.stderr)
@@ -115,17 +94,13 @@ def main(argv=None) -> int:
         return 2
     finally:
         secret = ""
-    try:
-        copy_clipboard(token)
-    except RuntimeError as exc:
-        print(f"ERROR: {exc}", file=sys.stderr)
-        return 2
-    finally:
-        token = ""
+    sys.stdout.write(token)
+    sys.stdout.flush()
+    token = ""
     env_name = ROLES[role]
-    print(f"Copied the {role} token (30-day expiry) to the clipboard.")
-    print(f"Paste it into {env_name}. It is not shown here on purpose.")
-    print("After saving it, clear the clipboard with: printf '' | pbcopy")
+    print(f"Copied the {role} token (30-day expiry) to the clipboard.", file=sys.stderr)
+    print(f"Paste it into {env_name}. It is not shown here on purpose.", file=sys.stderr)
+    print("After saving it, clear the clipboard with: pbcopy < /dev/null", file=sys.stderr)
     return 0
 
 
