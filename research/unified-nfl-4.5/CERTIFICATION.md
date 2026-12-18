@@ -108,12 +108,16 @@ Local tests and logs were updated; no live call was made.
    to the staging workspace. No paid resource.
 6. **Mint restricted JWTs** with the staging project JWT secret (Project
    Settings -> JWT Keys -> Legacy JWT Secret at `/settings/jwt/legacy`). On
-   iPhone, run the offline clipboard helper `tools/mint_research_jwt_iphone.py`
-   in the free `a-Shell` app; it reads the secret from the clipboard, never
-   prints it, and copies each token. `tools/mint_research_jwt.py` works on a
-   computer. Needs: Supabase project settings access that can read the legacy
-   JWT secret. Do not rotate signing keys. If the connected account cannot
-   read it, this moves to list B.
+   iPhone, run the offline, noninteractive clipboard helper
+   `tools/mint_research_jwt_iphone.py` in the free `a-Shell` app one role at a
+   time: `python3 mint.py bfo_research_worker` and `python3 mint.py
+   bfo_research_enqueuer`. Each run mints a 30-day token, reads the secret from
+   the clipboard, clears it immediately, never prints the secret or token, and
+   copies only that role's token. Clear the clipboard after saving each token
+   with `printf '' | pbcopy`. `tools/mint_research_jwt.py` works on a computer.
+   Needs: Supabase project settings access that can read the legacy JWT
+   secret. Do not rotate signing keys. If the connected account cannot read it,
+   this moves to list B.
 7. **Set Vault `bfo_research26_worker_tick_url`** to `<render-url>/tick` after
    step 5, then run `python3 live_staging.py run-all` and inspect logs.
    Needs: command-environment secrets saved (list B item 1) plus staging

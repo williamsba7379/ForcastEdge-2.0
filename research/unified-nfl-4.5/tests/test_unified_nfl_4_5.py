@@ -118,22 +118,12 @@ class RestrictedAuthTests(unittest.TestCase):
                               env=env, capture_output=True, text=True, timeout=30)
         self.assertEqual(proc.returncode, 2)
 
-    def test_iphone_clipboard_helper_mints_both_tokens_without_printing_secrets(self):
+    def test_iphone_clipboard_helper_mints_30_day_tokens_one_role_at_a_time(self):
         secret = "unit-test-only-legacy-jwt-secret-00000000000000000000"
-        expected = {}
-        env = {k: v for k, v in os.environ.items() if k != "SUPABASE_JWT_SECRET"}
-        env["SUPABASE_JWT_SECRET"] = secret
-        env["PATH"] = os.environ.get("PATH", "")
-        for role in ("bfo_research_worker", "bfo_research_enqueuer"):
-            proc = subprocess.run([sys.executable, str(PKG / "tools" / "mint_research_jwt.py"), role],
-                                  env=env, capture_output=True, text=True, timeout=30)
-            self.assertEqual(proc.returncode, 0, proc.stderr)
-            expected[role] = proc.stdout.strip()
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
             clipboard = tmp_path / "clipboard.txt"
             copied_log = tmp_path / "copied.log"
-            clipboard.write_text(secret + "\n", encoding="utf-8")
             bin_dir = tmp_path / "bin"
             bin_dir.mkdir()
             pbpaste = bin_dir / "pbpaste"
@@ -146,48 +136,85 @@ class RestrictedAuthTests(unittest.TestCase):
             pbpaste.chmod(0o755)
             pbcopy.chmod(0o755)
             run_env = {"PATH": f"{bin_dir}:{os.environ.get('PATH', '')}", "HOME": str(tmp_path)}
-            proc = subprocess.run(
-                [sys.executable, str(PKG / "tools" / "mint_research_jwt_iphone.py")],
-                input="\n", env=run_env, capture_output=True, text=True, timeout=30,
-            )
-            self.assertEqual(proc.returncode, 0, proc.stderr)
-            self.assertNotIn(secret, proc.stdout)
-            self.assertNotIn(secret, proc.stderr)
-            for token in expected.values():
+            for role, env_name in (("bfo_research_worker", "RESEARCH45_WORKER_KEY"),
+                                   ("bfo_research_enqueuer", "RESEARCH45_ENQUEUER_KEY")):
+                clipboard.write_text(secret + "\n", encoding="utf-8")
+                copied_log.write_text("", encoding="utf-8")
+                proc = subprocess.run(
+                    [sys.executable, str(PKG / "tools" / "mint_research_jwt_iphone.py"), role],
+                    stdin=subprocess.DEVNULL, env=run_env, capture_output=True, text=True, timeout=30,
+                )
+                self.assertEqual(proc.returncode, 0, proc.stderr)
+                self.assertNotIn(secret, proc.stdout)
+                self.assertNotIn(secret, proc.stderr)
+                token = clipboard.read_text(encoding="utf-8").strip()
                 self.assertNotIn(token, proc.stdout)
                 self.assertNotIn(token, proc.stderr)
-            self.assertIn("bfo_research_worker", proc.stdout)
-            self.assertIn("RESEARCH45_WORKER_KEY", proc.stdout)
-            self.assertIn("RESEARCH45_ENQUEUER_KEY", proc.stdout)
-            copies = [line for line in copied_log.read_text(encoding="utf-8").splitlines() if line]
-            self.assertEqual(copies, [expected["bfo_research_worker"], expected["bfo_research_enqueuer"]])
-            self.assertEqual(clipboard.read_text(encoding="utf-8").strip(), expected["bfo_research_enqueuer"])
-            self.assertEqual(decode_jwt_role(copies[0]), "bfo_research_worker")
-            self.assertEqual(decode_jwt_role(copies[1]), "bfo_research_enqueuer")
-            self.assertEqual(validate_research_jwt(copies[0], "bfo_research_worker"), "bfo_research_worker")
-            self.assertEqual(validate_research_jwt(copies[1], "bfo_research_enqueuer"), "bfo_research_enqueuer")
+                self.assertIn(role, proc.stdout)
+                self.assertIn(env_name, proc.stdout)
+                self.assertIn("30-day expiry", proc.stdout)
+                self.assertIn("printf '' | pbcopy", proc.stdout)
+                # The helper clears the secret first, then copies only this role token.
+                copies = copied_log.read_text(encoding="utf-8").splitlines()
+                self.assertEqual(copies, ["", token])
 
-    def test_iphone_clipboard_helper_rejects_missing_or_non_secret_clipboard(self):
+                def decode(part):
+                    return json.loads(base64.urlsafe_b64decode(part + "=" * (-len(part) % 4)))
+
+                header_b64, payload_b64, signature_b64 = token.split(".")
+                self.assertEqual(decode(header_b64), {"alg": "HS256", "typ": "JWT"})
+                payload = decode(payload_b64)
+                self.assertEqual(payload["iss"], "supabase")
+                self.assertEqual(payload["role"], role)
+                self.assertIsInstance(payload["iat"], int)
+                self.assertIsInstance(payload["exp"], int)
+                self.assertEqual(payload["exp"] - payload["iat"], 30 * 86400)
+                now = int(dt.datetime.now(dt.timezone.utc).timestamp())
+                self.assertLessEqual(abs(now - payload["iat"]), 120)
+                expected_sig = _b64url(hmac.new(secret.encode(), f"{header_b64}.{payload_b64}".encode(), hashlib.sha256).digest())
+                self.assertEqual(signature_b64, expected_sig)
+                self.assertEqual(validate_research_jwt(token, role), role)
+
+    def test_iphone_clipboard_helper_rejects_bad_input_and_clears_clipboard(self):
+        secret = "unit-test-only-legacy-jwt-secret-00000000000000000000"
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
             clipboard = tmp_path / "clipboard.txt"
+            copied_log = tmp_path / "copied.log"
             bin_dir = tmp_path / "bin"
             bin_dir.mkdir()
             (bin_dir / "pbpaste").write_text(f'#!/bin/sh\ncat "{clipboard}"\n', encoding="utf-8")
-            (bin_dir / "pbcopy").write_text(f'#!/bin/sh\ncat > "{clipboard}"\n', encoding="utf-8")
+            (bin_dir / "pbcopy").write_text(
+                f'#!/bin/sh\ncat > "{clipboard}"\nprintf "%s\\n" "$(cat "{clipboard}")" >> "{copied_log}"\n',
+                encoding="utf-8",
+            )
             (bin_dir / "pbpaste").chmod(0o755)
             (bin_dir / "pbcopy").chmod(0o755)
             run_env = {"PATH": f"{bin_dir}:{os.environ.get('PATH', '')}", "HOME": str(tmp_path)}
-            for bad in ("", "sb_publishable_not_a_secret_1234567890", "short"):
-                clipboard.write_text(bad, encoding="utf-8")
-                proc = subprocess.run(
-                    [sys.executable, str(PKG / "tools" / "mint_research_jwt_iphone.py")],
-                    input="\n", env=run_env, capture_output=True, text=True, timeout=30,
+
+            def run(argv, initial):
+                clipboard.write_text(initial, encoding="utf-8")
+                copied_log.write_text("", encoding="utf-8")
+                return subprocess.run(
+                    [sys.executable, str(PKG / "tools" / "mint_research_jwt_iphone.py"), *argv],
+                    stdin=subprocess.DEVNULL, env=run_env, capture_output=True, text=True, timeout=30,
                 )
+
+            for bad in ("", "sb_publishable_not_a_secret_1234567890", "short"):
+                proc = run(["bfo_research_worker"], bad)
                 self.assertEqual(proc.returncode, 2)
+                self.assertEqual(proc.stdout, "")
                 if bad:
                     self.assertNotIn(bad, proc.stdout + proc.stderr)
+                self.assertEqual(clipboard.read_text(encoding="utf-8"), "")
+                self.assertEqual(copied_log.read_text(encoding="utf-8").strip(), "")
+            for argv in ([], ["service_role"], ["bfo_research_worker", "extra"]):
+                proc = run(argv, secret)
+                self.assertEqual(proc.returncode, 2)
                 self.assertEqual(proc.stdout, "")
+                self.assertNotIn(secret, proc.stdout + proc.stderr)
+                self.assertEqual(clipboard.read_text(encoding="utf-8"), "")
+                self.assertEqual(copied_log.read_text(encoding="utf-8").strip(), "")
 
     def test_service_role_and_broad_keys_are_rejected(self):
         for role in ("service_role", "anon", "authenticated", "postgres", "supabase_admin"):

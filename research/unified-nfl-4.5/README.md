@@ -91,13 +91,22 @@ Intelligence 1.1, frozen predictions, and NO BET records are unchanged.
    curl -fsSL https://raw.githubusercontent.com/williamsba7379/ForcastEdge-2.0/research/unified-nfl-4.5/research/unified-nfl-4.5/tools/mint_research_jwt_iphone.py -o mint.py
    ```
 
-   Copy the legacy JWT secret with the Copy button on the Supabase dashboard
-   JWT Keys > Legacy JWT Secret page (`/settings/jwt/legacy`). Switch to
-   a-Shell and run `python3 mint.py`. The helper reads the secret from the
-   clipboard with `pbpaste`, never prints it, clears the clipboard, and copies
-   the worker token. Save it in Freebuff Secrets and Render, press Enter in
-   a-Shell, then save the enqueuer token in Freebuff Secrets. The helper makes
-   no network call.
+   The helper is noninteractive and mints one 30-day token per command. For
+   each role, copy the legacy JWT secret with the Copy button on the Supabase
+   dashboard JWT Keys > Legacy JWT Secret page (`/settings/jwt/legacy`), then
+   switch to a-Shell and run one command:
+
+   ```bash
+   python3 mint.py bfo_research_worker
+   python3 mint.py bfo_research_enqueuer
+   ```
+
+   Each run reads the secret with `pbpaste`, clears the clipboard immediately,
+   never prints the secret or token, and copies only that role's 30-day token.
+   Save the worker token in Freebuff Secrets and Render, or the enqueuer token
+   in Freebuff Secrets. After saving each token, clear the clipboard with
+   `printf '' | pbcopy`. The helper makes no network call. Do not rotate or
+   revoke signing keys.
 4. Save the tokens in Freebuff Settings -> Project settings -> Secrets as
    `RESEARCH45_WORKER_KEY` and `RESEARCH45_ENQUEUER_KEY`. Also set
    `SUPABASE_PUBLISHABLE_KEY` to the staging project public key
