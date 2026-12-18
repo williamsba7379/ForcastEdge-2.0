@@ -15,7 +15,7 @@ pg_cron/pg_net stubs; it is not Supabase.
 
 | Check | Environment | Result | Log |
 | --- | --- | --- | --- |
-| 4.5 unit suite (restricted JWT + publishable key headers, preflight RPC auth, atomic migration apply, migration safety, scheduler contract, staging worker, blocked preflight) | Local Python | 32/32 passed | `logs/local_tests_45.log` |
+| 4.5 unit suite (restricted JWT + publishable key headers, preflight RPC auth, iPhone clipboard JWT helper, atomic migration apply, migration safety, scheduler contract, staging worker, blocked preflight) | Local Python | 34/34 passed | `logs/local_tests_45.log` |
 | 4.5 migrations 001-005 + role enforcement + scheduler signature | Local PGlite 19 WASM + local HMAC + local pg_cron/pg_net stubs | 47/47 passed | `logs/verify_migrations_45.log` |
 | Atomic 001-005 apply ordering, broad-role revocation, 003 smoke rollback, failure rollback | Local PGlite 19 WASM + local stubs | 14/14 passed | `logs/verify_atomic_apply_45.log` |
 | Old 4.2 archive with historical rows -> 4.5 migrations -> rows unchanged | Local PGlite 19 WASM + local stubs | 21/21 passed | `logs/verify_migration_compat_42_to_45.log` |
@@ -107,9 +107,13 @@ Local tests and logs were updated; no live call was made.
    `RESEARCH42_RECEIPT_KEY`, `RESEARCH42_WORKER_HMAC`. Get the https URL. Needs: Render account access
    to the staging workspace. No paid resource.
 6. **Mint restricted JWTs** with the staging project JWT secret (Project
-   Settings -> API/JWT keys) using `tools/mint_research_jwt.py`. Needs:
-   Supabase project settings access that can read the JWT secret. If the
-   connected account cannot read it, this moves to list B.
+   Settings -> JWT Keys -> Legacy JWT Secret at `/settings/jwt/legacy`). On
+   iPhone, run the offline clipboard helper `tools/mint_research_jwt_iphone.py`
+   in the free `a-Shell` app; it reads the secret from the clipboard, never
+   prints it, and copies each token. `tools/mint_research_jwt.py` works on a
+   computer. Needs: Supabase project settings access that can read the legacy
+   JWT secret. Do not rotate signing keys. If the connected account cannot
+   read it, this moves to list B.
 7. **Set Vault `bfo_research26_worker_tick_url`** to `<render-url>/tick` after
    step 5, then run `python3 live_staging.py run-all` and inspect logs.
    Needs: command-environment secrets saved (list B item 1) plus staging

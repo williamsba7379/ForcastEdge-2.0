@@ -18,7 +18,7 @@ Intelligence 1.1, frozen predictions, and NO BET records are unchanged.
   `logs/verify_migrations_45.log` (47/47),
   `logs/verify_atomic_apply_45.log` (14/14),
   `logs/verify_migration_compat_42_to_45.log` (21/21).
-- **Ran locally (Python unit tests):** 4.5 suite 32/32, 4.4 regression 5/5,
+- **Ran locally (Python unit tests):** 4.5 suite 34/34, 4.4 regression 5/5,
   4.2 regression 34/34. Logs: `logs/local_tests_45.log`,
   `logs/regression_44_tests.log`, `logs/regression_42_tests.log`.
 - **Blocked live work:** staging Supabase connection, real migration apply,
@@ -83,6 +83,21 @@ Intelligence 1.1, frozen predictions, and NO BET records are unchanged.
    If the project uses asymmetric JWT signing keys instead of the legacy JWT
    secret, sign an equivalent JWT with the private key and the same `role`
    claim. The database grants do not change.
+
+   **iPhone method (free, offline, no secret shown):** install the free
+   `a-Shell` app from the App Store. Download the helper once:
+
+   ```bash
+   curl -fsSL https://raw.githubusercontent.com/williamsba7379/ForcastEdge-2.0/research/unified-nfl-4.5/research/unified-nfl-4.5/tools/mint_research_jwt_iphone.py -o mint.py
+   ```
+
+   Copy the legacy JWT secret with the Copy button on the Supabase dashboard
+   JWT Keys > Legacy JWT Secret page (`/settings/jwt/legacy`). Switch to
+   a-Shell and run `python3 mint.py`. The helper reads the secret from the
+   clipboard with `pbpaste`, never prints it, clears the clipboard, and copies
+   the worker token. Save it in Freebuff Secrets and Render, press Enter in
+   a-Shell, then save the enqueuer token in Freebuff Secrets. The helper makes
+   no network call.
 4. Save the tokens in Freebuff Settings -> Project settings -> Secrets as
    `RESEARCH45_WORKER_KEY` and `RESEARCH45_ENQUEUER_KEY`. Also set
    `SUPABASE_PUBLISHABLE_KEY` to the staging project public key
