@@ -1,0 +1,15 @@
+# ForecastEdge Unified NFL Research 4.4 independent wake scheduler.
+# Free Cloudflare Workers plan. Cron trigger every 5 minutes wakes the free
+# Render staging worker with a signed POST /tick request. No GitHub scheduler.
+name = "forecastedge-research-44-tick"
+main = "src/index.js"
+compatibility_date = "2026-12-18"
+workers_dev = false
+
+[triggers]
+crons = ["*/5 * * * *"]
+
+[vars]
+# Set the live Render staging https URL at deploy time:
+#   wrangler deploy --var WORKER_TICK_URL:https://<staging-service>.onrender.com
+WORKER_TICK_URL = ""

@@ -1,0 +1,7 @@
+{
+  "check": "scheduler_hmac_signature_matches_python_contract",
+  "ok": true,
+  "url": "https://staging.example.onrender.com/tick",
+  "issued": 1797600000,
+  "nonce_present": true
+}

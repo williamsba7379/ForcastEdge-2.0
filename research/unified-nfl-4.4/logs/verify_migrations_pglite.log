@@ -1,0 +1,177 @@
+engine: PostgreSQL 19.0 (PGlite 0.6.3) on wasm32-unknown-emscripten, compiled by emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 6.0.13 (e13ee988ce3d87a738dd8f3661d02223308c412a), 32-bit
+PASS local hmac shim matches Node HMAC-SHA256
+PASS migration 001 applies on PostgreSQL engine
+PASS migration 002 applies on PostgreSQL engine
+PASS archive fails closed with RECEIPT_KEY_MISSING when no key exists :: RECEIPT_KEY_MISSING
+PASS receipt key resolves from Vault when present
+PASS staging_selfcheck reports Vault and key availability
+PASS migration 003 smoke test executes and rolls back
+PASS selfcheck version 4.4
+PASS all tables have RLS enabled
+PASS no direct table access for anon/authenticated/service_role
+PASS RPC execute only for service_role
+PASS enqueue creates QUEUED job
+PASS identical enqueue is idempotent (duplicate=true)
+PASS conflicting enqueue fails with DUPLICATE_CONFLICT :: DUPLICATE_CONFLICT
+PASS targeted claim succeeds
+PASS archive seals card before deadline
+PASS database receipt HMAC verifies with Python-compatible message
+PASS sealed_at is inside [freeze, deadline)
+PASS identical replay returns same receipt with duplicate=true
+PASS conflicting card replay rejected DUPLICATE_CONFLICT :: DUPLICATE_CONFLICT
+PASS stored receipt matches returned receipt
+PASS archive_cards append-only trigger blocks update :: BFO_RESEARCH26_APPEND_ONLY
+PASS jobs delete trigger blocks delete :: BFO_RESEARCH26_APPEND_ONLY
+PASS archive before freeze rejected TOO_EARLY :: TOO_EARLY
+PASS short-deadline job claimed before deadline
+PASS archive attempt happens at or after exact deadline
+PASS archive at/after deadline rejected DEADLINE_EXCEEDED :: DEADLINE_EXCEEDED
+PASS receipt key falls back to restricted runtime_config
+{
+  "engine": "PGlite PostgreSQL 19 WASM + local HMAC shim",
+  "live_supabase": false,
+  "passed": 28,
+  "total": 28,
+  "checks": [
+    {
+      "name": "local hmac shim matches Node HMAC-SHA256",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "migration 001 applies on PostgreSQL engine",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "migration 002 applies on PostgreSQL engine",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "archive fails closed with RECEIPT_KEY_MISSING when no key exists",
+      "ok": true,
+      "detail": "RECEIPT_KEY_MISSING"
+    },
+    {
+      "name": "receipt key resolves from Vault when present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "staging_selfcheck reports Vault and key availability",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "migration 003 smoke test executes and rolls back",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "selfcheck version 4.4",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "all tables have RLS enabled",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no direct table access for anon/authenticated/service_role",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "RPC execute only for service_role",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enqueue creates QUEUED job",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "identical enqueue is idempotent (duplicate=true)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "conflicting enqueue fails with DUPLICATE_CONFLICT",
+      "ok": true,
+      "detail": "DUPLICATE_CONFLICT"
+    },
+    {
+      "name": "targeted claim succeeds",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "archive seals card before deadline",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "database receipt HMAC verifies with Python-compatible message",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "sealed_at is inside [freeze, deadline)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "identical replay returns same receipt with duplicate=true",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "conflicting card replay rejected DUPLICATE_CONFLICT",
+      "ok": true,
+      "detail": "DUPLICATE_CONFLICT"
+    },
+    {
+      "name": "stored receipt matches returned receipt",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "archive_cards append-only trigger blocks update",
+      "ok": true,
+      "detail": "BFO_RESEARCH26_APPEND_ONLY"
+    },
+    {
+      "name": "jobs delete trigger blocks delete",
+      "ok": true,
+      "detail": "BFO_RESEARCH26_APPEND_ONLY"
+    },
+    {
+      "name": "archive before freeze rejected TOO_EARLY",
+      "ok": true,
+      "detail": "TOO_EARLY"
+    },
+    {
+      "name": "short-deadline job claimed before deadline",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "archive attempt happens at or after exact deadline",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "archive at/after deadline rejected DEADLINE_EXCEEDED",
+      "ok": true,
+      "detail": "DEADLINE_EXCEEDED"
+    },
+    {
+      "name": "receipt key falls back to restricted runtime_config",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

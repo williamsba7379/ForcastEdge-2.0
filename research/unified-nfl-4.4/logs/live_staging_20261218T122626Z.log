@@ -1,0 +1,131 @@
+{
+  "additional_gaps": [
+    {
+      "action": "Add a Supabase personal access token and project ref, or a staging direct DB URL to Project Secrets.",
+      "env": "SUPABASE_ACCESS_TOKEN + SUPABASE_PROJECT_REF (or SUPABASE_DB_URL)",
+      "needed_for": "apply migrations 001-003 on staging PostgreSQL"
+    },
+    {
+      "action": "Add a random >=32 char HMAC key to Project Secrets (same value in Render and Cloudflare).",
+      "env": "RESEARCH42_WORKER_HMAC",
+      "needed_for": "signed /tick wake endpoint and independent scheduler"
+    },
+    {
+      "action": "After creating the free staging web service, add its https URL to Project Secrets.",
+      "env": "RENDER_STAGING_URL",
+      "needed_for": "live Render /health and /tick check"
+    },
+    {
+      "action": "Add a Render API key with access to the free staging service to Project Secrets, or create the Blueprint in the Render dashboard.",
+      "env": "RENDER_API_KEY",
+      "needed_for": "deploying the free Render staging worker"
+    },
+    {
+      "action": "Add a free Cloudflare account API token and account id to Project Secrets, or deploy with Wrangler from scheduler/cloudflare.",
+      "env": "CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID",
+      "needed_for": "deploying the independent cron scheduler"
+    }
+  ],
+  "analysis": "ForecastEdge Unified NFL Research 4.4 live staging evidence",
+  "bet": "NO BET",
+  "blockers": [
+    {
+      "action": "Add the restricted staging project URL to Project Secrets.",
+      "env": "SUPABASE_URL",
+      "needed_for": "live Supabase connection"
+    },
+    {
+      "action": "Add the restricted staging service_role key to Project Secrets.",
+      "env": "SUPABASE_SERVICE_ROLE_KEY",
+      "needed_for": "live Supabase RPC authentication"
+    },
+    {
+      "action": "Set the same random >=32 char key as Vault bfo_research26_receipt_key in Project Secrets.",
+      "env": "RESEARCH42_RECEIPT_KEY",
+      "needed_for": "authenticated receipt HMAC verification"
+    }
+  ],
+  "command": "run-all",
+  "env_presence": {
+    "CLOUDFLARE_ACCOUNT_ID": false,
+    "CLOUDFLARE_API_TOKEN": false,
+    "CRON_SECRET": false,
+    "RENDER_API_KEY": false,
+    "RENDER_SERVICE_ID": false,
+    "RENDER_STAGING_URL": false,
+    "RESEARCH42_RECEIPT_KEY": false,
+    "RESEARCH42_RECEIPT_KEY_ID": false,
+    "RESEARCH42_WORKER_HMAC": false,
+    "RESEARCH44_RECEIPT_KEY": false,
+    "SUPABASE_ACCESS_TOKEN": false,
+    "SUPABASE_ANON_KEY": false,
+    "SUPABASE_DB_URL": false,
+    "SUPABASE_PROJECT_REF": false,
+    "SUPABASE_SERVICE_ROLE_KEY": false,
+    "SUPABASE_URL": false,
+    "TICK_SECRET": false
+  },
+  "live_staging_ran": false,
+  "ok": false,
+  "preflight": {
+    "additional_gaps": [
+      {
+        "action": "Add a Supabase personal access token and project ref, or a staging direct DB URL to Project Secrets.",
+        "env": "SUPABASE_ACCESS_TOKEN + SUPABASE_PROJECT_REF (or SUPABASE_DB_URL)",
+        "needed_for": "apply migrations 001-003 on staging PostgreSQL"
+      },
+      {
+        "action": "Add a random >=32 char HMAC key to Project Secrets (same value in Render and Cloudflare).",
+        "env": "RESEARCH42_WORKER_HMAC",
+        "needed_for": "signed /tick wake endpoint and independent scheduler"
+      },
+      {
+        "action": "After creating the free staging web service, add its https URL to Project Secrets.",
+        "env": "RENDER_STAGING_URL",
+        "needed_for": "live Render /health and /tick check"
+      },
+      {
+        "action": "Add a Render API key with access to the free staging service to Project Secrets, or create the Blueprint in the Render dashboard.",
+        "env": "RENDER_API_KEY",
+        "needed_for": "deploying the free Render staging worker"
+      },
+      {
+        "action": "Add a free Cloudflare account API token and account id to Project Secrets, or deploy with Wrangler from scheduler/cloudflare.",
+        "env": "CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID",
+        "needed_for": "deploying the independent cron scheduler"
+      }
+    ],
+    "blockers": [
+      {
+        "action": "Add the restricted staging project URL to Project Secrets.",
+        "env": "SUPABASE_URL",
+        "needed_for": "live Supabase connection"
+      },
+      {
+        "action": "Add the restricted staging service_role key to Project Secrets.",
+        "env": "SUPABASE_SERVICE_ROLE_KEY",
+        "needed_for": "live Supabase RPC authentication"
+      },
+      {
+        "action": "Set the same random >=32 char key as Vault bfo_research26_receipt_key in Project Secrets.",
+        "env": "RESEARCH42_RECEIPT_KEY",
+        "needed_for": "authenticated receipt HMAC verification"
+      }
+    ],
+    "checks": [
+      {
+        "check": "env_presence_checked",
+        "ok": true,
+        "present": []
+      }
+    ],
+    "live_supabase_connected": false,
+    "status": "BLOCKED"
+  },
+  "production_changes": false,
+  "reason": "Required staging credentials are not in the command environment. No live Supabase write or Render call was made.",
+  "research_only": true,
+  "status": "BLOCKED",
+  "timestamp_utc": "2026-12-18T12:26:26.104825Z",
+  "wager": "NO BET"
+}
