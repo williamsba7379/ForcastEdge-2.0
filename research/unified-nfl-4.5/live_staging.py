@@ -10,7 +10,8 @@ service_role. It never accepts or sends SUPABASE_SERVICE_ROLE_KEY.
 
 Environment variables (presence is checked, values are never printed):
   SUPABASE_URL                             - restricted staging project API
-  RESEARCH45_WORKER_KEY                    - JWT with role bfo_research_worker
+  SUPABASE_PUBLISHABLE_KEY                 - public API key (sb_publishable_... or legacy anon JWT) for the apikey header
+  RESEARCH45_WORKER_KEY                    - JWT with role bfo_research_worker (Authorization only)
   RESEARCH45_ENQUEUER_KEY                  - JWT with role bfo_research_enqueuer
   RESEARCH42_RECEIPT_KEY (or RESEARCH44_RECEIPT_KEY) - receipt HMAC key
   RESEARCH42_RECEIPT_KEY_ID                - optional key label
@@ -47,7 +48,12 @@ for extra in (str(PKG),):
 
 from archive_base import ArchiveError, canonical_json, iso_us, parse_utc, sha256_text  # noqa: E402
 from evidence import committed_staging_evidence  # noqa: E402
-from supabase_archive import SupabaseArchive  # noqa: E402
+from supabase_archive import (  # noqa: E402
+    WORKER_ROLE_DEFAULT,
+    SupabaseArchive,
+    validate_publishable_key,
+    validate_research_jwt,
+)
 from worker import ResearchWorker, WorkerConfig  # noqa: E402
 
 SECRET_NAMES = (
@@ -57,7 +63,7 @@ SECRET_NAMES = (
     "RENDER_API_KEY", "CLOUDFLARE_API_TOKEN", "GH_PUSH_TOKEN",
 )
 INTERESTING_NAMES = (
-    "SUPABASE_URL", "SUPABASE_DB_URL", "SUPABASE_ACCESS_TOKEN", "SUPABASE_PROJECT_REF",
+    "SUPABASE_URL", "SUPABASE_PUBLISHABLE_KEY", "SUPABASE_DB_URL", "SUPABASE_ACCESS_TOKEN", "SUPABASE_PROJECT_REF",
     "RESEARCH45_WORKER_KEY", "RESEARCH45_ENQUEUER_KEY",
     "RESEARCH42_RECEIPT_KEY", "RESEARCH44_RECEIPT_KEY", "RESEARCH42_RECEIPT_KEY_ID",
     "RESEARCH42_WORKER_HMAC", "RENDER_API_KEY", "RENDER_STAGING_URL",
@@ -81,6 +87,7 @@ def env_presence() -> Dict[str, bool]:
 @dataclass
 class StagingEnv:
     supabase_url: str
+    publishable_key: str
     worker_key: str
     enqueuer_key: str
     receipt_key: str
@@ -95,6 +102,7 @@ class StagingEnv:
     def from_env(cls) -> "StagingEnv":
         return cls(
             supabase_url=os.environ.get("SUPABASE_URL", "").strip(),
+            publishable_key=os.environ.get("SUPABASE_PUBLISHABLE_KEY", "").strip(),
             worker_key=os.environ.get("RESEARCH45_WORKER_KEY", "").strip(),
             enqueuer_key=os.environ.get("RESEARCH45_ENQUEUER_KEY", "").strip(),
             receipt_key=(os.environ.get("RESEARCH44_RECEIPT_KEY") or os.environ.get("RESEARCH42_RECEIPT_KEY") or "").strip(),
@@ -113,6 +121,8 @@ class StagingEnv:
                 out.append({"env": name, "needed_for": why, "action": action})
         need(bool(self.supabase_url), "SUPABASE_URL", "live Supabase staging connection",
              "Add the restricted staging project URL to Project Secrets.")
+        need(bool(self.publishable_key), "SUPABASE_PUBLISHABLE_KEY", "public Supabase API key for the PostgREST apikey header",
+             "Add the staging project public key (sb_publishable_... or legacy anon JWT, not a secret key and not a restricted JWT) to Project Secrets and Render.")
         need(bool(self.worker_key), "RESEARCH45_WORKER_KEY", "restricted worker RPC authentication (role bfo_research_worker)",
              "Mint a JWT with role bfo_research_worker signed by the staging project JWT secret and add it to Project Secrets.")
         need(bool(self.enqueuer_key), "RESEARCH45_ENQUEUER_KEY", "restricted enqueue RPC authentication (role bfo_research_enqueuer)",
@@ -159,10 +169,13 @@ def http_request(method: str, url: str, headers: Optional[Dict[str, str]] = None
 def build_archive(cfg: StagingEnv) -> SupabaseArchive:
     if not cfg.supabase_url or not cfg.worker_key:
         raise ArchiveError("ARCHIVE_CONFIG", "SUPABASE_URL and RESEARCH45_WORKER_KEY required")
+    if not cfg.publishable_key:
+        raise ArchiveError("ARCHIVE_CONFIG", "SUPABASE_PUBLISHABLE_KEY required (public sb_publishable_... key or legacy anon JWT)")
     if len(cfg.receipt_key) < 32:
         raise ArchiveError("ARCHIVE_CONFIG", "RESEARCH42_RECEIPT_KEY must be at least 32 characters")
     return SupabaseArchive(
         cfg.supabase_url, cfg.worker_key,
+        publishable_key=cfg.publishable_key,
         enqueuer_key=cfg.enqueuer_key or None,
         schema="bfo_research26", receipt_key=cfg.receipt_key, key_id=cfg.key_id,
     )
@@ -173,17 +186,48 @@ def preflight(cfg: StagingEnv, archive: Optional[SupabaseArchive] = None) -> Dic
     blockers = cfg.core_blockers()
     checks: List[Dict[str, Any]] = []
     checks.append({"check": "env_presence_checked", "ok": True, "present": [k for k, v in presence.items() if v]})
-    if cfg.supabase_url and cfg.worker_key:
+    publishable_ok = False
+    if cfg.publishable_key:
         try:
-            base = cfg.supabase_url.rstrip("/")
-            status, _ = http_request("GET", f"{base}/rest/v1/", headers={
-                "apikey": cfg.worker_key,
-                "Authorization": f"Bearer {cfg.worker_key}",
-                "User-Agent": "ForecastEdge-Unified-Research-4.5",
-            })
-            checks.append({"check": "supabase_postgrest_auth", "ok": status == 200, "http_status": status})
+            validate_publishable_key(cfg.publishable_key, restricted_keys=(cfg.worker_key, cfg.enqueuer_key))
+            publishable_ok = True
+            key_type = "sb_publishable" if cfg.publishable_key.startswith("sb_publishable_") else "legacy_anon_jwt"
+            checks.append({"check": "supabase_publishable_key_valid", "ok": True, "key_type": key_type})
         except ArchiveError as exc:
-            checks.append({"check": "supabase_postgrest_auth", "ok": False, "error": redact(exc)})
+            checks.append({"check": "supabase_publishable_key_valid", "ok": False, "error": redact(exc)})
+    if cfg.supabase_url and cfg.worker_key and publishable_ok:
+        detail = "research_server_time RPC accepted the public gateway API key (SUPABASE_PUBLISHABLE_KEY) and the restricted worker JWT Authorization together"
+        try:
+            validate_research_jwt(cfg.worker_key, WORKER_ROLE_DEFAULT)
+        except ArchiveError as exc:
+            checks.append({"check": "supabase_restricted_rpc_auth", "ok": False,
+                           "rpc": "research_server_time", "error": redact(exc)})
+        else:
+            try:
+                base = cfg.supabase_url.rstrip("/")
+                body = json.dumps({}).encode("utf-8")
+                status, raw = http_request("POST", f"{base}/rest/v1/rpc/research_server_time", headers={
+                    "apikey": cfg.publishable_key,
+                    "Authorization": f"Bearer {cfg.worker_key}",
+                    "Content-Type": "application/json",
+                    "Accept": "application/json",
+                    "Accept-Profile": "bfo_research26",
+                    "Content-Profile": "bfo_research26",
+                    "User-Agent": "ForecastEdge-Unified-Research-4.5",
+                }, body=body)
+                payload = json.loads(raw.decode("utf-8")) if raw else None
+                if isinstance(payload, list):
+                    payload = payload[0] if payload else None
+                server_time = payload.get("now") if isinstance(payload, dict) else None
+                ok = status == 200 and bool(server_time)
+                checks.append({"check": "supabase_restricted_rpc_auth", "ok": ok,
+                               "http_status": status, "rpc": "research_server_time",
+                               "server_time": server_time, "gateway_apikey_accepted": ok,
+                               "restricted_jwt_accepted": ok,
+                               "detail": detail if ok else detail + ": response missing server_time"})
+            except Exception as exc:
+                checks.append({"check": "supabase_restricted_rpc_auth", "ok": False,
+                               "rpc": "research_server_time", "error": redact(exc)})
         if archive is not None and len(cfg.receipt_key) >= 32:
             try:
                 now = archive.now()
@@ -202,7 +246,7 @@ def preflight(cfg: StagingEnv, archive: Optional[SupabaseArchive] = None) -> Dic
         "checks": checks,
         "blockers": blockers,
         "additional_gaps": cfg.additional_gaps(),
-        "live_supabase_connected": any(c["check"] in ("supabase_postgrest_auth", "research_server_time_rpc") and c["ok"] for c in checks),
+        "live_supabase_connected": any(c["check"] in ("supabase_restricted_rpc_auth", "research_server_time_rpc") and c["ok"] for c in checks),
     }
 
 
@@ -815,7 +859,7 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     pre = preflight(cfg)
     report["preflight"] = pre
-    if cfg.supabase_url and cfg.worker_key and len(cfg.receipt_key) >= 32:
+    if cfg.supabase_url and cfg.worker_key and cfg.publishable_key and len(cfg.receipt_key) >= 32:
         try:
             archive = build_archive(cfg)
         except ArchiveError as exc:

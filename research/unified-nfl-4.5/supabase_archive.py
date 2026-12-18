@@ -12,8 +12,11 @@ research JWT whose `role` claim is the least-privilege database role:
   * bfo_research_enqueuer - enqueue-only JWT (enqueue + server time)
 
 The JWT signature is checked by the Supabase API gateway with the project JWT
-secret. The worker key, enqueuer key, and receipt HMAC key never appear in
-logs or error messages.
+secret. The gateway `apikey` header must hold the project public key
+(`SUPABASE_PUBLISHABLE_KEY`, either `sb_publishable_...` or a legacy anon
+JWT), never a minted restricted JWT. Restricted JWTs go only in
+`Authorization: Bearer`. The worker key, enqueuer key, and receipt HMAC key
+never appear in logs or error messages.
 """
 from __future__ import annotations
 
@@ -22,7 +25,7 @@ import json
 import urllib.error
 import urllib.parse
 import urllib.request
-from typing import Any, Dict, Optional
+from typing import Any, Dict, Optional, Sequence
 
 from archive_base import (
     ArchiveError,
@@ -75,10 +78,57 @@ def validate_research_jwt(token: str, expected_role: str) -> str:
     return role
 
 
+def validate_publishable_key(key: str, *, restricted_keys: Sequence[str] = ()) -> str:
+    """Require a public Supabase API key for the gateway `apikey` header.
+
+    Accepts a new `sb_publishable_...` key or a legacy anon JWT. Rejects
+    secret keys, service_role JWTs, JWTs with a role other than `anon`, and
+    restricted research JWTs (including equality with the worker or enqueuer
+    key). The rejected value is never echoed in the error message.
+    """
+    if not isinstance(key, str) or not key.strip():
+        raise ArchiveError(
+            "ARCHIVE_CONFIG",
+            "SUPABASE_PUBLISHABLE_KEY required (public sb_publishable_... key or legacy anon JWT)",
+        )
+    value = key.strip()
+    for restricted in restricted_keys:
+        if restricted and value == restricted:
+            raise ArchiveError(
+                "ARCHIVE_CONFIG",
+                "SUPABASE_PUBLISHABLE_KEY must not equal RESEARCH45_WORKER_KEY or RESEARCH45_ENQUEUER_KEY",
+            )
+    if value.lower().startswith("sb_secret_"):
+        raise ArchiveError(
+            "ARCHIVE_CONFIG",
+            "SUPABASE_PUBLISHABLE_KEY must be a public key; sb_secret_... keys are not allowed",
+        )
+    if value.startswith("sb_publishable_"):
+        if len(value) <= len("sb_publishable_"):
+            raise ArchiveError("ARCHIVE_CONFIG", "SUPABASE_PUBLISHABLE_KEY is empty or too short")
+        return value
+    if value.count(".") == 2:
+        try:
+            role = decode_jwt_role(value)
+        except ArchiveError:
+            raise ArchiveError("ARCHIVE_CONFIG", "SUPABASE_PUBLISHABLE_KEY is not a decodable anon JWT") from None
+        if role != "anon":
+            raise ArchiveError(
+                "ARCHIVE_CONFIG",
+                f"SUPABASE_PUBLISHABLE_KEY JWT role must be anon, not {role}",
+            )
+        return value
+    raise ArchiveError(
+        "ARCHIVE_CONFIG",
+        "SUPABASE_PUBLISHABLE_KEY must be an sb_publishable_... key or a legacy anon JWT",
+    )
+
+
 class SupabaseArchive:
     """Minimal PostgREST client for the restricted bfo_research26 schema."""
 
     def __init__(self, base_url: str, worker_key: str, *,
+                 publishable_key: str,
                  enqueuer_key: Optional[str] = None,
                  schema: str = SCHEMA_DEFAULT,
                  receipt_key: Optional[str] = None,
@@ -100,9 +150,12 @@ class SupabaseArchive:
             if not isinstance(enqueuer_key, str) or len(enqueuer_key) < 8:
                 raise ArchiveError("ARCHIVE_CONFIG", "RESEARCH45_ENQUEUER_KEY is empty or too short")
             validate_research_jwt(enqueuer_key, enqueuer_role)
+        public_key = validate_publishable_key(
+            publishable_key, restricted_keys=(worker_key, enqueuer_key or ""))
         if not isinstance(schema, str) or schema != SCHEMA_DEFAULT:
             raise ArchiveError("ARCHIVE_CONFIG", f"archive schema must be {SCHEMA_DEFAULT}")
         self.base_url = base_url.rstrip("/")
+        self._publishable_key = public_key
         self._worker_key = worker_key
         self._enqueuer_key = enqueuer_key or worker_key
         self.worker_role = worker_role
@@ -127,7 +180,7 @@ class SupabaseArchive:
         url = f"{self.base_url}/rest/v1/rpc/{urllib.parse.quote(name)}"
         body = canonical_json(payload).encode("utf-8")
         headers = {
-            "apikey": token,
+            "apikey": self._publishable_key,
             "Authorization": f"Bearer {token}",
             "Content-Type": "application/json",
             "Accept": "application/json",

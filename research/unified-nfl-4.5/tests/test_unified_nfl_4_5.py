@@ -31,13 +31,19 @@ from archive_base import ArchiveError, canonical_json, iso_us, parse_utc  # noqa
 from evidence import committed_staging_evidence  # noqa: E402
 from local_archive import LocalArchive  # noqa: E402
 from pins import verify_runtime_pins  # noqa: E402
-from supabase_archive import SupabaseArchive, decode_jwt_role, validate_research_jwt  # noqa: E402
+from supabase_archive import (  # noqa: E402
+    SupabaseArchive,
+    decode_jwt_role,
+    validate_publishable_key,
+    validate_research_jwt,
+)
 import live_staging  # noqa: E402
 import worker  # noqa: E402
 from worker import ResearchWorker, WorkerConfig, validate_job_spec  # noqa: E402
 
 JWT_SECRET = "unit-test-only-jwt-secret-not-a-production-secret-000000"
 BASE_URL = "https://staging.example.supabase.co"
+PUBLISHABLE_KEY = "sb_publishable_unit_test_public_key_0000000000"
 
 
 def _b64url(data: bytes) -> str:
@@ -115,48 +121,101 @@ class RestrictedAuthTests(unittest.TestCase):
     def test_service_role_and_broad_keys_are_rejected(self):
         for role in ("service_role", "anon", "authenticated", "postgres", "supabase_admin"):
             with self.assertRaises(ArchiveError) as ctx:
-                SupabaseArchive(BASE_URL, mint_jwt(role))
+                SupabaseArchive(BASE_URL, mint_jwt(role), publishable_key=PUBLISHABLE_KEY)
             self.assertEqual(ctx.exception.code, "ARCHIVE_CONFIG")
             self.assertNotIn(mint_jwt(role), str(ctx.exception))
         for key in ("sb_secret_abcdef1234567890", "sb_publishable_abcdef1234567890", "not-a-jwt"):
             with self.assertRaises(ArchiveError) as ctx:
-                SupabaseArchive(BASE_URL, key)
+                SupabaseArchive(BASE_URL, key, publishable_key=PUBLISHABLE_KEY)
             self.assertEqual(ctx.exception.code, "ARCHIVE_CONFIG")
 
     def test_wrong_research_role_is_rejected_per_client(self):
         with self.assertRaises(ArchiveError):
-            SupabaseArchive(BASE_URL, mint_jwt("bfo_research_enqueuer"))
+            SupabaseArchive(BASE_URL, mint_jwt("bfo_research_enqueuer"), publishable_key=PUBLISHABLE_KEY)
         with self.assertRaises(ArchiveError):
-            SupabaseArchive(BASE_URL, mint_jwt("bfo_research_worker"),
+            SupabaseArchive(BASE_URL, mint_jwt("bfo_research_worker"), publishable_key=PUBLISHABLE_KEY,
                             enqueuer_key=mint_jwt("bfo_research_worker"))
+
+    def test_publishable_key_accepts_public_key_or_legacy_anon_jwt_only(self):
+        self.assertEqual(validate_publishable_key(PUBLISHABLE_KEY), PUBLISHABLE_KEY)
+        anon_key = mint_jwt("anon")
+        self.assertEqual(validate_publishable_key(anon_key), anon_key)
+        worker_key = mint_jwt("bfo_research_worker")
+        enqueuer_key = mint_jwt("bfo_research_enqueuer")
+        rejected = [
+            "sb_secret_abcdef1234567890",
+            mint_jwt("service_role"),
+            mint_jwt("authenticated"),
+            mint_jwt("postgres"),
+            worker_key,
+            enqueuer_key,
+            "not-a-key",
+            "",
+        ]
+        for bad in rejected:
+            with self.assertRaises(ArchiveError) as ctx:
+                validate_publishable_key(bad, restricted_keys=(worker_key, enqueuer_key))
+            self.assertEqual(ctx.exception.code, "ARCHIVE_CONFIG")
+            if bad:
+                self.assertNotIn(bad, str(ctx.exception))
+            with self.assertRaises(ArchiveError):
+                SupabaseArchive(BASE_URL, worker_key, publishable_key=bad)
+        # An equal restricted JWT is rejected even when it would otherwise decode.
+        anon_worker = mint_jwt("bfo_research_worker")
+        with self.assertRaises(ArchiveError):
+            validate_publishable_key(anon_worker, restricted_keys=(anon_worker,))
 
     def test_client_sends_worker_key_and_enqueuer_key_to_their_rpcs_only(self):
         worker_key = mint_jwt("bfo_research_worker")
         enqueuer_key = mint_jwt("bfo_research_enqueuer")
         transport = CaptureTransport(response=b'{"id": "job-1"}')
-        archive = SupabaseArchive(BASE_URL, worker_key, enqueuer_key=enqueuer_key, transport=transport)
+        archive = SupabaseArchive(BASE_URL, worker_key, publishable_key=PUBLISHABLE_KEY,
+                                  enqueuer_key=enqueuer_key, transport=transport)
         archive.enqueue_job("k", 2026, 15, "slot-1", "2026-12-18T12:00:00Z",
                             "2026-12-18T12:30:00Z", "2026-12-19T12:00:00Z",
                             {"research_only": True, "wager": "NO BET"})
-        self.assertEqual(transport.requests[-1]["headers"]["authorization"], f"Bearer {enqueuer_key}")
-        self.assertEqual(transport.requests[-1]["headers"]["apikey"], enqueuer_key)
+        headers = transport.requests[-1]["headers"]
+        self.assertEqual(headers["authorization"], f"Bearer {enqueuer_key}")
+        self.assertEqual(headers["apikey"], PUBLISHABLE_KEY)
+        self.assertNotEqual(headers["apikey"], enqueuer_key)
         transport.response = b"null"
         archive.claim_job("worker-1")
-        self.assertEqual(transport.requests[-1]["headers"]["authorization"], f"Bearer {worker_key}")
-        self.assertEqual(transport.requests[-1]["headers"]["apikey"], worker_key)
+        headers = transport.requests[-1]["headers"]
+        self.assertEqual(headers["authorization"], f"Bearer {worker_key}")
+        self.assertEqual(headers["apikey"], PUBLISHABLE_KEY)
+        self.assertNotEqual(headers["apikey"], worker_key)
+        # Restricted JWT appears only in Authorization across all captured calls.
+        for req in transport.requests:
+            for name, value in req["headers"].items():
+                if name == "authorization":
+                    continue
+                self.assertNotIn(worker_key, value)
+                self.assertNotIn(enqueuer_key, value)
+
+    def test_legacy_anon_jwt_is_accepted_as_apikey_but_restricted_jwt_is_authorization(self):
+        worker_key = mint_jwt("bfo_research_worker")
+        anon_key = mint_jwt("anon")
+        transport = CaptureTransport(response=b'{"now": "2026-12-18T12:00:00.000000Z"}')
+        archive = SupabaseArchive(BASE_URL, worker_key, publishable_key=anon_key, transport=transport)
+        archive.now()
+        headers = transport.requests[-1]["headers"]
+        self.assertEqual(headers["apikey"], anon_key)
+        self.assertEqual(headers["authorization"], f"Bearer {worker_key}")
+        self.assertEqual(transport.requests[-1]["url"], f"{BASE_URL}/rest/v1/rpc/research_server_time")
 
     def test_client_never_uses_service_role_and_redacts_keys(self):
         worker_key = mint_jwt("bfo_research_worker")
         enqueuer_key = mint_jwt("bfo_research_enqueuer")
-        archive = SupabaseArchive(BASE_URL, worker_key, enqueuer_key=enqueuer_key)
+        archive = SupabaseArchive(BASE_URL, worker_key, publishable_key=PUBLISHABLE_KEY, enqueuer_key=enqueuer_key)
         message = archive._sanitize(f"bad {worker_key} and {enqueuer_key}")
         self.assertNotIn(worker_key, message)
         self.assertNotIn(enqueuer_key, message)
 
-    def test_worker_build_archive_requires_restricted_worker_key(self):
+    def test_worker_build_archive_requires_restricted_worker_key_and_publishable_key(self):
         saved = dict(os.environ)
         try:
-            for name in ("RESEARCH45_WORKER_KEY", "SUPABASE_SERVICE_ROLE_KEY", "RESEARCH45_ENQUEUER_KEY"):
+            for name in ("RESEARCH45_WORKER_KEY", "SUPABASE_SERVICE_ROLE_KEY", "RESEARCH45_ENQUEUER_KEY",
+                         "SUPABASE_PUBLISHABLE_KEY"):
                 os.environ.pop(name, None)
             os.environ["SUPABASE_URL"] = BASE_URL
             cfg = WorkerConfig(worker_id="t", receipt_key="x" * 40)
@@ -164,8 +223,18 @@ class RestrictedAuthTests(unittest.TestCase):
             os.environ["SUPABASE_SERVICE_ROLE_KEY"] = mint_jwt("service_role")
             with self.assertRaises(ArchiveError):
                 worker.build_archive(cfg)
-            # Restricted worker JWT works.
+            # Restricted worker JWT needs the public publishable key too.
             os.environ["RESEARCH45_WORKER_KEY"] = mint_jwt("bfo_research_worker")
+            with self.assertRaises(ArchiveError):
+                worker.build_archive(cfg)
+            # Restricted JWT is not accepted as the publishable key.
+            os.environ["SUPABASE_PUBLISHABLE_KEY"] = os.environ["RESEARCH45_WORKER_KEY"]
+            with self.assertRaises(ArchiveError):
+                worker.build_archive(cfg)
+            os.environ["SUPABASE_PUBLISHABLE_KEY"] = "sb_secret_abcdef1234567890"
+            with self.assertRaises(ArchiveError):
+                worker.build_archive(cfg)
+            os.environ["SUPABASE_PUBLISHABLE_KEY"] = PUBLISHABLE_KEY
             archive = worker.build_archive(cfg)
             self.assertIsInstance(archive, SupabaseArchive)
             self.assertEqual(archive.worker_role, "bfo_research_worker")
@@ -403,6 +472,52 @@ class FakeSchemaArchive:
 
 
 class LiveHarnessTests(unittest.TestCase):
+    def test_preflight_calls_research_server_time_rpc_with_split_headers_not_root(self):
+        worker_key = mint_jwt("bfo_research_worker")
+        calls = []
+
+        def fake_http(method, url, headers=None, body=None, timeout=45):
+            calls.append({"method": method, "url": url, "headers": headers, "body": body})
+            return 200, b'[{"now": "2026-12-18T12:00:00.000000Z"}]'
+
+        cfg = _staging_cfg(supabase_url=BASE_URL, publishable_key=PUBLISHABLE_KEY,
+                           worker_key=worker_key, enqueuer_key=mint_jwt("bfo_research_enqueuer"),
+                           receipt_key="r" * 40, tick_key="t" * 40)
+        with mock.patch.object(live_staging, "http_request", side_effect=fake_http):
+            result = live_staging.preflight(cfg)
+        self.assertEqual(len(calls), 1)
+        call = calls[0]
+        self.assertEqual(call["method"], "POST")
+        self.assertEqual(call["url"], f"{BASE_URL}/rest/v1/rpc/research_server_time")
+        self.assertNotEqual(call["url"].rstrip("/"), f"{BASE_URL}/rest/v1")
+        self.assertEqual(call["headers"]["apikey"], PUBLISHABLE_KEY)
+        self.assertEqual(call["headers"]["Authorization"], f"Bearer {worker_key}")
+        self.assertNotEqual(call["headers"]["apikey"], worker_key)
+        self.assertNotIn(worker_key, json.dumps({k: v for k, v in call["headers"].items() if k != "Authorization"}))
+        checks = {c["check"]: c for c in result["checks"]}
+        self.assertTrue(checks["supabase_publishable_key_valid"]["ok"])
+        self.assertTrue(checks["supabase_restricted_rpc_auth"]["ok"])
+        self.assertEqual(checks["supabase_restricted_rpc_auth"]["rpc"], "research_server_time")
+        self.assertTrue(checks["supabase_restricted_rpc_auth"]["gateway_apikey_accepted"])
+        self.assertTrue(checks["supabase_restricted_rpc_auth"]["restricted_jwt_accepted"])
+        self.assertTrue(result["live_supabase_connected"])
+
+    def test_preflight_rejects_restricted_or_secret_publishable_key_without_http(self):
+        worker_key = mint_jwt("bfo_research_worker")
+        for bad in (worker_key, "sb_secret_abcdef1234567890", mint_jwt("service_role")):
+            cfg = _staging_cfg(supabase_url=BASE_URL, publishable_key=bad, worker_key=worker_key,
+                               receipt_key="r" * 40)
+            with mock.patch.object(live_staging, "http_request") as fake_http:
+                result = live_staging.preflight(cfg)
+            fake_http.assert_not_called()
+            checks = {c["check"]: c for c in result["checks"]}
+            self.assertFalse(checks["supabase_publishable_key_valid"]["ok"])
+            self.assertFalse(result["live_supabase_connected"])
+        with self.assertRaises(ArchiveError):
+            live_staging.build_archive(_staging_cfg(
+                supabase_url=BASE_URL, publishable_key="sb_secret_abcdef1234567890",
+                worker_key=worker_key, receipt_key="r" * 40))
+
     def test_verify_schema_accepts_4_5_least_privilege_state(self):
         result = live_staging.verify_schema(FakeSchemaArchive())
         self.assertTrue(result["ok"], json.dumps(result["checks"], indent=2))
@@ -429,7 +544,7 @@ class LiveHarnessTests(unittest.TestCase):
 
     def test_preflight_writes_blocked_evidence_without_secrets(self):
         with tempfile.TemporaryDirectory() as tmp:
-            strip = ("SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY", "RESEARCH42_RECEIPT_KEY",
+            strip = ("SUPABASE_URL", "SUPABASE_PUBLISHABLE_KEY", "SUPABASE_SERVICE_ROLE_KEY", "RESEARCH42_RECEIPT_KEY",
                      "RESEARCH44_RECEIPT_KEY", "RESEARCH45_WORKER_KEY", "RESEARCH45_ENQUEUER_KEY",
                      "SUPABASE_ACCESS_TOKEN", "SUPABASE_PROJECT_REF", "SUPABASE_DB_URL",
                      "RESEARCH42_WORKER_HMAC", "RENDER_STAGING_URL")
@@ -445,6 +560,7 @@ class LiveHarnessTests(unittest.TestCase):
             self.assertFalse(report["live_staging_ran"])
             blocker_env = [b["env"] for b in report["blockers"]]
             self.assertIn("SUPABASE_URL", blocker_env)
+            self.assertIn("SUPABASE_PUBLISHABLE_KEY", blocker_env)
             self.assertIn("RESEARCH45_WORKER_KEY", blocker_env)
             self.assertIn("RESEARCH45_ENQUEUER_KEY", blocker_env)
             self.assertNotIn("SUPABASE_SERVICE_ROLE_KEY", blocker_env)
@@ -462,7 +578,7 @@ GOOD_POST_CHECK = {
 
 def _staging_cfg(**overrides) -> live_staging.StagingEnv:
     values = dict(
-        supabase_url="", worker_key="", enqueuer_key="", receipt_key="", key_id="bfo_research26-v1",
+        supabase_url="", publishable_key="", worker_key="", enqueuer_key="", receipt_key="", key_id="bfo_research26-v1",
         tick_key="", access_token="mgmt-token", project_ref="lsedvcyicbsjtehtnqox", db_url="", render_url="",
     )
     values.update(overrides)

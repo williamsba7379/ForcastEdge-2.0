@@ -18,7 +18,7 @@ Intelligence 1.1, frozen predictions, and NO BET records are unchanged.
   `logs/verify_migrations_45.log` (47/47),
   `logs/verify_atomic_apply_45.log` (14/14),
   `logs/verify_migration_compat_42_to_45.log` (21/21).
-- **Ran locally (Python unit tests):** 4.5 suite 28/28, 4.4 regression 5/5,
+- **Ran locally (Python unit tests):** 4.5 suite 32/32, 4.4 regression 5/5,
   4.2 regression 34/34. Logs: `logs/local_tests_45.log`,
   `logs/regression_44_tests.log`, `logs/regression_42_tests.log`.
 - **Blocked live work:** staging Supabase connection, real migration apply,
@@ -49,6 +49,15 @@ Intelligence 1.1, frozen predictions, and NO BET records are unchanged.
   JWT whose `role` claim is not the expected restricted role.
 - The enqueuer uses a separate JWT in `RESEARCH45_ENQUEUER_KEY`. The live
   harness needs both. The worker never holds the enqueuer token.
+- Requests send `apikey: <SUPABASE_PUBLISHABLE_KEY>` and
+  `Authorization: Bearer <restricted JWT>`. The PostgREST gateway accepts only
+  the project public key (`sb_publishable_...` or a legacy anon JWT) in
+  `apikey`; a minted restricted JWT there is rejected. The client rejects
+  `sb_secret_...`, `service_role` and other non-anon JWTs, and any value equal
+  to `RESEARCH45_WORKER_KEY` or `RESEARCH45_ENQUEUER_KEY` as the publishable
+  key. Preflight validates authentication through
+  `POST /rest/v1/rpc/research_server_time` with the worker JWT, not through
+  `GET /rest/v1/`.
 
 ### Exact setup steps (staging Supabase only)
 
@@ -75,9 +84,13 @@ Intelligence 1.1, frozen predictions, and NO BET records are unchanged.
    secret, sign an equivalent JWT with the private key and the same `role`
    claim. The database grants do not change.
 4. Save the tokens in Freebuff Settings -> Project settings -> Secrets as
-   `RESEARCH45_WORKER_KEY` and `RESEARCH45_ENQUEUER_KEY`. Put only
-   `RESEARCH45_WORKER_KEY` in the Render staging service. Never put them in
-   Git, logs, or chat.
+   `RESEARCH45_WORKER_KEY` and `RESEARCH45_ENQUEUER_KEY`. Also set
+   `SUPABASE_PUBLISHABLE_KEY` to the staging project public key
+   (`sb_publishable_...` or the legacy anon JWT from Project Settings -> API
+   keys). It is public, not a secret, but must be set in the command
+   environment and on Render. Put `SUPABASE_PUBLISHABLE_KEY` and only
+   `RESEARCH45_WORKER_KEY` in the Render staging service. Never put the
+   restricted JWTs in Git, logs, or chat.
 5. Run `python3 live_staging.py verify-schema`. It proves the roles are
    least-privilege and `service_role` has no schema usage.
 
@@ -145,8 +158,9 @@ The 4.4 Cloudflare scheduler files are not copied into 4.5.
 | Variable | Service | Purpose |
 | --- | --- | --- |
 | `SUPABASE_URL` | Staging Supabase | API URL |
-| `RESEARCH45_WORKER_KEY` | Staging Supabase + Render | Restricted worker JWT (`bfo_research_worker`) |
-| `RESEARCH45_ENQUEUER_KEY` | Command environment only | Restricted enqueuer JWT (`bfo_research_enqueuer`) |
+| `SUPABASE_PUBLISHABLE_KEY` | Staging Supabase + Render | Public project key (`sb_publishable_...` or legacy anon JWT) for the `apikey` header. Not a secret. Never set `sb_secret_...` or a restricted JWT here. |
+| `RESEARCH45_WORKER_KEY` | Staging Supabase + Render | Restricted worker JWT (`bfo_research_worker`), sent only in `Authorization: Bearer` |
+| `RESEARCH45_ENQUEUER_KEY` | Command environment only | Restricted enqueuer JWT (`bfo_research_enqueuer`), sent only in `Authorization: Bearer` |
 | `RESEARCH42_RECEIPT_KEY` | Render + staging Vault | >=32 char receipt HMAC key |
 | `RESEARCH42_WORKER_HMAC` | Render + staging Vault scheduler secret | >=32 char `/tick` HMAC key |
 | `SUPABASE_ACCESS_TOKEN` + `SUPABASE_PROJECT_REF` (or `SUPABASE_DB_URL`) | Command environment | Apply migrations via Management API or direct PostgreSQL |

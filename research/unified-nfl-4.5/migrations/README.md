@@ -88,7 +88,11 @@ fail closed and make no HTTP request.
 Add `bfo_research26` to the staging project exposed PostgREST schemas. Do not
 expose it to a public client. All archive calls go through the restricted
 roles above. The worker uses a JWT with role `bfo_research_worker`; the
-enqueuer uses a JWT with role `bfo_research_enqueuer`. See `../README.md`.
+enqueuer uses a JWT with role `bfo_research_enqueuer`. Send that restricted
+JWT only in `Authorization: Bearer`. Put the project public key
+(`SUPABASE_PUBLISHABLE_KEY`, `sb_publishable_...` or legacy anon JWT) in
+`apikey`; never put a restricted JWT or `sb_secret_...` key there. See
+`../README.md`.
 
 ## Compatibility proof
 

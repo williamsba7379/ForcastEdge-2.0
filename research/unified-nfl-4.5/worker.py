@@ -10,9 +10,10 @@ POST /tick endpoint, and runs an in-process polling loop while awake. The
 restricted Supabase bfo_research26 archive is used through RPC only.
 
 4.5 security hardening: the worker authenticates with a restricted
-bfo_research_worker JWT in RESEARCH45_WORKER_KEY. It no longer accepts a
-Supabase service_role key. A local SQLite rehearsal archive exercises the
-same contract offline.
+bfo_research_worker JWT in RESEARCH45_WORKER_KEY and sends the project public
+key (SUPABASE_PUBLISHABLE_KEY) in the gateway apikey header. It no longer
+accepts a Supabase service_role key. A local SQLite rehearsal archive
+exercises the same contract offline.
 """
 from __future__ import annotations
 
@@ -704,10 +705,12 @@ def build_archive(config: WorkerConfig):
     from supabase_archive import SupabaseArchive
     base_url = os.environ.get("SUPABASE_URL", "")
     worker_key = os.environ.get("RESEARCH45_WORKER_KEY", "")
-    if not base_url or not worker_key:
-        raise ArchiveError("ARCHIVE_CONFIG", "SUPABASE_URL and RESEARCH45_WORKER_KEY (restricted worker JWT) are required")
+    publishable_key = os.environ.get("SUPABASE_PUBLISHABLE_KEY", "").strip()
+    if not base_url or not worker_key or not publishable_key:
+        raise ArchiveError("ARCHIVE_CONFIG", "SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY (public API key), and RESEARCH45_WORKER_KEY (restricted worker JWT) are required")
     return SupabaseArchive(
         base_url, worker_key,
+        publishable_key=publishable_key,
         schema=os.environ.get("RESEARCH42_SCHEMA", "bfo_research26"),
         receipt_key=config.receipt_key,
         key_id=config.key_id,

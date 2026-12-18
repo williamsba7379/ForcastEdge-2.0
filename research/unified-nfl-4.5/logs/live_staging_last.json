@@ -30,6 +30,11 @@
       "needed_for": "live Supabase staging connection"
     },
     {
+      "action": "Add the staging project public key (sb_publishable_... or legacy anon JWT, not a secret key and not a restricted JWT) to Project Secrets and Render.",
+      "env": "SUPABASE_PUBLISHABLE_KEY",
+      "needed_for": "public Supabase API key for the PostgREST apikey header"
+    },
+    {
       "action": "Mint a JWT with role bfo_research_worker signed by the staging project JWT secret and add it to Project Secrets.",
       "env": "RESEARCH45_WORKER_KEY",
       "needed_for": "restricted worker RPC authentication (role bfo_research_worker)"
@@ -45,7 +50,7 @@
       "needed_for": "authenticated receipt HMAC verification"
     }
   ],
-  "command": "run-all",
+  "command": "preflight",
   "env_presence": {
     "RENDER_API_KEY": false,
     "RENDER_SERVICE_ID": false,
@@ -59,6 +64,7 @@
     "SUPABASE_ACCESS_TOKEN": false,
     "SUPABASE_DB_URL": false,
     "SUPABASE_PROJECT_REF": false,
+    "SUPABASE_PUBLISHABLE_KEY": false,
     "SUPABASE_URL": false
   },
   "live_staging_ran": false,
@@ -93,6 +99,11 @@
         "needed_for": "live Supabase staging connection"
       },
       {
+        "action": "Add the staging project public key (sb_publishable_... or legacy anon JWT, not a secret key and not a restricted JWT) to Project Secrets and Render.",
+        "env": "SUPABASE_PUBLISHABLE_KEY",
+        "needed_for": "public Supabase API key for the PostgREST apikey header"
+      },
+      {
         "action": "Mint a JWT with role bfo_research_worker signed by the staging project JWT secret and add it to Project Secrets.",
         "env": "RESEARCH45_WORKER_KEY",
         "needed_for": "restricted worker RPC authentication (role bfo_research_worker)"
@@ -122,6 +133,6 @@
   "reason": "Required staging credentials are not in the command environment. No live Supabase write or Render call was made.",
   "research_only": true,
   "status": "BLOCKED",
-  "timestamp_utc": "2026-12-18T13:37:28.631670Z",
+  "timestamp_utc": "2026-12-18T15:22:24.878291Z",
   "wager": "NO BET"
 }

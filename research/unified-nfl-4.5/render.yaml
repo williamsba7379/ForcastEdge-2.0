@@ -4,7 +4,10 @@
 # Do not use this file for production.
 #
 # 4.5: the worker uses the restricted bfo_research_worker JWT
-# (RESEARCH45_WORKER_KEY). SUPABASE_SERVICE_ROLE_KEY is no longer used.
+# (RESEARCH45_WORKER_KEY) in Authorization, and the project public key
+# (SUPABASE_PUBLISHABLE_KEY: sb_publishable_... or legacy anon JWT) in the
+# gateway apikey header. SUPABASE_PUBLISHABLE_KEY is public, not a secret,
+# but must be set on Render. SUPABASE_SERVICE_ROLE_KEY is no longer used.
 # Independent wake scheduling uses Supabase pg_cron + pg_net (migration 005),
 # not Render cron and not the GitHub scheduler.
 services:
@@ -42,6 +45,8 @@ services:
       - key: RESEARCH42_CACHE_DIR
         value: "/tmp/research45/cache"
       - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_PUBLISHABLE_KEY
         sync: false
       - key: RESEARCH45_WORKER_KEY
         sync: false

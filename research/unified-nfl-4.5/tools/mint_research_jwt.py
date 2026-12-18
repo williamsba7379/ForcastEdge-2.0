@@ -7,7 +7,8 @@ Usage:
 
 The helper prints only the token. It never prints or logs the JWT secret.
 Treat the printed token as a credential: save it only in Freebuff Project
-Secrets (RESEARCH45_WORKER_KEY / RESEARCH45_ENQUEUER_KEY) or the Render
+Secrets (RESEARCH45_WORKER_KEY / RESEARCH45_ENQUEUER_KEY). Use the JWT only
+in Authorization: Bearer, with SUPABASE_PUBLISHABLE_KEY in apikey. Or the Render
 staging service environment. Do not commit it, paste it in chat, or put it
 in logs.
 

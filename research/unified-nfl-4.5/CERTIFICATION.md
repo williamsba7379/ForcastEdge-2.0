@@ -15,7 +15,7 @@ pg_cron/pg_net stubs; it is not Supabase.
 
 | Check | Environment | Result | Log |
 | --- | --- | --- | --- |
-| 4.5 unit suite (restricted JWT auth, atomic migration apply, migration safety, scheduler contract, staging worker, blocked preflight) | Local Python | 28/28 passed | `logs/local_tests_45.log` |
+| 4.5 unit suite (restricted JWT + publishable key headers, preflight RPC auth, atomic migration apply, migration safety, scheduler contract, staging worker, blocked preflight) | Local Python | 32/32 passed | `logs/local_tests_45.log` |
 | 4.5 migrations 001-005 + role enforcement + scheduler signature | Local PGlite 19 WASM + local HMAC + local pg_cron/pg_net stubs | 47/47 passed | `logs/verify_migrations_45.log` |
 | Atomic 001-005 apply ordering, broad-role revocation, 003 smoke rollback, failure rollback | Local PGlite 19 WASM + local stubs | 14/14 passed | `logs/verify_atomic_apply_45.log` |
 | Old 4.2 archive with historical rows -> 4.5 migrations -> rows unchanged | Local PGlite 19 WASM + local stubs | 21/21 passed | `logs/verify_migration_compat_42_to_45.log` |
@@ -38,6 +38,20 @@ have no schema usage/create, table/sequence privilege, or function execute
 access. `staging_selfcheck()` 4.5 now also reports `anon_schema_usage` and
 `authenticated_schema_usage`. Live staging credentials were still absent at
 this step, so no live Supabase or Render call was made.
+
+### Restricted-JWT request headers (2026-12-18 update)
+
+Supabase's gateway accepts only a project public key in the `apikey` header,
+not a minted restricted JWT. `SupabaseArchive` and `live_staging.preflight`
+now send `apikey: <SUPABASE_PUBLISHABLE_KEY>` (an `sb_publishable_...` key or
+a legacy anon JWT) and `Authorization: Bearer <restricted worker/enqueuer
+JWT>`. The client rejects `sb_secret_...`, `service_role` and non-anon JWTs,
+and restricted JWT values, as the publishable key. Preflight now authenticates
+through `POST /rest/v1/rpc/research_server_time` with the worker JWT instead of
+`GET /rest/v1/`, so one successful RPC proves both the public gateway key and
+the restricted JWT. `SUPABASE_PUBLISHABLE_KEY` is public, not a secret, but
+must be added to Freebuff Project Secrets and the Render staging service.
+Local tests and logs were updated; no live call was made.
 
 ### Proven locally
 
@@ -89,8 +103,8 @@ this step, so no live Supabase or Render call was made.
    settings). Needs: staging Supabase project settings access.
 5. **Create/verify the free Render staging web service** from `render.yaml`
    on branch `research/unified-nfl-4.5` (free plan, autoDeploy false). Set
-   `SUPABASE_URL`, `RESEARCH45_WORKER_KEY`, `RESEARCH42_RECEIPT_KEY`,
-   `RESEARCH42_WORKER_HMAC`. Get the https URL. Needs: Render account access
+   `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `RESEARCH45_WORKER_KEY`,
+   `RESEARCH42_RECEIPT_KEY`, `RESEARCH42_WORKER_HMAC`. Get the https URL. Needs: Render account access
    to the staging workspace. No paid resource.
 6. **Mint restricted JWTs** with the staging project JWT secret (Project
    Settings -> API/JWT keys) using `tools/mint_research_jwt.py`. Needs:
@@ -112,10 +126,13 @@ this step, so no live Supabase or Render call was made.
 ### B. Tasks that need Brian's personal action
 
 1. **Save command-environment secrets** in Freebuff Settings -> Project
-   settings -> Secrets: `SUPABASE_URL`, `SUPABASE_ACCESS_TOKEN` +
-   `SUPABASE_PROJECT_REF` (or `SUPABASE_DB_URL`), `RESEARCH45_WORKER_KEY`,
-   `RESEARCH45_ENQUEUER_KEY`, `RESEARCH42_RECEIPT_KEY`,
-   `RESEARCH42_WORKER_HMAC`, `RENDER_STAGING_URL`, optional `RENDER_API_KEY`.
+   settings -> Secrets: `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`,
+   `SUPABASE_ACCESS_TOKEN` + `SUPABASE_PROJECT_REF` (or `SUPABASE_DB_URL`),
+   `RESEARCH45_WORKER_KEY`, `RESEARCH45_ENQUEUER_KEY`,
+   `RESEARCH42_RECEIPT_KEY`, `RESEARCH42_WORKER_HMAC`, `RENDER_STAGING_URL`,
+   optional `RENDER_API_KEY`. `SUPABASE_PUBLISHABLE_KEY` is the public project
+   key (`sb_publishable_...` or legacy anon JWT), not a secret; never put a
+   restricted JWT or `sb_secret_...` key there.
    Only the Freebuff account owner can write these project secrets.
 2. **Mint or release the restricted JWTs** if the connected Supabase account
    cannot read the staging project JWT secret. Brian must open the staging
