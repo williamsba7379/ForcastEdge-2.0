@@ -18,8 +18,8 @@ test_scheduler_migration_uses_pg_cron_and_pg_net (test_unified_nfl_4_5.Migration
 test_runtime_pins_still_verify (test_unified_nfl_4_5.PreservationTests.test_runtime_pins_still_verify) ... ok
 test_client_never_uses_service_role_and_redacts_keys (test_unified_nfl_4_5.RestrictedAuthTests.test_client_never_uses_service_role_and_redacts_keys) ... ok
 test_client_sends_worker_key_and_enqueuer_key_to_their_rpcs_only (test_unified_nfl_4_5.RestrictedAuthTests.test_client_sends_worker_key_and_enqueuer_key_to_their_rpcs_only) ... ok
-test_iphone_clipboard_helper_mints_30_day_tokens_one_role_at_a_time (test_unified_nfl_4_5.RestrictedAuthTests.test_iphone_clipboard_helper_mints_30_day_tokens_one_role_at_a_time) ... ok
-test_iphone_clipboard_helper_rejects_bad_input_and_clears_clipboard (test_unified_nfl_4_5.RestrictedAuthTests.test_iphone_clipboard_helper_rejects_bad_input_and_clears_clipboard) ... ok
+test_iphone_file_helper_mints_30_day_tokens_one_role_at_a_time (test_unified_nfl_4_5.RestrictedAuthTests.test_iphone_file_helper_mints_30_day_tokens_one_role_at_a_time) ... ok
+test_iphone_file_helper_rejects_bad_input_without_printing_secret_or_token (test_unified_nfl_4_5.RestrictedAuthTests.test_iphone_file_helper_rejects_bad_input_without_printing_secret_or_token) ... ok
 test_legacy_anon_jwt_is_accepted_as_apikey_but_restricted_jwt_is_authorization (test_unified_nfl_4_5.RestrictedAuthTests.test_legacy_anon_jwt_is_accepted_as_apikey_but_restricted_jwt_is_authorization) ... ok
 test_mint_tool_outputs_restricted_jwt_without_printing_secret (test_unified_nfl_4_5.RestrictedAuthTests.test_mint_tool_outputs_restricted_jwt_without_printing_secret) ... ok
 test_publishable_key_accepts_public_key_or_legacy_anon_jwt_only (test_unified_nfl_4_5.RestrictedAuthTests.test_publishable_key_accepts_public_key_or_legacy_anon_jwt_only) ... ok
@@ -34,6 +34,6 @@ test_production_mode_still_rejects_unapproved_freeze (test_unified_nfl_4_5.Stagi
 test_staging_worker_end_to_end_with_local_archive (test_unified_nfl_4_5.StagingWorkerTests.test_staging_worker_end_to_end_with_local_archive) ... ok
 
 ----------------------------------------------------------------------
-Ran 34 tests in 3.118s
+Ran 34 tests in 3.745s
 
 OK

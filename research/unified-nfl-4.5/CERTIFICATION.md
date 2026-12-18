@@ -108,18 +108,22 @@ Local tests and logs were updated; no live call was made.
    to the staging workspace. No paid resource.
 6. **Mint restricted JWTs** with the staging project JWT secret (Project
    Settings -> JWT Keys -> Legacy JWT Secret at `/settings/jwt/legacy`). On
-   iPhone, run the offline, noninteractive clipboard helper
+   iPhone, use the offline, noninteractive file helper
    `tools/mint_research_jwt_iphone.py` in the free `a-Shell` app one role at a
-   time: `pbpaste | python3 mint.py bfo_research_worker | pbcopy` and
-   `pbpaste | python3 mint.py bfo_research_enqueuer | pbcopy`. Each pipeline
-   mints a 30-day token, uses the shell for clipboard access, never prints the
-   secret or token, and leaves only that role's token on the clipboard. Bad
-   input writes no standard output, so `pbcopy` clears the clipboard. Clear the
-   clipboard after saving each token with `pbcopy < /dev/null`. Python does not
-   call `pbpaste` or `pbcopy` through `subprocess` in a-Shell.
-   `tools/mint_research_jwt.py` works on a computer. Needs: Supabase project
-   settings access that can read the legacy JWT secret. Do not rotate signing
-   keys. If the connected account cannot read it, this moves to list B.
+   time. Three free Apple Shortcuts bridge the iOS clipboard to files without
+   `pbpaste` or `pbcopy`: `Save Secret to a-Shell` writes the copied legacy
+   secret to `secret.txt` in a-Shell, `Copy Token to Clipboard` reads
+   `$SHORTCUTS/token.txt` with a-Shell `Get File` and copies its text, and
+   `Clear Token Clipboard` copies a harmless word. In a-Shell run
+   `python3 mint.py bfo_research_worker --secret-file secret.txt --token-file "$SHORTCUTS/token.txt"`
+   or the same command with `bfo_research_enqueuer`. Each run mints one 30-day
+   token, writes it with owner-only permissions, prints no secret or token,
+   and uses no clipboard command, prompt, or network call. Remove `secret.txt`
+   after minting and `$SHORTCUTS/token.txt` after saving the token. Test with
+   dummy text first. `tools/mint_research_jwt.py` works on a computer. Needs:
+   Supabase project settings access that can read the legacy JWT secret. Do
+   not rotate signing keys. If the connected account cannot read it, this
+   moves to list B.
 7. **Set Vault `bfo_research26_worker_tick_url`** to `<render-url>/tick` after
    step 5, then run `python3 live_staging.py run-all` and inspect logs.
    Needs: command-environment secrets saved (list B item 1) plus staging

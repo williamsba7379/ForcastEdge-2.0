@@ -14,6 +14,7 @@ import hmac
 import json
 import os
 import re
+import stat
 import subprocess
 import sys
 import tempfile
@@ -118,41 +119,38 @@ class RestrictedAuthTests(unittest.TestCase):
                               env=env, capture_output=True, text=True, timeout=30)
         self.assertEqual(proc.returncode, 2)
 
-    def test_iphone_clipboard_helper_mints_30_day_tokens_one_role_at_a_time(self):
+    def test_iphone_file_helper_mints_30_day_tokens_one_role_at_a_time(self):
         secret = "unit-test-only-legacy-jwt-secret-00000000000000000000"
         helper = PKG / "tools" / "mint_research_jwt_iphone.py"
-        self.assertNotIn("import subprocess", helper.read_text(encoding="utf-8"))
+        source = helper.read_text(encoding="utf-8")
+        self.assertNotIn("import subprocess", source)
+        self.assertNotIn("pbpaste", source)
+        self.assertNotIn("pbcopy", source)
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
-            clipboard = tmp_path / "clipboard.txt"
-            bin_dir = tmp_path / "bin"
-            bin_dir.mkdir()
-            pbpaste = bin_dir / "pbpaste"
-            pbpaste.write_text(f'#!/bin/sh\ncat "{clipboard}"\n', encoding="utf-8")
-            pbcopy = bin_dir / "pbcopy"
-            pbcopy.write_text(f'#!/bin/sh\ncat > "{clipboard}"\n', encoding="utf-8")
-            pbpaste.chmod(0o755)
-            pbcopy.chmod(0o755)
-            run_env = {"PATH": f"{bin_dir}:{os.environ.get('PATH', '')}", "HOME": str(tmp_path)}
+            secret_file = tmp_path / "secret.txt"
+            token_file = tmp_path / "token.txt"
             for role, env_name in (("bfo_research_worker", "RESEARCH45_WORKER_KEY"),
                                    ("bfo_research_enqueuer", "RESEARCH45_ENQUEUER_KEY")):
-                clipboard.write_text(secret + "\n", encoding="utf-8")
-                pipeline = f'"{pbpaste}" | "{sys.executable}" "{helper}" {role} | "{pbcopy}"'
+                secret_file.write_text(secret + "\n", encoding="utf-8")
                 proc = subprocess.run(
-                    ["sh", "-c", pipeline], stdin=subprocess.DEVNULL, env=run_env,
+                    [sys.executable, str(helper), role,
+                     "--secret-file", str(secret_file), "--token-file", str(token_file)],
                     capture_output=True, text=True, timeout=30,
                 )
                 self.assertEqual(proc.returncode, 0, proc.stderr)
                 self.assertEqual(proc.stdout, "")
                 self.assertNotIn(secret, proc.stdout + proc.stderr)
-                token = clipboard.read_text(encoding="utf-8").strip()
+                token = token_file.read_text(encoding="utf-8")
                 self.assertTrue(token)
+                self.assertEqual(token, token.strip())
                 self.assertNotIn(token, proc.stdout + proc.stderr)
+                self.assertEqual(stat.S_IMODE(token_file.stat().st_mode), 0o600)
                 self.assertIn(role, proc.stderr)
                 self.assertIn(env_name, proc.stderr)
                 self.assertIn("30-day expiry", proc.stderr)
-                self.assertIn("pbcopy < /dev/null", proc.stderr)
-                # The shell pipeline replaces the secret with only this role token.
+                self.assertIn("rm -f", proc.stderr)
+                self.assertIn(str(token_file), proc.stderr)
                 self.assertEqual(token.count("."), 2)
 
                 def decode(part):
@@ -172,55 +170,72 @@ class RestrictedAuthTests(unittest.TestCase):
                 self.assertEqual(signature_b64, expected_sig)
                 self.assertEqual(validate_research_jwt(token, role), role)
 
-    def test_iphone_clipboard_helper_rejects_bad_input_and_clears_clipboard(self):
+    def test_iphone_file_helper_rejects_bad_input_without_printing_secret_or_token(self):
         secret = "unit-test-only-legacy-jwt-secret-00000000000000000000"
         helper = PKG / "tools" / "mint_research_jwt_iphone.py"
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
-            clipboard = tmp_path / "clipboard.txt"
-            bin_dir = tmp_path / "bin"
-            bin_dir.mkdir()
-            pbpaste = bin_dir / "pbpaste"
-            pbpaste.write_text(f'#!/bin/sh\ncat "{clipboard}"\n', encoding="utf-8")
-            pbcopy = bin_dir / "pbcopy"
-            pbcopy.write_text(f'#!/bin/sh\ncat > "{clipboard}"\n', encoding="utf-8")
-            pbpaste.chmod(0o755)
-            pbcopy.chmod(0o755)
-            run_env = {"PATH": f"{bin_dir}:{os.environ.get('PATH', '')}", "HOME": str(tmp_path)}
+            secret_file = tmp_path / "secret.txt"
+            token_file = tmp_path / "token.txt"
 
-            def run_pipeline(argv, initial):
-                clipboard.write_text(initial, encoding="utf-8")
-                args = " ".join(argv)
-                pipeline = f'"{pbpaste}" | "{sys.executable}" "{helper}" {args} | "{pbcopy}"'
-                proc = subprocess.run(
-                    ["sh", "-c", pipeline], stdin=subprocess.DEVNULL, env=run_env,
-                    capture_output=True, text=True, timeout=30,
-                )
-                direct = subprocess.run(
-                    [sys.executable, str(helper), *argv], input=initial, env=run_env,
-                    capture_output=True, text=True, timeout=30,
-                )
-                return proc, direct
+            def run(role_args, secret_text=None, secret_path=None, token_path=None):
+                if secret_text is not None:
+                    secret_file.write_text(secret_text, encoding="utf-8")
+                args = [sys.executable, str(helper), *role_args]
+                if secret_path is not False:
+                    args += ["--secret-file", str(secret_path or secret_file)]
+                if token_path is not False:
+                    args += ["--token-file", str(token_path or token_file)]
+                return subprocess.run(args, capture_output=True, text=True, timeout=30)
 
-            for bad in ("", "sb_publishable_not_a_secret_1234567890", "short"):
-                proc, direct = run_pipeline(["bfo_research_worker"], bad)
-                self.assertEqual(direct.returncode, 2)
-                self.assertEqual(direct.stdout, "")
+            for bad in ("", "sb_publishable_not_a_secret_1234567890", "short", "line one\nline two"):
+                token_file.unlink(missing_ok=True)
+                proc = run(["bfo_research_worker"], secret_text=bad)
+                self.assertEqual(proc.returncode, 2)
                 self.assertEqual(proc.stdout, "")
+                self.assertFalse(token_file.exists())
                 if bad:
-                    self.assertNotIn(bad, proc.stdout + proc.stderr + direct.stdout + direct.stderr)
-                self.assertEqual(clipboard.read_text(encoding="utf-8"), "")
+                    self.assertNotIn(bad, proc.stdout + proc.stderr)
+            missing = tmp_path / "missing.txt"
+            token_file.unlink(missing_ok=True)
+            proc = run(["bfo_research_worker"], secret_path=missing)
+            self.assertEqual(proc.returncode, 2)
+            self.assertEqual(proc.stdout, "")
+            self.assertFalse(token_file.exists())
+            self.assertIn("secret file not found", proc.stderr)
+            # The helper refuses to overwrite the secret file with the token.
+            secret_file.write_text(secret, encoding="utf-8")
+            proc = run(["bfo_research_worker"], secret_path=secret_file, token_path=secret_file)
+            self.assertEqual(proc.returncode, 2)
+            self.assertEqual(proc.stdout, "")
+            self.assertEqual(secret_file.read_text(encoding="utf-8"), secret)
+            self.assertNotIn(secret, proc.stdout + proc.stderr)
+            # Bad arguments and a missing token folder write no token and print no secret.
             for argv in ([], ["service_role"], ["bfo_research_worker", "extra"]):
-                proc, direct = run_pipeline(argv, secret)
-                self.assertEqual(direct.returncode, 2)
-                self.assertEqual(direct.stdout, "")
+                token_file.unlink(missing_ok=True)
+                secret_file.write_text(secret, encoding="utf-8")
+                proc = run(argv)
+                self.assertEqual(proc.returncode, 2)
                 self.assertEqual(proc.stdout, "")
-                self.assertNotIn(secret, proc.stdout + proc.stderr + direct.stdout + direct.stderr)
-                self.assertEqual(clipboard.read_text(encoding="utf-8"), "")
-            # The no-printf clear command also leaves the clipboard empty.
-            clipboard.write_text(secret, encoding="utf-8")
-            subprocess.run(["sh", "-c", f'"{pbcopy}" < /dev/null'], env=run_env, check=True, timeout=30)
-            self.assertEqual(clipboard.read_text(encoding="utf-8"), "")
+                self.assertFalse(token_file.exists())
+                self.assertNotIn(secret, proc.stdout + proc.stderr)
+            token_file.unlink(missing_ok=True)
+            secret_file.write_text(secret, encoding="utf-8")
+            proc = subprocess.run([sys.executable, str(helper), "bfo_research_worker"],
+                                  capture_output=True, text=True, timeout=30)
+            self.assertEqual(proc.returncode, 2)
+            self.assertEqual(proc.stdout, "")
+            self.assertFalse(token_file.exists())
+            self.assertNotIn(secret, proc.stdout + proc.stderr)
+            self.assertIn("--secret-file", proc.stderr)
+            self.assertIn("--token-file", proc.stderr)
+            token_file.unlink(missing_ok=True)
+            proc = run(["bfo_research_worker"], secret_text=secret,
+                       token_path=tmp_path / "missing-folder" / "token.txt")
+            self.assertEqual(proc.returncode, 2)
+            self.assertEqual(proc.stdout, "")
+            self.assertNotIn(secret, proc.stdout + proc.stderr)
+            self.assertIn("token folder does not exist", proc.stderr)
 
     def test_service_role_and_broad_keys_are_rejected(self):
         for role in ("service_role", "anon", "authenticated", "postgres", "supabase_admin"):

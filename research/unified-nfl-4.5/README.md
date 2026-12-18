@@ -84,34 +84,61 @@ Intelligence 1.1, frozen predictions, and NO BET records are unchanged.
    secret, sign an equivalent JWT with the private key and the same `role`
    claim. The database grants do not change.
 
-   **iPhone method (free, offline, no secret shown):** install the free
-   `a-Shell` app from the App Store. Download the helper once:
+   **iPhone method (free, offline, file-based, no secret shown):** install the
+   free `a-Shell` app from the App Store. Download the helper once:
 
    ```bash
    curl -fsSL https://raw.githubusercontent.com/williamsba7379/ForcastEdge-2.0/research/unified-nfl-4.5/research/unified-nfl-4.5/tools/mint_research_jwt_iphone.py -o mint.py
    ```
 
-   The helper is noninteractive and mints one 30-day token per command. It
-   reads the secret from standard input and writes only the token to standard
-   output. It does not call `pbpaste` or `pbcopy` from Python, because
-   `subprocess` clipboard calls fail in a-Shell. For each role, copy the
-   legacy JWT secret with the Copy button on the Supabase dashboard JWT Keys >
-   Legacy JWT Secret page (`/settings/jwt/legacy`), then switch to a-Shell
-   and run one pipeline:
+   The helper is noninteractive and uses files only. It does not use
+   `pbpaste`, `pbcopy`, Python `subprocess`, prompts, or the network. It reads
+   the secret from `--secret-file` and writes that role's 30-day token to
+   `--token-file` with owner-only permissions. It prints no secret or token.
+
+   Create three shortcuts in the free Apple Shortcuts app on iPhone:
+
+   - `Save Secret to a-Shell`: `Get Clipboard` then `Save File`. Use the
+     clipboard as the file, turn off `Ask Where to Save`, choose
+     `On My iPhone > a-Shell`, set Subpath to `secret.txt`, and turn on
+     `Overwrite If File Exists`.
+   - `Copy Token to Clipboard`: a-Shell `Get File` with file name `token.txt`,
+     then `Get Text from Input`, then `Copy to Clipboard`. Turn on `Local Only`.
+   - `Clear Token Clipboard`: `Text` with the word `cleared`, then
+     `Copy to Clipboard`.
+
+   Test with dummy text before the real secret. In a-Shell:
 
    ```bash
-   pbpaste | python3 mint.py bfo_research_worker | pbcopy
-   pbpaste | python3 mint.py bfo_research_enqueuer | pbcopy
+   echo unit-test-only-dummy-secret-000000000000 > secret.txt
+   python3 mint.py bfo_research_worker --secret-file secret.txt --token-file "$SHORTCUTS/token.txt"
+   wc -c "$SHORTCUTS/token.txt"
+   rm -f secret.txt "$SHORTCUTS/token.txt"
    ```
 
-   The shell `pbpaste` command reads the clipboard, the helper writes only that
-   role's 30-day token to standard output, and the shell `pbcopy` command
-   replaces the clipboard with the token. On bad input the helper writes no
-   standard output, so `pbcopy` clears the clipboard. The secret and token are
-   not printed to the terminal. Save the worker token in Freebuff Secrets and
-   Render, or the enqueuer token in Freebuff Secrets. After saving each token,
-   clear the clipboard with `pbcopy < /dev/null` (no `printf` needed). The
-   helper makes no network call. Do not rotate or revoke signing keys.
+   The helper must print no secret and no token. `wc -c` must print a
+   token-sized number, not `0`. To test the shortcuts too, copy the dummy text
+   from a note, run `Save Secret to a-Shell`, check `wc -c secret.txt`, run the
+   helper, run `Copy Token to Clipboard`, paste into a harmless note, then run
+   `Clear Token Clipboard`.
+
+   For each role, copy the legacy JWT secret with the Copy button on the
+   Supabase dashboard JWT Keys > Legacy JWT Secret page
+   (`/settings/jwt/legacy`). Run `Save Secret to a-Shell`, then
+   `Clear Token Clipboard`. In a-Shell run:
+
+   ```bash
+   chmod 600 secret.txt
+   python3 mint.py bfo_research_worker --secret-file secret.txt --token-file "$SHORTCUTS/token.txt" && rm -f secret.txt
+   ```
+
+   If the helper fails, run `rm -f secret.txt` before retrying. Run
+   `Copy Token to Clipboard` and paste the token only into Freebuff Secrets
+   (`RESEARCH45_WORKER_KEY`) and Render staging, or only into Freebuff Secrets
+   (`RESEARCH45_ENQUEUER_KEY`) for the enqueuer. Then run
+   `Clear Token Clipboard` and `rm -f "$SHORTCUTS/token.txt"`. Repeat with
+   `bfo_research_enqueuer`. Confirm `secret.txt` and `token.txt` are gone after
+   each role. Do not rotate or revoke signing keys.
 4. Save the tokens in Freebuff Settings -> Project settings -> Secrets as
    `RESEARCH45_WORKER_KEY` and `RESEARCH45_ENQUEUER_KEY`. Also set
    `SUPABASE_PUBLISHABLE_KEY` to the staging project public key
