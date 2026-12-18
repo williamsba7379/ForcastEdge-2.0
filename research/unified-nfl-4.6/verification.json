@@ -1,0 +1,45 @@
+{
+  "status": "NO_GO",
+  "base": "134701d3f48ac7528931067f9b70e07bc3d6908b",
+  "migration_commit": "c15a2b6e1bbbe20c04f6e327036d7543a949a12f",
+  "regression_commit": "a5239bcabfff79f908020a9c34ca0f1e7587284d",
+  "migration_applied": true,
+  "enabled_guards": 3,
+  "rollback_sql_assertions": 19,
+  "remaining_test_rows": {
+    "jobs": 0,
+    "evidence": 0,
+    "cards": 0,
+    "receipts": 0
+  },
+  "legacy_archive": {
+    "records": 2,
+    "hash_verified": 2
+  },
+  "scheduler": {
+    "active_postgres": 7,
+    "total": 7,
+    "execution_rehearsal": false
+  },
+  "research_rpc_grants": {
+    "worker": 10,
+    "enqueuer": 2,
+    "anon": 0,
+    "authenticated": 0,
+    "service_role": 0,
+    "new_guard_direct_access": 0
+  },
+  "net": {
+    "owner": "supabase_admin",
+    "postgres_grant_options": false,
+    "worker_and_enqueuer_access_remains": true
+  },
+  "limitations": [
+    "No live JWT authentication or end-to-end publication test.",
+    "Independent source authenticity not established; rollback test used example.invalid as synthetic input, proving integrity checks alone do not authenticate sources.",
+    "Prospective evidence must be recorded before freeze; existing 4.5 worker records evidence during publication, so separate pre-freeze acquisition/intake integration is required.",
+    "Binary evidence not independently byte-verified by SQL when raw_text is absent.",
+    "Week 15 staging envelope explicitly segregated; old generic staging probes no longer satisfy job guard.",
+    "No changes to existing scheduler jobs or schema exposure; no credentials retrieved; no production deployment."
+  ]
+}
