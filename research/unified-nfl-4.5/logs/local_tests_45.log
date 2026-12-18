@@ -1,0 +1,25 @@
+test_preflight_writes_blocked_evidence_without_secrets (test_unified_nfl_4_5.LiveHarnessTests.test_preflight_writes_blocked_evidence_without_secrets) ... ok
+test_verify_schema_accepts_4_5_least_privilege_state (test_unified_nfl_4_5.LiveHarnessTests.test_verify_schema_accepts_4_5_least_privilege_state) ... ok
+test_verify_schema_rejects_service_role_grant_or_open_scheduler (test_unified_nfl_4_5.LiveHarnessTests.test_verify_schema_rejects_service_role_grant_or_open_scheduler) ... ok
+test_existing_archive_columns_are_not_rewritten (test_unified_nfl_4_5.MigrationSafetyTests.test_existing_archive_columns_are_not_rewritten) ... ok
+test_migrations_have_no_destructive_statements (test_unified_nfl_4_5.MigrationSafetyTests.test_migrations_have_no_destructive_statements) ... ok
+test_restricted_role_migration_removes_service_role_access (test_unified_nfl_4_5.MigrationSafetyTests.test_restricted_role_migration_removes_service_role_access) ... ok
+test_scheduler_migration_uses_pg_cron_and_pg_net (test_unified_nfl_4_5.MigrationSafetyTests.test_scheduler_migration_uses_pg_cron_and_pg_net) ... ok
+test_runtime_pins_still_verify (test_unified_nfl_4_5.PreservationTests.test_runtime_pins_still_verify) ... ok
+test_client_never_uses_service_role_and_redacts_keys (test_unified_nfl_4_5.RestrictedAuthTests.test_client_never_uses_service_role_and_redacts_keys) ... ok
+test_client_sends_worker_key_and_enqueuer_key_to_their_rpcs_only (test_unified_nfl_4_5.RestrictedAuthTests.test_client_sends_worker_key_and_enqueuer_key_to_their_rpcs_only) ... ok
+test_mint_tool_outputs_restricted_jwt_without_printing_secret (test_unified_nfl_4_5.RestrictedAuthTests.test_mint_tool_outputs_restricted_jwt_without_printing_secret) ... ok
+test_restricted_jwt_roles_are_required (test_unified_nfl_4_5.RestrictedAuthTests.test_restricted_jwt_roles_are_required) ... ok
+test_service_role_and_broad_keys_are_rejected (test_unified_nfl_4_5.RestrictedAuthTests.test_service_role_and_broad_keys_are_rejected) ... ok
+test_worker_and_harness_sources_do_not_use_service_role_env (test_unified_nfl_4_5.RestrictedAuthTests.test_worker_and_harness_sources_do_not_use_service_role_env) ... ok
+test_worker_build_archive_requires_restricted_worker_key (test_unified_nfl_4_5.RestrictedAuthTests.test_worker_build_archive_requires_restricted_worker_key) ... ok
+test_wrong_research_role_is_rejected_per_client (test_unified_nfl_4_5.RestrictedAuthTests.test_wrong_research_role_is_rejected_per_client) ... ok
+test_pg_cron_signature_matches_worker_tick_verification (test_unified_nfl_4_5.SchedulerContractTests.test_pg_cron_signature_matches_worker_tick_verification) ... ok
+test_scheduler_config_is_separate_from_receipt_config (test_unified_nfl_4_5.SchedulerContractTests.test_scheduler_config_is_separate_from_receipt_config) ... ok
+test_production_mode_still_rejects_unapproved_freeze (test_unified_nfl_4_5.StagingWorkerTests.test_production_mode_still_rejects_unapproved_freeze) ... ok
+test_staging_worker_end_to_end_with_local_archive (test_unified_nfl_4_5.StagingWorkerTests.test_staging_worker_end_to_end_with_local_archive) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 1.202s
+
+OK

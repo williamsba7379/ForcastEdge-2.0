@@ -1,0 +1,51 @@
+# ForecastEdge Unified NFL Research 4.5 staging worker blueprint.
+# One free Render Docker web service only. Research only. NO BET.
+# No paid plan, worker, cron job, or persistent disk. autoDeploy is false.
+# Do not use this file for production.
+#
+# 4.5: the worker uses the restricted bfo_research_worker JWT
+# (RESEARCH45_WORKER_KEY). SUPABASE_SERVICE_ROLE_KEY is no longer used.
+# Independent wake scheduling uses Supabase pg_cron + pg_net (migration 005),
+# not Render cron and not the GitHub scheduler.
+services:
+  - type: web
+    name: forecastedge-research-45-staging-worker
+    runtime: docker
+    plan: free
+    region: oregon
+    branch: research/unified-nfl-4.5
+    dockerfilePath: ./research/unified-nfl-4.5/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeploy: false
+    envVars:
+      - key: PYTHONUNBUFFERED
+        value: "1"
+      - key: RESEARCH44_STAGING_MODE
+        value: "1"
+      - key: RESEARCH42_REHEARSAL_MODE
+        value: "0"
+      - key: RESEARCH42_SCHEMA
+        value: "bfo_research26"
+      - key: RESEARCH42_RECEIPT_KEY_ID
+        value: "bfo_research26-v1"
+      - key: RESEARCH42_POLL_SECONDS
+        value: "30"
+      - key: RESEARCH42_LEASE_SECONDS
+        value: "300"
+      - key: RESEARCH42_MAX_JOBS_PER_TICK
+        value: "1"
+      - key: RESEARCH42_LIVE_ACQUISITION
+        value: "0"
+      - key: RESEARCH42_WORK_DIR
+        value: "/tmp/research45"
+      - key: RESEARCH42_CACHE_DIR
+        value: "/tmp/research45/cache"
+      - key: SUPABASE_URL
+        sync: false
+      - key: RESEARCH45_WORKER_KEY
+        sync: false
+      - key: RESEARCH42_RECEIPT_KEY
+        sync: false
+      - key: RESEARCH42_WORKER_HMAC
+        sync: false

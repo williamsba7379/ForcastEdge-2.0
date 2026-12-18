@@ -1,0 +1,136 @@
+engine: PostgreSQL 19.0 (PGlite 0.6.3) on wasm32-unknown-emscripten, compiled by emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 6.0.13 (e13ee988ce3d87a738dd8f3661d02223308c412a), 32-bit
+PASS old 4.2 schema and functions applied
+PASS historical 4.2 evidence row inserted
+PASS historical 4.2 supplement row inserted
+PASS historical 4.2 archived card and receipt sealed
+PASS historical 4.2 receipt signature is valid before migration
+PASS historical snapshot has all six archive tables populated :: {"jobs":1,"evidence":1,"archive_cards":1,"archive_receipts":1,"supplements":1,"audit_events":5}
+PASS 4.5 migration 001 applies to existing 4.2 archive
+PASS 4.5 migration 002 applies to existing 4.2 archive
+PASS 4.5 migration 003 applies to existing 4.2 archive
+PASS 4.5 migration 004 applies to existing 4.2 archive
+PASS 4.5 migration 005 applies to existing 4.2 archive
+PASS all historical rows are byte-for-byte unchanged after 4.5 migrations :: 5484 vs 5484 chars
+PASS row counts unchanged in every table
+PASS 4.5 migration 001 second apply keeps rows unchanged
+PASS 4.5 migration 004 second apply keeps rows unchanged
+PASS 4.5 migration 005 second apply keeps rows unchanged
+PASS historical 4.2 receipt is readable through the new 4.5 RPC
+PASS append-only trigger still blocks updates on historical cards :: BFO_RESEARCH26_APPEND_ONLY
+PASS historical 4.2 job cannot be deleted after migration :: BFO_RESEARCH26_APPEND_ONLY
+PASS historical 4.2 evidence cannot be deleted after migration :: BFO_RESEARCH26_APPEND_ONLY
+PASS migrated existing archive reports migration_version 4.5 and service_role revoked
+{
+  "engine": "PGlite PostgreSQL 19 WASM + local HMAC shim + local pg_cron/pg_net stubs",
+  "live_supabase": false,
+  "old_schema": "research/unified-nfl-4.2/migrations",
+  "passed": 21,
+  "total": 21,
+  "checks": [
+    {
+      "name": "old 4.2 schema and functions applied",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "historical 4.2 evidence row inserted",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "historical 4.2 supplement row inserted",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "historical 4.2 archived card and receipt sealed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "historical 4.2 receipt signature is valid before migration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "historical snapshot has all six archive tables populated",
+      "ok": true,
+      "detail": "{\"jobs\":1,\"evidence\":1,\"archive_cards\":1,\"archive_receipts\":1,\"supplements\":1,\"audit_events\":5}"
+    },
+    {
+      "name": "4.5 migration 001 applies to existing 4.2 archive",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "4.5 migration 002 applies to existing 4.2 archive",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "4.5 migration 003 applies to existing 4.2 archive",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "4.5 migration 004 applies to existing 4.2 archive",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "4.5 migration 005 applies to existing 4.2 archive",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "all historical rows are byte-for-byte unchanged after 4.5 migrations",
+      "ok": true,
+      "detail": "5484 vs 5484 chars"
+    },
+    {
+      "name": "row counts unchanged in every table",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "4.5 migration 001 second apply keeps rows unchanged",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "4.5 migration 004 second apply keeps rows unchanged",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "4.5 migration 005 second apply keeps rows unchanged",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "historical 4.2 receipt is readable through the new 4.5 RPC",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "append-only trigger still blocks updates on historical cards",
+      "ok": true,
+      "detail": "BFO_RESEARCH26_APPEND_ONLY"
+    },
+    {
+      "name": "historical 4.2 job cannot be deleted after migration",
+      "ok": true,
+      "detail": "BFO_RESEARCH26_APPEND_ONLY"
+    },
+    {
+      "name": "historical 4.2 evidence cannot be deleted after migration",
+      "ok": true,
+      "detail": "BFO_RESEARCH26_APPEND_ONLY"
+    },
+    {
+      "name": "migrated existing archive reports migration_version 4.5 and service_role revoked",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

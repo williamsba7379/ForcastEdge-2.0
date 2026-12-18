@@ -1,0 +1,285 @@
+engine: PostgreSQL 19.0 (PGlite 0.6.3) on wasm32-unknown-emscripten, compiled by emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 6.0.13 (e13ee988ce3d87a738dd8f3661d02223308c412a), 32-bit
+PASS local hmac shim matches Node HMAC-SHA256
+PASS migration 001 applies on PostgreSQL engine
+PASS migration 002 applies on PostgreSQL engine
+PASS migration 003 applies on PostgreSQL engine
+PASS migration 004 applies on PostgreSQL engine
+PASS migration 005 applies on PostgreSQL engine
+PASS migration 004 re-applies safely
+PASS migration 005 re-applies safely
+PASS selfcheck version 4.5 :: 4.5
+PASS restricted roles present
+PASS service_role schema usage revoked
+PASS all tables have RLS enabled
+PASS no direct table access for any API role
+PASS scheduler_config table present and locked
+PASS no anon/authenticated/service_role execute grant on any listed function
+PASS worker execute grant is exact least privilege
+PASS enqueuer execute grant is exact least privilege
+PASS private helpers (receipt_key_value, hmac_sha256_hex) stay revoked
+PASS SET ROLE bfo_research_worker succeeds
+PASS worker role cannot call enqueue_research_job :: permission denied for function enqueue_research_job
+PASS worker role has no direct table SELECT :: permission denied for table jobs
+PASS worker role cannot call receipt_key_value :: permission denied for function receipt_key_value
+PASS worker role cannot call hmac_sha256_hex :: permission denied for function hmac_sha256_hex
+PASS worker role can claim a job by id
+PASS worker role can seal a card with HMAC receipt
+PASS database receipt HMAC verifies with Python-compatible message
+PASS worker role can call staging_selfcheck
+PASS enqueuer role can enqueue a job
+PASS enqueuer role cannot claim jobs :: permission denied for function claim_research_job
+PASS service_role has no direct table SELECT :: permission denied for schema bfo_research26
+PASS service_role cannot call research RPCs :: permission denied for schema bfo_research26
+PASS scheduler selfcheck reports pg_cron and pg_net available
+PASS 5-minute pg_cron job is scheduled and active :: {"active":true,"schedule":"*/5 * * * *","command_ok":true,"job_scheduled":true}
+PASS scheduler secrets are absent before configuration (fail closed)
+PASS scheduler_wake_worker fails closed before secrets are configured
+PASS scheduler selfcheck sees configured URL and HMAC without exposing values
+PASS scheduler_wake_worker queues one pg_net POST /tick :: {"wager":"NO BET","requested":true,"request_id":1,"research_only":true}
+PASS pg_net request targets the configured /tick URL over https
+PASS request header carries X-Research42-Signature
+PASS pg_cron HMAC signature matches Node HMAC-SHA256 over the exact request body :: {"nonce": "46124925-c4c6-4b52-8e2f-e88e9fe91dbf", "issued": 1797600969}
+PASS request body matches worker /tick contract and is fresh
+PASS worker /tick accepts this signature (local contract proof)
+PASS scheduler falls back to restricted scheduler_config without Vault
+PASS scheduler selfcheck works without Vault and never returns secrets
+PASS worker role can read scheduler_selfcheck
+PASS worker role cannot trigger scheduler_wake_worker :: permission denied for function scheduler_wake_worker
+{
+  "engine": "PGlite PostgreSQL 19 WASM + local HMAC shim + local pg_cron/pg_net stubs",
+  "live_supabase": false,
+  "passed": 46,
+  "total": 46,
+  "checks": [
+    {
+      "name": "local hmac shim matches Node HMAC-SHA256",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "migration 001 applies on PostgreSQL engine",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "migration 002 applies on PostgreSQL engine",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "migration 003 applies on PostgreSQL engine",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "migration 004 applies on PostgreSQL engine",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "migration 005 applies on PostgreSQL engine",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "migration 004 re-applies safely",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "migration 005 re-applies safely",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "selfcheck version 4.5",
+      "ok": true,
+      "detail": "4.5"
+    },
+    {
+      "name": "restricted roles present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "service_role schema usage revoked",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "all tables have RLS enabled",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no direct table access for any API role",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "scheduler_config table present and locked",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no anon/authenticated/service_role execute grant on any listed function",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "worker execute grant is exact least privilege",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enqueuer execute grant is exact least privilege",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "private helpers (receipt_key_value, hmac_sha256_hex) stay revoked",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "SET ROLE bfo_research_worker succeeds",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "worker role cannot call enqueue_research_job",
+      "ok": true,
+      "detail": "permission denied for function enqueue_research_job"
+    },
+    {
+      "name": "worker role has no direct table SELECT",
+      "ok": true,
+      "detail": "permission denied for table jobs"
+    },
+    {
+      "name": "worker role cannot call receipt_key_value",
+      "ok": true,
+      "detail": "permission denied for function receipt_key_value"
+    },
+    {
+      "name": "worker role cannot call hmac_sha256_hex",
+      "ok": true,
+      "detail": "permission denied for function hmac_sha256_hex"
+    },
+    {
+      "name": "worker role can claim a job by id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "worker role can seal a card with HMAC receipt",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "database receipt HMAC verifies with Python-compatible message",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "worker role can call staging_selfcheck",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enqueuer role can enqueue a job",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enqueuer role cannot claim jobs",
+      "ok": true,
+      "detail": "permission denied for function claim_research_job"
+    },
+    {
+      "name": "service_role has no direct table SELECT",
+      "ok": true,
+      "detail": "permission denied for schema bfo_research26"
+    },
+    {
+      "name": "service_role cannot call research RPCs",
+      "ok": true,
+      "detail": "permission denied for schema bfo_research26"
+    },
+    {
+      "name": "scheduler selfcheck reports pg_cron and pg_net available",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "5-minute pg_cron job is scheduled and active",
+      "ok": true,
+      "detail": "{\"active\":true,\"schedule\":\"*/5 * * * *\",\"command_ok\":true,\"job_scheduled\":true}"
+    },
+    {
+      "name": "scheduler secrets are absent before configuration (fail closed)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "scheduler_wake_worker fails closed before secrets are configured",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "scheduler selfcheck sees configured URL and HMAC without exposing values",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "scheduler_wake_worker queues one pg_net POST /tick",
+      "ok": true,
+      "detail": "{\"wager\":\"NO BET\",\"requested\":true,\"request_id\":1,\"research_only\":true}"
+    },
+    {
+      "name": "pg_net request targets the configured /tick URL over https",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "request header carries X-Research42-Signature",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "pg_cron HMAC signature matches Node HMAC-SHA256 over the exact request body",
+      "ok": true,
+      "detail": "{\"nonce\": \"46124925-c4c6-4b52-8e2f-e88e9fe91dbf\", \"issued\": 1797600969}"
+    },
+    {
+      "name": "request body matches worker /tick contract and is fresh",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "worker /tick accepts this signature (local contract proof)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "scheduler falls back to restricted scheduler_config without Vault",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "scheduler selfcheck works without Vault and never returns secrets",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "worker role can read scheduler_selfcheck",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "worker role cannot trigger scheduler_wake_worker",
+      "ok": true,
+      "detail": "permission denied for function scheduler_wake_worker"
+    }
+  ]
+}

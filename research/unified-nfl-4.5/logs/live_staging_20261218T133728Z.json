@@ -1,0 +1,127 @@
+{
+  "additional_gaps": [
+    {
+      "action": "Add a Supabase personal access token and project ref, or a staging direct DB URL to Project Secrets.",
+      "env": "SUPABASE_ACCESS_TOKEN + SUPABASE_PROJECT_REF (or SUPABASE_DB_URL)",
+      "needed_for": "apply migrations 001-005 on staging PostgreSQL"
+    },
+    {
+      "action": "Add a random >=32 char HMAC key to Project Secrets and set the same value as Vault secret bfo_research26_worker_hmac.",
+      "env": "RESEARCH42_WORKER_HMAC",
+      "needed_for": "signed /tick verification and pg_cron scheduler HMAC secret"
+    },
+    {
+      "action": "After creating the free staging web service, add its https URL to Project Secrets and set Vault secret bfo_research26_worker_tick_url to <url>/tick.",
+      "env": "RENDER_STAGING_URL",
+      "needed_for": "live Render /health and /tick check"
+    },
+    {
+      "action": "Add a Render API key with access to the free staging service to Project Secrets, or create the Blueprint in the Render dashboard.",
+      "env": "RENDER_API_KEY",
+      "needed_for": "deploying the free Render staging worker via API (optional if created in dashboard)"
+    }
+  ],
+  "analysis": "ForecastEdge Unified NFL Research 4.5 live staging evidence",
+  "bet": "NO BET",
+  "blockers": [
+    {
+      "action": "Add the restricted staging project URL to Project Secrets.",
+      "env": "SUPABASE_URL",
+      "needed_for": "live Supabase staging connection"
+    },
+    {
+      "action": "Mint a JWT with role bfo_research_worker signed by the staging project JWT secret and add it to Project Secrets.",
+      "env": "RESEARCH45_WORKER_KEY",
+      "needed_for": "restricted worker RPC authentication (role bfo_research_worker)"
+    },
+    {
+      "action": "Mint a JWT with role bfo_research_enqueuer signed by the staging project JWT secret and add it to Project Secrets.",
+      "env": "RESEARCH45_ENQUEUER_KEY",
+      "needed_for": "restricted enqueue RPC authentication (role bfo_research_enqueuer)"
+    },
+    {
+      "action": "Set the same random >=32 char key as Vault bfo_research26_receipt_key in Project Secrets.",
+      "env": "RESEARCH42_RECEIPT_KEY",
+      "needed_for": "authenticated receipt HMAC verification"
+    }
+  ],
+  "command": "run-all",
+  "env_presence": {
+    "RENDER_API_KEY": false,
+    "RENDER_SERVICE_ID": false,
+    "RENDER_STAGING_URL": false,
+    "RESEARCH42_RECEIPT_KEY": false,
+    "RESEARCH42_RECEIPT_KEY_ID": false,
+    "RESEARCH42_WORKER_HMAC": false,
+    "RESEARCH44_RECEIPT_KEY": false,
+    "RESEARCH45_ENQUEUER_KEY": false,
+    "RESEARCH45_WORKER_KEY": false,
+    "SUPABASE_ACCESS_TOKEN": false,
+    "SUPABASE_DB_URL": false,
+    "SUPABASE_PROJECT_REF": false,
+    "SUPABASE_URL": false
+  },
+  "live_staging_ran": false,
+  "ok": false,
+  "preflight": {
+    "additional_gaps": [
+      {
+        "action": "Add a Supabase personal access token and project ref, or a staging direct DB URL to Project Secrets.",
+        "env": "SUPABASE_ACCESS_TOKEN + SUPABASE_PROJECT_REF (or SUPABASE_DB_URL)",
+        "needed_for": "apply migrations 001-005 on staging PostgreSQL"
+      },
+      {
+        "action": "Add a random >=32 char HMAC key to Project Secrets and set the same value as Vault secret bfo_research26_worker_hmac.",
+        "env": "RESEARCH42_WORKER_HMAC",
+        "needed_for": "signed /tick verification and pg_cron scheduler HMAC secret"
+      },
+      {
+        "action": "After creating the free staging web service, add its https URL to Project Secrets and set Vault secret bfo_research26_worker_tick_url to <url>/tick.",
+        "env": "RENDER_STAGING_URL",
+        "needed_for": "live Render /health and /tick check"
+      },
+      {
+        "action": "Add a Render API key with access to the free staging service to Project Secrets, or create the Blueprint in the Render dashboard.",
+        "env": "RENDER_API_KEY",
+        "needed_for": "deploying the free Render staging worker via API (optional if created in dashboard)"
+      }
+    ],
+    "blockers": [
+      {
+        "action": "Add the restricted staging project URL to Project Secrets.",
+        "env": "SUPABASE_URL",
+        "needed_for": "live Supabase staging connection"
+      },
+      {
+        "action": "Mint a JWT with role bfo_research_worker signed by the staging project JWT secret and add it to Project Secrets.",
+        "env": "RESEARCH45_WORKER_KEY",
+        "needed_for": "restricted worker RPC authentication (role bfo_research_worker)"
+      },
+      {
+        "action": "Mint a JWT with role bfo_research_enqueuer signed by the staging project JWT secret and add it to Project Secrets.",
+        "env": "RESEARCH45_ENQUEUER_KEY",
+        "needed_for": "restricted enqueue RPC authentication (role bfo_research_enqueuer)"
+      },
+      {
+        "action": "Set the same random >=32 char key as Vault bfo_research26_receipt_key in Project Secrets.",
+        "env": "RESEARCH42_RECEIPT_KEY",
+        "needed_for": "authenticated receipt HMAC verification"
+      }
+    ],
+    "checks": [
+      {
+        "check": "env_presence_checked",
+        "ok": true,
+        "present": []
+      }
+    ],
+    "live_supabase_connected": false,
+    "status": "BLOCKED"
+  },
+  "production_changes": false,
+  "reason": "Required staging credentials are not in the command environment. No live Supabase write or Render call was made.",
+  "research_only": true,
+  "status": "BLOCKED",
+  "timestamp_utc": "2026-12-18T13:37:28.631670Z",
+  "wager": "NO BET"
+}

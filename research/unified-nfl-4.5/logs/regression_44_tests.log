@@ -1,0 +1,10 @@
+test_preflight_writes_blocked_evidence_without_secrets (test_unified_nfl_4_4.LiveHarnessBlockedTests.test_preflight_writes_blocked_evidence_without_secrets) ... ok
+test_migration_files_include_compatibility_repairs (test_unified_nfl_4_4.MigrationRepairTests.test_migration_files_include_compatibility_repairs) ... ok
+test_runtime_pins_still_verify (test_unified_nfl_4_4.PreservationTests.test_runtime_pins_still_verify) ... ok
+test_production_mode_still_rejects_unapproved_freeze (test_unified_nfl_4_4.StagingWorkerTests.test_production_mode_still_rejects_unapproved_freeze) ... ok
+test_staging_worker_end_to_end_with_local_archive (test_unified_nfl_4_4.StagingWorkerTests.test_staging_worker_end_to_end_with_local_archive) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.937s
+
+OK

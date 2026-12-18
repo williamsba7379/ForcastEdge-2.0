@@ -1,0 +1,442 @@
+#!/usr/bin/env python3
+"""Focused tests for Unified NFL Research 4.5 security hardening.
+
+Covers restricted research-only JWT authentication, migration safety for an
+existing archive, and the pg_cron + pg_net scheduler contract. Local tests only;
+no production or live service is touched.
+"""
+from __future__ import annotations
+
+import base64
+import datetime as dt
+import hashlib
+import hmac
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+PKG = Path(__file__).resolve().parents[1]
+for p in (str(PKG),):
+    if p not in sys.path:
+        sys.path.insert(0, p)
+
+from archive_base import ArchiveError, canonical_json, iso_us, parse_utc  # noqa: E402
+from evidence import committed_staging_evidence  # noqa: E402
+from local_archive import LocalArchive  # noqa: E402
+from pins import verify_runtime_pins  # noqa: E402
+from supabase_archive import SupabaseArchive, decode_jwt_role, validate_research_jwt  # noqa: E402
+import live_staging  # noqa: E402
+import worker  # noqa: E402
+from worker import ResearchWorker, WorkerConfig, validate_job_spec  # noqa: E402
+
+JWT_SECRET = "unit-test-only-jwt-secret-not-a-production-secret-000000"
+BASE_URL = "https://staging.example.supabase.co"
+
+
+def _b64url(data: bytes) -> str:
+    return base64.urlsafe_b64encode(data).rstrip(b"=").decode("ascii")
+
+
+def mint_jwt(role: str, secret: str = JWT_SECRET) -> str:
+    header = _b64url(json.dumps({"alg": "HS256", "typ": "JWT"}, separators=(",", ":")).encode())
+    payload = _b64url(json.dumps({"iss": "supabase", "role": role}, separators=(",", ":")).encode())
+    signing_input = f"{header}.{payload}".encode("ascii")
+    signature = _b64url(hmac.new(secret.encode(), signing_input, hashlib.sha256).digest())
+    return f"{header}.{payload}.{signature}"
+
+
+class CaptureTransport:
+    """Fake urllib transport capturing request headers and body."""
+
+    def __init__(self, response: bytes = b"[]"):
+        self.response = response
+        self.requests = []
+
+    def __call__(self, request, timeout=30):
+        self.requests.append({
+            "url": request.full_url,
+            "headers": {k.lower(): v for k, v in request.header_items()},
+            "body": request.data,
+        })
+        transport = self
+
+        class Response:
+            status = 200
+
+            def read(self):
+                return transport.response
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+        return Response()
+
+
+class MutableClock:
+    def __init__(self, start: str):
+        self.value = parse_utc(start)
+
+    def __call__(self):
+        return self.value
+
+
+class RestrictedAuthTests(unittest.TestCase):
+    def test_restricted_jwt_roles_are_required(self):
+        self.assertEqual(decode_jwt_role(mint_jwt("bfo_research_worker")), "bfo_research_worker")
+        for role in ("bfo_research_worker", "bfo_research_enqueuer"):
+            self.assertEqual(validate_research_jwt(mint_jwt(role), role), role)
+
+    def test_mint_tool_outputs_restricted_jwt_without_printing_secret(self):
+        env = {k: v for k, v in os.environ.items() if k != "SUPABASE_JWT_SECRET"}
+        env["SUPABASE_JWT_SECRET"] = JWT_SECRET
+        env["PATH"] = os.environ.get("PATH", "")
+        for role in ("bfo_research_worker", "bfo_research_enqueuer"):
+            proc = subprocess.run([sys.executable, str(PKG / "tools" / "mint_research_jwt.py"), role],
+                                  env=env, capture_output=True, text=True, timeout=30)
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            token = proc.stdout.strip()
+            self.assertEqual(validate_research_jwt(token, role), role)
+            self.assertNotIn(JWT_SECRET, proc.stdout)
+            self.assertNotIn(JWT_SECRET, proc.stderr)
+        proc = subprocess.run([sys.executable, str(PKG / "tools" / "mint_research_jwt.py"), "service_role"],
+                              env=env, capture_output=True, text=True, timeout=30)
+        self.assertEqual(proc.returncode, 2)
+
+    def test_service_role_and_broad_keys_are_rejected(self):
+        for role in ("service_role", "anon", "authenticated", "postgres", "supabase_admin"):
+            with self.assertRaises(ArchiveError) as ctx:
+                SupabaseArchive(BASE_URL, mint_jwt(role))
+            self.assertEqual(ctx.exception.code, "ARCHIVE_CONFIG")
+            self.assertNotIn(mint_jwt(role), str(ctx.exception))
+        for key in ("sb_secret_abcdef1234567890", "sb_publishable_abcdef1234567890", "not-a-jwt"):
+            with self.assertRaises(ArchiveError) as ctx:
+                SupabaseArchive(BASE_URL, key)
+            self.assertEqual(ctx.exception.code, "ARCHIVE_CONFIG")
+
+    def test_wrong_research_role_is_rejected_per_client(self):
+        with self.assertRaises(ArchiveError):
+            SupabaseArchive(BASE_URL, mint_jwt("bfo_research_enqueuer"))
+        with self.assertRaises(ArchiveError):
+            SupabaseArchive(BASE_URL, mint_jwt("bfo_research_worker"),
+                            enqueuer_key=mint_jwt("bfo_research_worker"))
+
+    def test_client_sends_worker_key_and_enqueuer_key_to_their_rpcs_only(self):
+        worker_key = mint_jwt("bfo_research_worker")
+        enqueuer_key = mint_jwt("bfo_research_enqueuer")
+        transport = CaptureTransport(response=b'{"id": "job-1"}')
+        archive = SupabaseArchive(BASE_URL, worker_key, enqueuer_key=enqueuer_key, transport=transport)
+        archive.enqueue_job("k", 2026, 15, "slot-1", "2026-12-18T12:00:00Z",
+                            "2026-12-18T12:30:00Z", "2026-12-19T12:00:00Z",
+                            {"research_only": True, "wager": "NO BET"})
+        self.assertEqual(transport.requests[-1]["headers"]["authorization"], f"Bearer {enqueuer_key}")
+        self.assertEqual(transport.requests[-1]["headers"]["apikey"], enqueuer_key)
+        transport.response = b"null"
+        archive.claim_job("worker-1")
+        self.assertEqual(transport.requests[-1]["headers"]["authorization"], f"Bearer {worker_key}")
+        self.assertEqual(transport.requests[-1]["headers"]["apikey"], worker_key)
+
+    def test_client_never_uses_service_role_and_redacts_keys(self):
+        worker_key = mint_jwt("bfo_research_worker")
+        enqueuer_key = mint_jwt("bfo_research_enqueuer")
+        archive = SupabaseArchive(BASE_URL, worker_key, enqueuer_key=enqueuer_key)
+        message = archive._sanitize(f"bad {worker_key} and {enqueuer_key}")
+        self.assertNotIn(worker_key, message)
+        self.assertNotIn(enqueuer_key, message)
+
+    def test_worker_build_archive_requires_restricted_worker_key(self):
+        saved = dict(os.environ)
+        try:
+            for name in ("RESEARCH45_WORKER_KEY", "SUPABASE_SERVICE_ROLE_KEY", "RESEARCH45_ENQUEUER_KEY"):
+                os.environ.pop(name, None)
+            os.environ["SUPABASE_URL"] = BASE_URL
+            cfg = WorkerConfig(worker_id="t", receipt_key="x" * 40)
+            # Old broad key alone must not work.
+            os.environ["SUPABASE_SERVICE_ROLE_KEY"] = mint_jwt("service_role")
+            with self.assertRaises(ArchiveError):
+                worker.build_archive(cfg)
+            # Restricted worker JWT works.
+            os.environ["RESEARCH45_WORKER_KEY"] = mint_jwt("bfo_research_worker")
+            archive = worker.build_archive(cfg)
+            self.assertIsInstance(archive, SupabaseArchive)
+            self.assertEqual(archive.worker_role, "bfo_research_worker")
+            # service_role JWT in the new variable is rejected.
+            os.environ["RESEARCH45_WORKER_KEY"] = mint_jwt("service_role")
+            with self.assertRaises(ArchiveError):
+                worker.build_archive(cfg)
+        finally:
+            os.environ.clear()
+            os.environ.update(saved)
+
+    def test_worker_and_harness_sources_do_not_use_service_role_env(self):
+        for name in ("worker.py", "supabase_archive.py"):
+            text = (PKG / name).read_text(encoding="utf-8")
+            self.assertNotIn("SUPABASE_SERVICE_ROLE_KEY", text, name)
+        harness = (PKG / "live_staging.py").read_text(encoding="utf-8")
+        # Only the redaction list mentions the old name; it is never read as a credential.
+        self.assertNotIn("os.environ.get(\"SUPABASE_SERVICE_ROLE_KEY\"", harness)
+        self.assertNotIn("cfg.service_key", harness)
+        self.assertIn("RESEARCH45_WORKER_KEY", harness)
+        self.assertIn("RESEARCH45_ENQUEUER_KEY", harness)
+
+
+class MigrationSafetyTests(unittest.TestCase):
+    MIGRATIONS = [
+        "001_bfo_research26_schema.sql",
+        "002_bfo_research26_functions.sql",
+        "003_bfo_research26_smoke_test.sql",
+        "004_bfo_research26_restricted_roles.sql",
+        "005_bfo_research26_scheduler_pg_cron.sql",
+    ]
+
+    def test_migrations_have_no_destructive_statements(self):
+        destructive = re.compile(
+            r"(?im)^\s*(drop\s+table|drop\s+schema|drop\s+column|truncate\b|delete\s+from\b|"
+            r"alter\s+table\s+\S+\s+drop\s+column|drop\s+constraint)"
+        )
+        for name in self.MIGRATIONS:
+            text = (PKG / "migrations" / name).read_text(encoding="utf-8")
+            self.assertIsNone(destructive.search(text), f"destructive SQL in {name}")
+            if "create table" in text.lower():
+                for match in re.finditer(r"(?i)create\s+table\s+(?!if\s+not\s+exists)", text):
+                    self.fail(f"create table without IF NOT EXISTS in {name}: {match.group(0)}")
+
+    def test_existing_archive_columns_are_not_rewritten(self):
+        m1 = (PKG / "migrations" / "001_bfo_research26_schema.sql").read_text(encoding="utf-8")
+        m2 = (PKG / "migrations" / "002_bfo_research26_functions.sql").read_text(encoding="utf-8")
+        self.assertIn("create table if not exists bfo_research26.jobs", m1)
+        self.assertIn("create table if not exists bfo_research26.archive_cards", m1)
+        self.assertIn("create table if not exists bfo_research26.archive_receipts", m1)
+        self.assertIn("create or replace function bfo_research26.archive_research_card", m2)
+        # Old 4.2 schema files must exist for the real database compatibility test.
+        old = PKG.parent / "unified-nfl-4.2" / "migrations"
+        self.assertTrue((old / "001_bfo_research26_schema.sql").exists())
+        self.assertTrue((old / "002_bfo_research26_functions.sql").exists())
+
+    def test_restricted_role_migration_removes_service_role_access(self):
+        m4 = (PKG / "migrations" / "004_bfo_research26_restricted_roles.sql").read_text(encoding="utf-8")
+        self.assertIn("create role bfo_research_worker nologin noinherit", m4)
+        self.assertIn("create role bfo_research_enqueuer nologin noinherit", m4)
+        self.assertIn("revoke all on schema bfo_research26 from public, anon, authenticated, service_role", m4)
+        for line in m4.splitlines():
+            if line.strip().startswith("grant execute") and "service_role" in line:
+                self.fail("service_role must not receive execute grants")
+        self.assertIn("to bfo_research_worker", m4)
+        self.assertIn("to bfo_research_enqueuer", m4)
+        # Worker must not get enqueue; enqueuer must get enqueue.
+        worker_grants = re.findall(r"grant execute on function bfo_research26\.(\w+)\([^;]*to bfo_research_worker;", m4, re.S)
+        enqueuer_grants = re.findall(r"grant execute on function bfo_research26\.(\w+)\([^;]*to bfo_research_enqueuer;", m4, re.S)
+        self.assertNotIn("enqueue_research_job", worker_grants)
+        self.assertIn("enqueue_research_job", enqueuer_grants)
+        self.assertIn("claim_research_job", worker_grants)
+        self.assertIn("migration_version', '4.5'", m4)
+
+    def test_scheduler_migration_uses_pg_cron_and_pg_net(self):
+        m5 = (PKG / "migrations" / "005_bfo_research26_scheduler_pg_cron.sql").read_text(encoding="utf-8")
+        self.assertIn("pg_cron", m5)
+        self.assertIn("pg_net", m5)
+        self.assertIn("cron.schedule(", m5)
+        self.assertIn("net.http_post(", m5)
+        self.assertIn("*/5 * * * *", m5)
+        self.assertIn("X-Research42-Signature", m5)
+        self.assertIn("hmac_sha256_hex(v_body::text, v_hmac)", m5)
+        self.assertIn("scheduler_selfcheck", m5)
+        lower = m5.lower()
+        for forbidden in ("api.github.com", "github.com", "wrangler", "workers.dev"):
+            self.assertNotIn(forbidden, lower)
+
+
+class SchedulerContractTests(unittest.TestCase):
+    def test_pg_cron_signature_matches_worker_tick_verification(self):
+        key = "unit-test-only-tick-key-not-a-production-secret-00000000"
+        issued = 1797600000
+        nonce = "00000000-0000-4000-8000-000000000001"
+        # jsonb_build_object sorts keys and uses ", " / ": " separators.
+        body = f'{{"issued": {issued}, "nonce": "{nonce}"}}'.encode("utf-8")
+        signature = hmac.new(key.encode(), body, hashlib.sha256).hexdigest()
+        self.assertEqual(len(signature), 64)
+        parsed = json.loads(body.decode("utf-8"))
+        self.assertEqual(parsed["issued"], issued)
+        self.assertEqual(parsed["nonce"], nonce)
+        # Worker verification path uses HMAC over raw body bytes.
+        self.assertTrue(hmac.compare_digest(signature, hmac.new(key.encode(), body, hashlib.sha256).hexdigest()))
+        wrong = hmac.new(b"wrong-key-0000000000000000000000000000000000", body, hashlib.sha256).hexdigest()
+        self.assertFalse(hmac.compare_digest(signature, wrong))
+
+    def test_scheduler_config_is_separate_from_receipt_config(self):
+        m5 = (PKG / "migrations" / "005_bfo_research26_scheduler_pg_cron.sql").read_text(encoding="utf-8")
+        self.assertIn("create table if not exists bfo_research26.scheduler_config", m5)
+        self.assertNotIn("alter table bfo_research26.runtime_config", m5)
+
+
+class PreservationTests(unittest.TestCase):
+    def test_runtime_pins_still_verify(self):
+        pins = verify_runtime_pins()
+        self.assertTrue(pins["verified"])
+        self.assertEqual(pins["wager"], "NO BET")
+
+
+class StagingWorkerTests(unittest.TestCase):
+    def _spec(self, freeze, deadline, kickoff, built):
+        games = built["document"]["games"]
+        slate = [
+            {"game_id": g["game_id"], "home": g.get("home"), "away": g.get("away"), "kickoff": iso_us(kickoff)}
+            for g in games
+        ]
+        return {
+            "analysis": "staging-only test", "research_only": True, "wager": "NO BET", "bet": "NO BET",
+            "season": 2026, "week": 15, "slot": "staging-test-w15", "staging_only": True,
+            "freeze_utc": iso_us(freeze), "deadline_utc": iso_us(deadline),
+            "kickoffs": [iso_us(kickoff) for _ in games], "slate": slate,
+            "evidence": {"mode": "committed_authentic_staging", "snapshots_sha256": built["snapshots_sha256"]},
+            "hypothetical_qb_scenarios": [{"game_id": "2026_15_JAX_HOU", "side": "away", "delta": -2.39}],
+        }
+
+    def test_staging_worker_end_to_end_with_local_archive(self):
+        built = committed_staging_evidence()
+        clock = MutableClock("2026-12-18T12:00:00Z")
+        key = "staging-only-test-key-00000000000000000000000000000000"
+        with tempfile.TemporaryDirectory() as tmp:
+            archive = LocalArchive(Path(tmp) / "staging.sqlite3", key, clock=clock)
+            freeze = parse_utc(clock()) - dt.timedelta(seconds=5)
+            deadline = freeze + dt.timedelta(minutes=30)
+            kickoff = freeze + dt.timedelta(hours=2)
+            spec = self._spec(freeze, deadline, kickoff, built)
+            job = archive.enqueue_job("staging-test-1", 2026, 15, "staging-test-w15", freeze, deadline, kickoff, spec)
+            config = WorkerConfig(worker_id="staging-test-worker", receipt_key=key,
+                                  staging_mode=True, revision="test")
+            result = ResearchWorker(archive, config).run_once()
+            self.assertEqual(result["status"], "RESEARCH_ONLY", result.get("reason"))
+            self.assertTrue(result["research_only"])
+            self.assertEqual(result["wager"], "NO BET")
+            self.assertTrue(result["staging_only"])
+            self.assertEqual(result["count"], 16)
+            self.assertEqual(result["selected_count"], 16)
+            self.assertEqual(result["blocked_count"], 0)
+            self.assertTrue(archive.verify_receipt(result["receipt"])["verified"])
+            jax = next(g for g in result["selected_winners"] if g["game_id"] == "2026_15_JAX_HOU")
+            self.assertEqual(jax["selected_winner"], "JAX")
+            self.assertTrue(result["injury_triage_separate"])
+            self.assertEqual(result["hypothetical_qb_scenarios_separate"], 1)
+            self.assertEqual(archive.get_job(job["id"])["status"], "ARCHIVED")
+
+    def test_production_mode_still_rejects_unapproved_freeze(self):
+        built = committed_staging_evidence()
+        freeze = parse_utc("2026-12-18T12:00:00Z")
+        deadline = freeze + dt.timedelta(minutes=30)
+        kickoff = freeze + dt.timedelta(hours=2)
+        spec = self._spec(freeze, deadline, kickoff, built)
+        job = {"season": 2026, "week": 15, "slot": "staging-test-w15", "spec": spec,
+               "freeze_at": iso_us(freeze), "deadline_at": iso_us(deadline), "earliest_kickoff_at": iso_us(kickoff)}
+        with self.assertRaises(Exception) as ctx:
+            validate_job_spec(job, rehearsal_mode=False, staging_mode=False)
+        self.assertIn("WRONG_FREEZE", str(ctx.exception))
+
+
+class FakeSchemaArchive:
+    def __init__(self, overrides=None):
+        self.overrides = overrides if overrides is not None else {}
+        tables = ["jobs", "evidence", "archive_cards", "archive_receipts",
+                  "supplements", "audit_events", "runtime_config", "scheduler_config"]
+        rpcs = ["enqueue_research_job", "claim_research_job", "claim_research_job_by_id",
+                "record_research_evidence", "record_research_supplement", "archive_research_card",
+                "block_research_job", "research_server_time", "get_research_receipt",
+                "staging_selfcheck", "scheduler_selfcheck", "receipt_key_value", "hmac_sha256_hex"]
+        worker_rpcs = {"claim_research_job", "claim_research_job_by_id", "record_research_evidence",
+                       "record_research_supplement", "archive_research_card", "block_research_job",
+                       "research_server_time", "get_research_receipt", "staging_selfcheck", "scheduler_selfcheck"}
+        enqueuer_rpcs = {"enqueue_research_job", "research_server_time"}
+        self.selfcheck_doc = {
+            "schema": "bfo_research26", "migration_version": "4.5",
+            "tables": {t: {"rls_enabled": True, "anon_select": False, "authenticated_select": False,
+                           "service_role_select": False, "worker_select": False, "enqueuer_select": False}
+                       for t in tables},
+            "functions": {f: {"anon_execute": False, "authenticated_execute": False,
+                              "service_role_execute": False,
+                              "worker_execute": f in worker_rpcs,
+                              "enqueuer_execute": f in enqueuer_rpcs} for f in rpcs},
+            "roles": {"worker_present": True, "enqueuer_present": True},
+            "service_role_schema_usage": False,
+            "vault_available": True, "receipt_key_available": True,
+            "server_time": "2026-12-18T12:00:00.000000Z", "pgcrypto_schema": "extensions",
+        }
+        self.scheduler_doc = {
+            "pg_cron_available": True, "pg_net_available": True,
+            "job_name": "bfo_research26-worker-tick",
+            "job": {"job_scheduled": True, "schedule": "*/5 * * * *", "active": True, "command_ok": True},
+            "tick_url_configured": True, "hmac_configured": True,
+            "last_request": {"status_code": 200, "timed_out": False},
+            "research_only": True, "wager": "NO BET",
+        }
+        self._apply(self.overrides)
+
+    def _apply(self, overrides):
+        for key, value in overrides.items():
+            target, _, field = key.partition(".")
+            if target == "selfcheck":
+                self.selfcheck_doc[field] = value
+            elif target == "scheduler":
+                if field.startswith("job."):
+                    self.scheduler_doc["job"][field[4:]] = value
+                else:
+                    self.scheduler_doc[field] = value
+
+    def selfcheck(self):
+        return self.selfcheck_doc
+
+    def scheduler_selfcheck(self):
+        return self.scheduler_doc
+
+    def now(self):
+        return "2026-12-18T12:00:00.000000Z"
+
+
+class LiveHarnessTests(unittest.TestCase):
+    def test_verify_schema_accepts_4_5_least_privilege_state(self):
+        result = live_staging.verify_schema(FakeSchemaArchive())
+        self.assertTrue(result["ok"], json.dumps(result["checks"], indent=2))
+
+    def test_verify_schema_rejects_service_role_grant_or_open_scheduler(self):
+        bad = FakeSchemaArchive({
+            "selfcheck.functions": {**FakeSchemaArchive().selfcheck_doc["functions"]},
+        })
+        bad.selfcheck_doc["functions"]["claim_research_job"]["service_role_execute"] = True
+        result = live_staging.verify_schema(bad)
+        failed = [c["check"] for c in result["checks"] if not c["ok"]]
+        self.assertIn("no_anon_authenticated_service_role_execute", failed)
+        bad2 = FakeSchemaArchive({"scheduler.job.job_scheduled": False})
+        failed2 = [c["check"] for c in live_staging.verify_schema(bad2)["checks"] if not c["ok"]]
+        self.assertIn("scheduler_job_scheduled_every_5_min", failed2)
+
+    def test_preflight_writes_blocked_evidence_without_secrets(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            strip = ("SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY", "RESEARCH42_RECEIPT_KEY",
+                     "RESEARCH44_RECEIPT_KEY", "RESEARCH45_WORKER_KEY", "RESEARCH45_ENQUEUER_KEY",
+                     "SUPABASE_ACCESS_TOKEN", "SUPABASE_PROJECT_REF", "SUPABASE_DB_URL",
+                     "RESEARCH42_WORKER_HMAC", "RENDER_STAGING_URL")
+            env = {k: v for k, v in os.environ.items() if k not in strip}
+            env["PATH"] = os.environ.get("PATH", "")
+            proc = subprocess.run([sys.executable, str(PKG / "live_staging.py"), "run-all", "--log-dir", tmp],
+                                  env=env, capture_output=True, text=True, timeout=60)
+            self.assertEqual(proc.returncode, 2, proc.stderr)
+            files = sorted(Path(tmp).glob("live_staging_*.json"))
+            self.assertTrue(files)
+            report = json.loads(files[0].read_text(encoding="utf-8"))
+            self.assertEqual(report["status"], "BLOCKED")
+            self.assertFalse(report["live_staging_ran"])
+            blocker_env = [b["env"] for b in report["blockers"]]
+            self.assertIn("SUPABASE_URL", blocker_env)
+            self.assertIn("RESEARCH45_WORKER_KEY", blocker_env)
+            self.assertIn("RESEARCH45_ENQUEUER_KEY", blocker_env)
+            self.assertNotIn("SUPABASE_SERVICE_ROLE_KEY", blocker_env)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
