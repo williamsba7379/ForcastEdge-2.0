@@ -1,14 +1,16 @@
 test_4_5_4_6_4_7_files_and_migrations_unchanged (tests.test_unified_nfl_4_8.PreservationAndPolicyTests.test_4_5_4_6_4_7_files_and_migrations_unchanged) ... ok
+test_free_schedule_workflow_separates_credentials_and_claims (tests.test_unified_nfl_4_8.PreservationAndPolicyTests.test_free_schedule_workflow_separates_credentials_and_claims) ... ok
 test_http_rpc_matrix_48_split_intake_and_publication_roles (tests.test_unified_nfl_4_8.PreservationAndPolicyTests.test_http_rpc_matrix_48_split_intake_and_publication_roles) ... ok
 test_missing_direct_config_names_include_worker_jwt_receipt_and_hmac (tests.test_unified_nfl_4_8.PreservationAndPolicyTests.test_missing_direct_config_names_include_worker_jwt_receipt_and_hmac) ... ok
 test_original_008_baseline_and_structural_candidate_exist (tests.test_unified_nfl_4_8.PreservationAndPolicyTests.test_original_008_baseline_and_structural_candidate_exist) ... ok
 test_pgnet_remedy_and_key_custody_docs_exist (tests.test_unified_nfl_4_8.PreservationAndPolicyTests.test_pgnet_remedy_and_key_custody_docs_exist) ... ok
 test_rehearsal_env_build_publication_archive_and_signer_env_forbidden (tests.test_unified_nfl_4_8.PreservationAndPolicyTests.test_rehearsal_env_build_publication_archive_and_signer_env_forbidden) ... ok
 test_render_config_and_diagnosis_reflect_config_archive_error (tests.test_unified_nfl_4_8.PreservationAndPolicyTests.test_render_config_and_diagnosis_reflect_config_archive_error) ... ok
+test_signer_cli_help_and_sanitized_config_failures (tests.test_unified_nfl_4_8.PreservationAndPolicyTests.test_signer_cli_help_and_sanitized_config_failures) ... ok
 test_structural_candidate_removes_section_8_scheduler_and_net_changes (tests.test_unified_nfl_4_8.PreservationAndPolicyTests.test_structural_candidate_removes_section_8_scheduler_and_net_changes) ... ok
 test_supabase_archive48_split_roles_no_enqueuer_and_strict_headers (tests.test_unified_nfl_4_8.PreservationAndPolicyTests.test_supabase_archive48_split_roles_no_enqueuer_and_strict_headers) ... ok
 
 ----------------------------------------------------------------------
-Ran 9 tests in 0.009s
+Ran 11 tests in 0.385s
 
 OK

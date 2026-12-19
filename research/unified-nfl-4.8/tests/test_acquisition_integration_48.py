@@ -9,10 +9,12 @@ no signing key publishes from persisted evidence after freeze.
 from __future__ import annotations
 
 import copy
+import gzip
 import json
 import sys
 import tempfile
 import unittest
+import urllib.parse
 from pathlib import Path
 from unittest import mock
 
@@ -40,7 +42,7 @@ from worker import WorkerConfig  # noqa: E402
 VERIFIED_HTML = (
     "<html><head><title>Week 16 practice update</title>"
     "<meta property=\"article:published_time\" content=\"2026-12-23T13:00:00Z\">"
-    "</head><body>Verified official team page before freeze.</body></html>"
+    "</head><body>Jacksonville Jaguars head coach said Verified Player is questionable for Sunday.</body></html>"
 )
 LATE_HTML = (
     "<html><head><title>Late update</title>"
@@ -134,6 +136,8 @@ class AcquisitionToPublicationTests(unittest.TestCase):
         bundle = json.loads(stored["bundle_text"])
         self.assertEqual(len(bundle["official"]["records"]), 1)
         self.assertEqual(bundle["official"]["records"][0]["key"], "w16-jaguars-verified")
+        self.assertTrue(bundle["official"]["records"][0]["content_verified"])
+        self.assertTrue(bundle["official"]["records"][0]["content_verification"]["verified"])
         self.assertEqual(bundle["research48"]["version"], "bfo_research48.bundle.v2")
         self.assertEqual(bundle["research48"]["input_count"], 19)
         self.assertEqual(len(bundle["research48"]["inputs"]), 19)
@@ -220,6 +224,113 @@ class AcquisitionToPublicationTests(unittest.TestCase):
         self.assertEqual(fresh_worker.run_once()["status"], "IDLE")
         self.assertEqual(fresh_backend.counts()["archive_cards"], 1)
         self.assertEqual(fresh_backend.counts()["archive_receipts"], 1)
+
+    def test_default_acquisition_and_snapshot_builder_path_without_injected_builder(self):
+        # No snapshot_builder or expected_slate_fn: exercise the real default
+        # nflverse download, default slate derivation, default live snapshot
+        # builder and default Open-Meteo weather parsing. Only the network
+        # boundary (HTTPS transport and weather fetch_url) is scripted.
+        target_id = "2026_16_JAX_HOU"
+        kickoff = iso_us(parse_utc("2026-12-27T18:00:00Z"))
+        game_header = (
+            "game_id,season,week,game_type,gameday,gametime,home_team,away_team,"
+            "home_score,away_score,roof,home_rest,away_rest,spread_line,total_line,"
+            "home_qb_name,away_qb_name\n"
+        )
+        game_row = f"{target_id},2026,16,REG,2026-12-27,13:00,HOU,JAX,,,,7,7,,,\n"
+        gz_games = gzip.compress((game_header + game_row).encode("utf-8"))
+        gz_empty = gzip.compress(b"")
+        official_html = (
+            "<html><head><title>Default path update</title>"
+            "<meta property=\"article:published_time\" content=\"2026-12-23T13:00:00Z\">"
+            "</head><body>Jacksonville Jaguars said Verified Player is questionable."
+            "</body></html>"
+        )
+        seen = []
+
+        def transport(url: str, timeout: int = 30):
+            seen.append(url)
+            if url.startswith("https://www.jaguars.com/news/"):
+                return 200, {"Last-Modified": "Wed, 23 Dec 2026 13:00:00 GMT"}, official_html.encode("utf-8")
+            if url.startswith("https://github.com/nflverse/nflverse-data/releases/download/"):
+                filename = url.split("?", 1)[0].rsplit("/", 1)[-1]
+                body = gz_games if filename == "games.csv.gz" else gz_empty
+                return 200, {"Last-Modified": "Sun, 20 Dec 2026 10:00:00 GMT"}, body
+            raise AssertionError(f"unexpected URL: {url}")
+
+        def fake_weather_fetch(url: str, timeout: int = 180):
+            query = urllib.parse.parse_qs(urllib.parse.urlparse(url).query)
+            lats = query["latitude"][0].split(",")
+            start_date = query["start_date"][0]
+            hourly = {"time": [f"{start_date}T18:00"]}
+            for day in range(1, 8):
+                hourly[f"temperature_2m_previous_day{day}"] = [40.0]
+                hourly[f"wind_speed_10m_previous_day{day}"] = [5.0]
+                hourly[f"precipitation_previous_day{day}"] = [0.0]
+            payload = [{"hourly": hourly} for _ in lats]
+            return json.dumps(payload if len(payload) > 1 else payload[0]).encode("utf-8")
+
+        official_sources = [{
+            "key": "default-jaguars",
+            "url": "https://www.jaguars.com/news/default-path-update",
+            "game": target_id, "team": "JAX", "player": "Verified Player",
+            "status": "questionable",
+        }]
+        spec = {
+            "research_only": True, "wager": "NO BET", "bet": "NO BET",
+            "season": 2026, "week": 16, "slot": "research48-default-path",
+            "freeze_utc": iso_us(parse_utc(WEEK16_FREEZE)),
+            "deadline_utc": iso_us(parse_utc("2026-12-23T16:30:00Z")),
+            "kickoffs": [kickoff],
+            "slate": [{"game_id": target_id, "home": "HOU", "away": "JAX", "kickoff": kickoff}],
+            "evidence": {"mode": "live_free_sources", "official_sources": official_sources},
+            "hypothetical_qb_scenarios": [],
+        }
+        backend = LocalArchive48(
+            self.db_path, RECEIPT_KEY, clock=self.clock,
+            attestation_key=ATTESTATION_KEY, role="bfo_research_intake",
+        )
+        archive = GuardedArchive48(
+            backend, now_fn=self.clock, prospective=True,
+            attestation_key=ATTESTATION_KEY,
+        )
+        job = backend.enqueue_job(
+            "research48-default-path", 2026, 16, "research48-default-path",
+            parse_utc(WEEK16_FREEZE), parse_utc("2026-12-23T16:30:00Z"),
+            parse_utc(kickoff), spec,
+        )
+        signer = signer48.IndependentSigner48(
+            SigningKeyCustody(ATTESTATION_KEY),
+            signer48.StrictHttpsFetcher(transport=transport, clock=self.clock),
+            clock=self.clock, work_root=self.work_dir,
+            cache_root=self.cache_dir, env={},
+        )
+        self.assertIsNone(signer.snapshot_builder)
+        self.assertIsNone(signer.expected_slate_fn)
+        with mock.patch.object(signer48.evidence45.r21, "fetch_url", side_effect=fake_weather_fetch), \
+             mock.patch.object(signer48.fetch2, "fetch",
+                               side_effect=AssertionError("default signer must use strict fetcher")):
+            result = signer.process_job(archive, job)
+        self.assertEqual(result["status"], "EVIDENCE_COMMITTED", result.get("reason"))
+        self.assertEqual(result["committed"], 19)
+        self.assertEqual(len(seen), 18)  # 17 nflverse files plus one official page
+        self.assertTrue(any(".csv.gz" in url for url in seen))
+        self.assertTrue(any("previous-runs-api.open-meteo.com" not in url for url in seen))
+        inputs = backend.get_prefreeze_inputs(job["id"])
+        keys = {row["input_key"] for row in inputs}
+        self.assertEqual(len(inputs), 19)
+        self.assertIn("weather:week_targets", keys)
+        self.assertIn("official:default-jaguars", keys)
+        self.assertEqual(sum(1 for key in keys if key.startswith("nflverse:")), 17)
+        bundle = json.loads(backend.get_prefreeze_bundle(job["id"])["bundle_text"])
+        self.assertEqual(len(bundle["document"]["games"]), 1)
+        self.assertEqual(bundle["document"]["games"][0]["game_id"], target_id)
+        self.assertEqual(bundle["research48"]["slate_game_ids"], [target_id])
+        self.assertEqual(bundle["official"]["records"][0]["content_verified"], True)
+        self.assertIn("weather_path", bundle["meta"])
+        self.assertTrue(Path(bundle["meta"]["weather_path"]).is_file())
+        self.assertTrue(Path(bundle["meta"]["snapshots_path"]).is_file())
+        self.assertEqual(bundle["meta"]["weather_games"], 1)
 
 
 if __name__ == "__main__":

@@ -20,17 +20,33 @@ Branch: `research/unified-nfl-4.8-readiness` (base commit
 - `signer48.py`: separate independent acquisition/signer service owning the
   key. `StrictHttpsFetcher` fetches only allowlisted HTTPS URLs, revalidates
   every redirect hop, rejects loops/limits/credentials/non-HTTPS, and validates
-  `Last-Modified` publication timestamps and retrieval time. `IndependentSigner48`
-  independently fetches all 17 nflverse files, derives the expected full slate,
-  validates it against the job schedule, runs the snapshot builder, checks the
-  snapshot file matches the exact document consumed, signs v2 inputs and the
-  document attestation, and persists through the intake role. It has no API
-  that accepts a caller-supplied document or digest.
+  `Last-Modified` publication timestamps and retrieval time. Official team
+  pages are also checked independently against visible HTML: the claimed
+  player, team alias and injury status must be supported (including negation
+  rejection). Mismatched records become `REJECTED_UNVERIFIED` with
+  `content_verified: false` and are excluded from events and stored inputs.
+  `IndependentSigner48` independently fetches all 17 nflverse files, derives the
+  expected full slate, validates it against the job schedule, runs the snapshot
+  builder, checks the snapshot file matches the exact document consumed, signs
+  v2 inputs and the document attestation, and persists through the intake
+  role. It has no API that accepts a caller-supplied document or digest.
+- Executable signer and free schedule: `signer48.py --once` (or poll loop)
+  builds the intake archive from environment configuration, claims with the
+  intake role only, stops before writing at/after the freeze or deadline
+  boundary, recovers a persisted bundle after lease expiry/restart, and prints
+  sanitized `CONFIG: <CODE>` errors. `.github/workflows/research48-free-schedule.yml`
+  provides a free GitHub-hosted schedule with separate signer (intake JWT +
+  signer key) and publication (publisher JWT) jobs; scheduled workflows run
+  only from the default branch and remain disabled for live staging pending
+  approval. No paid service, deploy or live credential is used here.
 - `prefreeze48.py`: commits immutable inputs/evidence before freeze, filters
-  official records to verified pre-freeze items, seals canonical bundle v2 with
-  document/slate/engine/manifest bindings, rejects changed/non-canonical
-  documents, missing inputs, tampered digests, late timestamps and incomplete
-  coverage, and loads persisted bundles read-only for publication.
+  official records to verified pre-freeze content-verified items, seals
+  canonical bundle v2 with document/slate/engine/manifest bindings, rejects
+  changed/non-canonical documents, missing inputs, tampered digests, late
+  timestamps and incomplete coverage, and loads persisted bundles read-only for
+  publication. The card gate requires the published card's game ID set to
+  exactly equal the signed slate game IDs (same-count substitutions, missing,
+  duplicate or extra games raise `CARD_SLATE_MISMATCH`).
 - `archive48.py`: local/Supabase/publication guards. `LocalArchive48` enforces
   role RPCs; `SupabaseArchive48` accepts only intake or publisher roles (a
   legacy worker JWT is publication-only) and rejects enqueuer keys;
@@ -48,10 +64,11 @@ Branch: `research/unified-nfl-4.8-readiness` (base commit
 - `readiness/008_structural_candidate.sql`: review-only structural migration
   candidate over 001-007. It removes all section 8 scheduler/global `pg_net`
   ACL changes and adds split roles, canonical v2 guards, full-slate and
-  document-binding verification, and restricted RPC grants. It does not
-  replace any existing scheduler. The original
-  `migrations/008_research48_bindings_pgnet.sql` remains as the unsafe baseline
-  and was not applied or approved.
+  document-binding verification, exact card game ID versus signed bundle slate
+  equality (`G48_CARD_SLATE_MISMATCH`), official content-verified markers, and
+  restricted RPC grants. It does not replace any existing scheduler. The
+  original `migrations/008_research48_bindings_pgnet.sql` remains as the unsafe
+  baseline and was not applied or approved.
 - `render.yaml`, `RENDER_DIAGNOSIS.md`: publication-only staging blueprint
   (no signer key, no live acquisition). Render failure is already diagnosed as
   `CONFIG: ARCHIVE_CONFIG`; the direct configuration names omit
@@ -64,19 +81,25 @@ Branch: `research/unified-nfl-4.8-readiness` (base commit
 All logs are under `logs/`:
 
 - `local_tests_48.log` - full 4.8 Python suite plus readiness metadata tests,
-  49 tests OK.
+  56 tests OK.
 - `week16_lifecycle_48.log` - lifecycle, restart, lease recovery, duplicate,
-  deadline, forged-source and role tests, 5 tests OK.
+  deadline, forged-source, role and executable signer entrypoint tests,
+  7 tests OK.
 - `acquisition_integration_48.log` - independent signer intake to fresh
-  publication-only worker, 1 test OK (19 inputs, pretty snapshot file equals
-  canonical document hash, late official excluded, no live network).
+  publication-only worker plus actual default nflverse download, slate
+  derivation and live snapshot builder path without injected builders, 2 tests
+  OK (19 inputs, pretty snapshot file equals canonical document hash, late
+  official excluded, no live network).
 - `readiness_repairs_48.log` - key custody, publication env, strict redirects,
-  canonical pretty/canonical hashing, full-slate, late input and changed-file
-  checks, 11 tests OK.
-- `forged_evidence_matrix_48.log` - forged evidence/binding matrix, 9 tests OK.
-- `archive_replay_48.log` - pre-freeze evidence replay, 6 tests OK.
+  canonical pretty/canonical hashing, full-slate, late input, changed-file and
+  official content/player/team/status verification checks, 12 tests OK.
+- `forged_evidence_matrix_48.log` - forged evidence/binding matrix plus
+  same-count substituted card slate rejection, 9 tests OK.
+- `archive_replay_48.log` - pre-freeze evidence replay plus same-count
+  substituted card game ID rejection, 7 tests OK.
 - `policy_tests_48.log` - split-role HTTP/RPC, Supabase client, Render config,
-  preservation and candidate checks, 9 tests OK.
+  signer CLI sanitization, free schedule credential/claim separation,
+  preservation and candidate checks, 11 tests OK.
 - `readiness_metadata_48.log` - offline readiness metadata tests, 8 tests OK.
 - `regression_42_tests.log` - 34 tests OK.
 - `regression_44_tests.log` - 5 tests OK.
@@ -88,7 +111,8 @@ All logs are under `logs/`:
 - `verify_structural_candidate_48.log` - structural candidate over 001-007:
   schedulers preserved exactly (8 jobs), net snapshot unchanged, exact split
   role RPCs, no direct table grants, forged/changed/slate/unverified/partial
-  rejection, canonical v2 bundle flow, 41/41 pass.
+  rejection, same-count substituted card game ID rejection (one-game and
+  two-game slates), canonical v2 bundle flow, 43/43 pass.
 
 Live staging remains **NO-GO**. See `CERTIFICATION.md`, `verification.json`,
 `LIVE_STAGING_ACCEPTANCE.md`, `KEY_CUSTODY.md`, `RENDER_DIAGNOSIS.md` and

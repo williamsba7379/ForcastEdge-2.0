@@ -108,6 +108,9 @@ def items_from_built(built: Mapping[str, Any], cache_dir: Optional[Path] = None)
         # Only verified, pre-freeze official pages are trusted evidence.
         if record.get("verification") != "VERIFIED" or record.get("pre_freeze") is not True:
             continue
+        if record.get("content_verified") is not True:
+            raise ArchiveError("EVIDENCE_GATE_FAILED",
+                               "verified official record lacks independent content verification")
         key = "official:" + str(
             record.get("key") or sha256_text(str(record.get("source", "")))[:16]
         )
@@ -127,6 +130,8 @@ def items_from_built(built: Mapping[str, Any], cache_dir: Optional[Path] = None)
                 "player": record.get("player"), "player_status": record.get("status"),
                 "reason": record.get("reason"), "final_url": record.get("final_url"),
                 "http_status": record.get("http_status"),
+                "content_verified": True,
+                "content_verification": record.get("content_verification"),
             },
         }
         if record.get("content_bytes") is not None:
@@ -144,7 +149,8 @@ def _sanitized_built(built: Mapping[str, Any]) -> Dict[str, Any]:
     if isinstance(official, dict):
         official["records"] = [
             copy.deepcopy(r) for r in (official.get("records") or [])
-            if isinstance(r, dict) and r.get("verification") == "VERIFIED" and r.get("pre_freeze") is True
+            if isinstance(r, dict) and r.get("verification") == "VERIFIED"
+            and r.get("pre_freeze") is True and r.get("content_verified") is True
         ]
         official["verified_events"] = [
             copy.deepcopy(e) for e in (official.get("verified_events") or [])
@@ -442,7 +448,9 @@ def load_persisted_bundle(archive: Any, job_id: str, *,
     official = bundle.get("official")
     if isinstance(official, dict):
         for record in official.get("records") or []:
-            if not isinstance(record, dict) or record.get("verification") != "VERIFIED" or record.get("pre_freeze") is not True:
+            if (not isinstance(record, dict) or record.get("verification") != "VERIFIED"
+                    or record.get("pre_freeze") is not True
+                    or record.get("content_verified") is not True):
                 raise ArchiveError("EVIDENCE_GATE_FAILED", "bundle contains non-verified official record")
     inputs = archive.get_prefreeze_inputs(job_id)
     manifest = input_manifest_rows([
@@ -635,6 +643,8 @@ def verify_evidence_rows(rows: Sequence[Mapping[str, Any]], info: Mapping[str, A
                 raise ArchiveError("EVIDENCE_GATE_FAILED", f"{key}: forged binary_verified flag")
         if row.get("raw_text") is not None and row.get("raw_text") != inp.get("raw_text"):
             raise ArchiveError("EVIDENCE_BINDING_MISMATCH", f"{key}: raw_text differs from persisted input")
+        if row.get("kind") == "OFFICIAL_TEAM_PAGE" and meta.get("content_verified") is not True:
+            raise ArchiveError("EVIDENCE_GATE_FAILED", f"{key}: official content not independently verified")
     missing = sorted(set(inputs) - seen)
     if missing:
         raise ArchiveError("EVIDENCE_COVERAGE_MISMATCH", "missing evidence item(s): " + ", ".join(missing))
@@ -677,6 +687,40 @@ def binding_card_gate(rows: Sequence[Mapping[str, Any]], info: Mapping[str, Any]
         raise ArchiveError("CARD_BINDING_MISMATCH", "card binding counts differ from persisted inputs")
     if evidence.get("source_authenticated") is not True or evidence.get("pre_freeze_verified") is not True:
         raise ArchiveError("EVIDENCE_GATE_FAILED", "card must declare authenticated pre-freeze evidence")
+    # Published card game IDs must exactly equal the signed slate IDs.
+    games = card.get("games") if isinstance(card, dict) else None
+    if not isinstance(games, list) or not games:
+        raise ArchiveError("CARD_SLATE_MISMATCH", "card games list required")
+    card_ids: List[str] = []
+    for game in games:
+        if not isinstance(game, Mapping):
+            raise ArchiveError("CARD_SLATE_MISMATCH", "card game entry invalid")
+        gid = game.get("game_id")
+        if (not isinstance(gid, str) or not gid or "\n" in gid or "\r" in gid):
+            raise ArchiveError("CARD_SLATE_MISMATCH", "card game_id invalid")
+        card_ids.append(gid)
+    if len(card_ids) != len(set(card_ids)):
+        raise ArchiveError("CARD_SLATE_MISMATCH", "card contains duplicate game IDs")
+    try:
+        declared_count = int(card.get("count", -1))
+    except Exception:
+        raise ArchiveError("CARD_SLATE_MISMATCH", "card count invalid") from None
+    if declared_count != len(card_ids):
+        raise ArchiveError("CARD_SLATE_MISMATCH", "card count differs from card game IDs")
+    signed_ids_raw = info.get("slate_game_ids")
+    if not isinstance(signed_ids_raw, list) or not signed_ids_raw:
+        raise ArchiveError("CARD_SLATE_MISMATCH", "signed slate game IDs missing")
+    signed_ids = sorted(str(gid) for gid in signed_ids_raw)
+    if len(signed_ids) != len(set(signed_ids)):
+        raise ArchiveError("CARD_SLATE_MISMATCH", "signed slate contains duplicate game IDs")
+    if sorted(card_ids) != signed_ids:
+        raise ArchiveError(
+            "CARD_SLATE_MISMATCH",
+            f"card slate differs from signed slate; missing={sorted(set(signed_ids)-set(card_ids))[:5]} "
+            f"extra={sorted(set(card_ids)-set(signed_ids))[:5]}",
+        )
+    if slate_sha256(sorted(card_ids)) != str(expected["slate_sha256"]):
+        raise ArchiveError("CARD_SLATE_MISMATCH", "card slate hash differs from signed slate hash")
     return {
         "ok": True,
         **checked,

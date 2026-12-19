@@ -65,7 +65,7 @@ class KeyCustodyTests(unittest.TestCase):
     def test_signer_key_must_be_independent_from_other_secrets(self):
         assert_key_independent(ATTESTATION_KEY, env={})
         for name in ("RESEARCH42_RECEIPT_KEY", "RESEARCH42_WORKER_HMAC",
-                     "RESEARCH45_WORKER_KEY", "RESEARCH45_ENQUEUER_KEY",
+                     "RESEARCH45_WORKER_KEY", "RESEARCH45_PUBLISHER_KEY", "RESEARCH45_ENQUEUER_KEY",
                      "RESEARCH45_INTAKE_KEY", "SUPABASE_PUBLISHABLE_KEY"):
             with self.subTest(name=name):
                 with self.assertRaises(ArchiveError) as ctx:
@@ -259,6 +259,70 @@ class CanonicalBindingRepairTests(unittest.TestCase):
         for name in ("acquire", "process_job", "acquire_and_sign", "run_intake"):
             params = set(inspect.signature(getattr(signer, name)).parameters)
             self.assertFalse(params & {"document", "built", "digest", "sha256", "attestation"})
+
+    def test_official_content_must_support_claim_and_negation_rejected(self):
+        clock = MutableClock("2026-12-23T15:06:00Z")
+        source = {
+            "key": "content-official",
+            "url": "https://www.jaguars.com/news/content-check",
+            "game": "2026_16_JAX_HOU", "team": "JAX", "player": "Verified Player",
+            "status": "questionable",
+        }
+
+        def acquire(html: str):
+            fetcher = signer48.StrictHttpsFetcher(
+                transport=lambda url, timeout=30: (
+                    200, {"Last-Modified": "Wed, 23 Dec 2026 13:00:00 GMT"},
+                    html.encode("utf-8"),
+                ),
+                clock=clock,
+            )
+            signer = signer48.IndependentSigner48(
+                SigningKeyCustody(ATTESTATION_KEY), fetcher, clock=clock, env={},
+            )
+            return signer._acquire_official([source], parse_utc(WEEK16_FREEZE))
+
+        def page(body: str) -> str:
+            return (
+                "<html><head><meta property=\"article:published_time\" "
+                "content=\"2026-12-23T13:00:00Z\"><script>var x='Verified Player questionable JAX';</script>"
+                f"</head><body>{body}</body></html>"
+            )
+
+        good = acquire(page("Jacksonville Jaguars coach said Verified Player is questionable."))
+        record = good["records"][0]
+        self.assertEqual(record["verification"], "VERIFIED")
+        self.assertTrue(record["content_verified"])
+        self.assertEqual(record["content_verification"]["code"], "OFFICIAL_CONTENT_VERIFIED")
+        self.assertTrue(record["content_verification"]["player_supported"])
+        self.assertTrue(record["content_verification"]["team_supported"])
+        self.assertTrue(record["content_verification"]["status_supported"])
+        self.assertEqual(len(good["verified_events"]), 1)
+
+        cases = {
+            "wrong_player": ("Jaguars coach said Other Player is questionable.", "player"),
+            "wrong_team": ("Coach said Verified Player is questionable.", "team"),
+            "wrong_status": ("Jaguars coach said Verified Player is out for Sunday.", "status"),
+            "negated_status": ("Jaguars coach said Verified Player is not questionable.", "status"),
+            "script_only": ("Jaguars practice update.", "player"),
+        }
+        for name, (body, missing_field) in cases.items():
+            with self.subTest(case=name):
+                result = acquire(page(body))
+                rec = result["records"][0]
+                self.assertEqual(rec["verification"], "REJECTED_UNVERIFIED")
+                self.assertFalse(rec["pre_freeze"])
+                self.assertFalse(rec["content_verified"])
+                self.assertEqual(rec["reason"], "CONTENT_MISMATCH")
+                self.assertIn(missing_field, rec["content_verification"]["missing"])
+                self.assertEqual(result["verified_events"], [])
+
+        # A record marked VERIFIED without content verification fails closed.
+        unverified = copy.deepcopy(self.fixture)
+        unverified["official"]["records"][0]["content_verified"] = False
+        with self.assertRaises(ArchiveError) as ctx:
+            prefreeze48.items_from_built(unverified)
+        self.assertEqual(ctx.exception.code, "EVIDENCE_GATE_FAILED")
 
     def test_signer_late_input_and_changed_snapshot_file_fail_closed(self):
         with tempfile.TemporaryDirectory() as tmp:

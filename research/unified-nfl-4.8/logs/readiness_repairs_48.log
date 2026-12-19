@@ -1,5 +1,6 @@
 test_changed_document_differs_from_sealed_canonical_binding (tests.test_readiness_repairs_48.CanonicalBindingRepairTests.test_changed_document_differs_from_sealed_canonical_binding) ... ok
 test_full_slate_coverage_rejects_missing_extra_duplicate_and_changed_kickoff (tests.test_readiness_repairs_48.CanonicalBindingRepairTests.test_full_slate_coverage_rejects_missing_extra_duplicate_and_changed_kickoff) ... ok
+test_official_content_must_support_claim_and_negation_rejected (tests.test_readiness_repairs_48.CanonicalBindingRepairTests.test_official_content_must_support_claim_and_negation_rejected) ... ok
 test_pretty_and_canonical_documents_hash_equally_and_changes_differ (tests.test_readiness_repairs_48.CanonicalBindingRepairTests.test_pretty_and_canonical_documents_hash_equally_and_changes_differ) ... ok
 test_signer_exposes_no_arbitrary_document_or_digest_signing_request (tests.test_readiness_repairs_48.CanonicalBindingRepairTests.test_signer_exposes_no_arbitrary_document_or_digest_signing_request) ... ok
 test_signer_late_input_and_changed_snapshot_file_fail_closed (tests.test_readiness_repairs_48.CanonicalBindingRepairTests.test_signer_late_input_and_changed_snapshot_file_fail_closed) ... ok
@@ -11,6 +12,6 @@ test_invalid_redirects_fail_closed (tests.test_readiness_repairs_48.StrictFetche
 test_valid_https_redirect_chain_is_recorded (tests.test_readiness_repairs_48.StrictFetcherTests.test_valid_https_redirect_chain_is_recorded) ... ok
 
 ----------------------------------------------------------------------
-Ran 11 tests in 0.252s
+Ran 12 tests in 0.261s
 
 OK

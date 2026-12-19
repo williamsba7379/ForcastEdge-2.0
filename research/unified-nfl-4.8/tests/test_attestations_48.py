@@ -173,10 +173,11 @@ class ForgedEvidenceMatrixTests(unittest.TestCase):
         evidence = prefreeze48.binding_fields(self.info)
         evidence.update({"source_authenticated": True, "pre_freeze_verified": True,
                          "pre_freeze_verified_count": 4})
+        slate_ids = list(self.info["slate_game_ids"])
         base_card = {
             "research_only": True, "wager": "NO BET", "status": "RESEARCH_ONLY",
-            "count": 1, "selected_count": 1, "blocked_count": 0,
-            "games": [{"game_id": "x", "selected_status": "RESEARCH_ONLY"}],
+            "count": len(slate_ids), "selected_count": len(slate_ids), "blocked_count": 0,
+            "games": [{"game_id": gid, "selected_status": "RESEARCH_ONLY"} for gid in slate_ids],
             "evidence": evidence,
         }
         prefreeze48.binding_card_gate(self.rows, self.info, self.job, base_card, self.clock)
@@ -195,6 +196,25 @@ class ForgedEvidenceMatrixTests(unittest.TestCase):
         with self.assertRaises(ArchiveError) as ctx3:
             prefreeze48.binding_card_gate(self.rows, self.info, self.job, count_bad, self.clock)
         self.assertEqual(ctx3.exception.code, "CARD_BINDING_MISMATCH")
+        # Same number of card games, but one signed game ID is substituted.
+        substituted = copy.deepcopy(base_card)
+        substituted["games"][0]["game_id"] = "2026_16_SUBSTITUTED_GAME"
+        with self.assertRaises(ArchiveError) as ctx4:
+            prefreeze48.binding_card_gate(self.rows, self.info, self.job, substituted, self.clock)
+        self.assertEqual(ctx4.exception.code, "CARD_SLATE_MISMATCH")
+        # Missing ID or duplicate ID with adjusted count also fails closed.
+        missing_game = copy.deepcopy(base_card)
+        missing_game["games"] = missing_game["games"][:-1]
+        missing_game["count"] = len(missing_game["games"])
+        missing_game["selected_count"] = missing_game["count"]
+        with self.assertRaises(ArchiveError) as ctx5:
+            prefreeze48.binding_card_gate(self.rows, self.info, self.job, missing_game, self.clock)
+        self.assertEqual(ctx5.exception.code, "CARD_SLATE_MISMATCH")
+        duplicate_game = copy.deepcopy(base_card)
+        duplicate_game["games"][0]["game_id"] = duplicate_game["games"][1]["game_id"]
+        with self.assertRaises(ArchiveError) as ctx6:
+            prefreeze48.binding_card_gate(self.rows, self.info, self.job, duplicate_game, self.clock)
+        self.assertEqual(ctx6.exception.code, "CARD_SLATE_MISMATCH")
 
     def test_tampered_bundle_rejected(self):
         original = self.backend.get_prefreeze_bundle

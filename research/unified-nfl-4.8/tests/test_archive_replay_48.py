@@ -2,6 +2,7 @@
 """Research 4.8 archive replay tests: idempotent replay at/after freeze, new evidence rejected."""
 from __future__ import annotations
 
+import copy
 import json
 import sys
 import tempfile
@@ -70,13 +71,14 @@ class ArchiveReplayTests(unittest.TestCase):
             "pre_freeze_verified_count": int(info["input_count"]),
             "evidence_keys_sha256": sha256_text(canonical_json(sorted(info["input_by_key"]))),
         })
+        slate_ids = list(info["slate_game_ids"])
         return {
             "research_only": True, "wager": "NO BET", "bet": "NO BET",
             "status": "RESEARCH_ONLY", "slot": slot, "season": 2026, "week": 16,
             "production_changes": False, "hypothetical_qb_applied": False,
-            "count": 1, "selected_count": 1, "blocked_count": 0,
-            "games": [{"game_id": "fixture-game", "selected_status": "RESEARCH_ONLY",
-                       "selected_winner": "HOME", "wager": "NO BET"}],
+            "count": len(slate_ids), "selected_count": len(slate_ids), "blocked_count": 0,
+            "games": [{"game_id": gid, "selected_status": "RESEARCH_ONLY",
+                       "selected_winner": "HOME", "wager": "NO BET"} for gid in slate_ids],
             "evidence": evidence,
         }
 
@@ -164,6 +166,29 @@ class ArchiveReplayTests(unittest.TestCase):
         binding = self.backend.get_publication_binding(self.job["id"])
         prefreeze48.assert_published_binding(binding, info)
         self.assertEqual(binding["input_count"], 4)
+
+    def test_same_count_substituted_card_game_ids_rejected(self):
+        self._intake()
+        self.backend.claim_job("worker-replay", 3600)
+        self.clock.set("2026-12-23T16:05:00Z")
+        card = self._card()
+        substituted = copy.deepcopy(card)
+        original = substituted["games"][0]["game_id"]
+        substituted["games"][0]["game_id"] = "2026_16_SUBSTITUTED_GAME"
+        self.assertNotEqual(original, substituted["games"][0]["game_id"])
+        self.assertEqual(len(substituted["games"]), len(card["games"]))
+        text = canonical_json(substituted)
+        with self.assertRaises(ArchiveError) as ctx:
+            self.archive.archive_card(
+                job_id=self.job["id"], worker_id="worker-replay",
+                idempotency_key=self.job["idempotency_key"], card_text=text,
+                card_sha256=sha256_text(text), freeze_at=parse_utc(WEEK16_FREEZE),
+                deadline_at=parse_utc(WEEK16_DEADLINE),
+            )
+        self.assertEqual(ctx.exception.code, "CARD_SLATE_MISMATCH")
+        self.assertIsNone(self.backend.get_card(self.job["id"]))
+        self.assertIsNone(self.backend.get_publication_binding(self.job["id"]))
+        self.assertEqual(self.backend.get_job(self.job["id"])["status"], "CLAIMED")
 
 
 if __name__ == "__main__":

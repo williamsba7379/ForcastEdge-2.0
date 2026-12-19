@@ -8,6 +8,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 PKG = Path(__file__).resolve().parents[1]
 BASE45 = PKG.parent / "unified-nfl-4.5"
@@ -33,7 +34,7 @@ from worker import WorkerConfig  # noqa: E402
 VERIFIED_HTML = (
     "<html><head><title>Week 16 practice update</title>"
     "<meta property=\"article:published_time\" content=\"2026-12-23T13:00:00Z\">"
-    "</head><body>Research fixture official team page.</body></html>"
+    "</head><body>Jacksonville Jaguars said Test Player is questionable.</body></html>"
 )
 
 
@@ -269,6 +270,91 @@ class Week16LifecycleTests(unittest.TestCase):
         self.assertEqual(job_late["last_error"], "DEADLINE_EXCEEDED")
         self.assertEqual(pub_backend.counts()["archive_cards"], 0)
         self.assertIsNone(pub_backend.get_publication_binding(job["id"]))
+
+    def _fresh_signer(self, name: str = "fresh"):
+        transport, _seen = fixture_transport(VERIFIED_HTML)
+        return signer48.IndependentSigner48(
+            SigningKeyCustody(ATTESTATION_KEY),
+            signer48.StrictHttpsFetcher(transport=transport, clock=self.clock),
+            clock=self.clock,
+            snapshot_builder=fixture_snapshot_builder(self.fixture, self.clock),
+            expected_slate_fn=fixture_expected_slate(self.fixture),
+            work_root=self.root / f"signer-{name}",
+            cache_root=self.root / f"signer-cache-{name}", env={},
+        )
+
+    def _fresh_intake(self):
+        backend = LocalArchive48(
+            self.db_path, RECEIPT_KEY, clock=self.clock,
+            attestation_key=ATTESTATION_KEY, role="bfo_research_intake",
+        )
+        archive = GuardedArchive48(
+            backend, now_fn=self.clock, prospective=True,
+            attestation_key=ATTESTATION_KEY,
+        )
+        return backend, archive
+
+    def test_signer_entrypoint_restart_recovery_and_separate_claims(self):
+        backend, intake_archive, job, signer = self._intake(
+            key="research48-entry", slot="research48-w16-entry",
+        )
+        first = signer.run_once(intake_archive, lease_seconds=60, signer_id="signer-entry-a")
+        self.assertEqual(first["status"], "EVIDENCE_COMMITTED", first.get("reason"))
+        self.assertEqual(first["phase"], "intake")
+        self.assertEqual(first["signer_id"], "signer-entry-a")
+        self.assertFalse(first.get("already_persisted", False))
+        self.assertEqual(backend.get_job(job["id"])["claimed_by"], "signer-entry-a")
+        self.assertEqual(len(backend.get_prefreeze_inputs(job["id"])), 18)
+
+        # Active signer lease blocks a second signer process.
+        self.clock.set("2026-12-23T15:06:30Z")
+        fresh_backend, fresh_archive = self._fresh_intake()
+        fresh_signer = self._fresh_signer("restart")
+        locked = fresh_signer.run_once(fresh_archive, lease_seconds=60, signer_id="signer-entry-b")
+        self.assertEqual(locked["status"], "IDLE")
+
+        # After lease expiry, a restarted signer claims the same job and reuses
+        # the persisted bundle without acquiring again or duplicating inputs.
+        self.clock.set("2026-12-23T15:08:00Z")
+        with mock.patch.object(signer48.fetch2, "fetch",
+                               side_effect=AssertionError("restart must not refetch duplicate intake")), \
+             mock.patch.object(signer48.StrictHttpsFetcher, "get",
+                               side_effect=AssertionError("restart must reuse persisted bundle")):
+            recovered = fresh_signer.run_once(
+                fresh_archive, lease_seconds=60, signer_id="signer-entry-b",
+            )
+        self.assertEqual(recovered["status"], "EVIDENCE_COMMITTED", recovered.get("reason"))
+        self.assertTrue(recovered["already_persisted"])
+        self.assertEqual(recovered["job_id"], job["id"])
+        self.assertEqual(recovered["signer_id"], "signer-entry-b")
+        self.assertEqual(fresh_backend.get_job(job["id"])["claimed_by"], "signer-entry-b")
+        self.assertEqual(len(fresh_backend.get_prefreeze_inputs(job["id"])), 18)
+        self.assertEqual(len(fresh_backend.get_evidence(job["id"])), 18)
+
+        # After freeze and lease expiry, a separate publication worker claims
+        # the job and publishes from persisted inputs only.
+        self.clock.set("2026-12-23T16:05:00Z")
+        pub_backend, _pub_archive, worker = self._publisher(worker_id="worker-entry-pub")
+        published = worker.run_once()
+        self.assertEqual(published["status"], "RESEARCH_ONLY", published.get("reason"))
+        self.assertTrue(published["published_from_persisted_inputs"])
+        self.assertEqual(pub_backend.get_job(job["id"])["claimed_by"], "worker-entry-pub")
+        self.assertEqual(pub_backend.get_job(job["id"])["status"], "ARCHIVED")
+
+    def test_signer_entrypoint_stops_at_freeze_boundary(self):
+        backend, intake_archive, job, signer = self._intake(
+            key="research48-entry-freeze", slot="research48-w16-entry-freeze",
+        )
+        self.clock.set(WEEK16_FREEZE)
+        result = signer.run_once(intake_archive, lease_seconds=60, signer_id="signer-entry-freeze")
+        self.assertEqual(result["status"], "IDLE")
+        self.assertEqual(result["reason"], "EVIDENCE_POST_FREEZE")
+        self.assertEqual(result["job_id"], job["id"])
+        self.assertEqual(result["phase"], "intake")
+        self.assertEqual(result["bet"], "NO BET")
+        self.assertEqual(backend.get_prefreeze_inputs(job["id"]), [])
+        self.assertEqual(backend.get_evidence(job["id"]), [])
+        self.assertIsNone(backend.get_prefreeze_bundle(job["id"]))
 
     def test_signer_requires_intake_role_and_rejects_persisted_document_change(self):
         backend, intake_archive, job, signer = self._intake(

@@ -81,7 +81,7 @@ def week16_fixture() -> dict:
     official_html = (
         "<html><head><title>Week 16 practice update</title>"
         "<meta property=\"article:published_time\" content=\"2026-12-23T13:00:00Z\"></head>"
-        "<body>Research fixture official team page before the freeze.</body></html>"
+        "<body>Jacksonville Jaguars head coach said Test Player is questionable for Sunday.</body></html>"
     )
     entries = [
         {
@@ -126,6 +126,12 @@ def week16_fixture() -> dict:
         "bytes": len(official_html.encode("utf-8")),
         "raw_text": official_html,
         "verification": "VERIFIED", "pre_freeze": True,
+        "content_verified": True,
+        "content_verification": {
+            "verified": True, "code": "OFFICIAL_CONTENT_VERIFIED",
+            "player_supported": True, "team_supported": True, "status_supported": True,
+            "team_evidence": "jaguars", "status_evidence": "questionable", "missing": [],
+        },
         "game": "2026_16_JAX_HOU", "team": "JAX", "player": "Test Player",
         "status": "questionable", "reason": "fixture", "http_status": 200,
     }

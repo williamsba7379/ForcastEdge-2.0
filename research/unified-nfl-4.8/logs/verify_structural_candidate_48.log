@@ -29,8 +29,10 @@ PASS canonical v2 bundle seals and populates document/slate/engine/manifest colu
 PASS sealed bundle row derives exact canonical document/slate bindings :: {"document_hash_version":"bfo_research48.document.v1","document_sha256":"8bcaa35edcc812340e7f4270d767d5c09820adc4172f32d66322a958ae3b4047","slate_sha256":"fc6aa7c7fa6bbd73e3882909ad2d127e2ab2a43302217f8f80531be943a9e37e","engine_revision":"research48-candidate-engine-v1","source_manifest_sha256":"e0fa7931546a60abf4666c1795c8681c626e147743a41f74aa66c9ddcca617a4"}
 PASS duplicate seal is idempotent
 PASS card with mismatched canonical document binding rejected :: G48_CARD_BINDING_MISMATCH
+PASS card with same-count substituted game ID rejected :: G48_CARD_SLATE_MISMATCH
+PASS two-game card with one substituted game (same count) rejected :: G48_CARD_SLATE_MISMATCH
 PASS bound research-only NO BET card inserts
-PASS publication binding stores exact document/slate/bundle hashes :: {"bundle_sha256":"fbb903d5d9eecb7305e7a226f57c7f7870e7a48ae3adfdc1e320650473529b48","input_keys_sha256":"5bfc4f8bfa190f57926f416ad760d13da562d7878d6a56d7f9617319efcde0de","evidence_set_sha256":"3c2d171671ef238532dd038d09924dc166cef2c30334c3e7e4418dba60e58663","prediction_input_sha256":"006d2c28eff36f030cf9c32bc2de4ae1af3e03dd5c1a6340f6806ef81543d1ff","document_sha256":"8bcaa35edcc812340e7f4270d767d5c09820adc4172f32d66322a958ae3b4047","document_hash_version":"bfo_research48.document.v1","slate_sha256":"fc6aa7c7fa6bbd73e3882909ad2d127e2ab2a43302217f8f80531be943a9e37e","input_count":2,"attestation_count":2}
+PASS publication binding stores exact document/slate/bundle hashes :: {"bundle_sha256":"99c0446832965b0326a5caeaa435e1a0d63adcec7522e3e0a37839decc6a31af","input_keys_sha256":"5bfc4f8bfa190f57926f416ad760d13da562d7878d6a56d7f9617319efcde0de","evidence_set_sha256":"3c2d171671ef238532dd038d09924dc166cef2c30334c3e7e4418dba60e58663","prediction_input_sha256":"006d2c28eff36f030cf9c32bc2de4ae1af3e03dd5c1a6340f6806ef81543d1ff","document_sha256":"8bcaa35edcc812340e7f4270d767d5c09820adc4172f32d66322a958ae3b4047","document_hash_version":"bfo_research48.document.v1","slate_sha256":"fc6aa7c7fa6bbd73e3882909ad2d127e2ab2a43302217f8f80531be943a9e37e","input_count":2,"attestation_count":2}
 PASS card remains research only NO BET
 PASS duplicate publication/card rejected :: duplicate key value violates unique constraint "archive_cards_job_id_key"
 PASS pre-freeze inputs remain append-only :: BFO_RESEARCH26_APPEND_ONLY
@@ -44,6 +46,6 @@ PASS no leftover test rows after rollback :: {"jobs":0,"evidence":0,"archive_car
   "live_supabase": false,
   "migration": "readiness/008_structural_candidate.sql over 001-007",
   "schedulers_preserved": 8,
-  "passed": 41,
-  "total": 41
+  "passed": 43,
+  "total": 43
 }

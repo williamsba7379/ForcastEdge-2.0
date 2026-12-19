@@ -569,7 +569,7 @@ def assert_key_independent(key: str, env: Optional[Mapping[str, str]] = None) ->
         raise ArchiveError("SIGNER_KEY_INVALID", "signer key must contain at least 32 characters")
     for name in (
         "RESEARCH42_RECEIPT_KEY", "RESEARCH42_WORKER_HMAC", "RESEARCH45_WORKER_KEY",
-        "RESEARCH45_INTAKE_KEY", "RESEARCH45_ENQUEUER_KEY", "SUPABASE_PUBLISHABLE_KEY",
+        "RESEARCH45_PUBLISHER_KEY", "RESEARCH45_INTAKE_KEY", "RESEARCH45_ENQUEUER_KEY", "SUPABASE_PUBLISHABLE_KEY",
         "SUPABASE_SERVICE_ROLE_KEY",
     ):
         other = source.get(name)

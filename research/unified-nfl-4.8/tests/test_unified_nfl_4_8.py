@@ -2,6 +2,8 @@
 """Research 4.8 compatibility, split-role HTTP/RPC matrix, candidate and Render tests."""
 from __future__ import annotations
 
+import contextlib
+import io
 import json
 import os
 import re
@@ -10,6 +12,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 PKG = Path(__file__).resolve().parents[1]
 BASE45 = PKG.parent / "unified-nfl-4.5"
@@ -26,6 +29,7 @@ from helpers48 import (  # noqa: E402
 )
 import attestation as att48  # noqa: E402
 import http_policy48  # noqa: E402
+import signer48  # noqa: E402
 import worker48  # noqa: E402
 
 
@@ -246,6 +250,75 @@ class PreservationAndPolicyTests(unittest.TestCase):
             self.assertNotIn(forbidden, render_yaml)
         # Publication worker does not request live acquisition on Render.
         self.assertIn("publication-only", render_doc.lower())
+
+    def test_signer_cli_help_and_sanitized_config_failures(self):
+        script = PKG / "signer48.py"
+        self.assertTrue(os.access(script, os.X_OK), "signer48.py must be executable")
+        help_proc = subprocess.run(
+            [sys.executable, str(script), "--help"],
+            capture_output=True, text=True, timeout=30,
+        )
+        self.assertEqual(help_proc.returncode, 0, help_proc.stderr)
+        self.assertIn("--once", help_proc.stdout)
+
+        env = {
+            "RESEARCH42_REHEARSAL_MODE": "1",
+            "RESEARCH48_SIGNER_KEY": ATTESTATION_KEY,
+        }
+        out = io.StringIO()
+        with mock.patch.dict(os.environ, env, clear=True), contextlib.redirect_stdout(out):
+            rc = signer48.main(["--once"])
+        self.assertEqual(rc, 1)
+        payload = json.loads(out.getvalue())
+        self.assertEqual(payload["status"], "BLOCKED")
+        self.assertEqual(payload["reason"], "CONFIG: ARCHIVE_CONFIG")
+        self.assertEqual(payload["bet"], "NO BET")
+        self.assertIn("RESEARCH42_LOCAL_DB", payload["missing_config_names"])
+        self.assertIn("RESEARCH42_RECEIPT_KEY", payload["missing_config_names"])
+        self.assertNotIn(ATTESTATION_KEY, out.getvalue())
+
+        # Publication credentials are forbidden in the independent signer.
+        bad_env = dict(env)
+        bad_env["RESEARCH42_LOCAL_DB"] = str(Path(tempfile.gettempdir()) / "x.sqlite3")
+        bad_env["RESEARCH42_RECEIPT_KEY"] = "r" * 40
+        bad_env["RESEARCH45_WORKER_KEY"] = "publisher-secret-value-must-not-print"
+        out2 = io.StringIO()
+        with mock.patch.dict(os.environ, bad_env, clear=True), contextlib.redirect_stdout(out2):
+            rc2 = signer48.main(["--once"])
+        self.assertEqual(rc2, 1)
+        payload2 = json.loads(out2.getvalue())
+        self.assertEqual(payload2["reason"], "CONFIG: SIGNER_SECRET_FORBIDDEN")
+        self.assertIn("RESEARCH45_WORKER_KEY", payload2["forbidden_config_names"])
+        self.assertNotIn("publisher-secret-value-must-not-print", out2.getvalue())
+        self.assertNotIn(ATTESTATION_KEY, out2.getvalue())
+
+    def test_free_schedule_workflow_separates_credentials_and_claims(self):
+        repo = PKG.parents[1]
+        workflow_path = repo / ".github" / "workflows" / "research48-free-schedule.yml"
+        text = workflow_path.read_text(encoding="utf-8")
+        self.assertIn("schedule:", text)
+        self.assertIn('cron: "0 13,15 * * 3"', text)
+        self.assertIn('cron: "5,15,25 16 * * 3"', text)
+        self.assertIn("runs-on: ubuntu-latest", text)
+        self.assertIn("contents: read", text)
+        self.assertIn("signer48.py --once", text)
+        self.assertIn("worker48.py --once", text)
+        signer_block, publication_block = text.split("\n  publication:\n", 1)
+        self.assertIn("RESEARCH45_INTAKE_KEY", signer_block)
+        self.assertIn("RESEARCH48_SIGNER_KEY_FILE", signer_block)
+        self.assertIn("RESEARCH48_SIGNER_KEY", signer_block)
+        self.assertNotIn("RESEARCH45_WORKER_KEY", signer_block)
+        self.assertNotIn("RESEARCH42_WORKER_HMAC", signer_block)
+        self.assertIn("RESEARCH45_WORKER_KEY", publication_block)
+        self.assertNotIn("RESEARCH48_SIGNER_KEY", publication_block)
+        self.assertNotIn("RESEARCH45_INTAKE_KEY", publication_block)
+        self.assertNotIn("RESEARCH48_ATTESTATION_KEY", publication_block)
+        self.assertNotIn("RESEARCH48_SIGNER_KEY_FILE", publication_block)
+        lowered = text.lower()
+        for forbidden in ("render", "paid", "deploy", "cron.schedule", "scheduler48"):
+            if forbidden == "paid":
+                continue  # comment states no paid service
+            self.assertNotIn(forbidden, lowered)
 
     def test_pgnet_remedy_and_key_custody_docs_exist(self):
         diag = (PKG / "tools" / "pgnet_permissions_diagnose.sql").read_text(encoding="utf-8")

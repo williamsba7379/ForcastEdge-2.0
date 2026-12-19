@@ -419,6 +419,10 @@ begin
     if new.kind = 'OFFICIAL_TEAM_PAGE' and new.raw_text is null then
         raise exception 'G48_INPUT_OFFICIAL_RAW_REQUIRED' using errcode = '22023';
     end if;
+    if new.kind = 'OFFICIAL_TEAM_PAGE'
+       and (new.metadata ->> 'content_verified') is distinct from 'true' then
+        raise exception 'G48_INPUT_OFFICIAL_CONTENT_UNVERIFIED' using errcode = '22023';
+    end if;
     if new.prediction_input_sha256 !~ '^[0-9a-f]{64}$' then
         raise exception 'G48_INPUT_BINDING_INVALID' using errcode = '22023';
     end if;
@@ -641,6 +645,7 @@ begin
             select 1 from jsonb_array_elements(bundle -> 'official' -> 'records') r
              where r ->> 'verification' is distinct from 'VERIFIED'
                 or (r ->> 'pre_freeze') is distinct from 'true'
+                or (r ->> 'content_verified') is distinct from 'true'
         ) then
             raise exception 'G48_OFFICIAL_EVIDENCE_UNVERIFIED' using errcode = '22023';
         end if;
@@ -755,6 +760,11 @@ declare
     v_matched integer;
     v_inputs integer;
     ev jsonb;
+    v_card_ids text[];
+    v_card_count integer;
+    v_card_unique integer;
+    v_slate_ids text[];
+    v_slate_count integer;
 begin
     select * into strict j from bfo_research26.jobs where id = new.job_id;
     stage := j.week = 15 and j.spec -> 'staging_only' = 'true'::jsonb
@@ -809,6 +819,38 @@ begin
         )
     ) then
         raise exception 'G48_CARD_COVERAGE_MISMATCH' using errcode = '22023';
+    end if;
+    -- Published card game IDs must exactly equal the signed bundle slate IDs.
+    if jsonb_typeof(new.card -> 'games') is distinct from 'array'
+       or jsonb_array_length(new.card -> 'games') < 1
+       or (new.card ->> 'count') is null
+       or (new.card ->> 'count') !~ '^[0-9]+$' then
+        raise exception 'G48_CARD_SLATE_INVALID' using errcode = '22023';
+    end if;
+    select count(*), count(distinct g ->> 'game_id'),
+           array_agg(g ->> 'game_id' order by g ->> 'game_id')
+      into v_card_count, v_card_unique, v_card_ids
+      from jsonb_array_elements(new.card -> 'games') g;
+    if v_card_count < 1 or v_card_count <> v_card_unique
+       or (new.card ->> 'count')::int <> v_card_count
+       or exists (
+           select 1 from jsonb_array_elements(new.card -> 'games') g
+            where jsonb_typeof(g -> 'game_id') is distinct from 'string'
+               or length(g ->> 'game_id') = 0
+               or position(E'\n' in (g ->> 'game_id')) > 0
+               or position(E'\r' in (g ->> 'game_id')) > 0
+       ) then
+        raise exception 'G48_CARD_SLATE_INVALID' using errcode = '22023';
+    end if;
+    if b.document_canonical_text is null or length(b.document_canonical_text) = 0 then
+        raise exception 'G48_CARD_SLATE_MISMATCH' using errcode = '22023';
+    end if;
+    select count(*), array_agg(g ->> 'game_id' order by g ->> 'game_id')
+      into v_slate_count, v_slate_ids
+      from jsonb_array_elements((b.document_canonical_text::jsonb) -> 'games') g;
+    if v_slate_ids is null or v_card_count <> v_slate_count
+       or v_card_ids is distinct from v_slate_ids then
+        raise exception 'G48_CARD_SLATE_MISMATCH' using errcode = '22023';
     end if;
     return new;
 end;

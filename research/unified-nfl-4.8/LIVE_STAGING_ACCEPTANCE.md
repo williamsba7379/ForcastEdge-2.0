@@ -16,9 +16,18 @@ Preserve official ForecastEdge predictions, Model B, KILLA B and NO BET.
       regular file or env fallback; independent from other secrets; publication
       rejects signer/intake/enqueuer configuration names.
 - [x] Independent signer fetches allowlisted HTTPS, validates redirects,
-      publication/retrieval timestamps, independently derived full slate,
-      canonical document file/text match and signs canonical v2 bindings. No
-      API accepts caller-supplied document/digest.
+      publication/retrieval timestamps, visible-HTML player/team/status
+      content (rejecting mismatches and negations), independently derived full
+      slate, canonical document file/text match and signs canonical v2
+      bindings. No API accepts caller-supplied document/digest.
+- [x] Published card game IDs must exactly equal signed slate IDs in both
+      Python and SQL guards; same-count substituted, missing, duplicate and
+      extra games fail closed.
+- [x] Executable signer entrypoint (`signer48.py --once`/poll loop), free
+      GitHub Actions two-job schedule with separate intake/publication
+      credentials and claims, freeze/deadline boundaries, lease-expiry restart
+      recovery, and a test of the actual default nflverse acquisition, slate
+      derivation and live snapshot builder path (not only fixture builders).
 - [x] Publication-only worker/archive with no signer or enqueuer credential;
       local signed intake to fresh publication test passes using scripted
       transport (no live network).
@@ -49,6 +58,13 @@ Preserve official ForecastEdge predictions, Model B, KILLA B and NO BET.
    - Confirm it differs from receipt, tick, worker, intake, enqueuer and
      publishable keys. Provision separate `bfo_research_intake` restricted JWT
      for the signer and `bfo_research_publisher` restricted JWT for publication.
+   - For the free GitHub-hosted schedule, configure repository secrets
+     `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `RESEARCH45_INTAKE_KEY`,
+     `RESEARCH48_SIGNER_KEY` for the signer job, and separate publication
+     secrets `RESEARCH45_WORKER_KEY`, `RESEARCH42_RECEIPT_KEY`,
+     `RESEARCH42_WORKER_HMAC` for the publication job. Do not put signer or
+     intake secrets on the publication job. Scheduled workflows only run from
+     the default branch; keep live staging disabled until explicitly approved.
 3. **Publication service config** (free staging service only, approval needed):
    - Use branch `research/unified-nfl-4.8-readiness` with
      `research/unified-nfl-4.8/Dockerfile` and `render.yaml` health check
@@ -73,9 +89,10 @@ Preserve official ForecastEdge predictions, Model B, KILLA B and NO BET.
 5. **Week 16 prospective run** (isolated staging only; never production):
    - Enqueue one Week 16 research job with `evidence.mode=live_free_sources`
      before `freeze_at` (2026-12-23T16:00:00Z for the researched fixture).
-   - Before freeze independent signer fetches, validates and persists inputs,
-     official verified evidence, canonical document and sealed bundle; late
-     official pages are rejected and excluded.
+   - Before freeze the independent signer entrypoint fetches, validates and
+     persists inputs, official content-verified evidence, canonical document
+     and sealed bundle; late or content-mismatched official pages are rejected
+     and excluded. Restarting after lease expiry reuses the persisted bundle.
    - At/after freeze new evidence is rejected; a fresh publication-only
      worker/restart or expired-lease recovery publishes only from persisted
      inputs (`published_from_persisted_inputs: true`,

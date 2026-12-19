@@ -83,15 +83,20 @@ export async function seedAttestationKey(db) {
   );
 }
 
-export async function createCandidateJob(db, { idempotencyKey, slot }) {
+export async function createCandidateJob(db, { idempotencyKey, slot, gameIds = ['pglite-w16-game'] }) {
   const freeze = new Date('2026-12-23T16:00:00Z');
   const deadline = addSec(freeze, 30 * 60);
   const kickoff = addSec(freeze, 86400);
-  const gameId = 'pglite-w16-game';
+  const gameId = gameIds[0];
+  const slate = gameIds.map((gid, index) => ({
+    game_id: gid, home: 'HOME', away: 'AWAY',
+    kickoff: iso(addSec(freeze, 86400 + index * 3600)),
+  }));
   const spec = {
     research_only: true, wager: 'NO BET', season: 2026, week: 16, slot,
-    freeze_utc: iso(freeze), deadline_utc: iso(deadline), kickoffs: [iso(kickoff)],
-    slate: [{ game_id: gameId, home: 'HOME', away: 'AWAY', kickoff: iso(kickoff) }],
+    freeze_utc: iso(freeze), deadline_utc: iso(deadline),
+    kickoffs: slate.map((g) => g.kickoff),
+    slate,
     evidence: { mode: 'live_free_sources' },
   };
   const job = (await db.query(
@@ -100,7 +105,7 @@ export async function createCandidateJob(db, { idempotencyKey, slot }) {
   )).rows[0].j;
   await db.query('select bfo_research26.claim_research_job_by_id($1,$2,$3)',
     [job.id, 'pglite-candidate-intake', 300]);
-  return { job, freeze, deadline, kickoff, gameId, spec };
+  return { job, freeze, deadline, kickoff, gameId, gameIds, slate, spec };
 }
 
 export function candidateItems(prefix) {
@@ -127,11 +132,13 @@ export function candidateItems(prefix) {
 }
 
 export function buildDocument(jobInfo) {
+  const slate = jobInfo.slate || [{ game_id: jobInfo.gameId, kickoff: iso(jobInfo.kickoff) }];
   return {
-    games: [{
-      game_id: jobInfo.gameId, week: 16, date: iso(jobInfo.kickoff),
+    games: slate.map((entry) => ({
+      game_id: entry.game_id, week: 16,
+      date: entry.kickoff || iso(jobInfo.kickoff),
       home: 'HOME', away: 'AWAY',
-    }],
+    })),
   };
 }
 
@@ -263,6 +270,10 @@ export async function sealCandidateBundle(db, jobInfo, bindings, opts = {}) {
 
 export function buildCandidateCard(jobInfo, bindings, bundleSha, overrides = {}) {
   const n = overrides.inputCount ?? bindings.inputManifest.length;
+  const slateIds = jobInfo.gameIds || [jobInfo.gameId];
+  const games = overrides.games || slateIds.map((gid) => ({
+    game_id: gid, selected_status: 'RESEARCH_ONLY', selected_winner: 'HOME', wager: 'NO BET',
+  }));
   const evidence = {
     binding_version: 'bfo_research48.binding.v2',
     source_authenticated: true, pre_freeze_verified: true,
@@ -284,9 +295,8 @@ export function buildCandidateCard(jobInfo, bindings, bundleSha, overrides = {})
     slot: jobInfo.job.slot, season: 2026, week: 16, production_changes: false,
     hypothetical_qb_applied: false,
     evidence,
-    count: 1, selected_count: 1, blocked_count: 0,
-    games: [{ game_id: jobInfo.gameId, selected_status: 'RESEARCH_ONLY',
-      selected_winner: 'HOME', wager: 'NO BET' }],
+    count: games.length, selected_count: games.length, blocked_count: 0,
+    games,
   };
 }
 

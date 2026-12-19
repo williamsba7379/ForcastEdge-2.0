@@ -14,12 +14,13 @@ scheduler/global `pg_net` changes from the original baseline:
   legacy `bfo_research_worker` keeps only publication RPCs.
 - Adds canonical v2 document/slate/engine/manifest binding columns, canonical
   document hash recomputation, full-slate coverage against the job schedule,
-  document attestation verification, complete evidence/input coverage,
-  publication binding storage and split-role RPC grants.
+  exact card game ID equality against the signed bundle slate, document
+  attestation verification, complete evidence/input coverage, publication
+  binding storage and split-role RPC grants.
 - Apply over 001-007 only after review/approval. Re-applying is safe and
   preserves all existing scheduler rows exactly.
 
-Local PGlite verification (41/41 checks pass):
+Local PGlite verification (43/43 checks pass, including card game ID versus signed slate exact equality and same-count substitution rejection):
 
 ```sh
 cd research/unified-nfl-4.8

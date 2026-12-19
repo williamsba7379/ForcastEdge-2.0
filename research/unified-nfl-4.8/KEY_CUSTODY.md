@@ -17,10 +17,16 @@ Roles:
 
 - **Independent signer / intake (`bfo_research_intake`)**: owns
   `RESEARCH48_SIGNER_KEY_FILE` or `RESEARCH48_SIGNER_KEY`. It independently
-  fetches approved HTTPS sources with redirect/timestamp/slate validation,
-  derives the exact canonical prediction document, signs v2 inputs and the
-  document attestation, persists immutable inputs/evidence and seals the
-  bundle. It exposes no API that accepts a caller-supplied document or digest.
+  fetches approved HTTPS sources with redirect/timestamp/slate validation and
+  visible-HTML player/team/status content verification, derives the exact
+  canonical prediction document, signs v2 inputs and the document attestation,
+  persists immutable inputs/evidence and seals the bundle. It exposes no API
+  that accepts a caller-supplied document or digest. Run it with
+  `python3 research/unified-nfl-4.8/signer48.py --once` or its poll loop. It
+  refuses publication credentials (`RESEARCH45_WORKER_KEY`,
+  `RESEARCH45_PUBLISHER_KEY`, `RESEARCH45_ENQUEUER_KEY`,
+  `RESEARCH42_WORKER_HMAC`) so intake and publication claims and tokens stay
+  separate.
 - **Publication worker (`bfo_research_publisher`, legacy
   `bfo_research_worker` publication-only)**: has **no** signing key, **no**
   intake/enqueuer credential and **no** intake RPC access. It reads the sealed
@@ -67,3 +73,13 @@ with an intake role or a signing key.
   switching the signer's `RESEARCH48_SIGNER_KEY_ID`.
 - The publication blueprint (`render.yaml`) contains no signer key and no live
   acquisition setting. The intake signer is a separate service/process.
+- Free scheduling: `.github/workflows/research48-free-schedule.yml` uses free
+  GitHub-hosted Ubuntu runners with separate `signer` and `publication` jobs.
+  The signer job materializes `RESEARCH48_SIGNER_KEY` into an owner-only
+  `0600` temporary file, passes only intake credentials and removes the file
+  afterward. The publication job receives only the restricted publisher JWT,
+  receipt key and tick HMAC; it receives no signer or intake credential. The
+  workflow uses `signer48.py --once` before the Wednesday freeze and
+  `worker48.py --once` after it. Scheduled workflows run only on the default
+  branch; do not enable this for live staging until credentials and the
+  staging dry run are approved. No paid service is used.

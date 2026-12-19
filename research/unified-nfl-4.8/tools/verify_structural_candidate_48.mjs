@@ -248,7 +248,12 @@ try {
 
   // Changed document without matching canonical text/hash rejected.
   const tamperedBundle = buildCandidateBundle(job1, bindings1, {
-    overrides: { bundle: { document: buildDocument({ ...job1, gameId: 'changed-game' }) } },
+    overrides: { bundle: {
+      document: buildDocument({
+        ...job1, gameId: 'changed-game',
+        slate: [{ game_id: 'changed-game', kickoff: job1.slate[0].kickoff }],
+      }),
+    } },
   });
   await db.exec('savepoint changed_doc');
   const changed = await tryQuery(db,
@@ -315,6 +320,41 @@ try {
   await db.exec('release savepoint bad_card');
   check('card with mismatched canonical document binding rejected',
     !cardBad.ok && /G48_CARD_BINDING_MISMATCH/.test(cardBad.message), cardBad.message);
+
+  // Same-count substituted game IDs must be rejected against the signed bundle slate.
+  const cardSub = buildCandidateCard(job1, bindings1, sealed1.bundleSha, {
+    games: [{ game_id: 'substituted-game', selected_status: 'RESEARCH_ONLY',
+      selected_winner: 'HOME', wager: 'NO BET' }],
+  });
+  await db.exec('savepoint card_substituted');
+  const substituted = await insertCandidateCard(db, job1, cardSub);
+  await db.exec('rollback to savepoint card_substituted');
+  await db.exec('release savepoint card_substituted');
+  check('card with same-count substituted game ID rejected',
+    !substituted.ok && /G48_CARD_SLATE_MISMATCH/.test(substituted.message), substituted.message);
+
+  // Two-game signed slate with one game ID substituted (same count = 2).
+  const jobSlate = await createCandidateJob(db, {
+    idempotencyKey: 'pglite-cand-slate', slot: 'pglite-cand-slot-slate',
+    gameIds: ['pglite-game-a', 'pglite-game-b'],
+  });
+  const itemsSlate = candidateItems('candSlate');
+  const bindingsSlate = computeCandidateBindings(jobSlate, itemsSlate);
+  await persistCandidateInputs(db, jobSlate, itemsSlate, bindingsSlate, { retrievedAt });
+  const sealedSlate = await sealCandidateBundle(db, jobSlate, bindingsSlate);
+  const twoGameSub = buildCandidateCard(jobSlate, bindingsSlate, sealedSlate.bundleSha, {
+    games: [
+      { game_id: 'pglite-game-a', selected_status: 'RESEARCH_ONLY', selected_winner: 'HOME', wager: 'NO BET' },
+      { game_id: 'pglite-game-x', selected_status: 'RESEARCH_ONLY', selected_winner: 'HOME', wager: 'NO BET' },
+    ],
+  });
+  await db.exec('savepoint card_substituted_two');
+  const substitutedTwo = await insertCandidateCard(db, jobSlate, twoGameSub);
+  await db.exec('rollback to savepoint card_substituted_two');
+  await db.exec('release savepoint card_substituted_two');
+  check('two-game card with one substituted game (same count) rejected',
+    sealedSlate.sealed.ok && !substitutedTwo.ok &&
+    /G48_CARD_SLATE_MISMATCH/.test(substitutedTwo.message), substitutedTwo.message);
 
   const cardOk = await insertCandidateCard(db, job1, goodCard);
   check('bound research-only NO BET card inserts', cardOk.ok, cardOk.message || '');

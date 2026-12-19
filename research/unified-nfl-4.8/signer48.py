@@ -9,21 +9,28 @@ caller-supplied digest or document as a signing request.
 """
 from __future__ import annotations
 
+import argparse
 import datetime as dt
 import email.utils
+import html as html_lib
 import json
 import os
+import re
+import signal
+import socket
 import stat
 import sys
 import tempfile
+import threading
 import time
+import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
 from types import SimpleNamespace
-from typing import Any, Callable, Dict, Iterable, List, Mapping, Optional, Sequence
+from typing import Any, Callable, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 
 PKG = Path(__file__).resolve().parent
 BASE45 = PKG.parent / "unified-nfl-4.5"
@@ -37,6 +44,7 @@ import evidence as evidence45  # noqa: E402
 import model_b_research2_fetch as fetch2  # noqa: E402
 import worker as worker45  # noqa: E402
 from source_auth import SourceAuthenticator  # noqa: E402
+from pins import verify_runtime_pins  # noqa: E402
 import attestation as att48  # noqa: E402
 from attestation import SigningKeyCustody, assert_key_independent  # noqa: E402
 import prefreeze48  # noqa: E402
@@ -44,6 +52,176 @@ from audit_evidence import find_forbidden_keys  # noqa: E402
 
 UTC = dt.timezone.utc
 REDIRECT_STATUSES = {301, 302, 303, 307, 308}
+SIGNER_FORBIDDEN_ENV = (
+    "RESEARCH45_WORKER_KEY", "RESEARCH45_PUBLISHER_KEY",
+    "RESEARCH45_ENQUEUER_KEY", "RESEARCH42_WORKER_HMAC",
+)
+TEAM_ALIASES = {
+    "ARI": ("ari", "arizona cardinals", "cardinals"),
+    "ATL": ("atl", "atlanta falcons", "falcons"),
+    "BAL": ("bal", "baltimore ravens", "ravens"),
+    "BUF": ("buf", "buffalo bills", "bills"),
+    "CAR": ("car", "carolina panthers", "panthers"),
+    "CHI": ("chi", "chicago bears", "bears"),
+    "CIN": ("cin", "cincinnati bengals", "bengals"),
+    "CLE": ("cle", "cleveland browns", "browns"),
+    "DAL": ("dal", "dallas cowboys", "cowboys"),
+    "DEN": ("den", "denver broncos", "broncos"),
+    "DET": ("det", "detroit lions", "lions"),
+    "GB": ("gb", "green bay packers", "packers"),
+    "HOU": ("hou", "houston texans", "texans"),
+    "IND": ("ind", "indianapolis colts", "colts"),
+    "JAX": ("jax", "jacksonville jaguars", "jaguars", "jags"),
+    "KC": ("kc", "kansas city chiefs", "chiefs"),
+    "LA": ("la", "los angeles rams", "rams"),
+    "LAC": ("lac", "los angeles chargers", "chargers"),
+    "LV": ("lv", "las vegas raiders", "raiders"),
+    "MIA": ("mia", "miami dolphins", "dolphins"),
+    "MIN": ("min", "minnesota vikings", "vikings"),
+    "NE": ("ne", "new england patriots", "patriots"),
+    "NO": ("no", "new orleans saints", "saints"),
+    "NYG": ("nyg", "new york giants", "giants"),
+    "NYJ": ("nyj", "new york jets", "jets"),
+    "PHI": ("phi", "philadelphia eagles", "eagles"),
+    "PIT": ("pit", "pittsburgh steelers", "steelers"),
+    "SEA": ("sea", "seattle seahawks", "seahawks"),
+    "SF": ("sf", "san francisco 49ers", "49ers"),
+    "TB": ("tb", "tampa bay buccaneers", "buccaneers", "bucs"),
+    "TEN": ("ten", "tennessee titans", "titans"),
+    "WAS": ("was", "washington commanders", "commanders"),
+}
+STATUS_PHRASES = {
+    "concussion_protocol": ("concussion protocol", "in concussion protocol", "concussion"),
+    "injury_dnp": ("did not practice", "didn t practice", "did not participate",
+                   "didn t participate", "dnp", "non participant"),
+    "questionable": ("questionable",),
+    "doubtful": ("doubtful",),
+    "out": ("ruled out", "out for", "out against", "out sunday", "out saturday",
+            "out monday", "out thursday", "listed out", "listed as out", "inactive",
+            "will not play", "won t play", "will miss", "is out"),
+    "cleared": ("cleared", "cleared to play", "full participant", "no injury designation",
+                "removed from injury report"),
+    "confirmed_starter": ("confirmed starter", "will start", "named starter",
+                          "starting quarterback", "is the starter", "will be the starter"),
+    "conditional_backup": ("conditional backup", "backup quarterback", "will back up",
+                           "backup", "second string", "no 2 quarterback"),
+    "healthy_verified": ("healthy", "no injury", "full practice", "full participant",
+                         "not listed on the injury report"),
+}
+STATUS_CONTRADICTIONS = {
+    "concussion_protocol": ("cleared concussion protocol", "out of concussion protocol",
+                            "cleared the concussion protocol"),
+}
+_NEGATIONS = {"not", "no", "never", "without", "isn", "isnt", "wasn", "wasnt",
+              "aren", "arent", "weren", "werent", "denies", "denied"}
+_COMMENT_RE = re.compile(r"(?s)<!--.*?-->")
+_BLOCK_TAG_RE = re.compile(r"(?is)<(script|style|noscript|template|svg)\b[^>]*>.*?</\1\s*>")
+_HEAD_RE = re.compile(r"(?is)<head\b[^>]*>.*?</head\s*>")
+_TAG_RE = re.compile(r"(?s)<[^>]+>")
+
+
+def _tokens(value: Any) -> List[str]:
+    text = unicodedata.normalize("NFKD", str(value or ""))
+    text = "".join(ch for ch in text if not unicodedata.combining(ch))
+    text = text.casefold().replace("&", " and ")
+    text = re.sub(r"[^a-z0-9]+", " ", text)
+    return [token for token in text.split() if token]
+
+
+def visible_html_text(raw_html: Any) -> str:
+    """Return only rendered page text; discard scripts, styles, head and tags."""
+    text = str(raw_html or "")
+    text = _COMMENT_RE.sub(" ", text)
+    text = _BLOCK_TAG_RE.sub(" ", text)
+    body = re.search(r"(?is)<body\b[^>]*>(.*?)(?:</body\s*>|$)", text)
+    if body:
+        text = body.group(1)
+    else:
+        text = _HEAD_RE.sub(" ", text)
+    text = _TAG_RE.sub(" ", text)
+    text = html_lib.unescape(html_lib.unescape(text))
+    return " ".join(text.split())
+
+
+def _phrase_occurs(tokens: Sequence[str], phrase: Any, *,
+                   reject_next: Optional[Sequence[str]] = None,
+                   reject_prev: Optional[Sequence[str]] = None) -> bool:
+    needle = _tokens(phrase)
+    if not needle:
+        return False
+    size = len(needle)
+    next_bad = set(reject_next or ())
+    prev_bad = set(reject_prev or ())
+    for index in range(0, len(tokens) - size + 1):
+        if list(tokens[index:index + size]) != needle:
+            continue
+        before = tokens[max(0, index - 3):index]
+        if any(word in _NEGATIONS for word in before):
+            continue
+        if index + size < len(tokens) and tokens[index + size] in next_bad:
+            continue
+        if index > 0 and tokens[index - 1] in prev_bad:
+            continue
+        return True
+    return False
+
+
+def _team_supported(tokens: Sequence[str], team: Any) -> Tuple[bool, Optional[str]]:
+    claim = str(team or "").strip()
+    aliases = list(TEAM_ALIASES.get(claim.upper(), ()))
+    if claim:
+        aliases.insert(0, claim)
+    for alias in aliases:
+        if _phrase_occurs(tokens, alias):
+            return True, " ".join(_tokens(alias))
+    return False, None
+
+
+def _status_supported(tokens: Sequence[str], status: Any) -> Tuple[bool, Optional[str]]:
+    status_key = str(status or "").strip()
+    if not status_key:
+        return False, None
+    for phrase in STATUS_CONTRADICTIONS.get(status_key, ()):
+        if _phrase_occurs(tokens, phrase):
+            return False, None
+    for phrase in STATUS_PHRASES.get(status_key, (status_key,)):
+        if status_key == "out" and _tokens(phrase) == ["out"]:
+            if _phrase_occurs(tokens, phrase, reject_next=("of",)):
+                return True, "out"
+            continue
+        if _phrase_occurs(tokens, phrase):
+            return True, " ".join(_tokens(phrase))
+    if _tokens(status_key) == ["out"]:
+        if _phrase_occurs(tokens, "out", reject_next=("of",)):
+            return True, "out"
+    return False, None
+
+
+def verify_official_content(record: Mapping[str, Any]) -> Dict[str, Any]:
+    """Verify visible HTML supports the claimed player, team and injury status."""
+    tokens = _tokens(visible_html_text(record.get("raw_text")))
+    player_claim = " ".join(_tokens(record.get("player")))
+    player_ok = bool(player_claim) and _phrase_occurs(tokens, player_claim)
+    team_ok, team_match = _team_supported(tokens, record.get("team"))
+    status_ok, status_match = _status_supported(tokens, record.get("status"))
+    missing = []
+    if not player_ok:
+        missing.append("player")
+    if not team_ok:
+        missing.append("team")
+    if not status_ok:
+        missing.append("status")
+    verified = not missing
+    return {
+        "verified": verified,
+        "code": "OFFICIAL_CONTENT_VERIFIED" if verified else "OFFICIAL_CONTENT_MISMATCH",
+        "player_supported": player_ok,
+        "team_supported": team_ok,
+        "status_supported": status_ok,
+        "team_evidence": team_match,
+        "status_evidence": status_match,
+        "missing": missing,
+    }
 
 
 @dataclass(frozen=True)
@@ -374,16 +552,32 @@ class IndependentSigner48:
                 record["verification"] = "REJECTED_LATE"
                 record["pre_freeze"] = False
                 record["reason"] = "RETRIEVED_AT_OR_AFTER_CUTOFF"
+                record["content_verified"] = False
+                record["content_verification"] = {"verified": False, "code": "OFFICIAL_CONTENT_NOT_CHECKED"}
             elif record.get("published") and parse_utc(record["published"]) >= freeze:
                 record["verification"] = "REJECTED_LATE"
                 record["pre_freeze"] = False
                 record["reason"] = "PUBLISHED_AT_OR_AFTER_CUTOFF"
+                record["content_verified"] = False
+                record["content_verification"] = {"verified": False, "code": "OFFICIAL_CONTENT_NOT_CHECKED"}
             elif record.get("verification") != "VERIFIED":
                 record["pre_freeze"] = False
-        # Only verified events from verified pages.
+                record["content_verified"] = False
+                record["content_verification"] = {"verified": False, "code": "OFFICIAL_CONTENT_NOT_CHECKED"}
+            else:
+                check = verify_official_content(record)
+                record["content_verified"] = bool(check["verified"])
+                record["content_verification"] = check
+                if not check["verified"]:
+                    record["verification"] = "REJECTED_UNVERIFIED"
+                    record["pre_freeze"] = False
+                    record["reason"] = "CONTENT_MISMATCH"
+        # Only verified pre-freeze events from content-verified pages.
         official["verified_events"] = [
             e for e in official.get("verified_events", [])
-            if any(r.get("verification") == "VERIFIED" and r.get("sha256") == e.get("sha256")
+            if any(r.get("verification") == "VERIFIED" and r.get("pre_freeze") is True
+                   and r.get("content_verified") is True
+                   and r.get("sha256") == e.get("sha256")
                    for r in official.get("records", []))
         ]
         return official
@@ -556,5 +750,231 @@ class IndependentSigner48:
             if temp_root is not None:
                 temp_root.cleanup()
 
+    def run_once(self, archive: Any, *, lease_seconds: Optional[int] = None,
+                 signer_id: str = "research48-signer") -> Dict[str, Any]:
+        """Claim one intake job, acquire/sign before freeze, and report the outcome."""
+        try:
+            verify_runtime_pins()
+        except Exception as exc:
+            result = {"status": "BLOCKED", "reason": f"PIN_CHECK_FAILED: {str(exc)[:200]}",
+                      "bet": "NO BET", "wager": "NO BET", "research_only": True}
+            self.last_result = result
+            return result
+        lease = int(lease_seconds or 60)
+        job = archive.claim_job(signer_id, lease)
+        if job is None:
+            result = {"status": "IDLE", "bet": "NO BET", "wager": "NO BET",
+                      "research_only": True, "phase": "intake", "signer_id": signer_id}
+            self.last_result = result
+            return result
+        job_id = str(job["id"])
+        now = self.clock()
+        if now >= parse_utc(job["deadline_at"]):
+            result = {"status": "IDLE", "reason": "DEADLINE_EXCEEDED", "job_id": job_id,
+                      "bet": "NO BET", "wager": "NO BET", "research_only": True,
+                      "phase": "intake", "signer_id": signer_id}
+            self.last_result = result
+            return result
+        if now >= parse_utc(job["freeze_at"]):
+            result = {"status": "IDLE", "reason": "EVIDENCE_POST_FREEZE", "job_id": job_id,
+                      "bet": "NO BET", "wager": "NO BET", "research_only": True,
+                      "phase": "intake", "signer_id": signer_id}
+            self.last_result = result
+            return result
+        try:
+            result = self.process_job(archive, job)
+        except ArchiveError as exc:
+            result = {"status": "BLOCKED", "reason": str(exc.code), "job_id": job_id,
+                      "bet": "NO BET", "wager": "NO BET", "research_only": True,
+                      "phase": "intake", "signer_id": signer_id}
+            self.last_result = result
+            return result
+        result = dict(result)
+        result.update({"job_id": job_id, "phase": "intake", "signer_id": signer_id,
+                       "wager": "NO BET", "research_only": True})
+        self.last_result = result
+        return result
+
     acquire_and_sign = process_job
     run_intake = process_job
+
+
+@dataclass(frozen=True)
+class SignerConfig:
+    signer_id: str
+    lease_seconds: int = 60
+    poll_seconds: float = 30.0
+    rehearsal_mode: bool = False
+    staging_mode: bool = False
+    work_dir: Optional[Path] = None
+    cache_dir: Optional[Path] = None
+
+
+def signer_env_violations(env: Optional[Mapping[str, str]] = None) -> List[str]:
+    source = os.environ if env is None else env
+    return sorted(name for name in SIGNER_FORBIDDEN_ENV if name in source)
+
+
+def missing_signer_config_names(env: Optional[Mapping[str, str]] = None,
+                               rehearsal: bool = False) -> List[str]:
+    source = os.environ if env is None else env
+    if rehearsal:
+        names = ["RESEARCH42_LOCAL_DB", "RESEARCH42_RECEIPT_KEY"]
+    else:
+        names = ["SUPABASE_URL", "SUPABASE_PUBLISHABLE_KEY", "RESEARCH45_INTAKE_KEY"]
+    missing = [name for name in names if not str(source.get(name) or "").strip()]
+    if not (str(source.get("RESEARCH48_SIGNER_KEY_FILE") or "").strip()
+            or str(source.get("RESEARCH48_SIGNER_KEY") or "").strip()):
+        missing.append("RESEARCH48_SIGNER_KEY_FILE or RESEARCH48_SIGNER_KEY")
+    return sorted(missing)
+
+
+def signer_config_from_env(env: Optional[Mapping[str, str]] = None) -> SignerConfig:
+    source = os.environ if env is None else env
+    violations = signer_env_violations(source)
+    if violations:
+        raise ArchiveError("SIGNER_SECRET_FORBIDDEN",
+                           "independent signer must not hold publication credentials")
+    rehearsal = source.get("RESEARCH42_REHEARSAL_MODE", "0") == "1"
+    staging = source.get("RESEARCH44_STAGING_MODE", "0") == "1"
+    if rehearsal and staging:
+        raise ArchiveError("ARCHIVE_CONFIG", "rehearsal and staging modes are exclusive")
+    missing = [n for n in missing_signer_config_names(source, rehearsal)
+               if "RESEARCH48_SIGNER_KEY" not in n]
+    if missing:
+        raise ArchiveError("ARCHIVE_CONFIG", "missing independent signer configuration: " + ", ".join(missing))
+    signer_id = (source.get("RESEARCH48_SIGNER_ID")
+                 or source.get("RESEARCH42_WORKER_ID")
+                 or f"signer48-{socket.gethostname()}-{os.getpid()}")
+    work_raw = source.get("RESEARCH48_SIGNER_WORK_DIR") or source.get("RESEARCH42_WORK_DIR")
+    cache_raw = source.get("RESEARCH48_SIGNER_CACHE_DIR") or source.get("RESEARCH42_CACHE_DIR")
+    return SignerConfig(
+        signer_id=signer_id,
+        lease_seconds=max(10, int(source.get("RESEARCH48_SIGNER_LEASE_SECONDS", "60"))),
+        poll_seconds=max(1.0, float(source.get("RESEARCH48_SIGNER_POLL_SECONDS", "30"))),
+        rehearsal_mode=rehearsal,
+        staging_mode=staging,
+        work_dir=Path(work_raw) if work_raw else None,
+        cache_dir=Path(cache_raw) if cache_raw else None,
+    )
+
+
+def build_intake_archive48(config: SignerConfig, *, key: str, clock: Optional[Callable[[], dt.datetime]] = None,
+                           env: Optional[Mapping[str, str]] = None,
+                           transport: Optional[Callable[..., Any]] = None):
+    source = os.environ if env is None else env
+    violations = signer_env_violations(source)
+    if violations:
+        raise ArchiveError("SIGNER_SECRET_FORBIDDEN",
+                           "independent signer must not hold publication credentials")
+    from archive48 import GuardedArchive48, LocalArchive48, SupabaseArchive48
+    import http_policy48
+    if config.rehearsal_mode:
+        db = str(source.get("RESEARCH42_LOCAL_DB") or "").strip()
+        receipt_key = str(source.get("RESEARCH42_RECEIPT_KEY") or "")
+        if not db:
+            raise ArchiveError("ARCHIVE_CONFIG", "RESEARCH42_LOCAL_DB required in rehearsal mode")
+        if len(receipt_key) < 32:
+            raise ArchiveError("RECEIPT_KEY_INVALID", "RESEARCH42_RECEIPT_KEY required in rehearsal mode")
+        backend: Any = LocalArchive48(
+            db, receipt_key,
+            key_id=str(source.get("RESEARCH42_RECEIPT_KEY_ID") or "bfo_research26-v1"),
+            clock=clock, attestation_key=key, role=http_policy48.INTAKE_ROLE,
+        )
+    else:
+        base_url = str(source.get("SUPABASE_URL") or "").strip()
+        intake_key = str(source.get("RESEARCH45_INTAKE_KEY") or "").strip()
+        publishable_key = str(source.get("SUPABASE_PUBLISHABLE_KEY") or "").strip()
+        if not base_url or not intake_key or not publishable_key:
+            raise ArchiveError(
+                "ARCHIVE_CONFIG",
+                "SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY and RESEARCH45_INTAKE_KEY are required",
+            )
+        backend = SupabaseArchive48(
+            base_url, intake_key, publishable_key=publishable_key,
+            role=http_policy48.INTAKE_ROLE,
+            schema=str(source.get("RESEARCH42_SCHEMA") or "bfo_research26"),
+            receipt_key=None,
+            key_id=str(source.get("RESEARCH48_SIGNER_KEY_ID") or att48.DEFAULT_KEY_ID),
+            transport=transport,
+        )
+    return GuardedArchive48(
+        backend, now_fn=clock, prospective=True, enforce_card_gate=True,
+        attestation_key=key, publication_only=False,
+    )
+
+
+def build_signer_runtime48(config: SignerConfig, *, clock: Optional[Callable[[], dt.datetime]] = None,
+                           env: Optional[Mapping[str, str]] = None,
+                           transport: Optional[Callable[..., Any]] = None,
+                           archive_transport: Optional[Callable[..., Any]] = None,
+                           custody: Optional[SigningKeyCustody] = None):
+    source = os.environ if env is None else env
+    custody = custody or SigningKeyCustody.from_env(source)
+    assert_key_independent(custody._key, env=source)
+    archive = build_intake_archive48(
+        config, key=custody._key, clock=clock, env=source, transport=archive_transport,
+    )
+    fetcher = StrictHttpsFetcher(transport=transport, clock=clock)
+    signer = IndependentSigner48(
+        custody, fetcher, clock=clock,
+        rehearsal_mode=config.rehearsal_mode, staging_mode=config.staging_mode,
+        work_root=config.work_dir, cache_root=config.cache_dir, env=source,
+    )
+    return archive, signer
+
+
+def poll_loop(signer: IndependentSigner48, archive: Any, stop_event: threading.Event,
+              poll_seconds: float, lease_seconds: int, signer_id: str) -> None:
+    while not stop_event.is_set():
+        try:
+            signer.run_once(archive, lease_seconds=lease_seconds, signer_id=signer_id)
+        except Exception as exc:
+            signer.last_error = type(exc).__name__
+        stop_event.wait(max(1.0, float(poll_seconds)))
+
+
+def main(argv: Optional[Sequence[str]] = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--once", action="store_true",
+                        help="Claim and process one intake job, then exit")
+    args = parser.parse_args(argv)
+    try:
+        verify_runtime_pins()
+        config = signer_config_from_env()
+        archive, signer = build_signer_runtime48(config)
+    except Exception as exc:
+        code = getattr(exc, "code", type(exc).__name__)
+        payload: Dict[str, Any] = {
+            "status": "BLOCKED", "reason": f"CONFIG: {code}", "bet": "NO BET",
+            "wager": "NO BET", "research_only": True, "phase": "intake",
+        }
+        rehearsal = os.environ.get("RESEARCH42_REHEARSAL_MODE", "0") == "1"
+        missing = missing_signer_config_names(os.environ, rehearsal)
+        if missing and code in ("ARCHIVE_CONFIG", "SIGNER_KEY_REQUIRED"):
+            payload["missing_config_names"] = missing
+        violations = signer_env_violations(os.environ)
+        if code == "SIGNER_SECRET_FORBIDDEN" and violations:
+            payload["forbidden_config_names"] = violations
+        print(json.dumps(payload, sort_keys=True))
+        return 1
+    if args.once:
+        result = signer.run_once(
+            archive, lease_seconds=config.lease_seconds, signer_id=config.signer_id,
+        )
+        print(json.dumps(result, sort_keys=True))
+        return 0 if result.get("status") in ("EVIDENCE_COMMITTED", "IDLE") else 1
+    stop_event = threading.Event()
+
+    def _stop(signum, frame):
+        stop_event.set()
+
+    signal.signal(signal.SIGTERM, _stop)
+    signal.signal(signal.SIGINT, _stop)
+    poll_loop(signer, archive, stop_event, config.poll_seconds,
+              config.lease_seconds, config.signer_id)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

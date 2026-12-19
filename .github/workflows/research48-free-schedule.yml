@@ -1,0 +1,83 @@
+name: Research 4.8 free signer and publication schedule
+
+# Research only. NO BET. Free GitHub-hosted runner schedule, no paid service.
+# Two separate jobs use separate credentials and claims:
+#   signer      - intake role + signer key; runs before Wednesday freeze.
+#   publication - publisher role; runs after freeze from persisted inputs.
+# Weeks 16-18 freeze at 11:00 America/New_York (16:00 UTC in EST).
+# Scheduled workflows run only from the default branch; do not enable live
+# staging until the owner approves credentials and the staging run.
+on:
+  workflow_dispatch:
+    inputs:
+      phase:
+        description: "Intake signer or publication tick"
+        required: true
+        default: "signer"
+        type: choice
+        options:
+          - signer
+          - publication
+  schedule:
+    # Before freeze: 13:00 and 15:00 UTC on Wednesdays.
+    - cron: "0 13,15 * * 3"
+    # After freeze: 16:05, 16:15 and 16:25 UTC on Wednesdays.
+    - cron: "5,15,25 16 * * 3"
+permissions:
+  contents: read
+concurrency:
+  group: research48-free-schedule
+  cancel-in-progress: false
+jobs:
+  signer:
+    if: >-
+      (github.event_name == 'workflow_dispatch' && inputs.phase == 'signer') ||
+      (github.event_name == 'schedule' && github.event.schedule == '0 13,15 * * 3')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Materialize owner-only runtime signer key file
+        env:
+          RESEARCH48_SIGNER_KEY: ${{ secrets.RESEARCH48_SIGNER_KEY }}
+        run: |
+          umask 077
+          key_file="$RUNNER_TEMP/research48-signer.key"
+          printf '%s' "$RESEARCH48_SIGNER_KEY" > "$key_file"
+          chmod 600 "$key_file"
+          echo "RESEARCH48_SIGNER_KEY_FILE=$key_file" >> "$GITHUB_ENV"
+      - name: Run independent intake signer once
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+          RESEARCH45_INTAKE_KEY: ${{ secrets.RESEARCH45_INTAKE_KEY }}
+          RESEARCH48_SIGNER_KEY_ID: ${{ secrets.RESEARCH48_SIGNER_KEY_ID }}
+          RESEARCH48_SIGNER_ID: github-intake-${{ github.run_id }}-${{ github.run_attempt }}
+          RESEARCH48_SIGNER_LEASE_SECONDS: "60"
+          RESEARCH42_REHEARSAL_MODE: "0"
+          RESEARCH44_STAGING_MODE: "0"
+        run: python3 research/unified-nfl-4.8/signer48.py --once
+      - name: Remove runtime signer key file
+        if: always()
+        run: rm -f "$RUNNER_TEMP/research48-signer.key"
+  publication:
+    if: >-
+      (github.event_name == 'workflow_dispatch' && inputs.phase == 'publication') ||
+      (github.event_name == 'schedule' && github.event.schedule == '5,15,25 16 * * 3')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run publication-only worker once
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+          RESEARCH45_WORKER_KEY: ${{ secrets.RESEARCH45_WORKER_KEY }}
+          RESEARCH42_RECEIPT_KEY: ${{ secrets.RESEARCH42_RECEIPT_KEY }}
+          RESEARCH42_RECEIPT_KEY_ID: ${{ secrets.RESEARCH42_RECEIPT_KEY_ID }}
+          RESEARCH42_WORKER_HMAC: ${{ secrets.RESEARCH42_WORKER_HMAC }}
+          RESEARCH42_WORKER_ID: github-publication-${{ github.run_id }}-${{ github.run_attempt }}
+          RESEARCH42_SCHEMA: bfo_research26
+          RESEARCH44_STAGING_MODE: "0"
+          RESEARCH48_PROSPECTIVE_MODE: "1"
+        run: python3 research/unified-nfl-4.8/worker48.py --once
