@@ -61,6 +61,15 @@ async function tryRole(db, role, sql, params = []) {
   return result;
 }
 
+async function runRole(db, role, sql, params = []) {
+  await db.exec(`set role ${role}`);
+  try {
+    return await tryQuery(db, sql, params);
+  } finally {
+    await db.exec('reset role');
+  }
+}
+
 async function snapshotCron(db) {
   return (await db.query(
     'select jobid, jobname, schedule, command, active from cron.job order by jobid'
@@ -446,6 +455,131 @@ try {
   check('partial intake (missing evidence) cannot publish a card',
     sealed2.sealed.ok && !partial.ok &&
     /(G47_CARD_EVIDENCE_INVALID|G48_CARD_COVERAGE_MISMATCH)/.test(partial.message), partial.message);
+
+  // Separate intake/publication claim windows enforced by both DB RPCs.
+  async function enqueueWindowJob({ key, slot, freezeOffsetSec }) {
+    const now = new Date((await db.query('select clock_timestamp() as n')).rows[0].n);
+    // Enqueue through the fixed Week 16 closed-probe guard window, then move
+    // only the claim-window timestamps to exercise each phase locally.
+    const fixed = new Date('2026-12-23T16:00:00Z');
+    const fixedDeadline = addSec(fixed, 1800);
+    const kickoff = addSec(fixed, 86400);
+    const spec = {
+      research_only: true, wager: 'NO BET', season: 2026, week: 16, slot,
+      freeze_utc: iso(fixed), deadline_utc: iso(fixedDeadline), kickoffs: [iso(kickoff)],
+      evidence: { mode: 'live_free_sources' },
+    };
+    const job = (await db.query(
+      `select bfo_research26.enqueue_research_job($1,2026,16,$2,$3,$4,$5,$6::jsonb) as j`,
+      [key, slot, iso(fixed), iso(fixedDeadline), iso(kickoff), JSON.stringify(spec)],
+    )).rows[0].j;
+    const freeze = addSec(now, freezeOffsetSec);
+    const deadline = addSec(freeze, 1800);
+    await db.query(
+      `update bfo_research26.jobs set freeze_at=$2::timestamptz, deadline_at=$3::timestamptz
+        where id=$1`, [job.id, iso(freeze), iso(deadline)]);
+    return job;
+  }
+  const claimByIdSql = 'select bfo_research26.claim_research_job_by_id($1,$2,$3) as j';
+  const claimQueueSql = 'select bfo_research26.claim_research_job($1,$2) as j';
+
+  const intakeWindowJob = await enqueueWindowJob({
+    key: 'pglite-claim-intake', slot: 'pglite-claim-intake', freezeOffsetSec: 3600,
+  });
+  const pubBefore = await runRole(db, 'bfo_research_publisher', claimByIdSql,
+    [intakeWindowJob.id, 'pub-before-freeze', 60]);
+  const pubBeforeState = (await db.query(
+    'select status, attempts from bfo_research26.jobs where id=$1', [intakeWindowJob.id])).rows[0];
+  check('publication role cannot claim before freeze (targeted RPC)',
+    pubBefore.ok && pubBefore.rows[0].j === null && pubBeforeState.attempts === 0 &&
+    pubBeforeState.status === 'QUEUED', pubBefore.message || JSON.stringify(pubBeforeState));
+  const intakeBefore = await runRole(db, 'bfo_research_intake', claimByIdSql,
+    [intakeWindowJob.id, 'intake-before-freeze', 60]);
+  check('intake role can claim before freeze (targeted RPC)',
+    intakeBefore.ok && intakeBefore.rows[0].j && intakeBefore.rows[0].j.claimed_by === 'intake-before-freeze',
+    intakeBefore.message || '');
+  const intakeBeforeAgain = await runRole(db, 'bfo_research_intake', claimByIdSql,
+    [intakeWindowJob.id, 'intake-active-lease', 60]);
+  check('active intake claim blocks concurrent intake claim',
+    intakeBeforeAgain.ok && intakeBeforeAgain.rows[0].j === null,
+    intakeBeforeAgain.message || '');
+
+  const queueJob = await enqueueWindowJob({
+    key: 'pglite-claim-queue', slot: 'pglite-claim-queue', freezeOffsetSec: 3600,
+  });
+  const queuePub = await runRole(db, 'bfo_research_publisher', claimQueueSql,
+    ['pub-first', 60]);
+  check('publication role queue claim returns null before freeze',
+    queuePub.ok && queuePub.rows[0].j === null, queuePub.message || '');
+  const queueIntake = await runRole(db, 'bfo_research_intake', claimQueueSql,
+    ['intake-first', 60]);
+  check('intake role queue claim selects pre-freeze job',
+    queueIntake.ok && queueIntake.rows[0].j && queueIntake.rows[0].j.id === queueJob.id,
+    queueIntake.message || JSON.stringify(queueIntake.rows));
+
+  const pubWindowJob = await enqueueWindowJob({
+    key: 'pglite-claim-pub', slot: 'pglite-claim-pub', freezeOffsetSec: -120,
+  });
+  const intakeAfter = await runRole(db, 'bfo_research_intake', claimByIdSql,
+    [pubWindowJob.id, 'intake-after-freeze', 60]);
+  check('intake role cannot claim at/after freeze (targeted RPC)',
+    intakeAfter.ok && intakeAfter.rows[0].j === null,
+    intakeAfter.message || JSON.stringify(intakeAfter.rows));
+  // Simulate an intake claim that was active when freeze arrived: publication
+  // is allowed to supersede it, while active publication leases still serialize.
+  await db.query(
+    `update bfo_research26.jobs
+        set status='CLAIMED', claimed_by='intake-pre-freeze', claimed_at=$2::timestamptz,
+            claim_expires_at=$3::timestamptz, attempts=1
+      where id=$1`,
+    [pubWindowJob.id, iso(addSec(new Date((await db.query(
+      'select clock_timestamp() as n')).rows[0].n), -600)),
+     iso(addSec(new Date((await db.query(
+      'select clock_timestamp() as n')).rows[0].n), 600))]);
+  const pubAfter = await runRole(db, 'bfo_research_publisher', claimByIdSql,
+    [pubWindowJob.id, 'pub-window-a', 60]);
+  check('publication role supersedes pre-freeze intake claim at/after freeze',
+    pubAfter.ok && pubAfter.rows[0].j && pubAfter.rows[0].j.claimed_by === 'pub-window-a' &&
+    pubAfter.rows[0].j.attempts === 2, pubAfter.message || JSON.stringify(pubAfter.rows));
+  const pubActive = await runRole(db, 'bfo_research_worker', claimByIdSql,
+    [pubWindowJob.id, 'pub-window-b', 60]);
+  check('active publication claim blocks second publication claim (targeted RPC)',
+    pubActive.ok && pubActive.rows[0].j === null, pubActive.message || '');
+  await db.query(
+    `update bfo_research26.jobs set claim_expires_at = clock_timestamp() - interval '1 second'
+      where id=$1`, [pubWindowJob.id]);
+  const pubRestart = await runRole(db, 'bfo_research_publisher', claimByIdSql,
+    [pubWindowJob.id, 'pub-restart', 60]);
+  check('publication claim recovers after lease expiry on fresh claim (restart)',
+    pubRestart.ok && pubRestart.rows[0].j && pubRestart.rows[0].j.claimed_by === 'pub-restart' &&
+    pubRestart.rows[0].j.attempts === 3, pubRestart.message || JSON.stringify(pubRestart.rows));
+
+  const concurrentJob = await enqueueWindowJob({
+    key: 'pglite-claim-concurrent', slot: 'pglite-claim-concurrent', freezeOffsetSec: -120,
+  });
+  const concurrent = [];
+  for (let i = 0; i < 6; i += 1) {
+    concurrent.push(await tryQuery(db, claimQueueSql, [`pub-concurrent-${i}`, 60]));
+  }
+  const concurrentWinners = concurrent.filter((r) => r.ok && r.rows[0].j !== null);
+  const concurrentState = (await db.query(
+    'select attempts from bfo_research26.jobs where id=$1', [concurrentJob.id])).rows[0];
+  check('repeated publication queue claims yield exactly one winner',
+    concurrentWinners.length === 1 && concurrentState.attempts === 1,
+    JSON.stringify({ winners: concurrentWinners.length, attempts: concurrentState.attempts,
+      errors: concurrent.filter((r) => !r.ok).map((r) => r.message) }));
+
+  const deadlineJob = await enqueueWindowJob({
+    key: 'pglite-claim-deadline', slot: 'pglite-claim-deadline', freezeOffsetSec: -7200,
+  });
+  const deadlinePub = await runRole(db, 'bfo_research_publisher', claimByIdSql,
+    [deadlineJob.id, 'pub-late', 60]);
+  const deadlineState = (await db.query(
+    'select status, last_error from bfo_research26.jobs where id=$1', [deadlineJob.id])).rows[0];
+  check('both roles return null at/after deadline and job expires',
+    deadlinePub.ok && deadlinePub.rows[0].j === null &&
+    deadlineState.status === 'EXPIRED' && deadlineState.last_error === 'DEADLINE_EXCEEDED',
+    deadlinePub.message || JSON.stringify(deadlineState));
 } finally {
   await db.exec('rollback');
 }

@@ -1068,6 +1068,167 @@ grant execute on function bfo_research26.get_research_binding(uuid)
     to bfo_research_intake, bfo_research_publisher;
 
 -- ---------------------------------------------------------------------------
+-- 7b) Separate intake and publication claim windows, enforced in DB RPCs.
+--     Intake may claim only strictly before freeze_at. Publication may claim
+--     only at/after freeze_at and strictly before deadline_at. A publication
+--     claim may supersede an intake claim made before freeze_at, while active
+--     publication claims still serialize. Expired leases are reclaimable.
+-- ---------------------------------------------------------------------------
+create or replace function bfo_research26.claim_research_job(
+    p_worker_id text,
+    p_lease_seconds integer default 300
+) returns jsonb
+language plpgsql
+security definer
+set search_path = bfo_research26, pg_catalog
+as $$
+declare
+    v_now timestamptz := clock_timestamp();
+    v_role text := lower(coalesce(current_setting('role', true), ''));
+    v_is_admin boolean;
+    v_is_intake boolean;
+    v_is_publisher boolean;
+    v_id uuid;
+    v_job bfo_research26.jobs%rowtype;
+    v_phase text;
+begin
+    if p_worker_id is null or length(trim(p_worker_id)) = 0 then
+        raise exception 'INVALID_WORKER' using errcode = '22023';
+    end if;
+    if p_lease_seconds is null or p_lease_seconds < 1 then
+        raise exception 'INVALID_LEASE' using errcode = '22023';
+    end if;
+    v_is_admin := v_role in ('', 'none', current_user::text);
+    v_is_intake := v_role = 'bfo_research_intake';
+    v_is_publisher := v_role in ('bfo_research_publisher', 'bfo_research_worker');
+    if not (v_is_admin or v_is_intake or v_is_publisher) then
+        raise exception 'G48_CLAIM_ROLE_FORBIDDEN' using errcode = '42501';
+    end if;
+
+    update bfo_research26.jobs
+        set status = 'EXPIRED',
+            last_error = 'DEADLINE_EXCEEDED',
+            updated_at = v_now
+        where status in ('QUEUED', 'CLAIMED') and v_now >= deadline_at;
+
+    select id into v_id
+        from bfo_research26.jobs
+        where (
+            (v_is_intake or v_is_admin)
+            and v_now < freeze_at and v_now < deadline_at
+            and (status = 'QUEUED' or (status = 'CLAIMED' and claim_expires_at <= v_now))
+        ) or (
+            (v_is_publisher or v_is_admin)
+            and v_now >= freeze_at and v_now < deadline_at
+            and (status = 'QUEUED' or (status = 'CLAIMED'
+                 and (claim_expires_at <= v_now or claimed_at < freeze_at)))
+        )
+        order by created_at, id
+        for update skip locked
+        limit 1;
+    if v_id is null then
+        return null;
+    end if;
+
+    update bfo_research26.jobs
+        set status = 'CLAIMED',
+            claimed_by = p_worker_id,
+            claimed_at = v_now,
+            claim_expires_at = v_now + make_interval(secs => p_lease_seconds::double precision),
+            attempts = attempts + 1,
+            updated_at = v_now
+        where id = v_id
+        returning * into v_job;
+    v_phase := case when v_now < v_job.freeze_at then 'intake' else 'publication' end;
+    insert into bfo_research26.audit_events(job_id, event, at, actor, detail)
+        values (v_id, 'JOB_CLAIMED', v_now, p_worker_id,
+                jsonb_build_object('attempt', v_job.attempts, 'phase', v_phase));
+    return to_jsonb(v_job);
+end;
+$$;
+
+create or replace function bfo_research26.claim_research_job_by_id(
+    p_job_id uuid,
+    p_worker_id text,
+    p_lease_seconds integer default 300
+) returns jsonb
+language plpgsql
+security definer
+set search_path = bfo_research26, pg_catalog
+as $$
+declare
+    v_now timestamptz := clock_timestamp();
+    v_role text := lower(coalesce(current_setting('role', true), ''));
+    v_is_admin boolean;
+    v_is_intake boolean;
+    v_is_publisher boolean;
+    v_job bfo_research26.jobs%rowtype;
+    v_phase text;
+begin
+    if p_job_id is null then
+        raise exception 'JOB_NOT_FOUND' using errcode = 'P0002';
+    end if;
+    if p_worker_id is null or length(trim(p_worker_id)) = 0 then
+        raise exception 'INVALID_WORKER' using errcode = '22023';
+    end if;
+    if p_lease_seconds is null or p_lease_seconds < 1 then
+        raise exception 'INVALID_LEASE' using errcode = '22023';
+    end if;
+    v_is_admin := v_role in ('', 'none', current_user::text);
+    v_is_intake := v_role = 'bfo_research_intake';
+    v_is_publisher := v_role in ('bfo_research_publisher', 'bfo_research_worker');
+    if not (v_is_admin or v_is_intake or v_is_publisher) then
+        raise exception 'G48_CLAIM_ROLE_FORBIDDEN' using errcode = '42501';
+    end if;
+
+    update bfo_research26.jobs
+        set status = 'EXPIRED', last_error = 'DEADLINE_EXCEEDED', updated_at = v_now
+        where id = p_job_id and status in ('QUEUED', 'CLAIMED') and v_now >= deadline_at;
+
+    select * into v_job from bfo_research26.jobs where id = p_job_id for update;
+    if not found then
+        raise exception 'JOB_NOT_FOUND' using errcode = 'P0002';
+    end if;
+    if v_now < v_job.freeze_at then
+        if not (v_is_admin or v_is_intake) then
+            return null;
+        end if;
+        if not (v_job.status = 'QUEUED'
+             or (v_job.status = 'CLAIMED' and v_job.claim_expires_at <= v_now)) then
+            return null;
+        end if;
+        v_phase := 'intake';
+    elsif v_now < v_job.deadline_at then
+        if not (v_is_admin or v_is_publisher) then
+            return null;
+        end if;
+        if not (v_job.status = 'QUEUED'
+             or (v_job.status = 'CLAIMED'
+                 and (v_job.claim_expires_at <= v_now or v_job.claimed_at < v_job.freeze_at))) then
+            return null;
+        end if;
+        v_phase := 'publication';
+    else
+        return null;
+    end if;
+
+    update bfo_research26.jobs
+        set status = 'CLAIMED',
+            claimed_by = p_worker_id,
+            claimed_at = v_now,
+            claim_expires_at = v_now + make_interval(secs => p_lease_seconds::double precision),
+            attempts = attempts + 1,
+            updated_at = v_now
+        where id = p_job_id
+        returning * into v_job;
+    insert into bfo_research26.audit_events(job_id, event, at, actor, detail)
+        values (p_job_id, 'JOB_CLAIMED', v_now, p_worker_id,
+                jsonb_build_object('attempt', v_job.attempts, 'targeted', true, 'phase', v_phase));
+    return to_jsonb(v_job);
+end;
+$$;
+
+-- ---------------------------------------------------------------------------
 -- 8) No scheduler or pg_net changes. Revoke broad role access and grant only
 --    explicit split-role RPCs on the existing research schema objects.
 -- ---------------------------------------------------------------------------

@@ -3,18 +3,19 @@
   "branch": "research/unified-nfl-4.8-readiness",
   "base_commit": "2cb371fe102f7c365d2dd2243072487bac516d7b",
   "previous_audit_commit": "bcc39e82447da5754bdc78de94d304202cfb18b6",
+  "preserved_commit": "be67262621473ce9088928931c458284cb2595c8",
   "research_only": true,
   "wager": "NO BET",
   "production_changes": false,
   "live_calls_made": false,
   "local_tests": {
-    "combined_48": {"passed": 56, "total": 56, "log": "logs/local_tests_48.log"},
+    "combined_48": {"passed": 59, "total": 59, "log": "logs/local_tests_48.log"},
     "week16_lifecycle_48": {"passed": 7, "total": 7, "log": "logs/week16_lifecycle_48.log"},
     "acquisition_integration_48": {"passed": 2, "total": 2, "log": "logs/acquisition_integration_48.log"},
-    "readiness_repairs_48": {"passed": 12, "total": 12, "log": "logs/readiness_repairs_48.log"},
+    "readiness_repairs_48": {"passed": 14, "total": 14, "log": "logs/readiness_repairs_48.log"},
     "forged_evidence_matrix_48": {"passed": 9, "total": 9, "log": "logs/forged_evidence_matrix_48.log"},
     "archive_replay_48": {"passed": 7, "total": 7, "log": "logs/archive_replay_48.log"},
-    "policy_48": {"passed": 11, "total": 11, "log": "logs/policy_tests_48.log"},
+    "policy_48": {"passed": 12, "total": 12, "log": "logs/policy_tests_48.log"},
     "readiness_metadata_48": {"passed": 8, "total": 8, "log": "logs/readiness_metadata_48.log"},
     "regression_42": {"passed": 34, "total": 34, "log": "logs/regression_42_tests.log"},
     "regression_44": {"passed": 5, "total": 5, "log": "logs/regression_44_tests.log"},
@@ -26,21 +27,31 @@
     "baseline_upgrade_006_007_008": {"passed": 22, "total": 22, "log": "logs/verify_upgrade_006_to_008.log"},
     "baseline_compat_46_guard_rollback": {"passed": 9, "total": 9, "log": "logs/verify_46_compat_48.log"},
     "structural_candidate_over_001_007": {
-      "passed": 43, "total": 43, "log": "logs/verify_structural_candidate_48.log",
+      "passed": 54, "total": 54, "log": "logs/verify_structural_candidate_48.log",
       "schedulers_preserved_exactly": 8,
       "net_changed": false,
       "section_8_removed": true,
       "review_candidate_only": true,
-      "same_count_substituted_card_game_id_rejected": true
+      "same_count_substituted_card_game_id_rejected": true,
+      "separate_claim_windows_enforced": true,
+      "concurrent_claim_and_restart_covered": true
     }
   },
   "go_no_go": {
     "separate_signer_key_custody": {"local": "GO", "live": "NO-GO"},
     "independent_source_retrieval": {"local": "GO", "live": "NO-GO"},
+    "player_and_game_specific_injury_attribution": {"local": "GO", "live": "NO-GO"},
     "official_content_player_team_status_verification": {"local": "GO", "live": "NO-GO"},
     "canonical_document_and_full_slate_binding": {"local": "GO", "live": "NO-GO"},
     "card_slate_game_id_exact_equality_python_and_sql": {"local": "GO", "live": "NO-GO"},
+    "separate_intake_publication_claim_windows": {"local": "GO", "live": "NO-GO"},
     "executable_signer_entrypoint_and_free_schedule": {"local": "GO", "live": "NO-GO"},
+    "independent_scheduler_free_of_github_actions_delays": {
+      "local": "BLOCKED",
+      "live": "NO-GO",
+      "blocker": "SCHEDULER_BLOCKER.md",
+      "reason": "No existing free scheduler can run the separate intake signer; pg_cron and Cloudflare only wake publication /tick and the single free Render service is publication-only."
+    },
     "default_acquisition_and_live_snapshot_builder_path": {"local": "GO", "live": "NO-GO"},
     "publication_only_permissions": {"local": "GO", "live": "NO-GO"},
     "structural_migration_candidate_no_scheduler_replacement": {"local_pglite": "GO", "live": "NO-GO"},
@@ -57,6 +68,7 @@
   "unresolved": [
     "Structural candidate migration review and any live staging apply require separate explicit approval.",
     "Independent signer service/key provisioning, free schedule secret setup and default-branch enablement require separate approval.",
+    "Finding 3 blocker: no existing free scheduler can run the separate intake signer without GitHub Actions; see SCHEDULER_BLOCKER.md.",
     "Live staging Week 16 publication remains NO-GO until approved staging dry run succeeds."
   ]
 }

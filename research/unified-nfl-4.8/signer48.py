@@ -118,6 +118,15 @@ _COMMENT_RE = re.compile(r"(?s)<!--.*?-->")
 _BLOCK_TAG_RE = re.compile(r"(?is)<(script|style|noscript|template|svg)\b[^>]*>.*?</\1\s*>")
 _HEAD_RE = re.compile(r"(?is)<head\b[^>]*>.*?</head\s*>")
 _TAG_RE = re.compile(r"(?s)<[^>]+>")
+_BLOCK_TAG_RE = re.compile(
+    r"(?is)</?(?:p|div|li|ul|ol|tr|td|th|table|thead|tbody|tfoot|section|article|"
+    r"aside|header|footer|h[1-6]|br|blockquote|figure|figcaption|main|nav)\b[^>]*>"
+)
+_CLAUSE_SPLIT_RE = re.compile(
+    r"(?is)\s*(?:[;!?]+|\.(?=\s|$)|,\s*(?:while|but|however|whereas)\b|"
+    r"\b(?:while|whereas)\b)"
+)
+_GAME_ID_RE = re.compile(r"^\d{4}_(\d{1,2})_([A-Za-z0-9]+)_([A-Za-z0-9]+)$")
 
 
 def _tokens(value: Any) -> List[str]:
@@ -128,8 +137,7 @@ def _tokens(value: Any) -> List[str]:
     return [token for token in text.split() if token]
 
 
-def visible_html_text(raw_html: Any) -> str:
-    """Return only rendered page text; discard scripts, styles, head and tags."""
+def _visible_html_blocks(raw_html: Any) -> str:
     text = str(raw_html or "")
     text = _COMMENT_RE.sub(" ", text)
     text = _BLOCK_TAG_RE.sub(" ", text)
@@ -138,9 +146,25 @@ def visible_html_text(raw_html: Any) -> str:
         text = body.group(1)
     else:
         text = _HEAD_RE.sub(" ", text)
+    text = _BLOCK_TAG_RE.sub("\n", text)
     text = _TAG_RE.sub(" ", text)
-    text = html_lib.unescape(html_lib.unescape(text))
-    return " ".join(text.split())
+    return html_lib.unescape(html_lib.unescape(text))
+
+
+def visible_html_text(raw_html: Any) -> str:
+    """Return only rendered page text; discard scripts, styles, head and tags."""
+    return " ".join(_visible_html_blocks(raw_html).split())
+
+
+def visible_html_segments(raw_html: Any) -> List[str]:
+    """Split visible text into sentences/clauses for local attribution."""
+    blocks: List[str] = []
+    for line in _visible_html_blocks(raw_html).replace("\xa0", " ").splitlines():
+        for clause in _CLAUSE_SPLIT_RE.split(line):
+            normalized = " ".join(clause.split())
+            if normalized:
+                blocks.append(normalized)
+    return blocks
 
 
 def _phrase_occurs(tokens: Sequence[str], phrase: Any, *,
@@ -197,13 +221,65 @@ def _status_supported(tokens: Sequence[str], status: Any) -> Tuple[bool, Optiona
     return False, None
 
 
+def _game_supported(tokens: Sequence[str], game: Any) -> Tuple[bool, Optional[str]]:
+    """Require current-game evidence and reject previous/other-game attribution."""
+    claim = str(game or "").strip()
+    match = _GAME_ID_RE.match(claim)
+    if not match:
+        return False, None
+    week = int(match.group(1))
+    teams = (match.group(2).upper(), match.group(3).upper())
+    for marker in ("last week", "previous week", "prior week", "week before",
+                   "last game", "previous game", "prior game"):
+        if _phrase_occurs(tokens, marker):
+            return False, None
+    for index, token in enumerate(tokens[:-1]):
+        if token in ("week", "wk") and tokens[index + 1].isdigit():
+            if int(tokens[index + 1]) != week:
+                return False, None
+    week_ok = _phrase_occurs(tokens, f"week {week}") or _phrase_occurs(tokens, f"wk {week}")
+    if not week_ok:
+        week_ok = any(token in (f"week{week}", f"wk{week}") for token in tokens)
+    if not week_ok:
+        return False, None
+    for team in teams:
+        supported, _ = _team_supported(tokens, team)
+        if not supported:
+            return False, None
+    return True, f"week {week}; " + "; ".join(t.lower() for t in teams)
+
+
 def verify_official_content(record: Mapping[str, Any]) -> Dict[str, Any]:
-    """Verify visible HTML supports the claimed player, team and injury status."""
-    tokens = _tokens(visible_html_text(record.get("raw_text")))
+    """Verify one visible segment attributes player, team, status and game."""
     player_claim = " ".join(_tokens(record.get("player")))
-    player_ok = bool(player_claim) and _phrase_occurs(tokens, player_claim)
-    team_ok, team_match = _team_supported(tokens, record.get("team"))
-    status_ok, status_match = _status_supported(tokens, record.get("status"))
+    evaluated: List[Dict[str, Any]] = []
+    for segment in visible_html_segments(record.get("raw_text")):
+        tokens = _tokens(segment)
+        player_ok = bool(player_claim) and _phrase_occurs(tokens, player_claim)
+        team_ok, team_match = _team_supported(tokens, record.get("team"))
+        status_ok, status_match = _status_supported(tokens, record.get("status"))
+        game_ok, game_match = _game_supported(tokens, record.get("game"))
+        evaluated.append({
+            "player": player_ok, "team": team_ok, "status": status_ok, "game": game_ok,
+            "team_evidence": team_match, "status_evidence": status_match,
+            "game_evidence": game_match,
+        })
+    full = next((item for item in evaluated if all(
+        item[key] for key in ("player", "team", "status", "game")
+    )), None)
+    if full is not None:
+        chosen = full
+    else:
+        status_pool = [item for item in evaluated if item["status"]]
+        player_pool = [item for item in evaluated if item["player"]]
+        pool = status_pool or player_pool or evaluated
+        chosen = max(pool, key=lambda item: sum(
+            bool(item[key]) for key in ("player", "team", "status", "game")
+        )) if pool else None
+    player_ok = bool(chosen and chosen["player"])
+    team_ok = bool(chosen and chosen["team"])
+    status_ok = bool(chosen and chosen["status"])
+    game_ok = bool(chosen and chosen["game"])
     missing = []
     if not player_ok:
         missing.append("player")
@@ -211,6 +287,8 @@ def verify_official_content(record: Mapping[str, Any]) -> Dict[str, Any]:
         missing.append("team")
     if not status_ok:
         missing.append("status")
+    if not game_ok:
+        missing.append("game")
     verified = not missing
     return {
         "verified": verified,
@@ -218,8 +296,11 @@ def verify_official_content(record: Mapping[str, Any]) -> Dict[str, Any]:
         "player_supported": player_ok,
         "team_supported": team_ok,
         "status_supported": status_ok,
-        "team_evidence": team_match,
-        "status_evidence": status_match,
+        "game_supported": game_ok,
+        "team_evidence": chosen.get("team_evidence") if chosen else None,
+        "status_evidence": chosen.get("status_evidence") if chosen else None,
+        "game_evidence": chosen.get("game_evidence") if chosen else None,
+        "attribution": "single_segment",
         "missing": missing,
     }
 

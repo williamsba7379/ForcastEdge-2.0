@@ -82,4 +82,6 @@ with an intake role or a signing key.
   workflow uses `signer48.py --once` before the Wednesday freeze and
   `worker48.py --once` after it. Scheduled workflows run only on the default
   branch; do not enable this for live staging until credentials and the
-  staging dry run are approved. No paid service is used.
+  staging dry run are approved. No paid service is used. This schedule is not
+  independent of GitHub Actions delays; see `SCHEDULER_BLOCKER.md` for the
+  unresolved free independent signer scheduler blocker.

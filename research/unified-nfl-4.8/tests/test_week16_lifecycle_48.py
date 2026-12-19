@@ -34,7 +34,8 @@ from worker import WorkerConfig  # noqa: E402
 VERIFIED_HTML = (
     "<html><head><title>Week 16 practice update</title>"
     "<meta property=\"article:published_time\" content=\"2026-12-23T13:00:00Z\">"
-    "</head><body>Jacksonville Jaguars said Test Player is questionable.</body></html>"
+    "</head><body>Jacksonville Jaguars said Test Player is questionable for Sunday's "
+    "Week 16 game against the Texans.</body></html>"
 )
 
 
@@ -255,8 +256,8 @@ class Week16LifecycleTests(unittest.TestCase):
         _pub_backend, _pub_archive, worker_early = self._publisher(worker_id="worker-early-pub")
         too_early = worker_early.run_once()
         self.assertEqual(too_early["status"], "IDLE")
-        self.assertEqual(too_early["reason"], "BEFORE_FREEZE")
         self.assertEqual(too_early["bet"], "NO BET")
+        self.assertEqual(backend.get_job(job["id"])["status"], "QUEUED")
         self.assertEqual(backend.counts()["archive_cards"], 0)
         # After the publication deadline the job is blocked and no card is written.
         self.clock.set("2026-12-23T16:31:00Z")
@@ -348,9 +349,8 @@ class Week16LifecycleTests(unittest.TestCase):
         self.clock.set(WEEK16_FREEZE)
         result = signer.run_once(intake_archive, lease_seconds=60, signer_id="signer-entry-freeze")
         self.assertEqual(result["status"], "IDLE")
-        self.assertEqual(result["reason"], "EVIDENCE_POST_FREEZE")
-        self.assertEqual(result["job_id"], job["id"])
         self.assertEqual(result["phase"], "intake")
+        self.assertEqual(backend.get_job(job["id"])["status"], "QUEUED")
         self.assertEqual(result["bet"], "NO BET")
         self.assertEqual(backend.get_prefreeze_inputs(job["id"]), [])
         self.assertEqual(backend.get_evidence(job["id"]), [])

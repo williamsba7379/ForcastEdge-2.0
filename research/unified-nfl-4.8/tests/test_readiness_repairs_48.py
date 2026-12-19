@@ -9,6 +9,7 @@ import os
 import stat
 import sys
 import tempfile
+import threading
 import unittest
 from pathlib import Path
 
@@ -32,6 +33,7 @@ from helpers48 import (  # noqa: E402
     fixture_expected_slate, fixture_snapshot_builder, fixture_transport,
     week16_fixture, week16_job_spec,
 )
+import http_policy48  # noqa: E402
 import prefreeze48  # noqa: E402
 import signer48  # noqa: E402
 from source_auth import SourceAuthenticator  # noqa: E402
@@ -289,7 +291,10 @@ class CanonicalBindingRepairTests(unittest.TestCase):
                 f"</head><body>{body}</body></html>"
             )
 
-        good = acquire(page("Jacksonville Jaguars coach said Verified Player is questionable."))
+        good = acquire(page(
+            "Jacksonville Jaguars coach said Verified Player is questionable for "
+            "Week 16 against the Texans."
+        ))
         record = good["records"][0]
         self.assertEqual(record["verification"], "VERIFIED")
         self.assertTrue(record["content_verified"])
@@ -297,14 +302,54 @@ class CanonicalBindingRepairTests(unittest.TestCase):
         self.assertTrue(record["content_verification"]["player_supported"])
         self.assertTrue(record["content_verification"]["team_supported"])
         self.assertTrue(record["content_verification"]["status_supported"])
+        self.assertTrue(record["content_verification"]["game_supported"])
+        self.assertEqual(record["content_verification"]["game_evidence"], "week 16; jax; hou")
         self.assertEqual(len(good["verified_events"]), 1)
 
         cases = {
-            "wrong_player": ("Jaguars coach said Other Player is questionable.", "player"),
-            "wrong_team": ("Coach said Verified Player is questionable.", "team"),
-            "wrong_status": ("Jaguars coach said Verified Player is out for Sunday.", "status"),
-            "negated_status": ("Jaguars coach said Verified Player is not questionable.", "status"),
-            "script_only": ("Jaguars practice update.", "player"),
+            "wrong_player": (
+                "Jaguars coach said Other Player is questionable for Week 16 against the Texans.",
+                "player",
+            ),
+            "wrong_team": (
+                "Coach said Verified Player is questionable for Week 16 against the Texans.",
+                "team",
+            ),
+            "wrong_status": (
+                "Jaguars coach said Verified Player is out for Week 16 against the Texans.",
+                "status",
+            ),
+            "negated_status": (
+                "Jaguars coach said Verified Player is not questionable for Week 16 against the Texans.",
+                "status",
+            ),
+            "script_only": ("Jaguars Week 16 practice update against the Texans.", "player"),
+            "other_player_other_sentence": (
+                "Other Player is questionable for Week 16 against the Texans. "
+                "Verified Player is healthy for Week 16 against the Texans.",
+                "player",
+            ),
+            "other_player_same_sentence": (
+                "Other Player is questionable for Week 16 against the Texans, "
+                "while Verified Player is healthy.",
+                "player",
+            ),
+            "previous_game_last_week": (
+                "Jaguars coach said Verified Player was questionable last week against the Texans.",
+                "game",
+            ),
+            "previous_game_week_15": (
+                "Jaguars coach said Verified Player is questionable for Week 15 against the Texans.",
+                "game",
+            ),
+            "wrong_opponent": (
+                "Jaguars coach said Verified Player is questionable for Week 16 against the Colts.",
+                "game",
+            ),
+            "missing_game_context": (
+                "Jaguars coach said Verified Player is questionable for Sunday.",
+                "game",
+            ),
         }
         for name, (body, missing_field) in cases.items():
             with self.subTest(case=name):
@@ -381,6 +426,128 @@ class CanonicalBindingRepairTests(unittest.TestCase):
             self.assertEqual(ctx.exception.code, "SNAPSHOT_DOCUMENT_MISMATCH")
             self.assertEqual(intake_backend.get_prefreeze_inputs(job2["id"]), [])
             self.assertIsNone(intake_backend.get_prefreeze_bundle(job2["id"]))
+
+
+class ClaimWindowTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.db_path = Path(self.tmp.name) / "claim-windows.sqlite3"
+        self.clock = MutableClock("2026-12-23T15:06:00Z")
+        self.fixture = week16_fixture()
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def _backend(self, role):
+        return LocalArchive48(
+            self.db_path, RECEIPT_KEY, clock=self.clock,
+            attestation_key=ATTESTATION_KEY, role=role,
+        )
+
+    def _enqueue(self, backend, key="research48-claim", slot="research48-w16-claim"):
+        spec = week16_job_spec(self.fixture, slot=slot)
+        kickoff = parse_utc(min(iso_us(parse_utc(g["date"]))
+                                for g in self.fixture["document"]["games"]))
+        return backend.enqueue_job(
+            key, 2026, 16, slot, parse_utc(WEEK16_FREEZE),
+            parse_utc(WEEK16_DEADLINE), kickoff, spec,
+        )
+
+    def test_claim_windows_reject_wrong_role_and_respect_boundaries(self):
+        intake = self._backend(http_policy48.INTAKE_ROLE)
+        job = self._enqueue(intake)
+        early_pub = self._backend(http_policy48.PUBLISHER_ROLE)
+        self.assertIsNone(early_pub.claim_job("pub-early", 60))
+        state = intake.get_job(job["id"])
+        self.assertEqual(state["status"], "QUEUED")
+        self.assertEqual(state["attempts"], 0)
+
+        claimed = intake.claim_job("intake-a", 60)
+        self.assertEqual(claimed["id"], job["id"])
+        self.assertEqual(claimed["claimed_by"], "intake-a")
+        self.assertEqual(claimed["attempts"], 1)
+        self.assertIsNone(self._backend(http_policy48.INTAKE_ROLE).claim_job("intake-b", 60))
+
+        # At freeze, intake claims are closed; publication may supersede the
+        # pre-freeze intake claim immediately, but a second publisher is blocked.
+        self.clock.set(WEEK16_FREEZE)
+        self.assertIsNone(self._backend(http_policy48.INTAKE_ROLE).claim_job("intake-late", 60))
+        publication = early_pub.claim_job("pub-a", 60)
+        self.assertIsNotNone(publication)
+        self.assertEqual(publication["claimed_by"], "pub-a")
+        self.assertEqual(publication["attempts"], 2)
+        self.assertIsNone(self._backend(http_policy48.PUBLISHER_ROLE).claim_job("pub-b", 60))
+
+        # A fresh publisher process reclaims after lease expiry.
+        self.clock.set("2026-12-23T16:01:01Z")
+        restarted = self._backend(http_policy48.PUBLISHER_ROLE)
+        recovered = restarted.claim_job("pub-restart", 60)
+        self.assertIsNotNone(recovered)
+        self.assertEqual(recovered["claimed_by"], "pub-restart")
+        self.assertEqual(recovered["attempts"], 3)
+
+        # At/after deadline no role can claim and the job expires.
+        self.clock.set(WEEK16_DEADLINE)
+        self.assertIsNone(restarted.claim_job("pub-deadline", 60))
+        expired = restarted.get_job(job["id"])
+        self.assertEqual(expired["status"], "EXPIRED")
+        self.assertEqual(expired["last_error"], "DEADLINE_EXCEEDED")
+
+    def test_concurrent_claims_single_winner_and_restart_recovery(self):
+        intake = self._backend(http_policy48.INTAKE_ROLE)
+        job = self._enqueue(intake)
+        workers = 6
+        barrier = threading.Barrier(workers)
+        results = []
+        lock = threading.Lock()
+
+        def claim(index):
+            backend = self._backend(http_policy48.INTAKE_ROLE)
+            barrier.wait(timeout=10)
+            result = backend.claim_job(f"intake-concurrent-{index}", 60)
+            with lock:
+                results.append(result)
+
+        threads = [threading.Thread(target=claim, args=(i,)) for i in range(workers)]
+        for thread in threads:
+            thread.start()
+        for thread in threads:
+            thread.join(timeout=20)
+        winners = [r for r in results if r is not None]
+        self.assertEqual(len(winners), 1)
+        state = intake.get_job(job["id"])
+        self.assertEqual(state["attempts"], 1)
+        self.assertEqual(state["claimed_by"], winners[0]["claimed_by"])
+
+        # Restart after lease expiry recovers the same job without duplication.
+        self.clock.set("2026-12-23T15:07:01Z")
+        recovered = self._backend(http_policy48.INTAKE_ROLE).claim_job("intake-restart", 60)
+        self.assertEqual(recovered["id"], job["id"])
+        self.assertEqual(recovered["claimed_by"], "intake-restart")
+        self.assertEqual(recovered["attempts"], 2)
+
+        # Concurrent publication claims at freeze still produce one winner.
+        self.clock.set(WEEK16_FREEZE)
+        pub_barrier = threading.Barrier(workers)
+        pub_results = []
+
+        def publish_claim(index):
+            backend = self._backend(http_policy48.PUBLISHER_ROLE)
+            pub_barrier.wait(timeout=10)
+            result = backend.claim_job(f"pub-concurrent-{index}", 60)
+            with lock:
+                pub_results.append(result)
+
+        pub_threads = [threading.Thread(target=publish_claim, args=(i,)) for i in range(workers)]
+        for thread in pub_threads:
+            thread.start()
+        for thread in pub_threads:
+            thread.join(timeout=20)
+        pub_winners = [r for r in pub_results if r is not None]
+        self.assertEqual(len(pub_winners), 1)
+        final_state = intake.get_job(job["id"])
+        self.assertEqual(final_state["attempts"], 3)
+        self.assertEqual(final_state["claimed_by"], pub_winners[0]["claimed_by"])
 
 
 if __name__ == "__main__":

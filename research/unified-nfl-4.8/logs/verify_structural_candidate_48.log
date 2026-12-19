@@ -32,7 +32,7 @@ PASS card with mismatched canonical document binding rejected :: G48_CARD_BINDIN
 PASS card with same-count substituted game ID rejected :: G48_CARD_SLATE_MISMATCH
 PASS two-game card with one substituted game (same count) rejected :: G48_CARD_SLATE_MISMATCH
 PASS bound research-only NO BET card inserts
-PASS publication binding stores exact document/slate/bundle hashes :: {"bundle_sha256":"99c0446832965b0326a5caeaa435e1a0d63adcec7522e3e0a37839decc6a31af","input_keys_sha256":"5bfc4f8bfa190f57926f416ad760d13da562d7878d6a56d7f9617319efcde0de","evidence_set_sha256":"3c2d171671ef238532dd038d09924dc166cef2c30334c3e7e4418dba60e58663","prediction_input_sha256":"006d2c28eff36f030cf9c32bc2de4ae1af3e03dd5c1a6340f6806ef81543d1ff","document_sha256":"8bcaa35edcc812340e7f4270d767d5c09820adc4172f32d66322a958ae3b4047","document_hash_version":"bfo_research48.document.v1","slate_sha256":"fc6aa7c7fa6bbd73e3882909ad2d127e2ab2a43302217f8f80531be943a9e37e","input_count":2,"attestation_count":2}
+PASS publication binding stores exact document/slate/bundle hashes :: {"bundle_sha256":"ac8c4327a7568c9eddcac8b40c246cd9608cbbb04c219e214bb2d9534290ae92","input_keys_sha256":"5bfc4f8bfa190f57926f416ad760d13da562d7878d6a56d7f9617319efcde0de","evidence_set_sha256":"3c2d171671ef238532dd038d09924dc166cef2c30334c3e7e4418dba60e58663","prediction_input_sha256":"006d2c28eff36f030cf9c32bc2de4ae1af3e03dd5c1a6340f6806ef81543d1ff","document_sha256":"8bcaa35edcc812340e7f4270d767d5c09820adc4172f32d66322a958ae3b4047","document_hash_version":"bfo_research48.document.v1","slate_sha256":"fc6aa7c7fa6bbd73e3882909ad2d127e2ab2a43302217f8f80531be943a9e37e","input_count":2,"attestation_count":2}
 PASS card remains research only NO BET
 PASS duplicate publication/card rejected :: duplicate key value violates unique constraint "archive_cards_job_id_key"
 PASS pre-freeze inputs remain append-only :: BFO_RESEARCH26_APPEND_ONLY
@@ -40,12 +40,23 @@ PASS publisher can read sealed bundle but cannot record input/evidence or seal :
 PASS publisher has no direct table access :: permission denied for table prefreeze_inputs
 PASS intake can read bundle but cannot archive card or enqueue
 PASS partial intake (missing evidence) cannot publish a card :: G47_CARD_EVIDENCE_INVALID
+PASS publication role cannot claim before freeze (targeted RPC) :: {"status":"QUEUED","attempts":0}
+PASS intake role can claim before freeze (targeted RPC)
+PASS active intake claim blocks concurrent intake claim
+PASS publication role queue claim returns null before freeze
+PASS intake role queue claim selects pre-freeze job :: [{"j":{"id":"9f92a65b-e767-4bc0-b61e-f521948b0107","slot":"pglite-claim-queue","spec":{"slot":"pglite-claim-queue","week":16,"wager":"NO BET","season":2026,"evidence":{"mode":"live_free_sources"},"kickoffs":["2026-12-24T16:00:00.000000Z"],"freeze_utc":"2026-12-23T16:00:00.000000Z","deadline_utc":"2026-12-23T16:30:00.000000Z","research_only":true},"week":16,"wager":"NO BET","season":2026,"status":"CLAIMED","attempts":1,"freeze_at":"2026-12-19T12:41:44.946+00:00","claimed_at":"2026-12-19T11:41:44.952+00:00","claimed_by":"intake-first","created_at":"2026-12-19T11:41:44.946+00:00","last_error":null,"updated_at":"2026-12-19T11:41:44.952+00:00","deadline_at":"2026-12-19T13:11:44.946+00:00","spec_sha256":"fb83c79c0779853cd90ad5e7ec7f7a19ba00db1c43e3a25580bdab571eaf1856","research_only":true,"idempotency_key":"pglite-claim-queue","claim_expires_at":"2026-12-19T11:42:44.952+00:00","earliest_kickoff_at":"2026-12-24T16:00:00+00:00"}}]
+PASS intake role cannot claim at/after freeze (targeted RPC) :: [{"j":null}]
+PASS publication role supersedes pre-freeze intake claim at/after freeze :: [{"j":{"id":"ea1cf4b1-e5b3-4821-a51c-24c62356023a","slot":"pglite-claim-pub","spec":{"slot":"pglite-claim-pub","week":16,"wager":"NO BET","season":2026,"evidence":{"mode":"live_free_sources"},"kickoffs":["2026-12-24T16:00:00.000000Z"],"freeze_utc":"2026-12-23T16:00:00.000000Z","deadline_utc":"2026-12-23T16:30:00.000000Z","research_only":true},"week":16,"wager":"NO BET","season":2026,"status":"CLAIMED","attempts":2,"freeze_at":"2026-12-19T11:39:44.953+00:00","claimed_at":"2026-12-19T11:41:44.958+00:00","claimed_by":"pub-window-a","created_at":"2026-12-19T11:41:44.953+00:00","last_error":null,"updated_at":"2026-12-19T11:41:44.958+00:00","deadline_at":"2026-12-19T12:09:44.953+00:00","spec_sha256":"2e974666402e99662d9c1e6245f87dc4c6aed46e27983caded2f982c32e04877","research_only":true,"idempotency_key":"pglite-claim-pub","claim_expires_at":"2026-12-19T11:42:44.958+00:00","earliest_kickoff_at":"2026-12-24T16:00:00+00:00"}}]
+PASS active publication claim blocks second publication claim (targeted RPC)
+PASS publication claim recovers after lease expiry on fresh claim (restart) :: [{"j":{"id":"ea1cf4b1-e5b3-4821-a51c-24c62356023a","slot":"pglite-claim-pub","spec":{"slot":"pglite-claim-pub","week":16,"wager":"NO BET","season":2026,"evidence":{"mode":"live_free_sources"},"kickoffs":["2026-12-24T16:00:00.000000Z"],"freeze_utc":"2026-12-23T16:00:00.000000Z","deadline_utc":"2026-12-23T16:30:00.000000Z","research_only":true},"week":16,"wager":"NO BET","season":2026,"status":"CLAIMED","attempts":3,"freeze_at":"2026-12-19T11:39:44.953+00:00","claimed_at":"2026-12-19T11:41:44.962+00:00","claimed_by":"pub-restart","created_at":"2026-12-19T11:41:44.953+00:00","last_error":null,"updated_at":"2026-12-19T11:41:44.962+00:00","deadline_at":"2026-12-19T12:09:44.953+00:00","spec_sha256":"2e974666402e99662d9c1e6245f87dc4c6aed46e27983caded2f982c32e04877","research_only":true,"idempotency_key":"pglite-claim-pub","claim_expires_at":"2026-12-19T11:42:44.962+00:00","earliest_kickoff_at":"2026-12-24T16:00:00+00:00"}}]
+PASS repeated publication queue claims yield exactly one winner :: {"winners":1,"attempts":1,"errors":[]}
+PASS both roles return null at/after deadline and job expires :: {"status":"EXPIRED","last_error":"DEADLINE_EXCEEDED"}
 PASS no leftover test rows after rollback :: {"jobs":0,"evidence":0,"archive_cards":0,"archive_receipts":0,"supplements":0,"audit_events":0,"runtime_config":0,"scheduler_config":0,"prefreeze_inputs":0,"prefreeze_bundles":0,"publication_bindings":0,"research48_attestation_keys":0}
 {
   "engine": "PGlite PostgreSQL 19 WASM + local HMAC shim + local pg_cron/pg_net stubs",
   "live_supabase": false,
   "migration": "readiness/008_structural_candidate.sql over 001-007",
   "schedulers_preserved": 8,
-  "passed": 43,
-  "total": 43
+  "passed": 54,
+  "total": 54
 }

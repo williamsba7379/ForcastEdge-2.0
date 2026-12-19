@@ -320,6 +320,17 @@ class PreservationAndPolicyTests(unittest.TestCase):
                 continue  # comment states no paid service
             self.assertNotIn(forbidden, lowered)
 
+    def test_independent_scheduler_blocker_is_explicit_and_not_claimed_ready(self):
+        blocker = (PKG / "SCHEDULER_BLOCKER.md").read_text(encoding="utf-8")
+        for token in ("NO-GO", "GitHub Actions", "pg_cron", "Cloudflare",
+                      "publication-only", "signer", "CLOUDFLARE_API_TOKEN",
+                      "CLOUDFLARE_ACCOUNT_ID", "paid service"):
+            self.assertIn(token, blocker)
+        self.assertIn("No suitable existing free scheduler is available", blocker)
+        render_yaml = (PKG / "render.yaml").read_text(encoding="utf-8")
+        self.assertEqual(render_yaml.count("- type: web"), 1)
+        self.assertIn("publication-only", (PKG / "RENDER_DIAGNOSIS.md").read_text(encoding="utf-8").lower())
+
     def test_pgnet_remedy_and_key_custody_docs_exist(self):
         diag = (PKG / "tools" / "pgnet_permissions_diagnose.sql").read_text(encoding="utf-8")
         for token in ("pg_namespace", "pg_proc", "pg_class", "pg_get_userbyid",

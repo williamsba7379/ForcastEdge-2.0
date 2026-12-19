@@ -21,9 +21,11 @@ Branch: `research/unified-nfl-4.8-readiness` (base commit
   key. `StrictHttpsFetcher` fetches only allowlisted HTTPS URLs, revalidates
   every redirect hop, rejects loops/limits/credentials/non-HTTPS, and validates
   `Last-Modified` publication timestamps and retrieval time. Official team
-  pages are also checked independently against visible HTML: the claimed
-  player, team alias and injury status must be supported (including negation
-  rejection). Mismatched records become `REJECTED_UNVERIFIED` with
+  pages are also checked independently against visible HTML: one sentence/clause
+  must attribute the claimed player, team alias and injury status to the
+  current game (week plus both game teams, derived from the game ID). Other
+  players, previous-week/other-game text, missing game context, mismatches and
+  negations are rejected. Mismatched records become `REJECTED_UNVERIFIED` with
   `content_verified: false` and are excluded from events and stored inputs.
   `IndependentSigner48` independently fetches all 17 nflverse files, derives the
   expected full slate, validates it against the job schedule, runs the snapshot
@@ -48,7 +50,9 @@ Branch: `research/unified-nfl-4.8-readiness` (base commit
   exactly equal the signed slate game IDs (same-count substitutions, missing,
   duplicate or extra games raise `CARD_SLATE_MISMATCH`).
 - `archive48.py`: local/Supabase/publication guards. `LocalArchive48` enforces
-  role RPCs; `SupabaseArchive48` accepts only intake or publisher roles (a
+  role RPCs and separate claim windows: intake only before `freeze_at`,
+  publication only at/after `freeze_at` and before `deadline_at`; active leases
+  serialize and expired leases are reclaimable. `SupabaseArchive48` accepts only intake or publisher roles (a
   legacy worker JWT is publication-only) and rejects enqueuer keys;
   `GuardedArchive48(publication_only=True)` rejects signing keys and intake
   roles and is read-only for evidence/inputs/bundles. Publication bindings
@@ -64,11 +68,19 @@ Branch: `research/unified-nfl-4.8-readiness` (base commit
 - `readiness/008_structural_candidate.sql`: review-only structural migration
   candidate over 001-007. It removes all section 8 scheduler/global `pg_net`
   ACL changes and adds split roles, canonical v2 guards, full-slate and
-  document-binding verification, exact card game ID versus signed bundle slate
-  equality (`G48_CARD_SLATE_MISMATCH`), official content-verified markers, and
-  restricted RPC grants. It does not replace any existing scheduler. The
+  document-binding verification,   exact card game ID versus signed bundle slate
+  equality (`G48_CARD_SLATE_MISMATCH`), official content-verified markers,
+  separate intake/publication claim windows in both database claim RPCs
+  (`claim_research_job` and `claim_research_job_by_id`), and restricted RPC
+  grants. It does not replace any existing scheduler. The
   original `migrations/008_research48_bindings_pgnet.sql` remains as the unsafe
   baseline and was not applied or approved.
+- `SCHEDULER_BLOCKER.md`: finding 3 blocker. GitHub Actions is not independent of
+  GitHub delays; the existing free pg_cron job and Cloudflare blueprint only
+  wake the publication `/tick`; the single free Render service is
+  publication-only. No available existing free scheduler can run the separate
+  intake signer. Live staging remains **NO-GO**; no service, account,
+  credential or production main change was made.
 - `render.yaml`, `RENDER_DIAGNOSIS.md`: publication-only staging blueprint
   (no signer key, no live acquisition). Render failure is already diagnosed as
   `CONFIG: ARCHIVE_CONFIG`; the direct configuration names omit
@@ -81,7 +93,7 @@ Branch: `research/unified-nfl-4.8-readiness` (base commit
 All logs are under `logs/`:
 
 - `local_tests_48.log` - full 4.8 Python suite plus readiness metadata tests,
-  56 tests OK.
+  59 tests OK.
 - `week16_lifecycle_48.log` - lifecycle, restart, lease recovery, duplicate,
   deadline, forged-source, role and executable signer entrypoint tests,
   7 tests OK.
@@ -91,15 +103,17 @@ All logs are under `logs/`:
   OK (19 inputs, pretty snapshot file equals canonical document hash, late
   official excluded, no live network).
 - `readiness_repairs_48.log` - key custody, publication env, strict redirects,
-  canonical pretty/canonical hashing, full-slate, late input, changed-file and
-  official content/player/team/status verification checks, 12 tests OK.
+  canonical pretty/canonical hashing, full-slate, late input, changed-file,
+  official content player/game attribution (other player, previous week,
+  wrong opponent, missing game) and claim-window/concurrent/restart checks,
+  14 tests OK.
 - `forged_evidence_matrix_48.log` - forged evidence/binding matrix plus
   same-count substituted card slate rejection, 9 tests OK.
 - `archive_replay_48.log` - pre-freeze evidence replay plus same-count
   substituted card game ID rejection, 7 tests OK.
 - `policy_tests_48.log` - split-role HTTP/RPC, Supabase client, Render config,
   signer CLI sanitization, free schedule credential/claim separation,
-  preservation and candidate checks, 11 tests OK.
+  preservation, candidate and scheduler-blocker checks, 12 tests OK.
 - `readiness_metadata_48.log` - offline readiness metadata tests, 8 tests OK.
 - `regression_42_tests.log` - 34 tests OK.
 - `regression_44_tests.log` - 5 tests OK.
@@ -112,8 +126,9 @@ All logs are under `logs/`:
   schedulers preserved exactly (8 jobs), net snapshot unchanged, exact split
   role RPCs, no direct table grants, forged/changed/slate/unverified/partial
   rejection, same-count substituted card game ID rejection (one-game and
-  two-game slates), canonical v2 bundle flow, 43/43 pass.
+  two-game slates), canonical v2 bundle flow, separate intake/publication
+  claim windows, lease recovery and zero leftover rows, 54/54 pass.
 
 Live staging remains **NO-GO**. See `CERTIFICATION.md`, `verification.json`,
-`LIVE_STAGING_ACCEPTANCE.md`, `KEY_CUSTODY.md`, `RENDER_DIAGNOSIS.md` and
-`PG_NET_REMEDIES.md`.
+`LIVE_STAGING_ACCEPTANCE.md`, `KEY_CUSTODY.md`, `SCHEDULER_BLOCKER.md`,
+`RENDER_DIAGNOSIS.md` and `PG_NET_REMEDIES.md`.

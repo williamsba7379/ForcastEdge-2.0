@@ -42,7 +42,8 @@ from worker import WorkerConfig  # noqa: E402
 VERIFIED_HTML = (
     "<html><head><title>Week 16 practice update</title>"
     "<meta property=\"article:published_time\" content=\"2026-12-23T13:00:00Z\">"
-    "</head><body>Jacksonville Jaguars head coach said Verified Player is questionable for Sunday.</body></html>"
+    "</head><body>Jacksonville Jaguars head coach said Verified Player is questionable for "
+    "Sunday's Week 16 game against the Texans.</body></html>"
 )
 LATE_HTML = (
     "<html><head><title>Late update</title>"
@@ -243,8 +244,8 @@ class AcquisitionToPublicationTests(unittest.TestCase):
         official_html = (
             "<html><head><title>Default path update</title>"
             "<meta property=\"article:published_time\" content=\"2026-12-23T13:00:00Z\">"
-            "</head><body>Jacksonville Jaguars said Verified Player is questionable."
-            "</body></html>"
+            "</head><body>Jacksonville Jaguars said Verified Player is questionable for "
+            "Sunday's Week 16 game against the Texans.</body></html>"
         )
         seen = []
 

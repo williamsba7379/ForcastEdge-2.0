@@ -1,6 +1,7 @@
 test_4_5_4_6_4_7_files_and_migrations_unchanged (tests.test_unified_nfl_4_8.PreservationAndPolicyTests.test_4_5_4_6_4_7_files_and_migrations_unchanged) ... ok
 test_free_schedule_workflow_separates_credentials_and_claims (tests.test_unified_nfl_4_8.PreservationAndPolicyTests.test_free_schedule_workflow_separates_credentials_and_claims) ... ok
 test_http_rpc_matrix_48_split_intake_and_publication_roles (tests.test_unified_nfl_4_8.PreservationAndPolicyTests.test_http_rpc_matrix_48_split_intake_and_publication_roles) ... ok
+test_independent_scheduler_blocker_is_explicit_and_not_claimed_ready (tests.test_unified_nfl_4_8.PreservationAndPolicyTests.test_independent_scheduler_blocker_is_explicit_and_not_claimed_ready) ... ok
 test_missing_direct_config_names_include_worker_jwt_receipt_and_hmac (tests.test_unified_nfl_4_8.PreservationAndPolicyTests.test_missing_direct_config_names_include_worker_jwt_receipt_and_hmac) ... ok
 test_original_008_baseline_and_structural_candidate_exist (tests.test_unified_nfl_4_8.PreservationAndPolicyTests.test_original_008_baseline_and_structural_candidate_exist) ... ok
 test_pgnet_remedy_and_key_custody_docs_exist (tests.test_unified_nfl_4_8.PreservationAndPolicyTests.test_pgnet_remedy_and_key_custody_docs_exist) ... ok
@@ -11,6 +12,6 @@ test_structural_candidate_removes_section_8_scheduler_and_net_changes (tests.tes
 test_supabase_archive48_split_roles_no_enqueuer_and_strict_headers (tests.test_unified_nfl_4_8.PreservationAndPolicyTests.test_supabase_archive48_split_roles_no_enqueuer_and_strict_headers) ... ok
 
 ----------------------------------------------------------------------
-Ran 11 tests in 0.385s
+Ran 12 tests in 0.489s
 
 OK

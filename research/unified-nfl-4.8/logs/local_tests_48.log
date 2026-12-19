@@ -30,6 +30,8 @@ test_official_content_must_support_claim_and_negation_rejected (tests.test_readi
 test_pretty_and_canonical_documents_hash_equally_and_changes_differ (tests.test_readiness_repairs_48.CanonicalBindingRepairTests.test_pretty_and_canonical_documents_hash_equally_and_changes_differ) ... ok
 test_signer_exposes_no_arbitrary_document_or_digest_signing_request (tests.test_readiness_repairs_48.CanonicalBindingRepairTests.test_signer_exposes_no_arbitrary_document_or_digest_signing_request) ... ok
 test_signer_late_input_and_changed_snapshot_file_fail_closed (tests.test_readiness_repairs_48.CanonicalBindingRepairTests.test_signer_late_input_and_changed_snapshot_file_fail_closed) ... ok
+test_claim_windows_reject_wrong_role_and_respect_boundaries (tests.test_readiness_repairs_48.ClaimWindowTests.test_claim_windows_reject_wrong_role_and_respect_boundaries) ... ok
+test_concurrent_claims_single_winner_and_restart_recovery (tests.test_readiness_repairs_48.ClaimWindowTests.test_concurrent_claims_single_winner_and_restart_recovery) ... ok
 test_file_custody_requires_owner_only_regular_file (tests.test_readiness_repairs_48.KeyCustodyTests.test_file_custody_requires_owner_only_regular_file) ... ok
 test_publication_env_forbids_signer_intake_and_enqueuer_secrets (tests.test_readiness_repairs_48.KeyCustodyTests.test_publication_env_forbids_signer_intake_and_enqueuer_secrets) ... ok
 test_signer_key_must_be_independent_from_other_secrets (tests.test_readiness_repairs_48.KeyCustodyTests.test_signer_key_must_be_independent_from_other_secrets) ... ok
@@ -39,6 +41,7 @@ test_valid_https_redirect_chain_is_recorded (tests.test_readiness_repairs_48.Str
 test_4_5_4_6_4_7_files_and_migrations_unchanged (tests.test_unified_nfl_4_8.PreservationAndPolicyTests.test_4_5_4_6_4_7_files_and_migrations_unchanged) ... ok
 test_free_schedule_workflow_separates_credentials_and_claims (tests.test_unified_nfl_4_8.PreservationAndPolicyTests.test_free_schedule_workflow_separates_credentials_and_claims) ... ok
 test_http_rpc_matrix_48_split_intake_and_publication_roles (tests.test_unified_nfl_4_8.PreservationAndPolicyTests.test_http_rpc_matrix_48_split_intake_and_publication_roles) ... ok
+test_independent_scheduler_blocker_is_explicit_and_not_claimed_ready (tests.test_unified_nfl_4_8.PreservationAndPolicyTests.test_independent_scheduler_blocker_is_explicit_and_not_claimed_ready) ... ok
 test_missing_direct_config_names_include_worker_jwt_receipt_and_hmac (tests.test_unified_nfl_4_8.PreservationAndPolicyTests.test_missing_direct_config_names_include_worker_jwt_receipt_and_hmac) ... ok
 test_original_008_baseline_and_structural_candidate_exist (tests.test_unified_nfl_4_8.PreservationAndPolicyTests.test_original_008_baseline_and_structural_candidate_exist) ... ok
 test_pgnet_remedy_and_key_custody_docs_exist (tests.test_unified_nfl_4_8.PreservationAndPolicyTests.test_pgnet_remedy_and_key_custody_docs_exist) ... ok
@@ -57,6 +60,6 @@ test_signer_secret_forbidden (readiness.readiness_check.Tests.test_signer_secret
 test_string_true_rejected (readiness.readiness_check.Tests.test_string_true_rejected) ... ok
 
 ----------------------------------------------------------------------
-Ran 56 tests in 4.631s
+Ran 59 tests in 5.615s
 
 OK

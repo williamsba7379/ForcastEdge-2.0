@@ -134,7 +134,62 @@ class LocalArchive48(LocalArchive47):
 
     def claim_job(self, worker_id: str, lease_seconds: int = 300):
         self._require("claim_research_job")
-        return super().claim_job(worker_id, lease_seconds)
+        role = self.role
+        if role not in (http_policy48.INTAKE_ROLE, http_policy48.PUBLISHER_ROLE,
+                        http_policy48.LEGACY_WORKER_ROLE):
+            return super().claim_job(worker_id, lease_seconds)
+        if not isinstance(worker_id, str) or not worker_id.strip():
+            raise ArchiveError("INVALID_WORKER", "worker_id required")
+        if not isinstance(lease_seconds, int) or lease_seconds < 1:
+            raise ArchiveError("INVALID_LEASE", "lease_seconds must be positive")
+        conn = self._tx()
+        try:
+            now_dt = self._clock()
+            now = iso_us(now_dt)
+            conn.execute(
+                "UPDATE jobs SET status='EXPIRED', last_error='DEADLINE_EXCEEDED', updated_at=? "
+                "WHERE status IN ('QUEUED','CLAIMED') AND ? >= deadline_at",
+                (now, now),
+            )
+            if role == http_policy48.INTAKE_ROLE:
+                phase = "intake"
+                row = conn.execute(
+                    "SELECT * FROM jobs WHERE ? < freeze_at AND ? < deadline_at AND "
+                    "(status='QUEUED' OR (status='CLAIMED' AND claim_expires_at <= ?)) "
+                    "ORDER BY created_at, id LIMIT 1",
+                    (now, now, now),
+                ).fetchone()
+            else:
+                phase = "publication"
+                row = conn.execute(
+                    "SELECT * FROM jobs WHERE ? >= freeze_at AND ? < deadline_at AND "
+                    "(status='QUEUED' OR (status='CLAIMED' AND "
+                    "(claim_expires_at <= ? OR claimed_at < freeze_at))) "
+                    "ORDER BY created_at, id LIMIT 1",
+                    (now, now, now),
+                ).fetchone()
+            if row is None:
+                conn.execute("COMMIT")
+                return None
+            lease_until = iso_us(now_dt + dt.timedelta(seconds=lease_seconds))
+            conn.execute(
+                "UPDATE jobs SET status='CLAIMED', claimed_by=?, claimed_at=?, claim_expires_at=?, "
+                "attempts=attempts+1, updated_at=? WHERE id=?",
+                (worker_id, now, lease_until, now, row["id"]),
+            )
+            self._audit(conn, row["id"], "JOB_CLAIMED", {
+                "worker_id": worker_id, "attempt": row["attempts"] + 1,
+                "phase": phase, "role": role,
+            })
+            row = conn.execute("SELECT * FROM jobs WHERE id=?", (row["id"],)).fetchone()
+            out = self._job_dict(row)
+            conn.execute("COMMIT")
+            return out
+        except Exception:
+            conn.execute("ROLLBACK")
+            raise
+        finally:
+            conn.close()
 
     def archive_card(self, job_id: str, worker_id: str, idempotency_key: str,
                      card_text: str, card_sha256: str, freeze_at: Any, deadline_at: Any):

@@ -16,13 +16,21 @@ Preserve official ForecastEdge predictions, Model B, KILLA B and NO BET.
       regular file or env fallback; independent from other secrets; publication
       rejects signer/intake/enqueuer configuration names.
 - [x] Independent signer fetches allowlisted HTTPS, validates redirects,
-      publication/retrieval timestamps, visible-HTML player/team/status
-      content (rejecting mismatches and negations), independently derived full
-      slate, canonical document file/text match and signs canonical v2
-      bindings. No API accepts caller-supplied document/digest.
+      publication/retrieval timestamps, visible-HTML single-segment
+      player/team/status/current-game attribution (rejecting other-player,
+      previous-game, wrong-opponent, missing-game, mismatch and negation
+      cases), independently derived full slate, canonical document file/text
+      match and signs canonical v2 bindings. No API accepts caller-supplied
+      document/digest.
 - [x] Published card game IDs must exactly equal signed slate IDs in both
       Python and SQL guards; same-count substituted, missing, duplicate and
       extra games fail closed.
+- [x] Separate intake/publication claim windows enforced in `LocalArchive48`
+      and both database claim RPCs, with wrong-role rejection, concurrent
+      single-winner claims, freeze takeover and lease-expiry restart tests.
+- [ ] Independent scheduler free of GitHub Actions delays: **BLOCKED** - no
+      existing free scheduler can run the separate intake signer. See
+      `SCHEDULER_BLOCKER.md`. Live staging remains **NO-GO**.
 - [x] Executable signer entrypoint (`signer48.py --once`/poll loop), free
       GitHub Actions two-job schedule with separate intake/publication
       credentials and claims, freeze/deadline boundaries, lease-expiry restart
@@ -86,6 +94,10 @@ Preserve official ForecastEdge predictions, Model B, KILLA B and NO BET.
    - Confirm existing cron jobs keep their ids, schedules and commands; only
      after separate approval switch the research tick separately with
      rollback to the exact previous schedule.
+   - Resolve `SCHEDULER_BLOCKER.md` first: provision an approved free runtime
+     for the separate intake signer and an independent free scheduler for it.
+     Until then the GitHub Actions schedule is local-only and live staging is
+     **NO-GO**.
 5. **Week 16 prospective run** (isolated staging only; never production):
    - Enqueue one Week 16 research job with `evidence.mode=live_free_sources`
      before `freeze_at` (2026-12-23T16:00:00Z for the researched fixture).
