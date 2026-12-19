@@ -77,3 +77,34 @@ decided picks, coverage uses 752, ROI includes refunded pushes in stakes.
 Model-specific paired subsets distinguish common eligibility from games both
 selected. Side, handicap and confidence splits condition on selections.
 The two movement rows in its self-comparison are identical by design.
+
+## Audit repairs and reproducible data pipeline
+
+Added on isolated research branch `audit/ats31-independent` from commit
+eaa1af2; original benchmark files and metrics remain unchanged.
+
+- `python -m ats31.build_data <nfldata-clone>` rebuilds manifest.csv,
+monday.csv and pregame.csv byte-for-byte from nflverse/nfldata commits.
+It checks 167 selected commits (Monday 11:00 ET, Sunday 13:00 ET and
+16:00 ET cutoffs), ancestry of pinned final 51cb580, inclusive ranges,
+ATS 3.0 inherited source fields/cutoffs/scores (136 sources, 8317 prior
+score checks), 1024 Monday rows, 542 Sunday/near-kick proxy marks, and the
+2024_04_late missing-window candidate. Optional `--out DIR` writes the
+three CSVs; `--cache DIR` writes raw/ and extra/ caches for
+`ats3.verify_sources`, `ats31.extract` and `ats31.audit`.
+- `python -m ats31.repairs --out DIR` corrects stale rest from actual
+scheduled dates (18 games / 29 team-game pairs changed; Week 1 = 7) and
+documents listed-QB repair (31 games in 2023_06 and 2024_15 lack QB IDs in
+both Monday and Wednesday snapshots; 39 games differ between Monday and
+Wednesday; continuity keeps the last listed ID across missing weeks).
+Locked CSVs are never overwritten.
+- `ats31.evidence` is the evidence-gated replacement for fixed team-list
+pilots: it accepts only feature files with captured_at at or before the
+freeze, source URI and content SHA256; it fails closed without verified
+evidence. The legacy RUSH/PASS/RUN lists remain only for reproducing the
+locked benchmark. No verified historical disruption, OL, official QB
+availability or weather forecast archive was found; those adapters return
+no values rather than invented signals.
+- `protocol_2027.md` locks the 2027 prospective primary test (paired full
+Brier, Path minus Movement) and secondary gate before any 2027 outcome is
+accessed. No 2027 input is present. NO BET remains.
