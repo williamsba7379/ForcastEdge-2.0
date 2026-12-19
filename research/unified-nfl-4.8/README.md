@@ -25,10 +25,14 @@ Branch: `research/unified-nfl-4.8-readiness` (base commit
   script/style/noscript/template/svg content (including unclosed elements and
   quoted-attribute tags) is removed, and one short clause must link the claimed
   player to the injury status while attributing team alias and current game
-  (week plus both game teams, derived from the game ID). Other players in the
-  same sentence, previous-week/other-game text, missing game context,
-  mismatches and negations are rejected. Wrong-season game/slate/job metadata
-  and wrong game-ID season prefixes fail closed. Mismatched records become `REJECTED_UNVERIFIED` with
+  (week plus both game teams, derived from the game ID). Attribution compares
+  actual distinct named-player tokens (for example `Jalen Hurts` versus another
+  named player) rather than the literal word `other` or token proximity alone;
+  a different capitalized proper name between the claimed player and the status
+  rejects the record. The official 2026 season year must appear in visible
+  article content (not only game IDs/metadata), and a missing or different
+  four-digit season year fails closed. Previous-week/other-game text, missing
+  game context, mismatches and negations are also rejected. Mismatched records become `REJECTED_UNVERIFIED` with
   `content_verified: false` and are excluded from events and stored inputs.
   `IndependentSigner48` independently fetches all 17 nflverse files, derives the
   expected full slate, validates it against the job schedule, runs the snapshot
@@ -75,8 +79,8 @@ Branch: `research/unified-nfl-4.8-readiness` (base commit
   verification, exact card game ID versus signed bundle slate equality
   (`G48_CARD_SLATE_MISMATCH`), official content-verified markers,
   separate intake/publication claim windows in both database claim RPCs
-  (`claim_research_job` and `claim_research_job_by_id`), and restricted RPC
-  grants. It does not replace any existing scheduler. The
+  (`claim_research_job` and `claim_research_job_by_id`) with clock revalidation
+  after row locks, and restricted RPC grants. It does not replace any existing scheduler. The
   original `migrations/008_research48_bindings_pgnet.sql` remains as the unsafe
   baseline and was not applied or approved.
 - `SCHEDULER_BLOCKER.md`: finding 3 blocker. GitHub Actions is not independent of
@@ -93,7 +97,8 @@ Branch: `research/unified-nfl-4.8-readiness` (base commit
   it has fewer dependencies with equal security and reliability. The comparison
   covers secure Vault `RESEARCH48_SIGNER_WAKE_HMAC` authentication with no
   signing key/intake JWT in pg_net, Render free 750 instance hours per month,
-  about one-minute cold starts and deadline enforcement. Strictly using only
+  about one-minute cold starts, 15-minute idle spin-down (93 minutes / 1.55
+  hours conservative bound for three wakes) and deadline enforcement. Strictly using only
   currently deployed resources, no valid plan exists. The plan identifies the
   exact missing signer runtime and the explicit staging-only approval needed
   before any deployment, with separate credentials, no paid service, no
@@ -103,10 +108,32 @@ Branch: `research/unified-nfl-4.8-readiness` (base commit
   migration 005 wrapper `scheduler_wake_worker()` and unchanged
   `bfo_research26-worker-tick` routing; it does not inspect the unsafe baseline
   008 `scheduler48_pgnet_post` and does not recommend re-applying 008.
-- `readiness/readiness_check.py`: adds fail-closed gates for independent
-  scheduler, separate claim windows, card-slate equality, official attribution,
-  season scope, hidden-script rejection and pg_net posture, and forbids
-  `RESEARCH48_SIGNER_WAKE_HMAC` on the publication worker.
+- `signer_http48.py`, `render-signer.yaml`, `Dockerfile.signer`: local HTTP
+  wake service and isolated free Render signer blueprint (not deployed). The
+  service exposes sanitized `GET /health` and fixed-action-only `POST /wake`,
+  verifies raw-body HMAC-SHA256 with freshness, uses atomic persistent
+  file-backed nonce replay prevention across restarts/cold starts, enforces
+  single-flight locking, approved UTC window and hard deadline, and reports a
+  corrected Render bound of 93 minutes (1.55 hours) per dry-run window
+  including 1-minute cold start, 15-minute run cap and 15-minute idle
+  spin-down per wake. The blueprint is one new free service with
+  `autoDeploy: false`, non-root Docker user and no publication/signing config
+  sharing.
+- `readiness/009_research48_signer_wake_candidate.sql`: review-only local
+  pg_cron candidate (not applied live) adding only the bounded
+  `bfo_research48-signer-wake` job and locked no-arg
+  `scheduler_wake_signer()` wrapper. Vault values are
+  `bfo_research48_signer_wake_url` and `bfo_research48_signer_wake_hmac`; the
+  fixed signed body has only `action`, `issued` and `nonce`, with no signer
+  key, intake JWT, service-role key or existing tick secret in pg_net. All
+  seven existing schedulers, the existing research tick, publication service
+  and `net` ACLs are preserved unchanged.
+- `readiness/readiness_check.py`: adds fail-closed gates for supported pg_net
+  isolation (`pgnet_isolation_verified`, replacing the obsolete
+  `owner_remedy_verified`), independent scheduler, separate claim windows,
+  card-slate equality, official attribution, season scope, hidden-script
+  rejection and pg_net posture, and forbids `RESEARCH48_SIGNER_WAKE_HMAC` on
+  the publication worker.
 - `render.yaml`, `RENDER_DIAGNOSIS.md`: publication-only staging blueprint
   (no signer key, no live acquisition). Render failure is already diagnosed as
   `CONFIG: ARCHIVE_CONFIG`; the direct configuration names omit
@@ -118,8 +145,13 @@ Branch: `research/unified-nfl-4.8-readiness` (base commit
 
 All logs are under `logs/`:
 
-- `local_tests_48.log` - full 4.8 Python suite plus readiness metadata tests,
-  62 tests OK.
+- `local_tests_48.log` - full 4.8 Python suite plus signer HTTP and readiness
+  metadata tests, 72 tests OK.
+- `signer_http_48.log` - signed wake authentication/freshness, persistent
+  nonce replay across restart/cold start, in-process and cross-instance
+  single-flight concurrency, approved window/hard deadlines, actual HTTP
+  routes, sanitized responses/CLI failure, isolated Render blueprint and
+  93-minute Render usage bound including idle spin-down, 8 tests OK.
 - `week16_lifecycle_48.log` - lifecycle, restart, lease recovery, duplicate,
   deadline, forged-source, role and executable signer entrypoint tests,
   7 tests OK.
@@ -129,10 +161,13 @@ All logs are under `logs/`:
   OK (19 inputs, pretty snapshot file equals canonical document hash, late
   official excluded, no live network).
 - `readiness_repairs_48.log` - key custody, publication env, strict redirects,
-  canonical pretty/canonical hashing, full-slate, wrong-season validation,
-  late input, changed-file, official content player/game attribution (same-
-  sentence other player, previous week, wrong opponent, missing game, hidden
-  and unclosed scripts) and claim-window/concurrent/restart checks, 15 tests OK.
+  canonical pretty/canonical hashing, full-slate, wrong-season game/ID/meta AND
+  official article content season validation, late input, changed-file,
+  official content distinct named-player and game attribution (same-sentence
+  named other player, named/team-only follow-on, previous week, wrong opponent,
+  missing game, hidden and unclosed scripts) and claim-window/concurrent/
+  restart/lock-contention clock revalidation tests across freeze and deadline,
+  16 tests OK.
 - `forged_evidence_matrix_48.log` - forged evidence/binding matrix plus
   same-count substituted card slate rejection, 9 tests OK.
 - `archive_replay_48.log` - pre-freeze evidence replay plus same-count
@@ -140,7 +175,8 @@ All logs are under `logs/`:
 - `policy_tests_48.log` - split-role HTTP/RPC, Supabase client, Render config,
   signer CLI sanitization, free schedule credential/claim separation,
   preservation, candidate and scheduler-blocker checks, 12 tests OK.
-- `readiness_metadata_48.log` - offline readiness metadata tests, 10 tests OK.
+- `readiness_metadata_48.log` - offline readiness metadata tests including
+  `pgnet_isolation_verified` replacing `owner_remedy_verified`, 11 tests OK.
 - `regression_42_tests.log` - 34 tests OK.
 - `regression_44_tests.log` - 5 tests OK.
 - `regression_45_tests.log` - 34 tests OK.
@@ -153,8 +189,15 @@ All logs are under `logs/`:
   role RPCs, no direct table grants, forged/changed/slate/unverified/partial
   rejection, same-count substituted card game ID rejection (one-game and
   two-game slates), wrong-season game and bundle metadata rejection, canonical
-  v2 bundle flow, separate intake/publication claim windows, lease recovery
-  and zero leftover rows, 56/56 pass.
+  v2 bundle flow, separate intake/publication claim windows with static
+  clock revalidation after row locks, lease recovery and zero leftover rows,
+  57/57 pass.
+- `verify_signer_wake_candidate_48.log` - PGlite 009 candidate over 008:
+  applies and re-applies safely, preserves all seven existing schedulers plus
+  the existing research tick exactly, adds exactly one bounded signer wake
+  job, makes no `net` ACL change, locks helper/wrapper from API/research roles,
+  no-op outside window/boundaries/deadline, fixed signed body and HMAC with no
+  sensitive headers, missing Vault HMAC fails closed, 19/19 pass.
 
 Live staging remains **NO-GO**. See `CERTIFICATION.md`, `verification.json`,
 `LIVE_STAGING_ACCEPTANCE.md`, `KEY_CUSTODY.md`, `SCHEDULER_BLOCKER.md`,

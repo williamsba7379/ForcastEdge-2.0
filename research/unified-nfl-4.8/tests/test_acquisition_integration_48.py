@@ -43,7 +43,7 @@ VERIFIED_HTML = (
     "<html><head><title>Week 16 practice update</title>"
     "<meta property=\"article:published_time\" content=\"2026-12-23T13:00:00Z\">"
     "</head><body>Jacksonville Jaguars head coach said Verified Player is questionable for "
-    "Sunday's Week 16 game against the Texans.</body></html>"
+    "Sunday's Week 16 game against the Texans in the 2026 season.</body></html>"
 )
 LATE_HTML = (
     "<html><head><title>Late update</title>"
@@ -245,7 +245,7 @@ class AcquisitionToPublicationTests(unittest.TestCase):
             "<html><head><title>Default path update</title>"
             "<meta property=\"article:published_time\" content=\"2026-12-23T13:00:00Z\">"
             "</head><body>Jacksonville Jaguars said Verified Player is questionable for "
-            "Sunday's Week 16 game against the Texans.</body></html>"
+            "Sunday's Week 16 game against the Texans in the 2026 season.</body></html>"
         )
         seen = []
 

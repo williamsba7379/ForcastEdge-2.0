@@ -16,22 +16,37 @@ Preserve official ForecastEdge predictions, Model B, KILLA B and NO BET.
       regular file or env fallback; independent from other secrets; publication
       rejects signer/intake/enqueuer configuration names.
 - [x] Independent signer fetches allowlisted HTTPS, validates redirects,
-      publication/retrieval timestamps,       visible-HTML single-segment
-      player/team/status/current-game attribution (rejecting other-player in
-      the same sentence, previous-game, wrong-opponent, missing-game, mismatch,
-      negated-status, hidden-script and unclosed-script cases), wrong-season
-      game/game-ID/slate/meta validation, independently derived full slate,
-      canonical document file/text match and signs canonical v2 bindings. No
-      API accepts caller-supplied document/digest.
+      publication/retrieval timestamps, visible-HTML single-segment
+      player/team/status/current-game attribution using actual distinct named
+      player tokens (not the literal word `other` or proximity alone),
+      rejecting another named player in the same sentence, previous-game,
+      wrong-opponent, missing-game, mismatch, negated-status, hidden-script
+      and unclosed-script cases. It validates the official 2026 season year in
+      visible article content (not only game IDs/metadata) plus game-ID/slate/
+      metadata, independently derives the full slate, matches canonical
+      document file/text and signs canonical v2 bindings. No API accepts
+      caller-supplied document/digest.
 - [x] Published card game IDs must exactly equal signed slate IDs in both
       Python and SQL guards; same-count substituted, missing, duplicate and
       extra games fail closed.
 - [x] Separate intake/publication claim windows enforced in `LocalArchive48`
       and both database claim RPCs, with wrong-role rejection, concurrent
-      single-winner claims, freeze takeover and lease-expiry restart tests.
-- [ ] Independent scheduler free of GitHub Actions delays: **BLOCKED** - no
-      existing free scheduler can run the separate intake signer. See
-      `SCHEDULER_BLOCKER.md`. Live staging remains **NO-GO**.
+      single-winner claims, freeze takeover, lease-expiry restart tests and
+      lock-contention tests revalidating `clock_timestamp()` after row locks
+      across freeze and deadline boundaries.
+- [x] Local signer wake implementation and isolated Render blueprint exist:
+      `signer_http48.py` (signed HMAC/freshness, persistent replay prevention,
+      single-flight concurrency, window/hard-deadline guards, sanitized routes),
+      `render-signer.yaml` plus `Dockerfile.signer` (one separate free
+      `autoDeploy: false` service), and review-only
+      `readiness/009_research48_signer_wake_candidate.sql` (one bounded wake
+      job, Vault-only URL/HMAC, all existing schedulers and `net` ACLs
+      preserved). Render bound includes idle spin-down: 3 x (1 + 15 + 15) = 93
+      minutes (1.55 hours).
+- [ ] Independent scheduler free of GitHub Actions delays: **LIVE BLOCKED** -
+      local candidate implementation is tested, but no existing free scheduler
+      is deployed and no signer service exists. See `SCHEDULER_BLOCKER.md`.
+      Live staging remains **NO-GO**.
 - [x] Executable signer entrypoint (`signer48.py --once`/poll loop), free
       GitHub Actions two-job schedule with separate intake/publication
       credentials and claims, freeze/deadline boundaries, lease-expiry restart
@@ -96,18 +111,22 @@ Preserve official ForecastEdge predictions, Model B, KILLA B and NO BET.
    - Confirm existing cron jobs keep their ids, schedules and commands
      (`bfo_research26-worker-tick` routes to `scheduler_wake_worker()`); do not
      change them.
-   - Resolve `SCHEDULER_BLOCKER.md` first. `SCHEDULER_PLAN.md` defines the
-     bounded path: one new separate free Render signer service, one separate
-     bounded Supabase pg_cron signer wake job/wrapper using the existing
-     staging account and Vault `RESEARCH48_SIGNER_WAKE_HMAC` (chosen over the
-     Cloudflare wake Worker because it has fewer dependencies with equal
-     security/reliability), separate credentials, and only the 2026-12-23
-     13:00-15:45 UTC window with at most three wakes. No Cloudflare credential
-     is needed for the chosen design.
+   - Resolve live `SCHEDULER_BLOCKER.md` first. Local implementation exists
+     at `signer_http48.py`, `render-signer.yaml`, `Dockerfile.signer` and
+     `readiness/009_research48_signer_wake_candidate.sql` for the chosen
+     existing-account Supabase pg_cron wake design: one new separate free
+     Render signer service, one separate bounded pg_cron job/wrapper using
+     Vault `bfo_research48_signer_wake_url` and
+     `bfo_research48_signer_wake_hmac`, separate credentials, and only the
+     2026-12-23 13:00-15:45 UTC window with at most three wakes. The local
+     Render bound is 93 minutes (1.55 hours), including 1-minute cold start,
+     15-minute run cap and 15-minute idle spin-down per wake. No Cloudflare
+     credential is needed for the chosen design.
      Brian's explicit staging-only approval for those four items is required
-     before any deployment; the structural candidate migration is a separate
-     prerequisite approval. Until then the GitHub Actions schedule is
-     local-only and live staging is **NO-GO**.
+     before any deployment; the structural candidate migration and 009 wake
+     candidate are separate review/prerequisite approvals. Until then nothing
+     is deployed or activated, the GitHub Actions schedule is local-only and
+     live staging is **NO-GO**.
 5. **Week 16 prospective run** (isolated staging only; never production):
    - Enqueue one Week 16 research job with `evidence.mode=live_free_sources`
      before `freeze_at` (2026-12-23T16:00:00Z for the researched fixture).

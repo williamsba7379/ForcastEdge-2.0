@@ -43,9 +43,19 @@ therefore removes all section 8 scheduler and global `pg_net` changes:
    and role grants remain least privilege). API/research roles have no direct
    table access and no `net` grants from the archive migration.
 
+The obsolete `owner_remedy_verified` readiness gate is replaced by the
+supported `pgnet_isolation_verified` requirement: prove no `net` ACL change
+rather than assume an unsupported owner remedy exists.
+
+The separate review-only candidate
+`readiness/009_research48_signer_wake_candidate.sql` later adds only one
+isolated signer wake job and its locked wrapper for the bounded dry run after
+separate approval. It also makes no `net` ACL change and does not modify the
+existing research tick or the seven schedulers.
+
 The original `migrations/008_research48_bindings_pgnet.sql` is retained as the
 unsafe baseline only; it includes the global ACL and wrapper changes and must
-not be applied. The candidate is review-only and was not applied live. If
+not be applied. Both review candidates were not applied live. If
 `pg_net` is genuinely unused on a project, dropping it is a platform
 console/extension decision, not something this branch does. On staging it is
 used by the scheduler.

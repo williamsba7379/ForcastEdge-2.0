@@ -340,9 +340,26 @@ class PreservationAndPolicyTests(unittest.TestCase):
                       "Never upgrade to a paid plan", "RESEARCH48_SIGNER_WAKE_HMAC",
                       "900-second claim lease", "scheduler_wake_signer",
                       "Cloudflare wake Worker", "existing Supabase pg_cron",
-                      "750 instance hours", "cold start", "deadline"):
+                      "750 instance hours", "cold start", "deadline",
+                      "idle spin-down", "93 minutes", "signer_http48.py",
+                      "render-signer.yaml", "009_research48_signer_wake_candidate.sql"):
             self.assertIn(token, plan)
         self.assertIn("SCHEDULER_PLAN.md", blocker)
+        candidate9 = (PKG / "readiness" / "009_research48_signer_wake_candidate.sql").read_text(encoding="utf-8")
+        for token in ("scheduler_wake_signer", "bfo_research48-signer-wake",
+                      "bfo_research48_signer_wake_hmac", "0 13,14,15 23 12 *",
+                      "OUTSIDE_APPROVED_WINDOW", "X-Research48-Signature",
+                      "clock_timestamp()", "research_only", "NO BET"):
+            self.assertIn(token, candidate9)
+        self.assertNotIn("scheduler48_pgnet_post", candidate9)
+        self.assertNotIn("revoke all on schema net", candidate9.lower())
+        self.assertTrue(os.access(PKG / "signer_http48.py", os.X_OK))
+        signer_yaml = (PKG / "render-signer.yaml").read_text(encoding="utf-8")
+        self.assertEqual(signer_yaml.count("- type: web"), 1)
+        self.assertIn("forecastedge-research-48-staging-signer", signer_yaml)
+        self.assertIn("plan: free", signer_yaml)
+        self.assertIn("autoDeploy: false", signer_yaml)
+        self.assertIn("Dockerfile.signer", signer_yaml)
 
     def test_pgnet_remedy_and_key_custody_docs_exist(self):
         diag = (PKG / "tools" / "pgnet_permissions_diagnose.sql").read_text(encoding="utf-8")

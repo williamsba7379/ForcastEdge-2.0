@@ -51,9 +51,12 @@ independent verifier implementation or live source run certified here.
 1. Read-only baseline: seven scheduler IDs, owners, schedule and command hashes,
    last run statuses, archive counts/hashes, ACL matrix, Render branch/revision,
    environment names including linked groups. Do not read credential values.
-2. Obtain supported owner remedy, inventory all dependencies, prove ACL changes
-   in disposable local database and confirm official scheduler execution privileges.
-   Do not replace existing research cron as part of structural migration.
+2. Verify the supported `pg_net` isolation requirement (`pgnet_isolation_verified`)
+   instead of an owner-remedy gate: leave `net` ownership, platform grants and
+   ACLs untouched, inventory all dependencies, and prove in a disposable local
+   database that the structural migration makes no `net` ACL changes and keeps
+   official scheduler execution privileges. Do not replace existing research
+   cron as part of structural migration.
 3. Complete independent verifier, canonical document binding, full-slate validation,
    restart-safe atomic intake and real acquisition tests in isolated branch. Run
    001-008 upgrade/regression against actual PostgreSQL locally; test missing
@@ -74,7 +77,7 @@ independent verifier implementation or live source run certified here.
    labeled live. Week 16 unattended research remains NO-GO.
 
 ## Tests
-Eight local Python readiness metadata tests passed; seven source transformation
-assertions passed. Neither tests live credentials, executes SQL nor proves
-real acquisition. Full repo checkout blocked by container DNS; connector file
+Eleven local Python readiness metadata tests passed; seven source transformation
+assertions passed. These tests do not test live credentials, execute live SQL
+or prove real acquisition. Full repo checkout blocked by container DNS; connector file
 review is not independent end-to-end execution. No live writes or paid services.

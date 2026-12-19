@@ -3,7 +3,7 @@ import unittest
 
 REQUIRED = frozenset({'SUPABASE_URL', 'SUPABASE_PUBLISHABLE_KEY',
     'RESEARCH45_WORKER_KEY', 'RESEARCH42_RECEIPT_KEY', 'RESEARCH42_WORKER_HMAC'})
-GATES = ('owner_remedy_verified', 'all_seven_schedulers_preserved',
+GATES = ('pgnet_isolation_verified', 'all_seven_schedulers_preserved',
     'restricted_rpc_verified', 'independent_signer_verified',
     'document_binding_verified', 'real_acquisition_verified',
     'restart_and_deadline_verified', 'receipt_and_phone_verified',
@@ -70,6 +70,13 @@ class Tests(unittest.TestCase):
             with self.subTest(name=name):
                 self.assertIn('enqueuer_key_on_publication_worker',
                               readiness(REQUIRED | {name}, [], self.good)['blockers'])
+
+    def test_supported_pgnet_isolation_replaces_owner_remedy_gate(self):
+        self.assertNotIn('owner_remedy_verified', GATES)
+        self.assertIn('pgnet_isolation_verified', GATES)
+        result = readiness(REQUIRED, [], {**self.good, 'pgnet_isolation_verified': False})
+        self.assertIn('pgnet_isolation_verified', result['blockers'])
+        self.assertEqual(result['status'], 'NO-GO')
 
     def test_wake_hmac_forbidden_on_publication(self):
         result = readiness(REQUIRED | {'RESEARCH48_SIGNER_WAKE_HMAC'}, [], self.good)

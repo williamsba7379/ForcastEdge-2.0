@@ -1,0 +1,32 @@
+# ForecastEdge Unified NFL Research 4.8 isolated signer wake service.
+# Separate free Render Docker web service. Research only. NO BET.
+# This image never contains publication, enqueuer or receipt credentials.
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PORT=10000 \
+    RESEARCH44_STAGING_MODE=0 \
+    RESEARCH42_SCHEMA=bfo_research26 \
+    RESEARCH48_SIGNER_WORK_DIR=/tmp/research48-signer/work \
+    RESEARCH48_SIGNER_CACHE_DIR=/tmp/research48-signer/cache \
+    RESEARCH48_WAKE_STATE_DIR=/tmp/research48-signer/wake_state
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+COPY . /app
+
+RUN groupadd --gid 10003 research48signer \
+    && useradd --uid 10003 --gid 10003 --no-create-home --shell /usr/sbin/nologin research48signer \
+    && mkdir -p /tmp/research48-signer/work /tmp/research48-signer/cache /tmp/research48-signer/wake_state \
+    && chown -R research48signer:research48signer /tmp/research48-signer \
+    && chmod 700 /tmp/research48-signer/wake_state \
+    && chmod +x /app/research/unified-nfl-4.8/signer_http48.py
+
+USER research48signer
+EXPOSE 10000
+
+CMD ["python3", "research/unified-nfl-4.8/signer_http48.py"]

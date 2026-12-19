@@ -127,7 +127,8 @@ _CLAUSE_SPLIT_RE = re.compile(
     r"(?is)\s*(?:[;!?]+|\.(?=\s|$)|,\s*(?:and|while|but|however|whereas|yet|so)\b|"
     r"\b(?:while|whereas|but|however|although|though)\b)"
 )
-_GAME_ID_RE = re.compile(r"^\d{4}_(\d{1,2})_([A-Za-z0-9]+)_([A-Za-z0-9]+)$")
+_GAME_ID_RE = re.compile(r"^(\d{4})_(\d{1,2})_([A-Za-z0-9]+)_([A-Za-z0-9]+)$")
+_YEAR_RE = re.compile(r"^(?:19|20)\d{2}$")
 
 
 def _tokens(value: Any) -> List[str]:
@@ -136,6 +137,37 @@ def _tokens(value: Any) -> List[str]:
     text = text.casefold().replace("&", " and ")
     text = re.sub(r"[^a-z0-9]+", " ", text)
     return [token for token in text.split() if token]
+
+
+def _cased_tokens(value: Any) -> List[Tuple[str, str]]:
+    """Return tokens aligned with _tokens(), preserving original casing."""
+    text = unicodedata.normalize("NFKD", str(value or ""))
+    text = "".join(ch for ch in text if not unicodedata.combining(ch))
+    text = text.replace("&", " and ")
+    return [(raw.casefold(), raw) for raw in re.findall(r"[A-Za-z0-9]+", text)]
+
+
+_NON_PLAYER_TEXT = (
+    "week weeks game games season seasons sunday saturday monday tuesday wednesday thursday friday "
+    "january february march april may june july august september october november december "
+    "coach coaches head said says reported report practice injury injuries status update news "
+    "team teams club sources source official nfl football sports player players "
+    "quarterback qb running back receiver wide tight end linebacker cornerback defensive offensive "
+    "limited full participant designation list listed start starter backup"
+)
+_NON_PLAYER_NAME_TOKENS = frozenset(_tokens(_NON_PLAYER_TEXT)) | frozenset({
+    "the", "a", "an", "he", "his", "him", "they", "their", "is", "was", "are", "were",
+})
+for _aliases in TEAM_ALIASES.values():
+    for _alias in _aliases:
+        _NON_PLAYER_NAME_TOKENS = _NON_PLAYER_NAME_TOKENS | frozenset(_tokens(_alias))
+for _phrases in STATUS_PHRASES.values():
+    for _phrase in _phrases:
+        _NON_PLAYER_NAME_TOKENS = _NON_PLAYER_NAME_TOKENS | frozenset(_tokens(_phrase))
+for _phrases in STATUS_CONTRADICTIONS.values():
+    for _phrase in _phrases:
+        _NON_PLAYER_NAME_TOKENS = _NON_PLAYER_NAME_TOKENS | frozenset(_tokens(_phrase))
+_NON_PLAYER_NAME_TOKENS = frozenset(_NON_PLAYER_NAME_TOKENS)
 
 
 def _strip_html_comments(text: str) -> str:
@@ -274,16 +306,32 @@ def _status_spans(tokens: Sequence[str], status: Any) -> List[Tuple[int, int, st
     return unique
 
 
-def _player_status_evidence(tokens: Sequence[str], player_spans: Sequence[Tuple[int, int]],
+def _has_distinct_proper_name(cased_slice: Sequence[Tuple[str, str]],
+                              claimed_tokens: Sequence[str]) -> bool:
+    """True when another capitalized person/name token sits near the status."""
+    claimed = set(claimed_tokens)
+    for lower, original in cased_slice:
+        if lower in claimed or lower in _NON_PLAYER_NAME_TOKENS:
+            continue
+        if not original or not original[0].isupper() or not any(ch.isalpha() for ch in original):
+            continue
+        return True
+    return False
+
+
+def _player_status_evidence(cased_tokens: Sequence[Tuple[str, str]],
+                            claimed_tokens: Sequence[str],
+                            player_spans: Sequence[Tuple[int, int]],
                             status_spans: Sequence[Tuple[int, int, str]]) -> Optional[str]:
-    """Require status to refer to the claimed player in the same short clause."""
+    """Require status to follow the claimed player with no distinct player name between."""
     for p_start, p_end in player_spans:
         for s_start, s_end, evidence in status_spans:
-            if s_start >= p_end and s_start - p_end <= 8:
-                between = tokens[p_end:s_start]
-                if "other" in between:
-                    continue
-                return evidence
+            if not (s_start >= p_end and s_start - p_end <= 8):
+                continue
+            between = cased_tokens[p_end:s_start]
+            if _has_distinct_proper_name(between, claimed_tokens):
+                continue
+            return evidence
     return None
 
 
@@ -300,8 +348,15 @@ def _game_supported(tokens: Sequence[str], game: Any) -> Tuple[bool, Optional[st
     match = _GAME_ID_RE.match(claim)
     if not match:
         return False, None
-    week = int(match.group(1))
-    teams = (match.group(2).upper(), match.group(3).upper())
+    season = int(match.group(1))
+    week = int(match.group(2))
+    teams = (match.group(3).upper(), match.group(4).upper())
+    season_token = str(season)
+    if season_token not in tokens:
+        return False, None
+    for token in tokens:
+        if _YEAR_RE.match(token) and token != season_token:
+            return False, None
     for marker in ("last week", "previous week", "prior week", "week before",
                    "last game", "previous game", "prior game"):
         if _phrase_occurs(tokens, marker):
@@ -319,20 +374,24 @@ def _game_supported(tokens: Sequence[str], game: Any) -> Tuple[bool, Optional[st
         supported, _ = _team_supported(tokens, team)
         if not supported:
             return False, None
-    return True, f"week {week}; " + "; ".join(t.lower() for t in teams)
+    return True, f"{season} season; week {week}; " + "; ".join(t.lower() for t in teams)
 
 
 def verify_official_content(record: Mapping[str, Any]) -> Dict[str, Any]:
     """Verify one visible segment attributes player, team, status and game."""
-    player_claim = " ".join(_tokens(record.get("player")))
+    claimed_tokens = _tokens(record.get("player"))
+    player_claim = " ".join(claimed_tokens)
     evaluated: List[Dict[str, Any]] = []
     for segment in visible_html_segments(record.get("raw_text")):
         tokens = _tokens(segment)
+        cased = _cased_tokens(segment)
+        if len(cased) != len(tokens):
+            cased = [(token, token) for token in tokens]
         player_spans = _phrase_spans(tokens, player_claim) if player_claim else []
         player_ok = bool(player_spans)
         team_ok, team_match = _team_supported(tokens, record.get("team"))
         status_spans = _status_spans(tokens, record.get("status"))
-        linked_evidence = _player_status_evidence(tokens, player_spans, status_spans)
+        linked_evidence = _player_status_evidence(cased, claimed_tokens, player_spans, status_spans)
         status_present = bool(status_spans)
         status_linked = linked_evidence is not None
         status_match = linked_evidence or (status_spans[0][2] if status_spans else None)

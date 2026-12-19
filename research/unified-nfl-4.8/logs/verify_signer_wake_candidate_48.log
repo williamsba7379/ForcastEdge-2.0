@@ -1,0 +1,28 @@
+PASS 001-008 candidate establishes seven existing schedulers plus research tick :: ["existing-job-1","existing-job-2","existing-job-3","existing-job-4","existing-job-5","existing-job-6","existing-job-7","bfo_research26-worker-tick"]
+PASS candidate 009 adds only the one bounded signer wake job
+PASS candidate 009 source carries no signing/intake credential names or values
+PASS candidate 009 production wrapper uses database clock only
+PASS candidate 009 applies over 001-008 candidate
+PASS all seven existing schedulers and existing research tick remain exact :: {"before":["existing-job-1","existing-job-2","existing-job-3","existing-job-4","existing-job-5","existing-job-6","existing-job-7","bfo_research26-worker-tick"],"after":["existing-job-1","existing-job-2","existing-job-3","existing-job-4","existing-job-5","existing-job-6","existing-job-7","bfo_research26-worker-tick"]}
+PASS exactly one new bounded signer wake job exists :: [{"jobid":9,"jobname":"bfo_research48-signer-wake","schedule":"0 13,14,15 23 12 *","command":"select bfo_research26.scheduler_wake_signer()","active":true}]
+PASS candidate 009 makes no net schema/function/owner ACL changes :: {"schema_owner":"postgres","worker_usage":true,"service_usage":true,"anon_http_post":true,"function_owner":"postgres","worker_http_post":true}
+PASS candidate 009 re-applies safely
+PASS existing schedulers remain exact after 009 re-apply
+PASS signer wake wrapper is no-arg SECURITY DEFINER owned by postgres :: {"nargs":0,"definer":true,"owner":"postgres","public_exec":0,"roles":{"anon":false,"service_role":false,"authenticated":false,"bfo_research_intake":false,"bfo_research_worker":false,"bfo_research_enqueuer":false,"bfo_research_publisher":false}}
+PASS signer wake helper and Vault lookup are locked down :: {"wrapper":{"nargs":0,"definer":true,"owner":"postgres","public_exec":0,"roles":{"anon":false,"service_role":false,"authenticated":false,"bfo_research_intake":false,"bfo_research_worker":false,"bfo_research_enqueuer":false,"bfo_research_publisher":false}},"helper":{"nargs":1,"definer":true,"owner":"postgres","public_exec":0,"roles":{"anon":false,"service_role":false,"authenticated":false,"bfo_research_intake":false,"bfo_research_worker":false,"bfo_research_enqueuer":false,"bfo_research_publisher":false}},"valueFn":{"nargs":1,"definer":true,"owner":"postgres","public_exec":0,"roles":{"anon":false,"service_role":false,"authenticated":false,"bfo_research_intake":false,"bfo_research_worker":false,"bfo_research_enqueuer":false,"bfo_research_publisher":false}}}
+PASS real wrapper returns no-op outside approved window and queues nothing :: {"result":{"wager":"NO BET","reason":"OUTSIDE_APPROVED_WINDOW","requested":false,"research_only":true},"sent":0}
+PASS in-window helper queues exactly one fixed signed wake body :: {"result":{"wager":"NO BET","requested":true,"request_id":1,"research_only":true},"body":{"nonce":"b0b1a206-608b-4657-9163-f915871cbb45","action":"signer_wake","issued":1798030800},"headers":{"User-Agent":"ForecastEdge-Research48-signer-pg-cron","Content-Type":"application/json","X-Research48-Signature":"9584d6c2c55a85998075ff0279267becfb9e106db9f109abcbc2a718902b9af2"}}
+PASS pg_net request carries only wake signature headers and no signing/intake secret :: {"headers":{"User-Agent":"ForecastEdge-Research48-signer-pg-cron","Content-Type":"application/json","X-Research48-Signature":"9584d6c2c55a85998075ff0279267becfb9e106db9f109abcbc2a718902b9af2"}}
+PASS helper rejects before window without queueing a request :: {"wager":"NO BET","reason":"OUTSIDE_APPROVED_WINDOW","requested":false,"research_only":true}
+PASS helper rejects at freeze boundary without queueing a request :: {"wager":"NO BET","reason":"OUTSIDE_APPROVED_WINDOW","requested":false,"research_only":true}
+PASS helper rejects at hard deadline without queueing a request :: {"wager":"NO BET","reason":"OUTSIDE_APPROVED_WINDOW","requested":false,"research_only":true}
+PASS missing Vault wake HMAC fails closed without queueing :: {"wager":"NO BET","reason":"SIGNER_WAKE_HMAC_MISSING","requested":false,"research_only":true}
+{
+  "engine": "PGlite PostgreSQL 19 WASM + local HMAC shim + local pg_cron/pg_net stubs",
+  "live_supabase": false,
+  "migration": "readiness/009_research48_signer_wake_candidate.sql over 008 candidate",
+  "schedulers_preserved": 8,
+  "signer_wake_jobs_added": 1,
+  "passed": 19,
+  "total": 19
+}

@@ -1,10 +1,12 @@
 # Research 4.8 bounded independent signer scheduler plan
 
-Research only. **NO BET.** Status: **planning only; live staging NO-GO.**
+Research only. **NO BET.** Status: **local implementation complete; live staging NO-GO.**
 No deployment is approved or made by this file. The existing scheduler plan
 structure and bounds are preserved; the scheduler choice is updated from the
 Cloudflare wake Worker to a separate existing-account Supabase pg_cron signer
-wake job after the comparison below.
+wake job after the comparison below. Local implementation files are
+`signer_http48.py`, `render-signer.yaml`, `Dockerfile.signer` and
+`readiness/009_research48_signer_wake_candidate.sql`; nothing is live.
 
 ## Result first
 
@@ -80,11 +82,14 @@ scheduler.
   The next wake has a **cold start** of about one minute. Three isolated wakes
   at 13:00, 14:00 and 15:00 UTC can therefore each incur a cold start.
 - The signer service must poll/sleep only while serving an active wake and must
-  not self-poll continuously outside the window. With a 15-minute run cap, the
-  conservative bound is three wakes x (about 1 minute cold start + at most 15
-  minutes work) = at most about 48 minutes for the window, well below the
-  roughly 6-hour remainder. This bound is a design limit, not an observed live
-  measurement; verify actual Render usage after the approved dry run.
+  not self-poll continuously outside the window. Each isolated wake can keep
+  the free service allocated for **cold start (about 1 minute) + run cap
+  (15 minutes) + idle spin-down period (15 minutes without inbound traffic)**.
+  The conservative bound is three wakes x (1 + 15 + 15) = **93 minutes
+  (1.55 hours)** for the window, still well below the roughly 6-hour remainder.
+  `signer_http48.render_usage_bound()` returns this 93-minute bound. This is a
+  design limit, not an observed live measurement; verify actual Render usage
+  after the approved dry run.
 - Cold starts eat into the window, not the deadline guard. The signer checks
   `clock_timestamp()`/UTC before claiming and before writes, and the database
   claim RPCs reject intake at/after `freeze_at` and all writes at/after the
@@ -131,8 +136,9 @@ Existing publication Render worker, existing pg_cron job: unchanged, no shared s
 
 ### Scheduler (chosen: existing Supabase pg_cron)
 
-- Add a separate migration blueprint for review only, named
-  `readiness/009_research48_signer_wake_candidate.sql` (not applied live):
+- Local implementation exists at
+  `readiness/009_research48_signer_wake_candidate.sql` for review only (not
+  applied live):
   - New cron job `bfo_research48-signer-wake`, schedule
     `0 13,14,15 23 12 *` (UTC), with SQL-side approved date `2026-12-23` and
     active hour window ending before 16:00 UTC. The job is unscheduled after
@@ -141,8 +147,9 @@ Existing publication Render worker, existing pg_cron job: unchanged, no shared s
     `SECURITY DEFINER`, fixed search path, revoked from PUBLIC/API/research
     roles; existing `scheduler_wake_worker()` and
     `bfo_research26-worker-tick` are not edited.
-  - Wake settings live only in Vault (dedicated URL and
-    `RESEARCH48_SIGNER_WAKE_HMAC`, at least 32 random characters). The wrapper
+  - Wake settings live only in Vault under
+    `bfo_research48_signer_wake_url` and `bfo_research48_signer_wake_hmac`
+    (`RESEARCH48_SIGNER_WAKE_HMAC`, at least 32 random characters). The wrapper
     builds only `{issued, nonce, action:"signer_wake"}`, signs the exact body,
     and posts it to the signer `/wake` with a short timeout. It accepts no
     caller-supplied document, digest, job ID or source URL. It never returns
@@ -156,19 +163,22 @@ Existing publication Render worker, existing pg_cron job: unchanged, no shared s
 
 ### Separate signer runtime
 
-- Add a small 4.8 HTTP launcher, `signer_http48.py`, that wraps the existing
-  `IndependentSigner48.run_once`. It exposes only:
+- A small local 4.8 HTTP launcher, `signer_http48.py`, wraps the existing
+  `IndependentSigner48.run_once` with persistent file-backed nonce replay
+  prevention and single-flight locking. It exposes only:
   - `GET /health`: config presence, `research_only: true`, `wager: NO BET`;
     never secret values, job inputs or signing API details.
   - `POST /wake`: verifies the dedicated wake HMAC and `issued` freshness
-    (at most 150 seconds), enforces the approved UTC date/window and one active
-    run, then calls the existing `run_once` intake path. It accepts no
-    caller-supplied document or digest.
-- It starts on the existing free Render account as one new Docker web service
-  named `forecastedge-research-48-staging-signer`, free plan, oregon,
-  `autoDeploy: false`, branch `research/unified-nfl-4.8-readiness`, health
-  check `/health`, using the existing repository Docker build pattern.
-  This service is new; it is not the publication service.
+    (at most 150 seconds), atomically stores the nonce persistently so cold
+    start/restart replay is rejected, enforces the approved UTC date/window,
+    hard deadline and one active run, then calls the existing `run_once` intake
+    path. It accepts no caller-supplied document or digest.
+- The local blueprint `render-signer.yaml` and `Dockerfile.signer` define one
+  new Docker web service named `forecastedge-research-48-staging-signer`, free
+  plan, oregon, `autoDeploy: false`, branch
+  `research/unified-nfl-4.8-readiness`, health check `/health`. This service is
+  new; it is not the publication service and the publication `render.yaml` is
+  unchanged.
 - Prefer `RESEARCH48_SIGNER_KEY_FILE` from an owner-only `0600` secret file.
   Use the `RESEARCH48_SIGNER_KEY` environment fallback only if the free plan
   cannot mount an owner-only file, and record that approval explicitly.
@@ -236,11 +246,12 @@ their own separate approval and are not part of this plan.
 
 ## Execution sequence after approval
 
-1. **Local prep first, no deploy:** add and test the pg_cron signer wake
-   candidate SQL, `signer_http48.py` wrapper, single-flight/timeout behavior,
-   replay/freshness denial, fixed-action-only routes, config/secret guards, and
-   publication forbidden-name guard. Keep all local test outputs free of secret
-   values.
+1. **Local prep first, no deploy (done locally):** the pg_cron signer wake
+   candidate SQL, `signer_http48.py` wrapper, `render-signer.yaml`,
+   `Dockerfile.signer`, single-flight/timeout behavior, persistent replay and
+   freshness denial, fixed-action-only routes, config/secret guards and
+   publication forbidden-name guard are implemented and locally tested. Keep
+   all local test outputs free of secret values.
 2. **Staging setup:** provision only the approved free signer service, pg_cron
    job/wrapper and separate credentials. Apply the staging database prerequisite
    only under its own approval. Confirm the seven existing schedulers and

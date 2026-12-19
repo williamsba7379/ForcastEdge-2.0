@@ -177,6 +177,13 @@ check('structural candidate excludes section 8 scheduler/net wrappers',
   !/cron\.schedule\(/.test(candidateSql) && !/cron\.unschedule\(/.test(candidateSql) &&
   !/revoke\s+all\s+on\s+schema\s+net/i.test(candidateSql) &&
   !/alter\s+function\s+bfo_research26\.scheduler48_pgnet_post/i.test(candidateSql));
+const queueClaimStart = candidateSql.indexOf('create or replace function bfo_research26.claim_research_job(');
+const byIdClaimStart = candidateSql.indexOf('create or replace function bfo_research26.claim_research_job_by_id(');
+const queueClaimSql = candidateSql.slice(queueClaimStart, byIdClaimStart);
+const byIdClaimSql = candidateSql.slice(byIdClaimStart);
+check('claim RPCs revalidate clock_timestamp after row locks (queue and targeted)',
+  /for update skip locked[\s\S]*?v_now := clock_timestamp\(\)/.test(queueClaimSql) &&
+  /for update;[\s\S]*?v_now := clock_timestamp\(\)/.test(byIdClaimSql));
 
 try {
   await db.exec(candidateSql);

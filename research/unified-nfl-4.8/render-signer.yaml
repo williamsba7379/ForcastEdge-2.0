@@ -1,0 +1,48 @@
+# ForecastEdge Unified NFL Research 4.8 isolated signer wake service blueprint.
+# Research only. NO BET. One separate free Render Docker web service.
+# autoDeploy is false. This file does not change the publication render.yaml and
+# does not deploy anything. Never add publication/intake-enqueuer credentials here.
+services:
+  - type: web
+    name: forecastedge-research-48-staging-signer
+    runtime: docker
+    plan: free
+    region: oregon
+    branch: research/unified-nfl-4.8-readiness
+    dockerfilePath: ./research/unified-nfl-4.8/Dockerfile.signer
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeploy: false
+    envVars:
+      - key: PYTHONUNBUFFERED
+        value: "1"
+      - key: RESEARCH44_STAGING_MODE
+        value: "0"
+      - key: RESEARCH42_REHEARSAL_MODE
+        value: "0"
+      - key: RESEARCH42_SCHEMA
+        value: "bfo_research26"
+      - key: RESEARCH48_SIGNER_ID
+        value: "research48-staging-signer-http"
+      - key: RESEARCH48_SIGNER_LEASE_SECONDS
+        value: "900"
+      - key: RESEARCH48_WAKE_MAX_RUN_SECONDS
+        value: "900"
+      - key: RESEARCH48_WAKE_STATE_DIR
+        value: "/tmp/research48-signer/wake_state"
+      - key: RESEARCH48_SIGNER_WORK_DIR
+        value: "/tmp/research48-signer/work"
+      - key: RESEARCH48_SIGNER_CACHE_DIR
+        value: "/tmp/research48-signer/cache"
+      - key: RESEARCH48_SIGNER_WAKE_HMAC
+        sync: false
+      - key: RESEARCH48_SIGNER_KEY
+        sync: false
+      - key: RESEARCH48_SIGNER_KEY_ID
+        value: "research48-verifier-v1"
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_PUBLISHABLE_KEY
+        sync: false
+      - key: RESEARCH45_INTAKE_KEY
+        sync: false

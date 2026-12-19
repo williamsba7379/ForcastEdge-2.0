@@ -6,10 +6,12 @@ import copy
 import inspect
 import json
 import os
+import sqlite3
 import stat
 import sys
 import tempfile
 import threading
+import time
 import unittest
 from pathlib import Path
 
@@ -335,7 +337,7 @@ class CanonicalBindingRepairTests(unittest.TestCase):
 
         good = acquire(page(
             "Jacksonville Jaguars coach said Verified Player is questionable for "
-            "Week 16 against the Texans."
+            "Week 16 against the Texans in the 2026 season."
         ))
         record = good["records"][0]
         self.assertEqual(record["verification"], "VERIFIED")
@@ -345,7 +347,8 @@ class CanonicalBindingRepairTests(unittest.TestCase):
         self.assertTrue(record["content_verification"]["team_supported"])
         self.assertTrue(record["content_verification"]["status_supported"])
         self.assertTrue(record["content_verification"]["game_supported"])
-        self.assertEqual(record["content_verification"]["game_evidence"], "week 16; jax; hou")
+        self.assertEqual(record["content_verification"]["game_evidence"],
+                         "2026 season; week 16; jax; hou")
         self.assertEqual(len(good["verified_events"]), 1)
 
         cases = {
@@ -404,6 +407,16 @@ class CanonicalBindingRepairTests(unittest.TestCase):
                 "Jaguars coach said Verified Player is questionable for Sunday.",
                 "game",
             ),
+            "wrong_season_content": (
+                "Jaguars coach said Verified Player is questionable for Week 16 "
+                "against the Texans in the 2025 season.",
+                "game",
+            ),
+            "missing_season_content": (
+                "Jaguars coach said Verified Player is questionable for Week 16 "
+                "against the Texans.",
+                "game",
+            ),
         }
         for name, (body, missing_field) in cases.items():
             with self.subTest(case=name):
@@ -428,7 +441,15 @@ class CanonicalBindingRepairTests(unittest.TestCase):
             ),
             "close_and_other": (
                 "Other Player is questionable and Verified Player is healthy "
-                "for Week 16 against the Texans."
+                "for Week 16 against the Texans in the 2026 season."
+            ),
+            "distinct_named_player": (
+                "Verified Player is healthy and Jalen Hurts is questionable "
+                "for Week 16 against the Texans in the 2026 season."
+            ),
+            "distinct_single_name": (
+                "Verified Player is healthy and Jalen is questionable "
+                "for Week 16 against the Texans in the 2026 season."
             ),
             "parenthetical": (
                 "Other Player is questionable for Week 16 against the Texans "
@@ -445,6 +466,14 @@ class CanonicalBindingRepairTests(unittest.TestCase):
                 self.assertEqual(rec["verification"], "REJECTED_UNVERIFIED")
                 self.assertFalse(rec["content_verified"])
                 self.assertEqual(result["verified_events"], [])
+        # A valid follow-on status for the same claimed player still passes
+        # when non-player capitalized words (weekday/team/season) are present.
+        valid_follow_on = acquire(page(
+            "Jaguars coach said Verified Player was limited Wednesday and is "
+            "questionable for Week 16 against the Texans in the 2026 season."
+        ))
+        self.assertTrue(valid_follow_on["records"][0]["content_verified"])
+
         # Hidden elements never contribute visible text; visible text survives.
         self.assertNotIn("hiddenclaim", signer48.visible_html_text(
             "<html><body>safe<script>hiddenclaim"
@@ -586,6 +615,55 @@ class ClaimWindowTests(unittest.TestCase):
         expired = restarted.get_job(job["id"])
         self.assertEqual(expired["status"], "EXPIRED")
         self.assertEqual(expired["last_error"], "DEADLINE_EXCEEDED")
+
+    def test_lock_contention_revalidates_clock_across_freeze_and_deadline(self):
+        intake = self._backend(http_policy48.INTAKE_ROLE)
+        self.clock.set("2026-12-23T15:59:50Z")
+        job = self._enqueue(intake, key="research48-lock-freeze", slot="research48-w16-lock-freeze")
+        lock_conn = sqlite3.connect(str(self.db_path), timeout=5, isolation_level=None)
+        lock_conn.execute("BEGIN IMMEDIATE")
+        results = []
+        claimer = threading.Thread(
+            target=lambda: results.append(
+                self._backend(http_policy48.INTAKE_ROLE).claim_job("intake-blocked", 60)
+            )
+        )
+        claimer.start()
+        time.sleep(0.15)
+        # While claim waits for the database write lock, wall clock crosses freeze_at.
+        self.clock.set(WEEK16_FREEZE)
+        lock_conn.execute("COMMIT")
+        lock_conn.close()
+        claimer.join(timeout=10)
+        self.assertFalse(claimer.is_alive())
+        self.assertEqual(results, [None])
+        state = intake.get_job(job["id"])
+        self.assertEqual(state["status"], "QUEUED")
+        self.assertEqual(state["attempts"], 0)
+
+        # Publication claim starts before deadline, waits for lock, then clock
+        # crosses deadline_at. It must reject and expire with no claim attempt.
+        self.clock.set("2026-12-23T16:29:50Z")
+        lock_conn = sqlite3.connect(str(self.db_path), timeout=5, isolation_level=None)
+        lock_conn.execute("BEGIN IMMEDIATE")
+        pub_results = []
+        publisher = threading.Thread(
+            target=lambda: pub_results.append(
+                self._backend(http_policy48.PUBLISHER_ROLE).claim_job("pub-blocked", 60)
+            )
+        )
+        publisher.start()
+        time.sleep(0.15)
+        self.clock.set(WEEK16_DEADLINE)
+        lock_conn.execute("COMMIT")
+        lock_conn.close()
+        publisher.join(timeout=10)
+        self.assertFalse(publisher.is_alive())
+        self.assertEqual(pub_results, [None])
+        late = intake.get_job(job["id"])
+        self.assertEqual(late["status"], "EXPIRED")
+        self.assertEqual(late["last_error"], "DEADLINE_EXCEEDED")
+        self.assertEqual(late["attempts"], 0)
 
     def test_concurrent_claims_single_winner_and_restart_recovery(self):
         intake = self._backend(http_policy48.INTAKE_ROLE)

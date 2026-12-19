@@ -82,7 +82,7 @@ def week16_fixture() -> dict:
         "<html><head><title>Week 16 practice update</title>"
         "<meta property=\"article:published_time\" content=\"2026-12-23T13:00:00Z\"></head>"
         "<body>Jacksonville Jaguars head coach said Test Player is questionable for "
-        "Sunday's Week 16 game against the Texans.</body></html>"
+        "Sunday's Week 16 game against the Texans in the 2026 season.</body></html>"
     )
     entries = [
         {
@@ -132,7 +132,7 @@ def week16_fixture() -> dict:
             "verified": True, "code": "OFFICIAL_CONTENT_VERIFIED",
             "player_supported": True, "team_supported": True, "status_supported": True,
             "game_supported": True, "team_evidence": "jaguars", "status_evidence": "questionable",
-            "game_evidence": "week 16; jax; hou", "attribution": "single_segment", "missing": [],
+            "game_evidence": "2026 season; week 16; jax; hou", "attribution": "single_segment", "missing": [],
         },
         "game": "2026_16_JAX_HOU", "team": "JAX", "player": "Test Player",
         "status": "questionable", "reason": "fixture", "http_status": 200,

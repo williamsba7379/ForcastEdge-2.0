@@ -1,0 +1,13 @@
+test_approved_window_cold_start_and_hard_deadlines (tests.test_signer_http_48.SignerHttpServiceTests.test_approved_window_cold_start_and_hard_deadlines) ... ok
+test_cli_config_failure_is_sanitized (tests.test_signer_http_48.SignerHttpServiceTests.test_cli_config_failure_is_sanitized) ... ok
+test_concurrency_single_flight_in_process_and_across_cold_start_instances (tests.test_signer_http_48.SignerHttpServiceTests.test_concurrency_single_flight_in_process_and_across_cold_start_instances) ... ok
+test_health_sanitized_config_and_render_usage_includes_idle_spin_down (tests.test_signer_http_48.SignerHttpServiceTests.test_health_sanitized_config_and_render_usage_includes_idle_spin_down) ... ok
+test_http_routes_hmac_and_sanitized_responses (tests.test_signer_http_48.SignerHttpServiceTests.test_http_routes_hmac_and_sanitized_responses) ... ok
+test_persistent_replay_prevention_across_cold_start_restart (tests.test_signer_http_48.SignerHttpServiceTests.test_persistent_replay_prevention_across_cold_start_restart) ... ok
+test_render_signer_blueprint_is_isolated_free_and_not_publication (tests.test_signer_http_48.SignerHttpServiceTests.test_render_signer_blueprint_is_isolated_free_and_not_publication) ... ok
+test_signed_wake_authentication_freshness_and_fixed_action_only (tests.test_signer_http_48.SignerHttpServiceTests.test_signed_wake_authentication_freshness_and_fixed_action_only) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.096s
+
+OK

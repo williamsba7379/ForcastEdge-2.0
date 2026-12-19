@@ -1139,6 +1139,39 @@ begin
         return null;
     end if;
 
+    -- Revalidate wall clock after the row lock. A blocked claim can span
+    -- freeze_at or deadline_at while waiting for the lock.
+    v_now := clock_timestamp();
+    update bfo_research26.jobs
+        set status = 'EXPIRED', last_error = 'DEADLINE_EXCEEDED', updated_at = v_now
+        where id = v_id and status in ('QUEUED', 'CLAIMED') and v_now >= deadline_at;
+    select * into v_job from bfo_research26.jobs where id = v_id;
+    if not found or v_job.status = 'EXPIRED' then
+        return null;
+    end if;
+    if v_now < v_job.freeze_at then
+        if not (v_is_intake or v_is_admin) then
+            return null;
+        end if;
+        if not (v_job.status = 'QUEUED'
+             or (v_job.status = 'CLAIMED' and v_job.claim_expires_at <= v_now)) then
+            return null;
+        end if;
+        v_phase := 'intake';
+    elsif v_now < v_job.deadline_at then
+        if not (v_is_publisher or v_is_admin) then
+            return null;
+        end if;
+        if not (v_job.status = 'QUEUED'
+             or (v_job.status = 'CLAIMED'
+                 and (v_job.claim_expires_at <= v_now or v_job.claimed_at < v_job.freeze_at))) then
+            return null;
+        end if;
+        v_phase := 'publication';
+    else
+        return null;
+    end if;
+
     update bfo_research26.jobs
         set status = 'CLAIMED',
             claimed_by = p_worker_id,
@@ -1148,7 +1181,6 @@ begin
             updated_at = v_now
         where id = v_id
         returning * into v_job;
-    v_phase := case when v_now < v_job.freeze_at then 'intake' else 'publication' end;
     insert into bfo_research26.audit_events(job_id, event, at, actor, detail)
         values (v_id, 'JOB_CLAIMED', v_now, p_worker_id,
                 jsonb_build_object('attempt', v_job.attempts, 'phase', v_phase));
@@ -1197,6 +1229,15 @@ begin
     select * into v_job from bfo_research26.jobs where id = p_job_id for update;
     if not found then
         raise exception 'JOB_NOT_FOUND' using errcode = 'P0002';
+    end if;
+    -- Revalidate wall clock after the row lock. A blocked claim can span
+    -- freeze_at or deadline_at while waiting for the lock.
+    v_now := clock_timestamp();
+    if v_now >= v_job.deadline_at then
+        update bfo_research26.jobs
+            set status = 'EXPIRED', last_error = 'DEADLINE_EXCEEDED', updated_at = v_now
+            where id = p_job_id and status in ('QUEUED', 'CLAIMED');
+        return null;
     end if;
     if v_now < v_job.freeze_at then
         if not (v_is_admin or v_is_intake) then

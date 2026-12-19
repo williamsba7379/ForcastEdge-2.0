@@ -35,7 +35,7 @@ VERIFIED_HTML = (
     "<html><head><title>Week 16 practice update</title>"
     "<meta property=\"article:published_time\" content=\"2026-12-23T13:00:00Z\">"
     "</head><body>Jacksonville Jaguars said Test Player is questionable for Sunday's "
-    "Week 16 game against the Texans.</body></html>"
+    "Week 16 game against the Texans in the 2026 season.</body></html>"
 )
 
 
