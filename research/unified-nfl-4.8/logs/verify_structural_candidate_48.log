@@ -1,0 +1,49 @@
+PASS base migration 001 applies
+PASS base migration 002 applies
+PASS base migration 003 applies
+PASS base migration 004 applies
+PASS base migration 005 applies
+PASS base migration 006 applies
+PASS base migration 007 applies
+PASS seven existing schedulers plus research scheduler exist before candidate :: ["existing-job-1","existing-job-2","existing-job-3","existing-job-4","existing-job-5","existing-job-6","existing-job-7","bfo_research26-worker-tick"]
+PASS structural candidate excludes section 8 scheduler/net wrappers
+PASS structural candidate applies cleanly over 001-007
+PASS structural candidate preserves every existing scheduler exactly :: {"before":["existing-job-1","existing-job-2","existing-job-3","existing-job-4","existing-job-5","existing-job-6","existing-job-7","bfo_research26-worker-tick"],"after":["existing-job-1","existing-job-2","existing-job-3","existing-job-4","existing-job-5","existing-job-6","existing-job-7","bfo_research26-worker-tick"]}
+PASS structural candidate makes no net schema/function/owner changes :: {"schema_owner":"postgres","worker_usage":true,"service_usage":true,"anon_http_post":true,"function_owner":"postgres","worker_http_post":true}
+PASS structural candidate re-applies safely
+PASS schedulers remain unchanged after candidate re-apply
+PASS publisher role is exact publication-only RPC set :: ["archive_research_card","block_research_job","claim_research_job","claim_research_job_by_id","get_research_binding","get_research_bundle","get_research_evidence","get_research_receipt","record_research_supplement","research_server_time","scheduler_selfcheck","staging_selfcheck"]
+PASS intake role is exact intake RPC set :: ["block_research_job","claim_research_job","claim_research_job_by_id","get_research_binding","get_research_bundle","get_research_evidence","record_research_evidence","record_research_input","research_server_time","scheduler_selfcheck","seal_research_bundle","staging_selfcheck"]
+PASS legacy worker role loses intake/evidence RPCs (publication set only) :: ["archive_research_card","block_research_job","claim_research_job","claim_research_job_by_id","get_research_binding","get_research_bundle","get_research_evidence","get_research_receipt","record_research_supplement","research_server_time","scheduler_selfcheck","staging_selfcheck"]
+PASS enqueuer role keeps only enqueue/server time :: ["enqueue_research_job","research_server_time"]
+PASS anon/authenticated/service_role have zero research RPC grants :: {"anon":0,"auth":0,"service":0}
+PASS intake/publisher have no direct table access :: {"intake":false,"worker":false,"publisher":false,"service_role":false}
+PASS split roles have schema usage but no CREATE :: {"intake":true,"worker":true,"enqueuer":true,"publisher":true,"service_role":false,"authenticated":false}
+PASS candidate adds no scheduler wrapper or pg_net function
+PASS forged content digest rejected by DB trigger :: G48_INPUT_DIGEST_MISMATCH
+PASS v2 raw and binary pre-freeze inputs/evidence commit
+PASS changed document rejected (canonical hash/doc match) :: G48_DOCUMENT_HASH_MISMATCH
+PASS missing/extra slate game rejected :: G48_SLATE_COVERAGE_MISMATCH
+PASS unverified/late official record rejected from bundle :: G48_OFFICIAL_EVIDENCE_UNVERIFIED
+PASS canonical v2 bundle seals and populates document/slate/engine/manifest columns
+PASS sealed bundle row derives exact canonical document/slate bindings :: {"document_hash_version":"bfo_research48.document.v1","document_sha256":"8bcaa35edcc812340e7f4270d767d5c09820adc4172f32d66322a958ae3b4047","slate_sha256":"fc6aa7c7fa6bbd73e3882909ad2d127e2ab2a43302217f8f80531be943a9e37e","engine_revision":"research48-candidate-engine-v1","source_manifest_sha256":"e0fa7931546a60abf4666c1795c8681c626e147743a41f74aa66c9ddcca617a4"}
+PASS duplicate seal is idempotent
+PASS card with mismatched canonical document binding rejected :: G48_CARD_BINDING_MISMATCH
+PASS bound research-only NO BET card inserts
+PASS publication binding stores exact document/slate/bundle hashes :: {"bundle_sha256":"fbb903d5d9eecb7305e7a226f57c7f7870e7a48ae3adfdc1e320650473529b48","input_keys_sha256":"5bfc4f8bfa190f57926f416ad760d13da562d7878d6a56d7f9617319efcde0de","evidence_set_sha256":"3c2d171671ef238532dd038d09924dc166cef2c30334c3e7e4418dba60e58663","prediction_input_sha256":"006d2c28eff36f030cf9c32bc2de4ae1af3e03dd5c1a6340f6806ef81543d1ff","document_sha256":"8bcaa35edcc812340e7f4270d767d5c09820adc4172f32d66322a958ae3b4047","document_hash_version":"bfo_research48.document.v1","slate_sha256":"fc6aa7c7fa6bbd73e3882909ad2d127e2ab2a43302217f8f80531be943a9e37e","input_count":2,"attestation_count":2}
+PASS card remains research only NO BET
+PASS duplicate publication/card rejected :: duplicate key value violates unique constraint "archive_cards_job_id_key"
+PASS pre-freeze inputs remain append-only :: BFO_RESEARCH26_APPEND_ONLY
+PASS publisher can read sealed bundle but cannot record input/evidence or seal :: {"read":true,"input":"permission denied for function record_research_input","seal":"permission denied for function seal_research_bundle","evidence":"permission denied for function record_research_evidence"}
+PASS publisher has no direct table access :: permission denied for table prefreeze_inputs
+PASS intake can read bundle but cannot archive card or enqueue
+PASS partial intake (missing evidence) cannot publish a card :: G47_CARD_EVIDENCE_INVALID
+PASS no leftover test rows after rollback :: {"jobs":0,"evidence":0,"archive_cards":0,"archive_receipts":0,"supplements":0,"audit_events":0,"runtime_config":0,"scheduler_config":0,"prefreeze_inputs":0,"prefreeze_bundles":0,"publication_bindings":0,"research48_attestation_keys":0}
+{
+  "engine": "PGlite PostgreSQL 19 WASM + local HMAC shim + local pg_cron/pg_net stubs",
+  "live_supabase": false,
+  "migration": "readiness/008_structural_candidate.sql over 001-007",
+  "schedulers_preserved": 8,
+  "passed": 41,
+  "total": 41
+}

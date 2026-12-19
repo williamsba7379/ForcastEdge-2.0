@@ -7,7 +7,7 @@ services:
     runtime: docker
     plan: free
     region: oregon
-    branch: research/unified-nfl-4.8
+    branch: research/unified-nfl-4.8-readiness
     dockerfilePath: ./research/unified-nfl-4.8/Dockerfile
     dockerContext: .
     healthCheckPath: /health
@@ -31,8 +31,6 @@ services:
         value: "300"
       - key: RESEARCH42_MAX_JOBS_PER_TICK
         value: "1"
-      - key: RESEARCH42_LIVE_ACQUISITION
-        value: "1"
       - key: RESEARCH42_WORK_DIR
         value: "/tmp/research48"
       - key: RESEARCH42_CACHE_DIR
@@ -46,6 +44,4 @@ services:
       - key: RESEARCH42_RECEIPT_KEY
         sync: false
       - key: RESEARCH42_WORKER_HMAC
-        sync: false
-      - key: RESEARCH48_ATTESTATION_KEY
         sync: false

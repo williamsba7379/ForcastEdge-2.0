@@ -1,36 +1,40 @@
-# Research 4.8 certification (local only)
+# Research 4.8 readiness certification (local only)
 
-Branch: `research/unified-nfl-4.8`. Parent 4.7 commit:
-`fa6d6b696db7cc113fd88aa83d412c6a4013cd1d`. Main unchanged:
-`ab9a1ac6a290c6b44d64010fd1a248b733ad1153`.
+Branch: `research/unified-nfl-4.8-readiness`. Base commit:
+`2cb371fe102f7c365d2dd2243072487bac516d7b`. Main and 4.2-4.7 unchanged.
 
 No paid services, no production deployment, no production writes, no live
-Supabase/Render calls, no live migration apply, no secrets printed. Preserved
-4.2/4.4/4.5/4.6/4.7 files and migrations are unchanged (checked by
-`tests/test_unified_nfl_4_8.py` and git diff against the parent commit).
+Supabase/Render calls, no live migration apply and no secrets printed.
+Preserved 4.2/4.4/4.5/4.6/4.7 files and migrations are unchanged (checked by
+`tests/test_unified_nfl_4_8.py` and git diff against the 4.7 parent commit).
 
 ## GO/NO-GO by requirement
 
 | Area | Local result | Live staging |
 | --- | --- | --- |
-| Archive replay after freeze | **GO (local)** — replay of pre-freeze evidence is idempotent at/after freeze; new evidence is rejected; 6/6 archive replay tests pass and PGlite flow passes. | **NO-GO** — not run against live staging archive. |
-| Immutable pre-freeze inputs + restart + lease recovery + duplicate prevention | **GO (local)** — 3/3 Week 16 lifecycle tests pass with synthetic clock, fresh worker/archive restart, expired-lease recovery, persisted-only publication, zero duplicate card/evidence rows; PGlite append-only/coverage checks pass. | **NO-GO** — migration 008 not applied live and no live Week 16 run allowed. |
-| Verifiable source attestations | **GO (local)** — 9/9 forged-test suite passes; PGlite verifies digest, HMAC, manifest, coverage, card and publication bindings; forged source_auth/binary_verified/digest/swap/missing item rejected. | **NO-GO** — verifier key not provisioned live; live key separation must be configured by admin. |
-| pg_net permission isolation | **GO (local PGlite only)** — 008 revocation and no-arg SECURITY DEFINER pinned wrapper verified; fresh 51/51, upgrade 22/22, compatibility 9/9. | **NO-GO** — live `net` grants/owners not yet inspected. Run `tools/pgnet_permissions_diagnose.sql`; if `pg_net` is owned by `supabase_admin`, run migration 008 as owner/superuser or run `tools/pgnet_lockdown_admin.sql` as that owner. Until locked, wrapper fails closed (`BFO_RESEARCH48_PGNET_OWNER_REQUIRED`). |
-| Render deployment diagnosis | **NO-GO (blocked)** — no `RENDER_API_KEY` in project secrets; no live Render API call; cause not determined beyond repository-visible config risks. | **NO-GO** — Brian must save `RENDER_API_KEY` in Settings -> Project settings -> Secrets (not in chat) or paste the non-secret deploy event text. |
-| Overall live staging | — | **NO-GO.** Keep live staging NO-GO unless Brian separately approves live checks. |
+| Separate evidence acquisition and signer custody | **GO (local)** - `IndependentSigner48` owns `SigningKeyCustody`; file custody rejects symlinks, non-regular files and loose permissions; key must differ from receipt/tick/worker/intake/enqueuer publishable secrets; no arbitrary document/digest signing API. 11/11 readiness repair tests pass. | **NO-GO** - no live signer service or key provisioned. |
+| Independent source retrieval | **GO (local)** - strict HTTPS fetcher validates every redirect hop, loops, limits, credentials, host/path allowlist, HTTP status, size, retrieval time and `Last-Modified` publication time. Integration test uses a scripted transport only (no network). | **NO-GO** - no live independent fetch run. |
+| Canonical prediction-document binding and full-slate coverage | **GO (local)** - canonical `bfo_research48.document.v1` hash matches pretty and canonical document JSON, changes on any edit; signer and candidate DB validate full unique slate against job schedule, week, kickoffs, engine revision, source manifest, input coverage and document attestation. | **NO-GO** - candidate migration not applied live. |
+| Publication-only permissions | **GO (local)** - publisher RPC set is exact (12), intake exact (12), enqueuer 2; publication worker/archive reject signing, intake and enqueuer keys and intake RPCs; legacy worker is publication-only; PGlite verifies role grants and cross-role denials. | **NO-GO** - live roles and JWT provisioning not approved. |
+| Structural migration candidate | **GO (local PGlite review candidate)** - applies over 001-007, re-applies safely, preserves all 8 existing scheduler rows and `net` snapshot exactly, adds no scheduler wrapper or section 8 ACL change; 41/41 checks pass. Review candidate only; not wired into `migrations/`. | **NO-GO** - review and approval still required; original baseline 008 is unsafe and not applied. |
+| Restart, lease recovery, deadline, duplicate and NO BET | **GO (local)** - 5/5 lifecycle tests: fresh publication-only worker after freeze, expired-lease recovery, duplicate prevention, pre-freeze IDLE, post-deadline expiry with NO BET, forged source rejected before writes. | **NO-GO** - no live Week 16 run allowed. |
+| Render diagnosis | **GO (diagnosed)** - failure is `CONFIG: ARCHIVE_CONFIG`; direct names omit worker JWT, receipt key and worker HMAC; no new Render API key needed; no live call made. | **NO-GO** - config provisioning/deploy requires separate approval. |
+| Overall live staging | - | **NO-GO.** |
 
 ## Local test commands and counts
 
-Run from `research/unified-nfl-4.8` unless noted:
+Run from `research/unified-nfl-4.8`:
 
 | Command | Result | Log |
 | --- | --- | --- |
-| `python3 -m unittest tests/test_archive_replay_48.py tests/test_attestations_48.py tests/test_week16_lifecycle_48.py tests/test_unified_nfl_4_8.py -v` | 24/24 OK | `logs/local_tests_48.log` |
-| `python3 -m unittest tests/test_week16_lifecycle_48.py -v` | 3/3 OK | `logs/week16_lifecycle_48.log` |
-| `python3 -m unittest tests/test_attestations_48.py -v` | 9/9 OK | `logs/forged_evidence_matrix_48.log` |
-| `python3 -m unittest tests/test_archive_replay_48.py -v` | 6/6 OK | `logs/archive_replay_48.log` |
-| `python3 -m unittest tests/test_unified_nfl_4_8.py -v` | 6/6 OK | `logs/policy_tests_48.log` |
+| `python3 -m unittest tests.test_archive_replay_48 tests.test_attestations_48 tests.test_week16_lifecycle_48 tests.test_acquisition_integration_48 tests.test_readiness_repairs_48 tests.test_unified_nfl_4_8 readiness.readiness_check -v` | 49/49 OK | `logs/local_tests_48.log` |
+| `python3 -m unittest tests.test_week16_lifecycle_48 -v` | 5/5 OK | `logs/week16_lifecycle_48.log` |
+| `python3 -m unittest tests.test_acquisition_integration_48 -v` | 1/1 OK | `logs/acquisition_integration_48.log` |
+| `python3 -m unittest tests.test_readiness_repairs_48 -v` | 11/11 OK | `logs/readiness_repairs_48.log` |
+| `python3 -m unittest tests.test_attestations_48 -v` | 9/9 OK | `logs/forged_evidence_matrix_48.log` |
+| `python3 -m unittest tests.test_archive_replay_48 -v` | 6/6 OK | `logs/archive_replay_48.log` |
+| `python3 -m unittest tests.test_unified_nfl_4_8 -v` | 9/9 OK | `logs/policy_tests_48.log` |
+| `python3 -m unittest readiness.readiness_check -v` | 8/8 OK | `logs/readiness_metadata_48.log` |
 | `(cd ../unified-nfl-4.2 && python3 -m unittest tests/test_unified_nfl_4_2.py -v)` | 34/34 OK | `logs/regression_42_tests.log` |
 | `(cd ../unified-nfl-4.4 && python3 -m unittest tests/test_unified_nfl_4_4.py -v)` | 5/5 OK | `logs/regression_44_tests.log` |
 | `(cd ../unified-nfl-4.5 && python3 -m unittest tests/test_unified_nfl_4_5.py -v)` | 34/34 OK | `logs/regression_45_tests.log` |
@@ -38,32 +42,25 @@ Run from `research/unified-nfl-4.8` unless noted:
 | `PGLITE_SCRATCH=/tmp/pglite-test node tools/verify_migrations_48.mjs` | 51/51 checks pass | `logs/verify_migrations_48.log` |
 | `PGLITE_SCRATCH=/tmp/pglite-test node tools/verify_upgrade_006_to_008.mjs` | 22/22 checks pass | `logs/verify_upgrade_006_to_008.log` |
 | `PGLITE_SCRATCH=/tmp/pglite-test node tools/verify_46_compat_48.mjs` | 9/9 checks pass | `logs/verify_46_compat_48.log` |
+| `PGLITE_SCRATCH=/tmp/pglite-test node tools/verify_structural_candidate_48.mjs` | 41/41 checks pass | `logs/verify_structural_candidate_48.log` |
 
-PGlite checks cover: fresh 001-008, 008 re-apply safety, upgrade
-001-006 -> 007 -> 008, 4.6 rollback regression, least-privilege worker (15
-RPCs) and enqueuer (2 RPCs) grants, zero anon/authenticated/service_role
-archive execute grants, no direct table access, RLS on all 4.8 tables, no
-schema exposure, guard46/47/48 preservation, pg_net schema/function/table
-lockdown for broad/research roles, pinned no-arg wrapper, cron routing,
-append-only triggers, historical archive rows byte-for-byte unchanged, forged
-attestation rejection, valid attested Week 16 flow, publication binding, and
-zero leftover test rows.
+PGlite is PostgreSQL WASM with local HMAC/pg_cron/pg_net stubs; no live
+Supabase call is made. The structural candidate check proves existing
+schedulers and net objects are unchanged and tests forged digest, changed
+document, missing/extra slate, unverified/late official record, partial intake,
+duplicate publication, duplicate seal, append-only inputs, publisher/intake
+role denials and zero leftover rows.
 
 ## Live limitations and administrator steps
 
-- Migration 007 (not applied live) and migration 008 must be applied by Brian
-  under a separate approved live change; this branch applied neither.
-- Real Supabase `pg_net` may be owned by `supabase_admin`. A non-owner role
-  cannot revoke `net` schema/table/sequence/function grants or alter default
-  privileges owned by `supabase_admin`, and may not be able to transfer the
-  wrapper owner. Migration 008 catches that, warns with
-  `BFO_RESEARCH48_PGNET_OWNER_REQUIRED`, creates the structural objects, and
-  fails closed in `scheduler48_pgnet_post()` while broad grants remain. Admin
-  must run `tools/pgnet_permissions_diagnose.sql`, then
-  `tools/pgnet_lockdown_admin.sql` as the extension owner/superuser.
-- Attestation verifier key provisioning and key custody in live staging are
-  not done. The signing key must remain only in the trusted server-side
-  attestor/worker; it must not be exposed to API callers or the browser. The
-  test key in this repo is synthetic and test-only.
-- Render staging service `srv-dcikenqvcj2c7385cbe0` diagnosis is blocked on
-  `RENDER_API_KEY`. See `RENDER_DIAGNOSIS.md`.
+- Live staging remains **NO-GO**. Migration 007/008 and candidate application
+  need separate approval; no live changes were made.
+- Original baseline migration 008 includes global `pg_net` changes and a
+  research cron wrapper replacement. Do not apply it. Use
+  `readiness/008_structural_candidate.sql` only after review/approval; it does
+  not replace existing schedulers or change `net`.
+- Live signer key provisioning and independent signer service setup are not
+  done. See `KEY_CUSTODY.md`.
+- Render failure is `CONFIG: ARCHIVE_CONFIG` with direct names omitting
+  `RESEARCH45_WORKER_KEY`, `RESEARCH42_RECEIPT_KEY`, `RESEARCH42_WORKER_HMAC`;
+  see `RENDER_DIAGNOSIS.md`. No new Render API key is needed.

@@ -1,56 +1,57 @@
 # Research 4.8 Render staging deployment diagnosis
 
-Status: **NO-GO (not diagnosed live, no credential available).** No Render API
-call was made and no secret value was read or printed.
+Status: **NO-GO (diagnosed, publication config not provisioned).** No live
+Render API call was made and no secret value was read or printed. No paid
+service or deployment was used.
 
-## Service and credential blocker
+## Diagnosed failure
 
-- Service ID: `srv-dcikenqvcj2c7385cbe0`.
-- Current deployment state reported by Brian: `update_failed`.
-- I checked the available command environment secret **names only**. There is
-  no `RENDER_API_KEY` (only `GH_PUSH_TOKEN` is available to this workspace).
-  I therefore could not read the latest deploy status, timestamps, commit or
-  error/event summary without making a live call.
-- **The one thing Brian must provide:** save a Render API key with access to
-  this staging service in Freebuff under Settings -> Project settings ->
-  Secrets as `RENDER_API_KEY`. Do not paste the key in chat. Alternatively,
-  copy the non-secret deploy event text and failing commit from the Render
-  dashboard.
+Service `srv-dcikenqvcj2c7385cbe0` is on the 4.5 branch, free plan, auto
+deploy off. The failed deployment built successfully and exited with:
 
-## Non-secret checks possible from the repository
+`CONFIG: ARCHIVE_CONFIG`
 
-- The unchanged 4.5 blueprint (`research/unified-nfl-4.5/render.yaml`) is a
-  Docker web service on branch `research/unified-nfl-4.5`, Dockerfile path
-  `./research/unified-nfl-4.5/Dockerfile`, health check `/health`, start
-  command `python3 research/unified-nfl-4.5/worker.py`, and the service ID
-  above was not configured by this repository.
-- Research 4.7 added no `Dockerfile` and no `render.yaml` under
-  `research/unified-nfl-4.7/`. If the service was pointed at the 4.7 branch
-  with a Dockerfile path under `research/unified-nfl-4.7/`, or if a required
-  env var was missing, the deploy would fail before `/health` could pass.
-- Research 4.8 adds `research/unified-nfl-4.8/Dockerfile` and
-  `research/unified-nfl-4.8/render.yaml` (not deployed). The build starts
-  `python3 research/unified-nfl-4.8/worker48.py`, listens on `0.0.0.0:$PORT`,
-  exposes `GET /health`, and needs Node.js (installed in the Dockerfile) for
-  the unchanged scenario guard.
-- Required non-secret env names for 4.8: `SUPABASE_URL`,
-  `SUPABASE_PUBLISHABLE_KEY` (must be `sb_publishable_...` in 4.7/4.8; a
-  legacy anon JWT is rejected by 4.7+), `RESEARCH45_WORKER_KEY`,
-  `RESEARCH42_RECEIPT_KEY`, `RESEARCH42_WORKER_HMAC`,
-  `RESEARCH48_ATTESTATION_KEY`, `RESEARCH42_SCHEMA=bfo_research26`,
-  `RESEARCH42_RECEIPT_KEY_ID`. `RESEARCH44_STAGING_MODE=1` keeps the
-  segregated Week 15 staging envelope; `RESEARCH44_STAGING_MODE=0` plus
-  `RESEARCH48_PROSPECTIVE_MODE=1` enables prospective Week 16 intake and
-  publication.
-- A missing or short `RESEARCH42_RECEIPT_KEY` or `RESEARCH42_WORKER_HMAC`,
-  a wrong `SUPABASE_PUBLISHABLE_KEY` type, or a missing restricted worker JWT
-  makes the worker exit at startup (`CONFIG` status) and health check fails.
-- `RESEARCH42_LIVE_ACQUISITION=1` and writable `/tmp/research48/cache` are
-  needed for real pre-freeze source acquisition. Without them intake fails
-  closed before freeze and the job is blocked.
+The direct configuration names omit the worker JWT, receipt key and worker
+HMAC:
 
-## What is needed for a live diagnosis
+- `RESEARCH45_WORKER_KEY` (restricted publication JWT; or
+  `RESEARCH45_PUBLISHER_KEY` if the publisher role name is used)
+- `RESEARCH42_RECEIPT_KEY` (at least 32 characters)
+- `RESEARCH42_WORKER_HMAC` (at least 32 characters)
 
-Either save `RENDER_API_KEY` as a project secret (so only non-secret deploy
-fields can be read next turn), or paste the Render deploy event text here.
-No live Render diagnosis is claimed as GO.
+Linked groups are not included in the connector listing. Confirm linked group
+metadata before provisioning any missing names. No new Render API key is
+needed for this diagnosis.
+
+## Current 4.8 publication-only service shape
+
+- `research/unified-nfl-4.8/render.yaml` is a free Docker web service on
+  branch `research/unified-nfl-4.8-readiness`, Dockerfile
+  `./research/unified-nfl-4.8/Dockerfile`, health check `/health`,
+  `autoDeploy: false`, not deployed.
+- Start command: `python3 research/unified-nfl-4.8/worker48.py`; it listens on
+  `0.0.0.0:$PORT`, exposes `GET /health` and the signed `POST /tick` route.
+- Required publication-only names: `SUPABASE_URL`,
+  `SUPABASE_PUBLISHABLE_KEY` (must be `sb_publishable_...`),
+  `RESEARCH45_WORKER_KEY` (restricted publication JWT),
+  `RESEARCH42_RECEIPT_KEY`, `RESEARCH42_WORKER_HMAC`, plus non-secret
+  `RESEARCH42_SCHEMA=bfo_research26`, `RESEARCH42_RECEIPT_KEY_ID`,
+  `RESEARCH44_STAGING_MODE=0`, `RESEARCH48_PROSPECTIVE_MODE=1`.
+- The publication worker is publication-only. It must not receive
+  `RESEARCH48_ATTESTATION_KEY`, `RESEARCH48_SIGNER_KEY`,
+  `RESEARCH48_SIGNER_KEY_FILE`, `RESEARCH45_ENQUEUER_KEY` or
+  `RESEARCH45_INTAKE_KEY`; presence of any of those names fails startup with
+  `CONFIG: PUBLICATION_SECRET_FORBIDDEN` and lists only the forbidden config
+  names.
+- A missing or short receipt key or worker HMAC, a wrong publishable key type,
+  or a missing restricted publication JWT exits at startup with
+  `CONFIG: ARCHIVE_CONFIG`; missing direct names are reported without values.
+- Source acquisition, redirect/slate/timestamp validation and signing belong
+  to the separate independent signer/intake process. The publication service
+  does not acquire live evidence and needs no live-acquisition env setting.
+
+## Remaining live blocker
+
+Provisioning the missing publication names (or confirming the linked group
+metadata) and deploying any 4.8 service require separate explicit approval.
+Live staging remains **NO-GO**.

@@ -1,39 +1,56 @@
 {
   "research_version": "4.8",
-  "branch": "research/unified-nfl-4.8",
-  "parent_4_7_sha": "fa6d6b696db7cc113fd88aa83d412c6a4013cd1d",
-  "main_sha_unchanged": "ab9a1ac6a290c6b44d64010fd1a248b733ad1153",
+  "branch": "research/unified-nfl-4.8-readiness",
+  "base_commit": "2cb371fe102f7c365d2dd2243072487bac516d7b",
   "research_only": true,
   "wager": "NO BET",
   "production_changes": false,
   "live_calls_made": false,
   "local_tests": {
-    "combined_48": {"passed": 24, "total": 24, "log": "logs/local_tests_48.log"},
-    "week16_lifecycle_48": {"passed": 3, "total": 3, "log": "logs/week16_lifecycle_48.log"},
+    "combined_48": {"passed": 49, "total": 49, "log": "logs/local_tests_48.log"},
+    "week16_lifecycle_48": {"passed": 5, "total": 5, "log": "logs/week16_lifecycle_48.log"},
+    "acquisition_integration_48": {"passed": 1, "total": 1, "log": "logs/acquisition_integration_48.log"},
+    "readiness_repairs_48": {"passed": 11, "total": 11, "log": "logs/readiness_repairs_48.log"},
     "forged_evidence_matrix_48": {"passed": 9, "total": 9, "log": "logs/forged_evidence_matrix_48.log"},
     "archive_replay_48": {"passed": 6, "total": 6, "log": "logs/archive_replay_48.log"},
-    "policy_48": {"passed": 6, "total": 6, "log": "logs/policy_tests_48.log"},
+    "policy_48": {"passed": 9, "total": 9, "log": "logs/policy_tests_48.log"},
+    "readiness_metadata_48": {"passed": 8, "total": 8, "log": "logs/readiness_metadata_48.log"},
     "regression_42": {"passed": 34, "total": 34, "log": "logs/regression_42_tests.log"},
     "regression_44": {"passed": 5, "total": 5, "log": "logs/regression_44_tests.log"},
     "regression_45": {"passed": 34, "total": 34, "log": "logs/regression_45_tests.log"},
     "regression_47": {"passed": 40, "total": 40, "log": "logs/regression_47_tests.log"}
   },
   "pglite": {
-    "fresh_001_008": {"passed": 51, "total": 51, "log": "logs/verify_migrations_48.log"},
-    "upgrade_006_007_008": {"passed": 22, "total": 22, "log": "logs/verify_upgrade_006_to_008.log"},
-    "compat_46_guard_rollback": {"passed": 9, "total": 9, "log": "logs/verify_46_compat_48.log"}
+    "baseline_001_008": {"passed": 51, "total": 51, "log": "logs/verify_migrations_48.log"},
+    "baseline_upgrade_006_007_008": {"passed": 22, "total": 22, "log": "logs/verify_upgrade_006_to_008.log"},
+    "baseline_compat_46_guard_rollback": {"passed": 9, "total": 9, "log": "logs/verify_46_compat_48.log"},
+    "structural_candidate_over_001_007": {
+      "passed": 41, "total": 41, "log": "logs/verify_structural_candidate_48.log",
+      "schedulers_preserved_exactly": 8,
+      "net_changed": false,
+      "section_8_removed": true,
+      "review_candidate_only": true
+    }
   },
   "go_no_go": {
+    "separate_signer_key_custody": {"local": "GO", "live": "NO-GO"},
+    "independent_source_retrieval": {"local": "GO", "live": "NO-GO"},
+    "canonical_document_and_full_slate_binding": {"local": "GO", "live": "NO-GO"},
+    "publication_only_permissions": {"local": "GO", "live": "NO-GO"},
+    "structural_migration_candidate_no_scheduler_replacement": {"local_pglite": "GO", "live": "NO-GO"},
     "archive_replay_after_freeze": {"local": "GO", "live": "NO-GO"},
-    "immutable_prefreeze_inputs_restart_lease": {"local": "GO", "live": "NO-GO"},
-    "verifiable_source_attestations": {"local": "GO", "live": "NO-GO"},
-    "pg_net_permission_isolation": {"local_pglite": "GO", "live": "NO-GO"},
-    "render_deployment_diagnosis": {"local": "NO-GO", "live": "NO-GO", "blocker": "RENDER_API_KEY absent"},
+    "restart_lease_deadline_duplicate_no_bet": {"local": "GO", "live": "NO-GO"},
+    "render_deployment_diagnosis": {
+      "local": "GO_DIAGNOSED",
+      "live": "NO-GO",
+      "error": "CONFIG: ARCHIVE_CONFIG",
+      "direct_names_omitted": ["RESEARCH45_WORKER_KEY", "RESEARCH42_RECEIPT_KEY", "RESEARCH42_WORKER_HMAC"]
+    },
     "overall_live_staging": "NO-GO"
   },
   "unresolved": [
-    "Live staging migration 007/008 apply and live pg_net owner/grant verification require Brian approval.",
-    "Live attestation key provisioning and key custody require Brian/admin setup.",
-    "Render service latest deploy event requires RENDER_API_KEY saved as a project secret, or non-secret event text pasted by Brian."
+    "Structural candidate migration review and any live staging apply require separate explicit approval.",
+    "Independent signer service/key provisioning and live restricted roles/JWTs require separate approval.",
+    "Live staging Week 16 publication remains NO-GO until approved staging dry run succeeds."
   ]
 }

@@ -1,0 +1,16 @@
+test_changed_document_differs_from_sealed_canonical_binding (tests.test_readiness_repairs_48.CanonicalBindingRepairTests.test_changed_document_differs_from_sealed_canonical_binding) ... ok
+test_full_slate_coverage_rejects_missing_extra_duplicate_and_changed_kickoff (tests.test_readiness_repairs_48.CanonicalBindingRepairTests.test_full_slate_coverage_rejects_missing_extra_duplicate_and_changed_kickoff) ... ok
+test_pretty_and_canonical_documents_hash_equally_and_changes_differ (tests.test_readiness_repairs_48.CanonicalBindingRepairTests.test_pretty_and_canonical_documents_hash_equally_and_changes_differ) ... ok
+test_signer_exposes_no_arbitrary_document_or_digest_signing_request (tests.test_readiness_repairs_48.CanonicalBindingRepairTests.test_signer_exposes_no_arbitrary_document_or_digest_signing_request) ... ok
+test_signer_late_input_and_changed_snapshot_file_fail_closed (tests.test_readiness_repairs_48.CanonicalBindingRepairTests.test_signer_late_input_and_changed_snapshot_file_fail_closed) ... ok
+test_file_custody_requires_owner_only_regular_file (tests.test_readiness_repairs_48.KeyCustodyTests.test_file_custody_requires_owner_only_regular_file) ... ok
+test_publication_env_forbids_signer_intake_and_enqueuer_secrets (tests.test_readiness_repairs_48.KeyCustodyTests.test_publication_env_forbids_signer_intake_and_enqueuer_secrets) ... ok
+test_signer_key_must_be_independent_from_other_secrets (tests.test_readiness_repairs_48.KeyCustodyTests.test_signer_key_must_be_independent_from_other_secrets) ... ok
+test_insecure_unapproved_credentials_and_http_errors_fail_closed (tests.test_readiness_repairs_48.StrictFetcherTests.test_insecure_unapproved_credentials_and_http_errors_fail_closed) ... ok
+test_invalid_redirects_fail_closed (tests.test_readiness_repairs_48.StrictFetcherTests.test_invalid_redirects_fail_closed) ... ok
+test_valid_https_redirect_chain_is_recorded (tests.test_readiness_repairs_48.StrictFetcherTests.test_valid_https_redirect_chain_is_recorded) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.252s
+
+OK

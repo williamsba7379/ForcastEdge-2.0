@@ -27,13 +27,23 @@ from archive_base import ArchiveError, canonical_json, iso_us, parse_utc, sha256
 import prefreeze as prefreeze47  # noqa: E402
 from source_auth import SourceAuthenticator  # noqa: E402
 from attestation import (  # noqa: E402
+    BINDING_VERSION,
+    DOCUMENT_HASH_VERSION,
     SourceAttestor,
+    document_binding,
+    document_canonical_text,
+    document_sha256,
     evidence_set_sha256,
     input_keys_sha256,
     input_manifest_rows,
+    pinned_engine_revision,
     prediction_input_sha256,
+    prediction_input_sha256_v2,
+    slate_game_ids,
+    slate_sha256,
     verify_attestation,
     verify_content_digest,
+    verify_document_attestation,
 )
 
 
@@ -95,6 +105,9 @@ def items_from_built(built: Mapping[str, Any], cache_dir: Optional[Path] = None)
         items.append(_entry_item(entry, built, cache_dir))
     official = built.get("official") or {}
     for record in official.get("records", []) or []:
+        # Only verified, pre-freeze official pages are trusted evidence.
+        if record.get("verification") != "VERIFIED" or record.get("pre_freeze") is not True:
+            continue
         key = "official:" + str(
             record.get("key") or sha256_text(str(record.get("source", "")))[:16]
         )
@@ -124,6 +137,51 @@ def items_from_built(built: Mapping[str, Any], cache_dir: Optional[Path] = None)
     return items
 
 
+def _sanitized_built(built: Mapping[str, Any]) -> Dict[str, Any]:
+    """Copy built evidence with only verified pre-freeze official records retained."""
+    sanitized = copy.deepcopy(dict(built))
+    official = sanitized.get("official")
+    if isinstance(official, dict):
+        official["records"] = [
+            copy.deepcopy(r) for r in (official.get("records") or [])
+            if isinstance(r, dict) and r.get("verification") == "VERIFIED" and r.get("pre_freeze") is True
+        ]
+        official["verified_events"] = [
+            copy.deepcopy(e) for e in (official.get("verified_events") or [])
+            if isinstance(e, dict)
+        ]
+    return sanitized
+
+
+def canonical_document_fields(job: Mapping[str, Any], built: Mapping[str, Any]) -> Dict[str, Any]:
+    """Derive exact document/slate/engine/manifest binding from the document itself."""
+    document = built.get("document")
+    if not isinstance(document, Mapping):
+        raise ArchiveError("DOCUMENT_REQUIRED", "canonical prediction document required")
+    bound = document_binding(document, job)
+    declared = built.get("snapshots_sha256")
+    if declared is not None and str(declared) != bound["document_sha256"]:
+        raise ArchiveError("EVIDENCE_DOCUMENT_HASH_MISMATCH", "declared snapshot digest differs from canonical document")
+    meta = built.get("meta") if isinstance(built.get("meta"), Mapping) else {}
+    if int(meta.get("week", -1)) != int(job["week"]):
+        raise ArchiveError("EVIDENCE_SCOPE_MISMATCH", "acquired evidence week differs from job")
+    if meta.get("freeze_utc") and iso_us(meta["freeze_utc"]) != iso_us(job["freeze_at"]):
+        raise ArchiveError("EVIDENCE_SCOPE_MISMATCH", "acquired freeze differs from job freeze")
+    engine = str(built.get("engine_revision") or pinned_engine_revision())
+    manifest_sha = str(built.get("source_manifest_sha256") or "")
+    if not manifest_sha:
+        manifest_sha = SourceAuthenticator().manifest_sha256
+    if len(engine) < 8 or len(manifest_sha) != 64:
+        raise ArchiveError("EVIDENCE_BINDING_INVALID", "engine revision and source manifest hash required")
+    return {
+        **bound,
+        "engine_revision": engine,
+        "source_manifest_sha256": manifest_sha,
+        "freeze_utc": iso_us(parse_utc(job["freeze_at"])),
+        "deadline_utc": iso_us(parse_utc(job["deadline_at"])),
+    }
+
+
 def commit_prospective_bundle(archive: Any, job: Mapping[str, Any], built: Mapping[str, Any],
                               authenticator: SourceAuthenticator, attestor: SourceAttestor,
                               now_fn: Callable[[], Any], *,
@@ -138,6 +196,7 @@ def commit_prospective_bundle(archive: Any, job: Mapping[str, Any], built: Mappi
     cutoff = evidence_cutoff(job)
     if now >= cutoff:
         raise ArchiveError("EVIDENCE_POST_FREEZE", f"intake at/after cutoff {iso_us(cutoff)}")
+    document_fields = canonical_document_fields(job, built)
     items = items_from_built(built, cache_dir)
     if not items:
         raise ArchiveError("EVIDENCE_MISSING", "no prospective evidence supplied")
@@ -176,9 +235,7 @@ def commit_prospective_bundle(archive: Any, job: Mapping[str, Any], built: Mappi
             "content_bytes": None if raw_text is not None else data,
         })
     prepared.sort(key=lambda row: row["evidence_key"])
-    snapshots_sha = str(built.get("snapshots_sha256") or "")
-    if len(snapshots_sha) != 64:
-        snapshots_sha = sha256_text(canonical_json(built.get("document") or {}))
+    snapshots_sha = document_fields["document_sha256"]
     manifest_rows = [
         {
             "evidence_key": row["evidence_key"],
@@ -190,17 +247,43 @@ def commit_prospective_bundle(archive: Any, job: Mapping[str, Any], built: Mappi
     ]
     keys_sha = input_keys_sha256(row["evidence_key"] for row in manifest_rows)
     set_sha = evidence_set_sha256(manifest_rows)
-    pred_sha = prediction_input_sha256(snapshots_sha, keys_sha, set_sha)
+    pred_sha = prediction_input_sha256_v2(
+        document_sha256_value=snapshots_sha,
+        slate_sha256_value=document_fields["slate_sha256"],
+        engine_revision=document_fields["engine_revision"],
+        source_manifest_sha256=document_fields["source_manifest_sha256"],
+        input_keys_sha=keys_sha, evidence_set_sha=set_sha,
+    )
+    document_attestation = attestor.sign_document(
+        job_id=job_id, document_sha256_value=snapshots_sha,
+        document_hash_version=DOCUMENT_HASH_VERSION,
+        slate_sha256_value=document_fields["slate_sha256"],
+        game_count=document_fields["slate_count"],
+        freeze_utc=document_fields["freeze_utc"],
+        deadline_utc=document_fields["deadline_utc"],
+        engine_revision=document_fields["engine_revision"],
+        source_manifest_sha256=document_fields["source_manifest_sha256"],
+    )
 
     committed: List[Dict[str, Any]] = []
     for row in prepared:
         auth = row["auth"]
-        attestation = attestor.sign(
-            job_id=job_id, evidence_key=row["evidence_key"], kind=row["kind"],
-            url=row["url"], sha256=row["sha256"], size_bytes=int(row["bytes"]),
-            source_id=auth["source_id"], publisher=auth["publisher"],
-            prediction_input_sha256_value=pred_sha,
-        )
+        try:
+            attestation = attestor.sign_v2(
+                job_id=job_id, evidence_key=row["evidence_key"], kind=row["kind"],
+                url=row["url"], sha256=row["sha256"], size_bytes=int(row["bytes"]),
+                source_id=auth["source_id"], publisher=auth["publisher"],
+                prediction_input_sha256_value=pred_sha,
+                document_sha256_value=snapshots_sha,
+                document_hash_version=DOCUMENT_HASH_VERSION,
+                slate_sha256_value=document_fields["slate_sha256"],
+                engine_revision=document_fields["engine_revision"],
+                source_manifest_sha256=document_fields["source_manifest_sha256"],
+            )
+        except TypeError:
+            # Local test attestors that only implement the legacy API are not
+            # accepted for production signing; fail closed.
+            raise ArchiveError("ATTESTATION_V2_REQUIRED", "signer must support canonical v2 attestations") from None
         metadata = dict(row.get("metadata") or {})
         metadata.update({
             "source_auth": auth,
@@ -210,6 +293,11 @@ def commit_prospective_bundle(archive: Any, job: Mapping[str, Any], built: Mappi
             "evidence_set_sha256": set_sha,
             "input_keys_sha256": keys_sha,
             "prediction_input_sha256": pred_sha,
+            "document_sha256": snapshots_sha,
+            "document_hash_version": DOCUMENT_HASH_VERSION,
+            "slate_sha256": document_fields["slate_sha256"],
+            "engine_revision": document_fields["engine_revision"],
+            "source_manifest_sha256": document_fields["source_manifest_sha256"],
             "attestation": attestation,
             "content_sha256": row["sha256"],
             "content_bytes_length": int(row["bytes"]),
@@ -239,10 +327,28 @@ def commit_prospective_bundle(archive: Any, job: Mapping[str, Any], built: Mappi
             "input_duplicate": bool(input_result.get("duplicate")),
         })
 
-    bundle_doc = copy.deepcopy(dict(built))
+    bundle_doc = _sanitized_built(built)
+    bundle_doc["snapshots_sha256"] = snapshots_sha
+    bundle_doc["document_sha256"] = snapshots_sha
+    bundle_doc["document_hash_version"] = DOCUMENT_HASH_VERSION
+    bundle_doc["slate_sha256"] = document_fields["slate_sha256"]
+    bundle_doc["slate_game_ids"] = document_fields["slate_game_ids"]
+    bundle_doc["engine_revision"] = document_fields["engine_revision"]
+    bundle_doc["source_manifest_sha256"] = document_fields["source_manifest_sha256"]
     bundle_doc["research48"] = {
-        "version": "bfo_research48.bundle.v1",
+        "version": "bfo_research48.bundle.v2",
+        "document_canonical_text": document_fields["document_canonical_text"],
+        "document_sha256": snapshots_sha,
+        "document_hash_version": DOCUMENT_HASH_VERSION,
         "snapshots_sha256": snapshots_sha,
+        "slate_sha256": document_fields["slate_sha256"],
+        "slate_game_ids": document_fields["slate_game_ids"],
+        "slate_count": document_fields["slate_count"],
+        "engine_revision": document_fields["engine_revision"],
+        "source_manifest_sha256": document_fields["source_manifest_sha256"],
+        "freeze_utc": document_fields["freeze_utc"],
+        "deadline_utc": document_fields["deadline_utc"],
+        "document_attestation": document_attestation,
         "input_keys_sha256": keys_sha,
         "evidence_set_sha256": set_sha,
         "prediction_input_sha256": pred_sha,
@@ -266,6 +372,11 @@ def commit_prospective_bundle(archive: Any, job: Mapping[str, Any], built: Mappi
         "input_keys_sha256": keys_sha,
         "evidence_set_sha256": set_sha,
         "prediction_input_sha256": pred_sha,
+        "document_sha256": snapshots_sha,
+        "document_hash_version": DOCUMENT_HASH_VERSION,
+        "slate_sha256": document_fields["slate_sha256"],
+        "engine_revision": document_fields["engine_revision"],
+        "source_manifest_sha256": document_fields["source_manifest_sha256"],
         "input_count": len(prepared),
         "cutoff_utc": iso_us(cutoff),
         "freeze_utc": iso_us(parse_utc(job["freeze_at"])),
@@ -290,10 +401,49 @@ def load_persisted_bundle(archive: Any, job_id: str, *,
         bundle = json.loads(bundle_text)
     except Exception:
         raise ArchiveError("EVIDENCE_BUNDLE_INVALID", "stored bundle is not JSON") from None
-    meta = bundle.get("research48") if isinstance(bundle.get("research48"), dict) else {}
+    if not isinstance(bundle, dict) or not isinstance(bundle.get("research48"), dict):
+        raise ArchiveError("EVIDENCE_BUNDLE_INVALID", "bundle envelope missing")
+    meta = bundle["research48"]
+    if meta.get("version") != "bfo_research48.bundle.v2":
+        raise ArchiveError("EVIDENCE_BUNDLE_INVALID", "canonical bundle v2 required")
+    job = archive.get_job(job_id)
+    if not isinstance(job, Mapping):
+        raise ArchiveError("EVIDENCE_BUNDLE_INVALID", "job missing for persisted bundle")
+    derived = canonical_document_fields(job, bundle)
+    doc_sha = derived["document_sha256"]
     for field in ("snapshots_sha256", "input_keys_sha256", "evidence_set_sha256", "prediction_input_sha256"):
         if str(meta.get(field)) != str(stored.get(field)):
             raise ArchiveError("EVIDENCE_BUNDLE_TAMPERED", f"bundle {field} differs from sealed record")
+    for field in ("document_sha256", "snapshots_sha256"):
+        if str(stored.get(field)) != doc_sha:
+            raise ArchiveError("EVIDENCE_BUNDLE_TAMPERED", "sealed digest differs from canonical document")
+        if str(meta.get(field)) != doc_sha:
+            raise ArchiveError("EVIDENCE_BUNDLE_TAMPERED", "bundle document digest differs from canonical document")
+    if meta.get("document_hash_version") != DOCUMENT_HASH_VERSION:
+        raise ArchiveError("EVIDENCE_BUNDLE_TAMPERED", "document hash version differs")
+    if stored.get("document_hash_version") not in (None, DOCUMENT_HASH_VERSION):
+        raise ArchiveError("EVIDENCE_BUNDLE_TAMPERED", "stored document hash version differs")
+    canonical_text = str(meta.get("document_canonical_text") or "")
+    if canonical_text != derived["document_canonical_text"]:
+        raise ArchiveError("EVIDENCE_DOCUMENT_HASH_MISMATCH", "stored canonical document text differs")
+    if stored.get("document_canonical_text") not in (None, canonical_text):
+        raise ArchiveError("EVIDENCE_DOCUMENT_HASH_MISMATCH", "stored canonical document column differs")
+    if meta.get("slate_sha256") != derived["slate_sha256"] or stored.get("slate_sha256") not in (None, derived["slate_sha256"]):
+        raise ArchiveError("SLATE_COVERAGE_MISMATCH", "sealed slate differs from canonical document")
+    if meta.get("slate_game_ids") != derived["slate_game_ids"] or meta.get("slate_count") != derived["slate_count"]:
+        raise ArchiveError("SLATE_COVERAGE_MISMATCH", "bundle slate coverage differs")
+    if str(meta.get("engine_revision")) != derived["engine_revision"] or str(meta.get("source_manifest_sha256")) != derived["source_manifest_sha256"]:
+        raise ArchiveError("EVIDENCE_BUNDLE_TAMPERED", "engine or source-manifest binding differs")
+    if stored.get("engine_revision") not in (None, derived["engine_revision"]):
+        raise ArchiveError("EVIDENCE_BUNDLE_TAMPERED", "sealed engine revision differs")
+    if stored.get("source_manifest_sha256") not in (None, derived["source_manifest_sha256"]):
+        raise ArchiveError("EVIDENCE_BUNDLE_TAMPERED", "sealed source manifest differs")
+    # The bundle may only retain verified pre-freeze official records.
+    official = bundle.get("official")
+    if isinstance(official, dict):
+        for record in official.get("records") or []:
+            if not isinstance(record, dict) or record.get("verification") != "VERIFIED" or record.get("pre_freeze") is not True:
+                raise ArchiveError("EVIDENCE_GATE_FAILED", "bundle contains non-verified official record")
     inputs = archive.get_prefreeze_inputs(job_id)
     manifest = input_manifest_rows([
         {
@@ -308,9 +458,13 @@ def load_persisted_bundle(archive: Any, job_id: str, *,
         raise ArchiveError("EVIDENCE_BUNDLE_TAMPERED", "persisted inputs differ from sealed evidence set")
     if sha256_text("\n".join(r["evidence_key"] for r in manifest)) != stored.get("input_keys_sha256"):
         raise ArchiveError("EVIDENCE_BUNDLE_TAMPERED", "persisted input keys differ")
-    expected_pred = prediction_input_sha256(
-        str(stored.get("snapshots_sha256")), str(stored.get("input_keys_sha256")),
-        str(stored.get("evidence_set_sha256")),
+    expected_pred = prediction_input_sha256_v2(
+        document_sha256_value=doc_sha,
+        slate_sha256_value=derived["slate_sha256"],
+        engine_revision=derived["engine_revision"],
+        source_manifest_sha256=derived["source_manifest_sha256"],
+        input_keys_sha=str(stored.get("input_keys_sha256")),
+        evidence_set_sha=str(stored.get("evidence_set_sha256")),
     )
     if expected_pred != stored.get("prediction_input_sha256"):
         raise ArchiveError("EVIDENCE_BUNDLE_TAMPERED", "prediction input digest differs")
@@ -326,7 +480,24 @@ def load_persisted_bundle(archive: Any, job_id: str, *,
     if int(stored.get("input_count", -1)) != len(inputs) or not inputs:
         raise ArchiveError("EVIDENCE_COVERAGE_MISMATCH", "persisted input count differs")
     input_by_key = {row["input_key"]: row for row in inputs}
+    document_attestation = meta.get("document_attestation")
+    if not isinstance(document_attestation, dict):
+        raise ArchiveError("DOCUMENT_ATTESTATION_MISSING", "bundle document attestation missing")
+    for field in ("document_sha256", "document_hash_version", "slate_sha256", "engine_revision", "source_manifest_sha256"):
+        want = derived[field]
+        if str(document_attestation.get(field)) != str(want) or str(meta.get(field)) != str(want):
+            raise ArchiveError("DOCUMENT_ATTESTATION_MISMATCH", f"document attestation {field} differs")
     if attestor_key:
+        verify_document_attestation(
+            document_attestation, attestor_key, job_id=job_id,
+            document_sha256_value=doc_sha,
+            document_hash_version=DOCUMENT_HASH_VERSION,
+            slate_sha256_value=derived["slate_sha256"],
+            game_count=derived["slate_count"],
+            freeze_utc=derived["freeze_utc"], deadline_utc=derived["deadline_utc"],
+            engine_revision=derived["engine_revision"],
+            source_manifest_sha256=derived["source_manifest_sha256"],
+        )
         for row in inputs:
             data = verify_content_digest(
                 raw_text=row.get("raw_text"), content_bytes=row.get("content_bytes"),
@@ -338,21 +509,49 @@ def load_persisted_bundle(archive: Any, job_id: str, *,
                 url=row["url"], sha256=row["sha256"], size_bytes=int(row["bytes"]),
                 source_id=row["source_id"], publisher=row["publisher"],
                 prediction_input_sha256_value=str(row["prediction_input_sha256"]),
+                document_sha256_value=doc_sha,
+                document_hash_version=DOCUMENT_HASH_VERSION,
+                slate_sha256_value=derived["slate_sha256"],
+                engine_revision=derived["engine_revision"],
+                source_manifest_sha256=derived["source_manifest_sha256"],
             )
             if row["prediction_input_sha256"] != expected_pred:
                 raise ArchiveError("EVIDENCE_BINDING_MISMATCH", "input attestation binds a different prediction set")
             if data is not None and len(data) != int(row["bytes"]):
                 raise ArchiveError("EVIDENCE_BINDING_MISMATCH", "persisted content length differs")
+    else:
+        for row in inputs:
+            att = row.get("attestation")
+            if not isinstance(att, dict) or att.get("version") != "bfo_research48.attestation.v2":
+                raise ArchiveError("ATTESTATION_V2_REQUIRED", "persisted input lacks canonical v2 attestation")
+            for field, want in (
+                ("document_sha256", doc_sha),
+                ("document_hash_version", DOCUMENT_HASH_VERSION),
+                ("slate_sha256", derived["slate_sha256"]),
+                ("engine_revision", derived["engine_revision"]),
+                ("source_manifest_sha256", derived["source_manifest_sha256"]),
+            ):
+                if str(att.get(field)) != str(want):
+                    raise ArchiveError("ATTESTATION_MISMATCH", f"input attestation {field} differs")
     return {
         "stored": stored,
         "bundle": bundle,
+        "job": job,
         "inputs": inputs,
         "input_by_key": input_by_key,
         "bundle_sha256": stored.get("bundle_sha256"),
         "input_keys_sha256": stored.get("input_keys_sha256"),
         "evidence_set_sha256": stored.get("evidence_set_sha256"),
         "prediction_input_sha256": stored.get("prediction_input_sha256"),
-        "snapshots_sha256": stored.get("snapshots_sha256"),
+        "snapshots_sha256": doc_sha,
+        "document_sha256": doc_sha,
+        "document_hash_version": DOCUMENT_HASH_VERSION,
+        "document_canonical_text": canonical_text,
+        "slate_sha256": derived["slate_sha256"],
+        "slate_game_ids": derived["slate_game_ids"],
+        "slate_count": derived["slate_count"],
+        "engine_revision": derived["engine_revision"],
+        "source_manifest_sha256": derived["source_manifest_sha256"],
         "input_count": len(inputs),
         "attestation_count": sum(1 for row in inputs if isinstance(row.get("attestation"), dict)),
     }
@@ -360,11 +559,16 @@ def load_persisted_bundle(archive: Any, job_id: str, *,
 
 def binding_fields(info: Mapping[str, Any]) -> Dict[str, Any]:
     return {
-        "binding_version": "bfo_research48.binding.v1",
+        "binding_version": BINDING_VERSION,
         "bundle_sha256": info["bundle_sha256"],
         "input_keys_sha256": info["input_keys_sha256"],
         "evidence_set_sha256": info["evidence_set_sha256"],
         "prediction_input_sha256": info["prediction_input_sha256"],
+        "document_sha256": info["document_sha256"],
+        "document_hash_version": info["document_hash_version"],
+        "slate_sha256": info["slate_sha256"],
+        "engine_revision": info["engine_revision"],
+        "source_manifest_sha256": info["source_manifest_sha256"],
         "attestation_count": int(info["attestation_count"]),
         "prefreeze_input_count": int(info["input_count"]),
     }
@@ -397,6 +601,19 @@ def verify_evidence_rows(rows: Sequence[Mapping[str, Any]], info: Mapping[str, A
             raise ArchiveError("EVIDENCE_BINDING_MISMATCH", f"{key}: prediction binding differs")
         if str(meta.get("evidence_set_sha256")) != str(info["evidence_set_sha256"]):
             raise ArchiveError("EVIDENCE_BINDING_MISMATCH", f"{key}: evidence-set binding differs")
+        for field in ("document_sha256", "document_hash_version", "slate_sha256",
+                      "engine_revision", "source_manifest_sha256"):
+            if str(meta.get(field)) != str(info.get(field)):
+                raise ArchiveError("EVIDENCE_BINDING_MISMATCH", f"{key}: {field} binding differs")
+        att = inp.get("attestation") if isinstance(inp.get("attestation"), dict) else {}
+        if att.get("version") != "bfo_research48.attestation.v2":
+            raise ArchiveError("ATTESTATION_V2_REQUIRED", f"{key}: v2 attestation required")
+        for field in ("document_sha256", "document_hash_version", "slate_sha256",
+                      "engine_revision", "source_manifest_sha256"):
+            if str(att.get(field)) != str(info.get(field)):
+                raise ArchiveError("EVIDENCE_BINDING_MISMATCH", f"{key}: attestation {field} differs")
+        if str(att.get("prediction_input_sha256")) != str(info["prediction_input_sha256"]):
+            raise ArchiveError("EVIDENCE_BINDING_MISMATCH", f"{key}: attestation prediction binding differs")
         auth = meta.get("source_auth") if isinstance(meta.get("source_auth"), dict) else {}
         if auth.get("verified") is not True:
             raise ArchiveError("EVIDENCE_GATE_FAILED", f"{key}: source not authenticated")
@@ -445,7 +662,8 @@ def binding_card_gate(rows: Sequence[Mapping[str, Any]], info: Mapping[str, Any]
         raise ArchiveError("CARD_BINDING_MISSING", "card evidence object required")
     expected = binding_fields(info)
     for field in ("bundle_sha256", "input_keys_sha256", "evidence_set_sha256",
-                  "prediction_input_sha256"):
+                  "prediction_input_sha256", "document_sha256", "document_hash_version",
+                  "slate_sha256", "engine_revision", "source_manifest_sha256"):
         if evidence.get(field) != expected[field]:
             raise ArchiveError("CARD_BINDING_MISMATCH", f"card {field} differs from persisted inputs")
     try:
@@ -473,8 +691,12 @@ def assert_published_binding(binding: Optional[Mapping[str, Any]], info: Mapping
         raise ArchiveError("PUBLICATION_BINDING_MISSING", "publication binding record missing")
     expected = binding_fields(info)
     for field in ("bundle_sha256", "input_keys_sha256", "evidence_set_sha256",
-                  "prediction_input_sha256"):
+                  "prediction_input_sha256", "document_sha256", "slate_sha256"):
         if str(binding.get(field)) != str(expected[field]):
             raise ArchiveError("PUBLICATION_BINDING_MISMATCH", f"publication {field} differs")
+    if binding.get("document_hash_version") is not None and str(binding.get("document_hash_version")) != str(expected["document_hash_version"]):
+        raise ArchiveError("PUBLICATION_BINDING_MISMATCH", "publication document hash version differs")
     if int(binding.get("input_count", -1)) != int(info["input_count"]):
         raise ArchiveError("PUBLICATION_BINDING_MISMATCH", "publication input count differs")
+    if int(binding.get("slate_count", info["slate_count"])) != int(info["slate_count"]):
+        raise ArchiveError("PUBLICATION_BINDING_MISMATCH", "publication slate count differs")

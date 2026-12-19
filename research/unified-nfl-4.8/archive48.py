@@ -30,6 +30,7 @@ for _p in (str(BASE45), str(BASE47), str(PKG)):
 
 from archive_base import ArchiveError, canonical_json, iso_us, parse_utc, sha256_text  # noqa: E402
 from archive47 import LocalArchive47, SupabaseArchive47, GuardedArchive47  # noqa: E402
+from supabase_archive import SupabaseArchive  # noqa: E402
 import http_policy48  # noqa: E402
 import prefreeze48  # noqa: E402
 import attestation as att48  # noqa: E402
@@ -72,6 +73,12 @@ CREATE TABLE IF NOT EXISTS research48_prefreeze_bundles (
     input_keys_sha256 TEXT NOT NULL CHECK (length(input_keys_sha256)=64),
     evidence_set_sha256 TEXT NOT NULL CHECK (length(evidence_set_sha256)=64),
     prediction_input_sha256 TEXT NOT NULL CHECK (length(prediction_input_sha256)=64),
+    document_hash_version TEXT NOT NULL DEFAULT 'bfo_research48.document.v1',
+    document_sha256 TEXT NOT NULL CHECK (length(document_sha256)=64),
+    document_canonical_text TEXT NOT NULL,
+    slate_sha256 TEXT NOT NULL CHECK (length(slate_sha256)=64),
+    engine_revision TEXT NOT NULL,
+    source_manifest_sha256 TEXT NOT NULL CHECK (length(source_manifest_sha256)=64),
     input_count INTEGER NOT NULL CHECK (input_count > 0),
     created_at TEXT NOT NULL
 );
@@ -83,6 +90,9 @@ CREATE TABLE IF NOT EXISTS research48_publication_bindings (
     input_keys_sha256 TEXT NOT NULL,
     evidence_set_sha256 TEXT NOT NULL,
     prediction_input_sha256 TEXT NOT NULL,
+    document_sha256 TEXT NOT NULL,
+    document_hash_version TEXT NOT NULL,
+    slate_sha256 TEXT NOT NULL,
     input_count INTEGER NOT NULL,
     attestation_count INTEGER NOT NULL,
     created_at TEXT NOT NULL
@@ -107,14 +117,47 @@ class LocalArchive48(LocalArchive47):
 
     def __init__(self, db_path: Path | str, receipt_key: str, *,
                  key_id: str = "bfo_research26-v1", clock=None,
-                 attestation_key: Optional[str] = None):
+                 attestation_key: Optional[str] = None,
+                 role: Optional[str] = None):
         super().__init__(db_path, receipt_key, key_id=key_id, clock=clock)
         self.attestation_key = attestation_key
+        self.role = http_policy48.normalize_role(role) if role else None
         conn = self._connect()
         try:
             conn.executescript(EXTRA_SCHEMA_SQL)
         finally:
             conn.close()
+
+    def _require(self, rpc: str) -> None:
+        if self.role:
+            http_policy48.check_rpc_allowed(self.role, rpc)
+
+    def claim_job(self, worker_id: str, lease_seconds: int = 300):
+        self._require("claim_research_job")
+        return super().claim_job(worker_id, lease_seconds)
+
+    def archive_card(self, job_id: str, worker_id: str, idempotency_key: str,
+                     card_text: str, card_sha256: str, freeze_at: Any, deadline_at: Any):
+        self._require("archive_research_card")
+        return super().archive_card(
+            job_id, worker_id, idempotency_key, card_text, card_sha256, freeze_at, deadline_at,
+        )
+
+    def block_job(self, job_id: str, worker_id: str, error: str):
+        self._require("block_research_job")
+        return super().block_job(job_id, worker_id, error)
+
+    def record_supplement(self, job_id: str, kind: str, payload: Any):
+        self._require("record_research_supplement")
+        return super().record_supplement(job_id, kind, payload)
+
+    def get_evidence(self, job_id: str):
+        self._require("get_research_evidence")
+        return super().get_evidence(job_id)
+
+    def record_evidence(self, *args, **kwargs):
+        self._require("record_research_evidence")
+        return super().record_evidence(*args, **kwargs)
 
     def _expected_cutoff(self, job_id: str) -> dt.datetime:
         job = self.get_job(job_id)
@@ -125,7 +168,8 @@ class LocalArchive48(LocalArchive47):
                                raw_text: Optional[str], content_bytes: Optional[bytes],
                                source_id: str, publisher: str,
                                prediction_input_sha256_value: str,
-                               attestation: Dict[str, Any]) -> bytes:
+                               attestation: Dict[str, Any],
+                               metadata: Optional[Dict[str, Any]] = None) -> bytes:
         now = parse_utc(self.now())
         cutoff = self._expected_cutoff(job_id)
         if now >= cutoff:
@@ -139,11 +183,17 @@ class LocalArchive48(LocalArchive47):
             raise ArchiveError("SOURCE_PUBLISHER_MISMATCH", "publisher or source_id does not match manifest")
         if not self.attestation_key:
             raise ArchiveError("ATTESTATION_KEY_REQUIRED", "attestation key required to verify inputs")
+        meta = metadata if isinstance(metadata, dict) else {}
         verify_attestation(
             attestation, self.attestation_key, job_id=job_id, evidence_key=input_key,
             kind=kind, url=url, sha256=sha256, size_bytes=int(size_bytes),
             source_id=source_id, publisher=publisher,
             prediction_input_sha256_value=prediction_input_sha256_value,
+            document_sha256_value=meta.get("document_sha256"),
+            document_hash_version=meta.get("document_hash_version"),
+            slate_sha256_value=meta.get("slate_sha256"),
+            engine_revision=meta.get("engine_revision"),
+            source_manifest_sha256=meta.get("source_manifest_sha256"),
         )
         return data
 
@@ -154,11 +204,13 @@ class LocalArchive48(LocalArchive47):
                                prediction_input_sha256: str,
                                attestation: Dict[str, Any], metadata: Optional[Dict[str, Any]] = None,
                                content_base64: Optional[str] = None) -> Dict[str, Any]:
+        self._require("record_research_input")
         self._validate_input_common(
             job_id=job_id, input_key=input_key, source=source, url=url, kind=kind,
             sha256=sha256, size_bytes=size_bytes, raw_text=raw_text,
             content_bytes=content_bytes, source_id=source_id, publisher=publisher,
             prediction_input_sha256_value=prediction_input_sha256, attestation=attestation,
+            metadata=metadata,
         )
         content_b64 = content_base64
         if raw_text is None and content_bytes is not None:
@@ -208,6 +260,7 @@ class LocalArchive48(LocalArchive47):
             conn.close()
 
     def get_prefreeze_inputs(self, job_id: str) -> list:
+        self._require("get_research_bundle")
         conn = self._connect()
         try:
             rows = conn.execute(
@@ -244,6 +297,7 @@ class LocalArchive48(LocalArchive47):
                               snapshots_sha256: str, input_keys_sha256: str,
                               evidence_set_sha256: str, prediction_input_sha256: str,
                               input_count: int) -> Dict[str, Any]:
+        self._require("seal_research_bundle")
         now = parse_utc(self.now())
         if now >= self._expected_cutoff(job_id):
             raise ArchiveError("EVIDENCE_POST_FREEZE", "bundle must be sealed before freeze_at")
@@ -258,16 +312,82 @@ class LocalArchive48(LocalArchive47):
             raise ArchiveError("EVIDENCE_BINDING_MISMATCH", "input keys digest differs")
         if evidence_set_sha256 != att48.evidence_set_sha256(manifest):
             raise ArchiveError("EVIDENCE_BINDING_MISMATCH", "evidence set digest differs")
-        expected_pred = att48.prediction_input_sha256(snapshots_sha256, input_keys_sha256, evidence_set_sha256)
-        if prediction_input_sha256 != expected_pred:
-            raise ArchiveError("EVIDENCE_BINDING_MISMATCH", "prediction input digest differs")
-        if any(r["prediction_input_sha256"] != expected_pred for r in inputs):
-            raise ArchiveError("EVIDENCE_BINDING_MISMATCH", "input attestation binding differs")
         try:
             bundle = json.loads(bundle_text)
         except Exception:
             raise ArchiveError("EVIDENCE_BUNDLE_INVALID", "bundle is not JSON") from None
-        meta = bundle.get("research48") if isinstance(bundle.get("research48"), dict) else {}
+        if not isinstance(bundle, dict) or not isinstance(bundle.get("research48"), dict):
+            raise ArchiveError("EVIDENCE_BUNDLE_INVALID", "bundle envelope missing")
+        meta = bundle["research48"]
+        if meta.get("version") != "bfo_research48.bundle.v2":
+            raise ArchiveError("EVIDENCE_BUNDLE_INVALID", "canonical bundle v2 required")
+        job = self.get_job(job_id)
+        derived = prefreeze48.canonical_document_fields(job, bundle)
+        doc_sha = derived["document_sha256"]
+        if doc_sha != snapshots_sha256:
+            raise ArchiveError("EVIDENCE_DOCUMENT_HASH_MISMATCH", "bundle snapshots digest is not canonical document hash")
+        if meta.get("document_sha256") != doc_sha or meta.get("document_hash_version") != att48.DOCUMENT_HASH_VERSION:
+            raise ArchiveError("EVIDENCE_DOCUMENT_HASH_MISMATCH", "bundle document binding differs")
+        if meta.get("document_canonical_text") != derived["document_canonical_text"]:
+            raise ArchiveError("EVIDENCE_DOCUMENT_HASH_MISMATCH", "bundle canonical document text differs")
+        if (meta.get("slate_sha256") != derived["slate_sha256"]
+                or meta.get("slate_game_ids") != derived["slate_game_ids"]
+                or meta.get("slate_count") != derived["slate_count"]):
+            raise ArchiveError("SLATE_COVERAGE_MISMATCH", "bundle slate coverage differs")
+        if (meta.get("engine_revision") != derived["engine_revision"]
+                or meta.get("source_manifest_sha256") != derived["source_manifest_sha256"]):
+            raise ArchiveError("EVIDENCE_BINDING_MISMATCH", "bundle engine/manifest binding differs")
+        expected_pred = att48.prediction_input_sha256_v2(
+            document_sha256_value=doc_sha,
+            slate_sha256_value=derived["slate_sha256"],
+            engine_revision=derived["engine_revision"],
+            source_manifest_sha256=derived["source_manifest_sha256"],
+            input_keys_sha=input_keys_sha256, evidence_set_sha=evidence_set_sha256,
+        )
+        if prediction_input_sha256 != expected_pred:
+            raise ArchiveError("EVIDENCE_BINDING_MISMATCH", "prediction input digest differs")
+        if any(r["prediction_input_sha256"] != expected_pred for r in inputs):
+            raise ArchiveError("EVIDENCE_BINDING_MISMATCH", "input attestation binding differs")
+        for r in inputs:
+            meta_r = r.get("metadata") if isinstance(r.get("metadata"), dict) else {}
+            for field, want in (
+                ("document_sha256", doc_sha),
+                ("document_hash_version", att48.DOCUMENT_HASH_VERSION),
+                ("slate_sha256", derived["slate_sha256"]),
+                ("engine_revision", derived["engine_revision"]),
+                ("source_manifest_sha256", derived["source_manifest_sha256"]),
+            ):
+                if str(meta_r.get(field)) != str(want) or str((r.get("attestation") or {}).get(field)) != str(want):
+                    raise ArchiveError("EVIDENCE_BINDING_MISMATCH", f"input {field} differs from bundle")
+            att = r.get("attestation")
+            if not isinstance(att, dict) or att.get("version") != att48.VERSION_V2:
+                raise ArchiveError("ATTESTATION_V2_REQUIRED", "input lacks canonical v2 attestation")
+            if self.attestation_key:
+                verify_attestation(
+                    att, self.attestation_key, job_id=job_id, evidence_key=r["input_key"],
+                    kind=r["kind"], url=r["url"], sha256=r["sha256"],
+                    size_bytes=int(r["bytes"]), source_id=r["source_id"],
+                    publisher=r["publisher"], prediction_input_sha256_value=expected_pred,
+                    document_sha256_value=doc_sha,
+                    document_hash_version=att48.DOCUMENT_HASH_VERSION,
+                    slate_sha256_value=derived["slate_sha256"],
+                    engine_revision=derived["engine_revision"],
+                    source_manifest_sha256=derived["source_manifest_sha256"],
+                )
+        doc_att = meta.get("document_attestation")
+        if self.attestation_key:
+            att48.verify_document_attestation(
+                doc_att, self.attestation_key, job_id=job_id,
+                document_sha256_value=doc_sha,
+                document_hash_version=att48.DOCUMENT_HASH_VERSION,
+                slate_sha256_value=derived["slate_sha256"],
+                game_count=derived["slate_count"],
+                freeze_utc=derived["freeze_utc"], deadline_utc=derived["deadline_utc"],
+                engine_revision=derived["engine_revision"],
+                source_manifest_sha256=derived["source_manifest_sha256"],
+            )
+        elif not isinstance(doc_att, dict) or doc_att.get("version") != att48.DOCUMENT_ATTESTATION_VERSION:
+            raise ArchiveError("DOCUMENT_ATTESTATION_MISSING", "document attestation missing")
         declared = meta.get("inputs") if isinstance(meta.get("inputs"), list) else []
         declared_norm = sorted(
             [{"evidence_key": str(r.get("evidence_key")), "sha256": str(r.get("sha256")),
@@ -299,9 +419,14 @@ class LocalArchive48(LocalArchive47):
             conn.execute(
                 "INSERT INTO research48_prefreeze_bundles(job_id,bundle_text,bundle_sha256,"
                 "snapshots_sha256,input_keys_sha256,evidence_set_sha256,prediction_input_sha256,"
-                "input_count,created_at) VALUES(?,?,?,?,?,?,?,?,?)",
+                "document_hash_version,document_sha256,document_canonical_text,slate_sha256,"
+                "engine_revision,source_manifest_sha256,input_count,created_at) "
+                "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                 (job_id, bundle_text, bundle_sha256, snapshots_sha256, input_keys_sha256,
-                 evidence_set_sha256, prediction_input_sha256, int(input_count), self.now()),
+                 evidence_set_sha256, prediction_input_sha256, att48.DOCUMENT_HASH_VERSION,
+                 doc_sha, derived["document_canonical_text"], derived["slate_sha256"],
+                 derived["engine_revision"], derived["source_manifest_sha256"],
+                 int(input_count), self.now()),
             )
             self._audit(conn, job_id, "PREFREEZE_BUNDLE_SEALED",
                         {"bundle_sha256": bundle_sha256, "prediction_input_sha256": prediction_input_sha256})
@@ -317,6 +442,7 @@ class LocalArchive48(LocalArchive47):
             conn.close()
 
     def get_prefreeze_bundle(self, job_id: str) -> Optional[Dict[str, Any]]:
+        self._require("get_research_bundle")
         conn = self._connect()
         try:
             row = conn.execute(
@@ -331,7 +457,10 @@ class LocalArchive48(LocalArchive47):
     def record_publication_binding(self, *, card_id: str, job_id: str, card_sha256: str,
                                    bundle_sha256: str, input_keys_sha256: str,
                                    evidence_set_sha256: str, prediction_input_sha256: str,
-                                   input_count: int, attestation_count: int) -> Dict[str, Any]:
+                                   input_count: int, attestation_count: int,
+                                   document_sha256: str = "", document_hash_version: str = "",
+                                   slate_sha256: str = "") -> Dict[str, Any]:
+        self._require("archive_research_card")
         conn = self._connect()
         try:
             conn.execute("BEGIN IMMEDIATE")
@@ -345,6 +474,8 @@ class LocalArchive48(LocalArchive47):
                     and existing["input_keys_sha256"] == input_keys_sha256
                     and existing["evidence_set_sha256"] == evidence_set_sha256
                     and existing["prediction_input_sha256"] == prediction_input_sha256
+                    and existing["document_sha256"] == document_sha256
+                    and existing["slate_sha256"] == slate_sha256
                 )
                 conn.execute("COMMIT")
                 if not same:
@@ -353,9 +484,11 @@ class LocalArchive48(LocalArchive47):
             conn.execute(
                 "INSERT INTO research48_publication_bindings(card_id,job_id,card_sha256,"
                 "bundle_sha256,input_keys_sha256,evidence_set_sha256,prediction_input_sha256,"
-                "input_count,attestation_count,created_at) VALUES(?,?,?,?,?,?,?,?,?,?)",
+                "document_sha256,document_hash_version,slate_sha256,input_count,attestation_count,"
+                "created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",
                 (card_id, job_id, card_sha256, bundle_sha256, input_keys_sha256,
-                 evidence_set_sha256, prediction_input_sha256, int(input_count),
+                 evidence_set_sha256, prediction_input_sha256, document_sha256,
+                 document_hash_version, slate_sha256, int(input_count),
                  int(attestation_count), self.now()),
             )
             self._audit(conn, job_id, "PUBLICATION_BOUND",
@@ -372,6 +505,7 @@ class LocalArchive48(LocalArchive47):
             conn.close()
 
     def get_publication_binding(self, job_id: str) -> Optional[Dict[str, Any]]:
+        self._require("get_research_binding")
         conn = self._connect()
         try:
             row = conn.execute(
@@ -405,23 +539,72 @@ def evidence_set_sha256_fn(rows):
 
 
 class SupabaseArchive48(SupabaseArchive47):
-    """Restricted PostgREST client for 4.8 persisted inputs and bindings."""
+    """Role-restricted PostgREST client for 4.8 intake or publication only."""
+
+    def __init__(self, base_url: str, worker_key: str, *,
+                 publishable_key: str,
+                 role: str = http_policy48.PUBLISHER_ROLE,
+                 enqueuer_key: Optional[str] = None,
+                 schema: str = http_policy48.SCHEMA_DEFAULT,
+                 receipt_key: Optional[str] = None,
+                 key_id: Optional[str] = None,
+                 timeout: int = 30, transport=None):
+        if enqueuer_key:
+            raise ArchiveError("PUBLICATION_SECRET_FORBIDDEN", "4.8 client must not receive an enqueuer key")
+        normalized = http_policy48.normalize_role(role)
+        if normalized not in (http_policy48.PUBLISHER_ROLE, http_policy48.INTAKE_ROLE):
+            raise ArchiveError("ARCHIVE_CONFIG", "4.8 client role must be intake or publisher")
+        effective = normalized
+        try:
+            http_policy48.validate_research_jwt(worker_key, normalized)
+        except ArchiveError:
+            # A legacy bfo_research_worker JWT is publication-only in the 4.8
+            # candidate, so accept it only for the publisher role.
+            if normalized == http_policy48.PUBLISHER_ROLE:
+                http_policy48.validate_research_jwt(worker_key, http_policy48.LEGACY_WORKER_ROLE)
+                effective = http_policy48.LEGACY_WORKER_ROLE
+            else:
+                raise
+        if not isinstance(base_url, str) or not base_url.strip():
+            raise ArchiveError("ARCHIVE_CONFIG", "SUPABASE_URL required")
+        parsed = urllib.parse.urlsplit(base_url.rstrip("/"))
+        loopback = parsed.hostname in ("127.0.0.1", "localhost", "::1")
+        if not (parsed.scheme == "https" or (parsed.scheme == "http" and loopback)):
+            raise ArchiveError("ARCHIVE_CONFIG", "SUPABASE_URL must use https (loopback http allowed only for tests)")
+        if not isinstance(worker_key, str) or len(worker_key) < 8:
+            raise ArchiveError("ARCHIVE_CONFIG", "restricted JWT required")
+        if not isinstance(schema, str) or schema != http_policy48.SCHEMA_DEFAULT:
+            raise ArchiveError("ARCHIVE_CONFIG", f"archive schema must be {http_policy48.SCHEMA_DEFAULT}")
+        public_key = http_policy48.validate_publishable_key(
+            publishable_key, restricted_keys=(worker_key,),
+        )
+        self.base_url = base_url.rstrip("/")
+        self._publishable_key = public_key
+        self._worker_key = worker_key
+        self._enqueuer_key = None
+        self._has_enqueuer_key = False
+        self.role = effective
+        self.worker_role = effective
+        self.enqueuer_role = http_policy48.ENQUEUER_ROLE
+        self.schema = schema
+        self.receipt_key = receipt_key
+        self.key_id = key_id
+        self.timeout = timeout
+        self._transport = transport or urllib.request.urlopen
+
+    def enqueue_job(self, *args, **kwargs):
+        raise ArchiveError("HTTP_RPC_FORBIDDEN", "4.8 client cannot enqueue jobs")
 
     def _rpc(self, name: str, payload: Dict[str, Any], *, key: Optional[str] = None):
-        if key is None:
-            token = self._worker_key
-            role = http_policy48.WORKER_ROLE
-            http_policy48.validate_research_jwt(token, role)
-        else:
-            if not self._has_enqueuer_key or key != self._enqueuer_key:
-                raise ArchiveError("HTTP_ROLE_FORBIDDEN", "enqueue requires the restricted enqueuer JWT")
-            token = key
-            role = http_policy48.ENQUEUER_ROLE
-            http_policy48.validate_research_jwt(token, role)
+        if key is not None:
+            raise ArchiveError("HTTP_ROLE_FORBIDDEN", "enqueue role is forbidden on the 4.8 client")
+        token = self._worker_key
+        role = self.role
+        http_policy48.validate_research_jwt(token, role)
         http_policy48.check_rpc_allowed(role, name)
         headers = http_policy48.build_archive_headers(
             self._publishable_key, token, role,
-            restricted_keys=(self._worker_key, self._enqueuer_key),
+            restricted_keys=(self._worker_key,),
             schema=self.schema,
         )
         url = f"{self.base_url}/rest/v1/rpc/{urllib.parse.quote(name)}"
@@ -521,14 +704,27 @@ class GuardedArchive48(GuardedArchive47):
 
     def __init__(self, backend: Any, *, now_fn=None, prospective: bool = True,
                  enforce_card_gate: bool = True,
-                 attestation_key: Optional[str] = None):
+                 attestation_key: Optional[str] = None,
+                 publication_only: bool = False):
+        if publication_only:
+            if attestation_key or getattr(backend, "attestation_key", None):
+                raise ArchiveError("PUBLICATION_SECRET_FORBIDDEN", "publication worker must not hold a signer key")
+            role = getattr(backend, "role", None) or getattr(backend, "worker_role", None)
+            if role is not None:
+                role = http_policy48.normalize_role(role)
+                if role not in (http_policy48.PUBLISHER_ROLE, http_policy48.LEGACY_WORKER_ROLE):
+                    raise ArchiveError("HTTP_ROLE_FORBIDDEN", "publication archive must use publisher role")
         super().__init__(backend, now_fn=now_fn, prospective=prospective,
                          enforce_card_gate=enforce_card_gate)
-        self.attestation_key = attestation_key or getattr(backend, "attestation_key", None)
+        self.attestation_key = None if publication_only else (
+            attestation_key or getattr(backend, "attestation_key", None)
+        )
+        self.publication_only = bool(publication_only)
 
     def _persisted_info(self, job_id: str) -> Dict[str, Any]:
         return prefreeze48.load_persisted_bundle(
-            self.backend, job_id, attestor_key=self.attestation_key,
+            self.backend, job_id,
+            attestor_key=None if self.publication_only else self.attestation_key,
         )
 
     def record_evidence(self, *, job_id: str, evidence_key: str, source: str, url: str,
@@ -536,6 +732,23 @@ class GuardedArchive48(GuardedArchive47):
                         size_bytes: int, status: str, pre_freeze: bool,
                         raw_text: Optional[str] = None,
                         metadata: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+        if self.publication_only:
+            # Publication is read-only over persisted evidence; never insert or replay writes.
+            rows = self.backend.get_evidence(job_id)
+            row = next((r for r in rows if r.get("evidence_key") == evidence_key), None)
+            if row is None:
+                raise ArchiveError("EVIDENCE_MISSING_PRE_FREEZE", f"{evidence_key}: no persisted pre-freeze evidence")
+            same = (
+                row.get("sha256") == sha256 and int(row.get("bytes", -1)) == int(size_bytes)
+                and row.get("url") == url and row.get("kind") == kind
+                and row.get("status") == "VERIFIED"
+                and row.get("pre_freeze") in (True, 1, "true")
+            )
+            if not same:
+                raise ArchiveError("EVIDENCE_GATE_FAILED", f"{evidence_key}: persisted evidence differs")
+            info = self._persisted_info(job_id)
+            prefreeze48.verify_evidence_rows(rows, info)
+            return {"id": row.get("id"), "duplicate": True, "sha256": sha256}
         if not self.prospective:
             return self.backend.record_evidence(
                 job_id=job_id, evidence_key=evidence_key, source=source, url=url, kind=kind,
@@ -608,6 +821,9 @@ class GuardedArchive48(GuardedArchive47):
                         input_keys_sha256=info["input_keys_sha256"],
                         evidence_set_sha256=info["evidence_set_sha256"],
                         prediction_input_sha256=info["prediction_input_sha256"],
+                        document_sha256=info["document_sha256"],
+                        document_hash_version=info["document_hash_version"],
+                        slate_sha256=info["slate_sha256"],
                         input_count=int(info["input_count"]),
                         attestation_count=int(info["attestation_count"]),
                     )
@@ -626,7 +842,11 @@ class GuardedArchive48(GuardedArchive47):
         return self.backend.get_publication_binding(job_id)
 
     def record_prefreeze_input(self, **kwargs):
+        if self.publication_only:
+            raise ArchiveError("HTTP_RPC_FORBIDDEN", "publication worker cannot record pre-freeze inputs")
         return self.backend.record_prefreeze_input(**kwargs)
 
     def seal_prefreeze_bundle(self, **kwargs):
+        if self.publication_only:
+            raise ArchiveError("HTTP_RPC_FORBIDDEN", "publication worker cannot seal pre-freeze bundles")
         return self.backend.seal_prefreeze_bundle(**kwargs)

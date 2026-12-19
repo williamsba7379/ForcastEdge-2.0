@@ -1,8 +1,10 @@
 test_complete_week16_lifecycle_restart_lease_and_duplicate_prevention (tests.test_week16_lifecycle_48.Week16LifecycleTests.test_complete_week16_lifecycle_restart_lease_and_duplicate_prevention) ... ok
-test_forged_evidence_in_lifecycle_blocks_before_any_publish (tests.test_week16_lifecycle_48.Week16LifecycleTests.test_forged_evidence_in_lifecycle_blocks_before_any_publish) ... ok
+test_deadline_and_before_freeze_publication_are_blocked_with_no_bet (tests.test_week16_lifecycle_48.Week16LifecycleTests.test_deadline_and_before_freeze_publication_are_blocked_with_no_bet) ... ok
+test_forged_source_rejected_by_signer_before_any_write (tests.test_week16_lifecycle_48.Week16LifecycleTests.test_forged_source_rejected_by_signer_before_any_write) ... ok
 test_lease_recovery_after_freeze_by_second_worker (tests.test_week16_lifecycle_48.Week16LifecycleTests.test_lease_recovery_after_freeze_by_second_worker) ... ok
+test_signer_requires_intake_role_and_rejects_persisted_document_change (tests.test_week16_lifecycle_48.Week16LifecycleTests.test_signer_requires_intake_role_and_rejects_persisted_document_change) ... ok
 
 ----------------------------------------------------------------------
-Ran 3 tests in 0.592s
+Ran 5 tests in 1.683s
 
 OK

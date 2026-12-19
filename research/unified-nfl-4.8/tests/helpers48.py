@@ -17,6 +17,8 @@ for _p in (str(PKG), str(BASE45), str(BASE47), str(TESTS47)):
         sys.path.insert(0, _p)
 
 from archive_base import canonical_json, iso_us, parse_utc, sha256_bytes, sha256_text  # noqa: E402
+from attestation import DOCUMENT_HASH_VERSION, document_sha256, pinned_engine_revision, slate_sha256, slate_game_ids  # noqa: E402
+from source_auth import SourceAuthenticator  # noqa: E402
 from helpers47 import (  # noqa: E402,F401
     BASE_URL,
     JWT_SECRET,
@@ -66,7 +68,11 @@ def week16_fixture() -> dict:
         game.update(shifted)
     freeze = parse_utc(WEEK16_FREEZE)
     kickoffs = sorted(iso_us(parse_utc(game["date"])) for game in document["games"])
-    snapshots_sha = sha256_text(canonical_json(document))
+    snapshots_sha = document_sha256(document)
+    slate_ids = slate_game_ids(document)
+    slate_sha = slate_sha256(slate_ids)
+    engine_revision = pinned_engine_revision()
+    manifest_sha = SourceAuthenticator().manifest_sha256
     nflverse_text = json.dumps({"season": 2026, "week": 16, "games": len(document["games"])}, sort_keys=True)
     weather_text = json.dumps({
         "week": 16, "games": len(document["games"]), "source": "Open-Meteo Previous Runs API",
@@ -137,6 +143,13 @@ def week16_fixture() -> dict:
             "outcomes_read": False,
         },
         "snapshots_sha256": snapshots_sha,
+        "document_sha256": snapshots_sha,
+        "document_hash_version": DOCUMENT_HASH_VERSION,
+        "slate_sha256": slate_sha,
+        "slate_game_ids": slate_ids,
+        "slate_count": len(slate_ids),
+        "engine_revision": engine_revision,
+        "source_manifest_sha256": manifest_sha,
         "evidence_entries": entries,
         "official": {
             "records": [official_record], "verified_events": [], "errors": [],
@@ -162,6 +175,70 @@ def week16_job_spec(built: dict, slot: str = "research48-w16-a") -> dict:
         "evidence": {"mode": "live_free_sources", "official_sources": []},
         "hypothetical_qb_scenarios": [],
     }
+
+
+def fixture_snapshot_builder(fixture: dict, clock):
+    """Local snapshot builder that writes a pretty-printed document file."""
+    def build(season, week, cache_dir, out_path, now_fn=None):
+        out_path = Path(out_path)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        pretty = json.dumps(fixture["document"], indent=2, sort_keys=True) + "\n"
+        out_path.write_text(pretty, encoding="utf-8")
+        weather_path = out_path.with_name(f"weather_{season}_week{int(week):02d}.json")
+        weather_bytes = json.dumps({
+            "games": {g["game_id"]: {"available_at_utc": "2026-12-20T12:00:00Z"}
+                      for g in fixture["document"]["games"]},
+        }, indent=1, sort_keys=True).encode("utf-8") + b"\n"
+        weather_path.write_bytes(weather_bytes)
+        meta = dict(fixture["meta"])
+        meta.update({
+            "snapshots_path": str(out_path),
+            "snapshots_sha256": document_sha256(fixture["document"]),
+            "snapshots_bytes": len(canonical_json(fixture["document"]).encode("utf-8")),
+            "weather_path": str(weather_path),
+            "weather_sha256": sha256_bytes(weather_bytes),
+            "weather_bytes": len(weather_bytes),
+            "weather_games": len(fixture["document"]["games"]),
+            "weather_source": "Open-Meteo Previous Runs API",
+            "weather_model": "jma_seamless",
+            "acquired_at_utc": iso_us(parse_utc(clock())),
+        })
+        if int(meta["week"]) != int(week):
+            raise AssertionError("fixture week mismatch")
+        if iso_us(parse_utc(meta["freeze_utc"])) != iso_us(parse_utc(WEEK16_FREEZE)):
+            raise AssertionError("fixture freeze mismatch")
+        return {"document": fixture["document"], "meta": meta, "targets": []}
+    return build
+
+
+def fixture_expected_slate(fixture: dict):
+    def expected(job, cache_dir):
+        return [{"game_id": g["game_id"], "kickoff": g["date"]}
+                for g in fixture["document"]["games"]]
+    return expected
+
+
+def fixture_transport(verified_html: str, late_html: str | None = None,
+                      *, redirect_once: bool = False):
+    """Scripted independent-source transport; returns (transport, seen_urls)."""
+    seen: list[str] = []
+    nflverse_prefix = "https://github.com/nflverse/nflverse-data/releases/download/"
+
+    def transport(url: str, timeout: int = 30):
+        seen.append(url)
+        if "jaguars.com/news/" in url:
+            return 200, {}, verified_html.encode("utf-8")
+        if late_html is not None and "houstontexans.com/news/" in url:
+            return 200, {}, late_html.encode("utf-8")
+        if url.startswith(nflverse_prefix):
+            if redirect_once and "games.csv.gz" in url and "redirected=1" not in url:
+                return 302, {"Location": url + "?redirected=1"}, b""
+            return 200, {"Last-Modified": "Sun, 20 Dec 2026 10:00:00 GMT"}, (
+                "mock-free-public-bytes:" + url
+            ).encode("utf-8")
+        raise AssertionError(f"unexpected transport URL: {url}")
+
+    return transport, seen
 
 
 def enqueue_week16_job(archive, built: dict, *, key: str = "research48-job-1",

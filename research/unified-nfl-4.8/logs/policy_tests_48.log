@@ -1,11 +1,14 @@
 test_4_5_4_6_4_7_files_and_migrations_unchanged (tests.test_unified_nfl_4_8.PreservationAndPolicyTests.test_4_5_4_6_4_7_files_and_migrations_unchanged) ... ok
-test_http_rpc_matrix_48_exact_and_new_rpcs_worker_only (tests.test_unified_nfl_4_8.PreservationAndPolicyTests.test_http_rpc_matrix_48_exact_and_new_rpcs_worker_only) ... ok
-test_migration_008_is_additive_and_has_pgnet_isolation (tests.test_unified_nfl_4_8.PreservationAndPolicyTests.test_migration_008_is_additive_and_has_pgnet_isolation) ... ok
-test_pgnet_diagnostic_and_render_files_exist (tests.test_unified_nfl_4_8.PreservationAndPolicyTests.test_pgnet_diagnostic_and_render_files_exist) ... ok
-test_rehearsal_env_build_archive48 (tests.test_unified_nfl_4_8.PreservationAndPolicyTests.test_rehearsal_env_build_archive48) ... ok
-test_supabase_archive48_uses_new_rpc_and_strict_headers (tests.test_unified_nfl_4_8.PreservationAndPolicyTests.test_supabase_archive48_uses_new_rpc_and_strict_headers) ... ok
+test_http_rpc_matrix_48_split_intake_and_publication_roles (tests.test_unified_nfl_4_8.PreservationAndPolicyTests.test_http_rpc_matrix_48_split_intake_and_publication_roles) ... ok
+test_missing_direct_config_names_include_worker_jwt_receipt_and_hmac (tests.test_unified_nfl_4_8.PreservationAndPolicyTests.test_missing_direct_config_names_include_worker_jwt_receipt_and_hmac) ... ok
+test_original_008_baseline_and_structural_candidate_exist (tests.test_unified_nfl_4_8.PreservationAndPolicyTests.test_original_008_baseline_and_structural_candidate_exist) ... ok
+test_pgnet_remedy_and_key_custody_docs_exist (tests.test_unified_nfl_4_8.PreservationAndPolicyTests.test_pgnet_remedy_and_key_custody_docs_exist) ... ok
+test_rehearsal_env_build_publication_archive_and_signer_env_forbidden (tests.test_unified_nfl_4_8.PreservationAndPolicyTests.test_rehearsal_env_build_publication_archive_and_signer_env_forbidden) ... ok
+test_render_config_and_diagnosis_reflect_config_archive_error (tests.test_unified_nfl_4_8.PreservationAndPolicyTests.test_render_config_and_diagnosis_reflect_config_archive_error) ... ok
+test_structural_candidate_removes_section_8_scheduler_and_net_changes (tests.test_unified_nfl_4_8.PreservationAndPolicyTests.test_structural_candidate_removes_section_8_scheduler_and_net_changes) ... ok
+test_supabase_archive48_split_roles_no_enqueuer_and_strict_headers (tests.test_unified_nfl_4_8.PreservationAndPolicyTests.test_supabase_archive48_split_roles_no_enqueuer_and_strict_headers) ... ok
 
 ----------------------------------------------------------------------
-Ran 6 tests in 0.308s
+Ran 9 tests in 0.009s
 
 OK

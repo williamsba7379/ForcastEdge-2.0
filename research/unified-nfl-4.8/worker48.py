@@ -1,18 +1,20 @@
 #!/usr/bin/env python3
-"""Research 4.8 worker: immutable pre-freeze inputs and post-freeze publication.
+"""Research 4.8 publication-only worker.
 
 Research only. NO BET. Keeps the 4.5 Render-compatible environment names,
-GET /health and signed POST /tick contract. Before freeze, intake authenticates
-sources, signs attestations and persists immutable inputs plus a sealed bundle.
-At and after freeze, publication uses only those persisted inputs, even after
-a worker restart or an expired-lease recovery. No live acquisition happens
-after freeze.
+GET /health and signed POST /tick contract. Before freeze, a separate
+independent signer/intake service owns source retrieval and the signing key.
+This worker has no signing key, no enqueuer key and no intake RPC access. It
+claims jobs, reads the sealed pre-freeze bundle and persisted evidence, runs the
+unchanged engine on the persisted canonical document, and archives the bound
+card at/after freeze. No acquisition happens after freeze.
 """
 from __future__ import annotations
 
 import argparse
 import contextlib
 import copy
+import dataclasses
 import datetime as dt
 import json
 import os
@@ -35,16 +37,25 @@ import worker as worker45  # noqa: E402
 import worker47  # noqa: E402
 from pins import verify_runtime_pins  # noqa: E402
 from source_auth import SourceAuthenticator  # noqa: E402
-from attestation import SourceAttestor  # noqa: E402
+from attestation import assert_publication_env_safe, publication_env_violations  # noqa: E402
 import prefreeze48  # noqa: E402
 import http_policy48  # noqa: E402
 from archive48 import GuardedArchive48, LocalArchive48, SupabaseArchive48  # noqa: E402
 
-WORKER_VERSION = "ForecastEdge Unified NFL Research 4.8 worker 1.0"
+WORKER_VERSION = "ForecastEdge Unified NFL Research 4.8 worker 1.1"
 SERVICE_NAME = "forecastedge-research-48-worker"
 DEFAULT_TICK_TOLERANCE_SECONDS = 150
+PUBLICATION_ONLY = True
 WorkerConfig = worker45.WorkerConfig
 _PATCH_LOCK = threading.Lock()
+
+REQUIRED_PUBLICATION_ENV = (
+    "SUPABASE_URL",
+    "SUPABASE_PUBLISHABLE_KEY",
+    "RESEARCH45_WORKER_KEY",
+    "RESEARCH42_RECEIPT_KEY",
+    "RESEARCH42_WORKER_HMAC",
+)
 
 
 def prospective_enabled(staging_mode: bool, env: Optional[Dict[str, str]] = None) -> bool:
@@ -57,51 +68,61 @@ def prospective_enabled(staging_mode: bool, env: Optional[Dict[str, str]] = None
     return raw == "1"
 
 
+def missing_config_names(env: Optional[Dict[str, str]] = None, *, rehearsal: bool = False) -> list:
+    source = os.environ if env is None else env
+    if rehearsal:
+        names = ["RESEARCH42_LOCAL_DB", "RESEARCH42_RECEIPT_KEY"]
+    else:
+        names = list(REQUIRED_PUBLICATION_ENV)
+        if source.get("RESEARCH45_PUBLISHER_KEY"):
+            names = [n for n in names if n != "RESEARCH45_WORKER_KEY"]
+    return sorted(name for name in names if not str(source.get(name) or "").strip())
+
+
 def config48_from_env():
+    assert_publication_env_safe(os.environ)
     config = worker45.config_from_env()
     return config, prospective_enabled(config.staging_mode)
 
 
-def _attestation_key_from_env() -> Optional[str]:
-    key = os.environ.get("RESEARCH48_ATTESTATION_KEY", "")
-    return key if key else None
-
-
 def build_archive48(config: WorkerConfig, prospective: bool = True, *,
                     clock: Optional[Callable[[], dt.datetime]] = None,
-                    attestation_key: Optional[str] = None):
-    key = attestation_key or _attestation_key_from_env()
+                    attestation_key: Optional[str] = None,
+                    env: Optional[Dict[str, str]] = None):
+    source = os.environ if env is None else env
+    assert_publication_env_safe(source)
+    if attestation_key:
+        raise ArchiveError("PUBLICATION_SECRET_FORBIDDEN", "publication worker must not receive a signing key")
     if config.rehearsal_mode:
-        db = os.environ.get("RESEARCH42_LOCAL_DB")
+        db = source.get("RESEARCH42_LOCAL_DB")
         if not db:
             raise ArchiveError("ARCHIVE_CONFIG", "RESEARCH42_LOCAL_DB required in rehearsal mode")
-        receipt_key = config.receipt_key or os.environ.get("RESEARCH42_RECEIPT_KEY", "")
+        receipt_key = config.receipt_key or source.get("RESEARCH42_RECEIPT_KEY", "")
         if len(receipt_key) < 32:
             raise ArchiveError("RECEIPT_KEY_INVALID", "RESEARCH42_RECEIPT_KEY required in rehearsal mode")
         backend: Any = LocalArchive48(
             db, receipt_key, key_id=config.key_id, clock=clock,
-            attestation_key=key,
+            attestation_key=None, role=http_policy48.PUBLISHER_ROLE,
         )
     else:
-        base_url = os.environ.get("SUPABASE_URL", "")
-        worker_key = os.environ.get("RESEARCH45_WORKER_KEY", "")
-        publishable_key = os.environ.get("SUPABASE_PUBLISHABLE_KEY", "").strip()
-        enqueuer_key = os.environ.get("RESEARCH45_ENQUEUER_KEY", "") or None
+        base_url = source.get("SUPABASE_URL", "")
+        worker_key = source.get("RESEARCH45_PUBLISHER_KEY") or source.get("RESEARCH45_WORKER_KEY", "")
+        publishable_key = source.get("SUPABASE_PUBLISHABLE_KEY", "").strip()
         if not base_url or not worker_key or not publishable_key:
             raise ArchiveError(
                 "ARCHIVE_CONFIG",
-                "SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY (public sb_publishable_* key) and "
-                "RESEARCH45_WORKER_KEY (restricted worker JWT) are required",
+                "SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY and RESEARCH45_WORKER_KEY "
+                "(restricted publisher JWT) are required",
             )
         backend = SupabaseArchive48(
             base_url, worker_key, publishable_key=publishable_key,
-            enqueuer_key=enqueuer_key,
-            schema=os.environ.get("RESEARCH42_SCHEMA", "bfo_research26"),
+            role=http_policy48.PUBLISHER_ROLE,
+            schema=source.get("RESEARCH42_SCHEMA", "bfo_research26"),
             receipt_key=config.receipt_key, key_id=config.key_id,
         )
     return GuardedArchive48(
         backend, now_fn=clock, prospective=prospective, enforce_card_gate=prospective,
-        attestation_key=key,
+        attestation_key=None, publication_only=True,
     )
 
 
@@ -110,98 +131,42 @@ def _raw_backend(archive: Any) -> Any:
 
 
 class ResearchWorker48(worker47.ResearchWorker47):
-    """4.7-compatible worker with persisted pre-freeze inputs and binding."""
+    """Publication-only 4.8 worker using the unchanged 4.5 engine."""
+
+    publication_only = True
 
     def __init__(self, archive: Any, config: WorkerConfig,
                  clock: Optional[Callable[[], dt.datetime]] = None,
-                 authenticator: Optional[SourceAuthenticator] = None,
-                 attestor: Optional[SourceAttestor] = None,
-                 acquisition_fn: Optional[Callable[[Dict[str, Any]], Dict[str, Any]]] = None):
+                 authenticator: Optional[SourceAuthenticator] = None):
+        if not isinstance(archive, GuardedArchive48) or not getattr(archive, "publication_only", False):
+            raise ArchiveError("PUBLICATION_ARCHIVE_REQUIRED", "publication worker requires guarded publication-only archive")
+        if getattr(archive, "attestation_key", None):
+            raise ArchiveError("PUBLICATION_SECRET_FORBIDDEN", "publication worker must not hold a signer key")
         super().__init__(archive, config, clock=clock, authenticator=authenticator)
-        key = getattr(attestor, "_key", None)
-        if attestor is None:
-            env_key = _attestation_key_from_env() or getattr(_raw_backend(archive), "attestation_key", None)
-            approve = getattr(_raw_backend(archive), "attestation_key", None)
-            chosen = env_key or approve
-            attestor = SourceAttestor(chosen) if chosen and len(str(chosen)) >= 32 else None
-        self.attestor = attestor
-        self.acquisition_fn = acquisition_fn
-        if not getattr(self.archive, "attestation_key", None) and attestor is not None:
-            try:
-                self.archive.attestation_key = getattr(attestor, "_key", None)
-            except Exception:
-                pass
 
-    def intake_built(self, job: Dict[str, Any], built: Dict[str, Any]) -> Dict[str, Any]:
-        if self.attestor is None:
-            raise ArchiveError("ATTESTATION_KEY_REQUIRED", "independent source attestor required for intake")
+    def _require_persisted(self, job: Dict[str, Any], *, deadline_check: bool = True):
+        job_id = str(job["id"])
         backend = _raw_backend(self.archive)
-        return prefreeze48.commit_prospective_bundle(
-            backend, job, built, self.authenticator, self.attestor, self._clock,
-            cache_dir=self.config.cache_dir,
-        )
-
-    def _acquisition_built(self, job: Dict[str, Any]) -> Dict[str, Any]:
-        spec = worker45.validate_job_spec(job, self.config.rehearsal_mode, self.config.staging_mode)
-        evidence_spec = spec.get("evidence") if isinstance(spec.get("evidence"), dict) else {}
-        mode = evidence_spec.get("mode", "committed_authentic_staging")
-        if mode != "live_free_sources":
-            raise ArchiveError(
-                "EVIDENCE_INTAKE_REQUIRED",
-                "prospective intake requires live_free_sources evidence or an injected acquisition function",
-            )
-        if self.acquisition_fn is not None:
-            built = self.acquisition_fn(job)
-        else:
-            if not self.config.live_acquisition:
-                raise ArchiveError("LIVE_ACQUISITION_DISABLED", "enable with RESEARCH42_LIVE_ACQUISITION=1")
-            if self.config.work_dir is None:
-                raise ArchiveError("LIVE_ACQUISITION_DISABLED", "work_dir required for live acquisition")
-            cache_dir = Path(self.config.cache_dir or (self.config.work_dir / "cache"))
-            out_dir = self.config.work_dir / f"job_{job['id']}"
-            built = worker45.live_acquire_evidence(
-                int(job["season"]), int(job["week"]), cache_dir, out_dir,
-                evidence_spec.get("official_sources") or [],
-                parse_utc(job["freeze_at"]), now_fn=self._clock,
-            )
-        if int((built.get("meta") or {}).get("week", -1)) != int(job["week"]):
-            raise ArchiveError("EVIDENCE_SCOPE_MISMATCH", "acquired evidence week differs from job")
-        if iso_us((built.get("meta") or {}).get("freeze_utc")) != iso_us(job["freeze_at"]):
-            raise ArchiveError("EVIDENCE_SCOPE_MISMATCH", "acquired freeze differs from job freeze")
-        return built
-
-    def _intake_before_freeze(self, job: Dict[str, Any]) -> Dict[str, Any]:
-        backend = _raw_backend(self.archive)
-        existing = backend.get_prefreeze_bundle(str(job["id"]))
-        if existing is not None:
-            info = prefreeze48.load_persisted_bundle(backend, str(job["id"]))
-            return {
-                "status": "EVIDENCE_COMMITTED",
-                "committed": int(info["input_count"]),
-                "duplicates": int(info["input_count"]),
-                "bundle_sha256": info["bundle_sha256"],
-                "prediction_input_sha256": info["prediction_input_sha256"],
-                "already_persisted": True,
-                "research_only": True,
-                "wager": "NO BET",
-            }
-        built = self._acquisition_built(job)
-        return self.intake_built(job, built)
+        info = prefreeze48.load_persisted_bundle(backend, job_id, attestor_key=None)
+        now = self._clock()
+        if now < parse_utc(job["freeze_at"]):
+            raise ArchiveError("TOO_EARLY", "publication must wait for freeze")
+        if deadline_check and now >= parse_utc(job["deadline_at"]):
+            raise ArchiveError("DEADLINE_EXCEEDED", "publication deadline has passed")
+        return info
 
     @contextlib.contextmanager
     def _persisted_publication_context(self, job: Dict[str, Any], info: Dict[str, Any]):
-        """Make publication read only persisted inputs and bind the card."""
-        job_id = str(job["id"])
+        """Make publication read only persisted inputs and bind the canonical card."""
         backend = _raw_backend(self.archive)
         persisted_built = copy.deepcopy(info["bundle"])
         persisted_built.pop("research48", None)
         binding = prefreeze48.binding_fields(info)
         orig_acquire = worker45.live_acquire_evidence
         orig_publish = worker45.publish_research
-        archive = self.archive
 
         def persisted_acquire(season, week, cache_dir, out_dir, official_sources, freeze_at, now_fn=None):
-            # After freeze, no acquisition is allowed. Return only persisted pre-freeze inputs.
+            # After freeze no acquisition is allowed; replay persisted inputs only.
             return copy.deepcopy(persisted_built)
 
         def publish_with_binding(**kwargs):
@@ -213,7 +178,7 @@ class ResearchWorker48(worker47.ResearchWorker47):
             evidence["source_authenticated"] = True
             evidence["pre_freeze_verified"] = True
             evidence["pre_freeze_verified_count"] = int(info["input_count"])
-            evidence["evidence_keys_sha256"] = prefreeze48.prefreeze47.sha256_text(
+            evidence["evidence_keys_sha256"] = sha256_text(
                 canonical_json(sorted(info["input_by_key"]))
             )
             card["evidence"] = evidence
@@ -232,47 +197,89 @@ class ResearchWorker48(worker47.ResearchWorker47):
                 worker45.live_acquire_evidence = orig_acquire
                 worker45.publish_research = orig_publish
 
+    def _block(self, job_id: str, message: str) -> Dict[str, Any]:
+        self.last_error = message
+        try:
+            self.archive.block_job(job_id, self.config.worker_id, message)
+        except Exception:
+            pass
+        result = {"status": "BLOCKED", "reason": message, "bet": "NO BET",
+                  "wager": "NO BET", "research_only": True, "job_id": job_id}
+        self.last_result = result
+        return result
+
     def process_job(self, job: Dict[str, Any]) -> Dict[str, Any]:
         if not getattr(self.archive, "prospective", False) or prefreeze48.is_staging_job(job):
             return super().process_job(job)
         job_id = str(job["id"])
         try:
-            info = prefreeze48.load_persisted_bundle(
-                _raw_backend(self.archive), job_id, attestor_key=self.attestor._key if self.attestor else None,
-            )
-            now = self._clock()
-            if now < parse_utc(job["freeze_at"]):
-                raise ArchiveError("TOO_EARLY", "publication must wait for freeze")
+            info = self._require_persisted(job)
         except Exception as exc:
             code = getattr(exc, "code", None) or type(exc).__name__
-            message = f"{code}: {str(exc)[:300]}"
-            self.last_error = message
-            try:
-                self.archive.block_job(job_id, self.config.worker_id, message)
-            except Exception:
-                pass
-            result = {"status": "BLOCKED", "reason": message, "bet": "NO BET",
-                      "wager": "NO BET", "research_only": True, "job_id": job_id}
-            self.last_result = result
-            return result
+            return self._block(job_id, f"{code}: {str(exc)[:300]}")
         with self._persisted_publication_context(job, info):
-            result = super().process_job(job)
+            orig_config = self.config
+            # The unchanged 4.5 path gates mode=live_free_sources on this flag;
+            # the patched acquisition returns only persisted inputs and never fetches.
+            if dataclasses.is_dataclass(orig_config):
+                self.config = dataclasses.replace(orig_config, live_acquisition=True)
+            try:
+                result = super().process_job(job)
+            finally:
+                self.config = orig_config
         if result.get("status") == "RESEARCH_ONLY":
             receipt = result.get("receipt") or {}
             if receipt.get("card_sha256"):
                 result["card_sha256"] = receipt["card_sha256"]
-            result["bundle_sha256"] = info["bundle_sha256"]
-            result["prediction_input_sha256"] = info["prediction_input_sha256"]
-            result["published_from_persisted_inputs"] = True
-            result["acquisition_after_freeze"] = False
+            result.update({
+                "bundle_sha256": info["bundle_sha256"],
+                "document_sha256": info["document_sha256"],
+                "document_hash_version": info["document_hash_version"],
+                "slate_sha256": info["slate_sha256"],
+                "engine_revision": info["engine_revision"],
+                "source_manifest_sha256": info["source_manifest_sha256"],
+                "prediction_input_sha256": info["prediction_input_sha256"],
+                "published_from_persisted_inputs": True,
+                "acquisition_after_freeze": False,
+                "signing_key_present": False,
+            })
             binding = _raw_backend(self.archive).get_publication_binding(job_id)
             prefreeze48.assert_published_binding(binding, info)
             result["publication_binding"] = {
                 "bundle_sha256": binding.get("bundle_sha256"),
                 "evidence_set_sha256": binding.get("evidence_set_sha256"),
                 "prediction_input_sha256": binding.get("prediction_input_sha256"),
+                "document_sha256": binding.get("document_sha256"),
+                "slate_sha256": binding.get("slate_sha256"),
             }
+        self.last_result = result
         return result
+
+    def run_once(self, lease_seconds: Optional[int] = None) -> Dict[str, Any]:
+        try:
+            verify_runtime_pins()
+        except Exception as exc:
+            self.last_error = f"PIN_CHECK_FAILED: {str(exc)[:200]}"
+            return {"status": "BLOCKED", "reason": self.last_error, "bet": "NO BET", "research_only": True}
+        if not getattr(self.archive, "prospective", False):
+            return super().run_once(lease_seconds)
+        lease = int(lease_seconds or self.config.lease_seconds)
+        job = self.archive.claim_job(self.config.worker_id, lease)
+        if job is None:
+            return {"status": "IDLE", "bet": "NO BET", "research_only": True, "wager": "NO BET"}
+        job_id = str(job["id"])
+        if prefreeze48.is_staging_job(job):
+            return self.process_job(job)
+        now = self._clock()
+        if now < parse_utc(job["freeze_at"]):
+            # Do not intake or block a future job; let the short lease expire.
+            result = {"status": "IDLE", "reason": "BEFORE_FREEZE", "job_id": job_id,
+                      "bet": "NO BET", "wager": "NO BET", "research_only": True}
+            self.last_result = result
+            return result
+        if now >= parse_utc(job["deadline_at"]):
+            return self._block(job_id, "DEADLINE_EXCEEDED: publication deadline has passed")
+        return self.process_job(job)
 
 
 def _worker_health(worker: ResearchWorker48, pins: Dict[str, Any]) -> Dict[str, Any]:
@@ -281,20 +288,17 @@ def _worker_health(worker: ResearchWorker48, pins: Dict[str, Any]) -> Dict[str, 
         revision=worker.config.revision, worker_id=worker.config.worker_id,
         rehearsal_mode=worker.config.rehearsal_mode,
         staging_mode=worker.config.staging_mode,
-        live_acquisition=worker.config.live_acquisition,
+        live_acquisition=False,
         pins=pins,
         tick_configured=bool(worker.config.tick_hmac_key and len(worker.config.tick_hmac_key) >= 32),
     )
+    payload["publication_only"] = True
     secrets = [worker.config.tick_hmac_key or "", worker.config.receipt_key or ""]
     backend = _raw_backend(worker.archive)
     for attr in ("_worker_key", "_enqueuer_key", "_publishable_key", "attestation_key"):
         value = getattr(backend, attr, None)
         if isinstance(value, str):
             secrets.append(value)
-    if worker.attestor is not None:
-        secret = getattr(worker.attestor, "_key", None)
-        if isinstance(secret, str):
-            secrets.append(secret)
     http_policy48.assert_health_safe(payload, secrets)
     return payload
 
@@ -304,7 +308,7 @@ def make_handler(worker: ResearchWorker48, pins: Dict[str, Any],
     clock_fn = clock or worker.clock
 
     class Handler(BaseHTTPRequestHandler):
-        server_version = "ForecastEdgeResearch48/1.0"
+        server_version = "ForecastEdgeResearch48/1.1"
 
         def setup(self):
             super().setup()
@@ -430,7 +434,18 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         config, prospective = config48_from_env()
         archive = build_archive48(config, prospective)
     except Exception as exc:
-        print(json.dumps({"status": "BLOCKED", "reason": f"CONFIG: {getattr(exc, 'code', type(exc).__name__)}", "bet": "NO BET"}))
+        code = getattr(exc, "code", type(exc).__name__)
+        payload: Dict[str, Any] = {
+            "status": "BLOCKED", "reason": f"CONFIG: {code}", "bet": "NO BET",
+            "research_only": True,
+        }
+        missing = missing_config_names()
+        if missing and code == "ARCHIVE_CONFIG":
+            payload["missing_config_names"] = missing
+        violations = publication_env_violations()
+        if code == "PUBLICATION_SECRET_FORBIDDEN" and violations:
+            payload["forbidden_config_names"] = violations
+        print(json.dumps(payload, sort_keys=True))
         return 1
     worker = ResearchWorker48(archive, config)
     if args.once:

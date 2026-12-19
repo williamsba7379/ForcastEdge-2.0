@@ -1,0 +1,560 @@
+#!/usr/bin/env python3
+"""Independent Research 4.8 intake signer: fetch, verify, bind, sign, persist.
+
+Research only. NO BET. This process owns the signing key. It independently
+fetches approved HTTPS sources, validates every redirect, publication and
+retrieval time, derives the slate and exact canonical model document, verifies
+complete coverage, and signs canonical v2 attestations. It never accepts a
+caller-supplied digest or document as a signing request.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import email.utils
+import json
+import os
+import stat
+import sys
+import tempfile
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from dataclasses import dataclass
+from pathlib import Path
+from types import SimpleNamespace
+from typing import Any, Callable, Dict, Iterable, List, Mapping, Optional, Sequence
+
+PKG = Path(__file__).resolve().parent
+BASE45 = PKG.parent / "unified-nfl-4.5"
+BASE47 = PKG.parent / "unified-nfl-4.7"
+for _p in (str(BASE45), str(BASE47), str(PKG)):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
+from archive_base import ArchiveError, canonical_json, iso_us, parse_utc, sha256_bytes, sha256_text  # noqa: E402
+import evidence as evidence45  # noqa: E402
+import model_b_research2_fetch as fetch2  # noqa: E402
+import worker as worker45  # noqa: E402
+from source_auth import SourceAuthenticator  # noqa: E402
+import attestation as att48  # noqa: E402
+from attestation import SigningKeyCustody, assert_key_independent  # noqa: E402
+import prefreeze48  # noqa: E402
+from audit_evidence import find_forbidden_keys  # noqa: E402
+
+UTC = dt.timezone.utc
+REDIRECT_STATUSES = {301, 302, 303, 307, 308}
+
+
+@dataclass(frozen=True)
+class FetchedResource:
+    data: bytes
+    final_url: str
+    redirect_chain: List[Dict[str, str]]
+    sha256: str
+    retrieved_at: str
+    published_at: Optional[str] = None
+
+
+class _NoRedirectHandler(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def _default_transport(url: str, timeout: int = 30):
+    request = urllib.request.Request(
+        url, headers={"User-Agent": "ForecastEdge-Research48-IndependentSigner/1.0"},
+    )
+    opener = urllib.request.build_opener(_NoRedirectHandler())
+    try:
+        with opener.open(request, timeout=timeout) as response:
+            data = response.read()
+            return SimpleNamespace(status=getattr(response, "status", 200), headers=response.headers, body=data)
+    except urllib.error.HTTPError as exc:
+        try:
+            body = exc.read()
+        except Exception:
+            body = b""
+        return SimpleNamespace(status=exc.code, headers=exc.headers, body=body)
+
+
+class StrictHttpsFetcher:
+    """HTTPS-only approved-source fetcher that validates every redirect hop."""
+
+    def __init__(self, authenticator: Optional[SourceAuthenticator] = None, *,
+                 transport: Optional[Callable[..., Any]] = None,
+                 timeout: int = 30, max_redirects: int = 5,
+                 max_bytes: int = 25_000_000,
+                 clock: Optional[Callable[[], dt.datetime]] = None):
+        self.authenticator = authenticator or SourceAuthenticator()
+        self._transport = transport or _default_transport
+        self.timeout = int(timeout)
+        self.max_redirects = int(max_redirects)
+        self.max_bytes = int(max_bytes)
+        self._clock = clock or (lambda: dt.datetime.now(UTC))
+
+    def _validate_url(self, url: str) -> None:
+        parsed = urllib.parse.urlsplit(str(url))
+        if (parsed.scheme or "").lower() != "https":
+            raise ArchiveError("SOURCE_URL_INSECURE", "independent fetch requires https")
+        if parsed.username or parsed.password:
+            raise ArchiveError("SOURCE_URL_CREDENTIALS", "URL userinfo is not allowed")
+        self.authenticator._match_source(str(url))
+
+    @staticmethod
+    def _headers_get(headers: Any, name: str) -> Optional[str]:
+        if headers is None:
+            return None
+        if isinstance(headers, dict):
+            for key, value in headers.items():
+                if str(key).lower() == name.lower():
+                    return str(value)
+            return None
+        try:
+            value = headers.get(name)
+            if value is not None:
+                return str(value)
+        except Exception:
+            pass
+        try:
+            for key, value in headers.items():
+                if str(key).lower() == name.lower():
+                    return str(value)
+        except Exception:
+            pass
+        return None
+
+    def _send(self, url: str):
+        transport = self._transport
+        try:
+            response = transport(url, timeout=self.timeout)
+        except TypeError:
+            response = transport(url)
+        if isinstance(response, tuple):
+            if len(response) != 3 or not isinstance(response[0], int):
+                raise ArchiveError("SOURCE_TRANSPORT_INVALID", "transport tuple must be (status, headers, body)")
+            status, headers, body = response
+        else:
+            status = getattr(response, "status", None)
+            if status is None and hasattr(response, "getcode"):
+                status = response.getcode()
+            headers = getattr(response, "headers", None)
+            if hasattr(response, "body"):
+                body = response.body
+            elif hasattr(response, "data"):
+                body = response.data
+            elif hasattr(response, "read"):
+                body = response.read()
+            else:
+                raise ArchiveError("SOURCE_TRANSPORT_INVALID", "transport response has no body")
+        if isinstance(body, str):
+            body = body.encode("utf-8")
+        if not isinstance(body, (bytes, bytearray)):
+            raise ArchiveError("SOURCE_TRANSPORT_INVALID", "transport body must be bytes")
+        if len(body) > self.max_bytes:
+            raise ArchiveError("SOURCE_TOO_LARGE", f"response exceeds {self.max_bytes} bytes")
+        return int(status or 0), headers, bytes(body)
+
+    def get(self, url: str) -> FetchedResource:
+        current = str(url)
+        self._validate_url(current)
+        seen = {current}
+        chain: List[Dict[str, str]] = []
+        for _hop in range(self.max_redirects + 1):
+            started = time.monotonic()
+            status, headers, data = self._send(current)
+            elapsed = time.monotonic() - started
+            if status in REDIRECT_STATUSES:
+                location = self._headers_get(headers, "Location")
+                if not location:
+                    raise ArchiveError("SOURCE_REDIRECT_INVALID", "redirect missing Location")
+                next_url = urllib.parse.urljoin(current, location)
+                if next_url in seen:
+                    raise ArchiveError("SOURCE_REDIRECT_LOOP", "redirect loop detected")
+                # Every hop must remain approved HTTPS with no userinfo.
+                self._validate_url(next_url)
+                chain.append({"from": current, "to": next_url, "status": str(status)})
+                seen.add(next_url)
+                current = next_url
+                if len(chain) > self.max_redirects:
+                    raise ArchiveError("SOURCE_REDIRECT_LIMIT", "too many redirects")
+                continue
+            if status != 200:
+                raise ArchiveError("SOURCE_HTTP_ERROR", f"HTTP {status} for approved source")
+            retrieved = parse_utc(self._clock())
+            published_at = None
+            last_modified = self._headers_get(headers, "Last-Modified")
+            if last_modified:
+                try:
+                    parsed_pub = email.utils.parsedate_to_datetime(last_modified)
+                    if parsed_pub is None:
+                        raise ValueError("missing date")
+                    if parsed_pub.tzinfo is None:
+                        parsed_pub = parsed_pub.replace(tzinfo=UTC)
+                    published_at = iso_us(parsed_pub.astimezone(UTC))
+                except Exception:
+                    raise ArchiveError("SOURCE_TIMESTAMP_INVALID", "invalid Last-Modified header") from None
+                if parse_utc(published_at) > retrieved:
+                    raise ArchiveError("SOURCE_TIMESTAMP_INVALID", "source publication timestamp is in the future")
+            return FetchedResource(
+                data=data, final_url=current, redirect_chain=chain,
+                sha256=sha256_bytes(data), retrieved_at=iso_us(retrieved),
+                published_at=published_at,
+            )
+        raise ArchiveError("SOURCE_REDIRECT_LIMIT", "too many redirects")
+
+
+def _nflverse_urls() -> Dict[str, tuple]:
+    urls: Dict[str, tuple] = {
+        "games.csv.gz": ("schedules", fetch2.RELEASE + "schedules/games.csv.gz"),
+        "injuries_2023.csv.gz": ("injuries", fetch2.RELEASE + "injuries/injuries_2023.csv.gz"),
+    }
+    for year in range(2023, 2027):
+        urls[f"stats_team_week_{year}.csv.gz"] = (
+            "stats_team", fetch2.RELEASE + f"stats_team/stats_team_week_{year}.csv.gz")
+        urls[f"stats_player_week_{year}.csv.gz"] = (
+            "stats_player", fetch2.RELEASE + f"stats_player/stats_player_week_{year}.csv.gz")
+        urls[f"snap_counts_{year}.csv.gz"] = (
+            "snap_counts", fetch2.RELEASE + f"snap_counts/snap_counts_{year}.csv.gz")
+        if year > 2023:
+            urls[f"injuries_{year}.csv.gz"] = (
+                "injuries", fetch2.RELEASE + f"injuries/injuries_{year}.csv.gz")
+    return urls
+
+
+class IndependentSigner48:
+    """Acquisition and signing service with separate key custody."""
+
+    def __init__(self, custody: SigningKeyCustody, fetcher: StrictHttpsFetcher, *,
+                 clock: Optional[Callable[[], dt.datetime]] = None,
+                 snapshot_builder: Optional[Callable[..., Dict[str, Any]]] = None,
+                 expected_slate_fn: Optional[Callable[[Mapping[str, Any], Path], Sequence[Any]]] = None,
+                 rehearsal_mode: bool = False, staging_mode: bool = False,
+                 work_root: Optional[Path | str] = None,
+                 cache_root: Optional[Path | str] = None,
+                 env: Optional[Mapping[str, str]] = None):
+        if not isinstance(custody, SigningKeyCustody):
+            raise ArchiveError("SIGNER_KEY_REQUIRED", "SigningKeyCustody required")
+        assert_key_independent(custody._key, env=env if env is not None else os.environ)
+        self.custody = custody
+        self.attestor = custody.attestor()
+        self.fetcher = fetcher
+        self.authenticator = fetcher.authenticator
+        self._clock = clock or (lambda: dt.datetime.now(UTC))
+        self.snapshot_builder = snapshot_builder
+        self.expected_slate_fn = expected_slate_fn
+        self.rehearsal_mode = bool(rehearsal_mode)
+        self.staging_mode = bool(staging_mode)
+        self._explicit_work_root = Path(work_root) if work_root is not None else None
+        self._explicit_cache_root = Path(cache_root) if cache_root is not None else None
+
+    def clock(self) -> dt.datetime:
+        return parse_utc(self._clock())
+
+    def _download_nflverse(self, cache_dir: Path, now: dt.datetime) -> Dict[str, Any]:
+        cache_dir.mkdir(parents=True, exist_ok=True)
+        retrieved_at = iso_us(now)
+        manifest: Dict[str, Any] = {
+            "generated_at_utc": retrieved_at,
+            "retrieved_at_utc": retrieved_at,
+            "note": "Independently fetched raw free nflverse-data inputs by Research 4.8 signer.",
+            "files": [],
+        }
+        for name, (tag, url) in _nflverse_urls().items():
+            resource = self.fetcher.get(url)
+            if len(resource.data) <= 0:
+                raise ArchiveError("EVIDENCE_MISSING", f"empty nflverse file {name}")
+            (cache_dir / name).write_bytes(resource.data)
+            manifest["files"].append({
+                "name": name, "tag": tag, "url": url,
+                "bytes": len(resource.data), "sha256": sha256_bytes(resource.data),
+                "github_asset_id": None,
+                "github_asset_updated_at_utc": resource.published_at,
+                "published_digest": None, "digest_match": None,
+                "published_size_match": None,
+                "redirect_chain": list(resource.redirect_chain),
+                "final_url": resource.final_url,
+            })
+        (cache_dir / "input_manifest.json").write_text(
+            json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8",
+        )
+        verified = evidence45.verify_nflverse_cache_manifest(cache_dir)
+        return verified
+
+    def _derive_expected_slate(self, job: Mapping[str, Any], cache_dir: Path) -> List[Dict[str, Any]]:
+        if self.expected_slate_fn is not None:
+            raw = self.expected_slate_fn(job, cache_dir)
+        else:
+            games = evidence45.r21.load_research_games(cache_dir)
+            raw = [
+                {"game_id": g.get("game_id"), "kickoff": g.get("date")}
+                for g in games
+                if int(g.get("season", -1)) == int(job["season"])
+                and int(g.get("week", -1)) == int(job["week"])
+            ]
+        entries: List[Dict[str, Any]] = []
+        for item in raw or []:
+            if isinstance(item, str):
+                entries.append({"game_id": item})
+            elif isinstance(item, Mapping):
+                gid = item.get("game_id") or item.get("id")
+                entry = {"game_id": str(gid or "")}
+                if item.get("kickoff") or item.get("date"):
+                    entry["kickoff"] = iso_us(parse_utc(item.get("kickoff") or item.get("date")))
+                entries.append(entry)
+            else:
+                raise ArchiveError("SLATE_INVALID", "expected slate entries invalid")
+        if not entries:
+            raise ArchiveError("SLATE_EMPTY", "independent slate has no games")
+        ids = [e["game_id"] for e in entries]
+        if any(not gid for gid in ids) or len(ids) != len(set(ids)):
+            raise ArchiveError("SLATE_INVALID", "independent slate has duplicate or missing game ids")
+        entries.sort(key=lambda e: e["game_id"])
+        return entries
+
+    def _validate_expected_slate(self, spec: Mapping[str, Any], expected: Sequence[Mapping[str, Any]],
+                                 job: Mapping[str, Any]) -> List[Dict[str, Any]]:
+        job_slate = spec.get("slate")
+        if not isinstance(job_slate, list) or not job_slate:
+            raise ArchiveError("SLATE_INVALID", "job spec slate required")
+        by_id: Dict[str, Mapping[str, Any]] = {}
+        for entry in job_slate:
+            if not isinstance(entry, Mapping) or not entry.get("game_id"):
+                raise ArchiveError("SLATE_INVALID", "job slate entry invalid")
+            gid = str(entry["game_id"])
+            if gid in by_id:
+                raise ArchiveError("SLATE_DUPLICATE_GAME", "job slate contains duplicate games")
+            by_id[gid] = entry
+        expected_ids = sorted(str(e["game_id"]) for e in expected)
+        if sorted(by_id.keys()) != expected_ids:
+            raise ArchiveError(
+                "SLATE_COVERAGE_MISMATCH",
+                f"job slate differs from independently derived slate: missing={sorted(set(expected_ids)-set(by_id))[:5]} "
+                f"extra={sorted(set(by_id)-set(expected_ids))[:5]}",
+            )
+        # Validate job kickoffs against independently derived schedule.
+        spec_kicks = [iso_us(parse_utc(k)) for k in spec.get("kickoffs", [])]
+        independent_kicks = sorted(
+            str(e["kickoff"]) for e in expected if e.get("kickoff")
+        )
+        if independent_kicks:
+            if sorted(spec_kicks) != independent_kicks:
+                raise ArchiveError("SLATE_KICKOFF_MISMATCH", "job kickoff list differs from independent slate")
+            for entry in expected:
+                if entry.get("kickoff"):
+                    job_kick = by_id[str(entry["game_id"])].get("kickoff")
+                    if job_kick and iso_us(parse_utc(job_kick)) != entry["kickoff"]:
+                        raise ArchiveError("SLATE_KICKOFF_MISMATCH", f"{entry['game_id']}: kickoff differs")
+        return [
+            {"game_id": e["game_id"], **({"kickoff": e["kickoff"]} if e.get("kickoff") else {})}
+            for e in expected
+        ]
+
+    def _acquire_official(self, sources: Sequence[Mapping[str, Any]], freeze: dt.datetime) -> Dict[str, Any]:
+        for source in sources or []:
+            url = str(source.get("url") or "")
+            self.fetcher._validate_url(url)
+
+        def opener(url: str):
+            res = self.fetcher.get(url)
+            return res.data, res.final_url
+
+        official = evidence45.acquire_official_sources(
+            list(sources or []), freeze, now_fn=self.clock, opener=opener,
+        )
+        if official.get("errors"):
+            first = official["errors"][0]
+            raise ArchiveError(str(first.get("code") or "EVIDENCE_FETCH_FAILED"),
+                               f"official source failed closed: {str(first.get('detail', ''))[:200]}")
+        for record in official.get("records", []) or []:
+            # Reject records whose final URL left the approved source manifest.
+            self.fetcher._validate_url(str(record.get("final_url") or record.get("source")))
+            retrieved = parse_utc(record.get("retrieved_at"))
+            if retrieved >= freeze:
+                record["verification"] = "REJECTED_LATE"
+                record["pre_freeze"] = False
+                record["reason"] = "RETRIEVED_AT_OR_AFTER_CUTOFF"
+            elif record.get("published") and parse_utc(record["published"]) >= freeze:
+                record["verification"] = "REJECTED_LATE"
+                record["pre_freeze"] = False
+                record["reason"] = "PUBLISHED_AT_OR_AFTER_CUTOFF"
+            elif record.get("verification") != "VERIFIED":
+                record["pre_freeze"] = False
+        # Only verified events from verified pages.
+        official["verified_events"] = [
+            e for e in official.get("verified_events", [])
+            if any(r.get("verification") == "VERIFIED" and r.get("sha256") == e.get("sha256")
+                   for r in official.get("records", []))
+        ]
+        return official
+
+    def acquire(self, job: Mapping[str, Any], *,
+                work_root: Optional[Path | str] = None,
+                cache_root: Optional[Path | str] = None) -> Dict[str, Any]:
+        """Independently fetch and build the canonical job evidence document."""
+        job_id = str(job.get("id") or "")
+        if not job_id:
+            raise ArchiveError("JOB_ID_REQUIRED", "job id required")
+        spec = worker45.validate_job_spec(dict(job), self.rehearsal_mode, self.staging_mode)
+        evidence_spec = spec.get("evidence") if isinstance(spec.get("evidence"), dict) else {}
+        if evidence_spec.get("mode") != "live_free_sources":
+            raise ArchiveError("EVIDENCE_INTAKE_REQUIRED", "signer requires live_free_sources evidence")
+        freeze = parse_utc(job["freeze_at"])
+        deadline = parse_utc(job["deadline_at"])
+        now = self.clock()
+        if now >= deadline:
+            raise ArchiveError("DEADLINE_EXCEEDED", "intake deadline has passed")
+        if now >= freeze:
+            raise ArchiveError("EVIDENCE_POST_FREEZE", "independent signer must run before freeze_at")
+        if evidence_spec.get("staging_only") is True or job.get("slot", "").startswith("u44stage-"):
+            raise ArchiveError("EVIDENCE_INTAKE_INVALID", "signer cannot sign staging fixture jobs")
+        root_choice = work_root or self._explicit_work_root
+        temp_root = None
+        if root_choice is None:
+            temp_root = tempfile.TemporaryDirectory(prefix="research48-signer-")
+            root = Path(temp_root.name)
+        else:
+            root = Path(root_choice)
+        root.mkdir(parents=True, exist_ok=True)
+        cache_dir = Path(cache_root or self._explicit_cache_root or (root / "cache"))
+        out_dir = root / f"job_{job_id}"
+        out_dir.mkdir(parents=True, exist_ok=True)
+        try:
+            nflverse = self._download_nflverse(cache_dir, now)
+            expected = self._validate_expected_slate(
+                spec, self._derive_expected_slate(job, cache_dir), job)
+            builder = self.snapshot_builder or evidence45.build_live_week_snapshots
+            snapshots_path = out_dir / f"week{int(job['week']):02d}_snapshots.json"
+            built_doc = builder(
+                int(job["season"]), int(job["week"]), cache_dir, snapshots_path,
+                now_fn=self.clock,
+            )
+            document = built_doc.get("document")
+            meta = dict(built_doc.get("meta") or {})
+            if not isinstance(document, Mapping) or not isinstance(document.get("games"), list):
+                raise ArchiveError("SNAPSHOT_DOCUMENT_INVALID", "builder did not return document games")
+            if int(meta.get("week", -1)) != int(job["week"]):
+                raise ArchiveError("EVIDENCE_SCOPE_MISMATCH", "built week differs from job")
+            if iso_us(meta.get("freeze_utc")) != iso_us(freeze):
+                raise ArchiveError("EVIDENCE_SCOPE_MISMATCH", "built freeze differs from job")
+            # File must deserialize to the exact same canonical document consumed.
+            if snapshots_path.is_file():
+                try:
+                    file_doc = json.loads(snapshots_path.read_text(encoding="utf-8"))
+                except Exception:
+                    raise ArchiveError("SNAPSHOT_DOCUMENT_INVALID", "snapshot file is not JSON") from None
+                if json.loads(canonical_json(file_doc)) != json.loads(canonical_json(dict(document))):
+                    raise ArchiveError("SNAPSHOT_DOCUMENT_MISMATCH", "snapshot file differs from built document")
+                file_sha = sha256_bytes(snapshots_path.read_bytes())
+                meta.setdefault("snapshots_file_sha256", file_sha)
+            meta["snapshots_path"] = str(snapshots_path)
+            meta["snapshots_sha256"] = att48.document_sha256(document)
+            meta["snapshots_bytes"] = len(canonical_json(dict(document)).encode("utf-8"))
+            # Independent full-slate coverage and structural checks.
+            doc_ids = att48.slate_game_ids(document)
+            expected_ids = sorted(str(e["game_id"]) for e in expected)
+            if doc_ids != expected_ids:
+                raise ArchiveError(
+                    "SLATE_COVERAGE_MISMATCH",
+                    f"document slate differs from independent slate; missing={sorted(set(expected_ids)-set(doc_ids))[:5]} "
+                    f"extra={sorted(set(doc_ids)-set(expected_ids))[:5]}",
+                )
+            for game in document["games"]:
+                gid = str(game.get("game_id"))
+                if int(game.get("week", -1)) != int(job["week"]):
+                    raise ArchiveError("SLATE_WEEK_MISMATCH", f"{gid}: week differs")
+                if find_forbidden_keys(dict(game)):
+                    raise ArchiveError("FORBIDDEN_OBJECT_KEY", gid)
+                kickoff = parse_utc(game.get("date"))
+                if kickoff <= freeze:
+                    raise ArchiveError("INVALID_SCHEDULE", f"{gid}: kickoff at/before freeze")
+            if self.snapshot_builder is None:
+                evidence45.validate_snapshot_document(dict(document), freeze, expected_week=int(job["week"]))
+            bound = att48.document_binding(document, dict(job), spec)
+            official = self._acquire_official(evidence_spec.get("official_sources") or [], freeze)
+            entries = list(nflverse.get("entries", []))
+            weather_path = meta.get("weather_path")
+            if weather_path and Path(weather_path).is_file() and meta.get("weather_sha256"):
+                entries.append({
+                    "evidence_key": "weather:week_targets",
+                    "source": meta.get("weather_source") or "Open-Meteo Previous Runs API",
+                    "url": "https://previous-runs-api.open-meteo.com/v1/forecast",
+                    "kind": "WEATHER_ARCHIVE",
+                    "retrieved_at": meta.get("acquired_at_utc") or iso_us(now),
+                    "published_at": None,
+                    "sha256": str(meta["weather_sha256"]),
+                    "bytes": int(meta.get("weather_bytes") or Path(weather_path).stat().st_size),
+                    "publisher": "Open-Meteo",
+                    "metadata": {"weather_games": meta.get("weather_games"), "model": meta.get("weather_model")},
+                })
+            elif self.snapshot_builder is None:
+                raise ArchiveError("WEATHER_MISSING", "live snapshot builder did not produce verified weather input")
+            built = {
+                "mode": "live_free_sources",
+                "document": dict(document),
+                "meta": meta,
+                "snapshots_sha256": bound["document_sha256"],
+                "document_sha256": bound["document_sha256"],
+                "document_hash_version": att48.DOCUMENT_HASH_VERSION,
+                "document_canonical_text": bound["document_canonical_text"],
+                "slate_sha256": bound["slate_sha256"],
+                "slate_game_ids": bound["slate_game_ids"],
+                "slate_count": bound["slate_count"],
+                "expected_slate": expected,
+                "engine_revision": prefreeze48.pinned_engine_revision(),
+                "source_manifest_sha256": self.authenticator.manifest_sha256,
+                "evidence_entries": entries,
+                "official": official,
+                "injury_triage": built_doc.get("injury_triage"),
+                "nflverse_manifest_sha256": nflverse.get("manifest_sha256"),
+                "signer_retrieved_at_utc": iso_us(now),
+            }
+            return built
+        finally:
+            if temp_root is not None:
+                temp_root.cleanup()
+
+    def process_job(self, archive: Any, job: Mapping[str, Any], *,
+                    work_root: Optional[Path | str] = None,
+                    cache_root: Optional[Path | str] = None) -> Dict[str, Any]:
+        """Acquire, sign and persist to the intake archive (must be intake role)."""
+        job_id = str(job.get("id") or "")
+        backend = getattr(archive, "backend", archive)
+        role = getattr(backend, "role", None) or getattr(backend, "worker_role", None)
+        if role is not None and att48 and __import__("http_policy48").normalize_role(role) != "bfo_research_intake":
+            raise ArchiveError("HTTP_ROLE_FORBIDDEN", "independent signer requires the intake role")
+        now = self.clock()
+        if now >= parse_utc(job["deadline_at"]):
+            raise ArchiveError("DEADLINE_EXCEEDED", "intake deadline has passed")
+        if now >= parse_utc(job["freeze_at"]):
+            raise ArchiveError("EVIDENCE_POST_FREEZE", "independent signer must run before freeze_at")
+        existing = backend.get_prefreeze_bundle(job_id)
+        if existing:
+            info = prefreeze48.load_persisted_bundle(backend, job_id, attestor_key=self.custody._key)
+            return {
+                "status": "EVIDENCE_COMMITTED", "committed": int(info["input_count"]),
+                "duplicates": int(info["input_count"]), "bundle_sha256": info["bundle_sha256"],
+                "document_sha256": info["document_sha256"], "slate_sha256": info["slate_sha256"],
+                "prediction_input_sha256": info["prediction_input_sha256"],
+                "already_persisted": True, "research_only": True, "wager": "NO BET",
+            }
+        root_choice = work_root or self._explicit_work_root
+        temp_root = None
+        if root_choice is None:
+            temp_root = tempfile.TemporaryDirectory(prefix="research48-intake-")
+            root = Path(temp_root.name)
+        else:
+            root = Path(root_choice)
+        cache = Path(cache_root or self._explicit_cache_root or (root / "cache"))
+        try:
+            built = self.acquire(job, work_root=root, cache_root=cache)
+            return prefreeze48.commit_prospective_bundle(
+                backend, dict(job), built, self.authenticator, self.attestor, self.clock,
+                cache_dir=cache,
+            )
+        finally:
+            if temp_root is not None:
+                temp_root.cleanup()
+
+    acquire_and_sign = process_job
+    run_intake = process_job

@@ -19,9 +19,10 @@ def readiness(direct_names, group_names=None, evidence=None):
         blockers.append('required_config_names_unverified')
     if group_names is None:
         blockers.append('linked_groups_unverified')
-    if 'RESEARCH48_ATTESTATION_KEY' in known:
+    if known & {'RESEARCH48_ATTESTATION_KEY', 'RESEARCH48_ATTESTATION_KEY_FILE',
+                 'RESEARCH48_SIGNER_KEY', 'RESEARCH48_SIGNER_KEY_FILE'}:
         blockers.append('signing_key_on_publication_worker')
-    if 'RESEARCH45_ENQUEUER_KEY' in known:
+    if known & {'RESEARCH45_ENQUEUER_KEY', 'RESEARCH45_INTAKE_KEY'}:
         blockers.append('enqueuer_key_on_publication_worker')
     return {'status': 'NO-GO' if blockers else 'READY_FOR_APPROVAL',
             'missing_names': missing, 'blockers': blockers,
@@ -52,10 +53,17 @@ class Tests(unittest.TestCase):
         self.assertEqual(readiness(REQUIRED, [], {**self.good, GATES[0]: 'true'})['status'], 'NO-GO')
 
     def test_signer_secret_forbidden(self):
-        self.assertIn('signing_key_on_publication_worker', readiness(REQUIRED | {'RESEARCH48_ATTESTATION_KEY'}, [], self.good)['blockers'])
+        for name in ('RESEARCH48_ATTESTATION_KEY', 'RESEARCH48_ATTESTATION_KEY_FILE',
+                     'RESEARCH48_SIGNER_KEY', 'RESEARCH48_SIGNER_KEY_FILE'):
+            with self.subTest(name=name):
+                self.assertIn('signing_key_on_publication_worker',
+                              readiness(REQUIRED | {name}, [], self.good)['blockers'])
 
     def test_enqueuer_secret_forbidden(self):
-        self.assertIn('enqueuer_key_on_publication_worker', readiness(REQUIRED | {'RESEARCH45_ENQUEUER_KEY'}, [], self.good)['blockers'])
+        for name in ('RESEARCH45_ENQUEUER_KEY', 'RESEARCH45_INTAKE_KEY'):
+            with self.subTest(name=name):
+                self.assertIn('enqueuer_key_on_publication_worker',
+                              readiness(REQUIRED | {name}, [], self.good)['blockers'])
 
     def test_never_authorizes_deploy(self):
         self.assertEqual(readiness(REQUIRED, [], self.good)['status'], 'READY_FOR_APPROVAL')
