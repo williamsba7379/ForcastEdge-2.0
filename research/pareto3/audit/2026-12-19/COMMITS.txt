@@ -1,0 +1,30 @@
+ForecastEdge NFL Pareto 3.0 independent verification package
+Audit date: 2026-12-19
+Repository: https://github.com/williamsba7379/ForcastEdge-2.0.git
+
+Upstream research branch: research/nfl-pareto-3-20261219
+Audited upstream commit: 294357f604455b4e1e9998dd5f6a604fc24960bc
+Previous verified research baseline: 15b7b2c9e7b0e0bbd102836ea2965928d870814a
+Prior reference: d10e5c0
+
+Commits since previous baseline (4 commits, +31/-5, only test_pilot.py and trial.py):
+48d1943 Pareto 3 research: reject stale weekly slate and feature snapshots
+fcc53e1 Add stale slate and feature capture regression fixtures
+9739716 Require current weekly evidence capture and finite QB statistics in shadow pilot
+294357f Add four weekly evidence and QB numeric regression fixtures
+
+Buffy repair branch (pushed to origin, not merged):
+buffy/pareto3-pilot-evidence-hardening
+https://github.com/williamsba7379/ForcastEdge-2.0/tree/buffy/pareto3-pilot-evidence-hardening
+Repair commit: 7665f37685d0bdbe3636c978644c5b204670d31a
+Repair subject: Harden Pareto 3 pilot OL identity and source URL validation
+Parent of repair commit: 294357f604455b4e1e9998dd5f6a604fc24960bc
+Remote repair commit check: remote and local SHA matched after push.
+
+The audit directory research/pareto3/audit/2026-12-19 is committed on the same
+isolated branch after the repair commit. The branch HEAD contains the audit
+publication; the repaired code commit remains 7665f37.
+
+No production deployment, production merge, paid service or ATS development occurred.
+No Pareto 3 vendor ZIP, vendor SHA256SUMS or vendor COMMITS.txt was present in the workspace.
+The 50 reconstructed content files verify internally; the vendor package provenance is unverified.

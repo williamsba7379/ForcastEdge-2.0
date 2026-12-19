@@ -1,0 +1,128 @@
+diff --git a/research/pareto3/README.md b/research/pareto3/README.md
+index e1a4ace..e8cede5 100644
+--- a/research/pareto3/README.md
++++ b/research/pareto3/README.md
+@@ -12,7 +12,7 @@ Use the supplied ZIP in a fresh directory with standard Python 3.11+ and sha256s
+ 
+ The raw extracts are ZIP-only. The branch supports study.py from the stored ledger. COMMITS.txt identifies the GitHub revisions. Compare against d10e5c0 with GitHub's compare view and inspect every changed path. Review code and rerun the checks independently. Challenge the timing assumptions, outcome leakage, selection bias, completeness, altered receipts and evidence coverage. Return any failing fixture, corrected results and separate software, predictive and production verdicts. No production writes or schedule changes.
+ 
+-The original ZIP's 42 entries were file hashes. Buffy's separate 42-check audit was reported externally. This package contains our own tests. The 20 legacy/maintenance tests include the new chronology regression. The 18 synthetic pilot tests exercise the shadow workflow. Five independent ZIP regressions in audit.py rebuild kickoff and sack totals, recompute loss membership and candidate flips from history and archived votes, inspect timestamp coverage and compare four original outputs byte for byte. The replay shares raw inputs with the models and does not independently validate their source providers.
++The original ZIP's 42 entries were file hashes. Buffy's separate 42-check audit was reported externally. This package contains our own tests. The 20 legacy/maintenance tests include the new chronology regression. The 30 synthetic pilot tests exercise the shadow workflow. Five independent ZIP regressions in audit.py rebuild kickoff and sack totals, recompute loss membership and candidate flips from history and archived votes, inspect timestamp coverage and compare four original outputs byte for byte. The replay shares raw inputs with the models and does not independently validate their source providers.
+ 
+ ## What happened to the shared losses
+ 
+@@ -49,13 +49,13 @@ results.json groups each model as [wins, gains, losses, net, two-sided exact pai
+ 
+ The schedule correction uses kickoff_utc in raw/qb.csv for BAL–KC, DAL–PIT and ARI–LA in 2024. The rebuilt form and all raw sources remain traceable via the manifest. No retrospective starter substitution is allowed. All 237 injury report rows in 2025 and 174 in 2026 lack a timestamp. No verified OL lineup or reviewed QB change cleared historical validation. No imputation of healthy status.
+ 
+-The trial records game/team-specific QB changes and complete LT/LG/C/RG/RT evidence separately. Each needs official review, source URL, publication and capture before lock. OL needs five distinct player IDs, one per position. QB statistics must predate or equal publication, and both passers need 80 same-team attempts each. Unknown evidence stays unknown. The trial records the bounded QB delta and line statuses for analysis only. Human review of the source, starter baseline and official designation remains necessary. No live data service is connected.
++The trial records game/team-specific QB changes and complete LT/LG/C/RG/RT evidence separately. Each needs official review, a syntactically valid https source URL with a host, publication and capture before lock. OL needs five distinct nonblank player_id values, one per position (player names are also checked). QB statistics must predate or equal publication, and both passers need 80 same-team attempts each. Unknown evidence stays unknown. The trial records the bounded QB delta and line statuses for analysis only. Human review of the source, starter baseline and official designation remains necessary. No live data service is connected.
+ 
+ ## Prospective protocol locked before Week 16
+ 
+ Manual pilot for 2026 regular-season Weeks 16–18. The primary endpoint is Select wins minus B wins across all eligible games, excluding ties. Report total paired gains and losses and calculate study.paired on the pooled counts. All other rules are secondary. No retuning, early stopping, backfilling or promotion based on this small pilot. Record a missed week as missing and the pilot as incomplete. No production trigger is installed.
+ 
+-For each week use the 24 hours before Wednesday 11 a.m. Eastern (Dec 23, Dec 30 and Jan 6). A separate reviewer must verify the full NFL slate and source snapshots, then attest to the first lock digest before cutoff. Use one dedicated pilot directory. From it run these commands with the actual script path.
++For each week use the 24 hours before Wednesday 11 a.m. Eastern (Dec 23, Dec 30 and Jan 6). The slate, feed and evidence capture timestamps must fall inside that window; publication and statistics times may be earlier. A separate reviewer must verify the full NFL slate and source snapshots, then attest to the first lock digest before cutoff. Use one dedicated pilot directory. From it run these commands with the actual script path.
+ 
+     python3 /path/to/trial.py lock slate.json feed.json
+     python3 /path/to/trial.py grade pilot-16.json receipt.json finals.json
+diff --git a/research/pareto3/test_pilot.py b/research/pareto3/test_pilot.py
+index ecfd4a9..d375917 100644
+--- a/research/pareto3/test_pilot.py
++++ b/research/pareto3/test_pilot.py
+@@ -20,7 +20,7 @@ class Pilot(unittest.TestCase):
+         self.row=self.f[k]
+         self.e=dict(team=h,game=k,reviewed=True,official=True,source='https://example.invalid',
+                     captured='2026-12-23T15:00Z',published='2026-12-23T13:00Z')
+-        self.packet=dict(ol=[dict(self.e,position=p,player=p,status='out') for p in 'LT LG C RG RT'.split()],
++        self.packet=dict(ol=[dict(self.e,position=p,player=p,player_id='id-'+str(i),status='out') for i,p in enumerate('LT LG C RG RT'.split())],
+                          qb=dict(self.e,starter='new',baseline='old',stats_asof='2026-12-22T13:00Z',
+                                  starter_aya=8,baseline_aya=6,same_team_attempts=[80,81]))
+     def lock(self):return build(self.s,self.f,self.now)
+@@ -85,6 +85,22 @@ class Pilot(unittest.TestCase):
+     def test_repeat(self):
+         self.packet['ol'][0]['player']=' RG '
+         self.assertRaises(ValueError,self.note)
++    def test_line_id_missing(self):
++        self.packet['ol'][0].pop('player_id')
++        self.assertRaises(ValueError,self.note)
++    def test_line_id_duplicate(self):
++        self.packet['ol'][1]['player_id']=self.packet['ol'][0]['player_id']
++        self.assertRaises(ValueError,self.note)
++    def test_line_id_blank(self):
++        self.packet['ol'][0]['player_id']='  '
++        self.assertRaises(ValueError,self.note)
++    def test_bad_source(self):
++        for value in ('https:///path','https://?','https://#','https://.','https://user@:80','https://exa mple.org/x','https://example.org/\n'):
++            self.packet['qb']['source']=value
++            self.assertRaises(ValueError,self.note)
++    def test_bad_time_type(self):
++        self.packet['qb']['captured']=None
++        self.assertRaises(ValueError,self.note)
+     def test_team(self):
+         self.packet['ol'][0]['team']='KC'
+         self.assertRaises(ValueError,self.note)
+diff --git a/research/pareto3/trial.py b/research/pareto3/trial.py
+index 6d51d1f..d2a8083 100644
+--- a/research/pareto3/trial.py
++++ b/research/pareto3/trial.py
+@@ -2,6 +2,7 @@
+ import json, hashlib, sys, re
+ from pathlib import Path
+ from datetime import datetime as dt, timezone, timedelta
++from urllib.parse import urlsplit
+ from study import choose, paired, RULES
+ sys.path.insert(0,str(Path(__file__).resolve().parent.parent/'pareto2'))
+ from run import qb_delta
+@@ -10,7 +11,10 @@ def check(ok):
+     if not ok:raise ValueError('invalid or incomplete trial record')
+ 
+ def time(s):
+-    t=dt.fromisoformat(s)
++    try:
++        t=dt.fromisoformat(s)
++    except (TypeError, ValueError) as e:
++        raise ValueError('invalid or incomplete trial record') from e
+     check(t.tzinfo is not None)
+     return t
+ 
+@@ -20,12 +24,22 @@ def exact(obj,keys):
+ def text(x):
+     return isinstance(x,str) and bool(x.strip())
+ 
++def source(x):
++    check(isinstance(x,str) and x.startswith('https://') and not any(c.isspace() for c in x))
++    try:
++        p=urlsplit(x)
++        host=p.hostname
++        p.port
++    except ValueError:
++        check(False)
++    check(p.scheme=='https' and bool(p.netloc) and bool(host) and all(host.split('.')) and any(c.isalnum() for c in host))
++
+ def evidence(packet,g,team,cut,window_start=None):
+     if packet is None:return {'qb':'unknown','ol':'unknown'}
+     exact(packet,'qb ol')
+     def review(e):
+         check(e['team']==team and e['game']==g and e['official'] is True and e['reviewed'] is True)
+-        check(text(e['source']) and e['source'].startswith('https://') and text(e['source'][8:]))
++        source(e['source'])
+         check(time(e['published'])<=time(e['captured'])<cut)
+         if window_start is not None:
+             check(window_start<=time(e['captured']))
+@@ -46,11 +60,12 @@ def evidence(packet,g,team,cut,window_start=None):
+     if line is not None:
+         check(isinstance(line,list) and len(line)==5)
+         for e in line:
+-            exact(e,'player position status source team game reviewed official published captured')
++            exact(e,'player_id player position status source team game reviewed official published captured')
+             review(e)
+-            check(text(e['player']) and e['status'] in ('out','doubtful','questionable','available'))
++            check(text(e['player']) and text(e['player_id']) and e['status'] in ('out','doubtful','questionable','available'))
+         check({e['position'] for e in line}=={'LT','LG','C','RG','RT'})
+         check(len({e['player'].strip().casefold() for e in line})==5)
++        check(len({e['player_id'].strip() for e in line})==5)
+         result['ol']={e['position']:e['status'] for e in line}
+     return result
+ 

@@ -1,0 +1,2162 @@
+{
+  "ledger_games": 894,
+  "eligible_unanimous_under7": 403,
+  "feature_mismatches": 0,
+  "baselines": {
+    "Select": {
+      "name": "Select",
+      "wins_all": 578,
+      "wins_eval": 432,
+      "wins_2026": 119
+    },
+    "B": {
+      "name": "B",
+      "wins_all": 568,
+      "wins_eval": 424,
+      "wins_2026": 115
+    }
+  },
+  "verified_composites": [
+    {
+      "name": "VerifiedCompositeQB_OL_Disruption",
+      "description": "Flip eligible consensus if verified official pre-freeze QB change AND OL absence AND disruption edge >=0.03",
+      "verified_status": "blocked: 0 verified QB/OL events",
+      "eligible_games": 403,
+      "triggers": 0,
+      "wins_all": 578,
+      "wins_eval": 432,
+      "wins_2026": 119,
+      "vs_select": {
+        "gains": 0,
+        "sacrificed": 0,
+        "net": 0,
+        "p": 1.0
+      },
+      "vs_B": {
+        "gains": 19,
+        "sacrificed": 11,
+        "net": 8,
+        "p": 0.200488
+      },
+      "vs_select_all": {
+        "gains": 0,
+        "sacrificed": 0,
+        "net": 0,
+        "p": 1.0
+      },
+      "vs_B_all": {
+        "gains": 25,
+        "sacrificed": 15,
+        "net": 10,
+        "p": 0.15386
+      },
+      "season_vs_select": {
+        "2023": {
+          "gains": 0,
+          "sacrificed": 0,
+          "net": 0
+        },
+        "2024": {
+          "gains": 0,
+          "sacrificed": 0,
+          "net": 0
+        },
+        "2025": {
+          "gains": 0,
+          "sacrificed": 0,
+          "net": 0
+        },
+        "2026": {
+          "gains": 0,
+          "sacrificed": 0,
+          "net": 0
+        }
+      },
+      "season_vs_B": {
+        "2023": {
+          "gains": 6,
+          "sacrificed": 4,
+          "net": 2
+        },
+        "2024": {
+          "gains": 8,
+          "sacrificed": 4,
+          "net": 4
+        },
+        "2025": {
+          "gains": 6,
+          "sacrificed": 6,
+          "net": 0
+        },
+        "2026": {
+          "gains": 5,
+          "sacrificed": 1,
+          "net": 4
+        }
+      }
+    },
+    {
+      "name": "VerifiedQB_Disruption",
+      "description": "Flip eligible consensus if verified official pre-freeze QB change AND disruption edge >=0.03",
+      "verified_status": "blocked: 0 verified QB events",
+      "eligible_games": 403,
+      "triggers": 0,
+      "wins_all": 578,
+      "wins_eval": 432,
+      "wins_2026": 119,
+      "vs_select": {
+        "gains": 0,
+        "sacrificed": 0,
+        "net": 0,
+        "p": 1.0
+      },
+      "vs_B": {
+        "gains": 19,
+        "sacrificed": 11,
+        "net": 8,
+        "p": 0.200488
+      },
+      "vs_select_all": {
+        "gains": 0,
+        "sacrificed": 0,
+        "net": 0,
+        "p": 1.0
+      },
+      "vs_B_all": {
+        "gains": 25,
+        "sacrificed": 15,
+        "net": 10,
+        "p": 0.15386
+      },
+      "season_vs_select": {
+        "2023": {
+          "gains": 0,
+          "sacrificed": 0,
+          "net": 0
+        },
+        "2024": {
+          "gains": 0,
+          "sacrificed": 0,
+          "net": 0
+        },
+        "2025": {
+          "gains": 0,
+          "sacrificed": 0,
+          "net": 0
+        },
+        "2026": {
+          "gains": 0,
+          "sacrificed": 0,
+          "net": 0
+        }
+      },
+      "season_vs_B": {
+        "2023": {
+          "gains": 6,
+          "sacrificed": 4,
+          "net": 2
+        },
+        "2024": {
+          "gains": 8,
+          "sacrificed": 4,
+          "net": 4
+        },
+        "2025": {
+          "gains": 6,
+          "sacrificed": 6,
+          "net": 0
+        },
+        "2026": {
+          "gains": 5,
+          "sacrificed": 1,
+          "net": 4
+        }
+      }
+    },
+    {
+      "name": "VerifiedOL_Disruption",
+      "description": "Flip eligible consensus if verified official pre-freeze OL absence AND disruption edge >=0.03",
+      "verified_status": "blocked: 0 verified OL events",
+      "eligible_games": 403,
+      "triggers": 0,
+      "wins_all": 578,
+      "wins_eval": 432,
+      "wins_2026": 119,
+      "vs_select": {
+        "gains": 0,
+        "sacrificed": 0,
+        "net": 0,
+        "p": 1.0
+      },
+      "vs_B": {
+        "gains": 19,
+        "sacrificed": 11,
+        "net": 8,
+        "p": 0.200488
+      },
+      "vs_select_all": {
+        "gains": 0,
+        "sacrificed": 0,
+        "net": 0,
+        "p": 1.0
+      },
+      "vs_B_all": {
+        "gains": 25,
+        "sacrificed": 15,
+        "net": 10,
+        "p": 0.15386
+      },
+      "season_vs_select": {
+        "2023": {
+          "gains": 0,
+          "sacrificed": 0,
+          "net": 0
+        },
+        "2024": {
+          "gains": 0,
+          "sacrificed": 0,
+          "net": 0
+        },
+        "2025": {
+          "gains": 0,
+          "sacrificed": 0,
+          "net": 0
+        },
+        "2026": {
+          "gains": 0,
+          "sacrificed": 0,
+          "net": 0
+        }
+      },
+      "season_vs_B": {
+        "2023": {
+          "gains": 6,
+          "sacrificed": 4,
+          "net": 2
+        },
+        "2024": {
+          "gains": 8,
+          "sacrificed": 4,
+          "net": 4
+        },
+        "2025": {
+          "gains": 6,
+          "sacrificed": 6,
+          "net": 0
+        },
+        "2026": {
+          "gains": 5,
+          "sacrificed": 1,
+          "net": 4
+        }
+      }
+    }
+  ],
+  "defensive_rules": [
+    {
+      "name": "DisruptionOnly>=0.005",
+      "description": "Flip eligible consensus if directional disruption edge >= 0.005",
+      "verified_status": "verifiable prior-only sack/dropback feature; no injury claim",
+      "eligible_games": 403,
+      "triggers": 145,
+      "wins_all": 541,
+      "wins_eval": 407,
+      "wins_2026": 109,
+      "vs_select": {
+        "gains": 42,
+        "sacrificed": 67,
+        "net": -25,
+        "p": 0.021086
+      },
+      "vs_B": {
+        "gains": 61,
+        "sacrificed": 78,
+        "net": -17,
+        "p": 0.174532
+      },
+      "vs_select_all": {
+        "gains": 54,
+        "sacrificed": 91,
+        "net": -37,
+        "p": 0.002668
+      },
+      "vs_B_all": {
+        "gains": 79,
+        "sacrificed": 106,
+        "net": -27,
+        "p": 0.055639
+      },
+      "season_vs_select": {
+        "2023": {
+          "gains": 12,
+          "sacrificed": 24,
+          "net": -12
+        },
+        "2024": {
+          "gains": 10,
+          "sacrificed": 28,
+          "net": -18
+        },
+        "2025": {
+          "gains": 22,
+          "sacrificed": 19,
+          "net": 3
+        },
+        "2026": {
+          "gains": 10,
+          "sacrificed": 20,
+          "net": -10
+        }
+      },
+      "season_vs_B": {
+        "2023": {
+          "gains": 18,
+          "sacrificed": 28,
+          "net": -10
+        },
+        "2024": {
+          "gains": 18,
+          "sacrificed": 32,
+          "net": -14
+        },
+        "2025": {
+          "gains": 28,
+          "sacrificed": 25,
+          "net": 3
+        },
+        "2026": {
+          "gains": 15,
+          "sacrificed": 21,
+          "net": -6
+        }
+      },
+      "positive_all_three_eval": false
+    },
+    {
+      "name": "DisruptionOnly>=0.01",
+      "description": "Flip eligible consensus if directional disruption edge >= 0.01",
+      "verified_status": "verifiable prior-only sack/dropback feature; no injury claim",
+      "eligible_games": 403,
+      "triggers": 101,
+      "wins_all": 555,
+      "wins_eval": 419,
+      "wins_2026": 115,
+      "vs_select": {
+        "gains": 32,
+        "sacrificed": 45,
+        "net": -13,
+        "p": 0.171061
+      },
+      "vs_B": {
+        "gains": 51,
+        "sacrificed": 56,
+        "net": -5,
+        "p": 0.699175
+      },
+      "vs_select_all": {
+        "gains": 39,
+        "sacrificed": 62,
+        "net": -23,
+        "p": 0.028089
+      },
+      "vs_B_all": {
+        "gains": 64,
+        "sacrificed": 77,
+        "net": -13,
+        "p": 0.312213
+      },
+      "season_vs_select": {
+        "2023": {
+          "gains": 7,
+          "sacrificed": 17,
+          "net": -10
+        },
+        "2024": {
+          "gains": 6,
+          "sacrificed": 21,
+          "net": -15
+        },
+        "2025": {
+          "gains": 18,
+          "sacrificed": 12,
+          "net": 6
+        },
+        "2026": {
+          "gains": 8,
+          "sacrificed": 12,
+          "net": -4
+        }
+      },
+      "season_vs_B": {
+        "2023": {
+          "gains": 13,
+          "sacrificed": 21,
+          "net": -8
+        },
+        "2024": {
+          "gains": 14,
+          "sacrificed": 25,
+          "net": -11
+        },
+        "2025": {
+          "gains": 24,
+          "sacrificed": 18,
+          "net": 6
+        },
+        "2026": {
+          "gains": 13,
+          "sacrificed": 13,
+          "net": 0
+        }
+      },
+      "positive_all_three_eval": false
+    },
+    {
+      "name": "DisruptionOnly>=0.015",
+      "description": "Flip eligible consensus if directional disruption edge >= 0.015",
+      "verified_status": "verifiable prior-only sack/dropback feature; no injury claim",
+      "eligible_games": 403,
+      "triggers": 73,
+      "wins_all": 561,
+      "wins_eval": 423,
+      "wins_2026": 115,
+      "vs_select": {
+        "gains": 25,
+        "sacrificed": 34,
+        "net": -9,
+        "p": 0.297595
+      },
+      "vs_B": {
+        "gains": 44,
+        "sacrificed": 45,
+        "net": -1,
+        "p": 1.0
+      },
+      "vs_select_all": {
+        "gains": 28,
+        "sacrificed": 45,
+        "net": -17,
+        "p": 0.06037
+      },
+      "vs_B_all": {
+        "gains": 53,
+        "sacrificed": 60,
+        "net": -7,
+        "p": 0.572656
+      },
+      "season_vs_select": {
+        "2023": {
+          "gains": 3,
+          "sacrificed": 11,
+          "net": -8
+        },
+        "2024": {
+          "gains": 5,
+          "sacrificed": 17,
+          "net": -12
+        },
+        "2025": {
+          "gains": 15,
+          "sacrificed": 8,
+          "net": 7
+        },
+        "2026": {
+          "gains": 5,
+          "sacrificed": 9,
+          "net": -4
+        }
+      },
+      "season_vs_B": {
+        "2023": {
+          "gains": 9,
+          "sacrificed": 15,
+          "net": -6
+        },
+        "2024": {
+          "gains": 13,
+          "sacrificed": 21,
+          "net": -8
+        },
+        "2025": {
+          "gains": 21,
+          "sacrificed": 14,
+          "net": 7
+        },
+        "2026": {
+          "gains": 10,
+          "sacrificed": 10,
+          "net": 0
+        }
+      },
+      "positive_all_three_eval": false
+    },
+    {
+      "name": "DisruptionOnly>=0.02",
+      "description": "Flip eligible consensus if directional disruption edge >= 0.02",
+      "verified_status": "verifiable prior-only sack/dropback feature; no injury claim",
+      "eligible_games": 403,
+      "triggers": 51,
+      "wins_all": 567,
+      "wins_eval": 427,
+      "wins_2026": 119,
+      "vs_select": {
+        "gains": 19,
+        "sacrificed": 24,
+        "net": -5,
+        "p": 0.542384
+      },
+      "vs_B": {
+        "gains": 38,
+        "sacrificed": 35,
+        "net": 3,
+        "p": 0.815121
+      },
+      "vs_select_all": {
+        "gains": 20,
+        "sacrificed": 31,
+        "net": -11,
+        "p": 0.16078
+      },
+      "vs_B_all": {
+        "gains": 45,
+        "sacrificed": 46,
+        "net": -1,
+        "p": 1.0
+      },
+      "season_vs_select": {
+        "2023": {
+          "gains": 1,
+          "sacrificed": 7,
+          "net": -6
+        },
+        "2024": {
+          "gains": 3,
+          "sacrificed": 13,
+          "net": -10
+        },
+        "2025": {
+          "gains": 11,
+          "sacrificed": 6,
+          "net": 5
+        },
+        "2026": {
+          "gains": 5,
+          "sacrificed": 5,
+          "net": 0
+        }
+      },
+      "season_vs_B": {
+        "2023": {
+          "gains": 7,
+          "sacrificed": 11,
+          "net": -4
+        },
+        "2024": {
+          "gains": 11,
+          "sacrificed": 17,
+          "net": -6
+        },
+        "2025": {
+          "gains": 17,
+          "sacrificed": 12,
+          "net": 5
+        },
+        "2026": {
+          "gains": 10,
+          "sacrificed": 6,
+          "net": 4
+        }
+      },
+      "positive_all_three_eval": false
+    },
+    {
+      "name": "DisruptionOnly>=0.025",
+      "description": "Flip eligible consensus if directional disruption edge >= 0.025",
+      "verified_status": "verifiable prior-only sack/dropback feature; no injury claim",
+      "eligible_games": 403,
+      "triggers": 37,
+      "wins_all": 573,
+      "wins_eval": 431,
+      "wins_2026": 123,
+      "vs_select": {
+        "gains": 15,
+        "sacrificed": 16,
+        "net": -1,
+        "p": 1.0
+      },
+      "vs_B": {
+        "gains": 34,
+        "sacrificed": 27,
+        "net": 7,
+        "p": 0.442626
+      },
+      "vs_select_all": {
+        "gains": 16,
+        "sacrificed": 21,
+        "net": -5,
+        "p": 0.511376
+      },
+      "vs_B_all": {
+        "gains": 41,
+        "sacrificed": 36,
+        "net": 5,
+        "p": 0.648791
+      },
+      "season_vs_select": {
+        "2023": {
+          "gains": 1,
+          "sacrificed": 5,
+          "net": -4
+        },
+        "2024": {
+          "gains": 2,
+          "sacrificed": 11,
+          "net": -9
+        },
+        "2025": {
+          "gains": 8,
+          "sacrificed": 4,
+          "net": 4
+        },
+        "2026": {
+          "gains": 5,
+          "sacrificed": 1,
+          "net": 4
+        }
+      },
+      "season_vs_B": {
+        "2023": {
+          "gains": 7,
+          "sacrificed": 9,
+          "net": -2
+        },
+        "2024": {
+          "gains": 10,
+          "sacrificed": 15,
+          "net": -5
+        },
+        "2025": {
+          "gains": 14,
+          "sacrificed": 10,
+          "net": 4
+        },
+        "2026": {
+          "gains": 10,
+          "sacrificed": 2,
+          "net": 8
+        }
+      },
+      "positive_all_three_eval": false
+    },
+    {
+      "name": "DisruptionOnly>=0.03",
+      "description": "Flip eligible consensus if directional disruption edge >= 0.03",
+      "verified_status": "verifiable prior-only sack/dropback feature; no injury claim",
+      "eligible_games": 403,
+      "triggers": 21,
+      "wins_all": 571,
+      "wins_eval": 429,
+      "wins_2026": 119,
+      "vs_select": {
+        "gains": 7,
+        "sacrificed": 10,
+        "net": -3,
+        "p": 0.629059
+      },
+      "vs_B": {
+        "gains": 26,
+        "sacrificed": 21,
+        "net": 5,
+        "p": 0.560065
+      },
+      "vs_select_all": {
+        "gains": 7,
+        "sacrificed": 14,
+        "net": -7,
+        "p": 0.189247
+      },
+      "vs_B_all": {
+        "gains": 32,
+        "sacrificed": 29,
+        "net": 3,
+        "p": 0.798153
+      },
+      "season_vs_select": {
+        "2023": {
+          "gains": 0,
+          "sacrificed": 4,
+          "net": -4
+        },
+        "2024": {
+          "gains": 1,
+          "sacrificed": 6,
+          "net": -5
+        },
+        "2025": {
+          "gains": 5,
+          "sacrificed": 3,
+          "net": 2
+        },
+        "2026": {
+          "gains": 1,
+          "sacrificed": 1,
+          "net": 0
+        }
+      },
+      "season_vs_B": {
+        "2023": {
+          "gains": 6,
+          "sacrificed": 8,
+          "net": -2
+        },
+        "2024": {
+          "gains": 9,
+          "sacrificed": 10,
+          "net": -1
+        },
+        "2025": {
+          "gains": 11,
+          "sacrificed": 9,
+          "net": 2
+        },
+        "2026": {
+          "gains": 6,
+          "sacrificed": 2,
+          "net": 4
+        }
+      },
+      "positive_all_three_eval": false
+    },
+    {
+      "name": "DisruptionOnly>=0.04",
+      "description": "Flip eligible consensus if directional disruption edge >= 0.04",
+      "verified_status": "verifiable prior-only sack/dropback feature; no injury claim",
+      "eligible_games": 403,
+      "triggers": 9,
+      "wins_all": 577,
+      "wins_eval": 432,
+      "wins_2026": 118,
+      "vs_select": {
+        "gains": 4,
+        "sacrificed": 4,
+        "net": 0,
+        "p": 1.0
+      },
+      "vs_B": {
+        "gains": 23,
+        "sacrificed": 15,
+        "net": 8,
+        "p": 0.255875
+      },
+      "vs_select_all": {
+        "gains": 4,
+        "sacrificed": 5,
+        "net": -1,
+        "p": 1.0
+      },
+      "vs_B_all": {
+        "gains": 29,
+        "sacrificed": 20,
+        "net": 9,
+        "p": 0.25287
+      },
+      "season_vs_select": {
+        "2023": {
+          "gains": 0,
+          "sacrificed": 1,
+          "net": -1
+        },
+        "2024": {
+          "gains": 0,
+          "sacrificed": 1,
+          "net": -1
+        },
+        "2025": {
+          "gains": 4,
+          "sacrificed": 2,
+          "net": 2
+        },
+        "2026": {
+          "gains": 0,
+          "sacrificed": 1,
+          "net": -1
+        }
+      },
+      "season_vs_B": {
+        "2023": {
+          "gains": 6,
+          "sacrificed": 5,
+          "net": 1
+        },
+        "2024": {
+          "gains": 8,
+          "sacrificed": 5,
+          "net": 3
+        },
+        "2025": {
+          "gains": 10,
+          "sacrificed": 8,
+          "net": 2
+        },
+        "2026": {
+          "gains": 5,
+          "sacrificed": 2,
+          "net": 3
+        }
+      },
+      "positive_all_three_eval": false
+    },
+    {
+      "name": "DisruptionOnly>=0.05",
+      "description": "Flip eligible consensus if directional disruption edge >= 0.05",
+      "verified_status": "verifiable prior-only sack/dropback feature; no injury claim",
+      "eligible_games": 403,
+      "triggers": 4,
+      "wins_all": 574,
+      "wins_eval": 428,
+      "wins_2026": 118,
+      "vs_select": {
+        "gains": 0,
+        "sacrificed": 4,
+        "net": -4,
+        "p": 0.125
+      },
+      "vs_B": {
+        "gains": 19,
+        "sacrificed": 15,
+        "net": 4,
+        "p": 0.607591
+      },
+      "vs_select_all": {
+        "gains": 0,
+        "sacrificed": 4,
+        "net": -4,
+        "p": 0.125
+      },
+      "vs_B_all": {
+        "gains": 25,
+        "sacrificed": 19,
+        "net": 6,
+        "p": 0.451381
+      },
+      "season_vs_select": {
+        "2023": {
+          "gains": 0,
+          "sacrificed": 0,
+          "net": 0
+        },
+        "2024": {
+          "gains": 0,
+          "sacrificed": 1,
+          "net": -1
+        },
+        "2025": {
+          "gains": 0,
+          "sacrificed": 2,
+          "net": -2
+        },
+        "2026": {
+          "gains": 0,
+          "sacrificed": 1,
+          "net": -1
+        }
+      },
+      "season_vs_B": {
+        "2023": {
+          "gains": 6,
+          "sacrificed": 4,
+          "net": 2
+        },
+        "2024": {
+          "gains": 8,
+          "sacrificed": 5,
+          "net": 3
+        },
+        "2025": {
+          "gains": 6,
+          "sacrificed": 8,
+          "net": -2
+        },
+        "2026": {
+          "gains": 5,
+          "sacrificed": 2,
+          "net": 3
+        }
+      },
+      "positive_all_three_eval": false
+    },
+    {
+      "name": "DisruptionOnly>=0.06",
+      "description": "Flip eligible consensus if directional disruption edge >= 0.06",
+      "verified_status": "verifiable prior-only sack/dropback feature; no injury claim",
+      "eligible_games": 403,
+      "triggers": 1,
+      "wins_all": 577,
+      "wins_eval": 431,
+      "wins_2026": 119,
+      "vs_select": {
+        "gains": 0,
+        "sacrificed": 1,
+        "net": -1,
+        "p": 1.0
+      },
+      "vs_B": {
+        "gains": 19,
+        "sacrificed": 12,
+        "net": 7,
+        "p": 0.281042
+      },
+      "vs_select_all": {
+        "gains": 0,
+        "sacrificed": 1,
+        "net": -1,
+        "p": 1.0
+      },
+      "vs_B_all": {
+        "gains": 25,
+        "sacrificed": 16,
+        "net": 9,
+        "p": 0.211024
+      },
+      "season_vs_select": {
+        "2023": {
+          "gains": 0,
+          "sacrificed": 0,
+          "net": 0
+        },
+        "2024": {
+          "gains": 0,
+          "sacrificed": 0,
+          "net": 0
+        },
+        "2025": {
+          "gains": 0,
+          "sacrificed": 1,
+          "net": -1
+        },
+        "2026": {
+          "gains": 0,
+          "sacrificed": 0,
+          "net": 0
+        }
+      },
+      "season_vs_B": {
+        "2023": {
+          "gains": 6,
+          "sacrificed": 4,
+          "net": 2
+        },
+        "2024": {
+          "gains": 8,
+          "sacrificed": 4,
+          "net": 4
+        },
+        "2025": {
+          "gains": 6,
+          "sacrificed": 7,
+          "net": -1
+        },
+        "2026": {
+          "gains": 5,
+          "sacrificed": 1,
+          "net": 4
+        }
+      },
+      "positive_all_three_eval": false
+    },
+    {
+      "name": "DisruptionOnly>=0.08",
+      "description": "Flip eligible consensus if directional disruption edge >= 0.08",
+      "verified_status": "verifiable prior-only sack/dropback feature; no injury claim",
+      "eligible_games": 403,
+      "triggers": 0,
+      "wins_all": 578,
+      "wins_eval": 432,
+      "wins_2026": 119,
+      "vs_select": {
+        "gains": 0,
+        "sacrificed": 0,
+        "net": 0,
+        "p": 1.0
+      },
+      "vs_B": {
+        "gains": 19,
+        "sacrificed": 11,
+        "net": 8,
+        "p": 0.200488
+      },
+      "vs_select_all": {
+        "gains": 0,
+        "sacrificed": 0,
+        "net": 0,
+        "p": 1.0
+      },
+      "vs_B_all": {
+        "gains": 25,
+        "sacrificed": 15,
+        "net": 10,
+        "p": 0.15386
+      },
+      "season_vs_select": {
+        "2023": {
+          "gains": 0,
+          "sacrificed": 0,
+          "net": 0
+        },
+        "2024": {
+          "gains": 0,
+          "sacrificed": 0,
+          "net": 0
+        },
+        "2025": {
+          "gains": 0,
+          "sacrificed": 0,
+          "net": 0
+        },
+        "2026": {
+          "gains": 0,
+          "sacrificed": 0,
+          "net": 0
+        }
+      },
+      "season_vs_B": {
+        "2023": {
+          "gains": 6,
+          "sacrificed": 4,
+          "net": 2
+        },
+        "2024": {
+          "gains": 8,
+          "sacrificed": 4,
+          "net": 4
+        },
+        "2025": {
+          "gains": 6,
+          "sacrificed": 6,
+          "net": 0
+        },
+        "2026": {
+          "gains": 5,
+          "sacrificed": 1,
+          "net": 4
+        }
+      },
+      "positive_all_three_eval": false
+    },
+    {
+      "name": "DisruptionOnly>=0.1",
+      "description": "Flip eligible consensus if directional disruption edge >= 0.1",
+      "verified_status": "verifiable prior-only sack/dropback feature; no injury claim",
+      "eligible_games": 403,
+      "triggers": 0,
+      "wins_all": 578,
+      "wins_eval": 432,
+      "wins_2026": 119,
+      "vs_select": {
+        "gains": 0,
+        "sacrificed": 0,
+        "net": 0,
+        "p": 1.0
+      },
+      "vs_B": {
+        "gains": 19,
+        "sacrificed": 11,
+        "net": 8,
+        "p": 0.200488
+      },
+      "vs_select_all": {
+        "gains": 0,
+        "sacrificed": 0,
+        "net": 0,
+        "p": 1.0
+      },
+      "vs_B_all": {
+        "gains": 25,
+        "sacrificed": 15,
+        "net": 10,
+        "p": 0.15386
+      },
+      "season_vs_select": {
+        "2023": {
+          "gains": 0,
+          "sacrificed": 0,
+          "net": 0
+        },
+        "2024": {
+          "gains": 0,
+          "sacrificed": 0,
+          "net": 0
+        },
+        "2025": {
+          "gains": 0,
+          "sacrificed": 0,
+          "net": 0
+        },
+        "2026": {
+          "gains": 0,
+          "sacrificed": 0,
+          "net": 0
+        }
+      },
+      "season_vs_B": {
+        "2023": {
+          "gains": 6,
+          "sacrificed": 4,
+          "net": 2
+        },
+        "2024": {
+          "gains": 8,
+          "sacrificed": 4,
+          "net": 4
+        },
+        "2025": {
+          "gains": 6,
+          "sacrificed": 6,
+          "net": 0
+        },
+        "2026": {
+          "gains": 5,
+          "sacrificed": 1,
+          "net": 4
+        }
+      },
+      "positive_all_three_eval": false
+    },
+    {
+      "name": "DisruptionAndTrend>=0.01",
+      "description": "Flip eligible if directional disruption >= 0.01 AND trend edge >= 3",
+      "verified_status": "verifiable prior-only sack/dropback feature; no injury claim",
+      "eligible_games": 403,
+      "triggers": 18,
+      "wins_all": 576,
+      "wins_eval": 434,
+      "wins_2026": 121,
+      "vs_select": {
+        "gains": 8,
+        "sacrificed": 6,
+        "net": 2,
+        "p": 0.790527
+      },
+      "vs_B": {
+        "gains": 27,
+        "sacrificed": 17,
+        "net": 10,
+        "p": 0.174171
+      },
+      "vs_select_all": {
+        "gains": 8,
+        "sacrificed": 10,
+        "net": -2,
+        "p": 0.814529
+      },
+      "vs_B_all": {
+        "gains": 33,
+        "sacrificed": 25,
+        "net": 8,
+        "p": 0.358143
+      },
+      "season_vs_select": {
+        "2023": {
+          "gains": 0,
+          "sacrificed": 4,
+          "net": -4
+        },
+        "2024": {
+          "gains": 1,
+          "sacrificed": 4,
+          "net": -3
+        },
+        "2025": {
+          "gains": 5,
+          "sacrificed": 2,
+          "net": 3
+        },
+        "2026": {
+          "gains": 2,
+          "sacrificed": 0,
+          "net": 2
+        }
+      },
+      "season_vs_B": {
+        "2023": {
+          "gains": 6,
+          "sacrificed": 8,
+          "net": -2
+        },
+        "2024": {
+          "gains": 9,
+          "sacrificed": 8,
+          "net": 1
+        },
+        "2025": {
+          "gains": 11,
+          "sacrificed": 8,
+          "net": 3
+        },
+        "2026": {
+          "gains": 7,
+          "sacrificed": 1,
+          "net": 6
+        }
+      },
+      "positive_all_three_eval": false
+    },
+    {
+      "name": "DisruptionAndSchedule>=0.01",
+      "description": "Flip eligible if directional disruption >= 0.01 AND schedule edge >= 2",
+      "verified_status": "verifiable prior-only sack/dropback feature; no injury claim",
+      "eligible_games": 403,
+      "triggers": 13,
+      "wins_all": 573,
+      "wins_eval": 428,
+      "wins_2026": 118,
+      "vs_select": {
+        "gains": 2,
+        "sacrificed": 6,
+        "net": -4,
+        "p": 0.289062
+      },
+      "vs_B": {
+        "gains": 21,
+        "sacrificed": 17,
+        "net": 4,
+        "p": 0.627103
+      },
+      "vs_select_all": {
+        "gains": 4,
+        "sacrificed": 9,
+        "net": -5,
+        "p": 0.266846
+      },
+      "vs_B_all": {
+        "gains": 29,
+        "sacrificed": 24,
+        "net": 5,
+        "p": 0.583132
+      },
+      "season_vs_select": {
+        "2023": {
+          "gains": 2,
+          "sacrificed": 3,
+          "net": -1
+        },
+        "2024": {
+          "gains": 1,
+          "sacrificed": 2,
+          "net": -1
+        },
+        "2025": {
+          "gains": 0,
+          "sacrificed": 2,
+          "net": -2
+        },
+        "2026": {
+          "gains": 1,
+          "sacrificed": 2,
+          "net": -1
+        }
+      },
+      "season_vs_B": {
+        "2023": {
+          "gains": 8,
+          "sacrificed": 7,
+          "net": 1
+        },
+        "2024": {
+          "gains": 9,
+          "sacrificed": 6,
+          "net": 3
+        },
+        "2025": {
+          "gains": 6,
+          "sacrificed": 8,
+          "net": -2
+        },
+        "2026": {
+          "gains": 6,
+          "sacrificed": 3,
+          "net": 3
+        }
+      },
+      "positive_all_three_eval": false
+    },
+    {
+      "name": "DisruptionAndTrend>=0.02",
+      "description": "Flip eligible if directional disruption >= 0.02 AND trend edge >= 3",
+      "verified_status": "verifiable prior-only sack/dropback feature; no injury claim",
+      "eligible_games": 403,
+      "triggers": 9,
+      "wins_all": 579,
+      "wins_eval": 433,
+      "wins_2026": 121,
+      "vs_select": {
+        "gains": 5,
+        "sacrificed": 4,
+        "net": 1,
+        "p": 1.0
+      },
+      "vs_B": {
+        "gains": 24,
+        "sacrificed": 15,
+        "net": 9,
+        "p": 0.199591
+      },
+      "vs_select_all": {
+        "gains": 5,
+        "sacrificed": 4,
+        "net": 1,
+        "p": 1.0
+      },
+      "vs_B_all": {
+        "gains": 30,
+        "sacrificed": 19,
+        "net": 11,
+        "p": 0.152408
+      },
+      "season_vs_select": {
+        "2023": {
+          "gains": 0,
+          "sacrificed": 0,
+          "net": 0
+        },
+        "2024": {
+          "gains": 1,
+          "sacrificed": 3,
+          "net": -2
+        },
+        "2025": {
+          "gains": 2,
+          "sacrificed": 1,
+          "net": 1
+        },
+        "2026": {
+          "gains": 2,
+          "sacrificed": 0,
+          "net": 2
+        }
+      },
+      "season_vs_B": {
+        "2023": {
+          "gains": 6,
+          "sacrificed": 4,
+          "net": 2
+        },
+        "2024": {
+          "gains": 9,
+          "sacrificed": 7,
+          "net": 2
+        },
+        "2025": {
+          "gains": 8,
+          "sacrificed": 7,
+          "net": 1
+        },
+        "2026": {
+          "gains": 7,
+          "sacrificed": 1,
+          "net": 6
+        }
+      },
+      "positive_all_three_eval": false
+    },
+    {
+      "name": "DisruptionAndSchedule>=0.02",
+      "description": "Flip eligible if directional disruption >= 0.02 AND schedule edge >= 2",
+      "verified_status": "verifiable prior-only sack/dropback feature; no injury claim",
+      "eligible_games": 403,
+      "triggers": 5,
+      "wins_all": 575,
+      "wins_eval": 430,
+      "wins_2026": 119,
+      "vs_select": {
+        "gains": 1,
+        "sacrificed": 3,
+        "net": -2,
+        "p": 0.625
+      },
+      "vs_B": {
+        "gains": 20,
+        "sacrificed": 14,
+        "net": 6,
+        "p": 0.391528
+      },
+      "vs_select_all": {
+        "gains": 1,
+        "sacrificed": 4,
+        "net": -3,
+        "p": 0.375
+      },
+      "vs_B_all": {
+        "gains": 26,
+        "sacrificed": 19,
+        "net": 7,
+        "p": 0.371298
+      },
+      "season_vs_select": {
+        "2023": {
+          "gains": 0,
+          "sacrificed": 1,
+          "net": -1
+        },
+        "2024": {
+          "gains": 0,
+          "sacrificed": 2,
+          "net": -2
+        },
+        "2025": {
+          "gains": 0,
+          "sacrificed": 0,
+          "net": 0
+        },
+        "2026": {
+          "gains": 1,
+          "sacrificed": 1,
+          "net": 0
+        }
+      },
+      "season_vs_B": {
+        "2023": {
+          "gains": 6,
+          "sacrificed": 5,
+          "net": 1
+        },
+        "2024": {
+          "gains": 8,
+          "sacrificed": 6,
+          "net": 2
+        },
+        "2025": {
+          "gains": 6,
+          "sacrificed": 6,
+          "net": 0
+        },
+        "2026": {
+          "gains": 6,
+          "sacrificed": 2,
+          "net": 4
+        }
+      },
+      "positive_all_three_eval": false
+    },
+    {
+      "name": "DisruptionAndTrend>=0.03",
+      "description": "Flip eligible if directional disruption >= 0.03 AND trend edge >= 3",
+      "verified_status": "verifiable prior-only sack/dropback feature; no injury claim",
+      "eligible_games": 403,
+      "triggers": 2,
+      "wins_all": 576,
+      "wins_eval": 430,
+      "wins_2026": 119,
+      "vs_select": {
+        "gains": 0,
+        "sacrificed": 2,
+        "net": -2,
+        "p": 0.5
+      },
+      "vs_B": {
+        "gains": 19,
+        "sacrificed": 13,
+        "net": 6,
+        "p": 0.377086
+      },
+      "vs_select_all": {
+        "gains": 0,
+        "sacrificed": 2,
+        "net": -2,
+        "p": 0.5
+      },
+      "vs_B_all": {
+        "gains": 25,
+        "sacrificed": 17,
+        "net": 8,
+        "p": 0.279956
+      },
+      "season_vs_select": {
+        "2023": {
+          "gains": 0,
+          "sacrificed": 0,
+          "net": 0
+        },
+        "2024": {
+          "gains": 0,
+          "sacrificed": 2,
+          "net": -2
+        },
+        "2025": {
+          "gains": 0,
+          "sacrificed": 0,
+          "net": 0
+        },
+        "2026": {
+          "gains": 0,
+          "sacrificed": 0,
+          "net": 0
+        }
+      },
+      "season_vs_B": {
+        "2023": {
+          "gains": 6,
+          "sacrificed": 4,
+          "net": 2
+        },
+        "2024": {
+          "gains": 8,
+          "sacrificed": 6,
+          "net": 2
+        },
+        "2025": {
+          "gains": 6,
+          "sacrificed": 6,
+          "net": 0
+        },
+        "2026": {
+          "gains": 5,
+          "sacrificed": 1,
+          "net": 4
+        }
+      },
+      "positive_all_three_eval": false
+    },
+    {
+      "name": "DisruptionAndSchedule>=0.03",
+      "description": "Flip eligible if directional disruption >= 0.03 AND schedule edge >= 2",
+      "verified_status": "verifiable prior-only sack/dropback feature; no injury claim",
+      "eligible_games": 403,
+      "triggers": 3,
+      "wins_all": 575,
+      "wins_eval": 430,
+      "wins_2026": 118,
+      "vs_select": {
+        "gains": 0,
+        "sacrificed": 2,
+        "net": -2,
+        "p": 0.5
+      },
+      "vs_B": {
+        "gains": 19,
+        "sacrificed": 13,
+        "net": 6,
+        "p": 0.377086
+      },
+      "vs_select_all": {
+        "gains": 0,
+        "sacrificed": 3,
+        "net": -3,
+        "p": 0.25
+      },
+      "vs_B_all": {
+        "gains": 25,
+        "sacrificed": 18,
+        "net": 7,
+        "p": 0.360378
+      },
+      "season_vs_select": {
+        "2023": {
+          "gains": 0,
+          "sacrificed": 1,
+          "net": -1
+        },
+        "2024": {
+          "gains": 0,
+          "sacrificed": 1,
+          "net": -1
+        },
+        "2025": {
+          "gains": 0,
+          "sacrificed": 0,
+          "net": 0
+        },
+        "2026": {
+          "gains": 0,
+          "sacrificed": 1,
+          "net": -1
+        }
+      },
+      "season_vs_B": {
+        "2023": {
+          "gains": 6,
+          "sacrificed": 5,
+          "net": 1
+        },
+        "2024": {
+          "gains": 8,
+          "sacrificed": 5,
+          "net": 3
+        },
+        "2025": {
+          "gains": 6,
+          "sacrificed": 6,
+          "net": 0
+        },
+        "2026": {
+          "gains": 5,
+          "sacrificed": 2,
+          "net": 3
+        }
+      },
+      "positive_all_three_eval": false
+    },
+    {
+      "name": "DisruptionAndTrend>=0.04",
+      "description": "Flip eligible if directional disruption >= 0.04 AND trend edge >= 3",
+      "verified_status": "verifiable prior-only sack/dropback feature; no injury claim",
+      "eligible_games": 403,
+      "triggers": 1,
+      "wins_all": 577,
+      "wins_eval": 431,
+      "wins_2026": 119,
+      "vs_select": {
+        "gains": 0,
+        "sacrificed": 1,
+        "net": -1,
+        "p": 1.0
+      },
+      "vs_B": {
+        "gains": 19,
+        "sacrificed": 12,
+        "net": 7,
+        "p": 0.281042
+      },
+      "vs_select_all": {
+        "gains": 0,
+        "sacrificed": 1,
+        "net": -1,
+        "p": 1.0
+      },
+      "vs_B_all": {
+        "gains": 25,
+        "sacrificed": 16,
+        "net": 9,
+        "p": 0.211024
+      },
+      "season_vs_select": {
+        "2023": {
+          "gains": 0,
+          "sacrificed": 0,
+          "net": 0
+        },
+        "2024": {
+          "gains": 0,
+          "sacrificed": 1,
+          "net": -1
+        },
+        "2025": {
+          "gains": 0,
+          "sacrificed": 0,
+          "net": 0
+        },
+        "2026": {
+          "gains": 0,
+          "sacrificed": 0,
+          "net": 0
+        }
+      },
+      "season_vs_B": {
+        "2023": {
+          "gains": 6,
+          "sacrificed": 4,
+          "net": 2
+        },
+        "2024": {
+          "gains": 8,
+          "sacrificed": 5,
+          "net": 3
+        },
+        "2025": {
+          "gains": 6,
+          "sacrificed": 6,
+          "net": 0
+        },
+        "2026": {
+          "gains": 5,
+          "sacrificed": 1,
+          "net": 4
+        }
+      },
+      "positive_all_three_eval": false
+    },
+    {
+      "name": "DisruptionAndSchedule>=0.04",
+      "description": "Flip eligible if directional disruption >= 0.04 AND schedule edge >= 2",
+      "verified_status": "verifiable prior-only sack/dropback feature; no injury claim",
+      "eligible_games": 403,
+      "triggers": 2,
+      "wins_all": 576,
+      "wins_eval": 430,
+      "wins_2026": 118,
+      "vs_select": {
+        "gains": 0,
+        "sacrificed": 2,
+        "net": -2,
+        "p": 0.5
+      },
+      "vs_B": {
+        "gains": 19,
+        "sacrificed": 13,
+        "net": 6,
+        "p": 0.377086
+      },
+      "vs_select_all": {
+        "gains": 0,
+        "sacrificed": 2,
+        "net": -2,
+        "p": 0.5
+      },
+      "vs_B_all": {
+        "gains": 25,
+        "sacrificed": 17,
+        "net": 8,
+        "p": 0.279956
+      },
+      "season_vs_select": {
+        "2023": {
+          "gains": 0,
+          "sacrificed": 0,
+          "net": 0
+        },
+        "2024": {
+          "gains": 0,
+          "sacrificed": 1,
+          "net": -1
+        },
+        "2025": {
+          "gains": 0,
+          "sacrificed": 0,
+          "net": 0
+        },
+        "2026": {
+          "gains": 0,
+          "sacrificed": 1,
+          "net": -1
+        }
+      },
+      "season_vs_B": {
+        "2023": {
+          "gains": 6,
+          "sacrificed": 4,
+          "net": 2
+        },
+        "2024": {
+          "gains": 8,
+          "sacrificed": 5,
+          "net": 3
+        },
+        "2025": {
+          "gains": 6,
+          "sacrificed": 6,
+          "net": 0
+        },
+        "2026": {
+          "gains": 5,
+          "sacrificed": 2,
+          "net": 3
+        }
+      },
+      "positive_all_three_eval": false
+    },
+    {
+      "name": "DisruptionAndTrend>=0.05",
+      "description": "Flip eligible if directional disruption >= 0.05 AND trend edge >= 3",
+      "verified_status": "verifiable prior-only sack/dropback feature; no injury claim",
+      "eligible_games": 403,
+      "triggers": 1,
+      "wins_all": 577,
+      "wins_eval": 431,
+      "wins_2026": 119,
+      "vs_select": {
+        "gains": 0,
+        "sacrificed": 1,
+        "net": -1,
+        "p": 1.0
+      },
+      "vs_B": {
+        "gains": 19,
+        "sacrificed": 12,
+        "net": 7,
+        "p": 0.281042
+      },
+      "vs_select_all": {
+        "gains": 0,
+        "sacrificed": 1,
+        "net": -1,
+        "p": 1.0
+      },
+      "vs_B_all": {
+        "gains": 25,
+        "sacrificed": 16,
+        "net": 9,
+        "p": 0.211024
+      },
+      "season_vs_select": {
+        "2023": {
+          "gains": 0,
+          "sacrificed": 0,
+          "net": 0
+        },
+        "2024": {
+          "gains": 0,
+          "sacrificed": 1,
+          "net": -1
+        },
+        "2025": {
+          "gains": 0,
+          "sacrificed": 0,
+          "net": 0
+        },
+        "2026": {
+          "gains": 0,
+          "sacrificed": 0,
+          "net": 0
+        }
+      },
+      "season_vs_B": {
+        "2023": {
+          "gains": 6,
+          "sacrificed": 4,
+          "net": 2
+        },
+        "2024": {
+          "gains": 8,
+          "sacrificed": 5,
+          "net": 3
+        },
+        "2025": {
+          "gains": 6,
+          "sacrificed": 6,
+          "net": 0
+        },
+        "2026": {
+          "gains": 5,
+          "sacrificed": 1,
+          "net": 4
+        }
+      },
+      "positive_all_three_eval": false
+    },
+    {
+      "name": "DisruptionAndSchedule>=0.05",
+      "description": "Flip eligible if directional disruption >= 0.05 AND schedule edge >= 2",
+      "verified_status": "verifiable prior-only sack/dropback feature; no injury claim",
+      "eligible_games": 403,
+      "triggers": 2,
+      "wins_all": 576,
+      "wins_eval": 430,
+      "wins_2026": 118,
+      "vs_select": {
+        "gains": 0,
+        "sacrificed": 2,
+        "net": -2,
+        "p": 0.5
+      },
+      "vs_B": {
+        "gains": 19,
+        "sacrificed": 13,
+        "net": 6,
+        "p": 0.377086
+      },
+      "vs_select_all": {
+        "gains": 0,
+        "sacrificed": 2,
+        "net": -2,
+        "p": 0.5
+      },
+      "vs_B_all": {
+        "gains": 25,
+        "sacrificed": 17,
+        "net": 8,
+        "p": 0.279956
+      },
+      "season_vs_select": {
+        "2023": {
+          "gains": 0,
+          "sacrificed": 0,
+          "net": 0
+        },
+        "2024": {
+          "gains": 0,
+          "sacrificed": 1,
+          "net": -1
+        },
+        "2025": {
+          "gains": 0,
+          "sacrificed": 0,
+          "net": 0
+        },
+        "2026": {
+          "gains": 0,
+          "sacrificed": 1,
+          "net": -1
+        }
+      },
+      "season_vs_B": {
+        "2023": {
+          "gains": 6,
+          "sacrificed": 4,
+          "net": 2
+        },
+        "2024": {
+          "gains": 8,
+          "sacrificed": 5,
+          "net": 3
+        },
+        "2025": {
+          "gains": 6,
+          "sacrificed": 6,
+          "net": 0
+        },
+        "2026": {
+          "gains": 5,
+          "sacrificed": 2,
+          "net": 3
+        }
+      },
+      "positive_all_three_eval": false
+    }
+  ],
+  "best_defensive": "DisruptionAndTrend>=0.01",
+  "defensive_positive_all_three": [],
+  "defensive_walk_forward": {
+    "2024": {
+      "selected": "DisruptionOnly>=0.1",
+      "net": 0,
+      "gains": 0,
+      "sacrificed": 0
+    },
+    "2025": {
+      "selected": "DisruptionOnly>=0.1",
+      "net": 0,
+      "gains": 0,
+      "sacrificed": 0
+    },
+    "2026": {
+      "selected": "DisruptionOnly>=0.04",
+      "net": -1,
+      "gains": 0,
+      "sacrificed": 1
+    }
+  },
+  "unverified_proxy": [
+    {
+      "name": "UnverifiedReport_Disruption>=0.03",
+      "description": "Flip eligible if either team has any non-full practice report flag AND disruption edge >= 0.03",
+      "verified_status": "UNVERIFIED proxy; not historical injury availability; cannot support promotion",
+      "eligible_games": 403,
+      "triggers": 0,
+      "wins_all": 578,
+      "wins_eval": 432,
+      "wins_2026": 119,
+      "vs_select": {
+        "gains": 0,
+        "sacrificed": 0,
+        "net": 0,
+        "p": 1.0
+      },
+      "vs_B": {
+        "gains": 19,
+        "sacrificed": 11,
+        "net": 8,
+        "p": 0.200488
+      },
+      "vs_select_all": {
+        "gains": 0,
+        "sacrificed": 0,
+        "net": 0,
+        "p": 1.0
+      },
+      "vs_B_all": {
+        "gains": 25,
+        "sacrificed": 15,
+        "net": 10,
+        "p": 0.15386
+      },
+      "season_vs_select": {
+        "2023": {
+          "gains": 0,
+          "sacrificed": 0,
+          "net": 0
+        },
+        "2024": {
+          "gains": 0,
+          "sacrificed": 0,
+          "net": 0
+        },
+        "2025": {
+          "gains": 0,
+          "sacrificed": 0,
+          "net": 0
+        },
+        "2026": {
+          "gains": 0,
+          "sacrificed": 0,
+          "net": 0
+        }
+      },
+      "season_vs_B": {
+        "2023": {
+          "gains": 6,
+          "sacrificed": 4,
+          "net": 2
+        },
+        "2024": {
+          "gains": 8,
+          "sacrificed": 4,
+          "net": 4
+        },
+        "2025": {
+          "gains": 6,
+          "sacrificed": 6,
+          "net": 0
+        },
+        "2026": {
+          "gains": 5,
+          "sacrificed": 1,
+          "net": 4
+        }
+      },
+      "positive_all_three_eval": false
+    },
+    {
+      "name": "UnverifiedReportAny_Disruption>=0.03",
+      "description": "Flip eligible if either team has any report flag AND disruption edge >= 0.03",
+      "verified_status": "UNVERIFIED proxy; not historical injury availability; cannot support promotion",
+      "eligible_games": 403,
+      "triggers": 0,
+      "wins_all": 578,
+      "wins_eval": 432,
+      "wins_2026": 119,
+      "vs_select": {
+        "gains": 0,
+        "sacrificed": 0,
+        "net": 0,
+        "p": 1.0
+      },
+      "vs_B": {
+        "gains": 19,
+        "sacrificed": 11,
+        "net": 8,
+        "p": 0.200488
+      },
+      "vs_select_all": {
+        "gains": 0,
+        "sacrificed": 0,
+        "net": 0,
+        "p": 1.0
+      },
+      "vs_B_all": {
+        "gains": 25,
+        "sacrificed": 15,
+        "net": 10,
+        "p": 0.15386
+      },
+      "season_vs_select": {
+        "2023": {
+          "gains": 0,
+          "sacrificed": 0,
+          "net": 0
+        },
+        "2024": {
+          "gains": 0,
+          "sacrificed": 0,
+          "net": 0
+        },
+        "2025": {
+          "gains": 0,
+          "sacrificed": 0,
+          "net": 0
+        },
+        "2026": {
+          "gains": 0,
+          "sacrificed": 0,
+          "net": 0
+        }
+      },
+      "season_vs_B": {
+        "2023": {
+          "gains": 6,
+          "sacrificed": 4,
+          "net": 2
+        },
+        "2024": {
+          "gains": 8,
+          "sacrificed": 4,
+          "net": 4
+        },
+        "2025": {
+          "gains": 6,
+          "sacrificed": 6,
+          "net": 0
+        },
+        "2026": {
+          "gains": 5,
+          "sacrificed": 1,
+          "net": 4
+        }
+      },
+      "positive_all_three_eval": false
+    }
+  ],
+  "evidence_coverage": {
+    "evidence_rows": 39354,
+    "by_type": {
+      "ACTUAL_GAME_STARTER": 2048,
+      "NFLVERSE_INJURY_REPORT": 809,
+      "NFLVERSE_DEPTH_CHART_SNAPSHOT": 36497
+    },
+    "official_team_confirmation_1": 0,
+    "ol_fields_in_schema": [],
+    "pre_freeze_same_week_injury_rows": 5,
+    "pre_injury_examples": [
+      [
+        "2023_07_JAX_NO",
+        "2023-10-16T19:56:03Z",
+        "Jake Haener",
+        "Full Participation in Practice"
+      ],
+      [
+        "2023_15_LAC_LV",
+        "2023-12-11T21:01:30Z",
+        "Justin Herbert",
+        "Did Not Participate In Practice"
+      ],
+      [
+        "2023_17_NYJ_CLE",
+        "2023-12-25T21:36:34Z",
+        "Dorian Thompson-Robinson",
+        "Did Not Participate In Practice"
+      ],
+      [
+        "2024_17_KC_PIT",
+        "2024-12-24T16:24:15Z",
+        "Patrick Mahomes",
+        "Full Participation in Practice"
+      ],
+      [
+        "2024_17_KC_PIT",
+        "2024-12-24T18:03:53Z",
+        "Justin Fields",
+        "Questionable"
+      ]
+    ],
+    "depth_snapshot_rows_before_some_team_freeze": 30972,
+    "signals": 833,
+    "signals_by_kind": {
+      "report": 5,
+      "depth": 828
+    },
+    "signals_by_status": {
+      "report:Full Participation in Practice": 2,
+      "report:Did Not Participate In Practice": 2,
+      "report:Questionable": 1,
+      "depth:QB1_LISTED": 828
+    },
+    "signals_by_season": {
+      "2023": 3,
+      "2024": 2,
+      "2025": 478,
+      "2026": 350
+    },
+    "verified_qb_change_games": 0,
+    "verified_ol_game_team_rows": 0,
+    "note": "official_team_confirmation is 0 for every evidence row; no starter baseline/reviewed fields and no OL position/status field exist. Depth-chart QB1 listings and report practice flags are not verified starting-QB changes or OL availability."
+  }
+}

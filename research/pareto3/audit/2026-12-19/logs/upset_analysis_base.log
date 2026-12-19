@@ -1,0 +1,19 @@
+Rebuilt features for 894 ledger games; eligible unanimous |margin|<7: 403
+Feature validation mismatches: 0
+Evidence coverage: {"by_type": {"ACTUAL_GAME_STARTER": 2048, "NFLVERSE_DEPTH_CHART_SNAPSHOT": 36497, "NFLVERSE_INJURY_REPORT": 809}, "depth_snapshot_rows_before_some_team_freeze": 30972, "evidence_rows": 39354, "note": "official_team_confirmation is 0 for every evidence row; no starter baseline/reviewed fields and no OL position/status field exist. Depth-chart QB1 listings and report practice flags are not verified starting-QB changes or OL availability.", "official_team_confirmation_1": 0, "ol_fields_in_schema": [], "pre_freeze_same_week_injury_rows": 5, "pre_injury_examples": [["2023_07_JAX_NO", "2023-10-16T19:56:03Z", "Jake Haener", "Full Participation in Practice"], ["2023_15_LAC_LV", "2023-12-11T21:01:30Z", "Justin Herbert", "Did Not Participate In Practice"], ["2023_17_NYJ_CLE", "2023-12-25T21:36:34Z", "Dorian Thompson-Robinson", "Did Not Participate In Practice"], ["2024_17_KC_PIT", "2024-12-24T16:24:15Z", "Patrick Mahomes", "Full Participation in Practice"], ["2024_17_KC_PIT", "2024-12-24T18:03:53Z", "Justin Fields", "Questionable"]], "signals": 833, "signals_by_kind": {"depth": 828, "report": 5}, "signals_by_season": {"2023": 3, "2024": 2, "2025": 478, "2026": 350}, "signals_by_status": {"depth:QB1_LISTED": 828, "report:Did Not Participate In Practice": 2, "report:Full Participation in Practice": 2, "report:Questionable": 1}, "verified_ol_game_team_rows": 0, "verified_qb_change_games": 0}
+Top defensive-only rules by eval net vs Select:
+  DisruptionAndTrend>=0.01: triggers=18 eval net=2 gains=8 sacrificed=6 p=0.790527 seasons={'2024': -3, '2025': 3, '2026': 2} vs_B_net=10 positive_all3=False
+  DisruptionAndTrend>=0.02: triggers=9 eval net=1 gains=5 sacrificed=4 p=1.0 seasons={'2024': -2, '2025': 1, '2026': 2} vs_B_net=9 positive_all3=False
+  DisruptionOnly>=0.04: triggers=9 eval net=0 gains=4 sacrificed=4 p=1.0 seasons={'2024': -1, '2025': 2, '2026': -1} vs_B_net=8 positive_all3=False
+  DisruptionOnly>=0.08: triggers=0 eval net=0 gains=0 sacrificed=0 p=1.0 seasons={'2024': 0, '2025': 0, '2026': 0} vs_B_net=8 positive_all3=False
+  DisruptionOnly>=0.1: triggers=0 eval net=0 gains=0 sacrificed=0 p=1.0 seasons={'2024': 0, '2025': 0, '2026': 0} vs_B_net=8 positive_all3=False
+  DisruptionOnly>=0.025: triggers=37 eval net=-1 gains=15 sacrificed=16 p=1.0 seasons={'2024': -9, '2025': 4, '2026': 4} vs_B_net=7 positive_all3=False
+  DisruptionOnly>=0.06: triggers=1 eval net=-1 gains=0 sacrificed=1 p=1.0 seasons={'2024': 0, '2025': -1, '2026': 0} vs_B_net=7 positive_all3=False
+  DisruptionAndTrend>=0.04: triggers=1 eval net=-1 gains=0 sacrificed=1 p=1.0 seasons={'2024': -1, '2025': 0, '2026': 0} vs_B_net=7 positive_all3=False
+Walk-forward defensive selection: {'2024': {'selected': 'DisruptionOnly>=0.1', 'net': 0, 'gains': 0, 'sacrificed': 0}, '2025': {'selected': 'DisruptionOnly>=0.1', 'net': 0, 'gains': 0, 'sacrificed': 0}, '2026': {'selected': 'DisruptionOnly>=0.04', 'net': -1, 'gains': 0, 'sacrificed': 1}}
+Proxy UnverifiedReport_Disruption>=0.03: triggers=0 games=[] eval net=0 p=1.0 seasons={'2023': 0, '2024': 0, '2025': 0, '2026': 0}
+Proxy UnverifiedReportAny_Disruption>=0.03: triggers=0 games=[] eval net=0 p=1.0 seasons={'2023': 0, '2024': 0, '2025': 0, '2026': 0}
+
+Baselines: Select {'name': 'Select', 'wins_all': 578, 'wins_eval': 432, 'wins_2026': 119}; B {'name': 'B', 'wins_all': 568, 'wins_eval': 424, 'wins_2026': 115}
+Defensive grid: 21 rules; positive in all three eval seasons: []
+Verified composites: all blocked with 0 triggers; verified QB/OL evidence coverage = 0 / 894 games

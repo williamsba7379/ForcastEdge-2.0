@@ -1,0 +1,94 @@
+{
+  "repo": "/workspace/chats/f08de51b29bcc5f0a44bc618/pareto3_audit2/fresh_work",
+  "checks_total": 17,
+  "checks_passed": 17,
+  "checks_failed": 0,
+  "failed": [],
+  "results": [
+    {
+      "name": "Week 16-18 cutoffs are Wednesday 11:00 America/New_York (Dec 23, Dec 30, Jan 6 at 16:00Z)",
+      "ok": true,
+      "detail": "cuts=['2026-12-23 16:00:00+00:00', '2026-12-30 16:00:00+00:00', '2027-01-06 16:00:00+00:00']"
+    },
+    {
+      "name": "Each week accepts only now in [cut-24h, cut); slate/feed window boundaries are correct",
+      "ok": true,
+      "detail": "{16: {'start': True, 'end': True, 'early': True, 'cut': True, 'slate_early': True}, 17: {'start': True, 'end': True, 'early': True, 'cut': True, 'slate_early': True}, 18: {'start': True, 'end': True, 'early': True, 'cut': True, 'slate_early': True}}"
+    },
+    {
+      "name": "Audit clock is before the Week 16 lock window; pilot not yet open on 2026-12-19",
+      "ok": true,
+      "detail": "now_utc=2026-12-19T21:44:41Z window_start=2026-12-22T16:00:00+00:00"
+    },
+    {
+      "name": "CLI lock refuses to run before the 24-hour window and writes no lock",
+      "ok": true,
+      "detail": "exit=1 files=[] stderr=ValueError: invalid or incomplete trial record"
+    },
+    {
+      "name": "Malformed/incomplete slate and feed records are rejected",
+      "ok": true,
+      "detail": "accepted=[]"
+    },
+    {
+      "name": "Malformed/incomplete QB and OL packets are rejected",
+      "ok": true,
+      "detail": "accepted=[]"
+    },
+    {
+      "name": "Malformed hostless/whitespace source URLs are rejected; valid https URL accepted",
+      "ok": true,
+      "detail": "valid=True accepted_bad=[]"
+    },
+    {
+      "name": "OL evidence requires five distinct nonblank player_id values and five distinct player names",
+      "ok": true,
+      "detail": "valid_id_accepted=True dup_id_rejected=True missing_id_rejected=True blank_id_rejected=True dup_name_rejected=True"
+    },
+    {
+      "name": "Stale and future slate, feed, QB and OL captures are rejected",
+      "ok": true,
+      "detail": "{'slate_old': True, 'feed_old': True, 'qb_old': True, 'ol_old': True, 'slate_future': True, 'feed_future': True, 'ev_future': True}"
+    },
+    {
+      "name": "Window start is inclusive; one second earlier and evidence captured at lock time are rejected",
+      "ok": true,
+      "detail": "start=True before=True evidence_at_lock=True"
+    },
+    {
+      "name": "Design behavior: old publication/statistics with fresh capture is accepted (capture window is enforced)",
+      "ok": true,
+      "detail": "old_publication_fresh_capture_accepted=True"
+    },
+    {
+      "name": "QB AYA rejects non-finite/overflow values; valid delta is 0.7 and bounded to [-3, 3]",
+      "ok": true,
+      "detail": "valid=True rejected_bad=[] cap_hi=3 cap_lo=-3"
+    },
+    {
+      "name": "Both passers with exactly 80 same-team attempts are accepted (boundary)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Complete lock/grade accepts a valid record; tampered, mismatched, incomplete and out-of-range receipts/finals are rejected",
+      "ok": true,
+      "detail": "{}"
+    },
+    {
+      "name": "A self-consistent forged lock with recomputed digest is accepted by code alone; external reviewer attestation is required",
+      "ok": true,
+      "detail": "forged_accepted=True"
+    },
+    {
+      "name": "trial.py has no network calls",
+      "ok": true,
+      "detail": "network_refs=[]"
+    },
+    {
+      "name": "write_once uses exclusive create and will not overwrite an existing lock",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

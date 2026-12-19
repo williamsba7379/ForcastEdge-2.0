@@ -1,0 +1,96 @@
+{
+  "repo": "/workspace/chats/f08de51b29bcc5f0a44bc618/pareto3_audit2/fresh_work",
+  "commit": "7665f37685d0bdbe3636c978644c5b204670d31a",
+  "checks_total": 10,
+  "checks_passed": 10,
+  "checks_failed": 0,
+  "categories": {
+    "source URLs": {
+      "total": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    "OL player IDs": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0
+    },
+    "timestamps": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0
+    },
+    "evidence freshness": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0
+    },
+    "duplicate player protection": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0
+    }
+  },
+  "results": [
+    {
+      "category": "source URLs",
+      "name": "Valid https host URL is accepted for QB and OL",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "category": "source URLs",
+      "name": "All 18 malformed/non-https QB source URLs raise ValueError",
+      "ok": true,
+      "detail": "accepted_bad=[]"
+    },
+    {
+      "category": "source URLs",
+      "name": "All 18 malformed/non-https OL source URLs raise ValueError",
+      "ok": true,
+      "detail": "accepted_bad=[]"
+    },
+    {
+      "category": "OL player IDs",
+      "name": "Five distinct nonblank player_id values are accepted",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "category": "OL player IDs",
+      "name": "Missing, non-string, blank and duplicate player_id records raise ValueError",
+      "ok": true,
+      "detail": "accepted_bad=[]"
+    },
+    {
+      "category": "timestamps",
+      "name": "Non-string, malformed and timezone-naive timestamps raise ValueError",
+      "ok": true,
+      "detail": "accepted_bad=[]"
+    },
+    {
+      "category": "timestamps",
+      "name": "Evidence timestamp order and cutoff bounds raise ValueError",
+      "ok": true,
+      "detail": "accepted_bad=[]"
+    },
+    {
+      "category": "evidence freshness",
+      "name": "Stale, future, at-lock and pre-window captures raise ValueError",
+      "ok": true,
+      "detail": "{'stale_slate': True, 'stale_feed': True, 'future_slate': True, 'future_feed': True, 'stale_qb_capture': True, 'future_qb_capture': True, 'stale_ol_capture': True, 'future_ol_capture': True, 'evidence_at_lock_time': True, 'capture_before_window': True}"
+    },
+    {
+      "category": "evidence freshness",
+      "name": "Capture exactly at window start is accepted (inclusive boundary)",
+      "ok": true,
+      "detail": "window_start=2026-12-22T16:00:00+00:00"
+    },
+    {
+      "category": "duplicate player protection",
+      "name": "Duplicate OL names/IDs, duplicate QB starter/baseline, blank names and incomplete OL reject",
+      "ok": true,
+      "detail": "duplicate_name=True duplicate_id=True duplicate_trimmed_id=True qb_same=True qb_blank=True ol_short=True"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+PASS | Week 16-18 cutoffs are Wednesday 11:00 America/New_York (Dec 23, Dec 30, Jan 6 at 16:00Z) | cuts=['2026-12-23 16:00:00+00:00', '2026-12-30 16:00:00+00:00', '2027-01-06 16:00:00+00:00']
+PASS | Each week accepts only now in [cut-24h, cut); slate/feed window boundaries are correct | {16: {'start': True, 'end': True, 'early': True, 'cut': True, 'slate_early': True}, 17: {'start': True, 'end': True, 'early': True, 'cut': True, 'slate_early': True}, 18: {'start': True, 'end': True, 'early': True, 'cut': True, 'slate_early': True}}
+PASS | Audit clock is before the Week 16 lock window; pilot not yet open on 2026-12-19 | now_utc=2026-12-19T20:50:06Z window_start=2026-12-22T16:00:00+00:00
+PASS | CLI lock refuses to run before the 24-hour window and writes no lock | exit=1 files=[] stderr=ValueError: invalid or incomplete trial record
+PASS | Malformed/incomplete slate and feed records are rejected | accepted=[]
+PASS | Malformed/incomplete QB and OL packets are rejected | accepted=[]
+FAIL | Malformed hostless/whitespace source URLs are rejected; valid https URL accepted | valid=True accepted_bad=['https:///path', 'https://?', 'https://#', 'https://.', 'https://user@:80', 'https://exa mple.org/x', 'https://example.org/\n']
+FAIL | OL evidence requires five distinct nonblank player_id values and five distinct player names | valid_id_accepted=False dup_id_rejected=True missing_id_rejected=True blank_id_rejected=True dup_name_rejected=True
+PASS | Stale and future slate, feed, QB and OL captures are rejected | {'slate_old': True, 'feed_old': True, 'qb_old': True, 'ol_old': True, 'slate_future': True, 'feed_future': True, 'ev_future': True}
+PASS | Window start is inclusive; one second earlier and evidence captured at lock time are rejected | start=True before=True evidence_at_lock=True
+PASS | Design behavior: old publication/statistics with fresh capture is accepted (capture window is enforced) | old_publication_fresh_capture_accepted=True
+PASS | QB AYA rejects non-finite/overflow values; valid delta is 0.7 and bounded to [-3, 3] | valid=True rejected_bad=[] cap_hi=3 cap_lo=-3
+PASS | Both passers with exactly 80 same-team attempts are accepted (boundary) | 
+PASS | Complete lock/grade accepts a valid record; tampered, mismatched, incomplete and out-of-range receipts/finals are rejected | {}
+PASS | A self-consistent forged lock with recomputed digest is accepted by code alone; external reviewer attestation is required | forged_accepted=True
+PASS | trial.py has no network calls | network_refs=[]
+PASS | write_once uses exclusive create and will not overwrite an existing lock | 
+
+SUMMARY checks=17 pass=15 fail=2
+FAILED: Malformed hostless/whitespace source URLs are rejected; valid https URL accepted - valid=True accepted_bad=['https:///path', 'https://?', 'https://#', 'https://.', 'https://user@:80', 'https://exa mple.org/x', 'https://example.org/\n']
+FAILED: OL evidence requires five distinct nonblank player_id values and five distinct player names - valid_id_accepted=False dup_id_rejected=True missing_id_rejected=True blank_id_rejected=True dup_name_rejected=True

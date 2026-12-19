@@ -1,0 +1,38 @@
+FORECASTEDGE NFL PARETO 3.0 — WEEK 16 INDEPENDENT REVIEWER ATTESTATION TEMPLATE
+
+Pilot: Week 16, 2026 regular season
+Execution commit: 7665f37685d0bdbe3636c978644c5b204670d31a
+Collector (name/handle):
+Independent reviewer (name/handle):
+Attestation channel/reference (no secrets):
+
+Cutoff: 2026-12-23T16:00:00Z
+Lock file: pilot-16.json
+Lock file SHA-256:
+Canonical lock digest printed by trial.py:
+Lock locked timestamp:
+Source snapshot manifest SHA-256:
+Source snapshot bundle SHA-256:
+Receipt recorded timestamp (UTC, before cutoff):
+Receipt source reference:
+
+I confirm that I am independent of the collector and that I verified:
+[ ] Exact commit SHA and unchanged tracked code.
+[ ] Full 16-game slate, 32 unique teams and kickoff bounds.
+[ ] B/FO/SO/Select votes, margin, protection, disruption, schedule_delta,
+    trend, matchup and rest against the approved source snapshots.
+[ ] No outcomes or post-game fields in the feed.
+[ ] Every claimed QB/OL record is official, reviewed, sourced and time-valid.
+[ ] Source URLs and snapshots open and match the recorded content.
+[ ] Five distinct OL positions, nonblank unique player IDs and unique names.
+[ ] QB starter/baseline are distinct; attempts and AYA values are valid.
+[ ] All capture timestamps are inside the window and evidence is before lock.
+[ ] Missing/unverified evidence is left null/unknown.
+[ ] The printed canonical digest matches pilot-16.json and was first locked
+    before cutoff. I hold or can reproduce the pre-cutoff receipt.
+[ ] No original lock, receipt or grade file will be edited or overwritten.
+
+Exceptions or failures (write "none" if none):
+
+Signature / external receipt reference (no secrets):
+Attested at (UTC):

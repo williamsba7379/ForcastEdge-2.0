@@ -1,0 +1,78 @@
+PASS | Branch HEAD is 294357f604455b4e1e9998dd5f6a604fc24960bc | 294357f604455b4e1e9998dd5f6a604fc24960bc
+PASS | Only research/pareto2 and research/pareto3 changed since d10e5c0; production files untouched | changed=15 non_research=[]
+PASS | Changes since 15b7b2c are 4 commits touching only trial.py and test_pilot.py (31 insertions, 5 deletions) | files=['research/pareto3/test_pilot.py', 'research/pareto3/trial.py'] commits=4
+PASS | Reconstructed package has 50 content files (12 pareto2 + 10 pareto3 + 19 selective + 2 causal + 7 raw) | 12+10+19+2+7=50; ZIP metadata COMMITS.txt + SHA256SUMS would make 52 entries
+FAIL | Supplied verification ZIP / vendor SHA256SUMS is present and checkable | missing in workspace; zip_hits=[] sums_hits=[]
+PASS | SHA-256 manifest for the reconstructed 50 files verifies (audit manifest, not vendor file) | lines=50
+PASS | Pareto 3.0 baseline four output hashes match | entries=4
+PASS | Replay log: 50 tests pass (20 + 25 + 5), 0 failures | ran=[20, 25, 5] ok=3 okdots=50 groups={'test_research': 14, 'verify': 6, 'test_pilot': 25, '__main__': 5}
+PASS | Seven new pilot fixtures are present: stale/future slate-feed, stale QB/OL captures, nonfinite QB, current evidence | new_tests=['test_stale_slate', 'test_stale_feed', 'test_future_feed', 'test_stale_qb_capture', 'test_stale_ol_capture', 'test_nonfinite_qb', 'test_current_evidence']
+PASS | Replay left every tracked file byte-identical to the branch | diffstat='' status=['?? raw/']
+PASS | Pareto 2.0 repair: form.csv kickoff equals raw qb.csv kickoff for all 1,024 games | mismatches=0
+PASS | form.csv kickoff equals nflverse schedule converted from America/New_York for all 1,024 games | mismatches=0
+PASS | Exactly three form kickoff rows changed vs d10e5c0, with the claimed values | changes=[('2024_01_BAL_KC', '2024-09-06T00:40Z', '2024-09-06T00:20Z'), ('2024_05_DAL_PIT', '2024-10-07T01:45Z', '2024-10-07T00:20Z'), ('2024_17_ARI_LA', '2024-12-29T01:00Z', '2024-12-29T01:15Z')]
+PASS | form.csv sack/dropback inputs rebuild from raw qb.csv for all 2,048 team-games | mismatches=0
+PASS | All 894 archived graded chunk scores match form.csv | chunks=894 mismatches=0
+PASS | form.csv final scores match raw nflverse games for all 1,024 games | raw_games=1024 mismatches=0
+PASS | Pareto 2.0 repair: qb_delta timing, whitespace, timezone, attempts and cap checks pass | valid=0.700 nan_raises=True
+PASS | Eligible cohort rebuilds from form: 1,024 games - 128 weeks 1-2 - 2 ties = 894 | form=1024 weeks12=128 ties=['2025_04_GB_DAL', '2026_05_NYG_WAS'] eligible=894 seasons={'2023': 272, '2024': 272, '2025': 272, '2026': 208}
+PASS | Evaluation set is 654 games (2024:240, 2025:239, 2026:175); 2023 is the 240-game train season | n=894 eval=654 by_year={'2023': 240, '2024': 240, '2025': 239, '2026': 175}
+PASS | 2026 evaluation stops at Week 14; no Week 15+ leakage | max_week_2026=14
+PASS | Ledger IDs equal the 894 selective-cohort IDs | 
+PASS | Actual winners match final scores for all 894 games | mismatches=0
+PASS | Archived B/FO/SO picks in ledger match selective rows | mismatches=0
+PASS | 60 B-vs-FO disagreements match the 60 causal-factor rows | count=60 causal=60
+PASS | Select rebuilds from the 40 FO switches without reading future data | switches=40 mismatches=0
+PASS | Independent A/C/CQB/Equal/B/FO/SO/Select values match ledger for all 894 games | mismatches=0
+PASS | 295 shared losses rebuild (B=FO=SO and wrong); 2026 has 54; matches shared.csv | shared=295 seasons={'2023': 87, '2024': 73, '2025': 81, '2026': 54} csv=295
+PASS | 103 model-split disagreements match disagreements.csv | splits=103
+PASS | 654 evaluation wins rebuild: A419 B424 C419 CQB419 Equal419 FO425 SO423 Select432 | {'A': 419, 'B': 424, 'C': 419, 'CQB': 419, 'Equal': 419, 'FO': 425, 'SO': 423, 'Select': 432}
+PASS | 2026 wins rebuild: A111 B115 C111 CQB111 Equal111 FO119 SO117 Select119 | {'A': 111, 'B': 115, 'C': 111, 'CQB': 111, 'Equal': 111, 'FO': 119, 'SO': 117, 'Select': 119}
+PASS | Weighted E rebuilds: 1,001 partitions + proposal = 1,002 candidates; weights 40/25/20/10/5, then 40/20/20/20/0 | {2024: ((40, 25, 20, 10, 5), 1002, 0), 2025: ((40, 20, 20, 20, 0), 1002, 0), 2026: ((40, 20, 20, 20, 0), 1002, 0)}
+PASS | Weighted E wins 428 of 654 and 119 of 175 in 2026 | eval=428 2026=119
+PASS | Select vs B: 19 gains, 11 losses, +8, p=0.200488; 2026 +4 (5/1), p=0.21875 | 654=(19, 11, 8, 0.200488) 2026=(5, 1, 4, 0.21875)
+PASS | Weighted vs Select: 3 gains, 7 losses, -4, p=0.34375 | (3, 7, -4, 0.34375)
+PASS | Rest vs Select: 1 gain, 3 losses, -2, p=0.625 | (1, 3, -2, 0.625)
+PASS | metrics.json every model/set entry recomputes from ledger | mismatches=0
+PASS | Independent protection, disruption, schedule_delta and trend values match the ledger/changes | mismatches=0
+PASS | Trend/Trench/TwoSignals rebuild from independent features and match ledger for all 894 games | mismatches=0
+PASS | All 113 changes are eligible unanimous games with B margin under 7; changes.csv matches | changed=113 csv=113 violations=[]
+PASS | Threshold triggers do not change when rounded to shipped precision | flips=[]
+PASS | results.json groups, band pairs, loss sizes, wins and exact p-values rebuild from raw features | mismatches=[]
+PASS | Shared-loss band table matches unanimous denominators: 19/47, 56/123, 83/233, 137/430 | {'under1': (19, 47), '1to3': (56, 123), '3to7': (83, 233), '7plus': (137, 430)}
+PASS | Shared loss final margins: 102 within 3, 84 by 4-8, 109 by 9+ | Counter({'multi_score': 109, 'close': 102, 'one_score': 84})
+PASS | 1-3 point prediction band: all 150 (123 unanimous, 56 shared); eval 110 (89 unanimous, 38 shared); miss rate 45.5% / 42.7% | all=150/123 eval=110/89
+PASS | 1-3 band is the highest-miss unanimous band; fading it loses 13 net (38/51, p=0.203117) on 654 | fade_1to3_eval=(38, 51, -13, 0.203117) all_unanimous_miss_rates=under1 0.404, 1to3 0.455, 3to7 0.356, 7+ 0.319
+PASS | Select vs B in evaluation by band: under1 +4 (10/6), 1to3 +4 (9/5), 3to7 0, 7+ 0 | under1=(10, 6, 4) 1to3=(9, 5, 4)
+PASS | No shipped alternative model beats Select on 654: max alternative wins = 432 (Weather ties); Select = 432 | top=[('Weather', 432), ('Pressure', 431), ('Combined', 431), ('Rest', 430), ('NestedSelect', 430), ('WideSchedule', 430), ('Match', 429), ('Protection', 429)]
+PASS | Trend/Trench/TwoSignals season nets: none is positive in every evaluation season; Trench only 2025 +1 | {'Trend': {'2023': -4, '2024': -3, '2025': -3, '2026': -9}, 'Trench': {'2023': -2, '2024': -7, '2025': 1, '2026': -2}, 'TwoSignals': {'2023': -4, '2024': -2, '2025': -1, '2026': -3}}
+PASS | No challenger survives Bonferroni correction across the three rules | raw_min=0.030884 adjusted_min=0.092652
+PASS | 114-rule alternative grid: 0 rules positive in all three evaluation seasons; best eval net +2 | rules=114 positive_all_three=0 best=2 specs=[('flip', '1to3', 'trend', 3), ('flip', '1to3', 'trend', 3.5), ('flip', '1to3', 'trench', 0.01), ('flip', '1to3', 'sched', 1.5)]
+PASS | Walk-forward alternative selection loses out of sample: 2024 -2, 2025 +1, 2026 -3 | {2024: (('flip', 'under1', 'trench', 0.01), -2, 1, 3), 2025: (('flip', '1to3', 'trend', 3), 1, 6, 5), 2026: (('flip', '1to3', 'trend', 3.5), -3, 1, 4)}
+PASS | Threshold sensitivity: every Trend threshold 2-4 loses on 654; no Trench threshold is positive in all three seasons | trend_eval={2: -20, 2.5: -20, 3: -15, 3.5: -12, 4: -11} trench_eval={0.01: 1, 0.02: -5, 0.03: -8, 0.04: -6, 0.05: -1}
+PASS | Evidence: 197/201/237/174 injury rows; 2025-26 timestamp coverage is zero; official confirmation is zero for all rows | counts={'2023': 197, '2024': 201, '2025': 237, '2026': 174} tagged_25_26=0 official_bad=0
+PASS | Raw injury source: 2025-26 date_modified blank for all REG rows; 2023-24 timestamps verify only 15/13 team-games | 2025=5783 2026=4789 verified_tg={2023: 15, 2024: 13} evidence_before_freeze={'2023': 3, '2024': 2}
+PASS | signals.csv rebuilds exactly from starter evidence: 833 rows (828 QB1 depth + 5 report flags), all before freeze | rebuilt=833 shipped=833
+PASS | No C-QB adjustment cleared the gate: CQB=C and qb_status=fallback on all 894 | adjusted=0
+PASS | No verifiable pre-deadline QB-change or OL-availability evidence exists in historical data | official_confirmation=0 all; ol_fields=False; same_week_pre_freeze={'NFLVERSE_INJURY_REPORT': 5}; depth_signals=828; raw_cols=12
+PASS | study.choose rejects extra outcome fields, non-finite values and invalid votes | 
+PASS | Trial protocol: Week 16-18 cuts are Wednesday 11:00 Eastern; build rejects at/after cut | 
+FAIL | Trial OL evidence accepts five distinct player IDs and rejects duplicate/missing IDs as README states | valid_accepted=False duplicate_rejected=True missing_rejected=True
+FAIL | Trial source URL validation rejects malformed hostless URLs | valid_accepted=True malformed_accepted=['https:///path', 'https://?', 'https://#', 'https://.', 'https://user@:80']
+PASS | Trial rejects stale and future slate, feed and QB/OL evidence captures | stale_slate=True stale_feed=True stale_qb=True stale_ol=True future_slate=True future_feed=True future_ev=True
+PASS | Trial capture window is inclusive at window start and rejects 1 second before window and evidence capture at lock time | start_accepted=True pre_slate=True pre_feed=True pre_ev=True ev_at_lock=True
+PASS | Trial rejects non-finite and overflowing QB AYA statistics | accepted=[]
+FAIL | README synthetic pilot test count matches test_pilot.py | readme=18 actual=25
+PASS | trial.py has no network calls and writes only exclusive local files | network_refs=[]
+PASS | Chronology: all 894 freezes are Wednesday 11:00 America/New_York before kickoff; all recorded evidence timestamps precede freeze | freeze_bad=0 ts_bad=0
+PASS | Causal factor rows declare pre-freeze evidence and history timestamps equal latest prior kickoff + 195 minutes | bad=0
+PASS | Every game has at least two prior completed games at freeze for both teams; no current/future game is used in features | min_prior_team_games=2
+PASS | Blind-testing disclosure: README states 2024-2026 were examined, no untouched holdout, and no live receipts are claimed | disclosed
+PASS | No live pilot locks or grade files are claimed in the repository | files=[]
+PASS | No production script references the manual trial; no production files changed | refs=[]
+
+SUMMARY checks=72 pass=68 fail=4
+FAILED: Supplied verification ZIP / vendor SHA256SUMS is present and checkable - missing in workspace; zip_hits=[] sums_hits=[]
+FAILED: Trial OL evidence accepts five distinct player IDs and rejects duplicate/missing IDs as README states - valid_accepted=False duplicate_rejected=True missing_rejected=True
+FAILED: Trial source URL validation rejects malformed hostless URLs - valid_accepted=True malformed_accepted=['https:///path', 'https://?', 'https://#', 'https://.', 'https://user@:80']
+FAILED: README synthetic pilot test count matches test_pilot.py - readme=18 actual=25
