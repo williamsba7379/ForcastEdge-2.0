@@ -1,0 +1,43 @@
+{
+  "features_sha256": "f83df853a7c1f647e911b8b9d22fd2e81c74caa6ca019f69b82b36ac04b49889",
+  "injury_diagnostic": {
+    "date_modified_seasons": [
+      2023,
+      2024
+    ],
+    "missing_timestamp_seasons": [
+      2025,
+      2026
+    ],
+    "seasons": {
+      "2023": {
+        "has_date_modified": true,
+        "qb_out_or_doubtful_rows_total": 41,
+        "qb_report_rows_at_or_before_freeze": 533,
+        "rows": 5599,
+        "rows_at_or_before_freeze_team_sides": 39337
+      },
+      "2024": {
+        "has_date_modified": true,
+        "qb_out_or_doubtful_rows_total": 22,
+        "qb_report_rows_at_or_before_freeze": 413,
+        "rows": 6215,
+        "rows_at_or_before_freeze_team_sides": 45034
+      },
+      "2025": {
+        "has_date_modified": false,
+        "reason": "no date_modified field; cannot verify pre-freeze publication",
+        "rows": 6068
+      },
+      "2026": {
+        "has_date_modified": false,
+        "reason": "no date_modified field; cannot verify pre-freeze publication",
+        "rows": 4864
+      }
+    }
+  },
+  "rows": 1024,
+  "target_rows": 752,
+  "weather_missing": 20,
+  "weather_ok": 732
+}
