@@ -59,7 +59,7 @@ def build(slate,feed,now):
     w=slate['week']
     check(type(w)==int and 16<=w<=18 and text(slate['source']))
     cut=dt(2026,12,23,16,tzinfo=timezone.utc)+timedelta(weeks=w-16)
-    check(cut-timedelta(hours=24)<=now<cut and time(slate['captured'])<=now)
+    check(cut-timedelta(hours=24)<=now<cut and cut-timedelta(hours=24)<=time(slate['captured'])<=now)
     games=slate['games']
     check(len(games)==16 and set(games)==set(feed))
     teams=set()
@@ -70,7 +70,7 @@ def build(slate,feed,now):
         teams.update([a,h])
         row=feed[g]
         exact(row,'features matchup rest captured evidence')
-        check(time(row['captured'])<=now)
+        check(cut-timedelta(hours=24)<=time(row['captured'])<=now)
         x=row['features']
         calls=choose(x)
         direction=2*x['FO']-1
