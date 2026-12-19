@@ -1,0 +1,24 @@
+test_attempts (test_research.TestResearch.test_attempts) ... ok
+test_boundaries (test_research.TestResearch.test_boundaries) ... ok
+test_cap (test_research.TestResearch.test_cap) ... ok
+test_changes (test_research.TestResearch.test_changes) ... ok
+test_confirmation (test_research.TestResearch.test_confirmation) ... ok
+test_cutoffs (test_research.TestResearch.test_cutoffs) ... ok
+test_late (test_research.TestResearch.test_late) ... ok
+test_nan (test_research.TestResearch.test_nan) ... ok
+test_no_future_training (test_research.TestResearch.test_no_future_training) ... ok
+test_no_initial_training (test_research.TestResearch.test_no_initial_training) ... ok
+test_packets (test_research.TestResearch.test_packets) ... ok
+test_votes (test_research.TestResearch.test_votes) ... ok
+test_week14 (test_research.TestResearch.test_week14) ... ok
+test_cohort (verify.Verification.test_cohort) ... ok
+test_disagreements (verify.Verification.test_disagreements) ... ok
+test_reconstruct (verify.Verification.test_reconstruct) ... ok
+test_scores (verify.Verification.test_scores) ... ok
+test_shared (verify.Verification.test_shared) ... ok
+test_weighted (verify.Verification.test_weighted) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.667s
+
+OK
