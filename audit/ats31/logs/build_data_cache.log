@@ -1,0 +1,13 @@
+pin: 51cb580ea7888f020599b8ff0b3d197c524e7e7d
+pin_ancestor_origin_master: True
+ats3: {'cutoff_matches': 136, 'source_count': 136, 'range_checks': 136, 'prior_checks': 8317}
+manifest_rows: 167
+manifest_cutoff_matches: 167
+manifest_ancestors: 167
+manifest_commits_not_changing_games: 17
+missing_candidates: ['2024_04_late']
+monday_rows: 1024
+pregame_rows: 542
+pregame_rescheduled_excluded: 4
+matches: {'manifest.csv': {'rows': 167, 'byte_match': True}, 'monday.csv': {'rows': 1024, 'byte_match': True}, 'pregame.csv': {'rows': 542, 'byte_match': True}}
+ATS 3.1 snapshot rebuild passed

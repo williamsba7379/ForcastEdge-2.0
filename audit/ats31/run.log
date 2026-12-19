@@ -1,0 +1,21 @@
+{
+  "path_select": "104-63-2",
+  "path_select_units": 30.993,
+  "path_select_roi": 18.34,
+  "path_select_picks": 169,
+  "path_select_passes": 583,
+  "decision_mismatches": 0,
+  "metric_mismatches": 0,
+  "paired_mismatches": 0,
+  "permutation_max_stat_p": 0.02085,
+  "permutation_path_raw_p": 0.0005,
+  "paired_units_ci": [
+    5.139748069128031,
+    35.61795421634031
+  ],
+  "paired_brier_ci": [
+    -0.002493737854256607,
+    0.00100603879844801
+  ]
+}
+Results: /workspace/chats/7ea56122bc2648ad4a96f3a9/audit/ats31/results/independent_audit_results.json
