@@ -20,7 +20,7 @@ class Pilot(unittest.TestCase):
         self.row=self.f[k]
         self.e=dict(team=h,game=k,reviewed=True,official=True,source='https://example.invalid',
                     captured='2026-12-23T15:00Z',published='2026-12-23T13:00Z')
-        self.packet=dict(ol=[dict(self.e,position=p,player=p,status='out') for p in 'LT LG C RG RT'.split()],
+        self.packet=dict(ol=[dict(self.e,position=p,player=p,player_id='id-'+str(i),status='out') for i,p in enumerate('LT LG C RG RT'.split())],
                          qb=dict(self.e,starter='new',baseline='old',stats_asof='2026-12-22T13:00Z',
                                  starter_aya=8,baseline_aya=6,same_team_attempts=[80,81]))
     def lock(self):return build(self.s,self.f,self.now)
@@ -84,6 +84,22 @@ class Pilot(unittest.TestCase):
         self.assertRaises(ValueError,self.note)
     def test_repeat(self):
         self.packet['ol'][0]['player']=' RG '
+        self.assertRaises(ValueError,self.note)
+    def test_line_id_missing(self):
+        self.packet['ol'][0].pop('player_id')
+        self.assertRaises(ValueError,self.note)
+    def test_line_id_duplicate(self):
+        self.packet['ol'][1]['player_id']=self.packet['ol'][0]['player_id']
+        self.assertRaises(ValueError,self.note)
+    def test_line_id_blank(self):
+        self.packet['ol'][0]['player_id']='  '
+        self.assertRaises(ValueError,self.note)
+    def test_bad_source(self):
+        for value in ('https:///path','https://?','https://#','https://.','https://user@:80','https://exa mple.org/x','https://example.org/\n'):
+            self.packet['qb']['source']=value
+            self.assertRaises(ValueError,self.note)
+    def test_bad_time_type(self):
+        self.packet['qb']['captured']=None
         self.assertRaises(ValueError,self.note)
     def test_team(self):
         self.packet['ol'][0]['team']='KC'

@@ -2,6 +2,7 @@
 import json, hashlib, sys, re
 from pathlib import Path
 from datetime import datetime as dt, timezone, timedelta
+from urllib.parse import urlsplit
 from study import choose, paired, RULES
 sys.path.insert(0,str(Path(__file__).resolve().parent.parent/'pareto2'))
 from run import qb_delta
@@ -10,7 +11,10 @@ def check(ok):
     if not ok:raise ValueError('invalid or incomplete trial record')
 
 def time(s):
-    t=dt.fromisoformat(s)
+    try:
+        t=dt.fromisoformat(s)
+    except (TypeError, ValueError) as e:
+        raise ValueError('invalid or incomplete trial record') from e
     check(t.tzinfo is not None)
     return t
 
@@ -20,12 +24,22 @@ def exact(obj,keys):
 def text(x):
     return isinstance(x,str) and bool(x.strip())
 
+def source(x):
+    check(isinstance(x,str) and x.startswith('https://') and not any(c.isspace() for c in x))
+    try:
+        p=urlsplit(x)
+        host=p.hostname
+        p.port
+    except ValueError:
+        check(False)
+    check(p.scheme=='https' and bool(p.netloc) and bool(host) and all(host.split('.')) and any(c.isalnum() for c in host))
+
 def evidence(packet,g,team,cut,window_start=None):
     if packet is None:return {'qb':'unknown','ol':'unknown'}
     exact(packet,'qb ol')
     def review(e):
         check(e['team']==team and e['game']==g and e['official'] is True and e['reviewed'] is True)
-        check(text(e['source']) and e['source'].startswith('https://') and text(e['source'][8:]))
+        source(e['source'])
         check(time(e['published'])<=time(e['captured'])<cut)
         if window_start is not None:
             check(window_start<=time(e['captured']))
@@ -46,11 +60,12 @@ def evidence(packet,g,team,cut,window_start=None):
     if line is not None:
         check(isinstance(line,list) and len(line)==5)
         for e in line:
-            exact(e,'player position status source team game reviewed official published captured')
+            exact(e,'player_id player position status source team game reviewed official published captured')
             review(e)
-            check(text(e['player']) and e['status'] in ('out','doubtful','questionable','available'))
+            check(text(e['player']) and text(e['player_id']) and e['status'] in ('out','doubtful','questionable','available'))
         check({e['position'] for e in line}=={'LT','LG','C','RG','RT'})
         check(len({e['player'].strip().casefold() for e in line})==5)
+        check(len({e['player_id'].strip() for e in line})==5)
         result['ol']={e['position']:e['status'] for e in line}
     return result
 

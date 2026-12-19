@@ -12,7 +12,7 @@ Use the supplied ZIP in a fresh directory with standard Python 3.11+ and sha256s
 
 The raw extracts are ZIP-only. The branch supports study.py from the stored ledger. COMMITS.txt identifies the GitHub revisions. Compare against d10e5c0 with GitHub's compare view and inspect every changed path. Review code and rerun the checks independently. Challenge the timing assumptions, outcome leakage, selection bias, completeness, altered receipts and evidence coverage. Return any failing fixture, corrected results and separate software, predictive and production verdicts. No production writes or schedule changes.
 
-The original ZIP's 42 entries were file hashes. Buffy's separate 42-check audit was reported externally. This package contains our own tests. The 20 legacy/maintenance tests include the new chronology regression. The 18 synthetic pilot tests exercise the shadow workflow. Five independent ZIP regressions in audit.py rebuild kickoff and sack totals, recompute loss membership and candidate flips from history and archived votes, inspect timestamp coverage and compare four original outputs byte for byte. The replay shares raw inputs with the models and does not independently validate their source providers.
+The original ZIP's 42 entries were file hashes. Buffy's separate 42-check audit was reported externally. This package contains our own tests. The 20 legacy/maintenance tests include the new chronology regression. The 30 synthetic pilot tests exercise the shadow workflow. Five independent ZIP regressions in audit.py rebuild kickoff and sack totals, recompute loss membership and candidate flips from history and archived votes, inspect timestamp coverage and compare four original outputs byte for byte. The replay shares raw inputs with the models and does not independently validate their source providers.
 
 ## What happened to the shared losses
 
@@ -49,13 +49,13 @@ results.json groups each model as [wins, gains, losses, net, two-sided exact pai
 
 The schedule correction uses kickoff_utc in raw/qb.csv for BAL–KC, DAL–PIT and ARI–LA in 2024. The rebuilt form and all raw sources remain traceable via the manifest. No retrospective starter substitution is allowed. All 237 injury report rows in 2025 and 174 in 2026 lack a timestamp. No verified OL lineup or reviewed QB change cleared historical validation. No imputation of healthy status.
 
-The trial records game/team-specific QB changes and complete LT/LG/C/RG/RT evidence separately. Each needs official review, source URL, publication and capture before lock. OL needs five distinct player IDs, one per position. QB statistics must predate or equal publication, and both passers need 80 same-team attempts each. Unknown evidence stays unknown. The trial records the bounded QB delta and line statuses for analysis only. Human review of the source, starter baseline and official designation remains necessary. No live data service is connected.
+The trial records game/team-specific QB changes and complete LT/LG/C/RG/RT evidence separately. Each needs official review, a syntactically valid https source URL with a host, publication and capture before lock. OL needs five distinct nonblank player_id values, one per position (player names are also checked). QB statistics must predate or equal publication, and both passers need 80 same-team attempts each. Unknown evidence stays unknown. The trial records the bounded QB delta and line statuses for analysis only. Human review of the source, starter baseline and official designation remains necessary. No live data service is connected.
 
 ## Prospective protocol locked before Week 16
 
 Manual pilot for 2026 regular-season Weeks 16–18. The primary endpoint is Select wins minus B wins across all eligible games, excluding ties. Report total paired gains and losses and calculate study.paired on the pooled counts. All other rules are secondary. No retuning, early stopping, backfilling or promotion based on this small pilot. Record a missed week as missing and the pilot as incomplete. No production trigger is installed.
 
-For each week use the 24 hours before Wednesday 11 a.m. Eastern (Dec 23, Dec 30 and Jan 6). A separate reviewer must verify the full NFL slate and source snapshots, then attest to the first lock digest before cutoff. Use one dedicated pilot directory. From it run these commands with the actual script path.
+For each week use the 24 hours before Wednesday 11 a.m. Eastern (Dec 23, Dec 30 and Jan 6). The slate, feed and evidence capture timestamps must fall inside that window; publication and statistics times may be earlier. A separate reviewer must verify the full NFL slate and source snapshots, then attest to the first lock digest before cutoff. Use one dedicated pilot directory. From it run these commands with the actual script path.
 
     python3 /path/to/trial.py lock slate.json feed.json
     python3 /path/to/trial.py grade pilot-16.json receipt.json finals.json
