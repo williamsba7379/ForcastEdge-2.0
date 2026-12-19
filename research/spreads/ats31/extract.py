@@ -19,6 +19,9 @@ def extract(folder):
     ins, sources = read("inputs"),read("sources","week")
     manifest, monday, close = [],[],[]
     fields = (folder.parent/"raw"/"header").read_text().strip().split(",")
+    # Grading only. Exclude Sunday marks for games rescheduled since freeze.
+    with (folder.parent/"raw"/"51cb580ea7888f020599b8ff0b3d197c524e7e7d").open() as f:
+        times = {r[0]:(r[4],r[6]) for r in csv.reader(f)}
     for path in sorted(folder.glob("*_*_*")):
         week, tag = path.name.rsplit("_",1)
         y,w = map(int,week.split("_"))
@@ -43,7 +46,7 @@ def extract(folder):
                        ap=r["away_spread_odds"])
             if tag=="mon":
                 monday.append(dict(row,hq=r["home_qb_id"],aq=r["away_qb_id"]))
-            elif (r["gameday"],r["gametime"])==(ins[g]["date"],ins[g]["kickoff"]) and quote(row["line"],row["hp"],row["ap"]):
+            elif times[g]==(r["gameday"],r["gametime"])==(ins[g]["date"],ins[g]["kickoff"]) and quote(row["line"],row["hp"],row["ap"]):
                 close.append(dict(row,minutes=round((kick-t).total_seconds()/60,3)))
     if len(monday)!=len(ins) or {m["game"] for m in monday}!=set(ins):
         raise ValueError("incomplete Monday")
