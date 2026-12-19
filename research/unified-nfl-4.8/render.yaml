@@ -1,0 +1,51 @@
+# ForecastEdge Unified NFL Research 4.8 prospective staging worker blueprint.
+# Research only. NO BET. One free Render Docker web service. autoDeploy is false.
+# Do not use for production. Adding this blueprint does not deploy anything.
+services:
+  - type: web
+    name: forecastedge-research-48-staging-worker
+    runtime: docker
+    plan: free
+    region: oregon
+    branch: research/unified-nfl-4.8
+    dockerfilePath: ./research/unified-nfl-4.8/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeploy: false
+    envVars:
+      - key: PYTHONUNBUFFERED
+        value: "1"
+      - key: RESEARCH44_STAGING_MODE
+        value: "0"
+      - key: RESEARCH48_PROSPECTIVE_MODE
+        value: "1"
+      - key: RESEARCH42_REHEARSAL_MODE
+        value: "0"
+      - key: RESEARCH42_SCHEMA
+        value: "bfo_research26"
+      - key: RESEARCH42_RECEIPT_KEY_ID
+        value: "bfo_research26-v1"
+      - key: RESEARCH42_POLL_SECONDS
+        value: "30"
+      - key: RESEARCH42_LEASE_SECONDS
+        value: "300"
+      - key: RESEARCH42_MAX_JOBS_PER_TICK
+        value: "1"
+      - key: RESEARCH42_LIVE_ACQUISITION
+        value: "1"
+      - key: RESEARCH42_WORK_DIR
+        value: "/tmp/research48"
+      - key: RESEARCH42_CACHE_DIR
+        value: "/tmp/research48/cache"
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_PUBLISHABLE_KEY
+        sync: false
+      - key: RESEARCH45_WORKER_KEY
+        sync: false
+      - key: RESEARCH42_RECEIPT_KEY
+        sync: false
+      - key: RESEARCH42_WORKER_HMAC
+        sync: false
+      - key: RESEARCH48_ATTESTATION_KEY
+        sync: false

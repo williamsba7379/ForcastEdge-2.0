@@ -1,0 +1,11 @@
+test_4_5_4_6_4_7_files_and_migrations_unchanged (tests.test_unified_nfl_4_8.PreservationAndPolicyTests.test_4_5_4_6_4_7_files_and_migrations_unchanged) ... ok
+test_http_rpc_matrix_48_exact_and_new_rpcs_worker_only (tests.test_unified_nfl_4_8.PreservationAndPolicyTests.test_http_rpc_matrix_48_exact_and_new_rpcs_worker_only) ... ok
+test_migration_008_is_additive_and_has_pgnet_isolation (tests.test_unified_nfl_4_8.PreservationAndPolicyTests.test_migration_008_is_additive_and_has_pgnet_isolation) ... ok
+test_pgnet_diagnostic_and_render_files_exist (tests.test_unified_nfl_4_8.PreservationAndPolicyTests.test_pgnet_diagnostic_and_render_files_exist) ... ok
+test_rehearsal_env_build_archive48 (tests.test_unified_nfl_4_8.PreservationAndPolicyTests.test_rehearsal_env_build_archive48) ... ok
+test_supabase_archive48_uses_new_rpc_and_strict_headers (tests.test_unified_nfl_4_8.PreservationAndPolicyTests.test_supabase_archive48_uses_new_rpc_and_strict_headers) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.308s
+
+OK

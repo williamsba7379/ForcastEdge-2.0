@@ -1,0 +1,29 @@
+test_conflicting_replay_rejected_after_freeze (tests.test_archive_replay_48.ArchiveReplayTests.test_conflicting_replay_rejected_after_freeze) ... ok
+test_idempotent_intake_before_freeze_creates_no_duplicates (tests.test_archive_replay_48.ArchiveReplayTests.test_idempotent_intake_before_freeze_creates_no_duplicates) ... ok
+test_new_evidence_rejected_at_and_after_freeze (tests.test_archive_replay_48.ArchiveReplayTests.test_new_evidence_rejected_at_and_after_freeze) ... ok
+test_publication_after_freeze_from_stored_prefreeze_inputs (tests.test_archive_replay_48.ArchiveReplayTests.test_publication_after_freeze_from_stored_prefreeze_inputs) ... ok
+test_replay_allowed_at_and_after_freeze (tests.test_archive_replay_48.ArchiveReplayTests.test_replay_allowed_at_and_after_freeze) ... ok
+test_replay_before_freeze_allowed_but_new_missing_rejected (tests.test_archive_replay_48.ArchiveReplayTests.test_replay_before_freeze_allowed_but_new_missing_rejected) ... ok
+test_card_missing_or_mismatched_binding_rejected (tests.test_attestations_48.ForgedEvidenceMatrixTests.test_card_missing_or_mismatched_binding_rejected) ... ok
+test_forged_binary_flag_on_raw_evidence_rejected (tests.test_attestations_48.ForgedEvidenceMatrixTests.test_forged_binary_flag_on_raw_evidence_rejected) ... ok
+test_forged_binary_verified_flag_rejected (tests.test_attestations_48.ForgedEvidenceMatrixTests.test_forged_binary_verified_flag_rejected) ... ok
+test_forged_source_auth_flag_rejected (tests.test_attestations_48.ForgedEvidenceMatrixTests.test_forged_source_auth_flag_rejected) ... ok
+test_missing_evidence_item_rejected (tests.test_attestations_48.ForgedEvidenceMatrixTests.test_missing_evidence_item_rejected) ... ok
+test_swapped_evidence_rejected (tests.test_attestations_48.ForgedEvidenceMatrixTests.test_swapped_evidence_rejected) ... ok
+test_tampered_attestation_and_wrong_key_rejected (tests.test_attestations_48.ForgedEvidenceMatrixTests.test_tampered_attestation_and_wrong_key_rejected) ... ok
+test_tampered_bundle_rejected (tests.test_attestations_48.ForgedEvidenceMatrixTests.test_tampered_bundle_rejected) ... ok
+test_tampered_digest_rejected (tests.test_attestations_48.ForgedEvidenceMatrixTests.test_tampered_digest_rejected) ... ok
+test_complete_week16_lifecycle_restart_lease_and_duplicate_prevention (tests.test_week16_lifecycle_48.Week16LifecycleTests.test_complete_week16_lifecycle_restart_lease_and_duplicate_prevention) ... ok
+test_forged_evidence_in_lifecycle_blocks_before_any_publish (tests.test_week16_lifecycle_48.Week16LifecycleTests.test_forged_evidence_in_lifecycle_blocks_before_any_publish) ... ok
+test_lease_recovery_after_freeze_by_second_worker (tests.test_week16_lifecycle_48.Week16LifecycleTests.test_lease_recovery_after_freeze_by_second_worker) ... ok
+test_4_5_4_6_4_7_files_and_migrations_unchanged (tests.test_unified_nfl_4_8.PreservationAndPolicyTests.test_4_5_4_6_4_7_files_and_migrations_unchanged) ... ok
+test_http_rpc_matrix_48_exact_and_new_rpcs_worker_only (tests.test_unified_nfl_4_8.PreservationAndPolicyTests.test_http_rpc_matrix_48_exact_and_new_rpcs_worker_only) ... ok
+test_migration_008_is_additive_and_has_pgnet_isolation (tests.test_unified_nfl_4_8.PreservationAndPolicyTests.test_migration_008_is_additive_and_has_pgnet_isolation) ... ok
+test_pgnet_diagnostic_and_render_files_exist (tests.test_unified_nfl_4_8.PreservationAndPolicyTests.test_pgnet_diagnostic_and_render_files_exist) ... ok
+test_rehearsal_env_build_archive48 (tests.test_unified_nfl_4_8.PreservationAndPolicyTests.test_rehearsal_env_build_archive48) ... ok
+test_supabase_archive48_uses_new_rpc_and_strict_headers (tests.test_unified_nfl_4_8.PreservationAndPolicyTests.test_supabase_archive48_uses_new_rpc_and_strict_headers) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 3.569s
+
+OK

@@ -1,0 +1,39 @@
+{
+  "research_version": "4.8",
+  "branch": "research/unified-nfl-4.8",
+  "parent_4_7_sha": "fa6d6b696db7cc113fd88aa83d412c6a4013cd1d",
+  "main_sha_unchanged": "ab9a1ac6a290c6b44d64010fd1a248b733ad1153",
+  "research_only": true,
+  "wager": "NO BET",
+  "production_changes": false,
+  "live_calls_made": false,
+  "local_tests": {
+    "combined_48": {"passed": 24, "total": 24, "log": "logs/local_tests_48.log"},
+    "week16_lifecycle_48": {"passed": 3, "total": 3, "log": "logs/week16_lifecycle_48.log"},
+    "forged_evidence_matrix_48": {"passed": 9, "total": 9, "log": "logs/forged_evidence_matrix_48.log"},
+    "archive_replay_48": {"passed": 6, "total": 6, "log": "logs/archive_replay_48.log"},
+    "policy_48": {"passed": 6, "total": 6, "log": "logs/policy_tests_48.log"},
+    "regression_42": {"passed": 34, "total": 34, "log": "logs/regression_42_tests.log"},
+    "regression_44": {"passed": 5, "total": 5, "log": "logs/regression_44_tests.log"},
+    "regression_45": {"passed": 34, "total": 34, "log": "logs/regression_45_tests.log"},
+    "regression_47": {"passed": 40, "total": 40, "log": "logs/regression_47_tests.log"}
+  },
+  "pglite": {
+    "fresh_001_008": {"passed": 51, "total": 51, "log": "logs/verify_migrations_48.log"},
+    "upgrade_006_007_008": {"passed": 22, "total": 22, "log": "logs/verify_upgrade_006_to_008.log"},
+    "compat_46_guard_rollback": {"passed": 9, "total": 9, "log": "logs/verify_46_compat_48.log"}
+  },
+  "go_no_go": {
+    "archive_replay_after_freeze": {"local": "GO", "live": "NO-GO"},
+    "immutable_prefreeze_inputs_restart_lease": {"local": "GO", "live": "NO-GO"},
+    "verifiable_source_attestations": {"local": "GO", "live": "NO-GO"},
+    "pg_net_permission_isolation": {"local_pglite": "GO", "live": "NO-GO"},
+    "render_deployment_diagnosis": {"local": "NO-GO", "live": "NO-GO", "blocker": "RENDER_API_KEY absent"},
+    "overall_live_staging": "NO-GO"
+  },
+  "unresolved": [
+    "Live staging migration 007/008 apply and live pg_net owner/grant verification require Brian approval.",
+    "Live attestation key provisioning and key custody require Brian/admin setup.",
+    "Render service latest deploy event requires RENDER_API_KEY saved as a project secret, or non-secret event text pasted by Brian."
+  ]
+}

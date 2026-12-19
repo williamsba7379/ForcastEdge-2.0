@@ -1,0 +1,14 @@
+test_card_missing_or_mismatched_binding_rejected (tests.test_attestations_48.ForgedEvidenceMatrixTests.test_card_missing_or_mismatched_binding_rejected) ... ok
+test_forged_binary_flag_on_raw_evidence_rejected (tests.test_attestations_48.ForgedEvidenceMatrixTests.test_forged_binary_flag_on_raw_evidence_rejected) ... ok
+test_forged_binary_verified_flag_rejected (tests.test_attestations_48.ForgedEvidenceMatrixTests.test_forged_binary_verified_flag_rejected) ... ok
+test_forged_source_auth_flag_rejected (tests.test_attestations_48.ForgedEvidenceMatrixTests.test_forged_source_auth_flag_rejected) ... ok
+test_missing_evidence_item_rejected (tests.test_attestations_48.ForgedEvidenceMatrixTests.test_missing_evidence_item_rejected) ... ok
+test_swapped_evidence_rejected (tests.test_attestations_48.ForgedEvidenceMatrixTests.test_swapped_evidence_rejected) ... ok
+test_tampered_attestation_and_wrong_key_rejected (tests.test_attestations_48.ForgedEvidenceMatrixTests.test_tampered_attestation_and_wrong_key_rejected) ... ok
+test_tampered_bundle_rejected (tests.test_attestations_48.ForgedEvidenceMatrixTests.test_tampered_bundle_rejected) ... ok
+test_tampered_digest_rejected (tests.test_attestations_48.ForgedEvidenceMatrixTests.test_tampered_digest_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.017s
+
+OK

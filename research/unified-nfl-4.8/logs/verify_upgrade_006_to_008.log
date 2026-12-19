@@ -1,0 +1,141 @@
+PASS historical 4.5 row set seals a verified receipt
+PASS historical archive populated at 001-006 state :: {"jobs":1,"evidence":1,"archive_cards":1,"archive_receipts":1,"supplements":1,"audit_events":5}
+PASS migration 007 applies over existing 001-006 archive
+PASS historical archive rows byte-for-byte unchanged after 007
+PASS migration 008 applies over existing 001-007 archive
+PASS historical archive rows byte-for-byte unchanged after 008
+PASS migration 008 re-applies safely with historical rows unchanged
+PASS upgraded archive keeps guard46/47 and adds guard48 :: {"g46":3,"g47":3,"g48":8}
+PASS upgraded least-privilege worker RPC grants exact (15) :: ["archive_research_card","block_research_job","claim_research_job","claim_research_job_by_id","get_research_binding","get_research_bundle","get_research_evidence","get_research_receipt","record_research_evidence","record_research_input","record_research_supplement","research_server_time","scheduler_selfcheck","seal_research_bundle","staging_selfcheck"]
+PASS upgraded least-privilege enqueuer RPC grants exact (2) :: ["enqueue_research_job","research_server_time"]
+PASS upgraded archive has no broad role RPC execute
+PASS upgraded archive has no schema/table exposure and 4.8 tables RLS-locked
+PASS upgraded pg_net grants revoked from broad and research roles
+PASS upgraded scheduler wrapper is no-arg SECURITY DEFINER with zero API execute
+PASS append-only trigger blocks historical card update :: BFO_RESEARCH26_APPEND_ONLY
+PASS append-only trigger blocks historical job delete :: BFO_RESEARCH26_APPEND_ONLY
+PASS worker reads historical receipt/evidence and gets null 4.8 bundle
+PASS post-008 upgraded database rejects forged attestation :: G48_ATTESTATION_INVALID
+PASS upgraded database accepts valid attested Week 16 input flow and card
+PASS upgraded database creates publication binding with prediction hash
+PASS zero new test rows remain after upgrade check rollback (historical rows unchanged) :: {"before":{"jobs":1,"evidence":1,"archive_cards":1,"archive_receipts":1,"supplements":1,"audit_events":5,"runtime_config":0,"scheduler_config":0,"prefreeze_inputs":0,"prefreeze_bundles":0,"publication_bindings":0,"research48_attestation_keys":0},"after":{"jobs":1,"evidence":1,"archive_cards":1,"archive_receipts":1,"supplements":1,"audit_events":5,"runtime_config":0,"scheduler_config":0,"prefreeze_inputs":0,"prefreeze_bundles":0,"publication_bindings":0,"research48_attestation_keys":0}}
+PASS historical archive still byte-for-byte unchanged at end
+{
+  "engine": "PGlite PostgreSQL 19 WASM + local HMAC shim + local pg_cron/pg_net stubs",
+  "live_supabase": false,
+  "upgrade": "001-006 with historical rows -> 007 -> 008",
+  "passed": 22,
+  "total": 22,
+  "checks": [
+    {
+      "name": "historical 4.5 row set seals a verified receipt",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "historical archive populated at 001-006 state",
+      "ok": true,
+      "detail": "{\"jobs\":1,\"evidence\":1,\"archive_cards\":1,\"archive_receipts\":1,\"supplements\":1,\"audit_events\":5}"
+    },
+    {
+      "name": "migration 007 applies over existing 001-006 archive",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "historical archive rows byte-for-byte unchanged after 007",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "migration 008 applies over existing 001-007 archive",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "historical archive rows byte-for-byte unchanged after 008",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "migration 008 re-applies safely with historical rows unchanged",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "upgraded archive keeps guard46/47 and adds guard48",
+      "ok": true,
+      "detail": "{\"g46\":3,\"g47\":3,\"g48\":8}"
+    },
+    {
+      "name": "upgraded least-privilege worker RPC grants exact (15)",
+      "ok": true,
+      "detail": "[\"archive_research_card\",\"block_research_job\",\"claim_research_job\",\"claim_research_job_by_id\",\"get_research_binding\",\"get_research_bundle\",\"get_research_evidence\",\"get_research_receipt\",\"record_research_evidence\",\"record_research_input\",\"record_research_supplement\",\"research_server_time\",\"scheduler_selfcheck\",\"seal_research_bundle\",\"staging_selfcheck\"]"
+    },
+    {
+      "name": "upgraded least-privilege enqueuer RPC grants exact (2)",
+      "ok": true,
+      "detail": "[\"enqueue_research_job\",\"research_server_time\"]"
+    },
+    {
+      "name": "upgraded archive has no broad role RPC execute",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "upgraded archive has no schema/table exposure and 4.8 tables RLS-locked",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "upgraded pg_net grants revoked from broad and research roles",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "upgraded scheduler wrapper is no-arg SECURITY DEFINER with zero API execute",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "append-only trigger blocks historical card update",
+      "ok": true,
+      "detail": "BFO_RESEARCH26_APPEND_ONLY"
+    },
+    {
+      "name": "append-only trigger blocks historical job delete",
+      "ok": true,
+      "detail": "BFO_RESEARCH26_APPEND_ONLY"
+    },
+    {
+      "name": "worker reads historical receipt/evidence and gets null 4.8 bundle",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "post-008 upgraded database rejects forged attestation",
+      "ok": true,
+      "detail": "G48_ATTESTATION_INVALID"
+    },
+    {
+      "name": "upgraded database accepts valid attested Week 16 input flow and card",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "upgraded database creates publication binding with prediction hash",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "zero new test rows remain after upgrade check rollback (historical rows unchanged)",
+      "ok": true,
+      "detail": "{\"before\":{\"jobs\":1,\"evidence\":1,\"archive_cards\":1,\"archive_receipts\":1,\"supplements\":1,\"audit_events\":5,\"runtime_config\":0,\"scheduler_config\":0,\"prefreeze_inputs\":0,\"prefreeze_bundles\":0,\"publication_bindings\":0,\"research48_attestation_keys\":0},\"after\":{\"jobs\":1,\"evidence\":1,\"archive_cards\":1,\"archive_receipts\":1,\"supplements\":1,\"audit_events\":5,\"runtime_config\":0,\"scheduler_config\":0,\"prefreeze_inputs\":0,\"prefreeze_bundles\":0,\"publication_bindings\":0,\"research48_attestation_keys\":0}}"
+    },
+    {
+      "name": "historical archive still byte-for-byte unchanged at end",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

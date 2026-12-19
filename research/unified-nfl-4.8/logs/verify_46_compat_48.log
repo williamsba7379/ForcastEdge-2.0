@@ -1,0 +1,62 @@
+PASS 001-006 apply before 4.6 rollback regression
+PASS 4.6 rollback regression passes 19 assertions (001-006)
+PASS 4.6 rollback regression leaves zero test rows :: {"jobs":0,"evidence":0,"archive_cards":0,"archive_receipts":0,"supplements":0,"audit_events":0,"runtime_config":0,"scheduler_config":0,"prefreeze_inputs":0,"prefreeze_bundles":0,"publication_bindings":0,"research48_attestation_keys":0}
+PASS 007 applies and keeps 4.6 rollback archive empty/unchanged
+PASS 008 applies and keeps 4.6 rollback archive empty/unchanged
+PASS guard46/47/48 functions preserved together :: {"g46":3,"g47":3,"g48":8}
+PASS least-privilege grants and pg_net lockdown remain after 001-008
+PASS 001-008 still rejects unauthenticated evidence fail-closed :: JOB_NOT_FOUND
+PASS zero test rows remain after 4.6 compatibility checks :: {"jobs":0,"evidence":0,"archive_cards":0,"archive_receipts":0,"supplements":0,"audit_events":0,"runtime_config":0,"scheduler_config":0,"prefreeze_inputs":0,"prefreeze_bundles":0,"publication_bindings":0,"research48_attestation_keys":0}
+{
+  "engine": "PGlite PostgreSQL 19 WASM + local HMAC shim + local pg_cron/pg_net stubs",
+  "live_supabase": false,
+  "passed": 9,
+  "total": 9,
+  "checks": [
+    {
+      "name": "001-006 apply before 4.6 rollback regression",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "4.6 rollback regression passes 19 assertions (001-006)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "4.6 rollback regression leaves zero test rows",
+      "ok": true,
+      "detail": "{\"jobs\":0,\"evidence\":0,\"archive_cards\":0,\"archive_receipts\":0,\"supplements\":0,\"audit_events\":0,\"runtime_config\":0,\"scheduler_config\":0,\"prefreeze_inputs\":0,\"prefreeze_bundles\":0,\"publication_bindings\":0,\"research48_attestation_keys\":0}"
+    },
+    {
+      "name": "007 applies and keeps 4.6 rollback archive empty/unchanged",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "008 applies and keeps 4.6 rollback archive empty/unchanged",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "guard46/47/48 functions preserved together",
+      "ok": true,
+      "detail": "{\"g46\":3,\"g47\":3,\"g48\":8}"
+    },
+    {
+      "name": "least-privilege grants and pg_net lockdown remain after 001-008",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "001-008 still rejects unauthenticated evidence fail-closed",
+      "ok": true,
+      "detail": "JOB_NOT_FOUND"
+    },
+    {
+      "name": "zero test rows remain after 4.6 compatibility checks",
+      "ok": true,
+      "detail": "{\"jobs\":0,\"evidence\":0,\"archive_cards\":0,\"archive_receipts\":0,\"supplements\":0,\"audit_events\":0,\"runtime_config\":0,\"scheduler_config\":0,\"prefreeze_inputs\":0,\"prefreeze_bundles\":0,\"publication_bindings\":0,\"research48_attestation_keys\":0}"
+    }
+  ]
+}

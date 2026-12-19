@@ -1,0 +1,11 @@
+test_conflicting_replay_rejected_after_freeze (tests.test_archive_replay_48.ArchiveReplayTests.test_conflicting_replay_rejected_after_freeze) ... ok
+test_idempotent_intake_before_freeze_creates_no_duplicates (tests.test_archive_replay_48.ArchiveReplayTests.test_idempotent_intake_before_freeze_creates_no_duplicates) ... ok
+test_new_evidence_rejected_at_and_after_freeze (tests.test_archive_replay_48.ArchiveReplayTests.test_new_evidence_rejected_at_and_after_freeze) ... ok
+test_publication_after_freeze_from_stored_prefreeze_inputs (tests.test_archive_replay_48.ArchiveReplayTests.test_publication_after_freeze_from_stored_prefreeze_inputs) ... ok
+test_replay_allowed_at_and_after_freeze (tests.test_archive_replay_48.ArchiveReplayTests.test_replay_allowed_at_and_after_freeze) ... ok
+test_replay_before_freeze_allowed_but_new_missing_rejected (tests.test_archive_replay_48.ArchiveReplayTests.test_replay_before_freeze_allowed_but_new_missing_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.879s
+
+OK

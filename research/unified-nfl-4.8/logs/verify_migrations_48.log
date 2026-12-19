@@ -1,0 +1,315 @@
+PASS 4.5 migration 001 applies
+PASS 4.5 migration 002 applies
+PASS 4.5 migration 003 applies
+PASS 4.5 migration 004 applies
+PASS 4.5 migration 005 applies
+PASS 4.8 fresh migration 006 applies
+PASS 4.8 fresh migration 007 applies
+PASS 4.8 fresh migration 008 applies
+PASS 4.8 fresh migration 008 re-applies safely
+PASS 4.5 selfcheck still reports broad roles revoked
+PASS guard46 (3), guard47 (3) and guard48 (8) all preserved/added :: {"g46":3,"g47":3,"g48":8}
+PASS worker RPC grant is exact least privilege (15 RPCs) :: ["archive_research_card","block_research_job","claim_research_job","claim_research_job_by_id","get_research_binding","get_research_bundle","get_research_evidence","get_research_receipt","record_research_evidence","record_research_input","record_research_supplement","research_server_time","scheduler_selfcheck","seal_research_bundle","staging_selfcheck"]
+PASS enqueuer RPC grant is exact least privilege (2 RPCs) :: ["enqueue_research_job","research_server_time"]
+PASS anon/authenticated/service_role have zero archive RPC execute grants :: {"anon":0,"auth":0,"service":0}
+PASS no archive schema exposure: only worker/enqueuer USAGE, no CREATE
+PASS no direct archive table access for any API role (including 4.8 tables) :: {"anon":false,"worker":false,"enqueuer":false,"service_role":false,"authenticated":false}
+PASS 4.8 tables are RLS-locked and unreadable by every API role :: {"anon":false,"worker":false,"enqueuer":false,"service_role":false,"authenticated":false}
+PASS source_manifest remains RLS-locked with zero API select
+PASS guard48 helper/trigger functions have zero API execute grants :: {"anon":false,"worker":false,"enqueuer":false,"service_role":false,"authenticated":false}
+PASS pg_net schema USAGE/CREATE revoked from broad and research roles :: {"usage":{"anon":false,"worker":false,"enqueuer":false,"service_role":false,"authenticated":false,"authenticator":false},"create":{"anon":false,"worker":false,"enqueuer":false,"service_role":false,"authenticated":false,"authenticator":false}}
+PASS pg_net functions have zero EXECUTE for broad and research roles :: {"anon":false,"worker":false,"enqueuer":false,"service_role":false,"authenticated":false,"authenticator":false}
+PASS pg_net tables have zero access for broad and research roles :: {"anon":false,"worker":false,"enqueuer":false,"service_role":false,"authenticated":false}
+PASS pg_net owner diagnostic available (local stub owner) :: schema_owner=postgres functions=["postgres"]
+PASS scheduler48_pgnet_post is no-argument SECURITY DEFINER, zero API execute :: {"anon":false,"worker":false,"enqueuer":false,"service_role":false,"authenticated":false}
+PASS cron job routes through pinned no-argument wrapper :: select bfo_research26.scheduler48_pgnet_post()
+PASS worker cannot enqueue, read inputs directly, call pg_net or wrapper :: permission denied for function enqueue_research_job | permission denied for schema net
+PASS enqueuer cannot claim or read 4.8 bundle
+PASS service_role has zero archive RPC or table access
+PASS anon has no pg_net function or table access
+PASS pinned wrapper posts to configured URL with fixed headers and no caller input
+PASS both raw and binary pre-freeze inputs and evidence commit
+PASS sealed pre-freeze bundle returned duplicate=false
+PASS worker bundle RPC returns persisted bundle and complete inputs
+PASS forged source attestation signature rejected :: G48_ATTESTATION_INVALID
+PASS forged binary_verified flag on raw input rejected :: G48_FORGED_BINARY_FLAG
+PASS tampered content digest rejected :: G48_INPUT_DIGEST_MISMATCH
+PASS forged unauthenticated host evidence rejected :: G47_EVIDENCE_UNAUTHENTICATED
+PASS swapped evidence against another persisted input rejected :: G48_EVIDENCE_MISMATCH
+PASS card with mismatched prediction binding rejected :: G48_CARD_BINDING_MISMATCH
+PASS card missing one evidence item rejected :: G47_CARD_EVIDENCE_INVALID
+PASS valid card with complete attested coverage and binding passes guards 46/47/48
+PASS publication binding record stores exact bundle/evidence/input hashes
+PASS worker binding RPC returns the publication binding record
+PASS append-only trigger blocks input update :: BFO_RESEARCH26_APPEND_ONLY
+PASS append-only trigger blocks bundle delete :: BFO_RESEARCH26_APPEND_ONLY
+PASS append-only trigger blocks publication binding update :: BFO_RESEARCH26_APPEND_ONLY
+PASS zero leftover test rows after fresh 001-008 transaction rollback :: {"jobs":0,"evidence":0,"archive_cards":0,"archive_receipts":0,"supplements":0,"audit_events":0,"runtime_config":0,"scheduler_config":0,"prefreeze_inputs":0,"prefreeze_bundles":0,"publication_bindings":0,"research48_attestation_keys":0}
+PASS 4.6 rollback regression passes 19 assertions on 001-006
+PASS 4.6 rollback regression leaves zero test rows :: {"jobs":0,"evidence":0,"archive_cards":0,"archive_receipts":0,"supplements":0,"audit_events":0,"runtime_config":0,"scheduler_config":0,"prefreeze_inputs":0,"prefreeze_bundles":0,"publication_bindings":0,"research48_attestation_keys":0}
+PASS 001-006 -> 007 -> 008 leaves existing archive rows byte-for-byte unchanged
+PASS upgraded database keeps guard46/47 and adds guard48
+{
+  "engine": "PGlite PostgreSQL 19 WASM + local HMAC shim + local pg_cron/pg_net stubs",
+  "live_supabase": false,
+  "fresh_migrations": "001-008",
+  "passed": 51,
+  "total": 51,
+  "checks": [
+    {
+      "name": "4.5 migration 001 applies",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "4.5 migration 002 applies",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "4.5 migration 003 applies",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "4.5 migration 004 applies",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "4.5 migration 005 applies",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "4.8 fresh migration 006 applies",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "4.8 fresh migration 007 applies",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "4.8 fresh migration 008 applies",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "4.8 fresh migration 008 re-applies safely",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "4.5 selfcheck still reports broad roles revoked",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "guard46 (3), guard47 (3) and guard48 (8) all preserved/added",
+      "ok": true,
+      "detail": "{\"g46\":3,\"g47\":3,\"g48\":8}"
+    },
+    {
+      "name": "worker RPC grant is exact least privilege (15 RPCs)",
+      "ok": true,
+      "detail": "[\"archive_research_card\",\"block_research_job\",\"claim_research_job\",\"claim_research_job_by_id\",\"get_research_binding\",\"get_research_bundle\",\"get_research_evidence\",\"get_research_receipt\",\"record_research_evidence\",\"record_research_input\",\"record_research_supplement\",\"research_server_time\",\"scheduler_selfcheck\",\"seal_research_bundle\",\"staging_selfcheck\"]"
+    },
+    {
+      "name": "enqueuer RPC grant is exact least privilege (2 RPCs)",
+      "ok": true,
+      "detail": "[\"enqueue_research_job\",\"research_server_time\"]"
+    },
+    {
+      "name": "anon/authenticated/service_role have zero archive RPC execute grants",
+      "ok": true,
+      "detail": "{\"anon\":0,\"auth\":0,\"service\":0}"
+    },
+    {
+      "name": "no archive schema exposure: only worker/enqueuer USAGE, no CREATE",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no direct archive table access for any API role (including 4.8 tables)",
+      "ok": true,
+      "detail": "{\"anon\":false,\"worker\":false,\"enqueuer\":false,\"service_role\":false,\"authenticated\":false}"
+    },
+    {
+      "name": "4.8 tables are RLS-locked and unreadable by every API role",
+      "ok": true,
+      "detail": "{\"anon\":false,\"worker\":false,\"enqueuer\":false,\"service_role\":false,\"authenticated\":false}"
+    },
+    {
+      "name": "source_manifest remains RLS-locked with zero API select",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "guard48 helper/trigger functions have zero API execute grants",
+      "ok": true,
+      "detail": "{\"anon\":false,\"worker\":false,\"enqueuer\":false,\"service_role\":false,\"authenticated\":false}"
+    },
+    {
+      "name": "pg_net schema USAGE/CREATE revoked from broad and research roles",
+      "ok": true,
+      "detail": "{\"usage\":{\"anon\":false,\"worker\":false,\"enqueuer\":false,\"service_role\":false,\"authenticated\":false,\"authenticator\":false},\"create\":{\"anon\":false,\"worker\":false,\"enqueuer\":false,\"service_role\":false,\"authenticated\":false,\"authenticator\":false}}"
+    },
+    {
+      "name": "pg_net functions have zero EXECUTE for broad and research roles",
+      "ok": true,
+      "detail": "{\"anon\":false,\"worker\":false,\"enqueuer\":false,\"service_role\":false,\"authenticated\":false,\"authenticator\":false}"
+    },
+    {
+      "name": "pg_net tables have zero access for broad and research roles",
+      "ok": true,
+      "detail": "{\"anon\":false,\"worker\":false,\"enqueuer\":false,\"service_role\":false,\"authenticated\":false}"
+    },
+    {
+      "name": "pg_net owner diagnostic available (local stub owner)",
+      "ok": true,
+      "detail": "schema_owner=postgres functions=[\"postgres\"]"
+    },
+    {
+      "name": "scheduler48_pgnet_post is no-argument SECURITY DEFINER, zero API execute",
+      "ok": true,
+      "detail": "{\"anon\":false,\"worker\":false,\"enqueuer\":false,\"service_role\":false,\"authenticated\":false}"
+    },
+    {
+      "name": "cron job routes through pinned no-argument wrapper",
+      "ok": true,
+      "detail": "select bfo_research26.scheduler48_pgnet_post()"
+    },
+    {
+      "name": "worker cannot enqueue, read inputs directly, call pg_net or wrapper",
+      "ok": true,
+      "detail": "permission denied for function enqueue_research_job | permission denied for schema net"
+    },
+    {
+      "name": "enqueuer cannot claim or read 4.8 bundle",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "service_role has zero archive RPC or table access",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "anon has no pg_net function or table access",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "pinned wrapper posts to configured URL with fixed headers and no caller input",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "both raw and binary pre-freeze inputs and evidence commit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "sealed pre-freeze bundle returned duplicate=false",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "worker bundle RPC returns persisted bundle and complete inputs",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "forged source attestation signature rejected",
+      "ok": true,
+      "detail": "G48_ATTESTATION_INVALID"
+    },
+    {
+      "name": "forged binary_verified flag on raw input rejected",
+      "ok": true,
+      "detail": "G48_FORGED_BINARY_FLAG"
+    },
+    {
+      "name": "tampered content digest rejected",
+      "ok": true,
+      "detail": "G48_INPUT_DIGEST_MISMATCH"
+    },
+    {
+      "name": "forged unauthenticated host evidence rejected",
+      "ok": true,
+      "detail": "G47_EVIDENCE_UNAUTHENTICATED"
+    },
+    {
+      "name": "swapped evidence against another persisted input rejected",
+      "ok": true,
+      "detail": "G48_EVIDENCE_MISMATCH"
+    },
+    {
+      "name": "card with mismatched prediction binding rejected",
+      "ok": true,
+      "detail": "G48_CARD_BINDING_MISMATCH"
+    },
+    {
+      "name": "card missing one evidence item rejected",
+      "ok": true,
+      "detail": "G47_CARD_EVIDENCE_INVALID"
+    },
+    {
+      "name": "valid card with complete attested coverage and binding passes guards 46/47/48",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "publication binding record stores exact bundle/evidence/input hashes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "worker binding RPC returns the publication binding record",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "append-only trigger blocks input update",
+      "ok": true,
+      "detail": "BFO_RESEARCH26_APPEND_ONLY"
+    },
+    {
+      "name": "append-only trigger blocks bundle delete",
+      "ok": true,
+      "detail": "BFO_RESEARCH26_APPEND_ONLY"
+    },
+    {
+      "name": "append-only trigger blocks publication binding update",
+      "ok": true,
+      "detail": "BFO_RESEARCH26_APPEND_ONLY"
+    },
+    {
+      "name": "zero leftover test rows after fresh 001-008 transaction rollback",
+      "ok": true,
+      "detail": "{\"jobs\":0,\"evidence\":0,\"archive_cards\":0,\"archive_receipts\":0,\"supplements\":0,\"audit_events\":0,\"runtime_config\":0,\"scheduler_config\":0,\"prefreeze_inputs\":0,\"prefreeze_bundles\":0,\"publication_bindings\":0,\"research48_attestation_keys\":0}"
+    },
+    {
+      "name": "4.6 rollback regression passes 19 assertions on 001-006",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "4.6 rollback regression leaves zero test rows",
+      "ok": true,
+      "detail": "{\"jobs\":0,\"evidence\":0,\"archive_cards\":0,\"archive_receipts\":0,\"supplements\":0,\"audit_events\":0,\"runtime_config\":0,\"scheduler_config\":0,\"prefreeze_inputs\":0,\"prefreeze_bundles\":0,\"publication_bindings\":0,\"research48_attestation_keys\":0}"
+    },
+    {
+      "name": "001-006 -> 007 -> 008 leaves existing archive rows byte-for-byte unchanged",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "upgraded database keeps guard46/47 and adds guard48",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}
