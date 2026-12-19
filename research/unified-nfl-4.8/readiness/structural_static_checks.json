@@ -1,0 +1,13 @@
+{
+  "base": "57b0538bf70b141d5332d9cb3f3a8c1909f6e99d",
+  "checks": {
+    "source_section_found": true,
+    "structural_prefix_preserved": true,
+    "no_cron_schedule": true,
+    "no_net_revoke": true,
+    "no_wrapper_replacement": true,
+    "contains_bundle_guard": true,
+    "contains_attestation_guard": true
+  },
+  "scope": "Executed source transformation checks only; not SQL execution or migration certification"
+}
