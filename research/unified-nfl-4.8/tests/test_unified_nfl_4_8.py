@@ -330,6 +330,15 @@ class PreservationAndPolicyTests(unittest.TestCase):
         render_yaml = (PKG / "render.yaml").read_text(encoding="utf-8")
         self.assertEqual(render_yaml.count("- type: web"), 1)
         self.assertIn("publication-only", (PKG / "RENDER_DIAGNOSIS.md").read_text(encoding="utf-8").lower())
+        plan = (PKG / "SCHEDULER_PLAN.md").read_text(encoding="utf-8")
+        for token in ("NO-GO", "Strictly using only currently deployed resources",
+                      "no valid plan", "2026-12-23 13:00-15:45 UTC",
+                      "At most three scheduled wakes", "separate free signer web service",
+                      "approval gate", "No production changes", "paid services",
+                      "Never upgrade to a paid plan", "RESEARCH48_SIGNER_WAKE_HMAC",
+                      "900-second claim lease"):
+            self.assertIn(token, plan)
+        self.assertIn("SCHEDULER_PLAN.md", blocker)
 
     def test_pgnet_remedy_and_key_custody_docs_exist(self):
         diag = (PKG / "tools" / "pgnet_permissions_diagnose.sql").read_text(encoding="utf-8")

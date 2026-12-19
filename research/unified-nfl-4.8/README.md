@@ -81,6 +81,15 @@ Branch: `research/unified-nfl-4.8-readiness` (base commit
   publication-only. No available existing free scheduler can run the separate
   intake signer. Live staging remains **NO-GO**; no service, account,
   credential or production main change was made.
+- `SCHEDULER_PLAN.md`: bounded, approval-gated plan for a one-window free
+  independent signer wake scheduler using the existing free Cloudflare blueprint
+  pattern and a new separate free Render signer service under the existing
+  Render account. Cloudflare account ownership is unverified until project
+  credentials are saved. Strictly using only currently deployed resources, no valid plan
+  exists. The plan identifies the exact missing signer runtime and the explicit
+  staging-only approval needed before any deployment, with separate credentials,
+  no paid service, no production main change and no change to existing
+  schedulers or publication. Nothing is deployed.
 - `render.yaml`, `RENDER_DIAGNOSIS.md`: publication-only staging blueprint
   (no signer key, no live acquisition). Render failure is already diagnosed as
   `CONFIG: ARCHIVE_CONFIG`; the direct configuration names omit

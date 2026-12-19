@@ -50,7 +50,14 @@
       "local": "BLOCKED",
       "live": "NO-GO",
       "blocker": "SCHEDULER_BLOCKER.md",
-      "reason": "No existing free scheduler can run the separate intake signer; pg_cron and Cloudflare only wake publication /tick and the single free Render service is publication-only."
+      "plan": "SCHEDULER_PLAN.md",
+      "reason": "No existing free scheduler can run the separate intake signer; pg_cron and Cloudflare only wake publication /tick and the single free Render service is publication-only.",
+      "approval_required_before_deployment": [
+        "one new separate free Render signer service under the existing Render account",
+        "one new free Cloudflare signer wake Worker in the account that owns the saved project secrets (Cloudflare account and plan unverified)",
+        "separate signer key, verifier row, intake JWT and wake HMAC",
+        "only the 2026-12-23 13:00-15:45 UTC window with at most three wakes"
+      ]
     },
     "default_acquisition_and_live_snapshot_builder_path": {"local": "GO", "live": "NO-GO"},
     "publication_only_permissions": {"local": "GO", "live": "NO-GO"},
@@ -68,7 +75,7 @@
   "unresolved": [
     "Structural candidate migration review and any live staging apply require separate explicit approval.",
     "Independent signer service/key provisioning, free schedule secret setup and default-branch enablement require separate approval.",
-    "Finding 3 blocker: no existing free scheduler can run the separate intake signer without GitHub Actions; see SCHEDULER_BLOCKER.md.",
+    "Finding 3 blocker: no existing free scheduler can run the separate intake signer without GitHub Actions; see SCHEDULER_BLOCKER.md and the bounded approval-gated SCHEDULER_PLAN.md. Deployment requires explicit approval for the new free signer service, wake Worker and separate credentials.",
     "Live staging Week 16 publication remains NO-GO until approved staging dry run succeeds."
   ]
 }

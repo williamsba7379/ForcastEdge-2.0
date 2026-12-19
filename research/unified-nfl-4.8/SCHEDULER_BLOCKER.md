@@ -46,3 +46,24 @@ live migration, production merge or production main change was made.
 
 Live staging remains **NO-GO** until an approved free signer runtime and
 independent scheduler exist and a staging dry run succeeds.
+
+## Bounded plan and approval gate
+
+`SCHEDULER_PLAN.md` records the smallest bounded plan using existing free
+providers and blueprints. Strictly using only currently deployed resources, no
+valid plan exists. The plan does not close the blocker and authorizes no
+deployment.
+
+The exact blocker is that no approved free runtime can run `signer48.py` with
+separate key custody, and no deployed independent scheduler can wake it. Before
+any deployment, Brian must explicitly approve one staging-only bounded pilot:
+(1) one new separate free Render web service for the signer under the existing
+Render account; (2) one new free Cloudflare wake Worker in the account that
+owns the project secrets, using the existing 4.4 blueprint pattern and
+`CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` (Cloudflare account and plan
+are not verified because both are unset); (3) separate signer key, locked
+verifier row, intake JWT, wake HMAC and settings; and (4) only the
+2026-12-23 13:00-15:45 UTC window with at most three wakes. The staging
+structural candidate migration is a separate prerequisite approval. No
+production, paid plan, default-branch schedule or publication deployment is
+part of that gate.

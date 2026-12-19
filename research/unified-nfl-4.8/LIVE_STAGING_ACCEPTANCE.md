@@ -94,10 +94,16 @@ Preserve official ForecastEdge predictions, Model B, KILLA B and NO BET.
    - Confirm existing cron jobs keep their ids, schedules and commands; only
      after separate approval switch the research tick separately with
      rollback to the exact previous schedule.
-   - Resolve `SCHEDULER_BLOCKER.md` first: provision an approved free runtime
-     for the separate intake signer and an independent free scheduler for it.
-     Until then the GitHub Actions schedule is local-only and live staging is
-     **NO-GO**.
+   - Resolve `SCHEDULER_BLOCKER.md` first. `SCHEDULER_PLAN.md` defines the
+     bounded path: one new separate free Render signer service, one new free
+     Cloudflare wake Worker in the Cloudflare account that owns the saved
+     project secrets (account and plan unverified until credentials are set),
+     separate credentials, and only the 2026-12-23 13:00-15:45 UTC window
+     with at most three wakes.
+     Brian's explicit staging-only approval for those four items is required
+     before any deployment; the structural candidate migration is a separate
+     prerequisite approval. Until then the GitHub Actions schedule is
+     local-only and live staging is **NO-GO**.
 5. **Week 16 prospective run** (isolated staging only; never production):
    - Enqueue one Week 16 research job with `evidence.mode=live_free_sources`
      before `freeze_at` (2026-12-23T16:00:00Z for the researched fixture).
