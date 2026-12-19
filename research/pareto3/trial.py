@@ -20,13 +20,15 @@ def exact(obj,keys):
 def text(x):
     return isinstance(x,str) and bool(x.strip())
 
-def evidence(packet,g,team,cut):
+def evidence(packet,g,team,cut,window_start=None):
     if packet is None:return {'qb':'unknown','ol':'unknown'}
     exact(packet,'qb ol')
     def review(e):
         check(e['team']==team and e['game']==g and e['official'] is True and e['reviewed'] is True)
         check(text(e['source']) and e['source'].startswith('https://') and text(e['source'][8:]))
         check(time(e['published'])<=time(e['captured'])<cut)
+        if window_start is not None:
+            check(window_start<=time(e['captured']))
     q=packet['qb']
     result={'qb':'unknown','ol':'unknown'}
     if q is not None:
@@ -37,7 +39,8 @@ def evidence(packet,g,team,cut):
         check(time(q['stats_asof'])<=time(q['published']))
         check(isinstance(q['same_team_attempts'],list) and len(q['same_team_attempts'])==2 and
               all(type(v)==int and v>=80 for v in q['same_team_attempts']))
-        check(all(type(q[k]) in (int,float) for k in ('starter_aya','baseline_aya')))
+        import math
+        check(all(type(q[k]) in (int,float) and math.isfinite(q[k]) for k in ('starter_aya','baseline_aya')))
         result['qb']=qb_delta(q,cut,g,team)
     line=packet['ol']
     if line is not None:
@@ -79,7 +82,7 @@ def build(slate,feed,now):
         switch=direction*row['matchup']>=1.5 and direction*row['rest']>=0
         check(x['Select']==(x['FO'] if switch else x['B']))
         exact(row['evidence'],a+' '+h)
-        notes={t:evidence(row['evidence'][t],g,t,now) for t in (a,h)}
+        notes={t:evidence(row['evidence'][t],g,t,now,cut-timedelta(hours=24)) for t in (a,h)}
         picks[g]=dict(B=x['B'],Select=x['Select'],**calls,evidence=notes)
     check(teams==set('ARI ATL BAL BUF CAR CHI CIN CLE DAL DEN DET GB HOU IND JAX KC LV LAC LA MIA MIN NE NO NYG NYJ PHI PIT SF SEA TB TEN WAS'.split()))
     return dict(version='3.0',status='NO BET',week=w,cut=cut.isoformat(),locked=now.isoformat(),
