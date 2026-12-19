@@ -1,0 +1,14 @@
+test_baseline (test_spread.Checks.test_baseline) ... ok
+test_favorite_wins_but_fails (test_spread.Checks.test_favorite_wins_but_fails) ... ok
+test_inputs (test_spread.Checks.test_inputs) ... ok
+test_no_leak (test_spread.Checks.test_no_leak) ... ok
+test_no_training (test_spread.Checks.test_no_training) ... ok
+test_odds (test_spread.Checks.test_odds) ... ok
+test_push (test_spread.Checks.test_push) ... ok
+test_rows (test_spread.Checks.test_rows) ... ok
+test_same_games (test_spread.Checks.test_same_games) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.103s
+
+OK
