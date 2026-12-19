@@ -13,6 +13,7 @@ import hashlib
 import hmac
 import json
 import os
+import re
 import stat
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence
@@ -39,7 +40,10 @@ FORBIDDEN_PUBLICATION_ENV = (
     SIGNER_KEY_FILE_ENV,
     "RESEARCH45_ENQUEUER_KEY",
     INTAKE_KEY_ENV,
+    "RESEARCH48_SIGNER_WAKE_HMAC",
 )
+
+_GAME_ID_SEASON_RE = re.compile(r"^(\d{4})_\d{1,2}_[A-Za-z0-9]+_[A-Za-z0-9]+$")
 
 
 def canonical_fields_message(version: str, fields: Mapping[str, Any]) -> str:
@@ -98,6 +102,27 @@ def document_binding(document: Mapping[str, Any], job: Mapping[str, Any],
     ids = slate_game_ids(document)
     slate_sha = slate_sha256(ids)
     spec = spec if isinstance(spec, Mapping) else (job.get("spec") if isinstance(job.get("spec"), Mapping) else {})
+    try:
+        job_season = int(job.get("season"))
+        job_week = int(job.get("week"))
+    except (TypeError, ValueError):
+        raise ArchiveError("SLATE_SEASON_MISMATCH", "job season and week are required") from None
+    if job_season < 2000 or job_season > 2100:
+        raise ArchiveError("SLATE_SEASON_MISMATCH", "job season out of range")
+    if spec.get("season") is not None:
+        try:
+            spec_season = int(spec.get("season"))
+        except (TypeError, ValueError):
+            raise ArchiveError("SLATE_SEASON_MISMATCH", "job spec season invalid") from None
+        if spec_season != job_season:
+            raise ArchiveError("SLATE_SEASON_MISMATCH", "job spec season differs from job")
+    if spec.get("week") is not None:
+        try:
+            spec_week = int(spec.get("week"))
+        except (TypeError, ValueError):
+            raise ArchiveError("SLATE_WEEK_MISMATCH", "job spec week invalid") from None
+        if spec_week != job_week:
+            raise ArchiveError("SLATE_WEEK_MISMATCH", "job spec week differs from job")
     slate = spec.get("slate") if isinstance(spec, Mapping) else None
     if not isinstance(slate, list) or not slate:
         raise ArchiveError("SLATE_INVALID", "job spec slate required for full-slate coverage")
@@ -110,6 +135,13 @@ def document_binding(document: Mapping[str, Any], job: Mapping[str, Any],
         if not isinstance(gid, str) or not gid:
             raise ArchiveError("SLATE_INVALID", "job spec slate game_id missing")
         job_ids.append(gid)
+        if entry.get("season") is not None:
+            try:
+                entry_season = int(entry.get("season"))
+            except (TypeError, ValueError):
+                raise ArchiveError("SLATE_SEASON_MISMATCH", f"{gid}: spec slate season invalid") from None
+            if entry_season != job_season:
+                raise ArchiveError("SLATE_SEASON_MISMATCH", f"{gid}: spec slate season differs from job")
         if entry.get("kickoff"):
             kicks[gid] = str(entry["kickoff"])
     if len(job_ids) != len(set(job_ids)):
@@ -136,8 +168,17 @@ def document_binding(document: Mapping[str, Any], job: Mapping[str, Any],
                     raise
                 except Exception:
                     raise ArchiveError("SLATE_KICKOFF_MISMATCH", f"{gid}: invalid kickoff") from None
+        try:
+            game_season = int(game.get("season"))
+        except (TypeError, ValueError):
+            raise ArchiveError("SLATE_SEASON_MISMATCH", f"{gid}: game season missing or invalid") from None
+        if game_season != job_season:
+            raise ArchiveError("SLATE_SEASON_MISMATCH", f"{gid}: game season differs from job")
+        match = _GAME_ID_SEASON_RE.match(gid)
+        if match and int(match.group(1)) != job_season:
+            raise ArchiveError("SLATE_SEASON_MISMATCH", f"{gid}: game id season differs from job")
         week = game.get("week")
-        if week is not None and "week" in job and int(week) != int(job["week"]):
+        if week is not None and int(week) != job_week:
             raise ArchiveError("SLATE_WEEK_MISMATCH", f"{gid}: week differs from job")
     return {
         "version": BINDING_VERSION,
@@ -570,7 +611,7 @@ def assert_key_independent(key: str, env: Optional[Mapping[str, str]] = None) ->
     for name in (
         "RESEARCH42_RECEIPT_KEY", "RESEARCH42_WORKER_HMAC", "RESEARCH45_WORKER_KEY",
         "RESEARCH45_PUBLISHER_KEY", "RESEARCH45_INTAKE_KEY", "RESEARCH45_ENQUEUER_KEY", "SUPABASE_PUBLISHABLE_KEY",
-        "SUPABASE_SERVICE_ROLE_KEY",
+        "SUPABASE_SERVICE_ROLE_KEY", "RESEARCH48_SIGNER_WAKE_HMAC",
     ):
         other = source.get(name)
         if other and hmac.compare_digest(str(other), key):

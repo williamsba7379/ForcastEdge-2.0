@@ -4,10 +4,12 @@ test_enqueuer_secret_forbidden (readiness.readiness_check.Tests.test_enqueuer_se
 test_group_names_resolve (readiness.readiness_check.Tests.test_group_names_resolve) ... ok
 test_groups_unknown (readiness.readiness_check.Tests.test_groups_unknown) ... ok
 test_never_authorizes_deploy (readiness.readiness_check.Tests.test_never_authorizes_deploy) ... ok
+test_scheduler_claim_slate_attribution_season_hidden_and_posture_gates_required (readiness.readiness_check.Tests.test_scheduler_claim_slate_attribution_season_hidden_and_posture_gates_required) ... ok
 test_signer_secret_forbidden (readiness.readiness_check.Tests.test_signer_secret_forbidden) ... ok
 test_string_true_rejected (readiness.readiness_check.Tests.test_string_true_rejected) ... ok
+test_wake_hmac_forbidden_on_publication (readiness.readiness_check.Tests.test_wake_hmac_forbidden_on_publication) ... ok
 
 ----------------------------------------------------------------------
-Ran 8 tests in 0.001s
+Ran 10 tests in 0.001s
 
 OK

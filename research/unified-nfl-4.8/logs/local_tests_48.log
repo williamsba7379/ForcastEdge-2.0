@@ -30,6 +30,7 @@ test_official_content_must_support_claim_and_negation_rejected (tests.test_readi
 test_pretty_and_canonical_documents_hash_equally_and_changes_differ (tests.test_readiness_repairs_48.CanonicalBindingRepairTests.test_pretty_and_canonical_documents_hash_equally_and_changes_differ) ... ok
 test_signer_exposes_no_arbitrary_document_or_digest_signing_request (tests.test_readiness_repairs_48.CanonicalBindingRepairTests.test_signer_exposes_no_arbitrary_document_or_digest_signing_request) ... ok
 test_signer_late_input_and_changed_snapshot_file_fail_closed (tests.test_readiness_repairs_48.CanonicalBindingRepairTests.test_signer_late_input_and_changed_snapshot_file_fail_closed) ... ok
+test_wrong_season_game_meta_job_spec_and_game_id_rejected (tests.test_readiness_repairs_48.CanonicalBindingRepairTests.test_wrong_season_game_meta_job_spec_and_game_id_rejected) ... ok
 test_claim_windows_reject_wrong_role_and_respect_boundaries (tests.test_readiness_repairs_48.ClaimWindowTests.test_claim_windows_reject_wrong_role_and_respect_boundaries) ... ok
 test_concurrent_claims_single_winner_and_restart_recovery (tests.test_readiness_repairs_48.ClaimWindowTests.test_concurrent_claims_single_winner_and_restart_recovery) ... ok
 test_file_custody_requires_owner_only_regular_file (tests.test_readiness_repairs_48.KeyCustodyTests.test_file_custody_requires_owner_only_regular_file) ... ok
@@ -56,10 +57,12 @@ test_enqueuer_secret_forbidden (readiness.readiness_check.Tests.test_enqueuer_se
 test_group_names_resolve (readiness.readiness_check.Tests.test_group_names_resolve) ... ok
 test_groups_unknown (readiness.readiness_check.Tests.test_groups_unknown) ... ok
 test_never_authorizes_deploy (readiness.readiness_check.Tests.test_never_authorizes_deploy) ... ok
+test_scheduler_claim_slate_attribution_season_hidden_and_posture_gates_required (readiness.readiness_check.Tests.test_scheduler_claim_slate_attribution_season_hidden_and_posture_gates_required) ... ok
 test_signer_secret_forbidden (readiness.readiness_check.Tests.test_signer_secret_forbidden) ... ok
 test_string_true_rejected (readiness.readiness_check.Tests.test_string_true_rejected) ... ok
+test_wake_hmac_forbidden_on_publication (readiness.readiness_check.Tests.test_wake_hmac_forbidden_on_publication) ... ok
 
 ----------------------------------------------------------------------
-Ran 59 tests in 5.615s
+Ran 62 tests in 5.284s
 
 OK

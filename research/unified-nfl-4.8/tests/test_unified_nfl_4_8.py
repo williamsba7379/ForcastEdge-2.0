@@ -213,7 +213,8 @@ class PreservationAndPolicyTests(unittest.TestCase):
             # Publication worker must reject signer/intake/enqueuer configuration.
             for name in ("RESEARCH48_ATTESTATION_KEY", "RESEARCH48_SIGNER_KEY",
                          "RESEARCH48_ATTESTATION_KEY_FILE", "RESEARCH48_SIGNER_KEY_FILE",
-                         "RESEARCH45_ENQUEUER_KEY", "RESEARCH45_INTAKE_KEY"):
+                         "RESEARCH45_ENQUEUER_KEY", "RESEARCH45_INTAKE_KEY",
+                         "RESEARCH48_SIGNER_WAKE_HMAC"):
                 with self.subTest(name=name):
                     env = dict(os.environ)
                     env[name] = "x" * 40
@@ -323,10 +324,11 @@ class PreservationAndPolicyTests(unittest.TestCase):
     def test_independent_scheduler_blocker_is_explicit_and_not_claimed_ready(self):
         blocker = (PKG / "SCHEDULER_BLOCKER.md").read_text(encoding="utf-8")
         for token in ("NO-GO", "GitHub Actions", "pg_cron", "Cloudflare",
-                      "publication-only", "signer", "CLOUDFLARE_API_TOKEN",
-                      "CLOUDFLARE_ACCOUNT_ID", "paid service"):
+                      "publication-only", "signer", "Vault",
+                      "RESEARCH48_SIGNER_WAKE_HMAC", "paid service"):
             self.assertIn(token, blocker)
         self.assertIn("No suitable existing free scheduler is available", blocker)
+        self.assertIn("pg_cron", blocker)
         render_yaml = (PKG / "render.yaml").read_text(encoding="utf-8")
         self.assertEqual(render_yaml.count("- type: web"), 1)
         self.assertIn("publication-only", (PKG / "RENDER_DIAGNOSIS.md").read_text(encoding="utf-8").lower())
@@ -336,7 +338,9 @@ class PreservationAndPolicyTests(unittest.TestCase):
                       "At most three scheduled wakes", "separate free signer web service",
                       "approval gate", "No production changes", "paid services",
                       "Never upgrade to a paid plan", "RESEARCH48_SIGNER_WAKE_HMAC",
-                      "900-second claim lease"):
+                      "900-second claim lease", "scheduler_wake_signer",
+                      "Cloudflare wake Worker", "existing Supabase pg_cron",
+                      "750 instance hours", "cold start", "deadline"):
             self.assertIn(token, plan)
         self.assertIn("SCHEDULER_PLAN.md", blocker)
 
@@ -347,7 +351,10 @@ class PreservationAndPolicyTests(unittest.TestCase):
                       "has_function_privilege", "net"):
             self.assertIn(token, diag)
         posture = (PKG / "tools" / "pgnet_posture_check.sql").read_text(encoding="utf-8")
-        self.assertIn("scheduler48_pgnet_post", posture)
+        self.assertIn("scheduler_wake_worker", posture)
+        self.assertNotIn("scheduler48_pgnet_post", posture)
+        self.assertNotIn("re-apply migration 008", posture.lower())
+        self.assertIn("bfo_research26-worker-tick", posture)
         remedy = (PKG / "PG_NET_REMEDIES.md").read_text(encoding="utf-8")
         self.assertIn("Leaves `net`, `pg_net`, its platform grants", remedy)
         custody = (PKG / "KEY_CUSTODY.md").read_text(encoding="utf-8")

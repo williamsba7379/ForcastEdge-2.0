@@ -4,6 +4,7 @@ test_official_content_must_support_claim_and_negation_rejected (tests.test_readi
 test_pretty_and_canonical_documents_hash_equally_and_changes_differ (tests.test_readiness_repairs_48.CanonicalBindingRepairTests.test_pretty_and_canonical_documents_hash_equally_and_changes_differ) ... ok
 test_signer_exposes_no_arbitrary_document_or_digest_signing_request (tests.test_readiness_repairs_48.CanonicalBindingRepairTests.test_signer_exposes_no_arbitrary_document_or_digest_signing_request) ... ok
 test_signer_late_input_and_changed_snapshot_file_fail_closed (tests.test_readiness_repairs_48.CanonicalBindingRepairTests.test_signer_late_input_and_changed_snapshot_file_fail_closed) ... ok
+test_wrong_season_game_meta_job_spec_and_game_id_rejected (tests.test_readiness_repairs_48.CanonicalBindingRepairTests.test_wrong_season_game_meta_job_spec_and_game_id_rejected) ... ok
 test_claim_windows_reject_wrong_role_and_respect_boundaries (tests.test_readiness_repairs_48.ClaimWindowTests.test_claim_windows_reject_wrong_role_and_respect_boundaries) ... ok
 test_concurrent_claims_single_winner_and_restart_recovery (tests.test_readiness_repairs_48.ClaimWindowTests.test_concurrent_claims_single_winner_and_restart_recovery) ... ok
 test_file_custody_requires_owner_only_regular_file (tests.test_readiness_repairs_48.KeyCustodyTests.test_file_custody_requires_owner_only_regular_file) ... ok
@@ -14,6 +15,6 @@ test_invalid_redirects_fail_closed (tests.test_readiness_repairs_48.StrictFetche
 test_valid_https_redirect_chain_is_recorded (tests.test_readiness_repairs_48.StrictFetcherTests.test_valid_https_redirect_chain_is_recorded) ... ok
 
 ----------------------------------------------------------------------
-Ran 14 tests in 0.915s
+Ran 15 tests in 0.564s
 
 OK

@@ -114,8 +114,9 @@ STATUS_CONTRADICTIONS = {
 }
 _NEGATIONS = {"not", "no", "never", "without", "isn", "isnt", "wasn", "wasnt",
               "aren", "arent", "weren", "werent", "denies", "denied"}
-_COMMENT_RE = re.compile(r"(?s)<!--.*?-->")
-_BLOCK_TAG_RE = re.compile(r"(?is)<(script|style|noscript|template|svg)\b[^>]*>.*?</\1\s*>")
+_HIDDEN_OPEN_RE = re.compile(
+    r"(?is)<(script|style|noscript|template|svg)\b(?:[^>\"']|\"[^\"]*\"|'[^']*')*>"
+)
 _HEAD_RE = re.compile(r"(?is)<head\b[^>]*>.*?</head\s*>")
 _TAG_RE = re.compile(r"(?s)<[^>]+>")
 _BLOCK_TAG_RE = re.compile(
@@ -123,8 +124,8 @@ _BLOCK_TAG_RE = re.compile(
     r"aside|header|footer|h[1-6]|br|blockquote|figure|figcaption|main|nav)\b[^>]*>"
 )
 _CLAUSE_SPLIT_RE = re.compile(
-    r"(?is)\s*(?:[;!?]+|\.(?=\s|$)|,\s*(?:while|but|however|whereas)\b|"
-    r"\b(?:while|whereas)\b)"
+    r"(?is)\s*(?:[;!?]+|\.(?=\s|$)|,\s*(?:and|while|but|however|whereas|yet|so)\b|"
+    r"\b(?:while|whereas|but|however|although|though)\b)"
 )
 _GAME_ID_RE = re.compile(r"^\d{4}_(\d{1,2})_([A-Za-z0-9]+)_([A-Za-z0-9]+)$")
 
@@ -137,10 +138,47 @@ def _tokens(value: Any) -> List[str]:
     return [token for token in text.split() if token]
 
 
+def _strip_html_comments(text: str) -> str:
+    out: List[str] = []
+    pos = 0
+    while True:
+        start = text.find("<!--", pos)
+        if start < 0:
+            out.append(text[pos:])
+            break
+        out.append(text[pos:start])
+        out.append(" ")
+        end = text.find("-->", start + 4)
+        if end < 0:
+            break
+        pos = end + 3
+    return "".join(out)
+
+
+def _strip_hidden_html(text: str) -> str:
+    """Remove hidden elements and their content, including unclosed elements."""
+    out: List[str] = []
+    pos = 0
+    while True:
+        match = _HIDDEN_OPEN_RE.search(text, pos)
+        if not match:
+            out.append(text[pos:])
+            break
+        out.append(text[pos:match.start()])
+        out.append(" ")
+        close = re.compile(r"(?is)</" + re.escape(match.group(1)) + r"\s*>").search(
+            text, match.end()
+        )
+        if close is None:
+            break
+        pos = close.end()
+    return "".join(out)
+
+
 def _visible_html_blocks(raw_html: Any) -> str:
     text = str(raw_html or "")
-    text = _COMMENT_RE.sub(" ", text)
-    text = _BLOCK_TAG_RE.sub(" ", text)
+    text = _strip_html_comments(text)
+    text = _strip_hidden_html(text)
     body = re.search(r"(?is)<body\b[^>]*>(.*?)(?:</body\s*>|$)", text)
     if body:
         text = body.group(1)
@@ -167,15 +205,16 @@ def visible_html_segments(raw_html: Any) -> List[str]:
     return blocks
 
 
-def _phrase_occurs(tokens: Sequence[str], phrase: Any, *,
-                   reject_next: Optional[Sequence[str]] = None,
-                   reject_prev: Optional[Sequence[str]] = None) -> bool:
+def _phrase_spans(tokens: Sequence[str], phrase: Any, *,
+                  reject_next: Optional[Sequence[str]] = None,
+                  reject_prev: Optional[Sequence[str]] = None) -> List[Tuple[int, int]]:
     needle = _tokens(phrase)
     if not needle:
-        return False
+        return []
     size = len(needle)
     next_bad = set(reject_next or ())
     prev_bad = set(reject_prev or ())
+    spans: List[Tuple[int, int]] = []
     for index in range(0, len(tokens) - size + 1):
         if list(tokens[index:index + size]) != needle:
             continue
@@ -186,8 +225,14 @@ def _phrase_occurs(tokens: Sequence[str], phrase: Any, *,
             continue
         if index > 0 and tokens[index - 1] in prev_bad:
             continue
-        return True
-    return False
+        spans.append((index, index + size))
+    return spans
+
+
+def _phrase_occurs(tokens: Sequence[str], phrase: Any, *,
+                   reject_next: Optional[Sequence[str]] = None,
+                   reject_prev: Optional[Sequence[str]] = None) -> bool:
+    return bool(_phrase_spans(tokens, phrase, reject_next=reject_next, reject_prev=reject_prev))
 
 
 def _team_supported(tokens: Sequence[str], team: Any) -> Tuple[bool, Optional[str]]:
@@ -201,24 +246,52 @@ def _team_supported(tokens: Sequence[str], team: Any) -> Tuple[bool, Optional[st
     return False, None
 
 
-def _status_supported(tokens: Sequence[str], status: Any) -> Tuple[bool, Optional[str]]:
+def _status_spans(tokens: Sequence[str], status: Any) -> List[Tuple[int, int, str]]:
     status_key = str(status or "").strip()
     if not status_key:
-        return False, None
+        return []
     for phrase in STATUS_CONTRADICTIONS.get(status_key, ()):
         if _phrase_occurs(tokens, phrase):
-            return False, None
+            return []
+    spans: List[Tuple[int, int, str]] = []
     for phrase in STATUS_PHRASES.get(status_key, (status_key,)):
         if status_key == "out" and _tokens(phrase) == ["out"]:
-            if _phrase_occurs(tokens, phrase, reject_next=("of",)):
-                return True, "out"
+            for start, end in _phrase_spans(tokens, phrase, reject_next=("of",)):
+                spans.append((start, end, "out"))
             continue
-        if _phrase_occurs(tokens, phrase):
-            return True, " ".join(_tokens(phrase))
+        for start, end in _phrase_spans(tokens, phrase):
+            spans.append((start, end, " ".join(_tokens(phrase))))
     if _tokens(status_key) == ["out"]:
-        if _phrase_occurs(tokens, "out", reject_next=("of",)):
-            return True, "out"
-    return False, None
+        for start, end in _phrase_spans(tokens, "out", reject_next=("of",)):
+            spans.append((start, end, "out"))
+    unique: List[Tuple[int, int, str]] = []
+    seen = set()
+    for start, end, evidence in sorted(spans):
+        key = (start, end, evidence)
+        if key not in seen:
+            seen.add(key)
+            unique.append(key)
+    return unique
+
+
+def _player_status_evidence(tokens: Sequence[str], player_spans: Sequence[Tuple[int, int]],
+                            status_spans: Sequence[Tuple[int, int, str]]) -> Optional[str]:
+    """Require status to refer to the claimed player in the same short clause."""
+    for p_start, p_end in player_spans:
+        for s_start, s_end, evidence in status_spans:
+            if s_start >= p_end and s_start - p_end <= 8:
+                between = tokens[p_end:s_start]
+                if "other" in between:
+                    continue
+                return evidence
+    return None
+
+
+def _status_supported(tokens: Sequence[str], status: Any) -> Tuple[bool, Optional[str]]:
+    spans = _status_spans(tokens, status)
+    if not spans:
+        return False, None
+    return True, spans[0][2]
 
 
 def _game_supported(tokens: Sequence[str], game: Any) -> Tuple[bool, Optional[str]]:
@@ -255,18 +328,24 @@ def verify_official_content(record: Mapping[str, Any]) -> Dict[str, Any]:
     evaluated: List[Dict[str, Any]] = []
     for segment in visible_html_segments(record.get("raw_text")):
         tokens = _tokens(segment)
-        player_ok = bool(player_claim) and _phrase_occurs(tokens, player_claim)
+        player_spans = _phrase_spans(tokens, player_claim) if player_claim else []
+        player_ok = bool(player_spans)
         team_ok, team_match = _team_supported(tokens, record.get("team"))
-        status_ok, status_match = _status_supported(tokens, record.get("status"))
+        status_spans = _status_spans(tokens, record.get("status"))
+        linked_evidence = _player_status_evidence(tokens, player_spans, status_spans)
+        status_present = bool(status_spans)
+        status_linked = linked_evidence is not None
+        status_match = linked_evidence or (status_spans[0][2] if status_spans else None)
         game_ok, game_match = _game_supported(tokens, record.get("game"))
         evaluated.append({
-            "player": player_ok, "team": team_ok, "status": status_ok, "game": game_ok,
+            "player": player_ok, "team": team_ok, "status": status_present,
+            "status_linked": status_linked, "game": game_ok,
             "team_evidence": team_match, "status_evidence": status_match,
             "game_evidence": game_match,
         })
     full = next((item for item in evaluated if all(
         item[key] for key in ("player", "team", "status", "game")
-    )), None)
+    ) and item["status_linked"]), None)
     if full is not None:
         chosen = full
     else:
@@ -278,7 +357,7 @@ def verify_official_content(record: Mapping[str, Any]) -> Dict[str, Any]:
         )) if pool else None
     player_ok = bool(chosen and chosen["player"])
     team_ok = bool(chosen and chosen["team"])
-    status_ok = bool(chosen and chosen["status"])
+    status_ok = bool(chosen and chosen["status"] and chosen["status_linked"])
     game_ok = bool(chosen and chosen["game"])
     missing = []
     if not player_ok:
@@ -708,6 +787,12 @@ class IndependentSigner48:
             meta = dict(built_doc.get("meta") or {})
             if not isinstance(document, Mapping) or not isinstance(document.get("games"), list):
                 raise ArchiveError("SNAPSHOT_DOCUMENT_INVALID", "builder did not return document games")
+            try:
+                meta_season = int(meta.get("season"))
+            except (TypeError, ValueError):
+                raise ArchiveError("EVIDENCE_SCOPE_MISMATCH", "built season missing or invalid") from None
+            if meta_season != int(job["season"]):
+                raise ArchiveError("EVIDENCE_SCOPE_MISMATCH", "built season differs from job")
             if int(meta.get("week", -1)) != int(job["week"]):
                 raise ArchiveError("EVIDENCE_SCOPE_MISMATCH", "built week differs from job")
             if iso_us(meta.get("freeze_utc")) != iso_us(freeze):
@@ -736,6 +821,12 @@ class IndependentSigner48:
                 )
             for game in document["games"]:
                 gid = str(game.get("game_id"))
+                try:
+                    game_season = int(game.get("season"))
+                except (TypeError, ValueError):
+                    raise ArchiveError("SLATE_SEASON_MISMATCH", f"{gid}: season missing or invalid") from None
+                if game_season != int(job["season"]):
+                    raise ArchiveError("SLATE_SEASON_MISMATCH", f"{gid}: season differs")
                 if int(game.get("week", -1)) != int(job["week"]):
                     raise ArchiveError("SLATE_WEEK_MISMATCH", f"{gid}: week differs")
                 if find_forbidden_keys(dict(game)):

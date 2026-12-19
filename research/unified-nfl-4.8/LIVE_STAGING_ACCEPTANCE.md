@@ -16,12 +16,13 @@ Preserve official ForecastEdge predictions, Model B, KILLA B and NO BET.
       regular file or env fallback; independent from other secrets; publication
       rejects signer/intake/enqueuer configuration names.
 - [x] Independent signer fetches allowlisted HTTPS, validates redirects,
-      publication/retrieval timestamps, visible-HTML single-segment
-      player/team/status/current-game attribution (rejecting other-player,
-      previous-game, wrong-opponent, missing-game, mismatch and negation
-      cases), independently derived full slate, canonical document file/text
-      match and signs canonical v2 bindings. No API accepts caller-supplied
-      document/digest.
+      publication/retrieval timestamps,       visible-HTML single-segment
+      player/team/status/current-game attribution (rejecting other-player in
+      the same sentence, previous-game, wrong-opponent, missing-game, mismatch,
+      negated-status, hidden-script and unclosed-script cases), wrong-season
+      game/game-ID/slate/meta validation, independently derived full slate,
+      canonical document file/text match and signs canonical v2 bindings. No
+      API accepts caller-supplied document/digest.
 - [x] Published card game IDs must exactly equal signed slate IDs in both
       Python and SQL guards; same-count substituted, missing, duplicate and
       extra games fail closed.
@@ -63,8 +64,8 @@ Preserve official ForecastEdge predictions, Model B, KILLA B and NO BET.
      service (owner-only file preferred, otherwise env fallback), and store
      the verifier copy in locked `bfo_research26.research48_attestation_keys`.
    - Never paste it in chat, logs, SQL, repo or the publication worker.
-   - Confirm it differs from receipt, tick, worker, intake, enqueuer and
-     publishable keys. Provision separate `bfo_research_intake` restricted JWT
+   - Confirm it differs from receipt, tick, worker, intake, enqueuer, wake
+     HMAC and publishable keys. Provision separate `bfo_research_intake` restricted JWT
      for the signer and `bfo_research_publisher` restricted JWT for publication.
    - For the free GitHub-hosted schedule, configure repository secrets
      `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `RESEARCH45_INTAKE_KEY`,
@@ -84,22 +85,25 @@ Preserve official ForecastEdge predictions, Model B, KILLA B and NO BET.
      `RESEARCH42_SCHEMA=bfo_research26`, `RESEARCH42_RECEIPT_KEY_ID`,
      `RESEARCH44_STAGING_MODE=0`, `RESEARCH48_PROSPECTIVE_MODE=1`.
    - Do not set `RESEARCH48_SIGNER_KEY*`, `RESEARCH48_ATTESTATION_KEY*`,
-     `RESEARCH45_ENQUEUER_KEY` or `RESEARCH45_INTAKE_KEY` on the publication
-     worker; startup fails closed if present.
+     `RESEARCH48_SIGNER_WAKE_HMAC`, `RESEARCH45_ENQUEUER_KEY` or
+     `RESEARCH45_INTAKE_KEY` on the publication worker; startup fails closed if
+     present.
    - Deploy once. If it exits, read the sanitized `CONFIG:` payload; names and
      stable codes only, no values. Pass criteria: `GET /health` returns 200,
      `publication_only: true`, `research_only: true`, `wager: NO BET`, pin
      digests match.
 4. **Scheduler check**:
-   - Confirm existing cron jobs keep their ids, schedules and commands; only
-     after separate approval switch the research tick separately with
-     rollback to the exact previous schedule.
+   - Confirm existing cron jobs keep their ids, schedules and commands
+     (`bfo_research26-worker-tick` routes to `scheduler_wake_worker()`); do not
+     change them.
    - Resolve `SCHEDULER_BLOCKER.md` first. `SCHEDULER_PLAN.md` defines the
-     bounded path: one new separate free Render signer service, one new free
-     Cloudflare wake Worker in the Cloudflare account that owns the saved
-     project secrets (account and plan unverified until credentials are set),
-     separate credentials, and only the 2026-12-23 13:00-15:45 UTC window
-     with at most three wakes.
+     bounded path: one new separate free Render signer service, one separate
+     bounded Supabase pg_cron signer wake job/wrapper using the existing
+     staging account and Vault `RESEARCH48_SIGNER_WAKE_HMAC` (chosen over the
+     Cloudflare wake Worker because it has fewer dependencies with equal
+     security/reliability), separate credentials, and only the 2026-12-23
+     13:00-15:45 UTC window with at most three wakes. No Cloudflare credential
+     is needed for the chosen design.
      Brian's explicit staging-only approval for those four items is required
      before any deployment; the structural candidate migration is a separate
      prerequisite approval. Until then the GitHub Actions schedule is

@@ -68,7 +68,8 @@ class KeyCustodyTests(unittest.TestCase):
         assert_key_independent(ATTESTATION_KEY, env={})
         for name in ("RESEARCH42_RECEIPT_KEY", "RESEARCH42_WORKER_HMAC",
                      "RESEARCH45_WORKER_KEY", "RESEARCH45_PUBLISHER_KEY", "RESEARCH45_ENQUEUER_KEY",
-                     "RESEARCH45_INTAKE_KEY", "SUPABASE_PUBLISHABLE_KEY"):
+                     "RESEARCH45_INTAKE_KEY", "SUPABASE_PUBLISHABLE_KEY",
+                     "RESEARCH48_SIGNER_WAKE_HMAC"):
             with self.subTest(name=name):
                 with self.assertRaises(ArchiveError) as ctx:
                     assert_key_independent(ATTESTATION_KEY, env={name: ATTESTATION_KEY})
@@ -82,6 +83,7 @@ class KeyCustodyTests(unittest.TestCase):
             "RESEARCH48_SIGNER_KEY_FILE": "x",
             "RESEARCH45_ENQUEUER_KEY": "x",
             "RESEARCH45_INTAKE_KEY": "x",
+            "RESEARCH48_SIGNER_WAKE_HMAC": "x",
         }
         self.assertEqual(set(publication_env_violations(bad)), set(bad))
         with self.assertRaises(ArchiveError) as ctx:
@@ -215,7 +217,7 @@ class CanonicalBindingRepairTests(unittest.TestCase):
 
     def test_full_slate_coverage_rejects_missing_extra_duplicate_and_changed_kickoff(self):
         doc = self.fixture["document"]
-        job = {"week": 16, "spec": self.job_spec}
+        job = {"season": 2026, "week": 16, "spec": self.job_spec}
         bound = document_binding(doc, job, self.job_spec)
         self.assertEqual(bound["slate_count"], len(doc["games"]))
         missing_doc = {"games": copy.deepcopy(doc["games"][1:])}
@@ -244,8 +246,48 @@ class CanonicalBindingRepairTests(unittest.TestCase):
         changed = copy.deepcopy(self.fixture)
         changed["document"]["games"][0]["home_score"] = 99
         with self.assertRaises(ArchiveError) as ctx:
-            prefreeze48.canonical_document_fields({"week": 16, "spec": self.job_spec}, changed)
+            prefreeze48.canonical_document_fields(
+                {"season": 2026, "week": 16, "spec": self.job_spec}, changed
+            )
         self.assertEqual(ctx.exception.code, "EVIDENCE_DOCUMENT_HASH_MISMATCH")
+
+    def test_wrong_season_game_meta_job_spec_and_game_id_rejected(self):
+        doc = self.fixture["document"]
+        job = {"season": 2026, "week": 16, "spec": self.job_spec}
+        wrong_game = copy.deepcopy(doc)
+        wrong_game["games"][0]["season"] = 2025
+        with self.assertRaises(ArchiveError) as ctx:
+            document_binding(wrong_game, job, self.job_spec)
+        self.assertEqual(ctx.exception.code, "SLATE_SEASON_MISMATCH")
+        wrong_job = dict(job, season=2025)
+        with self.assertRaises(ArchiveError) as ctx:
+            document_binding(doc, wrong_job, self.job_spec)
+        self.assertEqual(ctx.exception.code, "SLATE_SEASON_MISMATCH")
+        wrong_spec = copy.deepcopy(self.job_spec)
+        wrong_spec["season"] = 2025
+        with self.assertRaises(ArchiveError) as ctx:
+            document_binding(doc, job, wrong_spec)
+        self.assertEqual(ctx.exception.code, "SLATE_SEASON_MISMATCH")
+        wrong_slate_spec = copy.deepcopy(self.job_spec)
+        wrong_slate_spec["slate"][0]["season"] = 2025
+        with self.assertRaises(ArchiveError) as ctx:
+            document_binding(doc, job, wrong_slate_spec)
+        self.assertEqual(ctx.exception.code, "SLATE_SEASON_MISMATCH")
+        wrong_ids_doc = copy.deepcopy(doc)
+        ids = [str(g["game_id"]) for g in wrong_ids_doc["games"]]
+        for game in wrong_ids_doc["games"]:
+            game["game_id"] = "2025_16_" + str(game["game_id"]).split("_", 2)[2]
+        wrong_ids_spec = copy.deepcopy(self.job_spec)
+        for entry, gid in zip(wrong_ids_spec["slate"], ids):
+            entry["game_id"] = "2025_16_" + gid.split("_", 2)[2]
+        with self.assertRaises(ArchiveError) as ctx:
+            document_binding(wrong_ids_doc, job, wrong_ids_spec)
+        self.assertEqual(ctx.exception.code, "SLATE_SEASON_MISMATCH")
+        wrong_meta = copy.deepcopy(self.fixture)
+        wrong_meta["meta"]["season"] = 2025
+        with self.assertRaises(ArchiveError) as ctx:
+            prefreeze48.canonical_document_fields(job, wrong_meta)
+        self.assertEqual(ctx.exception.code, "EVIDENCE_SCOPE_MISMATCH")
 
     def test_signer_exposes_no_arbitrary_document_or_digest_signing_request(self):
         clock = MutableClock("2026-12-23T15:06:00Z")
@@ -334,6 +376,18 @@ class CanonicalBindingRepairTests(unittest.TestCase):
                 "while Verified Player is healthy.",
                 "player",
             ),
+            "hidden_script_only": (
+                "<script>Jaguars coach said Verified Player is questionable for Week 16 against the Texans.",
+                "player",
+            ),
+            "unclosed_script": (
+                "Jaguars Week 16 update. <script>Verified Player is questionable for Week 16 against the Texans.",
+                "player",
+            ),
+            "script_attribute_with_gt": (
+                "<script data-note='>'>Verified Player is questionable for Week 16 against the Texans.</script>",
+                "player",
+            ),
             "previous_game_last_week": (
                 "Jaguars coach said Verified Player was questionable last week against the Texans.",
                 "game",
@@ -361,6 +415,46 @@ class CanonicalBindingRepairTests(unittest.TestCase):
                 self.assertEqual(rec["reason"], "CONTENT_MISMATCH")
                 self.assertIn(missing_field, rec["content_verification"]["missing"])
                 self.assertEqual(result["verified_events"], [])
+
+        # Same-sentence other-player forms with conjunctions/parentheses must fail.
+        for case_name, body in {
+            "comma_and": (
+                "Other Player is questionable for Week 16 against the Texans, "
+                "and Verified Player is healthy."
+            ),
+            "plain_and": (
+                "Other Player is questionable for Week 16 against the Texans "
+                "and Verified Player is healthy."
+            ),
+            "close_and_other": (
+                "Other Player is questionable and Verified Player is healthy "
+                "for Week 16 against the Texans."
+            ),
+            "parenthetical": (
+                "Other Player is questionable for Week 16 against the Texans "
+                "(Verified Player is healthy)."
+            ),
+            "unclosed_script_body": (
+                "Jaguars Week 16 update <script>Verified Player is questionable "
+                "for Week 16 against the Texans."
+            ),
+        }.items():
+            with self.subTest(case=case_name):
+                result = acquire(page(body))
+                rec = result["records"][0]
+                self.assertEqual(rec["verification"], "REJECTED_UNVERIFIED")
+                self.assertFalse(rec["content_verified"])
+                self.assertEqual(result["verified_events"], [])
+        # Hidden elements never contribute visible text; visible text survives.
+        self.assertNotIn("hiddenclaim", signer48.visible_html_text(
+            "<html><body>safe<script>hiddenclaim"
+        ))
+        self.assertNotIn("hiddenclaim", signer48.visible_html_text(
+            "<html><body><style>.x{}</style>safe<script data-x='>'>hiddenclaim</script></body></html>"
+        ))
+        self.assertIn("safe", signer48.visible_html_text(
+            "<html><body>safe<script>hiddenclaim</script> tail</body></html>"
+        ))
 
         # A record marked VERIFIED without content verification fails closed.
         unverified = copy.deepcopy(self.fixture)

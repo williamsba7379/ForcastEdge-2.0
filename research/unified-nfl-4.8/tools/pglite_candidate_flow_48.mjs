@@ -135,7 +135,7 @@ export function buildDocument(jobInfo) {
   const slate = jobInfo.slate || [{ game_id: jobInfo.gameId, kickoff: iso(jobInfo.kickoff) }];
   return {
     games: slate.map((entry) => ({
-      game_id: entry.game_id, week: 16,
+      game_id: entry.game_id, season: jobInfo.job?.season ?? 2026, week: 16,
       date: entry.kickoff || iso(jobInfo.kickoff),
       home: 'HOME', away: 'AWAY',
     })),
@@ -229,6 +229,8 @@ export function buildCandidateBundle(jobInfo, bindings, { document = bindings.do
     slate_count: bindings.slateIds.length,
     engine_revision: bindings.engine,
     source_manifest_sha256: bindings.manifest,
+    season: jobInfo.job?.season ?? 2026,
+    week: 16,
     freeze_utc: iso(jobInfo.freeze),
     deadline_utc: iso(jobInfo.deadline),
     document_attestation: bindings.docAtt,
@@ -242,7 +244,7 @@ export function buildCandidateBundle(jobInfo, bindings, { document = bindings.do
   const bundle = {
     mode: 'live_free_sources',
     document,
-    meta: { week: 16, freeze_utc: iso(jobInfo.freeze), acquired_at_utc: iso(addSec(jobInfo.freeze, -3600)) },
+    meta: { season: jobInfo.job?.season ?? 2026, week: 16, freeze_utc: iso(jobInfo.freeze), acquired_at_utc: iso(addSec(jobInfo.freeze, -3600)) },
     snapshots_sha256: bindings.docSha,
     document_sha256: bindings.docSha,
     document_hash_version: bindings.docVersion,

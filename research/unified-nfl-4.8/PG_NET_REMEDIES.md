@@ -55,9 +55,14 @@ used by the scheduler.
 - `tools/pgnet_permissions_diagnose.sql`: lists the `net` owner/ACL/effective
   privileges, exact ACL grantors (`supabase_admin`), and every `cron.job`
   row. Read-only.
-- `tools/pgnet_posture_check.sql`: checks the 4.8 posture — wrapper is
-  `SECURITY DEFINER`, no-arg, zero API/PUBLIC `EXECUTE`, and our cron job
-  routes to the wrapper while the other jobs keep their ids. Read-only.
+- `tools/pgnet_posture_check.sql`: checks the actual supported posture — the
+  existing migration 005 wrapper `bfo_research26.scheduler_wake_worker()` is
+  no-arg, `SECURITY DEFINER`, and has zero effective API/PUBLIC `EXECUTE`;
+  `bfo_research26-worker-tick` routes to that exact wrapper while every other
+  cron job keeps its id/schedule/command. The 4.8 review candidate adds no
+  wrapper, so this script does not look for a 4.8 `scheduler48_*` function.
+  Read-only; if anything differs, report NO-GO and do not re-apply migration
+  008 or run broad `net` revokes.
 
 The former `tools/pgnet_lockdown_admin.sql` is unsafe and not part of this
 candidate: running broad `REVOKE`s on `net` as `postgres` is unsupported on
@@ -71,5 +76,7 @@ Supabase and breaks `pg_net`/`pg_cron`. Do not run it.
 2. After separate approval, apply the candidate as `postgres` in the isolated
    staging project; it leaves `supabase_admin` `net` grants untouched.
 3. Run both read-only SQL files above and record the output. Confirm all
-   existing scheduler rows (including our cron job id/command) are unchanged.
+   existing scheduler rows (including the existing
+   `bfo_research26-worker-tick` job id/command) are unchanged. Do not re-apply
+   original migration 008 or a new scheduler from these checks.
 4. LIVE_STAGING_ACCEPTANCE.md records the full approval-gated procedure.

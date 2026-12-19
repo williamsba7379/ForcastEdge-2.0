@@ -276,7 +276,7 @@ try {
     changed.message || JSON.stringify({ ok: changed.ok, rows: changed.rows }));
 
   // Missing/extra slate game rejected against job spec slate.
-  const altDoc = { games: [{ game_id: 'other-game', week: 16, date: job1.job.kickoffs?.[0] || iso(job1.kickoff) }] };
+  const altDoc = { games: [{ game_id: 'other-game', season: 2026, week: 16, date: job1.job.kickoffs?.[0] || iso(job1.kickoff) }] };
   const altBindings = computeCandidateBindings(job1, items1, altDoc);
   const altBundle = buildCandidateBundle(job1, altBindings);
   await db.exec('savepoint bad_slate');
@@ -288,6 +288,35 @@ try {
   await db.exec('release savepoint bad_slate');
   check('missing/extra slate game rejected',
     !slateBad.ok && /G48_SLATE_COVERAGE_MISMATCH/.test(slateBad.message), slateBad.message);
+
+  // Wrong-season game metadata rejected (even with matching document hashes).
+  const wrongSeasonDoc = buildDocument(job1);
+  wrongSeasonDoc.games[0].season = 2025;
+  const wrongSeasonBindings = computeCandidateBindings(job1, items1, wrongSeasonDoc);
+  const wrongSeasonBundle = buildCandidateBundle(job1, wrongSeasonBindings);
+  await db.exec('savepoint wrong_season_game');
+  const wrongSeason = await tryQuery(db,
+    `select bfo_research26.seal_research_bundle($1,$2,$3,$4,$5,$6,$7,$8) as r`,
+    [job1.job.id, wrongSeasonBundle.bundleText, wrongSeasonBundle.bundleSha, wrongSeasonBindings.docSha,
+     wrongSeasonBindings.keysSha, wrongSeasonBindings.setSha, wrongSeasonBindings.pred, 2]);
+  await db.exec('rollback to savepoint wrong_season_game');
+  await db.exec('release savepoint wrong_season_game');
+  check('wrong-season game metadata rejected',
+    !wrongSeason.ok && /G48_SLATE_INVALID/.test(wrongSeason.message), wrongSeason.message);
+
+  // Wrong-season bundle metadata rejected.
+  const wrongMetaBundle = buildCandidateBundle(job1, bindings1, {
+    overrides: { meta: { season: 2025 } },
+  });
+  await db.exec('savepoint wrong_season_meta');
+  const wrongMeta = await tryQuery(db,
+    `select bfo_research26.seal_research_bundle($1,$2,$3,$4,$5,$6,$7,$8) as r`,
+    [job1.job.id, wrongMetaBundle.bundleText, wrongMetaBundle.bundleSha, bindings1.docSha,
+     bindings1.keysSha, bindings1.setSha, bindings1.pred, 2]);
+  await db.exec('rollback to savepoint wrong_season_meta');
+  await db.exec('release savepoint wrong_season_meta');
+  check('wrong-season bundle metadata rejected',
+    !wrongMeta.ok && /G48_META_SCOPE_MISMATCH/.test(wrongMeta.message), wrongMeta.message);
 
   // Unverified/late official record in bundle rejected.
   const unverified = buildCandidateBundle(job1, bindings1, {

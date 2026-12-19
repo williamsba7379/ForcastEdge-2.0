@@ -169,6 +169,12 @@ def canonical_document_fields(job: Mapping[str, Any], built: Mapping[str, Any]) 
     if declared is not None and str(declared) != bound["document_sha256"]:
         raise ArchiveError("EVIDENCE_DOCUMENT_HASH_MISMATCH", "declared snapshot digest differs from canonical document")
     meta = built.get("meta") if isinstance(built.get("meta"), Mapping) else {}
+    try:
+        meta_season = int(meta.get("season"))
+    except (TypeError, ValueError):
+        raise ArchiveError("EVIDENCE_SCOPE_MISMATCH", "acquired evidence season missing or invalid") from None
+    if meta_season != int(job["season"]):
+        raise ArchiveError("EVIDENCE_SCOPE_MISMATCH", "acquired evidence season differs from job")
     if int(meta.get("week", -1)) != int(job["week"]):
         raise ArchiveError("EVIDENCE_SCOPE_MISMATCH", "acquired evidence week differs from job")
     if meta.get("freeze_utc") and iso_us(meta["freeze_utc"]) != iso_us(job["freeze_at"]):

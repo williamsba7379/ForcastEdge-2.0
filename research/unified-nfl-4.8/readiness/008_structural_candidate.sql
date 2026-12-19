@@ -504,6 +504,10 @@ begin
     if v_meta ->> 'version' is distinct from 'bfo_research48.bundle.v2' then
         raise exception 'G48_BUNDLE_VERSION_REQUIRED' using errcode = '22023';
     end if;
+    if v_meta ->> 'season' is distinct from j.season::text
+       or v_meta ->> 'week' is distinct from j.week::text then
+        raise exception 'G48_META_SCOPE_MISMATCH' using errcode = '22023';
+    end if;
     v_doc := bundle -> 'document';
     if jsonb_typeof(v_doc) is distinct from 'object'
        or jsonb_typeof(v_doc -> 'games') is distinct from 'array'
@@ -535,6 +539,11 @@ begin
             where g ->> 'game_id' is null or length(g ->> 'game_id') = 0
                or position(E'\n' in (g ->> 'game_id')) > 0
                or position(E'\r' in (g ->> 'game_id')) > 0
+               or (g ->> 'game_id') ~ '^[0-9]{4}_'
+                  and split_part(g ->> 'game_id', '_', 1) <> j.season::text
+               or (g ->> 'season') is null
+                  or not ((g ->> 'season') ~ '^[0-9]{4}$')
+                  or (g ->> 'season')::int <> j.season
                or (g ->> 'week') is null or (g ->> 'week')::int <> j.week
        ) then
         raise exception 'G48_SLATE_INVALID' using errcode = '22023';

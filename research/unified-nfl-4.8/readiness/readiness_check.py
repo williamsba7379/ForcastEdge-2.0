@@ -6,7 +6,11 @@ REQUIRED = frozenset({'SUPABASE_URL', 'SUPABASE_PUBLISHABLE_KEY',
 GATES = ('owner_remedy_verified', 'all_seven_schedulers_preserved',
     'restricted_rpc_verified', 'independent_signer_verified',
     'document_binding_verified', 'real_acquisition_verified',
-    'restart_and_deadline_verified', 'receipt_and_phone_verified')
+    'restart_and_deadline_verified', 'receipt_and_phone_verified',
+    'independent_scheduler_verified', 'separate_claim_windows_verified',
+    'card_slate_equality_verified', 'official_attribution_verified',
+    'season_scope_verified', 'hidden_script_rejection_verified',
+    'pgnet_posture_verified')
 
 
 def readiness(direct_names, group_names=None, evidence=None):
@@ -24,6 +28,8 @@ def readiness(direct_names, group_names=None, evidence=None):
         blockers.append('signing_key_on_publication_worker')
     if known & {'RESEARCH45_ENQUEUER_KEY', 'RESEARCH45_INTAKE_KEY'}:
         blockers.append('enqueuer_key_on_publication_worker')
+    if 'RESEARCH48_SIGNER_WAKE_HMAC' in known:
+        blockers.append('wake_hmac_on_publication_worker')
     return {'status': 'NO-GO' if blockers else 'READY_FOR_APPROVAL',
             'missing_names': missing, 'blockers': blockers,
             'research_only': True, 'wager': 'NO BET'}
@@ -64,6 +70,21 @@ class Tests(unittest.TestCase):
             with self.subTest(name=name):
                 self.assertIn('enqueuer_key_on_publication_worker',
                               readiness(REQUIRED | {name}, [], self.good)['blockers'])
+
+    def test_wake_hmac_forbidden_on_publication(self):
+        result = readiness(REQUIRED | {'RESEARCH48_SIGNER_WAKE_HMAC'}, [], self.good)
+        self.assertIn('wake_hmac_on_publication_worker', result['blockers'])
+
+    def test_scheduler_claim_slate_attribution_season_hidden_and_posture_gates_required(self):
+        for gate in ('independent_scheduler_verified', 'separate_claim_windows_verified',
+                     'card_slate_equality_verified', 'official_attribution_verified',
+                     'season_scope_verified', 'hidden_script_rejection_verified',
+                     'pgnet_posture_verified'):
+            with self.subTest(gate=gate):
+                self.assertIn(gate, GATES)
+                result = readiness(REQUIRED, [], {**self.good, gate: False})
+                self.assertIn(gate, result['blockers'])
+                self.assertEqual(result['status'], 'NO-GO')
 
     def test_never_authorizes_deploy(self):
         self.assertEqual(readiness(REQUIRED, [], self.good)['status'], 'READY_FOR_APPROVAL')
