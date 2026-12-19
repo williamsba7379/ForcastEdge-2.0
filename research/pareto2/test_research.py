@@ -10,6 +10,9 @@ class TestResearch(unittest.TestCase):
             same_team_attempts=[80,80],starter_aya=8,baseline_aya=6)
     def adjust(self,**kw):
         return qb_delta(dict(self.q,**kw),self.t,self.q['game'],'DET')
+    def test_packet(self):
+        for changes in [dict(stats_asof='2023-09-19T15:00Z'),dict(stats_asof='2023-09-19T13:01Z'),dict(source='   '),dict(starter=' '),dict(baseline=' '),dict(captured='bad'),dict(starter=' OLD ')]:
+            self.assertEqual(self.adjust(**changes),0)
     def test_cap(self):
         self.assertEqual(self.adjust(starter_aya=25),3)
         self.assertEqual(self.adjust(starter_aya=-5),-3)

@@ -22,15 +22,19 @@ def fit(rows,year):
         return wins,-sum((i-j)**2 for i,j in zip(w,BASE))
     return max(candidates,key=key)
 def qb_delta(e,freeze,game,team):
-    if not e:return 0
+    if not isinstance(e,dict):return 0
     if (e.get('game')!=game or e.get('team')!=team or e.get('official') is not True
         or e.get('reviewed') is not True or not e.get('source') or not e.get('starter')
         or not e.get('baseline') or e['starter']==e['baseline']):return 0
-    for t in ('published','captured','stats_asof'):
-        if not e.get(t) or not dt.fromisoformat(e[t])<freeze:return 0
-    if not dt.fromisoformat(e['published'])<=dt.fromisoformat(e['captured']):return 0
+    if any(not isinstance(e.get(k),str) or not e[k].strip() for k in ('starter','baseline','source')):return 0
+    if e['starter'].strip().casefold()==e['baseline'].strip().casefold():return 0
+    try:
+        a,p,c=(dt.fromisoformat(e[k]) for k in ('stats_asof','published','captured'))
+        if any(t.tzinfo is None for t in (a,p,c,freeze)) or not a<=p<=c<freeze:return 0
+    except (TypeError,ValueError,KeyError):return 0
     attempts=e.get('same_team_attempts',[])
-    if len(attempts)!=2 or not all(type(v)==int and v>=80 for v in attempts):return 0
+    if not isinstance(attempts,(list,tuple)) or len(attempts)!=2 or not all(type(v)==int and v>=80 for v in attempts):return 0
+    if any(type(e.get(t)) not in (int,float) for t in ("starter_aya","baseline_aya")):return 0
     delta=.35*(e['starter_aya']-e['baseline_aya'])
     if not math.isfinite(delta):raise ValueError('AYA')
     return max(-3,min(3,delta))

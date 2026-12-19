@@ -1,3 +1,5 @@
+> Pareto 3.0 maintenance note (19 Dec 2026). The original 19 tests now include one additional QB test for 20 total. The old ZIP had 42 file checksums, not 42 tests. The rebuild pins scheduled kickoff from raw/qb.csv and requires stats_asof <= published <= captured < freeze with timezone-aware datetimes and nonblank evidence. Historical output hashes are unchanged. See ../pareto3/README.md for the current audit.
+
 # ForecastEdge NFL Pareto 2.0 | Buffy verification brief
 
 Research only · 19 December 2026 · NO BET

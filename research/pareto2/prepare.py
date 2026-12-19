@@ -26,10 +26,17 @@ def build(root):
             else: scores[k]=[games[k]['kickoff'],*s]
     assert len(scores)==1024 and len(games)==894
     qb=defaultdict(lambda:[0,0])
+    schedule={}
     for x in read(root/'qb.csv'):
+        k=x['game_id']
+        t=dt.fromisoformat(x['kickoff_utc'])
+        assert schedule.setdefault(k,t)==t
         v=qb[x['game_id'],x['team']]
         v[0]+=int(x['sacks_suffered'])
         v[1]+=int(x['dropbacks'])
+    assert schedule.keys()==scores.keys()
+    for k,t in schedule.items():
+        scores[k][0]=t.isoformat(timespec='minutes').replace('+00:00','Z')
     ev=defaultdict(list)
     for x in read(root/'evidence.csv'):
         if x['evidence_type']=='ACTUAL_GAME_STARTER' or not x['timestamp_utc']:continue
