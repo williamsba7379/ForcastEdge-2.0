@@ -1,0 +1,13 @@
+test_current_render_names (__main__.Tests.test_current_render_names) ... ok
+test_each_gate_required (__main__.Tests.test_each_gate_required) ... ok
+test_enqueuer_secret_forbidden (__main__.Tests.test_enqueuer_secret_forbidden) ... ok
+test_group_names_resolve (__main__.Tests.test_group_names_resolve) ... ok
+test_groups_unknown (__main__.Tests.test_groups_unknown) ... ok
+test_never_authorizes_deploy (__main__.Tests.test_never_authorizes_deploy) ... ok
+test_signer_secret_forbidden (__main__.Tests.test_signer_secret_forbidden) ... ok
+test_string_true_rejected (__main__.Tests.test_string_true_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.000s
+
+OK
