@@ -40,6 +40,15 @@ class Pilot(unittest.TestCase):
         self.assertRaises(ValueError,self.lock)
     def test_tamper(self):self.assertRaises(ValueError,self.score,'edit')
     def test_receipt(self):self.assertRaises(ValueError,self.score,'late')
+    def test_stale_slate(self):
+        self.s['captured']='2026-11-01T12:00Z'
+        self.assertRaises(ValueError,self.lock)
+    def test_stale_feed(self):
+        self.row['captured']='2026-11-01T12:00Z'
+        self.assertRaises(ValueError,self.lock)
+    def test_future_feed(self):
+        self.row['captured']='2026-12-23T16:00Z'
+        self.assertRaises(ValueError,self.lock)
     def test_gap(self):
         del self.f[self.k]
         self.assertRaises(ValueError,self.lock)
