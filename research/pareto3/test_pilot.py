@@ -65,6 +65,20 @@ class Pilot(unittest.TestCase):
         self.assertEqual(self.lock()['picks'][self.k]['evidence']['WAS'],{'ol':'unknown','qb':'unknown'})
     def test_qb(self):self.assertAlmostEqual(self.note()['qb'],.7)
     def test_line(self):self.assertEqual(self.note()['ol']['LT'],'out')
+    def test_stale_qb_capture(self):
+        self.packet['qb'].update(published='2026-12-01T12:00Z',captured='2026-12-02T12:00Z',stats_asof='2026-11-30T12:00Z')
+        self.row['evidence']['WAS']=self.packet
+        self.assertRaises(ValueError,self.lock)
+    def test_stale_ol_capture(self):
+        self.packet['ol'][0].update(published='2026-12-01T12:00Z',captured='2026-12-02T12:00Z')
+        self.row['evidence']['WAS']=self.packet
+        self.assertRaises(ValueError,self.lock)
+    def test_nonfinite_qb(self):
+        self.packet['qb']['starter_aya']=float('inf')
+        self.assertRaises(ValueError,self.note)
+    def test_current_evidence(self):
+        self.row['evidence']['WAS']=self.packet
+        self.assertAlmostEqual(self.lock()['picks'][self.k]['evidence']['WAS']['qb'],.7)
     def test_partial(self):
         self.packet['ol'].pop()
         self.assertRaises(ValueError,self.note)
