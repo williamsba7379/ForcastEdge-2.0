@@ -22,7 +22,7 @@ The pilot audit could not check the vendor verification package. This note recor
 
 3. **The 50 reconstructed content files verify internally.**
    - `SHA256SUMS.reconstructed` contains 12 files under `research/pareto2`, 10 under `research/pareto3`, 19 under `research/selective-cohort-2.1`, 2 under `research/causal-factor-attribution-2.3`, and 7 under `raw/` (total 50).
-   - `sha256sum -c` reports **50/50 OK**. See `logs/reconstructed_manifest_check.log`.
+   - On upstream `294357f`, `sha256sum -c` reports **50/50 OK** for `SHA256SUMS.reconstructed`. See `logs/reconstructed_manifest_check.log`. On repair `7665f37`, `SHA256SUMS.reconstructed.repair` updates the three repaired file hashes and also reports **50/50 OK** (`logs/reconstructed_manifest_repair_check.log`). The base manifest correctly shows three by-design differences on the repair commit.
    - The seven `raw/` copies are reconstructed inputs from the earlier audit workspace. Their file modification time is 2026-12-19 15:59 UTC, not a vendor ZIP extraction time.
    - These hashes prove current workspace consistency only. They do not prove that the reconstructed bytes equal the missing vendor package.
 

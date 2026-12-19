@@ -40,7 +40,8 @@ The primary prospective endpoint is unchanged: **Select wins minus B wins** acro
 - `logs/independent_audit_base.log`, `logs/upset_analysis_base.log` — independent base audit and upset analysis.
 - `scripts/independent_audit.py`, `scripts/pilot_challenge.py`, `scripts/upset_analysis.py`, `scripts/fail_closed_matrix.py` — standard-library research check harnesses.
 - `patches/01_ol_player_id_source_validation.patch` — repair patch for `294357f`.
-- `SHA256SUMS.reconstructed` — 50 reconstructed content file hashes (paths and hashes only; no raw data).
+- `SHA256SUMS.reconstructed` — 50 reconstructed content file hashes for upstream `294357f` (paths and hashes only; no raw data).
+- `SHA256SUMS.reconstructed.repair` — the same 50 paths with updated hashes for the three files changed by repair `7665f37`.
 - `week16/` — templates for source snapshot intake and reviewer attestation.
 - `SHA256SUMS` — SHA-256 manifest for this audit directory. It does not list itself.
 

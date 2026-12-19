@@ -21,7 +21,8 @@
 | Pilot challenge, fresh `7665f37` | 17/17 | `logs/pilot_challenge_repair_7665f37.log`, `results/pilot_challenge_repair_7665f37.json` |
 | Focused fail-closed matrix | 10/10 | `logs/fail_closed_matrix_7665f37.log`, `results/fail_closed_matrix_7665f37.json` |
 | Independent base audit | 68/72 (4 failures) | `logs/independent_audit_base.log`, `results/independent_audit_base.json` |
-| Reconstructed content hashes | 50/50 OK | `logs/reconstructed_manifest_check.log` |
+| Reconstructed content hashes, upstream `294357f` | 50/50 OK | `logs/reconstructed_manifest_check.log`, `SHA256SUMS.reconstructed` |
+| Reconstructed content hashes, repair `7665f37` | 50/50 OK | `logs/reconstructed_manifest_repair_check.log`, `SHA256SUMS.reconstructed.repair` |
 | Remote repair commit equals local | `7665f37` = `7665f37` | `logs/remote_repair_commit_check.log` |
 | Vendor archive search | 173 archives, 0 Pareto 3 vendor hits | `logs/vendor_archive_scan.log` |
 
@@ -46,11 +47,12 @@ See `SHA256SUMS` for the exact SHA-256 hash of every file in this directory exce
 - `REPRODUCIBLE_TESTS.md`
 - `VERIFICATION_MANIFEST.md`
 - `COMMITS.txt`
-- `logs/` — 10 logs covering replay, challenge, fail-closed checks, base audit, upset analysis, vendor scan, manifest check and remote SHA check.
+- `logs/` — 11 logs covering replay, challenge, fail-closed checks, base audit, upset analysis, vendor scan, both content manifest checks and remote SHA check.
 - `results/` — 5 machine-readable JSON results.
 - `scripts/` — 4 standard-library check harnesses.
 - `patches/01_ol_player_id_source_validation.patch`
-- `SHA256SUMS.reconstructed`
+- `SHA256SUMS.reconstructed` — upstream `294357f` content hashes.
+- `SHA256SUMS.reconstructed.repair` — repair `7665f37` content hashes (same paths, three updated hashes).
 - `week16/SOURCE_SNAPSHOT_MANIFEST_TEMPLATE.csv`
 - `week16/REVIEWER_ATTESTATION_TEMPLATE.txt`
 

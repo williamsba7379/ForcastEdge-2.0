@@ -64,7 +64,7 @@ Cumulative changes since `d10e5c0` remain 15 files, all under `research/pareto2`
 
 - Replay exit code 0. Four outputs in `baseline.sha256` match. Replay leaves every tracked file byte-identical (only untracked `raw/`).
 - `294357f` did not change `research/pareto2/form.csv`, `run.py`, `output/*`, `research/pareto3/results.json`, `changes.csv` or `baseline.sha256`; all historical outputs remain identical.
-- Reconstructed 50-file manifest (`SHA256SUMS.reconstructed`) verifies 50/50. No vendor ZIP, vendor `SHA256SUMS` or vendor `COMMITS.txt` is available. The earlier "52 checksum" wording was an inference from 50 reconstructed content files plus two metadata files; it was not a vendor-claimed count. See `VENDOR_CHECKSUM_INVESTIGATION.md`.
+- On upstream `294357f`, reconstructed 50-file manifest (`SHA256SUMS.reconstructed`) verifies 50/50; the repair-commit manifest (`SHA256SUMS.reconstructed.repair`) also verifies 50/50 with updated hashes for the three repaired files. No vendor ZIP, vendor `SHA256SUMS` or vendor `COMMITS.txt` is available. The earlier "52 checksum" wording was an inference from 50 reconstructed content files plus two metadata files; it was not a vendor-claimed count. See `VENDOR_CHECKSUM_INVESTIGATION.md`.
 
 ### Independent reconstruction (72 checks, 68 pass)
 

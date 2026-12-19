@@ -28,13 +28,13 @@ raw/history.json
 raw/qb.csv
 ```
 
-Verify the reconstructed content manifest from the repository root:
+Verify the repair-commit reconstructed content manifest from the repository root:
 
 ```sh
-sha256sum -c research/pareto3/audit/2026-12-19/SHA256SUMS.reconstructed
+sha256sum -c research/pareto3/audit/2026-12-19/SHA256SUMS.reconstructed.repair
 ```
 
-Expected: **50/50 OK**. This confirms reconstructed workspace content only. It does not prove vendor provenance; see `VENDOR_CHECKSUM_INVESTIGATION.md`.
+Expected: **50/50 OK**. Use `SHA256SUMS.reconstructed.repair` at `7665f37`. The base manifest `SHA256SUMS.reconstructed` belongs to upstream `294357f`; on the repair commit it correctly reports three by-design differences (`research/pareto3/README.md`, `test_pilot.py` and `trial.py`). This confirms reconstructed workspace content only. It does not prove vendor provenance; see `VENDOR_CHECKSUM_INVESTIGATION.md`.
 
 ## 3. Run the repaired 55-test replay
 
@@ -85,12 +85,14 @@ In a second fresh directory at upstream `294357f` with the same `raw/` inputs:
 
 ```sh
 cp research/pareto3/audit/2026-12-19/patches/01_ol_player_id_source_validation.patch /tmp/01.patch
+cp research/pareto3/audit/2026-12-19/SHA256SUMS.reconstructed /tmp/SHA256SUMS.reconstructed
 git checkout --detach 294357f604455b4e1e9998dd5f6a604fc24960bc
+sha256sum -c /tmp/SHA256SUMS.reconstructed
 sh research/pareto3/replay.sh
 git apply --check /tmp/01.patch
 ```
 
-Expected: base replay passes **50/50** (20 + 25 + 5), and the repair patch applies cleanly to the base tree. The patch is copied to `/tmp` first because the audit directory exists only on the repair branch, not on upstream `294357f`.
+Expected: base manifest **50/50 OK**, base replay **50/50** (20 + 25 + 5), and the repair patch applies cleanly to the base tree. The patch and manifest are copied to `/tmp` first because the audit directory exists only on the repair branch, not on upstream `294357f`.
 
 Saved base log: `logs/replay_base.log`.
 
