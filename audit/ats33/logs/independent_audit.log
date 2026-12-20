@@ -1,0 +1,36 @@
+{
+  "benchmark_movement_exact": true,
+  "benchmark_path_exact": true,
+  "bootstrap_mismatches": 0,
+  "collector": {
+    "head_sha256": "c3d52daaac3f875688f36b2932b9b5e7d7e71d77eca54ee24c67fd10b61e848d",
+    "present": true,
+    "records": 7,
+    "sources": [
+      "nfldata_games_commits",
+      "open_meteo_forecast",
+      "nflverse_injuries_2026",
+      "nflverse_stats_team_week_2026",
+      "nflverse_weekly_rosters_2026",
+      "nflverse_depth_charts_2026",
+      "nfldata_games_raw"
+    ]
+  },
+  "decisions_mismatches": 0,
+  "feature_max_diff": 0.0,
+  "feature_missing_mismatch": 0,
+  "head": "434cf2fbcebd22519654e0af0555f331185dc9c4",
+  "leakage": {
+    "feature_missing_mismatch": 0,
+    "max_feature_diff": 0.0,
+    "outer_outcome_mutation_unchanged": true,
+    "raw_asset_count": 16,
+    "raw_assets_verified": true
+  },
+  "max_prob_diff": 0.0,
+  "max_stat_p": 0.156,
+  "multiplicity_mismatches": 0,
+  "nested_mismatches": 0,
+  "remote": "434cf2fbcebd22519654e0af0555f331185dc9c4",
+  "table_mismatches": 0
+}

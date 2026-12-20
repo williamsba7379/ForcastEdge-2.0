@@ -1,0 +1,50 @@
+{
+  "movement|full": {
+    "L": 370,
+    "W": 363,
+    "brier": 0.248995,
+    "committed_brier": 0.248995,
+    "committed_picks": 749,
+    "committed_units": -41.678,
+    "exact": true,
+    "picks": 749,
+    "push": 16,
+    "units": -41.678
+  },
+  "movement|select": {
+    "L": 52,
+    "W": 70,
+    "brier": 0.243329,
+    "committed_brier": 0.243329,
+    "committed_picks": 123,
+    "committed_units": 10.885,
+    "exact": true,
+    "picks": 123,
+    "push": 1,
+    "units": 10.885
+  },
+  "path|full": {
+    "L": 360,
+    "W": 372,
+    "brier": 0.248298,
+    "committed_brier": 0.248298,
+    "committed_picks": 748,
+    "committed_units": -21.895,
+    "exact": true,
+    "picks": 748,
+    "push": 16,
+    "units": -21.895
+  },
+  "path|select": {
+    "L": 63,
+    "W": 104,
+    "brier": 0.239482,
+    "committed_brier": 0.239482,
+    "committed_picks": 169,
+    "committed_units": 30.993,
+    "exact": true,
+    "picks": 169,
+    "push": 2,
+    "units": 30.993
+  }
+}
