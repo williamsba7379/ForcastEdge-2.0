@@ -93,7 +93,11 @@ def _validate_jwt(token: Any) -> Dict[str, Any]:
         )
     exp = payload.get("exp")
     import math
-    if type(exp) not in (int, float) or not math.isfinite(exp) or exp <= time.time():
+    try:
+        valid_exp = type(exp) in (int, float) and math.isfinite(exp) and exp > time.time()
+    except (OverflowError, ValueError):
+        valid_exp = False
+    if not valid_exp:
         raise CustodyStoreError("CONFIG_INVALID", "PARETO32_CUSTODY_JWT requires a finite future exp")
     return payload
 
