@@ -247,7 +247,7 @@ def main() -> int:
     parser.add_argument("--timeout", type=int, default=30)
     args = parser.parse_args()
 
-    out_dir: Path = args.out_dir
+    out_dir: Path = args.out_dir.resolve()
     if out_dir.exists() and any(out_dir.iterdir()):
         print(f"refusing to reuse non-empty output directory: {out_dir}", file=sys.stderr)
         return 2
