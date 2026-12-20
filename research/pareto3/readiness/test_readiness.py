@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import csv
 import gzip
+import hashlib
 import json
 import math
 import tempfile
@@ -16,15 +17,18 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from capture_weather import capture_week_weather
+from deadline_plan import assess_archive, build_plan
 from live_adapter import (
-    AdapterError, load_frozen_model_b, load_weather_document, pilot_window,
-    REPO_ROOT,
+    AdapterError, iso_z, load_frozen_model_b, load_weather_document, pilot_window,
+    REPO_ROOT, required_cache_files, validate_weather_document,
+    verify_cache_manifest, verify_prior_week_complete,
 )
 from schedule_verify import load_espn_week, parse_utc, verify_schedule
 from snapshot_manifest import build_manifest, verify_manifest, write_manifest_csv
 from custody import (
     COLLECTOR_REPO, CustodyError, make_handoff, make_receipt_document,
-    verify_independent_receipt, verify_lock_against_handoff,
+    receipt_comment_body, verify_independent_receipt, verify_lock_against_handoff,
 )
 
 ET = ZoneInfo("America/New_York")
@@ -328,32 +332,51 @@ class FrozenArchiveTests(unittest.TestCase):
                                 self.cutoff, self.now)
 
     def test_weather_document_fail_closed(self):
-        weather = {"games": {}}
+        window_start = datetime(2026, 12, 22, 16, 0, tzinfo=timezone.utc)
+        weather = {"generated_at_utc": "2026-12-23T14:30:00Z", "games": {}}
         for gid, info in self.schedule.items():
             weather["games"][gid] = {
                 "forecast_hour_utc": info["kickoff_utc"],
-                "available_at_utc": "2026-12-23T01:00:00Z",
+                "available_at_utc": "2026-12-22T18:00:00Z",
                 "wind_mph": 5.0, "temp_f": 55.0, "precip_mm": 0.0,
             }
         path = self.root / "weather.json"
         path.write_text(json.dumps(weather), encoding="utf-8")
-        self.assertEqual(load_weather_document(path, self.schedule, self.cutoff), weather)
+        self.assertEqual(
+            load_weather_document(path, self.schedule, self.cutoff, window_start, self.now),
+            weather,
+        )
         missing = json.loads(json.dumps(weather))
         missing["games"].pop(sorted(missing["games"])[0])
         path.write_text(json.dumps(missing), encoding="utf-8")
         with self.assertRaises(AdapterError):
-            load_weather_document(path, self.schedule, self.cutoff)
+            load_weather_document(path, self.schedule, self.cutoff, window_start, self.now)
         stale = json.loads(json.dumps(weather))
         gid = sorted(stale["games"])[0]
         stale["games"][gid]["available_at_utc"] = "2026-12-23T16:00:00Z"
         path.write_text(json.dumps(stale), encoding="utf-8")
         with self.assertRaises(AdapterError):
-            load_weather_document(path, self.schedule, self.cutoff)
+            load_weather_document(path, self.schedule, self.cutoff, window_start, self.now)
         bad = json.loads(json.dumps(weather))
         bad["games"][gid]["wind_mph"] = float("nan")
         path.write_text(json.dumps(bad), encoding="utf-8")
         with self.assertRaises(AdapterError):
-            load_weather_document(path, self.schedule, self.cutoff)
+            load_weather_document(path, self.schedule, self.cutoff, window_start, self.now)
+        no_field = json.loads(json.dumps(weather))
+        no_field["games"][gid].pop("wind_mph")
+        with self.assertRaises(AdapterError):
+            validate_weather_document(no_field, self.schedule, self.cutoff, window_start, self.now)
+        wrong_lead = json.loads(json.dumps(weather))
+        wrong_lead["games"][gid].update({
+            "available_at_utc": "2026-12-24T18:00:00Z",
+            "lead_days": 1, "lead_time_hours": 24,
+        })
+        with self.assertRaises(AdapterError):
+            validate_weather_document(wrong_lead, self.schedule, self.cutoff, window_start, self.now)
+        pre_window = json.loads(json.dumps(weather))
+        pre_window["generated_at_utc"] = "2026-12-22T15:59:59Z"
+        with self.assertRaises(AdapterError):
+            validate_weather_document(pre_window, self.schedule, self.cutoff, window_start, self.now)
 
     def test_pilot_window_boundaries(self):
         start, cutoff = pilot_window(16)
@@ -391,13 +414,26 @@ class CustodyTests(unittest.TestCase):
 
     def _verify(self, receipt=None, commit_date=None, author="reviewer-x",
                 repo=None, sha=None, recorded_now=None, get_json=None, get_raw=None,
-                reviewer="reviewer-x"):
+                reviewer="reviewer-x", comment_date=None, comment_updated=None,
+                comment_author=None, comment_body=None, omit_comment=False):
         receipt = receipt if receipt is not None else self.receipt
         commit_date = commit_date or self.commit_date
+        comment_created = comment_date or commit_date
         repo = repo or self.repo
         sha = sha or self.sha
         now = recorded_now or self.now
         def default_json(path):
+            if path.endswith("/comments"):
+                if omit_comment:
+                    return []
+                return [{
+                    "id": 1,
+                    "commit_id": sha,
+                    "body": comment_body if comment_body is not None else receipt_comment_body(receipt),
+                    "user": {"login": comment_author or reviewer},
+                    "created_at": comment_created,
+                    "updated_at": comment_updated or comment_created,
+                }]
             return {
                 "sha": sha, "author": {"login": author}, "committer": {"login": author},
                 "commit": {
@@ -452,6 +488,26 @@ class CustodyTests(unittest.TestCase):
         with self.assertRaises(CustodyError):
             self._verify(get_raw=unavailable)
 
+    def test_requires_server_timestamped_commit_comment_and_reviewer_owned_repo(self):
+        with self.assertRaises(CustodyError) as ctx:
+            self._verify(comment_date="2026-12-23T16:00:00Z")
+        self.assertIn("LATE_RECEIPT", str(ctx.exception))
+        with self.assertRaises(CustodyError):
+            self._verify(omit_comment=True)
+        with self.assertRaises(CustodyError):
+            self._verify(comment_body=receipt_comment_body(dict(self.receipt, digest="0" * 64)))
+        with self.assertRaises(CustodyError):
+            self._verify(comment_updated="2026-12-23T15:35:00Z")
+        with self.assertRaises(CustodyError):
+            self._verify(comment_author="someone-else")
+        with self.assertRaises(CustodyError):
+            self._verify(comment_date="2026-12-23T15:40:00Z")
+        with self.assertRaises(CustodyError):
+            self._verify(repo="williamsba7379/other-receipts")
+        with self.assertRaises(CustodyError):
+            self._verify(repo="someone-else/receipts")
+        self.assertEqual(self._verify()["status"], "INDEPENDENT_RECEIPT_VERIFIED")
+
     def test_rejects_collector_repo_and_source_mismatch(self):
         with self.assertRaises(CustodyError):
             self._verify(repo=COLLECTOR_REPO)
@@ -487,6 +543,210 @@ class CustodyTests(unittest.TestCase):
             with self.assertRaises(CustodyError):
                 make_handoff(lock_path, lock, "c" * 40, manifest_info,
                              "same-person", "same-person")
+
+
+class CacheManifestTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        self.cache = self.root / "cache"
+        self.cache.mkdir()
+        self.window_start = datetime(2026, 12, 22, 16, 0, tzinfo=timezone.utc)
+        self.now = datetime(2026, 12, 23, 15, 0, tzinfo=timezone.utc)
+        entries = []
+        for name in required_cache_files():
+            path = self.cache / name
+            path.write_bytes(("unit-test " + name + "\n").encode("utf-8"))
+            data = path.read_bytes()
+            entries.append({
+                "name": name,
+                "bytes": len(data),
+                "sha256": hashlib.sha256(data).hexdigest(),
+            })
+        self.manifest = {
+            "generated_at_utc": "2026-12-23T14:30:00Z",
+            "retrieved_at_utc": "2026-12-23T14:30:00Z",
+            "files": entries,
+        }
+        self._write_weather()
+        self._write_manifest()
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def _write_weather(self):
+        data = b'{"games":{}}\n'
+        self.weather = self.cache / "weather_pregame.json"
+        self.weather.write_bytes(data)
+        self.manifest["weather_file"] = self.weather.name
+        self.manifest["weather_file_bytes"] = len(data)
+        self.manifest["weather_file_sha256"] = hashlib.sha256(data).hexdigest()
+
+    def _write_manifest(self):
+        (self.cache / "input_manifest.json").write_text(
+            json.dumps(self.manifest, indent=2) + "\n", encoding="utf-8"
+        )
+
+    def test_accepts_complete_hash_bound_cache(self):
+        result = verify_cache_manifest(self.cache, self.now, self.window_start)
+        self.assertEqual(result["weather_file"], "weather_pregame.json")
+        self.assertEqual(len(result["files"]), 17)
+
+    def test_rejects_unlisted_missing_tampered_and_stale_manifest(self):
+        rogue = self.cache / "rogue.csv.gz"
+        rogue.write_text("x\n", encoding="utf-8")
+        with self.assertRaises(AdapterError):
+            verify_cache_manifest(self.cache, self.now, self.window_start)
+        rogue.unlink()
+        required = self.cache / "stats_team_week_2023.csv.gz"
+        saved = required.read_bytes()
+        required.unlink()
+        with self.assertRaises(AdapterError):
+            verify_cache_manifest(self.cache, self.now, self.window_start)
+        required.write_bytes(saved)
+        old_weather_hash = self.manifest["weather_file_sha256"]
+        self.manifest["weather_file_sha256"] = "0" * 64
+        self._write_manifest()
+        with self.assertRaises(AdapterError):
+            verify_cache_manifest(self.cache, self.now, self.window_start)
+        self.manifest["weather_file_sha256"] = old_weather_hash
+        self.manifest["retrieved_at_utc"] = "2026-12-22T15:59:59Z"
+        self._write_manifest()
+        with self.assertRaises(AdapterError):
+            verify_cache_manifest(self.cache, self.now, self.window_start)
+
+
+class PriorWeekTests(unittest.TestCase):
+    def _games(self):
+        teams = sorted(TEAM_FULL)
+        return [{
+            "season": 2026, "week": 15,
+            "game_id": f"2026_15_{teams[i]}_{teams[i + 1]}",
+            "home": teams[i + 1], "away": teams[i],
+            "home_score": 20.0, "away_score": 10.0,
+            "date": "2026-12-15T01:15:00Z",
+        } for i in range(0, len(teams), 2)]
+
+    def test_accepts_complete_prior_week_and_rejects_missing_score(self):
+        cutoff = datetime(2026, 12, 23, 16, 0, tzinfo=timezone.utc)
+        games = self._games()
+        self.assertEqual(verify_prior_week_complete(games, 16, cutoff)["games"], 16)
+        missing_score = [dict(g) for g in games]
+        missing_score[0]["home_score"] = None
+        with self.assertRaises(AdapterError):
+            verify_prior_week_complete(missing_score, 16, cutoff)
+        missing_game = [dict(g) for g in games[:-1]]
+        with self.assertRaises(AdapterError):
+            verify_prior_week_complete(missing_game, 16, cutoff)
+        duplicate_team = [dict(g) for g in games]
+        duplicate_team[1]["home"] = duplicate_team[0]["home"]
+        with self.assertRaises(AdapterError):
+            verify_prior_week_complete(duplicate_team, 16, cutoff)
+
+
+class DeadlineTests(unittest.TestCase):
+    def test_slot_classification_and_archive_assessment(self):
+        plan = build_plan(16)
+        self.assertEqual(plan["cutoff"], "2026-12-23T16:00:00Z")
+        self.assertEqual(plan["operational_checkpoints"]["latest_recommended_lock"],
+                         "2026-12-23T15:30:00Z")
+        slots = {s["name"]: s for s in plan["production_slots"]}
+        self.assertFalse(slots["prospective_wednesday_guard"]["before_cutoff"])
+        self.assertFalse(slots["prospective_wednesday_guard"]["can_supply_frozen_b"])
+        self.assertTrue(slots["four_model_wednesday_first"]["can_supply_frozen_b"])
+        self.assertEqual(slots["four_model_wednesday_first"]["minutes_relative_to_cutoff"], -45)
+        cutoff = datetime(2026, 12, 23, 16, 0, tzinfo=timezone.utc)
+        self.assertTrue(assess_archive("2026-12-23T15:59:59Z", cutoff, cutoff)["eligible"])
+        self.assertFalse(assess_archive("2026-12-23T16:00:00Z", cutoff, cutoff)["eligible"])
+        self.assertFalse(assess_archive(None, cutoff, cutoff)["eligible"])
+
+    def test_weather_capture_rejects_before_window(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaises(AdapterError):
+                capture_week_weather(
+                    Path(tmp), 16,
+                    now=datetime(2026, 12, 22, 15, 59, tzinfo=timezone.utc),
+                )
+
+
+class WeatherCaptureTests(unittest.TestCase):
+    def test_capture_updates_manifest_with_pre_cutoff_weather(self):
+        now = datetime(2026, 12, 23, 14, 30, tzinfo=timezone.utc)
+        cutoff = datetime(2026, 12, 23, 16, 0, tzinfo=timezone.utc)
+        schedule_doc = _schedule_doc()
+        with tempfile.TemporaryDirectory() as tmp:
+            cache = Path(tmp) / "cache"
+            cache.mkdir()
+            rows = []
+            for g in _week_games(schedule_doc):
+                away, home = REV_FULL[g["away"]], REV_FULL[g["home"]]
+                kick = parse_utc(g["date"]).astimezone(ET)
+                rows.append({
+                    "season": "2026", "week": "16", "game_type": "REG",
+                    "game_id": f"2026_16_{away}_{home}",
+                    "away_team": away, "home_team": home,
+                    "gameday": kick.date().isoformat(), "gametime": kick.strftime("%H:%M"),
+                    "home_score": "", "away_score": "",
+                })
+            fields = ["season", "week", "game_type", "game_id", "away_team", "home_team",
+                      "gameday", "gametime", "home_score", "away_score"]
+            with gzip.open(cache / "games.csv.gz", "wt", encoding="utf-8", newline="") as handle:
+                writer = csv.DictWriter(handle, fieldnames=fields, lineterminator="\n")
+                writer.writeheader()
+                writer.writerows(rows)
+            entries = []
+            for name in required_cache_files():
+                path = cache / name
+                if name != "games.csv.gz":
+                    path.write_bytes(b"dummy\n")
+                data = path.read_bytes()
+                entries.append({
+                    "name": name, "bytes": len(data),
+                    "sha256": hashlib.sha256(data).hexdigest(),
+                })
+            weather = cache / "weather_pregame.json"
+            weather.write_text('{"games":{}}\n', encoding="utf-8")
+            data = weather.read_bytes()
+            manifest = {
+                "generated_at_utc": "2026-12-23T14:25:00Z",
+                "retrieved_at_utc": "2026-12-23T14:25:00Z",
+                "files": entries,
+                "weather_file": weather.name,
+                "weather_file_bytes": len(data),
+                "weather_file_sha256": hashlib.sha256(data).hexdigest(),
+            }
+            (cache / "input_manifest.json").write_text(
+                json.dumps(manifest, indent=2) + "\n", encoding="utf-8"
+            )
+
+            def fetcher(targets):
+                games = {}
+                for target in targets:
+                    kick = parse_utc(target["date"])
+                    valid = kick.replace(minute=0, second=0, microsecond=0)
+                    available = valid - timedelta(days=7)
+                    games[target["game_id"]] = {
+                        "forecast_hour_utc": iso_z(valid),
+                        "available_at_utc": iso_z(available),
+                        "lead_days": 7, "lead_time_hours": 168,
+                        "wind_mph": 5.0, "temp_f": 50.0, "precip_mm": 0.0,
+                    }
+                return {
+                    "generated_at_utc": iso_z(now), "source": "unit-test",
+                    "model": "unit-test", "games": games,
+                }
+
+            result = capture_week_weather(cache, 16, now=now, fetcher=fetcher)
+            self.assertEqual(result["status"], "WEATHER_CAPTURED")
+            self.assertEqual(result["games"], 16)
+            self.assertTrue(all(v < cutoff for v in [
+                parse_utc(e["available_at_utc"]) for e in
+                json.loads(weather.read_text(encoding="utf-8"))["games"].values()
+            ]))
+            verified = verify_cache_manifest(
+                cache, now, datetime(2026, 12, 22, 16, 0, tzinfo=timezone.utc)
+            )
+            self.assertEqual(verified["weather_sha256"], result["weather_sha256"])
 
 
 if __name__ == "__main__":

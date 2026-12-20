@@ -202,6 +202,11 @@ def make_receipt_document(handoff: Dict[str, Any], recorded: str, source: str) -
     }
 
 
+def receipt_comment_body(receipt: Dict[str, Any]) -> str:
+    """Exact JSON body the reviewer posts as a GitHub commit comment."""
+    return json.dumps(receipt, sort_keys=True, separators=(",", ":"), allow_nan=False)
+
+
 def verify_independent_receipt(handoff: Dict[str, Any], lock_sha256_actual: str,
                                execution_commit: str, repo: str, commit_sha: str, path: str,
                                expected_reviewer: str, now: datetime, *,
@@ -210,10 +215,6 @@ def verify_independent_receipt(handoff: Dict[str, Any], lock_sha256_actual: str,
                                get_json=None, get_raw=None) -> Dict[str, Any]:
     """Verify a reviewer-owned GitHub receipt before trial.grade may see it."""
     repo = _validate_repo(repo)
-    if repo.casefold() == COLLECTOR_REPO.casefold():
-        raise CustodyError("receipt repository must be outside collector control; collector repo rejected")
-    if repo.casefold() == str(handoff.get("collector", "")).casefold():
-        raise CustodyError("receipt repository must be reviewer-owned, not collector")
     sha = _validate_commit_sha(commit_sha)
     rel = _validate_rel_path(path)
     reviewer = str(expected_reviewer or "").strip()
@@ -222,6 +223,18 @@ def verify_independent_receipt(handoff: Dict[str, Any], lock_sha256_actual: str,
         raise CustodyError("reviewer must be a named independent identity")
     if reviewer != handoff.get("reviewer"):
         raise CustodyError("reviewer identity does not match the handoff")
+    if repo.casefold() == COLLECTOR_REPO.casefold():
+        raise CustodyError("receipt repository must be outside collector control; collector repo rejected")
+    if repo.casefold() == collector.casefold():
+        raise CustodyError("receipt repository must be reviewer-owned, not collector")
+    repo_owner = repo.split("/", 1)[0]
+    if repo_owner.casefold() == COLLECTOR_REPO.split("/", 1)[0].casefold():
+        raise CustodyError("receipt repository is under the collector account; reviewer-owned repository required")
+    if collector and (repo_owner.casefold() == collector.casefold()
+                      or collector.split("/", 1)[0].casefold() == repo_owner.casefold()):
+        raise CustodyError("receipt repository owner is the collector; reviewer-owned repository required")
+    if repo_owner.casefold() != reviewer.casefold():
+        raise CustodyError("receipt repository owner must match the independent reviewer account")
     if execution_commit != handoff.get("execution_commit"):
         raise CustodyError("execution commit does not match the handoff")
     if lock_sha256_actual != handoff.get("lock_sha256"):
@@ -243,9 +256,12 @@ def verify_independent_receipt(handoff: Dict[str, Any], lock_sha256_actual: str,
         raise CustodyError("REVIEWER_UNAVAILABLE: commit response is malformed")
     author = (commit_doc.get("author") or {}).get("login")
     committer = (commit_doc.get("committer") or {}).get("login")
-    if author != reviewer or committer != reviewer:
+    if (not isinstance(author, str) or not isinstance(committer, str)
+            or author.casefold() != reviewer.casefold()
+            or committer.casefold() != reviewer.casefold()):
         raise CustodyError("receipt commit author/committer is not the independent reviewer")
-    if collector and (author == collector or committer == collector):
+    if collector and (str(author).casefold() == collector.casefold()
+                      or str(committer).casefold() == collector.casefold()):
         raise CustodyError("receipt commit is controlled by the collector")
     commit_obj = commit_doc.get("commit") or {}
     committer_meta = commit_obj.get("committer") or {}
@@ -260,6 +276,9 @@ def verify_independent_receipt(handoff: Dict[str, Any], lock_sha256_actual: str,
     message = str(commit_obj.get("message", ""))
     if not message.strip():
         raise CustodyError("receipt commit message is missing")
+    comments = get_json(f"/repos/{repo}/commits/{sha}/comments")
+    if not isinstance(comments, list):
+        raise CustodyError("REVIEWER_UNAVAILABLE: commit comments response is malformed")
 
     raw = get_raw(f"/repos/{repo}/contents/{urllib.parse.quote(rel, safe='/')}?ref={sha}")
     try:
@@ -296,6 +315,54 @@ def verify_independent_receipt(handoff: Dict[str, Any], lock_sha256_actual: str,
         raise CustodyError("receipt source reference does not match the verified commit/file")
     if not isinstance(receipt["source"], str) or not receipt["source"].strip():
         raise CustodyError("receipt source is blank")
+
+    matching_comments = []
+    for comment in comments:
+        if not isinstance(comment, dict):
+            continue
+        user = (comment.get("user") or {}).get("login")
+        if not isinstance(user, str) or user.casefold() != reviewer.casefold():
+            continue
+        if comment.get("commit_id") not in (None, sha):
+            continue
+        body = comment.get("body")
+        if not isinstance(body, str):
+            continue
+        try:
+            parsed_body = json.loads(body)
+        except Exception:
+            continue
+        if parsed_body == receipt:
+            matching_comments.append(comment)
+    if not matching_comments:
+        raise CustodyError(
+            "RECEIPT_COMMENT_MISSING: no reviewer commit comment contains the exact receipt JSON"
+        )
+    server_comment = None
+    comment_errors = []
+    for comment in matching_comments:
+        try:
+            created = parse_time(comment.get("created_at"), "comment.created_at")
+            updated = parse_time(comment.get("updated_at") or comment.get("created_at"),
+                                 "comment.updated_at")
+            if updated != created:
+                raise CustodyError("receipt comment was edited after creation")
+            if created < locked:
+                raise CustodyError("receipt comment server time precedes the lock")
+            if created >= cutoff:
+                raise CustodyError("LATE_RECEIPT: receipt comment server time is at or after cutoff")
+            if created > now_utc:
+                raise CustodyError("receipt comment server time is in the future")
+            if abs((created - recorded).total_seconds()) > COMMIT_WINDOW_SECONDS:
+                raise CustodyError("receipt recorded time disagrees with server comment time")
+            server_comment = comment
+            server_time = created
+            break
+        except CustodyError as exc:
+            comment_errors.append(str(exc))
+    if server_comment is None:
+        detail = comment_errors[0] if comment_errors else "no valid server-timestamped comment"
+        raise CustodyError("RECEIPT_COMMENT_INVALID: " + detail)
     return {
         "status": "INDEPENDENT_RECEIPT_VERIFIED",
         "receipt_for_trial": {
@@ -309,6 +376,8 @@ def verify_independent_receipt(handoff: Dict[str, Any], lock_sha256_actual: str,
             "path": rel,
             "reviewer": reviewer,
             "commit_date": iso_z(commit_date),
+            "server_comment_id": server_comment.get("id"),
+            "server_comment_created_at": iso_z(server_time),
             "recorded": receipt["recorded"],
             "lock_sha256": receipt["lock_sha256"],
             "execution_commit": receipt["execution_commit"],

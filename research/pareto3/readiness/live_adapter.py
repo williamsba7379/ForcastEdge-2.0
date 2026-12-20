@@ -66,6 +66,24 @@ def check_rfc3339(value: Any, field: str) -> datetime:
         raise AdapterError(f"{field}: {exc}") from exc
 
 
+def required_cache_files(seasons: Sequence[str] = r21.SEASONS) -> List[str]:
+    """Every source file the pinned engine loads must be hash-bound."""
+    names = ["games.csv.gz"]
+    for season in seasons:
+        names.extend([
+            f"stats_team_week_{season}.csv.gz",
+            f"stats_player_week_{season}.csv.gz",
+            f"snap_counts_{season}.csv.gz",
+            f"injuries_{season}.csv.gz",
+        ])
+    return sorted(names)
+
+
+def _valid_sha256(value: Any) -> bool:
+    text = str(value or "").strip().lower()
+    return len(text) == 64 and all(ch in "0123456789abcdef" for ch in text)
+
+
 def load_json_unique(path: Path, label: str) -> Any:
     if not path.is_file():
         raise AdapterError(f"{label} is missing: {path}")
@@ -86,65 +104,134 @@ def load_json_unique(path: Path, label: str) -> Any:
 
 def verify_cache_manifest(cache_dir: Path, now: datetime, window_start: datetime,
                           require_window: bool = True) -> Dict[str, Any]:
+    """Hash-bind every source file, the weather file, and reject unlisted files."""
+    cache_dir = Path(cache_dir)
+    if not cache_dir.is_dir():
+        raise AdapterError(f"cache directory is missing: {cache_dir}")
     manifest_path = cache_dir / "input_manifest.json"
     doc = load_json_unique(manifest_path, "cache input manifest")
-    stamp_raw = doc.get("retrieved_at_utc") or doc.get("generated_at_utc")
-    try:
-        stamp = parse_utc(str(stamp_raw))
-    except ValueError as exc:
-        raise AdapterError("cache manifest has no valid capture timestamp") from exc
-    if require_window and not (window_start <= stamp <= now):
-        raise AdapterError(
-            "cache manifest capture is outside the 24-hour window or in the future: " + iso_z(stamp)
-        )
-    if stamp > now:
-        raise AdapterError("cache manifest capture is in the future")
+    if not isinstance(doc, dict):
+        raise AdapterError("cache input manifest must be an object")
+    stamps = []
+    for key in ("generated_at_utc", "retrieved_at_utc"):
+        raw = doc.get(key)
+        if raw is not None:
+            stamp = check_rfc3339(raw, f"cache manifest {key}")
+            if stamp > now:
+                raise AdapterError(f"cache manifest {key} is in the future: {iso_z(stamp)}")
+            if require_window and stamp < window_start:
+                raise AdapterError(
+                    f"cache manifest {key} is outside the 24-hour window: {iso_z(stamp)}"
+                )
+            stamps.append(stamp)
+    if not stamps:
+        raise AdapterError("cache manifest has no valid capture timestamp")
+    stamp = max(stamps)
     files = doc.get("files")
     if not isinstance(files, list) or not files:
         raise AdapterError("cache manifest has no files list")
     checked = []
+    listed = {}
     for entry in files:
         if not isinstance(entry, dict):
             raise AdapterError("cache manifest entry is not an object")
         name = entry.get("name")
-        if not isinstance(name, str) or not name or Path(name).name != name:
+        if (not isinstance(name, str) or not name or Path(name).name != name
+                or name in ("input_manifest.json",)):
             raise AdapterError(f"unsafe cache manifest filename: {name!r}")
+        if name in listed:
+            raise AdapterError(f"duplicate cache manifest filename: {name}")
         path = cache_dir / name
-        if not path.is_file():
-            raise AdapterError(f"cache file missing: {name}")
+        if not path.is_file() or path.is_symlink():
+            raise AdapterError(f"cache file missing or unsafe: {name}")
+        expected_hash = str(entry.get("sha256") or "").strip().lower()
+        if not _valid_sha256(expected_hash):
+            raise AdapterError(f"cache manifest has invalid sha256 for {name}")
+        if "bytes" not in entry or type(entry["bytes"]) is not int or entry["bytes"] < 0:
+            raise AdapterError(f"cache manifest has invalid bytes for {name}")
         data = path.read_bytes()
         digest = hashlib.sha256(data).hexdigest()
-        if entry.get("bytes") is not None and int(entry["bytes"]) != len(data):
+        if entry["bytes"] != len(data):
             raise AdapterError(f"cache file size mismatch: {name}")
-        if str(entry.get("sha256", "")).strip().lower() != digest:
+        if expected_hash != digest:
             raise AdapterError(f"cache file hash mismatch: {name}")
-        checked.append({"name": name, "sha256": digest, "bytes": len(data)})
+        item = {"name": name, "sha256": digest, "bytes": len(data)}
+        checked.append(item)
+        listed[name] = item
+    missing_required = sorted(set(required_cache_files()) - set(listed))
+    if missing_required:
+        raise AdapterError(
+            "cache manifest does not hash-bind required source files: " + ", ".join(missing_required)
+        )
     wf = doc.get("weather_file")
-    if isinstance(wf, str) and wf:
-        wpath = cache_dir / wf
-        if wpath.is_file():
-            wdata = wpath.read_bytes()
-            wdigest = hashlib.sha256(wdata).hexdigest()
-            if doc.get("weather_file_sha256") and str(doc["weather_file_sha256"]).lower() != wdigest:
-                raise AdapterError("cache weather file hash mismatch")
-            if doc.get("weather_file_bytes") is not None and int(doc["weather_file_bytes"]) != len(wdata):
-                raise AdapterError("cache weather file size mismatch")
-        elif require_window:
-            raise AdapterError(f"cache weather file listed in manifest is missing: {wf}")
+    if not isinstance(wf, str) or not wf or Path(wf).name != wf or wf == "input_manifest.json":
+        raise AdapterError("cache manifest has no safe weather_file entry")
+    wpath = cache_dir / wf
+    if not wpath.is_file() or wpath.is_symlink():
+        raise AdapterError(f"cache weather file listed in manifest is missing: {wf}")
+    wdata = wpath.read_bytes()
+    wdigest = hashlib.sha256(wdata).hexdigest()
+    expected_weather_hash = str(doc.get("weather_file_sha256") or "").strip().lower()
+    if not _valid_sha256(expected_weather_hash) or expected_weather_hash != wdigest:
+        raise AdapterError("cache weather file hash mismatch or missing")
+    if type(doc.get("weather_file_bytes")) is not int or doc["weather_file_bytes"] != len(wdata):
+        raise AdapterError("cache weather file size mismatch or missing")
+    assets_info = None
+    af = doc.get("github_release_assets_file")
+    if af is not None:
+        if not isinstance(af, str) or not af or Path(af).name != af or af == "input_manifest.json":
+            raise AdapterError("cache manifest has unsafe github_release_assets_file")
+        apath = cache_dir / af
+        if not apath.is_file() or apath.is_symlink():
+            raise AdapterError(f"cache metadata file is missing: {af}")
+        adata = apath.read_bytes()
+        adigest = hashlib.sha256(adata).hexdigest()
+        expected_asset_hash = str(doc.get("github_release_assets_sha256") or "").strip().lower()
+        if not _valid_sha256(expected_asset_hash) or expected_asset_hash != adigest:
+            raise AdapterError("cache github_release_assets file hash mismatch or missing")
+        assets_info = {"name": af, "sha256": adigest, "bytes": len(adata)}
+    allowed = set(listed) | {"input_manifest.json", wf}
+    if af is not None:
+        allowed.add(af)
+    unexpected = []
+    for path in cache_dir.iterdir():
+        if path.is_symlink():
+            raise AdapterError(f"cache directory contains unsafe symlink: {path.name}")
+        if path.is_file() and path.name not in allowed:
+            unexpected.append(path.name)
+    if unexpected:
+        raise AdapterError(f"unlisted cache files present: {sorted(unexpected)}")
     return {
         "path": str(manifest_path),
         "sha256": sha256_file(manifest_path),
         "captured": iso_z(stamp),
         "files": checked,
+        "weather_file": wf,
+        "weather_sha256": wdigest,
+        "weather_bytes": len(wdata),
+        "github_release_assets": assets_info,
     }
 
 
-def load_weather_document(path: Path, schedule: Dict[str, Dict[str, Any]],
-                          cutoff: datetime) -> Dict[str, Any]:
-    doc = load_json_unique(path, "weather snapshot")
-    games = doc.get("games") if isinstance(doc, dict) else None
+def validate_weather_document(doc: Any, schedule: Dict[str, Dict[str, Any]], cutoff: datetime,
+                              window_start: Optional[datetime] = None,
+                              now: Optional[datetime] = None) -> Dict[str, Any]:
+    """Fail closed on missing fields, bad timestamps, wrong coverage or post-cutoff issue times."""
+    if not isinstance(doc, dict):
+        raise AdapterError("weather snapshot must be an object")
+    games = doc.get("games")
     if not isinstance(games, dict):
         raise AdapterError("weather snapshot has no games mapping")
+    generated = check_rfc3339(doc.get("generated_at_utc"), "weather.generated_at_utc")
+    if generated >= cutoff:
+        raise AdapterError("weather snapshot capture is at or after cutoff")
+    if window_start is not None and generated < window_start:
+        raise AdapterError("weather snapshot capture is before the capture window")
+    if now is not None and generated > now:
+        raise AdapterError("weather snapshot capture is in the future")
+    extra = sorted(set(games) - set(schedule))
+    if extra:
+        raise AdapterError(f"weather snapshot has unexpected game IDs: {extra}")
     for gid, info in schedule.items():
         entry = games.get(gid)
         if not isinstance(entry, dict):
@@ -153,13 +240,40 @@ def load_weather_document(path: Path, schedule: Dict[str, Dict[str, Any]],
         valid = check_rfc3339(entry.get("forecast_hour_utc"), f"{gid}.weather.forecast_hour_utc")
         if available >= cutoff:
             raise AdapterError(f"{gid}: weather issue time is not before cutoff")
+        if available > generated:
+            raise AdapterError(f"{gid}: weather issue time is after snapshot capture")
+        if available > valid:
+            raise AdapterError(f"{gid}: weather issue time is after valid time")
         if valid > info["kickoff"]:
             raise AdapterError(f"{gid}: weather valid time is after kickoff")
+        if "lead_days" in entry:
+            days = entry["lead_days"]
+            if type(days) is not int or not (1 <= days <= 7):
+                raise AdapterError(f"{gid}: weather lead_days must be an integer from 1 to 7")
+            if "lead_time_hours" in entry and entry["lead_time_hours"] != days * 24:
+                raise AdapterError(f"{gid}: weather lead_days and lead_time_hours disagree")
+        if "lead_time_hours" in entry:
+            hours = entry["lead_time_hours"]
+            if type(hours) not in (int, float) or not math.isfinite(hours) or hours <= 0:
+                raise AdapterError(f"{gid}: weather lead_time_hours is not finite and positive")
+            if abs((valid - available).total_seconds() - float(hours) * 3600.0) > 1.0:
+                raise AdapterError(f"{gid}: weather lead_time_hours disagrees with timestamps")
         for key in ("wind_mph", "temp_f", "precip_mm"):
-            value = entry.get(key, 0.0)
+            if key not in entry:
+                raise AdapterError(f"{gid}: weather {key} is missing")
+            value = entry[key]
             if type(value) not in (int, float) or not math.isfinite(value):
                 raise AdapterError(f"{gid}: weather {key} is not finite")
+            if key in ("wind_mph", "precip_mm") and value < 0:
+                raise AdapterError(f"{gid}: weather {key} cannot be negative")
     return doc
+
+
+def load_weather_document(path: Path, schedule: Dict[str, Dict[str, Any]],
+                          cutoff: datetime, window_start: Optional[datetime] = None,
+                          now: Optional[datetime] = None) -> Dict[str, Any]:
+    doc = load_json_unique(path, "weather snapshot")
+    return validate_weather_document(doc, schedule, cutoff, window_start=window_start, now=now)
 
 
 def load_frozen_model_b(path: Path, schedule: Dict[str, Dict[str, Any]], week: int,
@@ -520,6 +634,30 @@ def _target_games_from_cache(games: Sequence[Dict[str, Any]],
     return targets
 
 
+def verify_prior_week_complete(games: Sequence[Dict[str, Any]], week: int,
+                               cutoff: datetime) -> Dict[str, Any]:
+    """Require the full prior regular-season week with scores complete before cutoff."""
+    prior_week = week - 1
+    prior = [g for g in games if int(g["season"]) == 2026 and int(g["week"]) == prior_week]
+    if len(prior) != 16:
+        raise AdapterError(f"cache must contain exactly 16 games for 2026 Week {prior_week}")
+    teams = set()
+    for game in prior:
+        gid = str(game["game_id"])
+        home, away = str(game["home"]), str(game["away"])
+        if game.get("home_score") in (None, "") or game.get("away_score") in (None, ""):
+            raise AdapterError(f"{gid}: prior Week {prior_week} score is missing; fresh cache required")
+        kickoff = parse_utc(str(game["date"]))
+        if kickoff + timedelta(minutes=195) >= cutoff:
+            raise AdapterError(f"{gid}: prior Week {prior_week} game is not complete before cutoff")
+        if home == away or home in teams or away in teams:
+            raise AdapterError(f"{gid}: duplicate team in prior Week {prior_week}")
+        teams.update([home, away])
+    if teams != set(TEAM_NAME_TO_ABBR.values()):
+        raise AdapterError(f"prior Week {prior_week} does not cover all 32 teams exactly once")
+    return {"week": prior_week, "games": 16, "all_scored": True, "teams": 32}
+
+
 def build_live_inputs(schedule_path: Path, independent_schedule_path: Path,
                       frozen_b_path: Path, cache_dir: Path, weather_cache_path: Path,
                       now: datetime, week: int = 16, evidence_path: Optional[Path] = None,
@@ -542,9 +680,17 @@ def build_live_inputs(schedule_path: Path, independent_schedule_path: Path,
     cache_info = verify_cache_manifest(cache_dir, now, window_start, require_window=require_cache_window)
     frozen = load_frozen_model_b(frozen_b_path, schedule, week, cutoff, now)
     weather_path = Path(weather_cache_path)
-    weather_doc = load_weather_document(weather_path, schedule, cutoff)
+    expected_weather = (Path(cache_dir) / cache_info["weather_file"]).resolve()
+    if weather_path.resolve() != expected_weather:
+        raise AdapterError(
+            "weather snapshot must be the hash-verified cache weather file: " + str(expected_weather)
+        )
+    weather_doc = load_weather_document(
+        weather_path, schedule, cutoff, window_start=window_start, now=now,
+    )
     weather_sha = sha256_file(weather_path)
     games = r21.load_research_games(cache_dir)
+    prior_week_info = verify_prior_week_complete(games, week, cutoff)
     targets = _target_games_from_cache(games, schedule, week, cutoff)
     completed = [
         g for g in games
@@ -608,7 +754,15 @@ def build_live_inputs(schedule_path: Path, independent_schedule_path: Path,
             "picks": frozen["picks"],
         },
         "cache_manifest": cache_info,
-        "weather": {"file": str(weather_path), "sha256": weather_sha},
+        "prior_week": prior_week_info,
+        "weather": {
+            "file": str(weather_path),
+            "sha256": weather_sha,
+            "generated_at_utc": weather_doc.get("generated_at_utc"),
+            "lead_days_by_game": {
+                gid: weather_doc["games"][gid].get("lead_days") for gid in sorted(schedule)
+            },
+        },
         "games": [
             {
                 "game_id": rec["game_id"],

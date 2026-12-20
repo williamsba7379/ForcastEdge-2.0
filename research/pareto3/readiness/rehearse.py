@@ -28,12 +28,13 @@ from typing import Any, Dict, List, Optional, Tuple
 from live_adapter import (  # noqa: E402
     REPO_ROOT, AdapterError, build_live_inputs, iso_z, load_frozen_model_b,
     load_json_unique, load_player_sack_totals, parse_utc, pilot_window,
-    sha256_file, verify_cache_manifest, write_json_once,
+    sha256_file, validate_weather_document, verify_cache_manifest, write_json_once,
 )
 from schedule_verify import verify_schedule  # noqa: E402
 from snapshot_manifest import build_manifest, write_manifest_csv, verify_manifest  # noqa: E402
 from custody import (  # noqa: E402
-    COLLECTOR_REPO, CustodyError, make_receipt_document, verify_lock_against_handoff,
+    COLLECTOR_REPO, CustodyError, make_receipt_document, receipt_comment_body,
+    verify_lock_against_handoff,
 )
 from pilot_procedure import (  # noqa: E402
     grade_pilot, lock_pilot, record_missing, repo_head, verify_receipt_pilot,
@@ -57,6 +58,7 @@ class MockGitHub:
     def __init__(self):
         self.commits: Dict[Tuple[str, str], Dict[str, Any]] = {}
         self.files: Dict[Tuple[str, str, str], bytes] = {}
+        self.comments: Dict[Tuple[str, str], List[Dict[str, Any]]] = {}
         self.mode = "normal"
         mock = self
 
@@ -81,6 +83,12 @@ class MockGitHub:
                     self._send(502, b'{"message":"upstream failure"}')
                     return
                 import re
+                m = re.fullmatch(r"/repos/([^/]+)/([^/]+)/commits/([0-9a-fA-F]{40})/comments", path)
+                if m:
+                    key = (f"{m.group(1)}/{m.group(2)}".lower(), m.group(3).lower())
+                    body = json.dumps(mock.comments.get(key, [])).encode("utf-8")
+                    self._send(200, body)
+                    return
                 m = re.fullmatch(r"/repos/([^/]+)/([^/]+)/commits/([0-9a-fA-F]{40})", path)
                 if m:
                     key = (f"{m.group(1)}/{m.group(2)}".lower(), m.group(3).lower())
@@ -111,7 +119,10 @@ class MockGitHub:
 
     def register(self, repo: str, sha: str, path: str, receipt: Dict[str, Any],
                  reviewer: str, date_iso: str, message: str,
-                 author: Optional[str] = None, committer: Optional[str] = None) -> None:
+                 author: Optional[str] = None, committer: Optional[str] = None,
+                 comment_date: Optional[str] = None, comment_body: Optional[str] = None,
+                 comment_author: Optional[str] = None, comment_updated: Optional[str] = None,
+                 omit_comment: bool = False, comment_id: int = 1) -> None:
         sha = sha.lower()
         author = author or reviewer
         committer = committer or reviewer
@@ -130,6 +141,19 @@ class MockGitHub:
         self.files[(repo.lower(), sha, path)] = (
             json.dumps(receipt, sort_keys=True, indent=2) + "\n"
         ).encode("utf-8")
+        key = (repo.lower(), sha)
+        if omit_comment:
+            self.comments[key] = []
+        else:
+            created = comment_date or date_iso
+            self.comments[key] = [{
+                "id": comment_id,
+                "commit_id": sha,
+                "body": comment_body if comment_body is not None else receipt_comment_body(receipt),
+                "user": {"login": comment_author or reviewer},
+                "created_at": created,
+                "updated_at": comment_updated or created,
+            }]
 
     def close(self) -> None:
         self.server.shutdown()
@@ -216,6 +240,29 @@ def _make_synthetic_weather(schedule: Dict[str, Dict[str, Any]]) -> Dict[str, An
         "generated_at_utc": SYNTHETIC_CAPTURE,
         "games": games,
     }
+
+
+def _install_synthetic_weather(cache_dir: Path, weather_doc: Dict[str, Any]) -> Path:
+    weather_path = cache_dir / "weather_pregame.json"
+    weather_text = json.dumps(weather_doc, indent=2) + "\n"
+    weather_path.write_text(weather_text, encoding="utf-8")
+    manifest_path = cache_dir / "input_manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    data = weather_path.read_bytes()
+    canonical = json.dumps(
+        weather_doc["games"], sort_keys=True, separators=(",", ":")
+    ).encode("utf-8")
+    manifest["weather_file"] = weather_path.name
+    manifest["weather_file_bytes"] = len(data)
+    manifest["weather_file_sha256"] = hashlib.sha256(data).hexdigest()
+    manifest["weather_canonical_sha256"] = hashlib.sha256(canonical).hexdigest()
+    manifest["weather_games"] = len(weather_doc["games"])
+    manifest["weather_source"] = weather_doc.get("source")
+    manifest["weather_model"] = weather_doc.get("model")
+    manifest["weather_lead_time_hours"] = 144
+    manifest["weather_captured_at_utc"] = SYNTHETIC_CAPTURE
+    manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    return weather_path
 
 
 def _make_frozen_card(cache_dir: Path, schedule: Dict[str, Dict[str, Any]],
@@ -400,8 +447,7 @@ def rehearse(cache_source: Path) -> Dict[str, Any]:
             for info in schedule.values():
                 info["kickoff"] = parse_utc(info["kickoff_utc"])
             weather_doc = _make_synthetic_weather(schedule)
-            weather_path = root / "synthetic_weather.json"
-            weather_path.write_text(json.dumps(weather_doc, indent=2) + "\n", encoding="utf-8")
+            weather_path = _install_synthetic_weather(cache_dir, weather_doc)
             frozen = _make_frozen_card(cache_dir, schedule, cutoff)
             frozen_path = root / "synthetic_model_b_week16.json"
             frozen_path.write_text(json.dumps(frozen, indent=2) + "\n", encoding="utf-8")
@@ -550,6 +596,64 @@ def rehearse(cache_source: Path) -> Dict[str, Any]:
             ))
             checks[-1]["pass"] = checks[-1]["pass"] and not (case / "grade-16.json").exists()
 
+            case = fresh_case("case_backdated_commit")
+            backdated_sha = _sha("backdated-receipt-commit")
+            backdated_doc = make_receipt_document(
+                handoff, iso_z(RECEIPT_RECORDED),
+                f"github-receipt:{RECEIPT_REPO.lower()}@{backdated_sha}:{RECEIPT_PATH}",
+            )
+            mock.register(
+                RECEIPT_REPO, backdated_sha, RECEIPT_PATH, backdated_doc, REVIEWER,
+                iso_z(RECEIPT_RECORDED + timedelta(seconds=5)), "backdated synthetic receipt commit",
+                comment_date=iso_z(cutoff), comment_id=2,
+            )
+            _expect_reject(checks, "custody_timestamp", "backdated_commit_with_late_server_comment_rejected",
+                           lambda: grade_pilot(
+                case, case / "finals.json", REPO_ROOT, 16, execution_commit,
+                RECEIPT_REPO, backdated_sha, RECEIPT_PATH, REVIEWER,
+                now=GRADE_NOW, api_base=mock.base_url,
+            ))
+            checks[-1]["pass"] = checks[-1]["pass"] and not (case / "grade-16.json").exists()
+
+            case = fresh_case("case_missing_comment")
+            no_comment_sha = _sha("missing-comment-receipt-commit")
+            no_comment_doc = make_receipt_document(
+                handoff, iso_z(RECEIPT_RECORDED),
+                f"github-receipt:{RECEIPT_REPO.lower()}@{no_comment_sha}:{RECEIPT_PATH}",
+            )
+            mock.register(
+                RECEIPT_REPO, no_comment_sha, RECEIPT_PATH, no_comment_doc, REVIEWER,
+                iso_z(RECEIPT_RECORDED + timedelta(seconds=5)), "receipt commit without server comment",
+                omit_comment=True,
+            )
+            _expect_reject(checks, "custody_timestamp", "missing_server_timestamp_comment_rejected",
+                           lambda: grade_pilot(
+                case, case / "finals.json", REPO_ROOT, 16, execution_commit,
+                RECEIPT_REPO, no_comment_sha, RECEIPT_PATH, REVIEWER,
+                now=GRADE_NOW, api_base=mock.base_url,
+            ))
+            checks[-1]["pass"] = checks[-1]["pass"] and not (case / "grade-16.json").exists()
+
+            case = fresh_case("case_wrong_comment_body")
+            wrong_comment_sha = _sha("wrong-comment-body-commit")
+            wrong_comment_doc = make_receipt_document(
+                handoff, iso_z(RECEIPT_RECORDED),
+                f"github-receipt:{RECEIPT_REPO.lower()}@{wrong_comment_sha}:{RECEIPT_PATH}",
+            )
+            wrong_comment_body = receipt_comment_body(dict(wrong_comment_doc, digest="0" * 64))
+            mock.register(
+                RECEIPT_REPO, wrong_comment_sha, RECEIPT_PATH, wrong_comment_doc, REVIEWER,
+                iso_z(RECEIPT_RECORDED + timedelta(seconds=5)), "receipt commit with wrong comment body",
+                comment_body=wrong_comment_body, comment_id=3,
+            )
+            _expect_reject(checks, "custody_timestamp", "comment_body_mismatch_rejected",
+                           lambda: grade_pilot(
+                case, case / "finals.json", REPO_ROOT, 16, execution_commit,
+                RECEIPT_REPO, wrong_comment_sha, RECEIPT_PATH, REVIEWER,
+                now=GRADE_NOW, api_base=mock.base_url,
+            ))
+            checks[-1]["pass"] = checks[-1]["pass"] and not (case / "grade-16.json").exists()
+
             case = fresh_case("case_collector_repo")
             collector_sha = _sha("collector-receipt-commit")
             collector_doc = make_receipt_document(
@@ -642,14 +746,32 @@ def rehearse(cache_source: Path) -> Dict[str, Any]:
 
             weather_bad = copy.deepcopy(weather_doc)
             weather_bad["games"].pop(removed_gid)
-            from live_adapter import load_weather_document
             _expect_reject(checks, "missing_inputs", "missing_weather_game_rejected",
-                           lambda: load_weather_document_from_doc(weather_bad, schedule, cutoff))
+                           lambda: load_weather_document_from_doc(
+                               weather_bad, schedule, cutoff, window_start, CAPTURE_NOW))
 
             stale_weather = copy.deepcopy(weather_doc)
             stale_weather["games"][removed_gid]["available_at_utc"] = iso_z(cutoff)
             _expect_reject(checks, "stale_evidence", "weather_issue_at_or_after_cutoff_rejected",
-                           lambda: load_weather_document_from_doc(stale_weather, schedule, cutoff))
+                           lambda: load_weather_document_from_doc(
+                               stale_weather, schedule, cutoff, window_start, CAPTURE_NOW))
+
+            weather_missing_field = copy.deepcopy(weather_doc)
+            weather_missing_field["games"][removed_gid].pop("wind_mph")
+            _expect_reject(checks, "missing_inputs", "weather_missing_wind_field_rejected",
+                           lambda: load_weather_document_from_doc(
+                               weather_missing_field, schedule, cutoff, window_start, CAPTURE_NOW))
+
+            wrong_lead = copy.deepcopy(weather_doc)
+            valid = parse_utc(weather_doc["games"][removed_gid]["forecast_hour_utc"])
+            wrong_lead["games"][removed_gid].update({
+                "available_at_utc": iso_z(valid - timedelta(hours=24)),
+                "lead_days": 1,
+                "lead_time_hours": 24,
+            })
+            _expect_reject(checks, "stale_evidence", "production_24h_weather_lead_rejected",
+                           lambda: load_weather_document_from_doc(
+                               wrong_lead, schedule, cutoff, window_start, CAPTURE_NOW))
 
             case = fresh_case("case_stale_slate")
             stale_slate = load_json_unique(case / "slate.json", "slate")
@@ -693,6 +815,21 @@ def rehearse(cache_source: Path) -> Dict[str, Any]:
             _expect_reject(checks, "stale_evidence", "stale_cache_manifest_rejected",
                            lambda: verify_cache_manifest(
                                cache_source, CAPTURE_NOW, window_start, require_window=True,
+                           ))
+
+            unlisted_cache = root / "case_unlisted_cache"
+            shutil.copytree(cache_dir, unlisted_cache)
+            (unlisted_cache / "rogue.csv.gz").write_text("unlisted\n", encoding="utf-8")
+            _expect_reject(checks, "source_integrity", "unlisted_cache_file_rejected",
+                           lambda: verify_cache_manifest(
+                               unlisted_cache, CAPTURE_NOW, window_start, require_window=True,
+                           ))
+            missing_required_cache = root / "case_missing_required_cache"
+            shutil.copytree(cache_dir, missing_required_cache)
+            (missing_required_cache / "injuries_2026.csv.gz").unlink()
+            _expect_reject(checks, "source_integrity", "missing_required_cache_file_rejected",
+                           lambda: verify_cache_manifest(
+                               missing_required_cache, CAPTURE_NOW, window_start, require_window=True,
                            ))
 
             case = fresh_case("case_wrong_commit")
@@ -756,6 +893,8 @@ def rehearse(cache_source: Path) -> Dict[str, Any]:
                     "source": expected_source,
                     "document": receipt_doc,
                     "verification": verified["status"],
+                    "server_comment_id": verified["metadata"].get("server_comment_id"),
+                    "server_comment_created_at": verified["metadata"].get("server_comment_created_at"),
                 },
                 "grade": grade_summary,
                 "checks": checks,
@@ -771,29 +910,12 @@ def rehearse(cache_source: Path) -> Dict[str, Any]:
 
 
 def load_weather_document_from_doc(doc: Dict[str, Any], schedule: Dict[str, Dict[str, Any]],
-                                   cutoff: datetime) -> Dict[str, Any]:
-    """Apply the same fail-closed weather validation to an in-memory document."""
-    games = doc.get("games") if isinstance(doc, dict) else None
-    if not isinstance(games, dict):
-        raise AdapterError("weather snapshot has no games mapping")
-    for gid, info in schedule.items():
-        entry = games.get(gid)
-        if not isinstance(entry, dict):
-            raise AdapterError(f"weather snapshot is missing game {gid}")
-        try:
-            available = parse_utc(entry.get("available_at_utc"))
-            valid = parse_utc(entry.get("forecast_hour_utc"))
-        except ValueError as exc:
-            raise AdapterError(f"{gid}: invalid weather timestamp") from exc
-        if available >= cutoff:
-            raise AdapterError(f"{gid}: weather issue time is not before cutoff")
-        if valid > info["kickoff"]:
-            raise AdapterError(f"{gid}: weather valid time is after kickoff")
-        for key in ("wind_mph", "temp_f", "precip_mm"):
-            value = entry.get(key, 0.0)
-            if type(value) not in (int, float) or not math.isfinite(value):
-                raise AdapterError(f"{gid}: weather {key} is not finite")
-    return doc
+                                   cutoff: datetime, window_start: Optional[datetime] = None,
+                                   now: Optional[datetime] = None) -> Dict[str, Any]:
+    """Apply the shared fail-closed weather validation to an in-memory document."""
+    return validate_weather_document(
+        doc, schedule, cutoff, window_start=window_start, now=now,
+    )
 
 
 def main() -> int:
