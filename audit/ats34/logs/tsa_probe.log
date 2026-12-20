@@ -1,0 +1,17 @@
+{
+  "results": {
+    "digicert": {
+      "available": false,
+      "error": "URLError: <urlopen error [Errno 113] No route to host>",
+      "status": null,
+      "url": "https://timestamp.digicert.com"
+    },
+    "freetsa": {
+      "available": false,
+      "error": "HTTP 403",
+      "status": 403,
+      "url": "https://freetsa.org/tsr"
+    }
+  },
+  "tested_at_utc": "2026-12-20"
+}

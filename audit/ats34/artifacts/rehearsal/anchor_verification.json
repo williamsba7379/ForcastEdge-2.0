@@ -1,0 +1,17 @@
+{
+  "collector_owned": false,
+  "comment_id": 9000001,
+  "comment_url": "https://example.test/receipts/comment/9000001",
+  "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "digest": "65fd5f17711c77517fdf291805282020c56288a27421bc70db42cc7ca956d4b6",
+  "independent": true,
+  "reason": "independent server-timestamped anchor verified",
+  "recorded_at_utc": "2026-12-23T15:05:00.000Z",
+  "repo_owner": "reviewer-synthetic",
+  "repository": "reviewer-synthetic/ats34-receipts",
+  "reviewer": "independent-reviewer",
+  "scheme": "github_commit_comment",
+  "server_created_at_utc": "2026-12-23T15:05:00.000Z",
+  "server_updated_at_utc": "2026-12-23T15:05:00.000Z",
+  "verified": true
+}

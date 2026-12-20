@@ -1,0 +1,23 @@
+{
+  "check_count": 629,
+  "findings": {
+    "ats34_tests": 9,
+    "comparative": 6,
+    "executable_multi_book_odds_verified": false,
+    "existing_regression_tests": 72,
+    "independent_reviewer_custody_available": false,
+    "metrics": 8,
+    "real_2026_lock_created": false,
+    "real_2027_accessed": false,
+    "real_remaining_2026_rehearsal": "NOT_FEASIBLE_NOW",
+    "rows_graded": 128,
+    "synthetic_anchor_only": true,
+    "synthetic_rehearsal_status": "PASS",
+    "tests_total": 81,
+    "true_clv_available": false
+  },
+  "grade_sha256": "704eb2095628c171438a9310062a3749bfd621c868ebf7434b351fce11836c88",
+  "live_head_sha256": "2908488b40796a66ef63c017047641359ac8978739faa26ec6fe5a71bc5e34c1",
+  "lock_sha256": "65fd5f17711c77517fdf291805282020c56288a27421bc70db42cc7ca956d4b6",
+  "status": "PASS"
+}

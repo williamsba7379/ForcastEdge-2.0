@@ -1,0 +1,32 @@
+{
+  "comments": [
+    {
+      "body": "{\"commit\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"digest\":\"65fd5f17711c77517fdf291805282020c56288a27421bc70db42cc7ca956d4b6\",\"recorded_at_utc\":\"2026-12-23T15:05:00.000Z\",\"repository\":\"reviewer-synthetic/ats34-receipts\",\"reviewer\":\"independent-reviewer\",\"scheme\":\"github_commit_comment\",\"season\":2026,\"week\":16}",
+      "commit_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "created_at": "2026-12-23T15:05:00.000Z",
+      "html_url": "https://example.test/receipts/comment/9000001",
+      "id": 9000001,
+      "updated_at": "2026-12-23T15:05:00.000Z",
+      "user": {
+        "login": "independent-reviewer"
+      }
+    }
+  ],
+  "commit": {
+    "author": {
+      "login": "independent-reviewer"
+    },
+    "commit": {
+      "author": {
+        "name": "independent-reviewer"
+      },
+      "committer": {
+        "name": "independent-reviewer"
+      }
+    },
+    "committer": {
+      "login": "independent-reviewer"
+    },
+    "sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  }
+}
