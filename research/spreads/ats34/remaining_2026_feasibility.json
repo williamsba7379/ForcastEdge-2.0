@@ -1,0 +1,46 @@
+{
+  "blockers": [
+    "Week 15 freeze 2026-12-16T16:00:00.000Z has passed; Week 15 cannot be locked prospectively.",
+    "Current time 2026-12-20T04:23:55.000Z is before the earliest Week 16 evidence window 2026-12-22T04:30:00.000Z after Week 15 completion and 195-minute buffer.",
+    "Week 16 freeze 2026-12-23T16:00:00.000Z is still ahead. No pre-freeze 2026 market snapshot, completed Week 15 scores/stats, or real pre-deadline evidence capture exists in the study data.",
+    "Schedule snapshot is missing remaining weeks: [17, 18]",
+    "Locked inputs end at 2026 Week 14; Weeks 15-18 have no locked market rows.",
+    "Historical feature table ends at 2026 Week 14; future-week features are not built."
+  ],
+  "checked_at_utc": "2026-12-20T04:23:55.000Z",
+  "feasible": false,
+  "historical_features_max_week": 14,
+  "historical_inputs_max_week": 14,
+  "no_2027_rows": true,
+  "no_lock_created": true,
+  "note": "No real remaining-2026 prospective rehearsal is run unless the weekly window is open and verified pre-deadline evidence exists. Synthetic rehearsal is separate. NO BET.",
+  "schedule_missing_weeks": [
+    17,
+    18
+  ],
+  "schedule_updated_at": "2026-12-16T19:59:32.487308+00:00",
+  "schedule_weeks": [
+    15,
+    16
+  ],
+  "season": 2026,
+  "status": "NOT_FEASIBLE_NOW",
+  "weeks": [
+    {
+      "first_kickoff_utc": "2026-12-18T01:15:00.000Z",
+      "freeze_utc": "2026-12-16T16:00:00.000Z",
+      "games": 16,
+      "last_kickoff_utc": "2026-12-22T01:15:00.000Z",
+      "status": "freeze_passed",
+      "week": 15
+    },
+    {
+      "first_kickoff_utc": "2026-12-25T01:15:00.000Z",
+      "freeze_utc": "2026-12-23T16:00:00.000Z",
+      "games": 16,
+      "last_kickoff_utc": "2026-12-29T01:15:00.000Z",
+      "status": "freeze_pending",
+      "week": 16
+    }
+  ]
+}
