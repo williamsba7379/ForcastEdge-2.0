@@ -1,0 +1,29 @@
+{
+  "note": "Pinned free RFC 3161 trust anchors for ForecastEdge Pareto 3.1. Research only. NO BET.",
+  "fetched_utc": "2026-12-20T04:01:00Z",
+  "authorities": {
+    "freetsa": {
+      "url": "https://freetsa.org/tsr",
+      "root_file": "freetsa-root.pem",
+      "root_sha256": "2151b61137ffa86bf664691ba67e7da0b19f98c758e3d228d5d8ebf27e044438",
+      "root_source": "https://www.freetsa.org/files/cacert.pem",
+      "chain_file": null
+    },
+    "open-tsa": {
+      "url": "https://tsr.open-tsa.eu",
+      "root_file": "open-tsa-root.pem",
+      "root_sha256": "0edd16f56d0dcbdc18742dbaecadbe48a28973cb8b522290a26be40fd99bfff8",
+      "root_source": "https://open-tsa.eu/certs/ca.crt",
+      "chain_file": "open-tsa-chain.pem",
+      "chain_sha256": "a7a3f5b520805bc243c6955ebd7ff5e1041f11d77c0fdf6ee213a22df27268e1",
+      "chain_source": "https://open-tsa.eu/certs/fullchain.pem"
+    },
+    "sigstore": {
+      "url": "https://timestamp.sigstore.dev/api/v1/timestamp",
+      "root_file": "sigstore-root.pem",
+      "root_sha256": "bf6960b216d500905b7f71129be406a60a38a3dd34eea82fad5b36cc22dbb03f",
+      "root_source": "https://timestamp.sigstore.dev/api/v1/timestamp/certchain (self-signed root certificate)",
+      "chain_file": null
+    }
+  }
+}
