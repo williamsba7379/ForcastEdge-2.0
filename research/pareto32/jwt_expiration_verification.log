@@ -1,0 +1,7 @@
+Focused local extracted-function test (not full repository suite), based on 4309f3b62c29554b9e6df7cdb1a56f649024eda9.
+test_future ... ok
+test_invalid ... ok (null, bool, string, list, object, NaN, +/-Infinity, expired)
+test_missing ... ok
+Ran 3 tests in 0.001s
+OK
+No signature verification or restricted REST connectivity tested. No signing key rotation.
