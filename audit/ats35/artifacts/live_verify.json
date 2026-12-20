@@ -1,0 +1,16 @@
+{
+  "collector_owned_timestamps": true,
+  "head_sha256": "e09c123a24ba82a8ec816c67c5f710e5953e39bd15f3d1ed2077e3fd5817ad75",
+  "independent_timestamp": false,
+  "records": 8,
+  "sources": [
+    "nfldata_games_commits",
+    "nfldata_games_raw",
+    "nflverse_depth_charts_2026",
+    "nflverse_injuries_2026",
+    "nflverse_stats_player_week_2026",
+    "nflverse_stats_team_week_2026",
+    "nflverse_weekly_rosters_2026",
+    "open_meteo_forecast"
+  ]
+}

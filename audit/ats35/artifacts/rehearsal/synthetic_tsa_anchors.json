@@ -1,0 +1,17 @@
+{
+  "anchors": [
+    {
+      "authority_id": "synth_tsa_a",
+      "ca_file": "/tmp/tmpx9syx52z/ca.crt",
+      "endpoint": "https://synthetic.invalid/tsr",
+      "operator": "Synthetic TSA Operator A"
+    },
+    {
+      "authority_id": "synth_tsa_b",
+      "ca_file": "/tmp/tmp0xd064ll/ca.crt",
+      "endpoint": "https://synthetic.invalid/tsr",
+      "operator": "Synthetic TSA Operator B"
+    }
+  ],
+  "warning": "SYNTHETIC REHEARSAL ONLY. TEST TSA KEYS ARE EPHEMERAL. NOT A REAL 2026 PREDICTION, LOCK, RECEIPT OR GRADE. NO BET."
+}

@@ -1,0 +1,186 @@
+{
+  "all_pending_not_completed": true,
+  "calendar_count": 4,
+  "completed_independent_timestamp_count": 0,
+  "digest_sha256": "cf723612ab4e1a231d74cde89d9cc110e77aaf41a11d4aaaecfcd57f361fabbf",
+  "digest_source": "external digest",
+  "no_bet": "NO BET",
+  "no_lock_created": true,
+  "not_a_prediction_lock": true,
+  "probe_started_utc": "2026-12-20T10:33:43.000Z",
+  "results": [
+    {
+      "calendar": "opentimestamps_a",
+      "classification": {
+        "attestations": [
+          {
+            "payload": "https://alice.btc.calendar.opentimestamps.org",
+            "tag": "83dfe30d2ef90c8e",
+            "type": "pending_calendar"
+          }
+        ],
+        "completed_independent_timestamp": false,
+        "has_bitcoin_attestation": false,
+        "has_pending": true,
+        "independent_timestamp_certified": false,
+        "operations": [
+          "append",
+          "sha256",
+          "append",
+          "sha256",
+          "append",
+          "sha256",
+          "append",
+          "sha256",
+          "prepend",
+          "append"
+        ],
+        "reason": "Pending OpenTimestamps calendar receipt only. Not completed independent timestamp certification.",
+        "status": "PENDING_CALENDAR_RECEIPT_NOT_COMPLETED",
+        "version": "ats35-ots-1.0",
+        "warning": "OpenTimestamps result is not completed independent timestamp certification."
+      },
+      "error": null,
+      "http_status": 200,
+      "proof_b64": "8Ag9WR74d3CNIAjwEIs1kz1nYZngHrlj6bN3vY0I8CCnXfA5YIgRCB9zWFPuL7kuu2n9MEtzxJu8wYr/Z1bqTQjwIGpYNO9WOxIFKcEsggKSpECe8JkLXgCduin44dmQIkKLCPEEayevCvAIrw335z8Vn/UAg9/jDS75DI4uLWh0dHBzOi8vYWxpY2UuYnRjLmNhbGVuZGFyLm9wZW50aW1lc3RhbXBzLm9yZw==",
+      "proof_bytes": 172,
+      "proof_sha256": "b47e835416d5e6b211c636762c8d5af933ab83866b3df1a901ac4fcb6dbbea17",
+      "requested_at_utc": "2026-12-20T10:33:45.257Z",
+      "retrieved_at_utc": "2026-12-20T10:33:46.729Z",
+      "submitted": true,
+      "url": "https://a.pool.opentimestamps.org/digest"
+    },
+    {
+      "calendar": "opentimestamps_b",
+      "classification": {
+        "attestations": [
+          {
+            "payload": "https://bob.btc.calendar.opentimestamps.org",
+            "tag": "83dfe30d2ef90c8e",
+            "type": "pending_calendar"
+          }
+        ],
+        "completed_independent_timestamp": false,
+        "has_bitcoin_attestation": false,
+        "has_pending": true,
+        "independent_timestamp_certified": false,
+        "operations": [
+          "append",
+          "sha256",
+          "append",
+          "sha256",
+          "append",
+          "sha256",
+          "append",
+          "sha256",
+          "append",
+          "sha256",
+          "prepend",
+          "append"
+        ],
+        "reason": "Pending OpenTimestamps calendar receipt only. Not completed independent timestamp certification.",
+        "status": "PENDING_CALENDAR_RECEIPT_NOT_COMPLETED",
+        "version": "ats35-ots-1.0",
+        "warning": "OpenTimestamps result is not completed independent timestamp certification."
+      },
+      "error": null,
+      "http_status": 200,
+      "proof_b64": "8AgrNSh/Bofz4wjwIHg4z30zuURfgXp+ZAD7W/UwZy/TdYw9hpUnjUfhWSc6CPAQehU8ylCyRpub7wHr+FNU9QjwIHWHoBgrJ1ydKhv99CoqPggc61NWB9BL5I/95bVnI/fvCPAgy7iA3SUHNrb4p+ZCVQ5cXN/dvOE3ZTcTUaaUTv+RAEQI8QRrJ68M8Agfa4G22XCiBQCD3+MNLvkMjiwraHR0cHM6Ly9ib2IuYnRjLmNhbGVuZGFyLm9wZW50aW1lc3RhbXBzLm9yZw==",
+      "proof_bytes": 205,
+      "proof_sha256": "4902c39999832918b6ca19a7509df77b417d59f408c9345fcd49bd6fc95fce06",
+      "requested_at_utc": "2026-12-20T10:33:46.729Z",
+      "retrieved_at_utc": "2026-12-20T10:33:48.728Z",
+      "submitted": true,
+      "url": "https://b.pool.opentimestamps.org/digest"
+    },
+    {
+      "calendar": "eternitywall",
+      "classification": {
+        "attestations": [
+          {
+            "payload": "https://finney.calendar.eternitywall.com",
+            "tag": "83dfe30d2ef90c8e",
+            "type": "pending_calendar"
+          }
+        ],
+        "completed_independent_timestamp": false,
+        "has_bitcoin_attestation": false,
+        "has_pending": true,
+        "independent_timestamp_certified": false,
+        "operations": [
+          "append",
+          "sha256",
+          "append",
+          "sha256",
+          "append",
+          "sha256",
+          "prepend",
+          "sha256",
+          "append",
+          "sha256",
+          "prepend",
+          "append"
+        ],
+        "reason": "Pending OpenTimestamps calendar receipt only. Not completed independent timestamp certification.",
+        "status": "PENDING_CALENDAR_RECEIPT_NOT_COMPLETED",
+        "version": "ats35-ots-1.0",
+        "warning": "OpenTimestamps result is not completed independent timestamp certification."
+      },
+      "error": null,
+      "http_status": 200,
+      "proof_b64": "8BC/TeW/QEuZYMruHOHq29agCPAgo6cSza8WiVswNDK1My2f6EA+CF31YRu/GE7EXEXXiDkI8CCaxZagsM3/PDmT0Bem/2NmYIsp3pssVYPPxA89FutttQjxILoaTa/PVgdiglqWJCpG0R5fswRzAzaO2Jc1z1Paj2iWCPAgIp642WZDvliVn3Ql+VnVwTEQNHvDlMs22hWHfhNyBxkI8QRrJ68O8AgW9ZYbN0uwIQCD3+MNLvkMjikoaHR0cHM6Ly9maW5uZXkuY2FsZW5kYXIuZXRlcm5pdHl3YWxsLmNvbQ==",
+      "proof_bytes": 226,
+      "proof_sha256": "d05494404082a01e107d0d5bcf35649a83ec565e090283ebfef182bc66d6d176",
+      "requested_at_utc": "2026-12-20T10:33:48.728Z",
+      "retrieved_at_utc": "2026-12-20T10:33:50.361Z",
+      "submitted": true,
+      "url": "https://a.pool.eternitywall.com/digest"
+    },
+    {
+      "calendar": "catallaxy",
+      "classification": {
+        "attestations": [
+          {
+            "payload": "https://btc.calendar.catallaxy.com",
+            "tag": "83dfe30d2ef90c8e",
+            "type": "pending_calendar"
+          }
+        ],
+        "completed_independent_timestamp": false,
+        "has_bitcoin_attestation": false,
+        "has_pending": true,
+        "independent_timestamp_certified": false,
+        "operations": [
+          "append",
+          "sha256",
+          "append",
+          "sha256",
+          "prepend",
+          "sha256",
+          "prepend",
+          "append"
+        ],
+        "reason": "Pending OpenTimestamps calendar receipt only. Not completed independent timestamp certification.",
+        "status": "PENDING_CALENDAR_RECEIPT_NOT_COMPLETED",
+        "version": "ats35-ots-1.0",
+        "warning": "OpenTimestamps result is not completed independent timestamp certification."
+      },
+      "error": null,
+      "http_status": 200,
+      "proof_b64": "8BDHUjNftwOZXX1rqqFsnmwaCPAgcUnjH9uEUgQXjryRlQ8aqu8vdFXUGJFyymp1QuCMl6II8SB+QsLJp59Mjxm4GczDV2qqPaQcrBDedkDfxWLnMqQrLgjxBGsnrw7wCG4fH3bDhqVWAIPf4w0u+QyOIyJodHRwczovL2J0Yy5jYWxlbmRhci5jYXRhbGxheHkuY29t",
+      "proof_bytes": 150,
+      "proof_sha256": "81eaf51673069ebe92dac7c445edec4051d97dcaeb3dcbdfe21f667ed65b9872",
+      "requested_at_utc": "2026-12-20T10:33:50.361Z",
+      "retrieved_at_utc": "2026-12-20T10:33:50.870Z",
+      "submitted": true,
+      "url": "https://ots.btc.catallaxy.com/digest"
+    }
+  ],
+  "status": "SUBMITTED_PENDING_CALENDAR_RECEIPTS_ONLY",
+  "submitted_count": 4,
+  "version": "ats35-ots-probe-1.0",
+  "warnings": [
+    "Pending OpenTimestamps proofs are NOT completed independent timestamp certification.",
+    "No Bitcoin block-header verification is implemented or claimed."
+  ]
+}

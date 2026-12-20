@@ -1,0 +1,55 @@
+{
+  "anchors": [
+    {
+      "authority_id": "freetsa",
+      "ca_file": "anchors/freetsa_root.pem",
+      "ca_file_sha256": "2151b61137ffa86bf664691ba67e7da0b19f98c758e3d228d5d8ebf27e044438",
+      "cert_source": "https://freetsa.org/files/cacert.pem",
+      "endpoint": "https://freetsa.org/tsr",
+      "notes": "FreeTSA root CA pinned from official cacert.pem. GET returns 403; RFC3161 POST works.",
+      "operator": "Free TSA",
+      "root_der_sha256": "a6379e7cecc05faa3cbf076013d745e327bbbaa38c0b9af22469d4701d18aabc",
+      "root_subject": "O = Free TSA, OU = Root CA, CN = www.freetsa.org, emailAddress = busilezas@gmail.com, L = Wuerzburg, ST = Bayern, C = DE",
+      "transport_https": true
+    },
+    {
+      "authority_id": "digicert",
+      "ca_file": "anchors/digicert_root_g4.pem",
+      "ca_file_sha256": "ce7d6b44f5d510391be98c8d76b18709400a30cd87659bfebe1c6f97ff5181ee",
+      "cert_source": "http://cacerts.digicert.com/DigiCertTrustedRootG4.crt",
+      "endpoint": "http://timestamp.digicert.com",
+      "notes": "DigiCert Trusted Root G4 pinned from official cacerts.digicert.com. HTTPS port 443 unreachable in this environment; token signature gives integrity over HTTP.",
+      "operator": "DigiCert, Inc.",
+      "root_der_sha256": "552f7bdcf1a7af9e6ce672017f4f12abf77240c78e761ac203d1d9d20ac89988",
+      "root_subject": "C = US, O = DigiCert Inc, OU = www.digicert.com, CN = DigiCert Trusted Root G4",
+      "transport_https": false
+    },
+    {
+      "authority_id": "sectigo",
+      "ca_file": "anchors/usertrust_root.pem",
+      "ca_file_sha256": "8a3dbcb92ab1c6277647fe2ab8536b5c982abbfdb1f1df5728e01b906aba953a",
+      "cert_source": "http://crt.sectigo.com/USERTrustRSACertificationAuthority.crt",
+      "endpoint": "https://timestamp.sectigo.com",
+      "notes": "Pinned USERTrust RSA root. Response chain includes Sectigo Public Time Stamping Root R46 cross-signed by USERTrust.",
+      "operator": "Sectigo Limited",
+      "root_der_sha256": "e793c9b02fd8aa13e21c31228accb08119643b749c898964b1746d46c3d4cbd2",
+      "root_subject": "C = US, ST = New Jersey, L = Jersey City, O = The USERTRUST Network, CN = USERTrust RSA Certification Authority",
+      "transport_https": true
+    },
+    {
+      "authority_id": "globalsign",
+      "ca_file": "anchors/globalsign_root_r6.pem",
+      "ca_file_sha256": "5ff8425be71c1805446bf10601ce3cb9619889866766fc9285583ca5a4a7de94",
+      "cert_source": "https://secure.globalsign.com/cacert/root-r6.crt",
+      "endpoint": "http://timestamp.globalsign.com/tsa/r6advanced1",
+      "notes": "GlobalSign Root CA - R6 pinned from official secure.globalsign.com root-r6.crt.",
+      "operator": "GlobalSign nv-sa",
+      "root_der_sha256": "2cabeafe37d06ca22aba7391c0033d25982952c453647349763a3ab5ad6ccf69",
+      "root_subject": "OU = GlobalSign Root CA - R6, O = GlobalSign, CN = GlobalSign",
+      "transport_https": false
+    }
+  ],
+  "pinned_at_utc": "2026-12-20T10:20:00Z",
+  "policy": "Two receipts from two distinct operators, each chained to one of these pinned roots, are required for independent timestamp custody.",
+  "version": "ats35-anchors-1.0"
+}

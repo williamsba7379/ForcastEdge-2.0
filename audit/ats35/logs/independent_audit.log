@@ -1,0 +1,36 @@
+{
+  "check_count": 913,
+  "findings": {
+    "ats35_tests": 11,
+    "comparative": 6,
+    "executable_multi_book_odds_verified": false,
+    "existing_regression_tests": 81,
+    "independent_human_evidence_review": false,
+    "independent_timestamp_proof_live": true,
+    "live_distinct_tsa_operators": 4,
+    "live_verified_tsa_receipts": 4,
+    "metrics": 8,
+    "pending_ots_completed_certification": 0,
+    "real_2027_accessed": false,
+    "real_week15_or_earlier_lock_created": false,
+    "real_week16_grade_created": false,
+    "real_week16_lock_created": false,
+    "real_week16_status": "NOT_READY_PRE_WINDOW",
+    "real_week16_window_state": "NOT_OPEN",
+    "remaining_schedule_missing_weeks": [
+      17,
+      18
+    ],
+    "rows_graded": 128,
+    "synthetic_rehearsal_status": "PASS",
+    "tests_total": 92,
+    "true_clv_available": false,
+    "week15_completed_games": 3,
+    "week16_game_ids_verified": 16
+  },
+  "grade_sha256": "bc8ddec7be67fbed050cf7f4a0fa74c32ae2ac1c3e77434d1356ec8c17dae370",
+  "live_operators": 4,
+  "live_receipts": 4,
+  "lock_sha256": "11fab3a13d0bc47c3c03483d3e2b937c69016be152dd88c2a30ca5305fcf86d4",
+  "status": "PASS"
+}

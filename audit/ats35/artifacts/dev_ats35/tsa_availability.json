@@ -1,0 +1,213 @@
+{
+  "checked_at_utc": "2026-12-20T10:35:39.160Z",
+  "conclusions": [
+    "FreeTSA, DigiCert, Sectigo and GlobalSign were each verified cryptographically with real POST queries and pinned roots.",
+    "FreeTSA GET returns 403; RFC3161 POST works.",
+    "DigiCert HTTPS port 443 failed here; HTTP POST returns a valid signed token.",
+    "Sectigo and GlobalSign pass with pinned roots; token signature gives integrity.",
+    "Entrust endpoint returned a Sectigo-signed token; same operator, not independent.",
+    "Certum, Apple and SSL.com responded with Granted tokens but are not in the pinned ATS anchor set.",
+    "All four OpenTimestamps calendars returned pending proofs only; none is completed certification."
+  ],
+  "endpoint_probes": [
+    {
+      "bytes": 6165,
+      "error": null,
+      "gen_time_utc": "2026-12-20T10:35:39.000Z",
+      "http_status": 200,
+      "message_imprint_matches_probe": true,
+      "method": "POST",
+      "name": "certum",
+      "nonce_matches_query": true,
+      "openssl_verify_system_ca_informational": true,
+      "reachable": true,
+      "requested_at_utc": "2026-12-20T10:35:39.260Z",
+      "retrieved_at_utc": "2026-12-20T10:35:39.750Z",
+      "signer_subject": "C = PL, O = Asseco Data Systems S.A., CN = Certum Timestamp 2026",
+      "timestamp_status": "Granted.",
+      "url": "http://time.certum.pl"
+    },
+    {
+      "bytes": 4308,
+      "error": null,
+      "gen_time_utc": "2026-12-20T10:35:39.000Z",
+      "http_status": 200,
+      "message_imprint_matches_probe": true,
+      "method": "POST",
+      "name": "apple",
+      "nonce_matches_query": true,
+      "openssl_verify_system_ca_informational": false,
+      "reachable": true,
+      "requested_at_utc": "2026-12-20T10:35:39.807Z",
+      "retrieved_at_utc": "2026-12-20T10:35:39.847Z",
+      "signer_subject": "CN = Timestamp Signer PV01, O = Apple Inc., C = US",
+      "timestamp_status": "Granted.",
+      "url": "http://timestamp.apple.com/ts01"
+    },
+    {
+      "bytes": 5325,
+      "error": null,
+      "gen_time_utc": "2026-12-20T10:35:40.000Z",
+      "http_status": 200,
+      "message_imprint_matches_probe": true,
+      "method": "POST",
+      "name": "sslcom",
+      "nonce_matches_query": true,
+      "openssl_verify_system_ca_informational": true,
+      "reachable": true,
+      "requested_at_utc": "2026-12-20T10:35:39.898Z",
+      "retrieved_at_utc": "2026-12-20T10:35:40.144Z",
+      "signer_subject": "C = US, ST = Texas, L = Houston, O = SSL Corp, CN = SSL.com Timestamping Unit 2026 E1",
+      "timestamp_status": "Granted.",
+      "url": "http://ts.ssl.com"
+    },
+    {
+      "bytes": 6637,
+      "error": null,
+      "gen_time_utc": "2026-12-20T10:35:40.000Z",
+      "http_status": 200,
+      "message_imprint_matches_probe": true,
+      "method": "POST",
+      "name": "entrust",
+      "nonce_matches_query": true,
+      "openssl_verify_system_ca_informational": true,
+      "reachable": true,
+      "requested_at_utc": "2026-12-20T10:35:40.207Z",
+      "retrieved_at_utc": "2026-12-20T10:35:40.711Z",
+      "signer_subject": "C = GB, ST = Greater London, O = Sectigo Limited, CN = Sectigo Public Time Stamping Signer R37",
+      "timestamp_status": "Granted.",
+      "url": "http://timestamp.entrust.net/TSS/RFC3161sha2TS"
+    },
+    {
+      "bytes": 0,
+      "error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+      "http_status": 0,
+      "method": "POST",
+      "name": "starfield",
+      "reachable": false,
+      "requested_at_utc": "2026-12-20T10:35:40.762Z",
+      "retrieved_at_utc": "2026-12-20T10:35:40.769Z",
+      "url": "http://tsa.starfieldtech.com"
+    },
+    {
+      "bytes": 0,
+      "error": "URLError: <urlopen error [Errno 113] No route to host>",
+      "http_status": 0,
+      "method": "POST",
+      "name": "digicert_https",
+      "reachable": false,
+      "requested_at_utc": "2026-12-20T10:35:40.770Z",
+      "retrieved_at_utc": "2026-12-20T10:35:44.605Z",
+      "url": "https://timestamp.digicert.com"
+    },
+    {
+      "bytes": 6636,
+      "error": null,
+      "gen_time_utc": "2026-12-20T10:35:45.000Z",
+      "http_status": 200,
+      "message_imprint_matches_probe": true,
+      "method": "POST",
+      "name": "sectigo_http",
+      "nonce_matches_query": true,
+      "openssl_verify_system_ca_informational": true,
+      "reachable": true,
+      "requested_at_utc": "2026-12-20T10:35:44.605Z",
+      "retrieved_at_utc": "2026-12-20T10:35:45.220Z",
+      "signer_subject": "C = GB, ST = Greater London, O = Sectigo Limited, CN = Sectigo Public Time Stamping Signer R37",
+      "timestamp_status": "Granted.",
+      "url": "http://timestamp.sectigo.com"
+    }
+  ],
+  "freetsa_get_probe": {
+    "http_status": 403,
+    "note": "GET not supported",
+    "reachable": false
+  },
+  "ots_calendars": {
+    "completed_independent_timestamp_count": 0,
+    "pending_only": true,
+    "statuses": [
+      {
+        "calendar": "opentimestamps_a",
+        "http_status": 200,
+        "proof_sha256": "b47e835416d5e6b211c636762c8d5af933ab83866b3df1a901ac4fcb6dbbea17",
+        "status": "PENDING_CALENDAR_RECEIPT_NOT_COMPLETED"
+      },
+      {
+        "calendar": "opentimestamps_b",
+        "http_status": 200,
+        "proof_sha256": "4902c39999832918b6ca19a7509df77b417d59f408c9345fcd49bd6fc95fce06",
+        "status": "PENDING_CALENDAR_RECEIPT_NOT_COMPLETED"
+      },
+      {
+        "calendar": "eternitywall",
+        "http_status": 200,
+        "proof_sha256": "d05494404082a01e107d0d5bcf35649a83ec565e090283ebfef182bc66d6d176",
+        "status": "PENDING_CALENDAR_RECEIPT_NOT_COMPLETED"
+      },
+      {
+        "calendar": "catallaxy",
+        "http_status": 200,
+        "proof_sha256": "81eaf51673069ebe92dac7c445edec4051d97dcaeb3dcbdfe21f667ed65b9872",
+        "status": "PENDING_CALENDAR_RECEIPT_NOT_COMPLETED"
+      }
+    ],
+    "submitted": 4
+  },
+  "pinned_authorities_verified": 4,
+  "pinned_receipts": [
+    {
+      "anchor_root_der_sha256": "552f7bdcf1a7af9e6ce672017f4f12abf77240c78e761ac203d1d9d20ac89988",
+      "authority_id": "digicert",
+      "endpoint": "http://timestamp.digicert.com",
+      "gen_time_utc": "2026-12-20T10:33:43.000Z",
+      "openssl_signer_verify": "OK",
+      "openssl_ts_verify": "OK",
+      "operator": "DigiCert, Inc.",
+      "response_sha256": "f2981f485aa1fb3a3b92636d0ae369157b85a8a7faa5eeed062c05e3c225ca96",
+      "serial": "54EF58E5EAE0A07B4AF0CB784A496451",
+      "signer_subject": "C = US, O = \"DigiCert, Inc.\", CN = DigiCert SHA256 RSA4096 Timestamp Responder 2026 1",
+      "transport_https": false
+    },
+    {
+      "anchor_root_der_sha256": "a6379e7cecc05faa3cbf076013d745e327bbbaa38c0b9af22469d4701d18aabc",
+      "authority_id": "freetsa",
+      "endpoint": "https://freetsa.org/tsr",
+      "gen_time_utc": "2026-12-20T10:33:43.404Z",
+      "openssl_signer_verify": "OK",
+      "openssl_ts_verify": "OK",
+      "operator": "Free TSA",
+      "response_sha256": "c4de6edde139538fb8879befdbfad1b262116c2fbfc2f063e1aa3ef87b0abf66",
+      "serial": "0AFCFFBD",
+      "signer_subject": "O = Free TSA, OU = TSA, description = This certificate digitally signs documents and time stamp requests made using the freetsa.org online services, CN = www.freetsa.org, emailAddress = busilezas@mailbox.org, L = Wuerzburg, C = DE, ST = Bayern",
+      "transport_https": true
+    },
+    {
+      "anchor_root_der_sha256": "2cabeafe37d06ca22aba7391c0033d25982952c453647349763a3ab5ad6ccf69",
+      "authority_id": "globalsign",
+      "endpoint": "http://timestamp.globalsign.com/tsa/r6advanced1",
+      "gen_time_utc": "2026-12-20T10:33:44.000Z",
+      "openssl_signer_verify": "OK",
+      "openssl_ts_verify": "OK",
+      "operator": "GlobalSign nv-sa",
+      "response_sha256": "4c60c0ec633c76b60b870f4d881a9ff8c7491b84812933bfe6d2c6b5eb53884e",
+      "serial": "06CBFA3C1B6112F5426A947CFBDDD6B3F5A60AA2",
+      "signer_subject": "C = BE, O = GlobalSign nv-sa, CN = Globalsign R45 TSA for CodeSign 202610",
+      "transport_https": false
+    },
+    {
+      "anchor_root_der_sha256": "e793c9b02fd8aa13e21c31228accb08119643b749c898964b1746d46c3d4cbd2",
+      "authority_id": "sectigo",
+      "endpoint": "https://timestamp.sectigo.com",
+      "gen_time_utc": "2026-12-20T10:33:44.000Z",
+      "openssl_signer_verify": "OK",
+      "openssl_ts_verify": "OK",
+      "operator": "Sectigo Limited",
+      "response_sha256": "9abc8044a893aa801bd17d24892ef88e61e38e6e98eeaa09e3cc9a2972fe7392",
+      "serial": "2F07C422D466E5D6E9E11556F55504AED8F1FA1B",
+      "signer_subject": "C = GB, ST = Greater London, O = Sectigo Limited, CN = Sectigo Public Time Stamping Signer R37",
+      "transport_https": true
+    }
+  ],
+  "version": "ats35-availability-1.0"
+}
