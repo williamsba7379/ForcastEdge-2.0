@@ -1,0 +1,200 @@
+{
+  "ats34_files_sha256": {
+    "CUSTODY.md": "c289f7257395956a06b3f4fe6e9d0036ba3bdda94166198274095a4cac6d476a",
+    "PROSPECTIVE_DATA.md": "b30a479b2754f84d20b24fa7153deaf2eb08467c3d806b52d4fb9bc1995f74b0",
+    "PROTOCOL.md": "29a109bda4cd2b275198834510fb84fdffeadaa9efb6533cfdc1cbecb890c63f",
+    "README.md": "2d808c502c10c23364224f4149457ae18d6095c378863a6667bc531ea2b52a3a",
+    "archive.py": "1043632e7feffee2f07ab252405c54e75b7092092539733734091be51bd2c3c0",
+    "collector.py": "9ba977c481986a09057314be7dfa59e061d483cf8cba823f473a1f3cf54640b9",
+    "custody.py": "1fddf6b546292ef6b67c953399ceef286d4b4a924d3aafe72d329293e54b4cbc",
+    "evidence.py": "d65c5056fb8b0893621f7dfbbed0ea19d161a47510fc1f18cc4cf134a6b8cc91",
+    "grade.py": "083efa8b3d001550e4cf5cbd135a68506d8102310ad2f514057afaeb956ddbdd",
+    "models.py": "c326db81627cd6c0c83fa1f2e5efc777fe1f929b67957fe961c1664afbe22088",
+    "protocol.py": "840a4be9b0d87711c1e4550f0b8042dae79f4c1cf55b1c91b19723b34982bc7a",
+    "rehearsal_synthetic.json": "eb9a18f9162acb6c3f34c5e60918c7d00fc0f58051505eb5120179a0ecea95c8",
+    "rehearse.py": "1c5168a10755b8416550fd6eab010dd76887d59253ca545f3b001604f74e40ea",
+    "remaining.py": "3f80b392d1f0a6971ce9414219fb8d45b8801d9a9de330a95399df72645e114b",
+    "remaining_2026_feasibility.json": "4396b4e280962812c424fddb55ebfa1ba01a9db0fdad6f9727d4320dbd16d97b",
+    "test_ats34.py": "398f0f18c6b455265a8f2f06564fe5139886c781b8e0c124b6b96516e1090155"
+  },
+  "base_audit_commit": "939f42496aa2c3bef4476bf1111b139c9a097902",
+  "base_development_commit": "434cf2fbcebd22519654e0af0555f331185dc9c4",
+  "claims": {
+    "collector_timestamps_independent": false,
+    "executable_multi_book_odds_verified": false,
+    "local_hash_chain_independent": false,
+    "no_2027_rows": true,
+    "primary_2027_accessed": false,
+    "true_clv_available": false
+  },
+  "collector_default_capture_order": [
+    "nfldata_games_commits",
+    "nfldata_games_raw",
+    "open_meteo_forecast",
+    "nflverse_injuries_2026",
+    "nflverse_depth_charts_2026",
+    "nflverse_weekly_rosters_2026",
+    "nflverse_stats_player_week_2026",
+    "nflverse_stats_team_week_2026"
+  ],
+  "collector_sources": {
+    "nfldata_games_commits": {
+      "classes": [
+        "market"
+      ],
+      "evidence": "GitHub commit metadata for nflverse/nfldata games.csv; archive commit time, not first sportsbook publication.",
+      "free": true,
+      "key_required": false,
+      "kind": "market_commit_metadata",
+      "publication_time_kind": "external_git_archive_commit_time",
+      "url": "https://api.github.com/repos/nflverse/nfldata/commits?path=data/games.csv&per_page=1"
+    },
+    "nfldata_games_raw": {
+      "classes": [
+        "market"
+      ],
+      "evidence": "Consensus game lines and listed QB IDs at capture time; single consensus proxy, not executable multi-book quotes.",
+      "free": true,
+      "key_required": false,
+      "kind": "market_consensus_snapshot",
+      "publication_time_kind": "collector_receipt_only",
+      "url": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv"
+    },
+    "nflverse_depth_charts_2026": {
+      "classes": [
+        "qb"
+      ],
+      "evidence": "Daily depth chart rows; 2025+ files carry a row dt field. Not a confirmed starter or medical status.",
+      "free": true,
+      "key_required": false,
+      "kind": "qb_depth_chart",
+      "publication_time_kind": "collector_receipt_only",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2026.csv.gz"
+    },
+    "nflverse_injuries_2026": {
+      "classes": [
+        "injury"
+      ],
+      "evidence": "Weekly report/practice status. 2026 file has no date_modified; collector receipt time is the only timestamp.",
+      "free": true,
+      "key_required": false,
+      "kind": "injury_report",
+      "publication_time_kind": "collector_receipt_only",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2026.csv.gz"
+    },
+    "nflverse_stats_player_week_2026": {
+      "classes": [
+        "qb"
+      ],
+      "evidence": "Completed-game player stats for prior-week QB evidence only; collector receipt time.",
+      "free": true,
+      "key_required": false,
+      "kind": "qb_stats",
+      "publication_time_kind": "collector_receipt_only",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv.gz"
+    },
+    "nflverse_stats_team_week_2026": {
+      "classes": [
+        "offensive_line",
+        "defensive_disruption"
+      ],
+      "evidence": "Completed-game team OL/DL box-score rates for prior completed weeks only; collector receipt time.",
+      "free": true,
+      "key_required": false,
+      "kind": "trenches_stats",
+      "publication_time_kind": "collector_receipt_only",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_team/stats_team_week_2026.csv.gz"
+    },
+    "nflverse_weekly_rosters_2026": {
+      "classes": [
+        "qb",
+        "injury"
+      ],
+      "evidence": "Weekly roster membership; collector receipt time. Not an official inactive list.",
+      "free": true,
+      "key_required": false,
+      "kind": "roster",
+      "publication_time_kind": "collector_receipt_only",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2026.csv.gz"
+    },
+    "open_meteo_forecast": {
+      "classes": [
+        "weather"
+      ],
+      "evidence": "Open-Meteo forecast response; collector receipt time plus forecast model metadata in body.",
+      "free": true,
+      "key_required": false,
+      "kind": "weather_forecast",
+      "publication_time_kind": "collector_receipt_and_model_metadata",
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=39.0&longitude=-76.6&hourly=temperature_2m,wind_speed_10m,precipitation&forecast_days=3&timezone=UTC"
+    },
+    "open_meteo_previous_runs": {
+      "classes": [
+        "weather"
+      ],
+      "evidence": "Open-Meteo previous-runs response; issue-time metadata must be checked before use in a lock.",
+      "free": true,
+      "key_required": false,
+      "kind": "weather_archive_forecast",
+      "publication_time_kind": "collector_receipt_and_model_metadata",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=39.0&longitude=-76.6&hourly=temperature_2m,wind_speed_10m,precipitation&forecast_days=7&timezone=UTC"
+    }
+  },
+  "created_at_utc": "2026-12-20T04:23:56.000Z",
+  "custody": {
+    "collector_account": "williamsba7379",
+    "collector_repo": "williamsba7379/ForcastEdge-2.0",
+    "free_tsa": "freetsa.org HTTP 403; timestamp.digicert.com unreachable on 2026-12-20",
+    "independent_custody_available_now": false,
+    "reviewer_token_available": false,
+    "supported_scheme": "github_commit_comment in reviewer-owned public repo"
+  },
+  "live_smoke_2026_12_20": {
+    "collector_owned_timestamps": true,
+    "head_sha256": "2908488b40796a66ef63c017047641359ac8978739faa26ec6fe5a71bc5e34c1",
+    "independent_timestamp": false,
+    "note": "Pre-window manual smoke capture outside repository; not used for any prediction lock.",
+    "records": 8,
+    "sources": [
+      "nfldata_games_commits",
+      "nfldata_games_raw",
+      "nflverse_depth_charts_2026",
+      "nflverse_injuries_2026",
+      "nflverse_stats_player_week_2026",
+      "nflverse_stats_team_week_2026",
+      "nflverse_weekly_rosters_2026",
+      "open_meteo_forecast"
+    ]
+  },
+  "locked_hashes": {
+    "ats3/inputs.csv": "eb4b90802cc80072c4ab8fdbdf91d00107b3a787a4703705aa7ded005d97cb37",
+    "ats3/scores.csv": "1a96abcedb1343f49a57bd0e04463d9a5742506eda1f061a44777af969bf626f",
+    "ats3/sources.csv": "f29dcae83d43444da729f6e80c1607c490399e3c01a51aef34ba682b122c6339",
+    "ats31/manifest.csv": "3fdce2b02e5d404f997a846cd0c8a2e14785984e80da8eacbe2b8dc3a436236b",
+    "ats31/metrics.csv": "aed01e47a9f7a627b154f2ce460daf603a887d3f69b245f86ccc2869987efc5d",
+    "ats31/models.py": "7584c0f76041e54065162ac9a4ba95ae7e03b0b2d07ea8bdbd6e4c63c858ca90",
+    "ats31/monday.csv": "3cd6b93de0bb7230e8fccdce313f7e580491775790ea7540bb64c85c8e4d4499",
+    "ats31/paired.csv": "41619720cd5a8dd0df7db3172f86198a916c2b906cfae6549db908bb38d0899a",
+    "ats31/pregame.csv": "9046ff50350bdcc8c983159c758dd456a751bc970789cd9702868d8f6ef21a39",
+    "ats31/protocol_2027.md": "9cb2b239d7c9328dd41e8318564f949b9beec783f28067d930fc82d86cd7dc26",
+    "ats32/features.csv": "f83df853a7c1f647e911b8b9d22fd2e81c74caa6ca019f69b82b36ac04b49889",
+    "ats32/reference/airports.csv": "c12105094b040c7b1223a33f79bbe7a15947282da50e6d773a0733a56227c30e",
+    "ats32/weather_raw.jsonl.gz": "ffe99cc29978a4791ca38d15378f659d0cc50bfd84b30a5a60e4b192b415dd65",
+    "ats33/PREREGISTRATION.md": "816020b7a69b3a1204bcc0752c21a05846eff4604fde648792212fba2eb91ea6",
+    "ats33/features33.csv": "aaeae9cd35d590330c23ec38f66e25d5a961dd2966c3190eb1125e78dff2bec5",
+    "ats33/report_summary.json": "790ef746ce2fe88b1956909eba1f12310f814f6ef71dd9376e8cdbb5ad438335",
+    "ats33/source_manifest.json": "faff068bf86ef651c2d5746c48876adc2e63596b12cffd9ba94547b3bf90df9f"
+  },
+  "manifest_version": "ats34-source-manifest-1.0",
+  "no_bet": true,
+  "protocol_sha256": "29a109bda4cd2b275198834510fb84fdffeadaa9efb6533cfdc1cbecb890c63f",
+  "rejected_or_unavailable_sources": {
+    "collector_owned_custody": "Local collector timestamps and hash chains are not independent proof. Collector-owned GitHub anchors are rejected as independent custody.",
+    "espn_public_scoreboard": "HTTP 403 Access Denied from this environment; no usable anonymous market/quote feed.",
+    "free_rfc3161_tsa": "Tested 2026-12-20: freetsa.org HTTP 403; timestamp.digicert.com unreachable. Not used as an anchor.",
+    "paid_or_keyed_odds_apis": "OddsPapi, EndzoneAPI, The Odds API, Statyx and similar options require account signup/API keys or paid tiers; rejected under no paid services and no accounts.",
+    "sportsbook_direct": "No free anonymous timestamped multi-book opening/closing quote archive verified; true executable CLV unavailable."
+  },
+  "repository": "williamsba7379/ForcastEdge-2.0",
+  "research_only": true
+}

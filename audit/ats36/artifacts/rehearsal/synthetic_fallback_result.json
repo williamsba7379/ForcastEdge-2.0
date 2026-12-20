@@ -1,0 +1,79 @@
+{
+  "fallback": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "authority_id": "synth_tsa_a",
+        "error": "TSAError: simulated primary TSA network outage",
+        "operator": "Synthetic TSA Operator A",
+        "status": "failed"
+      },
+      {
+        "attempt": 2,
+        "authority_id": "synth_tsa_a",
+        "error": "TSAError: simulated primary TSA network outage",
+        "operator": "Synthetic TSA Operator A",
+        "status": "failed"
+      },
+      {
+        "attempt": 1,
+        "authority_id": "synth_tsa_b",
+        "error": null,
+        "gen_time_utc": "2026-12-20T11:22:07.000Z",
+        "operator": "Synthetic TSA Operator B",
+        "serial": "02",
+        "status": "verified"
+      },
+      {
+        "attempt": 1,
+        "authority_id": "synth_tsa_c",
+        "error": null,
+        "gen_time_utc": "2026-12-20T11:22:07.000Z",
+        "operator": "Synthetic TSA Operator C",
+        "serial": "02",
+        "status": "verified"
+      }
+    ],
+    "failed_authorities": [
+      "synth_tsa_a"
+    ],
+    "preferred_order": [
+      "synth_tsa_a",
+      "synth_tsa_b",
+      "synth_tsa_c"
+    ],
+    "retries": 2,
+    "used": true,
+    "verified_authorities": [
+      "synth_tsa_b",
+      "synth_tsa_c"
+    ],
+    "verified_operators": [
+      "Synthetic TSA Operator B",
+      "Synthetic TSA Operator C"
+    ]
+  },
+  "reservation": {
+    "holder": "ats36-rehearsal-worker",
+    "key": "2026/week-16",
+    "lock_sha256": "59478dd88990862dfb6dbce0a5096564cc354523dc6b221caecb08b5fe94a764",
+    "metadata": {
+      "binding_sha256": "ac6fed4c24cab83127aef0b50e3de9c9847730c397a4b5739efde187a4974e7d",
+      "path_shadow_sha256": "f85da821bfd0e7bb2a48fb63f7e87353c9e10eeb269e79b2dc8d59e66bf504bd"
+    },
+    "no_bet": "NO BET",
+    "note": "Atomic research-only first-lock reservation. The same holder and digest may retry; different digest or holder is rejected.",
+    "research_only": true,
+    "reservation_sha256": "3aa6e3fac5e71da57d706e305976449f7540bddbc987e39e0dfc1299f17506c9",
+    "reserved_at_utc": "2026-12-20T11:22:05.000Z",
+    "season": 2026,
+    "version": "ats36-reservation-1.0",
+    "week": 16
+  },
+  "reservation_outcome": {
+    "conflict": false,
+    "created": true,
+    "retry": false
+  },
+  "warning": "SYNTHETIC REHEARSAL ONLY. TEST TSA KEYS ARE EPHEMERAL. NOT A REAL 2026 PREDICTION, LOCK, RECEIPT, GRADE OR BET. NO BET."
+}

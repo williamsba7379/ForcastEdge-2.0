@@ -1,0 +1,209 @@
+{
+  "as_of_utc": "2026-12-20T09:00:00.000Z",
+  "captured_classes": [
+    "defensive_disruption",
+    "injury",
+    "market",
+    "offensive_line",
+    "qb",
+    "weather"
+  ],
+  "collector_owned_timestamps": true,
+  "cutoff_utc": "2026-12-23T16:00:00.000Z",
+  "entries": [
+    {
+      "archive_time_proven": true,
+      "bytes": 182,
+      "collector_owned_timestamp": true,
+      "evidence_classes": [
+        "market"
+      ],
+      "final_url": "https://api.github.com/repos/nflverse/nfldata/commits?path=data/games.csv&per_page=1",
+      "first_publication_proven": false,
+      "http_status": 200,
+      "independent_timestamp": false,
+      "kind": "market_commit_metadata",
+      "publication_time_kind": "external_git_archive_commit_time",
+      "record_sha256": "813d0040951ac7942bba70720dfd1b3c89e00fc23dfc9c076b03dff5c32df6ea",
+      "requested_at_utc": "2026-12-20T08:00:00.000Z",
+      "retrieved_at_utc": "2026-12-20T08:00:05.000Z",
+      "seq": 1,
+      "sha256": "d58cf696ab64d122b2dbdb597ac971d48aa19275fefbdd9dc494cd1d62ce2453",
+      "snapshot_path": "snapshots/d58cf696ab64d122b2dbdb597ac971d48aa19275fefbdd9dc494cd1d62ce2453.bin",
+      "source_id": "nfldata_games_commits",
+      "url": "https://api.github.com/repos/nflverse/nfldata/commits?path=data/games.csv&per_page=1"
+    },
+    {
+      "archive_time_proven": false,
+      "bytes": 178,
+      "collector_owned_timestamp": true,
+      "evidence_classes": [
+        "market"
+      ],
+      "final_url": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
+      "first_publication_proven": false,
+      "http_status": 200,
+      "independent_timestamp": false,
+      "kind": "market_consensus_snapshot",
+      "publication_time_kind": "collector_receipt_only",
+      "record_sha256": "44890e25cb2aad564b2b621ff265fa86099250c667c5a02f9146d1ef001a1750",
+      "requested_at_utc": "2026-12-20T08:00:30.000Z",
+      "retrieved_at_utc": "2026-12-20T08:00:35.000Z",
+      "seq": 2,
+      "sha256": "c8d148ad77a0736142691aa090405b1e828eb5b7c8c97a413aa733b0bb248a7b",
+      "snapshot_path": "snapshots/c8d148ad77a0736142691aa090405b1e828eb5b7c8c97a413aa733b0bb248a7b.bin",
+      "source_id": "nfldata_games_raw",
+      "url": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv"
+    },
+    {
+      "archive_time_proven": false,
+      "bytes": 180,
+      "collector_owned_timestamp": true,
+      "evidence_classes": [
+        "weather"
+      ],
+      "final_url": "https://api.open-meteo.com/v1/forecast?latitude=39.0&longitude=-76.6&hourly=temperature_2m,wind_speed_10m,precipitation&forecast_days=3&timezone=UTC",
+      "first_publication_proven": false,
+      "http_status": 200,
+      "independent_timestamp": false,
+      "kind": "weather_forecast",
+      "publication_time_kind": "collector_receipt_and_model_metadata",
+      "record_sha256": "e576af33adaafffeb6bf097a9517b952ff7fcf8b77878626bf6ec932c9db6e3b",
+      "requested_at_utc": "2026-12-20T08:01:00.000Z",
+      "retrieved_at_utc": "2026-12-20T08:01:05.000Z",
+      "seq": 3,
+      "sha256": "67274e8491558d5add78d1eb2fd9c955cef3f22582984f66cfdaa54750268e71",
+      "snapshot_path": "snapshots/67274e8491558d5add78d1eb2fd9c955cef3f22582984f66cfdaa54750268e71.bin",
+      "source_id": "open_meteo_forecast",
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=39.0&longitude=-76.6&hourly=temperature_2m,wind_speed_10m,precipitation&forecast_days=3&timezone=UTC"
+    },
+    {
+      "archive_time_proven": false,
+      "bytes": 183,
+      "collector_owned_timestamp": true,
+      "evidence_classes": [
+        "injury"
+      ],
+      "final_url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2026.csv.gz",
+      "first_publication_proven": false,
+      "http_status": 200,
+      "independent_timestamp": false,
+      "kind": "injury_report",
+      "publication_time_kind": "collector_receipt_only",
+      "record_sha256": "970c7e7f99960783cc78898ca7c4edf645c57cfb05a59fa6c8fb6fdf536cfb60",
+      "requested_at_utc": "2026-12-20T08:01:30.000Z",
+      "retrieved_at_utc": "2026-12-20T08:01:35.000Z",
+      "seq": 4,
+      "sha256": "db049ec7e123a1941e1224fdb07f4b6f1bdd1e1b65cc1056b6ddcae7d1087f95",
+      "snapshot_path": "snapshots/db049ec7e123a1941e1224fdb07f4b6f1bdd1e1b65cc1056b6ddcae7d1087f95.bin",
+      "source_id": "nflverse_injuries_2026",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2026.csv.gz"
+    },
+    {
+      "archive_time_proven": false,
+      "bytes": 187,
+      "collector_owned_timestamp": true,
+      "evidence_classes": [
+        "qb"
+      ],
+      "final_url": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2026.csv.gz",
+      "first_publication_proven": false,
+      "http_status": 200,
+      "independent_timestamp": false,
+      "kind": "qb_depth_chart",
+      "publication_time_kind": "collector_receipt_only",
+      "record_sha256": "b40cc24e4b014b7b248ad6c47907acaf920e0c0baaa99465f853b0667832cb05",
+      "requested_at_utc": "2026-12-20T08:02:00.000Z",
+      "retrieved_at_utc": "2026-12-20T08:02:05.000Z",
+      "seq": 5,
+      "sha256": "d21dbd0c3fadce11aefc40bc30a6c1bb87bef0f2d6796868e60297be410e0fb5",
+      "snapshot_path": "snapshots/d21dbd0c3fadce11aefc40bc30a6c1bb87bef0f2d6796868e60297be410e0fb5.bin",
+      "source_id": "nflverse_depth_charts_2026",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2026.csv.gz"
+    },
+    {
+      "archive_time_proven": false,
+      "bytes": 189,
+      "collector_owned_timestamp": true,
+      "evidence_classes": [
+        "injury",
+        "qb"
+      ],
+      "final_url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2026.csv.gz",
+      "first_publication_proven": false,
+      "http_status": 200,
+      "independent_timestamp": false,
+      "kind": "roster",
+      "publication_time_kind": "collector_receipt_only",
+      "record_sha256": "153254fcd86175ae9d550e36f4b3121d92cd06a5f194ab91910818c162011dc2",
+      "requested_at_utc": "2026-12-20T08:02:30.000Z",
+      "retrieved_at_utc": "2026-12-20T08:02:35.000Z",
+      "seq": 6,
+      "sha256": "cf117fd9b88c44400f526159436bfb6ee0428ee5dcac78e1d425c5de37cd1c2e",
+      "snapshot_path": "snapshots/cf117fd9b88c44400f526159436bfb6ee0428ee5dcac78e1d425c5de37cd1c2e.bin",
+      "source_id": "nflverse_weekly_rosters_2026",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2026.csv.gz"
+    },
+    {
+      "archive_time_proven": false,
+      "bytes": 192,
+      "collector_owned_timestamp": true,
+      "evidence_classes": [
+        "qb"
+      ],
+      "final_url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv.gz",
+      "first_publication_proven": false,
+      "http_status": 200,
+      "independent_timestamp": false,
+      "kind": "qb_stats",
+      "publication_time_kind": "collector_receipt_only",
+      "record_sha256": "5c9bb728e3279b8d71e6d4e3d6980958b8dec53b177014538fa73f14c0665fb2",
+      "requested_at_utc": "2026-12-20T08:03:00.000Z",
+      "retrieved_at_utc": "2026-12-20T08:03:05.000Z",
+      "seq": 7,
+      "sha256": "ba0e0f9c321031f188fcff5631c010a909fe1030db4a32b7cd756f29e4163a6b",
+      "snapshot_path": "snapshots/ba0e0f9c321031f188fcff5631c010a909fe1030db4a32b7cd756f29e4163a6b.bin",
+      "source_id": "nflverse_stats_player_week_2026",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv.gz"
+    },
+    {
+      "archive_time_proven": false,
+      "bytes": 190,
+      "collector_owned_timestamp": true,
+      "evidence_classes": [
+        "defensive_disruption",
+        "offensive_line"
+      ],
+      "final_url": "https://github.com/nflverse/nflverse-data/releases/download/stats_team/stats_team_week_2026.csv.gz",
+      "first_publication_proven": false,
+      "http_status": 200,
+      "independent_timestamp": false,
+      "kind": "trenches_stats",
+      "publication_time_kind": "collector_receipt_only",
+      "record_sha256": "45494d0c4ef9ad698564d3631d77f558b57ae0353d3f5e720d269f8c48b1fef8",
+      "requested_at_utc": "2026-12-20T08:03:30.000Z",
+      "retrieved_at_utc": "2026-12-20T08:03:35.000Z",
+      "seq": 8,
+      "sha256": "a4d17e74c8e2f75dbe80a3a23356e78a14c41b08d566b89301184083f1e01134",
+      "snapshot_path": "snapshots/a4d17e74c8e2f75dbe80a3a23356e78a14c41b08d566b89301184083f1e01134.bin",
+      "source_id": "nflverse_stats_team_week_2026",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_team/stats_team_week_2026.csv.gz"
+    }
+  ],
+  "expected_classes": [
+    "qb",
+    "injury",
+    "offensive_line",
+    "defensive_disruption",
+    "weather",
+    "market"
+  ],
+  "independent_custody": false,
+  "manifest_sha256": "9657555624c368582e5583db5b97ba180f08bd49faed0ac3da5214818ab391d0",
+  "missing_classes": [],
+  "note": "Collector receipt time and local hash chain are not independent proof.",
+  "records_considered": 8,
+  "rejected": [],
+  "store_head_sha256": "45494d0c4ef9ad698564d3631d77f558b57ae0353d3f5e720d269f8c48b1fef8",
+  "version": "ats34-evidence-1.0"
+}

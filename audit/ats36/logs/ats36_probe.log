@@ -1,0 +1,28 @@
+{
+  "fallback": {
+    "failed_authorities": [
+      "freetsa"
+    ],
+    "status": "PASS_FALLBACK_DISTINCT_OPERATORS",
+    "used_fallback": true,
+    "verified_authorities": [
+      "digicert",
+      "sectigo"
+    ],
+    "verified_operators": [
+      "DigiCert, Inc.",
+      "Sectigo Limited"
+    ]
+  },
+  "tsa": {
+    "binding_sha256": "9633774574477408bcd32ce9436663a5c154837ea0523e4803d35b07ccc0507f",
+    "receipt_count": 4,
+    "status": "PASS_FOUR_VERIFIED_AUTHORITIES",
+    "verified_authorities": [
+      "digicert",
+      "freetsa",
+      "globalsign",
+      "sectigo"
+    ]
+  }
+}

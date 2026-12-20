@@ -1,0 +1,33 @@
+{
+  "anchors": [
+    {
+      "authority_id": "synth_tsa_a",
+      "ca_file": "synth_tsa_a_ca.pem",
+      "ca_file_sha256": "d03d11131af08653a13773eabc88204f58ea112806c4ba8ee924020e3dd07fc8",
+      "ca_path": "synth_tsa_a_ca.pem",
+      "endpoint": "https://synthetic.invalid/tsr",
+      "operator": "Synthetic TSA Operator A",
+      "root_der_sha256": "350c8f272f5dd9e62bed02f926288ba88a6eb7be3cb1fb993b0276d3a86372ef"
+    },
+    {
+      "authority_id": "synth_tsa_b",
+      "ca_file": "synth_tsa_b_ca.pem",
+      "ca_file_sha256": "93f68b5b1fb4e3fa046c1db10e487ac180340681c7c2cfd414186e5211ad48f1",
+      "ca_path": "synth_tsa_b_ca.pem",
+      "endpoint": "https://synthetic.invalid/tsr",
+      "operator": "Synthetic TSA Operator B",
+      "root_der_sha256": "2c717e00f0b3059dd43d8a09119aa22ce24bb4e4fe84ddaa132806d064682866"
+    },
+    {
+      "authority_id": "synth_tsa_c",
+      "ca_file": "synth_tsa_c_ca.pem",
+      "ca_file_sha256": "afb6cd674f20464c33c1375fdd32aa927ee0d50d6b22427905a75feebbb437b2",
+      "ca_path": "synth_tsa_c_ca.pem",
+      "endpoint": "https://synthetic.invalid/tsr",
+      "operator": "Synthetic TSA Operator C",
+      "root_der_sha256": "810993b350fe5c935c0b7655d43decad1d0b8cb9edb661d5c79329db6522c802"
+    }
+  ],
+  "version": "ats35-anchors-1.0",
+  "warning": "SYNTHETIC REHEARSAL ONLY. TEST TSA KEYS ARE EPHEMERAL. NOT A REAL 2026 PREDICTION, LOCK, RECEIPT, GRADE OR BET. NO BET."
+}

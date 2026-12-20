@@ -1,0 +1,68 @@
+{
+  "check_count": 657,
+  "concurrency": {
+    "checks": 19,
+    "physical_two_host_test": false,
+    "separate_processes": true,
+    "separate_worktrees": true
+  },
+  "findings": {
+    "archive_rows": 128,
+    "ats36_tests": 21,
+    "concurrency_audit_checks": 19,
+    "concurrency_audit_status": "PASS",
+    "executable_multi_book_odds_verified": false,
+    "existing_regression_tests": 92,
+    "live_distinct_tsa_operators": 4,
+    "live_fallback_distinct_operators": 2,
+    "live_fallback_receipts": 2,
+    "live_verified_tsa_receipts": 4,
+    "models_locked_secondary": 4,
+    "models_research": 5,
+    "path_shadow_rows": 32,
+    "pending_ots_is_completed_certification": false,
+    "physical_two_host_test_possible": false,
+    "real_2027_accessed": false,
+    "real_week16_grade_created": false,
+    "real_week16_lock_created": false,
+    "real_week16_status": "NOT_READY_PRE_WINDOW",
+    "real_week16_window_state": "NOT_OPEN",
+    "remaining_schedule_missing_weeks": [
+      17,
+      18
+    ],
+    "research_rows": 160,
+    "separate_processes_tested": true,
+    "separate_worktrees_tested": true,
+    "synthetic_rehearsal_checks": 32,
+    "synthetic_rehearsal_status": "PASS",
+    "tests_total": 113,
+    "true_clv_available": false,
+    "week15_completed_games": 3,
+    "week16_game_ids_verified": 16,
+    "week17_18_isolated_games": 32
+  },
+  "grade_sha256": "20dbce71f8f33740334be0f36f515837d45cdbf3c14a6d7e4fc160f048b1e632",
+  "live": {
+    "fallback_operators": 2,
+    "fallback_receipts": 2,
+    "live_operators": 4,
+    "live_receipts": 4
+  },
+  "lock_sha256": "59478dd88990862dfb6dbce0a5096564cc354523dc6b221caecb08b5fe94a764",
+  "logs": {
+    "ats36_tests": 21,
+    "concurrency_checks": 19,
+    "existing_regression_tests": 92,
+    "rehearsal_checks": 32,
+    "tests_total": 113
+  },
+  "status": "PASS",
+  "week16": {
+    "package_models": 5,
+    "package_research_rows": 160,
+    "week15_completed_games": 3,
+    "week16_game_ids": 16,
+    "weeks17_18_isolated_games": 32
+  }
+}

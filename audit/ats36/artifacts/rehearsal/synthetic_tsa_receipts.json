@@ -1,0 +1,476 @@
+{
+  "binding": {
+    "cutoff_utc": "2026-12-23T16:00:00.000Z",
+    "evidence_manifest_components": {
+      "as_of_utc": "2026-12-20T09:00:00.000Z",
+      "captured_classes": [
+        "defensive_disruption",
+        "injury",
+        "market",
+        "offensive_line",
+        "qb",
+        "weather"
+      ],
+      "cutoff_utc": "2026-12-23T16:00:00.000Z",
+      "entries": [
+        {
+          "bytes": 182,
+          "evidence_classes": [
+            "market"
+          ],
+          "record_sha256": "813d0040951ac7942bba70720dfd1b3c89e00fc23dfc9c076b03dff5c32df6ea",
+          "retrieved_at_utc": "2026-12-20T08:00:05.000Z",
+          "sha256": "d58cf696ab64d122b2dbdb597ac971d48aa19275fefbdd9dc494cd1d62ce2453",
+          "source_id": "nfldata_games_commits"
+        },
+        {
+          "bytes": 178,
+          "evidence_classes": [
+            "market"
+          ],
+          "record_sha256": "44890e25cb2aad564b2b621ff265fa86099250c667c5a02f9146d1ef001a1750",
+          "retrieved_at_utc": "2026-12-20T08:00:35.000Z",
+          "sha256": "c8d148ad77a0736142691aa090405b1e828eb5b7c8c97a413aa733b0bb248a7b",
+          "source_id": "nfldata_games_raw"
+        },
+        {
+          "bytes": 187,
+          "evidence_classes": [
+            "qb"
+          ],
+          "record_sha256": "b40cc24e4b014b7b248ad6c47907acaf920e0c0baaa99465f853b0667832cb05",
+          "retrieved_at_utc": "2026-12-20T08:02:05.000Z",
+          "sha256": "d21dbd0c3fadce11aefc40bc30a6c1bb87bef0f2d6796868e60297be410e0fb5",
+          "source_id": "nflverse_depth_charts_2026"
+        },
+        {
+          "bytes": 183,
+          "evidence_classes": [
+            "injury"
+          ],
+          "record_sha256": "970c7e7f99960783cc78898ca7c4edf645c57cfb05a59fa6c8fb6fdf536cfb60",
+          "retrieved_at_utc": "2026-12-20T08:01:35.000Z",
+          "sha256": "db049ec7e123a1941e1224fdb07f4b6f1bdd1e1b65cc1056b6ddcae7d1087f95",
+          "source_id": "nflverse_injuries_2026"
+        },
+        {
+          "bytes": 192,
+          "evidence_classes": [
+            "qb"
+          ],
+          "record_sha256": "5c9bb728e3279b8d71e6d4e3d6980958b8dec53b177014538fa73f14c0665fb2",
+          "retrieved_at_utc": "2026-12-20T08:03:05.000Z",
+          "sha256": "ba0e0f9c321031f188fcff5631c010a909fe1030db4a32b7cd756f29e4163a6b",
+          "source_id": "nflverse_stats_player_week_2026"
+        },
+        {
+          "bytes": 190,
+          "evidence_classes": [
+            "defensive_disruption",
+            "offensive_line"
+          ],
+          "record_sha256": "45494d0c4ef9ad698564d3631d77f558b57ae0353d3f5e720d269f8c48b1fef8",
+          "retrieved_at_utc": "2026-12-20T08:03:35.000Z",
+          "sha256": "a4d17e74c8e2f75dbe80a3a23356e78a14c41b08d566b89301184083f1e01134",
+          "source_id": "nflverse_stats_team_week_2026"
+        },
+        {
+          "bytes": 189,
+          "evidence_classes": [
+            "injury",
+            "qb"
+          ],
+          "record_sha256": "153254fcd86175ae9d550e36f4b3121d92cd06a5f194ab91910818c162011dc2",
+          "retrieved_at_utc": "2026-12-20T08:02:35.000Z",
+          "sha256": "cf117fd9b88c44400f526159436bfb6ee0428ee5dcac78e1d425c5de37cd1c2e",
+          "source_id": "nflverse_weekly_rosters_2026"
+        },
+        {
+          "bytes": 180,
+          "evidence_classes": [
+            "weather"
+          ],
+          "record_sha256": "e576af33adaafffeb6bf097a9517b952ff7fcf8b77878626bf6ec932c9db6e3b",
+          "retrieved_at_utc": "2026-12-20T08:01:05.000Z",
+          "sha256": "67274e8491558d5add78d1eb2fd9c955cef3f22582984f66cfdaa54750268e71",
+          "source_id": "open_meteo_forecast"
+        }
+      ],
+      "expected_classes": [
+        "defensive_disruption",
+        "injury",
+        "market",
+        "offensive_line",
+        "qb",
+        "weather"
+      ],
+      "manifest_sha256": "9657555624c368582e5583db5b97ba180f08bd49faed0ac3da5214818ab391d0",
+      "missing_classes": [],
+      "records_considered": 8,
+      "store_head_sha256": "45494d0c4ef9ad698564d3631d77f558b57ae0353d3f5e720d269f8c48b1fef8"
+    },
+    "evidence_manifest_sha256": "9657555624c368582e5583db5b97ba180f08bd49faed0ac3da5214818ab391d0",
+    "feature_snapshot_sha256": "3ad86ad17e9c26f71c3d8526173f18a4d80964294b8d6d6cbee29dd05a4edf91",
+    "game_count": 16,
+    "game_ids": [
+      "2026_16_ARI_LA",
+      "2026_16_ATL_LAC",
+      "2026_16_BAL_LV",
+      "2026_16_BUF_MIA",
+      "2026_16_CAR_MIN",
+      "2026_16_CHI_NE",
+      "2026_16_CIN_NO",
+      "2026_16_CLE_NYG",
+      "2026_16_DAL_NYJ",
+      "2026_16_DEN_PHI",
+      "2026_16_DET_PIT",
+      "2026_16_GB_SEA",
+      "2026_16_HOU_SF",
+      "2026_16_IND_TB",
+      "2026_16_JAX_TEN",
+      "2026_16_KC_WAS"
+    ],
+    "game_ids_sha256": "44c8d29b4cb9e7a579c47d01f7516976e062eccaba65566c1d1ef6669af90cc5",
+    "lock_sha256": "59478dd88990862dfb6dbce0a5096564cc354523dc6b221caecb08b5fe94a764",
+    "locked_at_utc": "2026-12-20T09:00:00.000Z",
+    "market_snapshot": [
+      {
+        "away": "ARI",
+        "away_price": -110,
+        "game_id": "2026_16_ARI_LA",
+        "home": "LA",
+        "home_price": -110,
+        "kickoff_utc": "2026-12-24T02:00:00.000Z",
+        "market_line": -7.0
+      },
+      {
+        "away": "ATL",
+        "away_price": -110,
+        "game_id": "2026_16_ATL_LAC",
+        "home": "LAC",
+        "home_price": -110,
+        "kickoff_utc": "2026-12-24T04:00:00.000Z",
+        "market_line": 3.0
+      },
+      {
+        "away": "BAL",
+        "away_price": -110,
+        "game_id": "2026_16_BAL_LV",
+        "home": "LV",
+        "home_price": -110,
+        "kickoff_utc": "2026-12-24T06:00:00.000Z",
+        "market_line": -3.5
+      },
+      {
+        "away": "BUF",
+        "away_price": -110,
+        "game_id": "2026_16_BUF_MIA",
+        "home": "MIA",
+        "home_price": -110,
+        "kickoff_utc": "2026-12-24T08:00:00.000Z",
+        "market_line": 1.0
+      },
+      {
+        "away": "CAR",
+        "away_price": -110,
+        "game_id": "2026_16_CAR_MIN",
+        "home": "MIN",
+        "home_price": -110,
+        "kickoff_utc": "2026-12-24T10:00:00.000Z",
+        "market_line": 6.5
+      },
+      {
+        "away": "CHI",
+        "away_price": -110,
+        "game_id": "2026_16_CHI_NE",
+        "home": "NE",
+        "home_price": -110,
+        "kickoff_utc": "2026-12-24T12:00:00.000Z",
+        "market_line": -1.0
+      },
+      {
+        "away": "CIN",
+        "away_price": -110,
+        "game_id": "2026_16_CIN_NO",
+        "home": "NO",
+        "home_price": -110,
+        "kickoff_utc": "2026-12-24T14:00:00.000Z",
+        "market_line": 4.0
+      },
+      {
+        "away": "CLE",
+        "away_price": -110,
+        "game_id": "2026_16_CLE_NYG",
+        "home": "NYG",
+        "home_price": -110,
+        "kickoff_utc": "2026-12-24T16:00:00.000Z",
+        "market_line": -10.5
+      },
+      {
+        "away": "DAL",
+        "away_price": -110,
+        "game_id": "2026_16_DAL_NYJ",
+        "home": "NYJ",
+        "home_price": -110,
+        "kickoff_utc": "2026-12-24T18:00:00.000Z",
+        "market_line": 2.5
+      },
+      {
+        "away": "DEN",
+        "away_price": -110,
+        "game_id": "2026_16_DEN_PHI",
+        "home": "PHI",
+        "home_price": -110,
+        "kickoff_utc": "2026-12-24T20:00:00.000Z",
+        "market_line": 7.0
+      },
+      {
+        "away": "DET",
+        "away_price": -110,
+        "game_id": "2026_16_DET_PIT",
+        "home": "PIT",
+        "home_price": -110,
+        "kickoff_utc": "2026-12-24T22:00:00.000Z",
+        "market_line": -2.5
+      },
+      {
+        "away": "GB",
+        "away_price": -110,
+        "game_id": "2026_16_GB_SEA",
+        "home": "SEA",
+        "home_price": -110,
+        "kickoff_utc": "2026-12-25T00:00:00.000Z",
+        "market_line": 1.5
+      },
+      {
+        "away": "HOU",
+        "away_price": -110,
+        "game_id": "2026_16_HOU_SF",
+        "home": "SF",
+        "home_price": -110,
+        "kickoff_utc": "2026-12-25T02:00:00.000Z",
+        "market_line": 13.5
+      },
+      {
+        "away": "IND",
+        "away_price": -110,
+        "game_id": "2026_16_IND_TB",
+        "home": "TB",
+        "home_price": -110,
+        "kickoff_utc": "2026-12-25T04:00:00.000Z",
+        "market_line": -6.0
+      },
+      {
+        "away": "JAX",
+        "away_price": -110,
+        "game_id": "2026_16_JAX_TEN",
+        "home": "TEN",
+        "home_price": -110,
+        "kickoff_utc": "2026-12-25T06:00:00.000Z",
+        "market_line": 10.0
+      },
+      {
+        "away": "KC",
+        "away_price": -110,
+        "game_id": "2026_16_KC_WAS",
+        "home": "WAS",
+        "home_price": -110,
+        "kickoff_utc": "2026-12-25T08:00:00.000Z",
+        "market_line": -4.0
+      }
+    ],
+    "market_snapshot_sha256": "02544d23c3645478263253c18e541411863589ccc65ccefb913255ddc656f109",
+    "model_versions": [
+      {
+        "model": "path",
+        "protocol_file": "ats31/protocol_2027.md",
+        "protocol_sha256": "9cb2b239d7c9328dd41e8318564f949b9beec783f28067d930fc82d86cd7dc26",
+        "required_feature_blocks": [
+          "core",
+          "movement",
+          "path"
+        ],
+        "role": "research_shadow_only_original_2027_protocol_preserved",
+        "source_files": {
+          "ats3/models.py": "130bac042d80123181499d20d8d9b95fc3c88ec83e16ed51996014a1e8e34c6d",
+          "ats31/models.py": "7584c0f76041e54065162ac9a4ba95ae7e03b0b2d07ea8bdbd6e4c63c858ca90"
+        },
+        "spec": [
+          "movement",
+          "path"
+        ],
+        "version": "ats31_path_locked"
+      },
+      {
+        "model": "movement",
+        "protocol_file": null,
+        "protocol_sha256": null,
+        "required_feature_blocks": [
+          "core",
+          "movement"
+        ],
+        "role": "secondary_baseline",
+        "source_files": {
+          "ats3/models.py": "130bac042d80123181499d20d8d9b95fc3c88ec83e16ed51996014a1e8e34c6d",
+          "ats33/models.py": "aabfa5baba67914fa7ebdde24a173c760548b9b23ab6e4fe0e0eed255b149471",
+          "ats34/models.py": "c326db81627cd6c0c83fa1f2e5efc777fe1f929b67957fe961c1664afbe22088"
+        },
+        "spec": [
+          "movement"
+        ],
+        "version": "ats34_fixed_secondary_set"
+      },
+      {
+        "model": "ats33_market_disruption",
+        "protocol_file": null,
+        "protocol_sha256": null,
+        "required_feature_blocks": [
+          "core",
+          "movement",
+          "disruption"
+        ],
+        "role": "secondary_challenger",
+        "source_files": {
+          "ats3/models.py": "130bac042d80123181499d20d8d9b95fc3c88ec83e16ed51996014a1e8e34c6d",
+          "ats33/models.py": "aabfa5baba67914fa7ebdde24a173c760548b9b23ab6e4fe0e0eed255b149471",
+          "ats34/models.py": "c326db81627cd6c0c83fa1f2e5efc777fe1f929b67957fe961c1664afbe22088"
+        },
+        "spec": [
+          "movement",
+          "disruption"
+        ],
+        "version": "ats33_fixed_preregistered"
+      },
+      {
+        "model": "ats33_market_agreement_only",
+        "protocol_file": null,
+        "protocol_sha256": null,
+        "required_feature_blocks": [
+          "core",
+          "movement",
+          "agreement"
+        ],
+        "role": "secondary_challenger",
+        "source_files": {
+          "ats3/models.py": "130bac042d80123181499d20d8d9b95fc3c88ec83e16ed51996014a1e8e34c6d",
+          "ats33/models.py": "aabfa5baba67914fa7ebdde24a173c760548b9b23ab6e4fe0e0eed255b149471",
+          "ats34/models.py": "c326db81627cd6c0c83fa1f2e5efc777fe1f929b67957fe961c1664afbe22088"
+        },
+        "spec": [
+          "movement",
+          "agreement"
+        ],
+        "version": "ats33_fixed_preregistered"
+      },
+      {
+        "model": "ats32_market_trenches",
+        "protocol_file": null,
+        "protocol_sha256": null,
+        "required_feature_blocks": [
+          "core",
+          "movement",
+          "trenches"
+        ],
+        "role": "secondary_challenger",
+        "source_files": {
+          "ats3/models.py": "130bac042d80123181499d20d8d9b95fc3c88ec83e16ed51996014a1e8e34c6d",
+          "ats32/models.py": "01902ed813d322169f6fed00102db46a665556a184e3983b8435cd917eb5506b",
+          "ats34/models.py": "c326db81627cd6c0c83fa1f2e5efc777fe1f929b67957fe961c1664afbe22088"
+        },
+        "spec": [
+          "movement",
+          "trenches"
+        ],
+        "version": "ats32_fixed_locked"
+      }
+    ],
+    "model_versions_sha256": "91991e8a6a8d64a0bc9d9ec13441acd602f0699f78a260ac429ced5ae7edb0bc",
+    "no_2027": true,
+    "no_bet": "NO BET",
+    "path_shadow_sha256": "f85da821bfd0e7bb2a48fb63f7e87353c9e10eeb269e79b2dc8d59e66bf504bd",
+    "payload_models": [
+      "movement",
+      "ats33_market_disruption",
+      "ats33_market_agreement_only",
+      "ats32_market_trenches"
+    ],
+    "primary_2027_protocol_preserved": true,
+    "purpose": "PROSPECTIVE_PREDICTION_LOCK",
+    "research_only": true,
+    "schedule_sha256": "4f4d5782dc26b886c74b4fa796f5a269c5cf931f621202f5402ddabc46478dc7",
+    "season": 2026,
+    "status": "NO BET",
+    "version": "ats36-tsa-binding-1.0",
+    "week": 16
+  },
+  "binding_sha256": "ac6fed4c24cab83127aef0b50e3de9c9847730c397a4b5739efde187a4974e7d",
+  "receipts": [
+    {
+      "anchor_id": "synth_tsa_b",
+      "anchor_operator": "Synthetic TSA Operator B",
+      "anchor_root_der_sha256": "2c717e00f0b3059dd43d8a09119aa22ce24bb4e4fe84ddaa132806d064682866",
+      "authority_id": "synth_tsa_b",
+      "binding_sha256": "ac6fed4c24cab83127aef0b50e3de9c9847730c397a4b5739efde187a4974e7d",
+      "endpoint": "https://synthetic.invalid/tsr",
+      "gen_time_utc": "2026-12-20T11:22:07.000Z",
+      "hash_algorithm": "sha256",
+      "http_status": 200,
+      "message_imprint_sha256": "ac6fed4c24cab83127aef0b50e3de9c9847730c397a4b5739efde187a4974e7d",
+      "nonce": "5034E3403E8E591A",
+      "openssl_signer_verify": "OK",
+      "openssl_ts_verify": "OK",
+      "operator": "Synthetic TSA Operator B",
+      "policy_oid": "tsa_policy1",
+      "purpose": "PROSPECTIVE_PREDICTION_LOCK",
+      "query_b64": "MEMCAQEwMTANBglghkgBZQMEAgEFAAQgrG/tTCTKuDEnrvC1Dj3pyYR3MMOXpLVznv3hh6SXTn0CCFA040A+jlkaAQH/",
+      "query_sha256": "b7820d4228ab2842689c817bfd0df90a46c7a0959feb079b06e1ee3bf2bc8278",
+      "receipt_sha256": "8877db7831008dc9a9da442c35ead8a56629111568354711542557b78828d17e",
+      "requested_at_utc": "2026-12-20T11:22:05.000Z",
+      "response_b64": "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",
+      "response_sha256": "30724a6a7306936668cb0fc0366df2ad32060e8ea22fdab21d4060c20707a0f1",
+      "retrieved_at_utc": "2026-12-20T11:22:05.000Z",
+      "scheme": "rfc3161",
+      "serial": "02",
+      "signer_cert_der_sha256": "65118fb4a174cd99ffcf59b1e3f0d498715adaf523e1c53ea1176cb5128b43b4",
+      "signer_subject": "CN = ATS35 Synthetic Test TSA synth_tsa_b",
+      "submission_final_url": "https://synthetic.invalid/tsr",
+      "transport_https": true,
+      "tsa_name": "DirName:/CN=ATS35 Synthetic Test TSA synth_tsa_b",
+      "version": "ats35-tsa-receipt-1.0"
+    },
+    {
+      "anchor_id": "synth_tsa_c",
+      "anchor_operator": "Synthetic TSA Operator C",
+      "anchor_root_der_sha256": "810993b350fe5c935c0b7655d43decad1d0b8cb9edb661d5c79329db6522c802",
+      "authority_id": "synth_tsa_c",
+      "binding_sha256": "ac6fed4c24cab83127aef0b50e3de9c9847730c397a4b5739efde187a4974e7d",
+      "endpoint": "https://synthetic.invalid/tsr",
+      "gen_time_utc": "2026-12-20T11:22:07.000Z",
+      "hash_algorithm": "sha256",
+      "http_status": 200,
+      "message_imprint_sha256": "ac6fed4c24cab83127aef0b50e3de9c9847730c397a4b5739efde187a4974e7d",
+      "nonce": "FF86AA7C5A1511F9",
+      "openssl_signer_verify": "OK",
+      "openssl_ts_verify": "OK",
+      "operator": "Synthetic TSA Operator C",
+      "policy_oid": "tsa_policy1",
+      "purpose": "PROSPECTIVE_PREDICTION_LOCK",
+      "query_b64": "MEQCAQEwMTANBglghkgBZQMEAgEFAAQgrG/tTCTKuDEnrvC1Dj3pyYR3MMOXpLVznv3hh6SXTn0CCQD/hqp8WhUR+QEB/w==",
+      "query_sha256": "b60c74aed240967c6541040e807d8c3cdb931af36e7cf983681e6b2b55998b6a",
+      "receipt_sha256": "86f96e9d08322bd69d2c03e7dfc9d364a7a287c31042b31b8ca70056c32f69ff",
+      "requested_at_utc": "2026-12-20T11:22:05.000Z",
+      "response_b64": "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",
+      "response_sha256": "8cb6e94a26d7b4745e9de2a1e2a21317e2c71c0cf401fb4ff0bd41d89017952a",
+      "retrieved_at_utc": "2026-12-20T11:22:05.000Z",
+      "scheme": "rfc3161",
+      "serial": "02",
+      "signer_cert_der_sha256": "4d60bfd934a1c8876207c697a4263d53d923ca1afe2e92655e43675aacfa726f",
+      "signer_subject": "CN = ATS35 Synthetic Test TSA synth_tsa_c",
+      "submission_final_url": "https://synthetic.invalid/tsr",
+      "transport_https": true,
+      "tsa_name": "DirName:/CN=ATS35 Synthetic Test TSA synth_tsa_c",
+      "version": "ats35-tsa-receipt-1.0"
+    }
+  ],
+  "warning": "SYNTHETIC REHEARSAL ONLY. TEST TSA KEYS ARE EPHEMERAL. NOT A REAL 2026 PREDICTION, LOCK, RECEIPT, GRADE OR BET. NO BET."
+}

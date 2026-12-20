@@ -1,0 +1,1154 @@
+{
+  "blockers": [
+    "Current time 2026-12-20T11:00:00.000Z is before the Week 16 evidence window 2026-12-22T04:30:00.000Z (Week 15 last kickoff plus 195-minute completion buffer).",
+    "Week 15 is incomplete: 3/16 games final at capture time.",
+    "All current captures are pre-window and not eligible for a lock: nfldata_games_commits, nfldata_games_raw, nflverse_depth_charts_2026, nflverse_injuries_2026, nflverse_stats_player_week_2026, nflverse_stats_team_week_2026, nflverse_weekly_rosters_2026, open_meteo_forecast",
+    "Schedule snapshot is missing weeks: [17, 18]",
+    "No independent human evidence review exists. Independent TSA timestamps do not prove human verification of evidence quality.",
+    "No verified executable multi-book odds or true CLV; market evidence is a single consensus proxy.",
+    "Production schedule snapshot has weeks [15, 16]; Weeks 17-18 isolated coverage is prepared but production snapshot is not modified."
+  ],
+  "evidence": {
+    "captured_classes": [
+      "defensive_disruption",
+      "injury",
+      "market",
+      "offensive_line",
+      "qb",
+      "weather"
+    ],
+    "missing_classes": [],
+    "sources": [
+      {
+        "before_cutoff": true,
+        "bytes": 3254,
+        "collector_owned_timestamp": true,
+        "evidence_classes": [
+          "market"
+        ],
+        "http_status": 200,
+        "in_prospective_window": false,
+        "independent_timestamp": false,
+        "pre_window_only": true,
+        "record_sha256": "ffcc6c527e4ff790a466df16b770a611167d8b633322c1a24ee2833e88906e8a",
+        "requested_at_utc": "2026-12-20T11:00:23.311Z",
+        "retrieved_at_utc": "2026-12-20T11:00:23.561Z",
+        "seq": 1,
+        "sha256": "406e2560f610e72d5fb5e2c7fe8c7cdc428a70ed5d01d77a6a6c983980c236ad",
+        "source_id": "nfldata_games_commits"
+      },
+      {
+        "before_cutoff": true,
+        "bytes": 2196513,
+        "collector_owned_timestamp": true,
+        "evidence_classes": [
+          "market"
+        ],
+        "http_status": 200,
+        "in_prospective_window": false,
+        "independent_timestamp": false,
+        "pre_window_only": true,
+        "record_sha256": "3d40f0ef1187c4cd4cfc97df8c25f35a3eaaf9e8a84dc0dc5b89d947189d838a",
+        "requested_at_utc": "2026-12-20T11:00:23.561Z",
+        "retrieved_at_utc": "2026-12-20T11:00:23.597Z",
+        "seq": 2,
+        "sha256": "7c2ac21c9ffe5bf4cc742f6ced9a18a372d3c5cb2adc7f8c42ef3325c370d0d9",
+        "source_id": "nfldata_games_raw"
+      },
+      {
+        "before_cutoff": true,
+        "bytes": 17947207,
+        "collector_owned_timestamp": true,
+        "evidence_classes": [
+          "qb"
+        ],
+        "http_status": 200,
+        "in_prospective_window": false,
+        "independent_timestamp": false,
+        "pre_window_only": true,
+        "record_sha256": "c389a0d1118853e9fb156f7b15c7cf7bd388b1472eff3410b35c23b9aa09bbd0",
+        "requested_at_utc": "2026-12-20T11:00:23.762Z",
+        "retrieved_at_utc": "2026-12-20T11:00:24.248Z",
+        "seq": 5,
+        "sha256": "4ec4ed8821d140576dea75455f15068de95312ce2172f3c97864c911b6169460",
+        "source_id": "nflverse_depth_charts_2026"
+      },
+      {
+        "before_cutoff": true,
+        "bytes": 105840,
+        "collector_owned_timestamp": true,
+        "evidence_classes": [
+          "injury"
+        ],
+        "http_status": 200,
+        "in_prospective_window": false,
+        "independent_timestamp": false,
+        "pre_window_only": true,
+        "record_sha256": "98936a0c79eee712f595555f498dd0b64e2413c55ffe657e971b24c7048f4fac",
+        "requested_at_utc": "2026-12-20T11:00:23.611Z",
+        "retrieved_at_utc": "2026-12-20T11:00:23.762Z",
+        "seq": 4,
+        "sha256": "c0df917af3a712a990776e78b8ee6d1612d45fc200193be29ab5b9d5aaf83596",
+        "source_id": "nflverse_injuries_2026"
+      },
+      {
+        "before_cutoff": true,
+        "bytes": 948823,
+        "collector_owned_timestamp": true,
+        "evidence_classes": [
+          "qb"
+        ],
+        "http_status": 200,
+        "in_prospective_window": false,
+        "independent_timestamp": false,
+        "pre_window_only": true,
+        "record_sha256": "92b94b6fde803949d16401ff6bd746ddae9c1d0501db143972b29a3f7050a9e0",
+        "requested_at_utc": "2026-12-20T11:00:24.487Z",
+        "retrieved_at_utc": "2026-12-20T11:00:24.642Z",
+        "seq": 7,
+        "sha256": "423e4bee331f481df9ff2e744537d250c8999f8e0e38e1977e70587c41081673",
+        "source_id": "nflverse_stats_player_week_2026"
+      },
+      {
+        "before_cutoff": true,
+        "bytes": 57357,
+        "collector_owned_timestamp": true,
+        "evidence_classes": [
+          "defensive_disruption",
+          "offensive_line"
+        ],
+        "http_status": 200,
+        "in_prospective_window": false,
+        "independent_timestamp": false,
+        "pre_window_only": true,
+        "record_sha256": "a4de4c12d460c98766ff2f604412ed84d9f94c8d5623b8d50ebf93e111af3cb5",
+        "requested_at_utc": "2026-12-20T11:00:24.643Z",
+        "retrieved_at_utc": "2026-12-20T11:00:24.804Z",
+        "seq": 8,
+        "sha256": "d5ecba2775472f2a2d228ddbcfdc52ce5842433b2fab6fc4e8d6fa919aadea2f",
+        "source_id": "nflverse_stats_team_week_2026"
+      },
+      {
+        "before_cutoff": true,
+        "bytes": 671596,
+        "collector_owned_timestamp": true,
+        "evidence_classes": [
+          "injury",
+          "qb"
+        ],
+        "http_status": 200,
+        "in_prospective_window": false,
+        "independent_timestamp": false,
+        "pre_window_only": true,
+        "record_sha256": "6d5d2e17c33cd4b0607f9e4a6b9b22a0b6c372d70fae7ef199c1c37f834a9c9a",
+        "requested_at_utc": "2026-12-20T11:00:24.263Z",
+        "retrieved_at_utc": "2026-12-20T11:00:24.486Z",
+        "seq": 6,
+        "sha256": "6ceb7555d62ddcd85243e3919670436e8144dcc9fc60bbc67f017976e95dc5c2",
+        "source_id": "nflverse_weekly_rosters_2026"
+      },
+      {
+        "before_cutoff": true,
+        "bytes": 2699,
+        "collector_owned_timestamp": true,
+        "evidence_classes": [
+          "weather"
+        ],
+        "http_status": 200,
+        "in_prospective_window": false,
+        "independent_timestamp": false,
+        "pre_window_only": true,
+        "record_sha256": "7a1d49e3209f1cede7677d0b78cf6f3d2d1c785c378384688d69862a2d8fdc61",
+        "requested_at_utc": "2026-12-20T11:00:23.599Z",
+        "retrieved_at_utc": "2026-12-20T11:00:23.610Z",
+        "seq": 3,
+        "sha256": "d0f1ee2c2bad8d5e2724fc1de25bb89316c5ecde6cfed1e12f4c3f8b2abbff51",
+        "source_id": "open_meteo_forecast"
+      }
+    ]
+  },
+  "execution_package": {
+    "blockers": [
+      "Current time 2026-12-20T11:00:00.000Z is before the Week 16 evidence window 2026-12-22T04:30:00.000Z (Week 15 last kickoff plus 195-minute completion buffer).",
+      "Week 15 is incomplete: 3/16 games final at capture time.",
+      "All current captures are pre-window and not eligible for a lock: nfldata_games_commits, nfldata_games_raw, nflverse_depth_charts_2026, nflverse_injuries_2026, nflverse_stats_player_week_2026, nflverse_stats_team_week_2026, nflverse_weekly_rosters_2026, open_meteo_forecast",
+      "Schedule snapshot is missing weeks: [17, 18]",
+      "No independent human evidence review exists. Independent TSA timestamps do not prove human verification of evidence quality.",
+      "No verified executable multi-book odds or true CLV; market evidence is a single consensus proxy.",
+      "Production schedule snapshot has weeks [15, 16]; Weeks 17-18 isolated coverage is prepared but production snapshot is not modified."
+    ],
+    "custody_requirements": {
+      "atomic_reservation_required": true,
+      "binding_components": [
+        "lock_sha256",
+        "evidence_manifest_sha256 and manifest summary",
+        "model_versions and model_versions_sha256",
+        "game_ids, game_count and game_ids_sha256",
+        "market_snapshot and market_snapshot_sha256",
+        "feature_snapshot_sha256",
+        "schedule_sha256",
+        "path_shadow_sha256"
+      ],
+      "binding_version": "ats36-tsa-binding-1.0",
+      "bundle_version": "ats36-custody-bundle-1.0",
+      "fallback_required": true,
+      "first_lock_immutable": true,
+      "human_evidence_review_status": "NOT_PERFORMED",
+      "independent_human_evidence_review": false,
+      "independent_timestamp_proof_only": true,
+      "minimum_authorities": 2,
+      "minimum_operators": 2,
+      "path_shadow_version": "ats36-path-shadow-1.0",
+      "pinned_authorities": [
+        "freetsa",
+        "digicert",
+        "sectigo",
+        "globalsign"
+      ]
+    },
+    "evidence_requirements": {
+      "all_evidence_strictly_before_cutoff": true,
+      "all_evidence_strictly_before_lock": true,
+      "capture_window_open_utc": "2026-12-22T04:30:00.000Z",
+      "evidence_classes": [
+        "defensive_disruption",
+        "injury",
+        "market",
+        "offensive_line",
+        "qb",
+        "weather"
+      ],
+      "hard_cutoff_utc": "2026-12-23T16:00:00.000Z",
+      "no_incomplete_or_ineligible_evidence": true,
+      "source_count": 8,
+      "source_ids": [
+        "nfldata_games_commits",
+        "nfldata_games_raw",
+        "nflverse_depth_charts_2026",
+        "nflverse_injuries_2026",
+        "nflverse_stats_player_week_2026",
+        "nflverse_stats_team_week_2026",
+        "nflverse_weekly_rosters_2026",
+        "open_meteo_forecast"
+      ],
+      "target_completion_utc": "2026-12-23T15:30:00.000Z"
+    },
+    "execution_steps": [
+      "Wait for official window opening 2026-12-21 11:30 PM Eastern (2026-12-22T04:30:00Z).",
+      "Capture all 8 free evidence sources inside the window with cutoff 2026-12-23T16:00:00Z; verify chain.",
+      "Refresh isolated Week 15 results only from verified completed games; do not modify locked benchmarks.",
+      "Require Week 15 complete (16/16), 16 verified Week 16 game IDs, all six evidence classes in-window and store-verified.",
+      "Build reviewed feature rows for core, movement, path, disruption, agreement and trenches; generate 128 secondary predictions and 32 Path research-shadow predictions.",
+      "Build mandatory evidence manifest, Path shadow file and lock payload; compute complete ATS 3.6 binding.",
+      "Create atomic first-lock reservation before timestamp network calls; duplicate or conflicting digest must be refused.",
+      "Issue RFC 3161 receipts to pinned authorities with retries and fallback; require at least two independently operated verified TSAs strictly before cutoff.",
+      "Write first immutable lock, Path shadow and receipt bundle; verify archive and complete binding independently.",
+      "Target completion 2026-12-23T15:30:00.000Z (Dec 23 10:30 AM Eastern); hard cutoff 2026-12-23T16:00:00.000Z is never extended.",
+      "Capture final scores no earlier than 2026-12-29T04:30:00.000Z, then grade with locked ATS 3.4 grade and verify."
+    ],
+    "expected_archive_predictions": 128,
+    "expected_path_shadow_predictions": 32,
+    "expected_total_research_predictions": 160,
+    "models": [
+      {
+        "expected_prediction_rows": 32,
+        "in_locked_ats34_archive_rows": false,
+        "locked_version": "ats31_path_locked",
+        "model": "path",
+        "modes": [
+          "full",
+          "select"
+        ],
+        "path_research_shadow": true,
+        "protocol_file": "ats31/protocol_2027.md",
+        "protocol_sha256": "9cb2b239d7c9328dd41e8318564f949b9beec783f28067d930fc82d86cd7dc26",
+        "required_feature_blocks": [
+          "core",
+          "movement",
+          "path"
+        ],
+        "role": "research_shadow_only_original_2027_protocol_preserved",
+        "source_files": {
+          "ats3/models.py": "130bac042d80123181499d20d8d9b95fc3c88ec83e16ed51996014a1e8e34c6d",
+          "ats31/models.py": "7584c0f76041e54065162ac9a4ba95ae7e03b0b2d07ea8bdbd6e4c63c858ca90"
+        },
+        "spec": [
+          "movement",
+          "path"
+        ],
+        "target_game_count": 16
+      },
+      {
+        "expected_prediction_rows": 32,
+        "in_locked_ats34_archive_rows": true,
+        "locked_version": "ats34_fixed_secondary_set",
+        "model": "movement",
+        "modes": [
+          "full",
+          "select"
+        ],
+        "path_research_shadow": false,
+        "protocol_file": null,
+        "protocol_sha256": null,
+        "required_feature_blocks": [
+          "core",
+          "movement"
+        ],
+        "role": "secondary_baseline",
+        "source_files": {
+          "ats3/models.py": "130bac042d80123181499d20d8d9b95fc3c88ec83e16ed51996014a1e8e34c6d",
+          "ats33/models.py": "aabfa5baba67914fa7ebdde24a173c760548b9b23ab6e4fe0e0eed255b149471",
+          "ats34/models.py": "c326db81627cd6c0c83fa1f2e5efc777fe1f929b67957fe961c1664afbe22088"
+        },
+        "spec": [
+          "movement"
+        ],
+        "target_game_count": 16
+      },
+      {
+        "expected_prediction_rows": 32,
+        "in_locked_ats34_archive_rows": true,
+        "locked_version": "ats33_fixed_preregistered",
+        "model": "ats33_market_disruption",
+        "modes": [
+          "full",
+          "select"
+        ],
+        "path_research_shadow": false,
+        "protocol_file": null,
+        "protocol_sha256": null,
+        "required_feature_blocks": [
+          "core",
+          "movement",
+          "disruption"
+        ],
+        "role": "secondary_challenger",
+        "source_files": {
+          "ats3/models.py": "130bac042d80123181499d20d8d9b95fc3c88ec83e16ed51996014a1e8e34c6d",
+          "ats33/models.py": "aabfa5baba67914fa7ebdde24a173c760548b9b23ab6e4fe0e0eed255b149471",
+          "ats34/models.py": "c326db81627cd6c0c83fa1f2e5efc777fe1f929b67957fe961c1664afbe22088"
+        },
+        "spec": [
+          "movement",
+          "disruption"
+        ],
+        "target_game_count": 16
+      },
+      {
+        "expected_prediction_rows": 32,
+        "in_locked_ats34_archive_rows": true,
+        "locked_version": "ats33_fixed_preregistered",
+        "model": "ats33_market_agreement_only",
+        "modes": [
+          "full",
+          "select"
+        ],
+        "path_research_shadow": false,
+        "protocol_file": null,
+        "protocol_sha256": null,
+        "required_feature_blocks": [
+          "core",
+          "movement",
+          "agreement"
+        ],
+        "role": "secondary_challenger",
+        "source_files": {
+          "ats3/models.py": "130bac042d80123181499d20d8d9b95fc3c88ec83e16ed51996014a1e8e34c6d",
+          "ats33/models.py": "aabfa5baba67914fa7ebdde24a173c760548b9b23ab6e4fe0e0eed255b149471",
+          "ats34/models.py": "c326db81627cd6c0c83fa1f2e5efc777fe1f929b67957fe961c1664afbe22088"
+        },
+        "spec": [
+          "movement",
+          "agreement"
+        ],
+        "target_game_count": 16
+      },
+      {
+        "expected_prediction_rows": 32,
+        "in_locked_ats34_archive_rows": true,
+        "locked_version": "ats32_fixed_locked",
+        "model": "ats32_market_trenches",
+        "modes": [
+          "full",
+          "select"
+        ],
+        "path_research_shadow": false,
+        "protocol_file": null,
+        "protocol_sha256": null,
+        "required_feature_blocks": [
+          "core",
+          "movement",
+          "trenches"
+        ],
+        "role": "secondary_challenger",
+        "source_files": {
+          "ats3/models.py": "130bac042d80123181499d20d8d9b95fc3c88ec83e16ed51996014a1e8e34c6d",
+          "ats32/models.py": "01902ed813d322169f6fed00102db46a665556a184e3983b8435cd917eb5506b",
+          "ats34/models.py": "c326db81627cd6c0c83fa1f2e5efc777fe1f929b67957fe961c1664afbe22088"
+        },
+        "spec": [
+          "movement",
+          "trenches"
+        ],
+        "target_game_count": 16
+      }
+    ],
+    "modes": [
+      "full",
+      "select"
+    ],
+    "no_2027_rows": true,
+    "no_bet": "NO BET",
+    "no_real_lock_created": true,
+    "path_shadow_note": "Path is required in the Week 16 research execution package as a separate research shadow. It is not added to the locked ATS 3.4 archive model set or grading; the original 2027 validation protocol is preserved and not evaluated.",
+    "prepared_at_utc": "2026-12-20T11:00:00.000Z",
+    "preserve_primary_2027_protocol": true,
+    "ready_for_execution": false,
+    "required_feature_blocks_by_model": {
+      "ats32_market_trenches": [
+        "core",
+        "movement",
+        "trenches"
+      ],
+      "ats33_market_agreement_only": [
+        "core",
+        "movement",
+        "agreement"
+      ],
+      "ats33_market_disruption": [
+        "core",
+        "movement",
+        "disruption"
+      ],
+      "movement": [
+        "core",
+        "movement"
+      ],
+      "path": [
+        "core",
+        "movement",
+        "path"
+      ]
+    },
+    "research_models": [
+      "path",
+      "movement",
+      "ats33_market_disruption",
+      "ats33_market_agreement_only",
+      "ats32_market_trenches"
+    ],
+    "research_only": true,
+    "schedule": {
+      "production_schedule_modified": false,
+      "week16_game_ids": [
+        "2026_16_HOU_PHI",
+        "2026_16_GB_CHI",
+        "2026_16_BUF_DEN",
+        "2026_16_LA_SEA",
+        "2026_16_CIN_IND",
+        "2026_16_WAS_MIN",
+        "2026_16_TB_ATL",
+        "2026_16_LAC_MIA",
+        "2026_16_ARI_NO",
+        "2026_16_NE_NYJ",
+        "2026_16_CAR_PIT",
+        "2026_16_CLE_BAL",
+        "2026_16_TEN_LV",
+        "2026_16_SF_KC",
+        "2026_16_JAX_DAL",
+        "2026_16_NYG_DET"
+      ],
+      "week16_verified": true,
+      "week17_game_count": 16,
+      "week18_game_count": 16,
+      "weeks17_18_isolated_coverage_prepared": true
+    },
+    "secondary_archive_models": [
+      "movement",
+      "ats33_market_disruption",
+      "ats33_market_agreement_only",
+      "ats32_market_trenches"
+    ],
+    "status": "PREPARED_NOT_EXECUTED_PRE_WINDOW",
+    "target_games": {
+      "first_kickoff_utc": "2026-12-25T01:15:00.000Z",
+      "game_count": 16,
+      "game_ids": [
+        "2026_16_HOU_PHI",
+        "2026_16_GB_CHI",
+        "2026_16_BUF_DEN",
+        "2026_16_LA_SEA",
+        "2026_16_CIN_IND",
+        "2026_16_WAS_MIN",
+        "2026_16_TB_ATL",
+        "2026_16_LAC_MIA",
+        "2026_16_ARI_NO",
+        "2026_16_NE_NYJ",
+        "2026_16_CAR_PIT",
+        "2026_16_CLE_BAL",
+        "2026_16_TEN_LV",
+        "2026_16_SF_KC",
+        "2026_16_JAX_DAL",
+        "2026_16_NYG_DET"
+      ],
+      "last_kickoff_utc": "2026-12-29T01:15:00.000Z",
+      "season": 2026,
+      "week": 16
+    },
+    "version": "ats36-week16-execution-package-1.0"
+  },
+  "generated_at_utc": "2026-12-20T11:00:00.000Z",
+  "no_2027_rows": true,
+  "no_bet": "NO BET",
+  "no_real_lock_created": true,
+  "note": "ATS 3.6 readiness only. No real Week 16 lock exists. The official window opens 2026-12-21 11:30 PM Eastern (2026-12-22T04:30:00Z), target completion is 2026-12-23 10:30 AM Eastern (2026-12-23T15:30:00Z), and hard cutoff is 2026-12-23 11:00 AM Eastern (2026-12-23T16:00:00Z). Pre-window evidence is not lock eligible.",
+  "ready_for_real_lock": false,
+  "refresh": {
+    "locked_features33_max_week": 14,
+    "locked_features_max_week": 14,
+    "locked_files_unchanged": true,
+    "locked_inputs_max_week": 14,
+    "no_2027_rows": true,
+    "no_real_lock_created": true,
+    "note": "Only verified completed Week 15 games were appended to an isolated copy; locked historical benchmarks are unchanged.",
+    "output_dir": "ats36/isolated_inputs",
+    "refreshed_completed_week15_count": 3,
+    "refreshed_completed_week15_games": [
+      "2026_15_SF_LAC",
+      "2026_15_SEA_PHI",
+      "2026_15_CHI_BUF"
+    ],
+    "store_head_sha256": "a4de4c12d460c98766ff2f604412ed84d9f94c8d5623b8d50ebf93e111af3cb5",
+    "week15_pending_games": [
+      "2026_15_ATL_WAS",
+      "2026_15_BAL_PIT",
+      "2026_15_CIN_CAR",
+      "2026_15_CLE_NYG",
+      "2026_15_DAL_LA",
+      "2026_15_DEN_LV",
+      "2026_15_DET_MIN",
+      "2026_15_IND_TEN",
+      "2026_15_JAX_HOU",
+      "2026_15_MIA_GB",
+      "2026_15_NE_KC",
+      "2026_15_NO_TB",
+      "2026_15_NYJ_ARI"
+    ]
+  },
+  "schedule_coverage": {
+    "isolated_week17_18_prepared": true,
+    "production_schedule_modified": false,
+    "schedule_snapshot_missing_weeks": [
+      17,
+      18
+    ],
+    "schedule_snapshot_weeks_present": [
+      15,
+      16
+    ],
+    "total_games": 48,
+    "version": "ats36-schedule-coverage-1.0",
+    "week16_game_count": 16,
+    "week16_game_ids": [
+      "2026_16_HOU_PHI",
+      "2026_16_GB_CHI",
+      "2026_16_BUF_DEN",
+      "2026_16_LA_SEA",
+      "2026_16_CIN_IND",
+      "2026_16_WAS_MIN",
+      "2026_16_TB_ATL",
+      "2026_16_LAC_MIA",
+      "2026_16_ARI_NO",
+      "2026_16_NE_NYJ",
+      "2026_16_CAR_PIT",
+      "2026_16_CLE_BAL",
+      "2026_16_TEN_LV",
+      "2026_16_SF_KC",
+      "2026_16_JAX_DAL",
+      "2026_16_NYG_DET"
+    ],
+    "week16_verified": true,
+    "week17_game_count": 16,
+    "week17_game_ids": [
+      "2026_17_BAL_CIN",
+      "2026_17_BUF_MIA",
+      "2026_17_DEN_NE",
+      "2026_17_IND_CLE",
+      "2026_17_KC_LAC",
+      "2026_17_LA_TB",
+      "2026_17_MIN_NYJ",
+      "2026_17_NO_ATL",
+      "2026_17_NYG_DAL",
+      "2026_17_PIT_TEN",
+      "2026_17_SEA_CAR",
+      "2026_17_WAS_JAX",
+      "2026_17_LV_ARI",
+      "2026_17_DET_CHI",
+      "2026_17_PHI_SF",
+      "2026_17_HOU_GB"
+    ],
+    "week18_game_count": 16,
+    "week18_game_ids": [
+      "2026_18_ATL_CAR",
+      "2026_18_CHI_MIN",
+      "2026_18_CLE_CIN",
+      "2026_18_DAL_WAS",
+      "2026_18_DET_GB",
+      "2026_18_JAX_IND",
+      "2026_18_LAC_DEN",
+      "2026_18_LV_KC",
+      "2026_18_MIA_NE",
+      "2026_18_NYJ_BUF",
+      "2026_18_PHI_NYG",
+      "2026_18_PIT_BAL",
+      "2026_18_SEA_LA",
+      "2026_18_SF_ARI",
+      "2026_18_TB_NO",
+      "2026_18_TEN_HOU"
+    ]
+  },
+  "status": "NOT_READY_PRE_WINDOW",
+  "store": {
+    "head_sha256": "a4de4c12d460c98766ff2f604412ed84d9f94c8d5623b8d50ebf93e111af3cb5",
+    "records": 8,
+    "root": "../../../scratch/ats36_store"
+  },
+  "target_state": "BEFORE_TARGET",
+  "version": "ats36-week16-readiness-1.0",
+  "week15": {
+    "as_of_utc": "2026-12-20T11:00:00.000Z",
+    "completed": [
+      {
+        "away_score": 28,
+        "game_id": "2026_15_CHI_BUF",
+        "home_score": 34
+      },
+      {
+        "away_score": 25,
+        "game_id": "2026_15_SEA_PHI",
+        "home_score": 17
+      },
+      {
+        "away_score": 31,
+        "game_id": "2026_15_SF_LAC",
+        "home_score": 21
+      }
+    ],
+    "completed_game_ids": [
+      "2026_15_CHI_BUF",
+      "2026_15_SEA_PHI",
+      "2026_15_SF_LAC"
+    ],
+    "completed_games_with_player_stats": 3,
+    "completed_games_with_team_stats": 3,
+    "completion_buffer_minutes": 195,
+    "deadline_extended": false,
+    "earliest_evidence_window_utc": "2026-12-22T04:30:00.000Z",
+    "last_week15_kickoff_utc": "2026-12-22T01:15:00.000Z",
+    "no_retrospective_lock": true,
+    "pending_game_ids": [
+      "2026_15_ATL_WAS",
+      "2026_15_BAL_PIT",
+      "2026_15_CIN_CAR",
+      "2026_15_CLE_NYG",
+      "2026_15_DAL_LA",
+      "2026_15_DEN_LV",
+      "2026_15_DET_MIN",
+      "2026_15_IND_TEN",
+      "2026_15_JAX_HOU",
+      "2026_15_MIA_GB",
+      "2026_15_NE_KC",
+      "2026_15_NO_TB",
+      "2026_15_NYJ_ARI"
+    ],
+    "seconds_until_cutoff": 277200,
+    "seconds_until_window": 149400,
+    "source_record_sha256": "3d40f0ef1187c4cd4cfc97df8c25f35a3eaaf9e8a84dc0dc5b89d947189d838a",
+    "source_retrieved_at_utc": "2026-12-20T11:00:23.597Z",
+    "store_head_sha256": "a4de4c12d460c98766ff2f604412ed84d9f94c8d5623b8d50ebf93e111af3cb5",
+    "week15_complete": false,
+    "week15_completed_games": 3,
+    "week15_games": 16,
+    "week15_pending_games": 13,
+    "week16_freeze_cutoff_utc": "2026-12-23T16:00:00.000Z",
+    "window_open": false,
+    "window_state": "NOT_OPEN"
+  },
+  "week16_game_ids": [
+    "2026_16_HOU_PHI",
+    "2026_16_GB_CHI",
+    "2026_16_BUF_DEN",
+    "2026_16_LA_SEA",
+    "2026_16_CIN_IND",
+    "2026_16_WAS_MIN",
+    "2026_16_TB_ATL",
+    "2026_16_LAC_MIA",
+    "2026_16_ARI_NO",
+    "2026_16_NE_NYJ",
+    "2026_16_CAR_PIT",
+    "2026_16_CLE_BAL",
+    "2026_16_TEN_LV",
+    "2026_16_SF_KC",
+    "2026_16_JAX_DAL",
+    "2026_16_NYG_DET"
+  ],
+  "week16_schedule": {
+    "all_espn_ids_match": true,
+    "all_game_ids_match": true,
+    "all_kickoffs_match": true,
+    "game_count": 16,
+    "nfldata_game_count": 16,
+    "nfldata_record_sha256": "3d40f0ef1187c4cd4cfc97df8c25f35a3eaaf9e8a84dc0dc5b89d947189d838a",
+    "nfldata_retrieved_at_utc": "2026-12-20T11:00:23.597Z",
+    "note": "Game IDs and kickoffs verified against schedule and nfldata capture. Market values are a pre-window consensus snapshot, not executable multi-book odds.",
+    "schedule_missing_weeks": [
+      17,
+      18
+    ],
+    "schedule_source": "ESPN public scoreboard; schedule only, not predictions",
+    "schedule_updated_at": "2026-12-16T19:59:32.487308+00:00",
+    "season": 2026,
+    "store_head_sha256": "a4de4c12d460c98766ff2f604412ed84d9f94c8d5623b8d50ebf93e111af3cb5",
+    "verified": true,
+    "week": 16
+  },
+  "week16_slate": [
+    {
+      "away": "HOU",
+      "away_name": "Houston Texans",
+      "espn_id": "401873140",
+      "game_id": "2026_16_HOU_PHI",
+      "gameday": "2026-12-24",
+      "gametime_et": "20:15",
+      "home": "PHI",
+      "home_name": "Philadelphia Eagles",
+      "kickoff_utc": "2026-12-25T01:15:00.000Z",
+      "location": "Home",
+      "market_snapshot": {
+        "away_moneyline": "-415",
+        "away_spread_odds": "-109",
+        "home_moneyline": "326",
+        "home_spread_odds": "-110",
+        "spread_line": "-8.5",
+        "total_line": "39.5"
+      },
+      "roof": "outdoors",
+      "source_record_sha256": "3d40f0ef1187c4cd4cfc97df8c25f35a3eaaf9e8a84dc0dc5b89d947189d838a",
+      "source_retrieved_at_utc": "2026-12-20T11:00:23.597Z",
+      "stadium": "Lincoln Financial Field",
+      "surface": "grass"
+    },
+    {
+      "away": "GB",
+      "away_name": "Green Bay Packers",
+      "espn_id": "401873141",
+      "game_id": "2026_16_GB_CHI",
+      "gameday": "2026-12-25",
+      "gametime_et": "13:00",
+      "home": "CHI",
+      "home_name": "Chicago Bears",
+      "kickoff_utc": "2026-12-25T18:00:00.000Z",
+      "location": "Home",
+      "market_snapshot": {
+        "away_moneyline": "190",
+        "away_spread_odds": "-114",
+        "home_moneyline": "-229",
+        "home_spread_odds": "-105",
+        "spread_line": "4.5",
+        "total_line": "49.5"
+      },
+      "roof": "outdoors",
+      "source_record_sha256": "3d40f0ef1187c4cd4cfc97df8c25f35a3eaaf9e8a84dc0dc5b89d947189d838a",
+      "source_retrieved_at_utc": "2026-12-20T11:00:23.597Z",
+      "stadium": "Soldier Field",
+      "surface": "grass"
+    },
+    {
+      "away": "BUF",
+      "away_name": "Buffalo Bills",
+      "espn_id": "401873142",
+      "game_id": "2026_16_BUF_DEN",
+      "gameday": "2026-12-25",
+      "gametime_et": "16:30",
+      "home": "DEN",
+      "home_name": "Denver Broncos",
+      "kickoff_utc": "2026-12-25T21:30:00.000Z",
+      "location": "Home",
+      "market_snapshot": {
+        "away_moneyline": "-157",
+        "away_spread_odds": "-102",
+        "home_moneyline": "132",
+        "home_spread_odds": "-117",
+        "spread_line": "-3",
+        "total_line": "48.5"
+      },
+      "roof": "outdoors",
+      "source_record_sha256": "3d40f0ef1187c4cd4cfc97df8c25f35a3eaaf9e8a84dc0dc5b89d947189d838a",
+      "source_retrieved_at_utc": "2026-12-20T11:00:23.597Z",
+      "stadium": "Empower Field at Mile High",
+      "surface": "grass"
+    },
+    {
+      "away": "LA",
+      "away_name": "Los Angeles Rams",
+      "espn_id": "401873143",
+      "game_id": "2026_16_LA_SEA",
+      "gameday": "2026-12-25",
+      "gametime_et": "20:15",
+      "home": "SEA",
+      "home_name": "Seattle Seahawks",
+      "kickoff_utc": "2026-12-26T01:15:00.000Z",
+      "location": "Home",
+      "market_snapshot": {
+        "away_moneyline": "190",
+        "away_spread_odds": "-114",
+        "home_moneyline": "-229",
+        "home_spread_odds": "-105",
+        "spread_line": "4.5",
+        "total_line": "41.5"
+      },
+      "roof": "outdoors",
+      "source_record_sha256": "3d40f0ef1187c4cd4cfc97df8c25f35a3eaaf9e8a84dc0dc5b89d947189d838a",
+      "source_retrieved_at_utc": "2026-12-20T11:00:23.597Z",
+      "stadium": "Lumen Field",
+      "surface": "fieldturf"
+    },
+    {
+      "away": "CIN",
+      "away_name": "Cincinnati Bengals",
+      "espn_id": "401873145",
+      "game_id": "2026_16_CIN_IND",
+      "gameday": "2026-12-26",
+      "gametime_et": "16:30",
+      "home": "IND",
+      "home_name": "Indianapolis Colts",
+      "kickoff_utc": "2026-12-26T21:30:00.000Z",
+      "location": "Home",
+      "market_snapshot": {
+        "away_moneyline": "-478",
+        "away_spread_odds": "-114",
+        "home_moneyline": "369",
+        "home_spread_odds": "-105",
+        "spread_line": "-7.5",
+        "total_line": "51.5"
+      },
+      "roof": "",
+      "source_record_sha256": "3d40f0ef1187c4cd4cfc97df8c25f35a3eaaf9e8a84dc0dc5b89d947189d838a",
+      "source_retrieved_at_utc": "2026-12-20T11:00:23.597Z",
+      "stadium": "Lucas Oil Stadium",
+      "surface": "fieldturf"
+    },
+    {
+      "away": "WAS",
+      "away_name": "Washington Commanders",
+      "espn_id": "401873147",
+      "game_id": "2026_16_WAS_MIN",
+      "gameday": "2026-12-26",
+      "gametime_et": "20:00",
+      "home": "MIN",
+      "home_name": "Minnesota Vikings",
+      "kickoff_utc": "2026-12-27T01:00:00.000Z",
+      "location": "Home",
+      "market_snapshot": {
+        "away_moneyline": "238",
+        "away_spread_odds": "-110",
+        "home_moneyline": "-292",
+        "home_spread_odds": "-110",
+        "spread_line": "6.5",
+        "total_line": "43.5"
+      },
+      "roof": "dome",
+      "source_record_sha256": "3d40f0ef1187c4cd4cfc97df8c25f35a3eaaf9e8a84dc0dc5b89d947189d838a",
+      "source_retrieved_at_utc": "2026-12-20T11:00:23.597Z",
+      "stadium": "U.S. Bank Stadium",
+      "surface": "sportturf"
+    },
+    {
+      "away": "TB",
+      "away_name": "Tampa Bay Buccaneers",
+      "espn_id": "401873146",
+      "game_id": "2026_16_TB_ATL",
+      "gameday": "2026-12-27",
+      "gametime_et": "13:00",
+      "home": "ATL",
+      "home_name": "Atlanta Falcons",
+      "kickoff_utc": "2026-12-27T18:00:00.000Z",
+      "location": "Home",
+      "market_snapshot": {
+        "away_moneyline": "-192",
+        "away_spread_odds": "-110",
+        "home_moneyline": "161",
+        "home_spread_odds": "-110",
+        "spread_line": "-3.5",
+        "total_line": "43.5"
+      },
+      "roof": "",
+      "source_record_sha256": "3d40f0ef1187c4cd4cfc97df8c25f35a3eaaf9e8a84dc0dc5b89d947189d838a",
+      "source_retrieved_at_utc": "2026-12-20T11:00:23.597Z",
+      "stadium": "Mercedes-Benz Stadium",
+      "surface": "fieldturf"
+    },
+    {
+      "away": "LAC",
+      "away_name": "Los Angeles Chargers",
+      "espn_id": "401873150",
+      "game_id": "2026_16_LAC_MIA",
+      "gameday": "2026-12-27",
+      "gametime_et": "13:00",
+      "home": "MIA",
+      "home_name": "Miami Dolphins",
+      "kickoff_utc": "2026-12-27T18:00:00.000Z",
+      "location": "Home",
+      "market_snapshot": {
+        "away_moneyline": "-190",
+        "away_spread_odds": "-110",
+        "home_moneyline": "159",
+        "home_spread_odds": "-110",
+        "spread_line": "-3.5",
+        "total_line": "42.5"
+      },
+      "roof": "outdoors",
+      "source_record_sha256": "3d40f0ef1187c4cd4cfc97df8c25f35a3eaaf9e8a84dc0dc5b89d947189d838a",
+      "source_retrieved_at_utc": "2026-12-20T11:00:23.597Z",
+      "stadium": "Hard Rock Stadium",
+      "surface": "grass"
+    },
+    {
+      "away": "ARI",
+      "away_name": "Arizona Cardinals",
+      "espn_id": "401873148",
+      "game_id": "2026_16_ARI_NO",
+      "gameday": "2026-12-27",
+      "gametime_et": "13:00",
+      "home": "NO",
+      "home_name": "New Orleans Saints",
+      "kickoff_utc": "2026-12-27T18:00:00.000Z",
+      "location": "Home",
+      "market_snapshot": {
+        "away_moneyline": "152",
+        "away_spread_odds": "-117",
+        "home_moneyline": "-181",
+        "home_spread_odds": "-103",
+        "spread_line": "3.5",
+        "total_line": "43.5"
+      },
+      "roof": "dome",
+      "source_record_sha256": "3d40f0ef1187c4cd4cfc97df8c25f35a3eaaf9e8a84dc0dc5b89d947189d838a",
+      "source_retrieved_at_utc": "2026-12-20T11:00:23.597Z",
+      "stadium": "Caesars Superdome",
+      "surface": "sportturf"
+    },
+    {
+      "away": "NE",
+      "away_name": "New England Patriots",
+      "espn_id": "401873151",
+      "game_id": "2026_16_NE_NYJ",
+      "gameday": "2026-12-27",
+      "gametime_et": "13:00",
+      "home": "NYJ",
+      "home_name": "New York Jets",
+      "kickoff_utc": "2026-12-27T18:00:00.000Z",
+      "location": "Home",
+      "market_snapshot": {
+        "away_moneyline": "116",
+        "away_spread_odds": "-110",
+        "home_moneyline": "-137",
+        "home_spread_odds": "-110",
+        "spread_line": "2.5",
+        "total_line": "41.5"
+      },
+      "roof": "outdoors",
+      "source_record_sha256": "3d40f0ef1187c4cd4cfc97df8c25f35a3eaaf9e8a84dc0dc5b89d947189d838a",
+      "source_retrieved_at_utc": "2026-12-20T11:00:23.597Z",
+      "stadium": "MetLife Stadium",
+      "surface": "fieldturf"
+    },
+    {
+      "away": "CAR",
+      "away_name": "Carolina Panthers",
+      "espn_id": "401873144",
+      "game_id": "2026_16_CAR_PIT",
+      "gameday": "2026-12-27",
+      "gametime_et": "13:00",
+      "home": "PIT",
+      "home_name": "Pittsburgh Steelers",
+      "kickoff_utc": "2026-12-27T18:00:00.000Z",
+      "location": "Home",
+      "market_snapshot": {
+        "away_moneyline": "111",
+        "away_spread_odds": "-104",
+        "home_moneyline": "-131",
+        "home_spread_odds": "-115",
+        "spread_line": "1.5",
+        "total_line": "43.5"
+      },
+      "roof": "outdoors",
+      "source_record_sha256": "3d40f0ef1187c4cd4cfc97df8c25f35a3eaaf9e8a84dc0dc5b89d947189d838a",
+      "source_retrieved_at_utc": "2026-12-20T11:00:23.597Z",
+      "stadium": "Acrisure Stadium",
+      "surface": "grass"
+    },
+    {
+      "away": "CLE",
+      "away_name": "Cleveland Browns",
+      "espn_id": "401873149",
+      "game_id": "2026_16_CLE_BAL",
+      "gameday": "2026-12-27",
+      "gametime_et": "13:00",
+      "home": "BAL",
+      "home_name": "Baltimore Ravens",
+      "kickoff_utc": "2026-12-27T18:00:00.000Z",
+      "location": "Home",
+      "market_snapshot": {
+        "away_moneyline": "109",
+        "away_spread_odds": "-114",
+        "home_moneyline": "-129",
+        "home_spread_odds": "-105",
+        "spread_line": "2.5",
+        "total_line": "42.5"
+      },
+      "roof": "outdoors",
+      "source_record_sha256": "3d40f0ef1187c4cd4cfc97df8c25f35a3eaaf9e8a84dc0dc5b89d947189d838a",
+      "source_retrieved_at_utc": "2026-12-20T11:00:23.597Z",
+      "stadium": "M&T Bank Stadium",
+      "surface": "grass"
+    },
+    {
+      "away": "TEN",
+      "away_name": "Tennessee Titans",
+      "espn_id": "401873152",
+      "game_id": "2026_16_TEN_LV",
+      "gameday": "2026-12-27",
+      "gametime_et": "16:05",
+      "home": "LV",
+      "home_name": "Las Vegas Raiders",
+      "kickoff_utc": "2026-12-27T21:05:00.000Z",
+      "location": "Home",
+      "market_snapshot": {
+        "away_moneyline": "124",
+        "away_spread_odds": "-104",
+        "home_moneyline": "-147",
+        "home_spread_odds": "-115",
+        "spread_line": "2.5",
+        "total_line": "49.5"
+      },
+      "roof": "dome",
+      "source_record_sha256": "3d40f0ef1187c4cd4cfc97df8c25f35a3eaaf9e8a84dc0dc5b89d947189d838a",
+      "source_retrieved_at_utc": "2026-12-20T11:00:23.597Z",
+      "stadium": "Allegiant Stadium",
+      "surface": "grass"
+    },
+    {
+      "away": "SF",
+      "away_name": "San Francisco 49ers",
+      "espn_id": "401873153",
+      "game_id": "2026_16_SF_KC",
+      "gameday": "2026-12-27",
+      "gametime_et": "16:25",
+      "home": "KC",
+      "home_name": "Kansas City Chiefs",
+      "kickoff_utc": "2026-12-27T21:25:00.000Z",
+      "location": "Home",
+      "market_snapshot": {
+        "away_moneyline": "-146",
+        "away_spread_odds": "-117",
+        "home_moneyline": "124",
+        "home_spread_odds": "-103",
+        "spread_line": "-2.5",
+        "total_line": "48.5"
+      },
+      "roof": "outdoors",
+      "source_record_sha256": "3d40f0ef1187c4cd4cfc97df8c25f35a3eaaf9e8a84dc0dc5b89d947189d838a",
+      "source_retrieved_at_utc": "2026-12-20T11:00:23.597Z",
+      "stadium": "GEHA Field at Arrowhead Stadium",
+      "surface": "grass"
+    },
+    {
+      "away": "JAX",
+      "away_name": "Jacksonville Jaguars",
+      "espn_id": "401873154",
+      "game_id": "2026_16_JAX_DAL",
+      "gameday": "2026-12-27",
+      "gametime_et": "20:20",
+      "home": "DAL",
+      "home_name": "Dallas Cowboys",
+      "kickoff_utc": "2026-12-28T01:20:00.000Z",
+      "location": "Home",
+      "market_snapshot": {
+        "away_moneyline": "-181",
+        "away_spread_odds": "-104",
+        "home_moneyline": "152",
+        "home_spread_odds": "-115",
+        "spread_line": "-3.5",
+        "total_line": "54.5"
+      },
+      "roof": "",
+      "source_record_sha256": "3d40f0ef1187c4cd4cfc97df8c25f35a3eaaf9e8a84dc0dc5b89d947189d838a",
+      "source_retrieved_at_utc": "2026-12-20T11:00:23.597Z",
+      "stadium": "AT&T Stadium",
+      "surface": "matrixturf"
+    },
+    {
+      "away": "NYG",
+      "away_name": "New York Giants",
+      "espn_id": "401873155",
+      "game_id": "2026_16_NYG_DET",
+      "gameday": "2026-12-28",
+      "gametime_et": "20:15",
+      "home": "DET",
+      "home_name": "Detroit Lions",
+      "kickoff_utc": "2026-12-29T01:15:00.000Z",
+      "location": "Home",
+      "market_snapshot": {
+        "away_moneyline": "228",
+        "away_spread_odds": "-110",
+        "home_moneyline": "-278",
+        "home_spread_odds": "-110",
+        "spread_line": "6.5",
+        "total_line": "49.5"
+      },
+      "roof": "dome",
+      "source_record_sha256": "3d40f0ef1187c4cd4cfc97df8c25f35a3eaaf9e8a84dc0dc5b89d947189d838a",
+      "source_retrieved_at_utc": "2026-12-20T11:00:23.597Z",
+      "stadium": "Ford Field",
+      "surface": "fieldturf"
+    }
+  ],
+  "window": {
+    "cutoff_utc": "2026-12-23T16:00:00.000Z",
+    "earliest_score_capture_utc": "2026-12-29T04:30:00.000Z",
+    "evidence_must_be_strictly_before_lock": true,
+    "evidence_window_start_utc": "2026-12-22T04:30:00.000Z",
+    "first_kickoff_utc": "2026-12-25T01:15:00.000Z",
+    "freeze_rule": "Wednesday 11:00 America/New_York (locked ATS 3.1/3.2/3.3/3.4 rule)",
+    "last_kickoff_utc": "2026-12-29T01:15:00.000Z",
+    "lock_must_be_strictly_before_cutoff": true,
+    "no_2027": true,
+    "official_cutoff_et": "2026-12-23T11:00:00-05:00",
+    "official_target_completion_et": "2026-12-23T10:30:00-05:00",
+    "official_window_open_et": "2026-12-21T23:30:00-05:00",
+    "status": "NO BET",
+    "target_completion_utc": "2026-12-23T15:30:00.000Z"
+  },
+  "window_schedule": {
+    "deadline_extension_allowed": false,
+    "earliest_score_capture_utc": "2026-12-29T04:30:00.000Z",
+    "first_kickoff_utc": "2026-12-25T01:15:00.000Z",
+    "last_kickoff_utc": "2026-12-29T01:15:00.000Z",
+    "official_cutoff_et": "2026-12-23T11:00:00-05:00",
+    "official_cutoff_utc": "2026-12-23T16:00:00.000Z",
+    "official_target_completion_et": "2026-12-23T10:30:00-05:00",
+    "official_window_open_et": "2026-12-21T23:30:00-05:00",
+    "official_window_open_utc": "2026-12-22T04:30:00.000Z",
+    "retrospective_lock_allowed": false,
+    "seconds_to_cutoff": 277200,
+    "seconds_to_open": 149400,
+    "seconds_to_target": 275400,
+    "target_completion_utc": "2026-12-23T15:30:00.000Z",
+    "target_met": false,
+    "target_state": "BEFORE_TARGET",
+    "window_open": false,
+    "window_state": "NOT_OPEN"
+  },
+  "window_state": "NOT_OPEN"
+}
