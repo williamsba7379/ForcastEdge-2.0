@@ -48,5 +48,5 @@ def verify(directory, repo, commit, model_b, receipts, reviewer_repo, reviewer_c
 
 def grade(directory, repo, commit, model_b, receipts, reviewer_repo, reviewer_commit, reviewer_path, reviewer, finals, *, week=16):
     verify(directory, repo, commit, model_b, receipts, reviewer_repo, reviewer_commit, reviewer_path, reviewer, week=week)
-    return pilot.grade_pilot(Path(directory), Path(finals), Path(repo), week, commit,
+    return pilot._legacy_grade_pilot(Path(directory), Path(finals), Path(repo), week, commit,
         reviewer_repo, reviewer_commit, reviewer_path, reviewer)
