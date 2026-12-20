@@ -22,7 +22,7 @@ The strongest exploratory signal is `market_trenches` full units: +44.881 vs Mov
 - Pushed `audit/ats31-independent` without force. Remote SHA verified by `git ls-remote`:
   - `refs/heads/audit/ats31-independent` = **`6334a525d74846ee421fa4037ccc26ca4dcad85e`**
 - Preserved the complete ATS 3.1 audit package, test logs and preservation note on isolated branch `research/forecastedge-spreads-ats-3-1-audit`, starting from `6334a52…`. Remote SHA after cleaning a stray Python cache file:
-  - `refs/heads/research/forecastedge-spreads-ats-3-1-audit` = **`4293f40c87eeaae92cdd122a5778918b76762f6e`**
+  - `refs/heads/research/forecastedge-spreads-ats-3-1-audit` = **`b2328c04c844a8baa187785776f3c573afba4dd1`** (preservation commit `4293f40…` plus manifest refresh for the rerun test logs)
 - Re-ran all **58/58** ATS 3.1 regression tests: passed. Protocol `protocol_2027.md` SHA256 verified:
   - **`9cb2b239d7c9328dd41e8318564f949b9beec783f28067d930fc82d86cd7dc26`**
 - Diff from audited base `eaa1af2…` to repair commit `6334a52…` contains only the 8 ATS 3.1 builder/repair/protocol/test/README files under `research/spreads/ats31/`. Locked Path, ATS 3.0 and ATS 3.1 inputs, scores, sources, manifest, Monday, pregame, metrics, paired, models and `protocol.md` are unchanged. Path and all historical benchmarks remain intact.
@@ -164,7 +164,7 @@ Workspace files:
 Remote branches and commits:
 
 - ATS 3.1 repair branch `audit/ats31-independent`: `6334a525d74846ee421fa4037ccc26ca4dcad85e`
-- ATS 3.1 audit package branch `research/forecastedge-spreads-ats-3-1-audit`: `4293f40c87eeaae92cdd122a5778918b76762f6e`
+- ATS 3.1 audit package branch `research/forecastedge-spreads-ats-3-1-audit`: `b2328c04c844a8baa187785776f3c573afba4dd1`
 - ATS 3.2 branch `research/forecastedge-spreads-ats-3-2`: `4a28ff251fceef3dfee47ac62ca179d25c5b2245`
 - ATS 3.2 audit package branch: see the push report in the final message and package branch `research/forecastedge-spreads-ats-3-2-audit`.
 
