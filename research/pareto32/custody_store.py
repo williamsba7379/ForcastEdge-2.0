@@ -92,9 +92,9 @@ def _validate_jwt(token: Any) -> Dict[str, Any]:
             f"PARETO32_CUSTODY_JWT role must be {RUNNER_ROLE}; service_role and anonymous roles are rejected",
         )
     exp = payload.get("exp")
-    if exp is not None:
-        if type(exp) not in (int, float) or exp <= time.time():
-            raise CustodyStoreError("CONFIG_INVALID", "PARETO32_CUSTODY_JWT is expired or has invalid exp")
+    import math
+    if type(exp) not in (int, float) or not math.isfinite(exp) or exp <= time.time():
+        raise CustodyStoreError("CONFIG_INVALID", "PARETO32_CUSTODY_JWT requires a finite future exp")
     return payload
 
 
