@@ -34,13 +34,87 @@ from schedule_verify import verify_schedule  # noqa: E402
 from snapshot_manifest import build_manifest, write_manifest_csv, verify_manifest  # noqa: E402
 from custody import (  # noqa: E402
     COLLECTOR_REPO, CustodyError, make_comment_receipt, make_receipt_document,
-    receipt_comment_body, verify_lock_against_handoff,
+    receipt_comment_body, verify_independent_receipt, verify_lock_against_handoff,
 )
 from pilot_procedure import (  # noqa: E402
-    grade_pilot, lock_pilot, record_missing, repo_head, verify_receipt_pilot,
+    build_pilot_lock, record_missing, repo_head, verify_local_bundle, verify_receipt_pilot,
 )
 import trial  # noqa: E402
 import study  # noqa: E402
+
+
+def lock_pilot(directory: Path, repo: Path, execution_commit: str, collector: str,
+               reviewer: str, week: int = 16, now: Optional[datetime] = None) -> Dict[str, Any]:
+    """Local rehearsal-only lock harness.
+
+    Production ``pilot_procedure.lock_pilot`` is disabled on Pareto 3.2. This
+    helper lets rehearse.py exercise the synthetic 3.0 receipt/deadline matrix
+    without Supabase; it is never an authoritative lock and cannot pass the
+    Pareto 3.2 integrated gate without an immutable database reservation.
+    """
+    built = build_pilot_lock(directory, repo, execution_commit, collector, reviewer, week, now)
+    handoff = built["handoff"]
+    trial.write_once(built["lock_path"], built["lock"])
+    if sha256_file(built["lock_path"]) != handoff["lock_sha256"]:
+        raise CustodyError("written lock hash differs from handoff lock hash")
+    trial.write_once(built["handoff_path"], handoff)
+    return {
+        "status": "LOCKED",
+        "week": week,
+        "locked": built["lock"]["locked"],
+        "cutoff": built["lock"]["cut"],
+        "lock_file": str(built["lock_path"]),
+        "lock_sha256": handoff["lock_sha256"],
+        "canonical_digest": handoff["canonical_digest"],
+        "handoff_file": str(built["handoff_path"]),
+        "source_manifest_sha256": handoff["source_manifest_sha256"],
+        "snapshot_bundle_sha256": handoff["snapshot_bundle_sha256"],
+        "execution_commit": execution_commit,
+    }
+
+
+def grade_pilot(directory: Path, finals_path: Path, repo: Path, week: int,
+                expected_commit: str, receipt_repo: str, receipt_commit: str,
+                receipt_path: str, expected_reviewer: str,
+                now: Optional[datetime] = None,
+                api_base: str = "https://api.github.com",
+                token: Optional[str] = None) -> Dict[str, Any]:
+    """Local rehearsal harness for the 3.0 receipt matrix only.
+
+    Production grading is disabled in pilot_procedure on Pareto 3.2. This
+    harness exercises the custody rejections and synthetic grade inside
+    rehearse.py; it is not an importable production entry point.
+    """
+    directory = Path(directory)
+    if now is None:
+        now = datetime.now(timezone.utc)
+    if now.tzinfo is None:
+        raise CustodyError("now must be timezone-aware")
+    grade_path = directory / f"grade-{week}.json"
+    if (directory / "missing-week.json").exists() or grade_path.exists():
+        raise CustodyError("duplicate or missing-week grade refused by rehearsal harness")
+    if not (directory / "handoff.json").is_file():
+        raise CustodyError("handoff.json is missing; no independent custody record")
+    if not Path(finals_path).is_file():
+        raise CustodyError("finals file is missing")
+    lock, handoff, bundle = verify_local_bundle(directory, week, expected_commit, now, Path(repo))
+    verified = verify_independent_receipt(
+        handoff, bundle["lock_sha256"], expected_commit, receipt_repo, receipt_commit,
+        receipt_path, expected_reviewer, now, api_base=api_base, token=token,
+    )
+    finals = load_json_unique(Path(finals_path), "finals")
+    if not isinstance(finals, dict):
+        raise CustodyError("finals must be an object")
+    result = trial.grade(lock, verified["receipt_for_trial"], finals, now)
+    trial.write_once(grade_path, result)
+    return {
+        "status": "GRADED",
+        "grade_file": str(grade_path),
+        "grade": result,
+        "receipt_metadata": verified["metadata"],
+        "source_manifest_sha256": handoff["source_manifest_sha256"],
+        "snapshot_bundle_sha256": handoff["snapshot_bundle_sha256"],
+    }
 
 CAPTURE_NOW = datetime(2026, 12, 23, 15, 0, tzinfo=timezone.utc)
 RECEIPT_RECORDED = datetime(2026, 12, 23, 15, 30, tzinfo=timezone.utc)

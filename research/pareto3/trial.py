@@ -72,6 +72,12 @@ def evidence(packet,g,team,cut,window_start=None):
 def digest(data):
     return hashlib.sha256(json.dumps(data,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
 
+def utc_z(value):
+    value=value.astimezone(timezone.utc)
+    if value.microsecond:
+        return value.strftime('%Y-%m-%dT%H:%M:%S.%fZ')
+    return value.strftime('%Y-%m-%dT%H:%M:%SZ')
+
 def build(slate,feed,now):
     exact(slate,'week games source captured')
     w=slate['week']
@@ -100,7 +106,7 @@ def build(slate,feed,now):
         notes={t:evidence(row['evidence'][t],g,t,now,cut-timedelta(hours=24)) for t in (a,h)}
         picks[g]=dict(B=x['B'],Select=x['Select'],**calls,evidence=notes)
     check(teams==set('ARI ATL BAL BUF CAR CHI CIN CLE DAL DEN DET GB HOU IND JAX KC LV LAC LA MIA MIN NE NO NYG NYJ PHI PIT SF SEA TB TEN WAS'.split()))
-    return dict(version='3.0',status='NO BET',week=w,cut=cut.isoformat(),locked=now.isoformat(),
+    return dict(version='3.0',status='NO BET',week=w,cut=utc_z(cut),locked=utc_z(now),
                 slate=slate,feed=feed,picks=picks)
 
 def write_once(path,obj):

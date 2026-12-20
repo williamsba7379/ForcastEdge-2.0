@@ -1,19 +1,18 @@
 #!/usr/bin/env python3
-"""Complete fail-closed operational procedure for the Pareto 3.0 pilot.
+"""Fail-closed operational procedure for the Pareto 3.0 pilot (Pareto 3.2).
 
-Commands:
-  lock            Build and write the first lock plus reviewer handoff.
-  verify-receipt  Verify the independent GitHub receipt for an existing lock.
-  grade           Verify local lock, snapshot manifest and independent receipt,
-                  then grade with trial.grade and write grade-<week>.json.
-  missing         Record a missing week without creating or backfilling a lock.
+Pareto 3.2 uses ``research/pareto32/integration.py`` and
+``pareto32_cli.py`` for the authoritative cross-host first lock, dual RFC 3161
+verification and grading. The legacy local ``lock`` and ``grade`` commands in
+this module are disabled and fail closed. Only read-only receipt verification
+and missing-week recording remain here for compatibility.
 
-No network call is made by lock/missing. Only verify-receipt and grade contact
-the reviewer-owned GitHub repository. Research only. NO BET.
+Research only. NO BET.
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import subprocess
@@ -66,8 +65,18 @@ def _load_lock_inputs(directory: Path, week: int) -> tuple[Dict[str, Any], Dict[
     return slate, feed
 
 
-def lock_pilot(directory: Path, repo: Path, execution_commit: str, collector: str,
-               reviewer: str, week: int = 16, now: Optional[datetime] = None) -> Dict[str, Any]:
+def _json_bytes(obj: Any) -> bytes:
+    return (json.dumps(obj, sort_keys=True, indent=2, allow_nan=False) + "\n").encode("utf-8")
+
+
+def build_pilot_lock(directory: Path, repo: Path, execution_commit: str, collector: str,
+                     reviewer: str, week: int = 16, now: Optional[datetime] = None) -> Dict[str, Any]:
+    """Validate inputs and build the lock and handoff in memory without writing.
+
+    Internal helper for Pareto 3.2 ``integration.lock``. It does not reserve
+    the season/week and never writes authoritative artifacts; only
+    ``integration.lock`` may write after the Supabase RPC reservation succeeds.
+    """
     directory = Path(directory)
     if now is None:
         now = datetime.now(timezone.utc)
@@ -83,7 +92,8 @@ def lock_pilot(directory: Path, repo: Path, execution_commit: str, collector: st
     handoff_path = directory / "handoff.json"
     grade_path = directory / f"grade-{week}.json"
     missing_path = directory / "missing-week.json"
-    _require_absent([lock_path, handoff_path, grade_path, missing_path])
+    binding_path = directory / "binding.json"
+    _require_absent([lock_path, handoff_path, grade_path, missing_path, binding_path])
     slate, feed = _load_lock_inputs(directory, week)
     lock = trial.build(slate, feed, now)
     manifest_path = directory / "source_snapshot_manifest.csv"
@@ -91,26 +101,36 @@ def lock_pilot(directory: Path, repo: Path, execution_commit: str, collector: st
     manifest_info = verify_manifest(
         manifest_path, snapshot_dir, window_start=window_start, cutoff=cutoff, now=now,
     )
-    # Final pre-write validation of the numbered trailer positions.
     handoff = make_handoff(lock_path, lock, execution_commit, manifest_info, collector, reviewer)
-    trial.write_once(lock_path, lock)
-    if sha256_file(lock_path) != handoff["lock_sha256"]:
-        raise CustodyError("written lock hash differs from handoff lock hash")
     handoff["manifest_path_at_grade"] = manifest_path.name
-    trial.write_once(handoff_path, handoff)
+    lock_bytes = _json_bytes(lock)
+    handoff_bytes = _json_bytes(handoff)
+    if hashlib.sha256(lock_bytes).hexdigest() != handoff["lock_sha256"]:
+        raise CustodyError("built lock hash differs from handoff lock hash")
     return {
-        "status": "LOCKED",
-        "week": week,
-        "locked": lock["locked"],
-        "cutoff": lock["cut"],
-        "lock_file": str(lock_path),
-        "lock_sha256": handoff["lock_sha256"],
-        "canonical_digest": handoff["canonical_digest"],
-        "handoff_file": str(handoff_path),
-        "source_manifest_sha256": handoff["source_manifest_sha256"],
-        "snapshot_bundle_sha256": handoff["snapshot_bundle_sha256"],
-        "execution_commit": execution_commit,
+        "lock": lock,
+        "handoff": handoff,
+        "lock_bytes": lock_bytes,
+        "handoff_bytes": handoff_bytes,
+        "lock_path": lock_path,
+        "handoff_path": handoff_path,
+        "manifest_info": manifest_info,
+        "manifest_path": manifest_path,
+        "snapshot_dir": snapshot_dir,
+        "window_start": window_start,
+        "cutoff": cutoff,
     }
+
+
+def _legacy_lock_disabled(*_args, **_kwargs) -> Dict[str, Any]:
+    raise CustodyError(
+        "LEGACY_LOCAL_LOCK_DISABLED: local first lock is disabled; "
+        "use research/pareto32/pareto32_cli.py lock (Supabase atomic reservation)"
+    )
+
+
+# No local lock may be written without the atomic Supabase reservation.
+lock_pilot = _legacy_lock_disabled
 
 
 def _load_handoff(directory: Path) -> Dict[str, Any]:
@@ -168,46 +188,19 @@ def verify_receipt_pilot(directory: Path, repo: Path, week: int, expected_commit
     return verified
 
 
-def _legacy_grade_pilot(directory: Path, finals_path: Path, repo: Path, week: int,
-                expected_commit: str, receipt_repo: str, receipt_commit: str,
-                receipt_path: str, expected_reviewer: str,
-                now: Optional[datetime] = None,
-                api_base: str = "https://api.github.com",
-                token: Optional[str] = None) -> Dict[str, Any]:
-    directory = Path(directory)
-    if now is None:
-        now = datetime.now(timezone.utc)
-    if now.tzinfo is None:
-        raise CustodyError("now must be timezone-aware")
-    _, cutoff = pilot_window(week)
-    grade_path = directory / f"grade-{week}.json"
-    _require_absent([directory / "missing-week.json", grade_path])
-    if not (directory / "handoff.json").is_file():
-        raise CustodyError("handoff.json is missing; no independent custody record")
-    if not Path(finals_path).is_file():
-        raise CustodyError("finals file is missing")
-    lock, handoff, bundle = verify_local_bundle(directory, week, expected_commit, now, Path(repo))
-    verified = verify_independent_receipt(
-        handoff, bundle["lock_sha256"], expected_commit, receipt_repo, receipt_commit,
-        receipt_path, expected_reviewer, now, api_base=api_base, token=token,
+def _legacy_grading_disabled(*args, **kwargs):
+    raise CustodyError(
+        "LEGACY_GRADING_DISABLED: legacy pilot_procedure grading is disabled on Pareto 3.2; "
+        "use the integrated gate with first-lock reservation, dual RFC 3161 timestamps, "
+        "source manifest verification and independent reviewer receipt"
     )
-    finals = load_json_unique(Path(finals_path), "finals")
-    if not isinstance(finals, dict):
-        raise CustodyError("finals must be an object")
-    result = trial.grade(lock, verified["receipt_for_trial"], finals, now)
-    trial.write_once(grade_path, result)
-    return {
-        "status": "GRADED",
-        "grade_file": str(grade_path),
-        "grade": result,
-        "receipt_metadata": verified["metadata"],
-        "source_manifest_sha256": handoff["source_manifest_sha256"],
-        "snapshot_bundle_sha256": handoff["snapshot_bundle_sha256"],
-    }
 
 
-def grade_pilot(*args, **kwargs):
-    raise CustodyError('Legacy grading disabled on Pareto 3.2; integrated custody required')
+# No legacy grading body remains in this module. Both public and private names
+# fail closed; the integrated gate in research/pareto32/integration.py performs
+# grading only after all custody checks succeed.
+grade_pilot = _legacy_grading_disabled
+_legacy_grade_pilot = _legacy_grading_disabled
 
 
 def record_missing(directory: Path, week: int, reason: str, now: Optional[datetime] = None) -> Dict[str, Any]:
