@@ -1,0 +1,23 @@
+{
+  "holder": "ats37-synthetic-holder-w05",
+  "key": "2026/week-16",
+  "lock_sha256": "785e077f8507003e1057cf34d212cec32db94127fe245f353351f51878752536",
+  "metadata": {
+    "no_bet": "NO BET",
+    "no_real_week16_lock": true,
+    "not_a_real_reservation": true,
+    "research_only": true,
+    "synthetic_test_ref": true,
+    "test_run_id": "20261220T152745Z-e64f03ad",
+    "warning": "Synthetic isolated Git test refs only. Not a real Week 16 reservation, prediction lock, receipt bundle or grade. NO BET.",
+    "worker": "w05"
+  },
+  "no_bet": "NO BET",
+  "note": "Atomic research-only first-lock reservation. The same holder and digest may retry; different digest or holder is rejected.",
+  "research_only": true,
+  "reservation_sha256": "a03f3a9b5a88bb3c9ba212caa5228c7c40367b88c7a170480274ebdb69908a5b",
+  "reserved_at_utc": "2026-12-20T15:27:45.000Z",
+  "season": 2026,
+  "version": "ats36-reservation-1.0",
+  "week": 16
+}
