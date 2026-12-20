@@ -1,0 +1,96 @@
+{
+  "cutoff": "2026-12-23T16:00:00Z",
+  "forbidden": [
+    "Production schedule edits",
+    "Deadline extension",
+    "Backfilling a missed week",
+    "Substituting a newly computed Model B card"
+  ],
+  "operational_checkpoints": {
+    "capture_open": "2026-12-22T16:00:00Z",
+    "hard_cutoff": "2026-12-23T16:00:00Z",
+    "hard_cutoff_rule": "strictly before cutoff; equality is rejected",
+    "latest_recommended_lock": "2026-12-23T15:30:00Z",
+    "reviewer_receipt_target": "2026-12-23T15:50:00Z"
+  },
+  "production_slots": [
+    {
+      "before_cutoff": true,
+      "can_supply_frozen_b": true,
+      "minutes_relative_to_cutoff": -1830,
+      "name": "four_model_tuesday_early",
+      "note": "Before the window opens. Ideal source if the original archive exists and passes all adapter checks.",
+      "schedule_cron": "30 9 * * 2",
+      "scheduled_utc": "2026-12-22T09:30:00Z",
+      "within_capture_window": false,
+      "workflow": ".github/workflows/nfl-four-model-head-to-head.yml"
+    },
+    {
+      "before_cutoff": true,
+      "can_supply_frozen_b": false,
+      "minutes_relative_to_cutoff": -60,
+      "name": "prospective_wednesday_first_cron",
+      "note": "Guard skips because local hour is 10, not 11. Never freezes.",
+      "schedule_cron": "0 15,16 * * 2,3",
+      "scheduled_utc": "2026-12-23T15:00:00Z",
+      "within_capture_window": true,
+      "workflow": ".github/workflows/forecastedge-prospective.yml"
+    },
+    {
+      "before_cutoff": true,
+      "can_supply_frozen_b": true,
+      "minutes_relative_to_cutoff": -45,
+      "name": "four_model_wednesday_first",
+      "note": "45 minutes before cutoff. Previous scheduled run failed before commit. Use only if the original archive is committed and frozenAt < cutoff.",
+      "schedule_cron": "15 15 * * 3",
+      "scheduled_utc": "2026-12-23T15:15:00Z",
+      "within_capture_window": true,
+      "workflow": ".github/workflows/nfl-four-model-head-to-head.yml"
+    },
+    {
+      "before_cutoff": false,
+      "can_supply_frozen_b": false,
+      "minutes_relative_to_cutoff": 0,
+      "name": "prospective_wednesday_guard",
+      "note": "Guard freezes at 11:00 ET exactly, equal to the Pareto cutoff. Strictly too late.",
+      "schedule_cron": "0 15,16 * * 2,3",
+      "scheduled_utc": "2026-12-23T16:00:00Z",
+      "within_capture_window": false,
+      "workflow": ".github/workflows/forecastedge-prospective.yml"
+    },
+    {
+      "before_cutoff": false,
+      "can_supply_frozen_b": false,
+      "minutes_relative_to_cutoff": 15,
+      "name": "four_model_wednesday_second",
+      "note": "After cutoff. Too late.",
+      "schedule_cron": "15 16 * * 3",
+      "scheduled_utc": "2026-12-23T16:15:00Z",
+      "within_capture_window": false,
+      "workflow": ".github/workflows/nfl-four-model-head-to-head.yml"
+    },
+    {
+      "before_cutoff": true,
+      "can_supply_frozen_b": false,
+      "minutes_relative_to_cutoff": -43,
+      "name": "model_c_prepare_first",
+      "note": "Collector-controlled review draft; not an original frozen Model B archive and not independent custody.",
+      "schedule_cron": "17 10 * * 3",
+      "scheduled_utc": "2026-12-23T15:17:00Z",
+      "within_capture_window": true,
+      "workflow": ".github/workflows/model-c-draft.yml"
+    }
+  ],
+  "resolution": [
+    "Do not change production schedules.",
+    "Use only an original frozen Model B archive with frozenAt < cutoff; pre-window Tuesday archive is preferred.",
+    "Capture fresh nflverse cache, pre-cutoff archived weather, and source snapshots inside the window.",
+    "The prospective 11:00 ET freeze equals the cutoff and is rejected; it cannot resolve the pilot deadline.",
+    "If no original Model B archive exists by the latest recommended lock time, record Week 16 missing without backfill.",
+    "Lock by the latest recommended checkpoint and obtain the independent reviewer commit plus server-timestamped commit comment before cutoff."
+  ],
+  "status": "RESOLVED_IN_RESEARCH_PROCEDURE_PRODUCTION_UNCHANGED",
+  "warning": "Research only. NO BET. No production workflow or schedule is modified.",
+  "week": 16,
+  "window_start": "2026-12-22T16:00:00Z"
+}

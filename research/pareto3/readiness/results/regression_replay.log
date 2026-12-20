@@ -21,7 +21,7 @@ test_shared (verify.Verification.test_shared) ... ok
 test_weighted (verify.Verification.test_weighted) ... ok
 
 ----------------------------------------------------------------------
-Ran 20 tests in 0.643s
+Ran 20 tests in 0.435s
 
 OK
 {2024: (40, 25, 20, 10, 5), 2025: (40, 20, 20, 20, 0), 2026: (40, 20, 20, 20, 0)}
@@ -69,7 +69,7 @@ test_team (test_pilot.Pilot.test_team) ... ok
 test_tie (test_pilot.Pilot.test_tie) ... ok
 
 ----------------------------------------------------------------------
-Ran 30 tests in 0.011s
+Ran 30 tests in 0.007s
 
 OK
 test_hashes (__main__.Replay.test_hashes) ... ok
@@ -79,7 +79,7 @@ test_results (__main__.Replay.test_results) ... ok
 test_schedule_and_rates (__main__.Replay.test_schedule_and_rates) ... ok
 
 ----------------------------------------------------------------------
-Ran 5 tests in 0.306s
+Ran 5 tests in 0.206s
 
 OK
 2023 injury rows 197 timestamped 197

@@ -1,7 +1,7 @@
 {
   "adapter": {
-    "adapter_report_sha256": "ff95773f8511979b28fca4772e3378c5ca29c44679c6d8477819cdfe9837d1de",
-    "cache_manifest_sha256": "99abd07d6de15e78179d043b5325f19774e546f34dcd49ad9b06b9c55bb9b875",
+    "adapter_report_sha256": "a01469d71a1226e34641b77e77a8342859e9d5e5ff5e40f9959cfa91626c2578",
+    "cache_manifest_sha256": "acf6caf7dba6b27919e91f7b7be2fbbac6967bf879e3e9f153699c8830ed93a8",
     "frozen_model_b_frozen_at": "2026-12-23T14:00:00Z",
     "frozen_model_b_kind": "four-model-head-to-head",
     "frozen_model_b_sha256": "a54c98307b62d6ad6d9ae9dc08de2a1c867769b14a243551e67e332ba4ead78f",
@@ -368,6 +368,33 @@
       "pass": true
     },
     {
+      "category": "custody_timestamp",
+      "error_type": "CustodyError",
+      "expected": "REJECT",
+      "message": "RECEIPT_COMMENT_INVALID: LATE_RECEIPT: receipt comment server time is at or after cutoff",
+      "name": "backdated_commit_with_late_server_comment_rejected",
+      "observed": "REJECTED",
+      "pass": true
+    },
+    {
+      "category": "custody_timestamp",
+      "error_type": "CustodyError",
+      "expected": "REJECT",
+      "message": "RECEIPT_COMMENT_MISSING: no reviewer commit comment contains the exact receipt JSON",
+      "name": "missing_server_timestamp_comment_rejected",
+      "observed": "REJECTED",
+      "pass": true
+    },
+    {
+      "category": "custody_timestamp",
+      "error_type": "CustodyError",
+      "expected": "REJECT",
+      "message": "RECEIPT_COMMENT_MISSING: no reviewer commit comment contains the exact receipt JSON",
+      "name": "comment_body_mismatch_rejected",
+      "observed": "REJECTED",
+      "pass": true
+    },
+    {
       "category": "receipt_replaced",
       "error_type": "CustodyError",
       "expected": "REJECT",
@@ -387,10 +414,10 @@
     },
     {
       "category": "reviewer_unavailable",
-      "duplicate_message": "refusing duplicate or overwriting operation; files already exist: ['/tmp/pareto3-week16-rehearsal-ucvh_jpk/case_missing_week/missing-week.json']",
+      "duplicate_message": "refusing duplicate or overwriting operation; files already exist: ['/tmp/pareto3-week16-rehearsal-y2o6lo2f/case_missing_week/missing-week.json']",
       "duplicate_missing_rejected": true,
       "expected": "ACCEPT",
-      "missing_file": "/tmp/pareto3-week16-rehearsal-ucvh_jpk/case_missing_week/missing-week.json",
+      "missing_file": "/tmp/pareto3-week16-rehearsal-y2o6lo2f/case_missing_week/missing-week.json",
       "name": "missing_week_recorded_without_lock",
       "no_lock_created": true,
       "observed": "ACCEPTED",
@@ -418,7 +445,7 @@
       "category": "duplicate_lock",
       "error_type": "CustodyError",
       "expected": "REJECT",
-      "message": "refusing duplicate or overwriting operation; files already exist: ['/tmp/pareto3-week16-rehearsal-ucvh_jpk/case_duplicate_lock/pilot-16.json', '/tmp/pareto3-week16-rehearsal-ucvh_jpk/case_duplicate_lock/handoff.json']",
+      "message": "refusing duplicate or overwriting operation; files already exist: ['/tmp/pareto3-week16-rehearsal-y2o6lo2f/case_duplicate_lock/pilot-16.json', '/tmp/pareto3-week16-rehearsal-y2o6lo2f/case_duplicate_lock/handoff.json']",
       "name": "second_lock_attempt_rejected",
       "observed": "REJECTED",
       "pass": true
@@ -447,6 +474,24 @@
       "expected": "REJECT",
       "message": "2026_16_ARI_NO: weather issue time is not before cutoff",
       "name": "weather_issue_at_or_after_cutoff_rejected",
+      "observed": "REJECTED",
+      "pass": true
+    },
+    {
+      "category": "missing_inputs",
+      "error_type": "AdapterError",
+      "expected": "REJECT",
+      "message": "2026_16_ARI_NO: weather wind_mph is missing",
+      "name": "weather_missing_wind_field_rejected",
+      "observed": "REJECTED",
+      "pass": true
+    },
+    {
+      "category": "stale_evidence",
+      "error_type": "AdapterError",
+      "expected": "REJECT",
+      "message": "2026_16_ARI_NO: weather issue time is not before cutoff",
+      "name": "production_24h_weather_lead_rejected",
       "observed": "REJECTED",
       "pass": true
     },
@@ -499,8 +544,26 @@
       "category": "stale_evidence",
       "error_type": "AdapterError",
       "expected": "REJECT",
-      "message": "cache manifest capture is outside the 24-hour window or in the future: 2026-12-17T18:46:20Z",
+      "message": "cache manifest generated_at_utc is outside the 24-hour window: 2026-12-17T18:46:20Z",
       "name": "stale_cache_manifest_rejected",
+      "observed": "REJECTED",
+      "pass": true
+    },
+    {
+      "category": "source_integrity",
+      "error_type": "AdapterError",
+      "expected": "REJECT",
+      "message": "unlisted cache files present: ['rogue.csv.gz']",
+      "name": "unlisted_cache_file_rejected",
+      "observed": "REJECTED",
+      "pass": true
+    },
+    {
+      "category": "source_integrity",
+      "error_type": "AdapterError",
+      "expected": "REJECT",
+      "message": "cache file missing or unsafe: injuries_2026.csv.gz",
+      "name": "missing_required_cache_file_rejected",
       "observed": "REJECTED",
       "pass": true
     },
@@ -515,7 +578,7 @@
     }
   ],
   "cutoff": "2026-12-23T16:00:00Z",
-  "execution_commit_used": "664e038463154532408e0c1772c436e7c4170d8a",
+  "execution_commit_used": "d92e032d1bd46fed600747cd92cc8e8e8613eb03",
   "grade": {
     "digest": "2dac9333c78e5adb08896a34cf516c0f2cf63f6308d5775f0657bd2a4f9112bd",
     "gains": 0,
@@ -535,13 +598,13 @@
   "lock": {
     "canonical_digest": "2dac9333c78e5adb08896a34cf516c0f2cf63f6308d5775f0657bd2a4f9112bd",
     "cutoff": "2026-12-23T16:00:00+00:00",
-    "execution_commit": "664e038463154532408e0c1772c436e7c4170d8a",
-    "handoff_file": "/tmp/pareto3-week16-rehearsal-ucvh_jpk/pilot/handoff.json",
-    "lock_file": "/tmp/pareto3-week16-rehearsal-ucvh_jpk/pilot/pilot-16.json",
+    "execution_commit": "d92e032d1bd46fed600747cd92cc8e8e8613eb03",
+    "handoff_file": "/tmp/pareto3-week16-rehearsal-y2o6lo2f/pilot/handoff.json",
+    "lock_file": "/tmp/pareto3-week16-rehearsal-y2o6lo2f/pilot/pilot-16.json",
     "lock_sha256": "194566e12d90264ac35281f361f629650241404cadb67f58f7c6d19360789df6",
     "locked": "2026-12-23T15:00:00+00:00",
-    "snapshot_bundle_sha256": "3065abaa9fd31df1cb52c7a56adb07d4cff329c6afdaf1d94fa500dc8f5b9d0a",
-    "source_manifest_sha256": "5265ee0237f5f58796fbdb4e4a0154a0f770f4660da5c390781dc87d27470eb2",
+    "snapshot_bundle_sha256": "0764acaa07a4e3a4e4e14430fcbf93eb7b4b23b3eb4cbd2e7b5a41fe23e476b7",
+    "source_manifest_sha256": "dfa98473f7fb28c6467fda200d4947ddf1099549355455ac9b8bec90d9230534",
     "status": "LOCKED",
     "week": 16
   },
@@ -549,18 +612,20 @@
     "commit_sha": "60389c2943093ba4b540fe54f7816e5e6710a7c8",
     "document": {
       "digest": "2dac9333c78e5adb08896a34cf516c0f2cf63f6308d5775f0657bd2a4f9112bd",
-      "execution_commit": "664e038463154532408e0c1772c436e7c4170d8a",
+      "execution_commit": "d92e032d1bd46fed600747cd92cc8e8e8613eb03",
       "lock_sha256": "194566e12d90264ac35281f361f629650241404cadb67f58f7c6d19360789df6",
       "recorded": "2026-12-23T15:30:00Z",
       "reviewer": "reviewer-synthetic",
-      "snapshot_bundle_sha256": "3065abaa9fd31df1cb52c7a56adb07d4cff329c6afdaf1d94fa500dc8f5b9d0a",
+      "snapshot_bundle_sha256": "0764acaa07a4e3a4e4e14430fcbf93eb7b4b23b3eb4cbd2e7b5a41fe23e476b7",
       "source": "github-receipt:reviewer-synthetic/pareto3-receipts@60389c2943093ba4b540fe54f7816e5e6710a7c8:week16/receipt.json",
-      "source_manifest_sha256": "5265ee0237f5f58796fbdb4e4a0154a0f770f4660da5c390781dc87d27470eb2",
+      "source_manifest_sha256": "dfa98473f7fb28c6467fda200d4947ddf1099549355455ac9b8bec90d9230534",
       "week": 16
     },
     "path": "week16/receipt.json",
     "repo": "reviewer-synthetic/pareto3-receipts",
     "reviewer": "reviewer-synthetic",
+    "server_comment_created_at": "2026-12-23T15:30:05Z",
+    "server_comment_id": 1,
     "source": "github-receipt:reviewer-synthetic/pareto3-receipts@60389c2943093ba4b540fe54f7816e5e6710a7c8:week16/receipt.json",
     "verification": "INDEPENDENT_RECEIPT_VERIFIED"
   },
@@ -569,20 +634,20 @@
   "schedule": {
     "espn_schedule_sha256": "cb16f1dd12ca0b1989b8573b2170680179d132eb54368d53c32898bea95f9351",
     "game_count": 16,
-    "nflverse_schedule_sha256": "bf8c1d245104e621063a6ba27741c6f9dbd57e4d73782d87f9d586d51432346d",
+    "nflverse_schedule_sha256": "2eca3d4049c95af8daf78271204769077f95e712ed52c3824f449597905aeb17",
     "status": "VERIFIED",
     "team_count": 32
   },
   "source_manifest": {
-    "bundle_sha256": "3065abaa9fd31df1cb52c7a56adb07d4cff329c6afdaf1d94fa500dc8f5b9d0a",
+    "bundle_sha256": "0764acaa07a4e3a4e4e14430fcbf93eb7b4b23b3eb4cbd2e7b5a41fe23e476b7",
     "entry_count": 5,
-    "manifest_sha256": "5265ee0237f5f58796fbdb4e4a0154a0f770f4660da5c390781dc87d27470eb2"
+    "manifest_sha256": "dfa98473f7fb28c6467fda200d4947ddf1099549355455ac9b8bec90d9230534"
   },
   "status": "PASS",
   "summary": {
     "failed": 0,
-    "passed": 23,
-    "total": 23
+    "passed": 30,
+    "total": 30
   },
   "warning": "Synthetic temporary inputs only. No real Week 16 lock or receipt was created.",
   "window_start": "2026-12-22T16:00:00Z"
