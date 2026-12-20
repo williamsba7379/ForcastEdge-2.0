@@ -1,0 +1,561 @@
+{
+  "blockers": [
+    "ESPN production scoreboard host site.api.espn.com returned HTTP 403 from this machine; use the approved schedule snapshot and alternate ESPN host, or refresh from a reachable network.",
+    "No independent reviewer-owned GitHub account and repository are available in this session."
+  ],
+  "checked_at_utc": "2026-12-20T03:10:04Z",
+  "espn_schedule": {
+    "alternate_host_reachable_with_week16_slate": true,
+    "alternate_public_host": {
+      "all_16_approved_ids_present": true,
+      "event_count": 16,
+      "extra_game_ids": [],
+      "http_status": 200,
+      "missing_game_ids": [],
+      "season": 2026,
+      "url": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=16",
+      "week": 16
+    },
+    "approved_schedule_snapshot": {
+      "path": "/workspace/chats/f08de51b29bcc5f0a44bc618/pareto3_audit2/readiness_work/data/nfl-schedule.json",
+      "sha256": "cb16f1dd12ca0b1989b8573b2170680179d132eb54368d53c32898bea95f9351",
+      "updated_at": "2026-12-16T19:59:32.487308+00:00",
+      "week16_games": 16
+    },
+    "primary_production_host": {
+      "elapsed_ms": 64,
+      "error": "HTTP Error 403: Forbidden",
+      "http_status": 403,
+      "method": "GET",
+      "note": "Production scripts use this host. A 403 from this machine blocks production-host fetches from here.",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=16"
+    },
+    "status": "ATTENTION"
+  },
+  "github_identity_and_reviewer": {
+    "collector": {
+      "id": 341920399,
+      "label": "collector_token",
+      "login": "williamsba7379",
+      "orgs": [],
+      "repos": [
+        {
+          "full_name": "williamsba7379/ForcastEdge-2.0",
+          "owner": "williamsba7379",
+          "private": false
+        }
+      ],
+      "token_present": true,
+      "type": "User"
+    },
+    "collector_repository": "williamsba7379/ForcastEdge-2.0",
+    "collector_repository_owner": "williamsba7379",
+    "independent_reviewer_account_and_repo_available": false,
+    "note": "No account was created. The reviewer must supply their own GitHub account and repository.",
+    "reason": "GH_RECEIPT_TOKEN is not set. No separate reviewer GitHub account is connected. The only available account is the collector account williamsba7379.",
+    "repo_api": {
+      "bytes_read": 5607,
+      "content_length": "5607",
+      "content_type": "application/json; charset=utf-8",
+      "elapsed_ms": 55,
+      "final_host": "api.github.com",
+      "http_status": 200,
+      "method": "GET",
+      "url": "https://api.github.com/repos/williamsba7379/ForcastEdge-2.0"
+    },
+    "reviewer": {
+      "label": "reviewer_token_env",
+      "token_present": false
+    }
+  },
+  "nflverse_release_assets": {
+    "failures": [],
+    "reachable_asset_count": 17,
+    "release_count": 5,
+    "releases": {
+      "injuries": {
+        "api_status": 200,
+        "assets": [
+          {
+            "api_digest": null,
+            "download_url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2023.csv.gz",
+            "name": "injuries_2023.csv.gz",
+            "probe": {
+              "bytes_read": 0,
+              "content_length": "140729",
+              "content_type": "application/octet-stream",
+              "elapsed_ms": 160,
+              "final_host": "release-assets.githubusercontent.com",
+              "http_status": 200,
+              "method": "HEAD",
+              "url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2023.csv.gz"
+            },
+            "size": 140729,
+            "status": "PASS",
+            "tag": "injuries",
+            "updated_at": "2024-09-04T07:15:42Z"
+          },
+          {
+            "api_digest": null,
+            "download_url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2024.csv.gz",
+            "name": "injuries_2024.csv.gz",
+            "probe": {
+              "bytes_read": 0,
+              "content_length": "157383",
+              "content_type": "application/octet-stream",
+              "elapsed_ms": 173,
+              "final_host": "release-assets.githubusercontent.com",
+              "http_status": 200,
+              "method": "HEAD",
+              "url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2024.csv.gz"
+            },
+            "size": 157383,
+            "status": "PASS",
+            "tag": "injuries",
+            "updated_at": "2025-02-13T07:16:35Z"
+          },
+          {
+            "api_digest": "sha256:6f1a882aa738b685dac09f15f67bc1f891c9bc258148c98138f8589c9b08300b",
+            "download_url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2025.csv.gz",
+            "name": "injuries_2025.csv.gz",
+            "probe": {
+              "bytes_read": 0,
+              "content_length": "127360",
+              "content_type": "application/octet-stream",
+              "elapsed_ms": 177,
+              "final_host": "release-assets.githubusercontent.com",
+              "http_status": 200,
+              "method": "HEAD",
+              "url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2025.csv.gz"
+            },
+            "size": 127360,
+            "status": "PASS",
+            "tag": "injuries",
+            "updated_at": "2026-09-07T12:23:41Z"
+          },
+          {
+            "api_digest": "sha256:e2f2e16b5e4ff31f0f6c9de284c66c0383589a8385997a8114af4848285efa81",
+            "download_url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2026.csv.gz",
+            "name": "injuries_2026.csv.gz",
+            "probe": {
+              "bytes_read": 0,
+              "content_length": "105804",
+              "content_type": "application/octet-stream",
+              "elapsed_ms": 151,
+              "final_host": "release-assets.githubusercontent.com",
+              "http_status": 200,
+              "method": "HEAD",
+              "url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2026.csv.gz"
+            },
+            "size": 105804,
+            "status": "PASS",
+            "tag": "injuries",
+            "updated_at": "2026-12-19T17:01:20Z"
+          }
+        ],
+        "release_updated_at": "2026-12-19T17:01:21Z"
+      },
+      "schedules": {
+        "api_status": 200,
+        "assets": [
+          {
+            "api_digest": "sha256:77ff3535ffeb7e62a3660dc7bdda163d253d143a0f1f062a8415486282f7cd78",
+            "download_url": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv.gz",
+            "name": "games.csv.gz",
+            "probe": {
+              "bytes_read": 0,
+              "content_length": "519225",
+              "content_type": "application/octet-stream",
+              "elapsed_ms": 156,
+              "final_host": "release-assets.githubusercontent.com",
+              "http_status": 200,
+              "method": "HEAD",
+              "url": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv.gz"
+            },
+            "size": 519225,
+            "status": "PASS",
+            "tag": "schedules",
+            "updated_at": "2026-12-20T03:06:11Z"
+          }
+        ],
+        "release_updated_at": "2026-12-20T03:06:12Z"
+      },
+      "snap_counts": {
+        "api_status": 200,
+        "assets": [
+          {
+            "api_digest": "sha256:11fbfcfaaf3e0eeef4cbf159821a0e48d9824e84fccbab26b8e50c6f67ad8830",
+            "download_url": "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_2023.csv.gz",
+            "name": "snap_counts_2023.csv.gz",
+            "probe": {
+              "bytes_read": 0,
+              "content_length": "500319",
+              "content_type": "application/octet-stream",
+              "elapsed_ms": 170,
+              "final_host": "release-assets.githubusercontent.com",
+              "http_status": 200,
+              "method": "HEAD",
+              "url": "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_2023.csv.gz"
+            },
+            "size": 500319,
+            "status": "PASS",
+            "tag": "snap_counts",
+            "updated_at": "2025-10-06T06:51:17Z"
+          },
+          {
+            "api_digest": "sha256:fe1d819db55d6e333057a8efcec52e8506ef111c7961b0e0411310393bb912bb",
+            "download_url": "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_2024.csv.gz",
+            "name": "snap_counts_2024.csv.gz",
+            "probe": {
+              "bytes_read": 0,
+              "content_length": "502822",
+              "content_type": "application/octet-stream",
+              "elapsed_ms": 178,
+              "final_host": "release-assets.githubusercontent.com",
+              "http_status": 200,
+              "method": "HEAD",
+              "url": "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_2024.csv.gz"
+            },
+            "size": 502822,
+            "status": "PASS",
+            "tag": "snap_counts",
+            "updated_at": "2025-10-06T06:51:20Z"
+          },
+          {
+            "api_digest": "sha256:66e3e0ff4c61856101718c770a6378112ad0788b10587d25cb574a6bfa17d6a8",
+            "download_url": "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_2025.csv.gz",
+            "name": "snap_counts_2025.csv.gz",
+            "probe": {
+              "bytes_read": 0,
+              "content_length": "504063",
+              "content_type": "application/octet-stream",
+              "elapsed_ms": 161,
+              "final_host": "release-assets.githubusercontent.com",
+              "http_status": 200,
+              "method": "HEAD",
+              "url": "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_2025.csv.gz"
+            },
+            "size": 504063,
+            "status": "PASS",
+            "tag": "snap_counts",
+            "updated_at": "2026-09-24T12:50:32Z"
+          },
+          {
+            "api_digest": "sha256:72dba0a43ca548fa48c7ed8c2d3312d225bbfb1ee4d582c8c0a193c0951f0e66",
+            "download_url": "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_2026.csv.gz",
+            "name": "snap_counts_2026.csv.gz",
+            "probe": {
+              "bytes_read": 0,
+              "content_length": "369991",
+              "content_type": "application/octet-stream",
+              "elapsed_ms": 149,
+              "final_host": "release-assets.githubusercontent.com",
+              "http_status": 200,
+              "method": "HEAD",
+              "url": "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_2026.csv.gz"
+            },
+            "size": 369991,
+            "status": "PASS",
+            "tag": "snap_counts",
+            "updated_at": "2026-12-18T12:01:04Z"
+          }
+        ],
+        "release_updated_at": "2026-12-18T12:01:05Z"
+      },
+      "stats_player": {
+        "api_status": 200,
+        "assets": [
+          {
+            "api_digest": "sha256:22090e8576530480138c77f36a03a55ac044098b343a6025841fbcc19aab05fb",
+            "download_url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2023.csv.gz",
+            "name": "stats_player_week_2023.csv.gz",
+            "probe": {
+              "bytes_read": 0,
+              "content_length": "1237414",
+              "content_type": "application/octet-stream",
+              "elapsed_ms": 239,
+              "final_host": "release-assets.githubusercontent.com",
+              "http_status": 200,
+              "method": "HEAD",
+              "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2023.csv.gz"
+            },
+            "size": 1237414,
+            "status": "PASS",
+            "tag": "stats_player",
+            "updated_at": "2026-12-17T13:05:12Z"
+          },
+          {
+            "api_digest": "sha256:ddbc59749c5573ee010bf1e77743dd6bb9625913ed72218a035760a7d0a066bf",
+            "download_url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2024.csv.gz",
+            "name": "stats_player_week_2024.csv.gz",
+            "probe": {
+              "bytes_read": 0,
+              "content_length": "1243925",
+              "content_type": "application/octet-stream",
+              "elapsed_ms": 162,
+              "final_host": "release-assets.githubusercontent.com",
+              "http_status": 200,
+              "method": "HEAD",
+              "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2024.csv.gz"
+            },
+            "size": 1243925,
+            "status": "PASS",
+            "tag": "stats_player",
+            "updated_at": "2026-12-17T13:06:05Z"
+          },
+          {
+            "api_digest": "sha256:f1d4ae78726f8164b13ad60d1ee8c264753d92d266dc1f2f45a6086c0a21816a",
+            "download_url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2025.csv.gz",
+            "name": "stats_player_week_2025.csv.gz",
+            "probe": {
+              "bytes_read": 0,
+              "content_length": "1262001",
+              "content_type": "application/octet-stream",
+              "elapsed_ms": 437,
+              "final_host": "release-assets.githubusercontent.com",
+              "http_status": 200,
+              "method": "HEAD",
+              "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2025.csv.gz"
+            },
+            "size": 1262001,
+            "status": "PASS",
+            "tag": "stats_player",
+            "updated_at": "2026-12-17T13:05:59Z"
+          },
+          {
+            "api_digest": "sha256:60a929f1cf535642c350dec5a2965193f47c9b35cb31432ba6bebc382317d8bf",
+            "download_url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv.gz",
+            "name": "stats_player_week_2026.csv.gz",
+            "probe": {
+              "bytes_read": 0,
+              "content_length": "940091",
+              "content_type": "application/octet-stream",
+              "elapsed_ms": 168,
+              "final_host": "release-assets.githubusercontent.com",
+              "http_status": 200,
+              "method": "HEAD",
+              "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv.gz"
+            },
+            "size": 940091,
+            "status": "PASS",
+            "tag": "stats_player",
+            "updated_at": "2026-12-19T10:02:17Z"
+          }
+        ],
+        "release_updated_at": "2026-12-19T10:02:53Z"
+      },
+      "stats_team": {
+        "api_status": 200,
+        "assets": [
+          {
+            "api_digest": "sha256:7d63435f499c5c15d04128f0d383277b563ed4880f0ee144633c243bea3fa80b",
+            "download_url": "https://github.com/nflverse/nflverse-data/releases/download/stats_team/stats_team_week_2023.csv.gz",
+            "name": "stats_team_week_2023.csv.gz",
+            "probe": {
+              "bytes_read": 0,
+              "content_length": "76599",
+              "content_type": "application/octet-stream",
+              "elapsed_ms": 156,
+              "final_host": "release-assets.githubusercontent.com",
+              "http_status": 200,
+              "method": "HEAD",
+              "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_team/stats_team_week_2023.csv.gz"
+            },
+            "size": 76599,
+            "status": "PASS",
+            "tag": "stats_team",
+            "updated_at": "2026-12-17T13:05:14Z"
+          },
+          {
+            "api_digest": "sha256:dd7fbd968faf0a4fb342d14e388a23734bf69ec2aeb02cb40f704760cbebc39f",
+            "download_url": "https://github.com/nflverse/nflverse-data/releases/download/stats_team/stats_team_week_2024.csv.gz",
+            "name": "stats_team_week_2024.csv.gz",
+            "probe": {
+              "bytes_read": 0,
+              "content_length": "76775",
+              "content_type": "application/octet-stream",
+              "elapsed_ms": 357,
+              "final_host": "release-assets.githubusercontent.com",
+              "http_status": 200,
+              "method": "HEAD",
+              "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_team/stats_team_week_2024.csv.gz"
+            },
+            "size": 76775,
+            "status": "PASS",
+            "tag": "stats_team",
+            "updated_at": "2026-12-17T13:06:07Z"
+          },
+          {
+            "api_digest": "sha256:ba9146b80301433caed848df7d03d53efd47607493c96971108eb29ade6af947",
+            "download_url": "https://github.com/nflverse/nflverse-data/releases/download/stats_team/stats_team_week_2025.csv.gz",
+            "name": "stats_team_week_2025.csv.gz",
+            "probe": {
+              "bytes_read": 0,
+              "content_length": "76538",
+              "content_type": "application/octet-stream",
+              "elapsed_ms": 198,
+              "final_host": "release-assets.githubusercontent.com",
+              "http_status": 200,
+              "method": "HEAD",
+              "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_team/stats_team_week_2025.csv.gz"
+            },
+            "size": 76538,
+            "status": "PASS",
+            "tag": "stats_team",
+            "updated_at": "2026-12-17T13:06:01Z"
+          },
+          {
+            "api_digest": "sha256:bbedfd475cef7530e9a8339fa255ee0bc53c57ef6a0ab0ebda92152492edf03f",
+            "download_url": "https://github.com/nflverse/nflverse-data/releases/download/stats_team/stats_team_week_2026.csv.gz",
+            "name": "stats_team_week_2026.csv.gz",
+            "probe": {
+              "bytes_read": 0,
+              "content_length": "56825",
+              "content_type": "application/octet-stream",
+              "elapsed_ms": 172,
+              "final_host": "release-assets.githubusercontent.com",
+              "http_status": 200,
+              "method": "HEAD",
+              "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_team/stats_team_week_2026.csv.gz"
+            },
+            "size": 56825,
+            "status": "PASS",
+            "tag": "stats_team",
+            "updated_at": "2026-12-19T10:02:19Z"
+          }
+        ],
+        "release_updated_at": "2026-12-19T10:02:56Z"
+      }
+    },
+    "required_asset_count": 17,
+    "status": "PASS"
+  },
+  "real_window": {
+    "cutoff": "2026-12-23T16:00:00Z",
+    "note": "This audit runs before the real window; it does not capture live inputs.",
+    "open": "2026-12-22T16:00:00Z",
+    "window_open": false
+  },
+  "status": "PASS_WITH_BLOCKERS",
+  "summary": {
+    "espn_alternate_week16_ok": true,
+    "espn_primary_http": 403,
+    "historical_weather_fetch": "PASS",
+    "independent_reviewer_available": false,
+    "nflverse_assets": "17/17"
+  },
+  "warning": "Research only. NO BET. No real Week 16 lock or snapshot was created.",
+  "weather_api_historical_fixture": {
+    "api_stdout": [
+      "weather 2025 2025-12-19 2025-12-23 batch 1",
+      "weather 2025 2025-12-19 2025-12-23 batch 2"
+    ],
+    "elapsed_ms": 2878,
+    "endpoint": "https://previous-runs-api.open-meteo.com/v1/forecast",
+    "fixture": {
+      "cache_games_file": "/workspace/chats/f08de51b29bcc5f0a44bc618/modelb_work/cache_r2_6/games.csv.gz",
+      "description": "Historical Week 16 regular-season fixture, separate from 2026 Week 16",
+      "game_ids": [
+        "2025_16_ATL_ARI",
+        "2025_16_BUF_CLE",
+        "2025_16_CIN_MIA",
+        "2025_16_GB_CHI",
+        "2025_16_JAX_DEN",
+        "2025_16_KC_TEN",
+        "2025_16_LAC_DAL",
+        "2025_16_LA_SEA",
+        "2025_16_LV_HOU",
+        "2025_16_MIN_NYG",
+        "2025_16_NE_BAL",
+        "2025_16_NYJ_NO",
+        "2025_16_PHI_WAS",
+        "2025_16_PIT_DET",
+        "2025_16_SF_IND",
+        "2025_16_TB_CAR"
+      ],
+      "season": 2025,
+      "targets_sha256": "87d017df1bc2aea09ed2af17942a076fb28aafbd55274a53a52f515dee1754e3",
+      "week": 16
+    },
+    "model": "jma_seamless",
+    "note": "Historical network fixture only. No 2026 weather snapshot or pilot lock was written.",
+    "response_sha256": "0dd47d8614b221374e4601ed6563e79d8ca021a2756f23bac3ca02a18427e747",
+    "retrieval_log": [
+      {
+        "batch": [
+          "ARI",
+          "BAL",
+          "CAR",
+          "CHI",
+          "CLE",
+          "DAL",
+          "DEN",
+          "DET"
+        ],
+        "end_date": "2025-12-23",
+        "max_lead_days": 6,
+        "model": "jma_seamless",
+        "season": "2025",
+        "start_date": "2025-12-19",
+        "target_count": 8
+      },
+      {
+        "batch": [
+          "HOU",
+          "IND",
+          "MIA",
+          "NO",
+          "NYG",
+          "SEA",
+          "TEN",
+          "WAS"
+        ],
+        "end_date": "2025-12-23",
+        "max_lead_days": 6,
+        "model": "jma_seamless",
+        "season": "2025",
+        "start_date": "2025-12-19",
+        "target_count": 8
+      }
+    ],
+    "status": "PASS",
+    "validation": {
+      "api_generated_at_utc": "2026-12-20T03:10:07Z",
+      "fixture_freeze_utc": "2025-12-17T16:00:00Z",
+      "games": 16,
+      "lead_days_by_game": {
+        "2025_16_ATL_ARI": 5,
+        "2025_16_BUF_CLE": 5,
+        "2025_16_CIN_MIA": 5,
+        "2025_16_GB_CHI": 4,
+        "2025_16_JAX_DEN": 5,
+        "2025_16_KC_TEN": 5,
+        "2025_16_LAC_DAL": 5,
+        "2025_16_LA_SEA": 2,
+        "2025_16_LV_HOU": 5,
+        "2025_16_MIN_NYG": 5,
+        "2025_16_NE_BAL": 5,
+        "2025_16_NYJ_NO": 5,
+        "2025_16_PHI_WAS": 4,
+        "2025_16_PIT_DET": 5,
+        "2025_16_SF_IND": 6,
+        "2025_16_TB_CAR": 5
+      },
+      "max_lead_days": 6,
+      "min_lead_days": 2,
+      "precip_mm_range": [
+        0.0,
+        0.05
+      ],
+      "teams": 32,
+      "temp_f_range": [
+        23.9,
+        78.2
+      ],
+      "wind_mph_range": [
+        1.4,
+        15.2
+      ]
+    }
+  }
+}

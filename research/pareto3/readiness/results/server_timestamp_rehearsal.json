@@ -1,0 +1,69 @@
+{
+  "comment_body": "{\"digest\":\"2dac9333c78e5adb08896a34cf516c0f2cf63f6308d5775f0657bd2a4f9112bd\",\"execution_commit\":\"36738ae05be85386d9d5ca3971dde01072674883\",\"lock_sha256\":\"194566e12d90264ac35281f361f629650241404cadb67f58f7c6d19360789df6\",\"recorded\":\"2026-12-23T15:30:00Z\",\"reviewer\":\"reviewer-synthetic\",\"snapshot_bundle_sha256\":\"7e87d75bc6a7885b02e01cc91a8687f6d570a9194969591c1156dd9635bc1ef6\",\"source\":\"github-receipt:williamsba7379/forcastedge-2.0@ea7ffa9ea655f35436ca8760c3035930152f718c:research/pareto3/readiness/rehearsals/server_timestamp_20261220/synthetic_receipt.json\",\"source_manifest_sha256\":\"4b504a6abbc01dc2b85ff13c0a7cd7ce4891a9b2679c4ef231cff1ec3a682b96\",\"week\":16}",
+  "comment_posted": true,
+  "commit": {
+    "author_login": null,
+    "committer_date": "2026-12-20T03:10:43Z",
+    "committer_login": null,
+    "message": "Add synthetic receipt fixture for real GitHub server-timestamp rehearsal",
+    "sha": "ea7ffa9ea655f35436ca8760c3035930152f718c"
+  },
+  "commit_sha": "ea7ffa9ea655f35436ca8760c3035930152f718c",
+  "expected_source": "github-receipt:williamsba7379/forcastedge-2.0@ea7ffa9ea655f35436ca8760c3035930152f718c:research/pareto3/readiness/rehearsals/server_timestamp_20261220/synthetic_receipt.json",
+  "file_exact_match": true,
+  "file_sha256": "e706266043f2595e717a328609afa59c2fece96f5bdac89dbd695b5effed8359",
+  "finished_at_utc": "2026-12-20T03:10:51Z",
+  "full_receipt": {
+    "digest": "2dac9333c78e5adb08896a34cf516c0f2cf63f6308d5775f0657bd2a4f9112bd",
+    "execution_commit": "36738ae05be85386d9d5ca3971dde01072674883",
+    "lock_sha256": "194566e12d90264ac35281f361f629650241404cadb67f58f7c6d19360789df6",
+    "recorded": "2026-12-23T15:30:00Z",
+    "reviewer": "reviewer-synthetic",
+    "snapshot_bundle_sha256": "7e87d75bc6a7885b02e01cc91a8687f6d570a9194969591c1156dd9635bc1ef6",
+    "source": "github-receipt:williamsba7379/forcastedge-2.0@ea7ffa9ea655f35436ca8760c3035930152f718c:research/pareto3/readiness/rehearsals/server_timestamp_20261220/synthetic_receipt.json",
+    "source_manifest_sha256": "4b504a6abbc01dc2b85ff13c0a7cd7ce4891a9b2679c4ef231cff1ec3a682b96",
+    "week": 16
+  },
+  "independent_verifier_reason": "receipt repository must be outside collector control; collector repo rejected",
+  "independent_verifier_rejected": true,
+  "independent_verifier_status": "REJECTED",
+  "matching_server_comments": [
+    {
+      "author_login": "williamsba7379",
+      "body_exact_match": true,
+      "created_at": "2026-12-20T03:10:51Z",
+      "html_url": "https://github.com/williamsba7379/ForcastEdge-2.0/commit/ea7ffa9ea655f35436ca8760c3035930152f718c#commitcomment-216227718",
+      "id": 216227718,
+      "unedited": true,
+      "updated_at": "2026-12-20T03:10:51Z"
+    }
+  ],
+  "post_response": {
+    "created_at": "2026-12-20T03:10:51Z",
+    "error": null,
+    "html_url": "https://github.com/williamsba7379/ForcastEdge-2.0/commit/ea7ffa9ea655f35436ca8760c3035930152f718c#commitcomment-216227718",
+    "http_status": 201,
+    "id": 216227718
+  },
+  "readback": {
+    "comments_http_status": 200,
+    "commit_http_status": 200,
+    "file_http_status": 200
+  },
+  "reason": "Real GitHub server timestamp and exact comment body were verified. The receipt is synthetic and collector-owned, so independent custody correctly rejects it.",
+  "receipt_file_sha256": "e706266043f2595e717a328609afa59c2fece96f5bdac89dbd695b5effed8359",
+  "receipt_path": "research/pareto3/readiness/rehearsals/server_timestamp_20261220/synthetic_receipt.json",
+  "repository": "williamsba7379/ForcastEdge-2.0",
+  "server_comment": {
+    "author_login": "williamsba7379",
+    "body_exact_match": true,
+    "created_at": "2026-12-20T03:10:51Z",
+    "html_url": "https://github.com/williamsba7379/ForcastEdge-2.0/commit/ea7ffa9ea655f35436ca8760c3035930152f718c#commitcomment-216227718",
+    "id": 216227718,
+    "unedited": true,
+    "updated_at": "2026-12-20T03:10:51Z"
+  },
+  "started_at_utc": "2026-12-20T03:10:50Z",
+  "status": "SYNTHETIC_SERVER_RECEIPT_REHEARSED_REJECTED_FOR_INDEPENDENCE",
+  "warning": "SYNTHETIC REHEARSAL ONLY. NOT AN OFFICIAL PILOT RECEIPT. NOT INDEPENDENT CUSTODY."
+}

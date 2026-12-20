@@ -1,0 +1,15 @@
+{
+  "blockers": [
+    "ESPN production scoreboard host site.api.espn.com returned HTTP 403 from this machine; use the approved schedule snapshot and alternate ESPN host, or refresh from a reachable network.",
+    "No independent reviewer-owned GitHub account and repository are available in this session."
+  ],
+  "out": "results/network_reachability.json",
+  "status": "PASS_WITH_BLOCKERS",
+  "summary": {
+    "espn_alternate_week16_ok": true,
+    "espn_primary_http": 403,
+    "historical_weather_fetch": "PASS",
+    "independent_reviewer_available": false,
+    "nflverse_assets": "17/17"
+  }
+}

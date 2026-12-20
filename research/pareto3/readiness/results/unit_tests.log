@@ -1,3 +1,5 @@
+test_rejects_missing_delayed_refresh_and_wrong_bot (test_readiness.ArchiveRetrievalTests.test_rejects_missing_delayed_refresh_and_wrong_bot) ... ok
+test_tuesday_and_wednesday_archives_accepted_and_saved (test_readiness.ArchiveRetrievalTests.test_tuesday_and_wednesday_archives_accepted_and_saved) ... ok
 test_accepts_complete_hash_bound_cache (test_readiness.CacheManifestTests.test_accepts_complete_hash_bound_cache) ... ok
 test_rejects_unlisted_missing_tampered_and_stale_manifest (test_readiness.CacheManifestTests.test_rejects_unlisted_missing_tampered_and_stale_manifest) ... ok
 test_accepts_valid_receipt (test_readiness.CustodyTests.test_accepts_valid_receipt) ... ok
@@ -21,9 +23,10 @@ test_accepts_real_16_game_slate (test_readiness.ScheduleTests.test_accepts_real_
 test_rejects_duplicate_espn_id_or_team (test_readiness.ScheduleTests.test_rejects_duplicate_espn_id_or_team) ... ok
 test_rejects_incomplete_or_duplicate_coverage (test_readiness.ScheduleTests.test_rejects_incomplete_or_duplicate_coverage) ... ok
 test_rejects_kickoff_mismatch (test_readiness.ScheduleTests.test_rejects_kickoff_mismatch) ... ok
+test_builds_verified_source_bundle_without_lock (test_readiness.SourceBundleTests.test_builds_verified_source_bundle_without_lock) ... ok
 test_capture_updates_manifest_with_pre_cutoff_weather (test_readiness.WeatherCaptureTests.test_capture_updates_manifest_with_pre_cutoff_weather) ... ok
 
 ----------------------------------------------------------------------
-Ran 24 tests in 0.044s
+Ran 27 tests in 0.054s
 
 OK

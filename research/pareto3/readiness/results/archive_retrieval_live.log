@@ -1,0 +1,60 @@
+{
+  "checked_at_utc": "2026-12-20T03:10:12Z",
+  "note": "Live read-only checks before the capture window; Tuesday/Wednesday retrieval paths are also exercised with synthetic fixtures in test_readiness.py.",
+  "results": [
+    {
+      "archive_path": "data/four-model-head-to-head/2026-week-16.json",
+      "branch": "main",
+      "checked_at_utc": "2026-12-20T03:10:12Z",
+      "cutoff_utc": "2026-12-23T16:00:00Z",
+      "eligible_before_cutoff": false,
+      "reason": "archive file has no commit on this branch",
+      "repository": "williamsba7379/ForcastEdge-2.0",
+      "schema": "four-model",
+      "status": "MISSING",
+      "warning": "Research only. NO BET. No real Week 16 lock was created.",
+      "written_path": null
+    },
+    {
+      "archive_path": "data/prospective-head-to-head/2026-12-24.json",
+      "branch": "main",
+      "checked_at_utc": "2026-12-20T03:10:12Z",
+      "cutoff_utc": "2026-12-23T16:00:00Z",
+      "eligible_before_cutoff": false,
+      "reason": "archive file has no commit on this branch",
+      "repository": "williamsba7379/ForcastEdge-2.0",
+      "schema": "prospective",
+      "status": "MISSING",
+      "warning": "Research only. NO BET. No real Week 16 lock was created.",
+      "written_path": null
+    },
+    {
+      "archive_path": "data/four-model-head-to-head/2026-week-16.json",
+      "branch": "research/pareto3-pilot-readiness-20261219",
+      "checked_at_utc": "2026-12-20T03:10:12Z",
+      "cutoff_utc": "2026-12-23T16:00:00Z",
+      "eligible_before_cutoff": false,
+      "reason": "archive file has no commit on this branch",
+      "repository": "williamsba7379/ForcastEdge-2.0",
+      "schema": "four-model",
+      "status": "MISSING",
+      "warning": "Research only. NO BET. No real Week 16 lock was created.",
+      "written_path": null
+    },
+    {
+      "archive_path": "data/prospective-head-to-head/2026-12-24.json",
+      "branch": "research/pareto3-pilot-readiness-20261219",
+      "checked_at_utc": "2026-12-20T03:10:12Z",
+      "cutoff_utc": "2026-12-23T16:00:00Z",
+      "eligible_before_cutoff": false,
+      "reason": "archive file has no commit on this branch",
+      "repository": "williamsba7379/ForcastEdge-2.0",
+      "schema": "prospective",
+      "status": "MISSING",
+      "warning": "Research only. NO BET. No real Week 16 lock was created.",
+      "written_path": null
+    }
+  ],
+  "status": "ALL_MISSING_PRE_WINDOW",
+  "warning": "Research only. NO BET. No real Week 16 lock created."
+}

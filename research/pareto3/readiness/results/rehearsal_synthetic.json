@@ -1,7 +1,7 @@
 {
   "adapter": {
-    "adapter_report_sha256": "a01469d71a1226e34641b77e77a8342859e9d5e5ff5e40f9959cfa91626c2578",
-    "cache_manifest_sha256": "acf6caf7dba6b27919e91f7b7be2fbbac6967bf879e3e9f153699c8830ed93a8",
+    "adapter_report_sha256": "cc62b0a30cb9849547535a0f1dd012a0b4a68ab5454d06df6b038492e8f79314",
+    "cache_manifest_sha256": "403e965c91f963e48f52c3047c1e83600fbb5a80cfca9f661a23c8ae5167d07b",
     "frozen_model_b_frozen_at": "2026-12-23T14:00:00Z",
     "frozen_model_b_kind": "four-model-head-to-head",
     "frozen_model_b_sha256": "a54c98307b62d6ad6d9ae9dc08de2a1c867769b14a243551e67e332ba4ead78f",
@@ -414,10 +414,10 @@
     },
     {
       "category": "reviewer_unavailable",
-      "duplicate_message": "refusing duplicate or overwriting operation; files already exist: ['/tmp/pareto3-week16-rehearsal-y2o6lo2f/case_missing_week/missing-week.json']",
+      "duplicate_message": "refusing duplicate or overwriting operation; files already exist: ['/tmp/pareto3-week16-rehearsal-gbd2sc7h/case_missing_week/missing-week.json']",
       "duplicate_missing_rejected": true,
       "expected": "ACCEPT",
-      "missing_file": "/tmp/pareto3-week16-rehearsal-y2o6lo2f/case_missing_week/missing-week.json",
+      "missing_file": "/tmp/pareto3-week16-rehearsal-gbd2sc7h/case_missing_week/missing-week.json",
       "name": "missing_week_recorded_without_lock",
       "no_lock_created": true,
       "observed": "ACCEPTED",
@@ -445,7 +445,7 @@
       "category": "duplicate_lock",
       "error_type": "CustodyError",
       "expected": "REJECT",
-      "message": "refusing duplicate or overwriting operation; files already exist: ['/tmp/pareto3-week16-rehearsal-y2o6lo2f/case_duplicate_lock/pilot-16.json', '/tmp/pareto3-week16-rehearsal-y2o6lo2f/case_duplicate_lock/handoff.json']",
+      "message": "refusing duplicate or overwriting operation; files already exist: ['/tmp/pareto3-week16-rehearsal-gbd2sc7h/case_duplicate_lock/pilot-16.json', '/tmp/pareto3-week16-rehearsal-gbd2sc7h/case_duplicate_lock/handoff.json']",
       "name": "second_lock_attempt_rejected",
       "observed": "REJECTED",
       "pass": true
@@ -578,7 +578,7 @@
     }
   ],
   "cutoff": "2026-12-23T16:00:00Z",
-  "execution_commit_used": "d92e032d1bd46fed600747cd92cc8e8e8613eb03",
+  "execution_commit_used": "36738ae05be85386d9d5ca3971dde01072674883",
   "grade": {
     "digest": "2dac9333c78e5adb08896a34cf516c0f2cf63f6308d5775f0657bd2a4f9112bd",
     "gains": 0,
@@ -598,27 +598,37 @@
   "lock": {
     "canonical_digest": "2dac9333c78e5adb08896a34cf516c0f2cf63f6308d5775f0657bd2a4f9112bd",
     "cutoff": "2026-12-23T16:00:00+00:00",
-    "execution_commit": "d92e032d1bd46fed600747cd92cc8e8e8613eb03",
-    "handoff_file": "/tmp/pareto3-week16-rehearsal-y2o6lo2f/pilot/handoff.json",
-    "lock_file": "/tmp/pareto3-week16-rehearsal-y2o6lo2f/pilot/pilot-16.json",
+    "execution_commit": "36738ae05be85386d9d5ca3971dde01072674883",
+    "handoff_file": "/tmp/pareto3-week16-rehearsal-gbd2sc7h/pilot/handoff.json",
+    "lock_file": "/tmp/pareto3-week16-rehearsal-gbd2sc7h/pilot/pilot-16.json",
     "lock_sha256": "194566e12d90264ac35281f361f629650241404cadb67f58f7c6d19360789df6",
     "locked": "2026-12-23T15:00:00+00:00",
-    "snapshot_bundle_sha256": "0764acaa07a4e3a4e4e14430fcbf93eb7b4b23b3eb4cbd2e7b5a41fe23e476b7",
-    "source_manifest_sha256": "dfa98473f7fb28c6467fda200d4947ddf1099549355455ac9b8bec90d9230534",
+    "snapshot_bundle_sha256": "7e87d75bc6a7885b02e01cc91a8687f6d570a9194969591c1156dd9635bc1ef6",
+    "source_manifest_sha256": "4b504a6abbc01dc2b85ff13c0a7cd7ce4891a9b2679c4ef231cff1ec3a682b96",
     "status": "LOCKED",
     "week": 16
   },
   "receipt": {
-    "commit_sha": "60389c2943093ba4b540fe54f7816e5e6710a7c8",
-    "document": {
+    "comment_document": {
       "digest": "2dac9333c78e5adb08896a34cf516c0f2cf63f6308d5775f0657bd2a4f9112bd",
-      "execution_commit": "d92e032d1bd46fed600747cd92cc8e8e8613eb03",
+      "execution_commit": "36738ae05be85386d9d5ca3971dde01072674883",
       "lock_sha256": "194566e12d90264ac35281f361f629650241404cadb67f58f7c6d19360789df6",
       "recorded": "2026-12-23T15:30:00Z",
       "reviewer": "reviewer-synthetic",
-      "snapshot_bundle_sha256": "0764acaa07a4e3a4e4e14430fcbf93eb7b4b23b3eb4cbd2e7b5a41fe23e476b7",
+      "snapshot_bundle_sha256": "7e87d75bc6a7885b02e01cc91a8687f6d570a9194969591c1156dd9635bc1ef6",
       "source": "github-receipt:reviewer-synthetic/pareto3-receipts@60389c2943093ba4b540fe54f7816e5e6710a7c8:week16/receipt.json",
-      "source_manifest_sha256": "dfa98473f7fb28c6467fda200d4947ddf1099549355455ac9b8bec90d9230534",
+      "source_manifest_sha256": "4b504a6abbc01dc2b85ff13c0a7cd7ce4891a9b2679c4ef231cff1ec3a682b96",
+      "week": 16
+    },
+    "commit_sha": "60389c2943093ba4b540fe54f7816e5e6710a7c8",
+    "document": {
+      "digest": "2dac9333c78e5adb08896a34cf516c0f2cf63f6308d5775f0657bd2a4f9112bd",
+      "execution_commit": "36738ae05be85386d9d5ca3971dde01072674883",
+      "lock_sha256": "194566e12d90264ac35281f361f629650241404cadb67f58f7c6d19360789df6",
+      "recorded": "2026-12-23T15:30:00Z",
+      "reviewer": "reviewer-synthetic",
+      "snapshot_bundle_sha256": "7e87d75bc6a7885b02e01cc91a8687f6d570a9194969591c1156dd9635bc1ef6",
+      "source_manifest_sha256": "4b504a6abbc01dc2b85ff13c0a7cd7ce4891a9b2679c4ef231cff1ec3a682b96",
       "week": 16
     },
     "path": "week16/receipt.json",
@@ -634,14 +644,14 @@
   "schedule": {
     "espn_schedule_sha256": "cb16f1dd12ca0b1989b8573b2170680179d132eb54368d53c32898bea95f9351",
     "game_count": 16,
-    "nflverse_schedule_sha256": "2eca3d4049c95af8daf78271204769077f95e712ed52c3824f449597905aeb17",
+    "nflverse_schedule_sha256": "d90779b6648ca9ddfe3bfd746eb2f9551b4ff5385c4956f07d02eba4e0265ad9",
     "status": "VERIFIED",
     "team_count": 32
   },
   "source_manifest": {
-    "bundle_sha256": "0764acaa07a4e3a4e4e14430fcbf93eb7b4b23b3eb4cbd2e7b5a41fe23e476b7",
+    "bundle_sha256": "7e87d75bc6a7885b02e01cc91a8687f6d570a9194969591c1156dd9635bc1ef6",
     "entry_count": 5,
-    "manifest_sha256": "dfa98473f7fb28c6467fda200d4947ddf1099549355455ac9b8bec90d9230534"
+    "manifest_sha256": "4b504a6abbc01dc2b85ff13c0a7cd7ce4891a9b2679c4ef231cff1ec3a682b96"
   },
   "status": "PASS",
   "summary": {

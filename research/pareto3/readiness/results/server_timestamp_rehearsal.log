@@ -1,0 +1,15 @@
+{
+  "independent_verifier_reason": "receipt repository must be outside collector control; collector repo rejected",
+  "out": "results/server_timestamp_rehearsal.json",
+  "reason": "Real GitHub server timestamp and exact comment body were verified. The receipt is synthetic and collector-owned, so independent custody correctly rejects it.",
+  "server_comment": {
+    "author_login": "williamsba7379",
+    "body_exact_match": true,
+    "created_at": "2026-12-20T03:10:51Z",
+    "html_url": "https://github.com/williamsba7379/ForcastEdge-2.0/commit/ea7ffa9ea655f35436ca8760c3035930152f718c#commitcomment-216227718",
+    "id": 216227718,
+    "unedited": true,
+    "updated_at": "2026-12-20T03:10:51Z"
+  },
+  "status": "SYNTHETIC_SERVER_RECEIPT_REHEARSED_REJECTED_FOR_INDEPENDENCE"
+}
