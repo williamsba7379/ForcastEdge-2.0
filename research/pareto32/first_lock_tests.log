@@ -1,0 +1,8 @@
+Local reproduction of first_lock.py at 61fc965; python -m unittest -v test_first_lock
+ test_binding (test_first_lock.Tests.test_binding) ... ok
+ test_changed (test_first_lock.Tests.test_changed) ... ok
+ test_missing (test_first_lock.Tests.test_missing) ... ok
+ test_race (test_first_lock.Tests.test_race) ... ok
+ test_week (test_first_lock.Tests.test_week) ... ok
+Ran 5 tests in 0.224s
+OK
