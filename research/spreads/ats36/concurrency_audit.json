@@ -1,0 +1,153 @@
+{
+  "check_count": 19,
+  "checks": {
+    "concurrent_conflicting_submission_one_winner": true,
+    "concurrent_same_archive_verifies": true,
+    "concurrent_same_submission_one_winner": true,
+    "conflict_blocked_after_failed_attempt": true,
+    "conflicting_archive_verifies_winner_only": true,
+    "conflicting_digest_reservation_rejected": true,
+    "duplicate_archive_copy_verifies_identically": true,
+    "duplicate_archive_tamper_rejected": true,
+    "git_registry_network_outage_fails_closed": true,
+    "git_registry_one_winner": true,
+    "git_registry_retry_idempotent": true,
+    "git_registry_single_remote_ref": true,
+    "local_registry_one_winner": true,
+    "local_registry_retry_idempotent": true,
+    "local_registry_same_digest_different_holder_conflict": true,
+    "network_outage_preserves_reservation_no_lock": true,
+    "replacement_attempt_rejected": true,
+    "retry_after_outage_succeeds_same_reservation": true,
+    "transient_failure_retry_recovers": true
+  },
+  "checks_passed": 19,
+  "cross_host_design": "GitRefReservationRegistry uses atomic create-only Git ref push to an existing free remote. Two-process atomic ref creation is tested against a local bare Git remote as a stand-in for a remote; no real repository production refs were modified.",
+  "details": {
+    "conflicting_digest_same_archive_race": {
+      "alive": [],
+      "results": [
+        {
+          "cwd": "<workspace>/forecastedge-ats36-package",
+          "error": "duplicate publication rejected; first lock files are immutable: <workspace>/scratch/ats36_concurrency_2026-12-20/archive_conflict/2026/week-16/path_shadow.json",
+          "kind": "write_lock",
+          "status": "duplicate"
+        },
+        {
+          "bundle_sha256": "3e0abce4a742abc1c743bd9972570c8442401d97ae4115835c181b9dc433ad83",
+          "cwd": "<workspace>/forecastedge-ats36/research",
+          "kind": "write_lock",
+          "lock_sha256": "1dbbeeef18e5ae1e913b4df7698459625e5f903f4741de73f5256bcfda99e837",
+          "status": "ok"
+        }
+      ]
+    },
+    "git_registry_race": {
+      "alive": [],
+      "results": [
+        {
+          "created": true,
+          "cwd": "<workspace>/forecastedge-ats36-package",
+          "digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "holder": "git-worker-b",
+          "kind": "git_reserve",
+          "record": {
+            "holder": "git-worker-b",
+            "key": "2026/week-16",
+            "lock_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+            "metadata": {},
+            "no_bet": "NO BET",
+            "note": "Atomic research-only first-lock reservation. The same holder and digest may retry; different digest or holder is rejected.",
+            "research_only": true,
+            "reservation_sha256": "b2e471c1ce8b75ef2228387fe2e8aa473e0e287147ce127d0dac5b25af44e729",
+            "reserved_at_utc": "2026-12-20T11:22:43.679Z",
+            "season": 2026,
+            "version": "ats36-reservation-1.0",
+            "week": 16
+          },
+          "retry": false,
+          "status": "created"
+        },
+        {
+          "created": false,
+          "cwd": "<workspace>/forecastedge-ats36/research",
+          "digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "error": "first-lock reservation conflict: existing holder=git-worker-b digest=dddddddddddd; requested holder=git-worker-a digest=cccccccccccc",
+          "holder": "git-worker-a",
+          "kind": "git_reserve",
+          "status": "conflict"
+        }
+      ]
+    },
+    "local_registry_race": {
+      "alive": [],
+      "results": [
+        {
+          "created": true,
+          "cwd": "<workspace>/forecastedge-ats36/research",
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "holder": "worker-a",
+          "kind": "local_reserve",
+          "record": {
+            "holder": "worker-a",
+            "key": "2026/week-16",
+            "lock_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "metadata": {},
+            "no_bet": "NO BET",
+            "note": "Atomic research-only first-lock reservation. The same holder and digest may retry; different digest or holder is rejected.",
+            "research_only": true,
+            "reservation_sha256": "c3743a0ae845098a906a62c374581992db90a5ed32d3b2a43130605b803c5ffa",
+            "reserved_at_utc": "2026-12-20T11:22:43.663Z",
+            "season": 2026,
+            "version": "ats36-reservation-1.0",
+            "week": 16
+          },
+          "retry": false,
+          "status": "created"
+        },
+        {
+          "created": false,
+          "cwd": "<workspace>/forecastedge-ats36-package",
+          "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "error": "first-lock reservation conflict: existing holder=worker-a digest=aaaaaaaaaaaa; requested holder=worker-b digest=bbbbbbbbbbbb",
+          "holder": "worker-b",
+          "kind": "local_reserve",
+          "status": "conflict"
+        }
+      ]
+    },
+    "same_archive_same_payload_race": {
+      "alive": [],
+      "results": [
+        {
+          "bundle_sha256": "3e0abce4a742abc1c743bd9972570c8442401d97ae4115835c181b9dc433ad83",
+          "cwd": "<workspace>/forecastedge-ats36/research",
+          "kind": "write_lock",
+          "lock_sha256": "1dbbeeef18e5ae1e913b4df7698459625e5f903f4741de73f5256bcfda99e837",
+          "status": "ok"
+        },
+        {
+          "cwd": "<workspace>/forecastedge-ats36-package",
+          "error": "duplicate publication rejected; first lock files are immutable: <workspace>/scratch/ats36_concurrency_2026-12-20/archive_same/2026/week-16/path_shadow.json",
+          "kind": "write_lock",
+          "status": "duplicate"
+        }
+      ]
+    }
+  },
+  "generated_at_utc": "2026-12-20T11:22:46.191Z",
+  "local_registry_scope": "LocalFileRegistry coordinates processes/worktrees on a shared filesystem; it is not cross-host.",
+  "no_bet": "NO BET",
+  "no_real_lock_created": true,
+  "note": "Synthetic concurrency and outage audit only. No real 2026 lock, receipt bundle, grade or production change.",
+  "physical_two_host_test_possible": false,
+  "separate_processes_tested": true,
+  "separate_worktree_processes_tested": true,
+  "status": "PASS",
+  "version": "ats36-concurrency-audit-1.0",
+  "warning": "SYNTHETIC CONCURRENCY AUDIT ONLY. EPHEMERAL TEST TSAs. NOT A REAL LOCK, RECEIPT, GRADE OR BET. NO BET.",
+  "worktree_cwds": [
+    "<workspace>/forecastedge-ats36/research",
+    "<workspace>/forecastedge-ats36-package"
+  ]
+}
