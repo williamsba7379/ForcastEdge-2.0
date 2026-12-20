@@ -228,17 +228,25 @@ create or replace function pareto32_custody.pareto32_reserve_first_lock(
     p_collector text
 )
 returns jsonb
-language sql
+language plpgsql
 security definer
 set search_path = pg_catalog, pareto32_custody
-as $$
-    select pareto32_custody.pareto32_reserve_first_lock_at(
+as $
+declare v_result jsonb;
+begin
+    perform pg_catalog.pg_advisory_xact_lock(320026, p_week);
+    v_result := pareto32_custody.pareto32_reserve_first_lock_at(
         p_season, p_week, p_attempt_id, p_binding_sha256, p_canonical_digest,
         p_lock_sha256, p_execution_commit, p_source_manifest_sha256,
         p_snapshot_bundle_sha256, p_locked_at, p_cutoff_at, p_collector,
         pg_catalog.clock_timestamp()
     );
-$$;
+    if pg_catalog.clock_timestamp() >= p_cutoff_at then
+        raise exception 'DEADLINE_CLOSED: cutoff crossed during reservation';
+    end if;
+    return v_result;
+end;
+$;
 
 -- Internal verification core with explicit server time. Not granted to API roles.
 create or replace function pareto32_custody.pareto32_require_binding_at(
