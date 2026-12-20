@@ -6,10 +6,29 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT/'pareto31'), str(ROOT/'pareto3'/'readiness')]
 import timestamp_custody as tc
 import pilot_procedure as pilot
+import first_lock
+
+RESERVATIONS = ROOT.parent / '.pareto32-reservations'
+
+def lock(directory, repo, commit, collector, reviewer, model_b, model_b_commit, *, week=16):
+    directory = Path(directory)
+    # Reserve the week before any prediction lock is written; failures consume the attempt.
+    import hashlib
+    attempt = hashlib.sha256((str(directory.resolve()) + ':' + commit).encode()).hexdigest()
+    first_lock.reserve(RESERVATIONS, week, attempt)
+    result = pilot.lock_pilot(directory, Path(repo), commit, collector, reviewer, week)
+    handoff = tc.load_json_unique(directory/'handoff.json', 'handoff')
+    binding = tc.make_binding(handoff, lock_path=directory/f'pilot-{week}.json', model_b_path=Path(model_b), model_b_commit=model_b_commit, rehearsal=False)
+    tc.write_once(directory/'binding.json', tc.binding_bytes(binding))
+    first_lock.reserve_binding(RESERVATIONS, week, attempt, tc.sha256_file(directory/'binding.json'))
+    return result
 
 
 def verify(directory, repo, commit, model_b, receipts, reviewer_repo, reviewer_commit, reviewer_path, reviewer, *, week=16):
     directory = Path(directory)
+    import hashlib
+    attempt = hashlib.sha256((str(directory.resolve()) + ':' + commit).encode()).hexdigest()
+    first_lock.require_binding(RESERVATIONS, week, attempt, tc.sha256_file(directory/'binding.json'))
     now = datetime.now(timezone.utc)
     if (directory/'missing-week.json').exists():
         raise ValueError('missing week cannot be certified')
