@@ -1,0 +1,45 @@
+{
+  "authority": "open-tsa",
+  "fetch": {
+    "authority": "open-tsa",
+    "request_path": "/workspace/chats/f08de51b29bcc5f0a44bc618/pareto3_audit2/readiness_work/research/pareto31/results/live_20261220/rfc3161_open-tsa.tsq",
+    "request_sha256": "443b9b154fe86a5b10d69c0aa0c0ac8b7b783ac228b6186d7c582d1f05c1a048",
+    "response_bytes": 2514,
+    "response_path": "/workspace/chats/f08de51b29bcc5f0a44bc618/pareto3_audit2/readiness_work/research/pareto31/results/live_20261220/rfc3161_open-tsa.tsr",
+    "response_sha256": "61b042b00c62f64e22c17d6ff32e0d012a75643365e88d2d232f0731370b8a75",
+    "url": "https://tsr.open-tsa.eu"
+  },
+  "ok": true,
+  "request": {
+    "binding_sha256": "a338d730253db81c2cd4c5ad787d53a414e935d220cb3e79545dd65b8ea0eba5",
+    "hash_algorithm": "sha256",
+    "message_imprint": "a338d730253db81c2cd4c5ad787d53a414e935d220cb3e79545dd65b8ea0eba5",
+    "nonce": "defa24a4494edc6f",
+    "request_sha256": "443b9b154fe86a5b10d69c0aa0c0ac8b7b783ac228b6186d7c582d1f05c1a048"
+  },
+  "verified": {
+    "authority": "open-tsa",
+    "binding_sha256": "a338d730253db81c2cd4c5ad787d53a414e935d220cb3e79545dd65b8ea0eba5",
+    "chain_sha256": "a7a3f5b520805bc243c6955ebd7ff5e1041f11d77c0fdf6ee213a22df27268e1",
+    "cutoff": "2026-12-23T16:00:00Z",
+    "gen_time": "2026-12-20T04:27:10Z",
+    "gen_time_epoch": 1797740830.0,
+    "hash_algorithm": "sha256",
+    "locked": "2026-12-20T04:22:09Z",
+    "message_imprint": "a338d730253db81c2cd4c5ad787d53a414e935d220cb3e79545dd65b8ea0eba5",
+    "nonce": "defa24a4494edc6f",
+    "policy_oid": "1.3.6.1.4.1.68131.1.1",
+    "request": {
+      "message_imprint": "a338d730253db81c2cd4c5ad787d53a414e935d220cb3e79545dd65b8ea0eba5",
+      "nonce": "defa24a4494edc6f",
+      "request_sha256": "443b9b154fe86a5b10d69c0aa0c0ac8b7b783ac228b6186d7c582d1f05c1a048"
+    },
+    "response_sha256": "61b042b00c62f64e22c17d6ff32e0d012a75643365e88d2d232f0731370b8a75",
+    "root_sha256": "0edd16f56d0dcbdc18742dbaecadbe48a28973cb8b522290a26be40fd99bfff8",
+    "serial": "0x05FADF",
+    "status": "RFC3161_VERIFIED",
+    "tsa": "DirName:/C=DE/O=open-tsa.eu/CN=open-tsa.eu TSA Signing Certificate",
+    "url": "https://tsr.open-tsa.eu",
+    "verified_at": "2026-12-20T04:27:10Z"
+  }
+}

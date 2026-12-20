@@ -1,0 +1,24 @@
+[2026-12-20T04:27:09Z] live synthetic test start 2026-12-20T04:27:09Z; openssl=OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)
+[2026-12-20T04:27:09Z] binding sha256=a338d730253db81c2cd4c5ad787d53a414e935d220cb3e79545dd65b8ea0eba5 locked=2026-12-20T04:22:09Z cutoff=2026-12-23T16:00:00Z rehearsal=True
+[2026-12-20T04:27:09Z] RFC3161 live request: freetsa
+[2026-12-20T04:27:09Z]   verified freetsa: gen_time=2026-12-20T04:27:09.870000Z imprint=a338d730253d...
+[2026-12-20T04:27:09Z] RFC3161 live request: open-tsa
+[2026-12-20T04:27:10Z]   verified open-tsa: gen_time=2026-12-20T04:27:10Z imprint=a338d730253d...
+[2026-12-20T04:27:10Z] RFC3161 live request: sigstore
+[2026-12-20T04:27:11Z]   verified sigstore: gen_time=2026-12-20T04:27:11Z imprint=a338d730253d...
+[2026-12-20T04:27:11Z] bundle verified with 3 RFC3161 receipts
+[2026-12-20T04:27:11Z] negative altered binding: {'expected_codes': ['TSA_IMPRINT_MISMATCH'], 'rejected': True, 'code': 'TSA_IMPRINT_MISMATCH', 'detail': 'token message imprint differs from binding SHA-256', 'matched': True, 'test': 'altered_binding_with_live_freetsa_token'}
+[2026-12-20T04:27:11Z] negative forged token: {'expected_codes': ['TSA_RESPONSE_INVALID', 'TSA_SIGNATURE_INVALID', 'TSA_TOKEN_INVALID'], 'rejected': True, 'code': 'TSA_TOKEN_INVALID', 'detail': 'cannot extract timestamp signer certificate', 'matched': True, 'test': 'forged_live_freetsa_token_signature'}
+[2026-12-20T04:27:11Z] negative test: local untrusted TSA response against pinned FreeTSA trust
+[2026-12-20T04:27:12Z] negative untrusted cert: {'expected_codes': ['TSA_CERT_INVALID'], 'rejected': True, 'code': 'TSA_CERT_INVALID', 'detail': 'CN = P31 Synthetic Rogue TSA\nerror 20 at 0 depth lookup: unable to get local issuer certificate\nerror /tmp/pareto31-tsa-w8595gv5/signer.pem: verification failed', 'matched': True, 'test': 'untrusted_local_tsa_certificate'}
+[2026-12-20T04:27:12Z] negative test: live late receipt (cutoff before TSA time)
+[2026-12-20T04:27:12Z] negative late receipt: {'expected_codes': ['LATE_RECEIPT'], 'rejected': True, 'code': 'LATE_RECEIPT', 'detail': 'TSA time 2026-12-20T04:27:12.653000Z is at or after cutoff 2026-12-20T03:57:09Z', 'matched': True, 'test': 'live_late_freetsa_receipt_past_cutoff'}
+[2026-12-20T04:27:12Z] negative test: live receipt before lock
+[2026-12-20T04:27:12Z] negative before-lock receipt: {'expected_codes': ['RECEIPT_BEFORE_LOCK'], 'rejected': True, 'code': 'RECEIPT_BEFORE_LOCK', 'detail': 'TSA time 2026-12-20T04:27:12.876000Z is before lock 2026-12-20T04:57:09Z', 'matched': True, 'test': 'live_freetsa_receipt_before_lock'}
+[2026-12-20T04:27:12Z] OpenTimestamps live submission to public calendars
+[2026-12-20T04:27:18Z]   submitted to 4/4 calendars; pending proof saved
+[2026-12-20T04:27:18Z]   immediate verification: {'expected_codes': ['OTS_UNCONFIRMED'], 'rejected': True, 'code': 'OTS_UNCONFIRMED', 'detail': 'OpenTimestamps proof has no confirmed Bitcoin block attestation (pending only)', 'matched': True, 'test': 'live_pending_ots_proof_rejected_as_unconfirmed'}
+[2026-12-20T04:27:20Z]   OTS proof is still pending; no upgrade available yet
+[2026-12-20T04:27:20Z] public confirmed OpenTimestamps example verification against live block explorers
+[2026-12-20T04:27:22Z]   public example: PASS height=358391
+[2026-12-20T04:27:22Z] overall=PASS failures=0

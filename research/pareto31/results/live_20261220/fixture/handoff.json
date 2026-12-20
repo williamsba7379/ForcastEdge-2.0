@@ -1,0 +1,17 @@
+{
+  "canonical_digest": "cf316b92c13b58e678e6819163f0954d4d18601977f4c0bee94b2a1ae5292c11",
+  "collector": "collector-test",
+  "cutoff": "2026-12-23T16:00:00Z",
+  "execution_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "lock_file": "pilot-16.json",
+  "lock_sha256": "7db2bfc9780e3666352cfec00ef21e33f2fb48dbff4bd639ac2fab99d5cfe01f",
+  "locked": "2026-12-20T04:22:09Z",
+  "reviewer": "reviewer-test",
+  "snapshot_bundle_sha256": "1bd34fe2eecd3b37b1f25085a9c12815c1afa6c7b044aab88f3af952f28e443c",
+  "snapshot_dir": "source_snapshots",
+  "source_manifest_file": "source_snapshot_manifest.csv",
+  "source_manifest_sha256": "6559d7353d7dd4e790ff150cdfc93f6300d1f7eb5bf7f209533b7b54f81e3af4",
+  "status": "AWAITING_INDEPENDENT_RECEIPT",
+  "version": "1",
+  "week": 16
+}

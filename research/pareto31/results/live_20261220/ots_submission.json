@@ -1,0 +1,41 @@
+{
+  "binding_sha256": "a338d730253db81c2cd4c5ad787d53a414e935d220cb3e79545dd65b8ea0eba5",
+  "calendars": [
+    {
+      "calendar": "https://a.pool.opentimestamps.org",
+      "ok": true,
+      "pending_uris": [
+        "https://alice.btc.calendar.opentimestamps.org"
+      ],
+      "response_bytes": 172
+    },
+    {
+      "calendar": "https://b.pool.opentimestamps.org",
+      "ok": true,
+      "pending_uris": [
+        "https://bob.btc.calendar.opentimestamps.org"
+      ],
+      "response_bytes": 170
+    },
+    {
+      "calendar": "https://a.pool.eternitywall.com",
+      "ok": true,
+      "pending_uris": [
+        "https://finney.calendar.eternitywall.com"
+      ],
+      "response_bytes": 191
+    },
+    {
+      "calendar": "https://ots.btc.catallaxy.com",
+      "ok": true,
+      "pending_uris": [
+        "https://btc.calendar.catallaxy.com"
+      ],
+      "response_bytes": 185
+    }
+  ],
+  "confirmed": false,
+  "proof_path": "/workspace/chats/f08de51b29bcc5f0a44bc618/pareto3_audit2/readiness_work/research/pareto31/results/live_20261220/binding.ots",
+  "proof_sha256": "1f7a2ff34ba118ca84f954f702582d62be73b2ffa9da6aeea8603ccd5ffcff77",
+  "status": "OTS_SUBMITTED_PENDING"
+}

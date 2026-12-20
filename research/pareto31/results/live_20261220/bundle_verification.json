@@ -1,0 +1,101 @@
+{
+  "binding_sha256": "a338d730253db81c2cd4c5ad787d53a414e935d220cb3e79545dd65b8ea0eba5",
+  "cutoff": "2026-12-23T16:00:00Z",
+  "locked": "2026-12-20T04:22:09Z",
+  "materials": {
+    "handoff_match": true,
+    "lock_match": true,
+    "model_b_match": true
+  },
+  "ots": null,
+  "policy": {
+    "require_ots": false,
+    "require_rfc3161": 1,
+    "trusted_authorities": [
+      "freetsa",
+      "open-tsa",
+      "sigstore"
+    ]
+  },
+  "rehearsal": true,
+  "rfc3161": [
+    {
+      "authority": "freetsa",
+      "binding_sha256": "a338d730253db81c2cd4c5ad787d53a414e935d220cb3e79545dd65b8ea0eba5",
+      "chain_sha256": null,
+      "cutoff": "2026-12-23T16:00:00Z",
+      "gen_time": "2026-12-20T04:27:09.870000Z",
+      "gen_time_epoch": 1797740829.87,
+      "hash_algorithm": "sha256",
+      "locked": "2026-12-20T04:22:09Z",
+      "message_imprint": "a338d730253db81c2cd4c5ad787d53a414e935d220cb3e79545dd65b8ea0eba5",
+      "nonce": "d6567c683b63f151",
+      "policy_oid": "tsa_policy1",
+      "request": {
+        "message_imprint": "a338d730253db81c2cd4c5ad787d53a414e935d220cb3e79545dd65b8ea0eba5",
+        "nonce": "d6567c683b63f151",
+        "request_sha256": "bbe55b313735f23516eed4c588c5dd297b75a15834999f976c33f2b5189a9314"
+      },
+      "response_sha256": "9febf8fe59fa31622e1138c10416fb91b779783313b288a5052b9742d96757ce",
+      "root_sha256": "2151b61137ffa86bf664691ba67e7da0b19f98c758e3d228d5d8ebf27e044438",
+      "serial": "0x0AFAEDF1",
+      "status": "RFC3161_VERIFIED",
+      "tsa": "DirName:/O=Free TSA/OU=TSA/description=This certificate digitally signs documents and time stamp requests made using the freetsa.org online services/CN=www.freetsa.org/emailAddress=busilezas@mailbox.org/L=Wuerzburg/C=DE/ST=Bayern",
+      "url": "https://freetsa.org/tsr",
+      "verified_at": "2026-12-20T04:27:11Z"
+    },
+    {
+      "authority": "open-tsa",
+      "binding_sha256": "a338d730253db81c2cd4c5ad787d53a414e935d220cb3e79545dd65b8ea0eba5",
+      "chain_sha256": "a7a3f5b520805bc243c6955ebd7ff5e1041f11d77c0fdf6ee213a22df27268e1",
+      "cutoff": "2026-12-23T16:00:00Z",
+      "gen_time": "2026-12-20T04:27:10Z",
+      "gen_time_epoch": 1797740830.0,
+      "hash_algorithm": "sha256",
+      "locked": "2026-12-20T04:22:09Z",
+      "message_imprint": "a338d730253db81c2cd4c5ad787d53a414e935d220cb3e79545dd65b8ea0eba5",
+      "nonce": "defa24a4494edc6f",
+      "policy_oid": "1.3.6.1.4.1.68131.1.1",
+      "request": {
+        "message_imprint": "a338d730253db81c2cd4c5ad787d53a414e935d220cb3e79545dd65b8ea0eba5",
+        "nonce": "defa24a4494edc6f",
+        "request_sha256": "443b9b154fe86a5b10d69c0aa0c0ac8b7b783ac228b6186d7c582d1f05c1a048"
+      },
+      "response_sha256": "61b042b00c62f64e22c17d6ff32e0d012a75643365e88d2d232f0731370b8a75",
+      "root_sha256": "0edd16f56d0dcbdc18742dbaecadbe48a28973cb8b522290a26be40fd99bfff8",
+      "serial": "0x05FADF",
+      "status": "RFC3161_VERIFIED",
+      "tsa": "DirName:/C=DE/O=open-tsa.eu/CN=open-tsa.eu TSA Signing Certificate",
+      "url": "https://tsr.open-tsa.eu",
+      "verified_at": "2026-12-20T04:27:11Z"
+    },
+    {
+      "authority": "sigstore",
+      "binding_sha256": "a338d730253db81c2cd4c5ad787d53a414e935d220cb3e79545dd65b8ea0eba5",
+      "chain_sha256": null,
+      "cutoff": "2026-12-23T16:00:00Z",
+      "gen_time": "2026-12-20T04:27:11Z",
+      "gen_time_epoch": 1797740831.0,
+      "hash_algorithm": "sha256",
+      "locked": "2026-12-20T04:22:09Z",
+      "message_imprint": "a338d730253db81c2cd4c5ad787d53a414e935d220cb3e79545dd65b8ea0eba5",
+      "nonce": "90d9adb824521ad",
+      "policy_oid": "1.3.6.1.4.1.57264.2",
+      "request": {
+        "message_imprint": "a338d730253db81c2cd4c5ad787d53a414e935d220cb3e79545dd65b8ea0eba5",
+        "nonce": "90d9adb824521ad",
+        "request_sha256": "60d7a47159151028ca26eb9aa4a264a6011b02bf2cab40ad68ba061f0ae13b31"
+      },
+      "response_sha256": "12f4599058c1d2d0fe30986777a72876f8398d6f82330547db01d45a47159bb1",
+      "root_sha256": "bf6960b216d500905b7f71129be406a60a38a3dd34eea82fad5b36cc22dbb03f",
+      "serial": "0xCBDF35F4DBFC97DCF998A34504629DD8422BE0C2",
+      "status": "RFC3161_VERIFIED",
+      "tsa": "DirName:/O=sigstore.dev/CN=sigstore-tsa",
+      "url": "https://timestamp.sigstore.dev/api/v1/timestamp",
+      "verified_at": "2026-12-20T04:27:11Z"
+    }
+  ],
+  "status": "TIMESTAMP_CUSTODY_VERIFIED",
+  "verified_at": "2026-12-20T04:27:11Z",
+  "week": 16
+}

@@ -1,0 +1,45 @@
+{
+  "authority": "freetsa",
+  "fetch": {
+    "authority": "freetsa",
+    "request_path": "/workspace/chats/f08de51b29bcc5f0a44bc618/pareto3_audit2/readiness_work/research/pareto31/results/live_20261220/rfc3161_freetsa.tsq",
+    "request_sha256": "bbe55b313735f23516eed4c588c5dd297b75a15834999f976c33f2b5189a9314",
+    "response_bytes": 4661,
+    "response_path": "/workspace/chats/f08de51b29bcc5f0a44bc618/pareto3_audit2/readiness_work/research/pareto31/results/live_20261220/rfc3161_freetsa.tsr",
+    "response_sha256": "9febf8fe59fa31622e1138c10416fb91b779783313b288a5052b9742d96757ce",
+    "url": "https://freetsa.org/tsr"
+  },
+  "ok": true,
+  "request": {
+    "binding_sha256": "a338d730253db81c2cd4c5ad787d53a414e935d220cb3e79545dd65b8ea0eba5",
+    "hash_algorithm": "sha256",
+    "message_imprint": "a338d730253db81c2cd4c5ad787d53a414e935d220cb3e79545dd65b8ea0eba5",
+    "nonce": "d6567c683b63f151",
+    "request_sha256": "bbe55b313735f23516eed4c588c5dd297b75a15834999f976c33f2b5189a9314"
+  },
+  "verified": {
+    "authority": "freetsa",
+    "binding_sha256": "a338d730253db81c2cd4c5ad787d53a414e935d220cb3e79545dd65b8ea0eba5",
+    "chain_sha256": null,
+    "cutoff": "2026-12-23T16:00:00Z",
+    "gen_time": "2026-12-20T04:27:09.870000Z",
+    "gen_time_epoch": 1797740829.87,
+    "hash_algorithm": "sha256",
+    "locked": "2026-12-20T04:22:09Z",
+    "message_imprint": "a338d730253db81c2cd4c5ad787d53a414e935d220cb3e79545dd65b8ea0eba5",
+    "nonce": "d6567c683b63f151",
+    "policy_oid": "tsa_policy1",
+    "request": {
+      "message_imprint": "a338d730253db81c2cd4c5ad787d53a414e935d220cb3e79545dd65b8ea0eba5",
+      "nonce": "d6567c683b63f151",
+      "request_sha256": "bbe55b313735f23516eed4c588c5dd297b75a15834999f976c33f2b5189a9314"
+    },
+    "response_sha256": "9febf8fe59fa31622e1138c10416fb91b779783313b288a5052b9742d96757ce",
+    "root_sha256": "2151b61137ffa86bf664691ba67e7da0b19f98c758e3d228d5d8ebf27e044438",
+    "serial": "0x0AFAEDF1",
+    "status": "RFC3161_VERIFIED",
+    "tsa": "DirName:/O=Free TSA/OU=TSA/description=This certificate digitally signs documents and time stamp requests made using the freetsa.org online services/CN=www.freetsa.org/emailAddress=busilezas@mailbox.org/L=Wuerzburg/C=DE/ST=Bayern",
+    "url": "https://freetsa.org/tsr",
+    "verified_at": "2026-12-20T04:27:09Z"
+  }
+}

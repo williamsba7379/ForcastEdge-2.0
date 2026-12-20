@@ -1,0 +1,62 @@
+{
+  "checked_utc": "2026-12-20T04:24:54Z",
+  "collector_repo_collaborators": {
+    "collaborators": [
+      {
+        "login": "williamsba7379",
+        "permissions": {
+          "admin": true,
+          "maintain": true,
+          "pull": true,
+          "push": true,
+          "triage": true
+        },
+        "role_name": "admin",
+        "type": "User"
+      }
+    ],
+    "ok": true,
+    "other_collaborators": []
+  },
+  "collector_repo_pending_invitations": {
+    "http_status": 403,
+    "invitations": [],
+    "ok": false,
+    "other_invitees": []
+  },
+  "conclusion": "No existing independent reviewer identity is available on the connected GitHub account. The collector account is the only owner, collaborator list has no other person, and no separate reviewer token exists. Free RFC 3161 timestamp authorities and OpenTimestamps calendars provide independent timestamps only; they do not review source evidence or prediction inputs.",
+  "existing_independent_reviewer_identity": false,
+  "identity": {
+    "id": 341920399,
+    "login": "williamsba7379",
+    "ok": true
+  },
+  "note": "Read-only reviewer availability check. No account, invitation or receipt was created. A timestamp authority is not an evidence reviewer.",
+  "organizations": {
+    "logins": [],
+    "ok": true
+  },
+  "queries": {},
+  "repository_access": {
+    "ok": true,
+    "only_collector_repo": true,
+    "repositories": [
+      {
+        "full_name": "williamsba7379/ForcastEdge-2.0",
+        "owner": "williamsba7379",
+        "permissions": {
+          "admin": true,
+          "maintain": true,
+          "pull": true,
+          "push": true,
+          "triage": true
+        },
+        "private": false
+      }
+    ]
+  },
+  "token_env": {
+    "GH_PUSH_TOKEN_set": true,
+    "GH_RECEIPT_TOKEN_set": false
+  }
+}

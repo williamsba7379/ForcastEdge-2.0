@@ -1,0 +1,20 @@
+test_binding_materials_reject_changes (test_timestamp_custody.TimestampCustodyTests.test_binding_materials_reject_changes) ... ok
+test_binding_roundtrip_and_tamper (test_timestamp_custody.TimestampCustodyTests.test_binding_roundtrip_and_tamper) ... ok
+test_bundle_policy_and_duplicate_authority (test_timestamp_custody.TimestampCustodyTests.test_bundle_policy_and_duplicate_authority) ... ok
+test_ots_confirmed_positive_and_digest_mismatch (test_timestamp_custody.TimestampCustodyTests.test_ots_confirmed_positive_and_digest_mismatch) ... ok
+test_ots_invalid_encoding_and_calendar_whitelist (test_timestamp_custody.TimestampCustodyTests.test_ots_invalid_encoding_and_calendar_whitelist) ... ok
+test_ots_merkle_pow_header_and_timing_rejections (test_timestamp_custody.TimestampCustodyTests.test_ots_merkle_pow_header_and_timing_rejections) ... ok
+test_ots_pending_rejected_and_unconfirmed_policy (test_timestamp_custody.TimestampCustodyTests.test_ots_pending_rejected_and_unconfirmed_policy) ... ok
+test_real_binding_enforces_december_23_window (test_timestamp_custody.TimestampCustodyTests.test_real_binding_enforces_december_23_window) ... ok
+test_rfc3161_alteration_rejected (test_timestamp_custody.TimestampCustodyTests.test_rfc3161_alteration_rejected) ... ok
+test_rfc3161_certificate_extension_policy (test_timestamp_custody.TimestampCustodyTests.test_rfc3161_certificate_extension_policy) ... ok
+test_rfc3161_late_before_lock_and_future_rejected (test_timestamp_custody.TimestampCustodyTests.test_rfc3161_late_before_lock_and_future_rejected) ... ok
+test_rfc3161_local_positive_and_request_binding (test_timestamp_custody.TimestampCustodyTests.test_rfc3161_local_positive_and_request_binding) ... ok
+test_rfc3161_untrusted_certificate_and_pin_rejected (test_timestamp_custody.TimestampCustodyTests.test_rfc3161_untrusted_certificate_and_pin_rejected) ... ok
+test_rfc3161_wrong_request_nonce_rejected (test_timestamp_custody.TimestampCustodyTests.test_rfc3161_wrong_request_nonce_rejected) ... ok
+test_source_manifest_and_snapshot_bundle_binding (test_timestamp_custody.TimestampCustodyTests.test_source_manifest_and_snapshot_bundle_binding) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 7.750s
+
+OK
