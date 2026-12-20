@@ -1,0 +1,24 @@
+{
+  "no_bet": "NO BET",
+  "no_real_lock_created": true,
+  "path_archive_sha256": "a00c31625c3be0f156348deccdedcc95e048cf51124deb49eeab6a79a4f60785",
+  "path_binding_sha256": "1581508f0a8d8bec7630673b9f44a670d334ccb0371181a21a447c1d705c6df6",
+  "path_status": "PASS_SEPARATE_SYNTHETIC_PATH_ARCHIVE_INDEPENDENTLY_TIMESTAMPED",
+  "path_verified_authorities": [
+    "digicert",
+    "sectigo"
+  ],
+  "path_verified_operators": [
+    "DigiCert, Inc.",
+    "Sectigo Limited"
+  ],
+  "server_receipts": 4,
+  "server_status": "PASS_FOUR_REMOTE_SERVER_TIMES_AND_RECEIPTS_VERIFIED",
+  "server_times_verified": true,
+  "server_verified_authorities": [
+    "digicert",
+    "freetsa",
+    "globalsign",
+    "sectigo"
+  ]
+}

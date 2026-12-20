@@ -1,0 +1,203 @@
+{
+  "anchors": {
+    "reh37_tsa_a": {
+      "authority_id": "reh37_tsa_a",
+      "ca_file_sha256": "c266283b1069699693e52cd0ad2d143806aece35f93b69694b6b346b4c11b42b",
+      "ca_path": "/tmp/tmpfb5yig12/ca.crt",
+      "endpoint": "https://synthetic.invalid/tsr",
+      "operator": "Rehearsal Operator A",
+      "root_der_sha256": "d03e1a969ba58dd5f219fec266c1c30caa967dc21c13b338c172bc13fd5fb00d"
+    },
+    "reh37_tsa_b": {
+      "authority_id": "reh37_tsa_b",
+      "ca_file_sha256": "5f847bc0175b81603a079b1efb19d56b1d8107f54f0250f758dbbb9883db48de",
+      "ca_path": "/tmp/tmp6xy9wy7b/ca.crt",
+      "endpoint": "https://synthetic.invalid/tsr",
+      "operator": "Rehearsal Operator B",
+      "root_der_sha256": "65404bfc03a5eca3785ee4f3cf96c7bce5846c659749c10cb14c058cd283088f"
+    },
+    "reh37_tsa_c": {
+      "authority_id": "reh37_tsa_c",
+      "ca_file_sha256": "21cb17d8bb6415e61918df25166400513c9e0c5e0a0f37d9a07535843f748cc8",
+      "ca_path": "/tmp/tmpm087k8c7/ca.crt",
+      "endpoint": "https://synthetic.invalid/tsr",
+      "operator": "Rehearsal Operator C",
+      "root_der_sha256": "e27d4c90ee72559c5d01dbfe172832b0afc1903a67675180ce131a91f86f759b"
+    }
+  },
+  "archive_sha256": "0ef6527e2f7ce563313c6fdb75abdeedbbf3cbaaeaab8879e95b4b0328866a4e",
+  "attempts": [
+    {
+      "attempt": 1,
+      "authority_id": "reh37_tsa_a",
+      "error": "TSAError: simulated permanent Path primary TSA outage",
+      "operator": "Rehearsal Operator A",
+      "status": "failed"
+    },
+    {
+      "attempt": 2,
+      "authority_id": "reh37_tsa_a",
+      "error": "TSAError: simulated permanent Path primary TSA outage",
+      "operator": "Rehearsal Operator A",
+      "status": "failed"
+    },
+    {
+      "attempt": 1,
+      "authority_id": "reh37_tsa_b",
+      "error": null,
+      "gen_time_utc": "2026-12-20T15:27:59.000Z",
+      "operator": "Rehearsal Operator B",
+      "serial": "03",
+      "status": "verified"
+    },
+    {
+      "attempt": 1,
+      "authority_id": "reh37_tsa_c",
+      "error": null,
+      "gen_time_utc": "2026-12-20T15:27:59.000Z",
+      "operator": "Rehearsal Operator C",
+      "serial": "03",
+      "status": "verified"
+    }
+  ],
+  "binding_sha256": "8cf04ac8593ab968e10e7dad4af70640bbf9d5b7859db79cfd6efef28a14d4b4",
+  "bundle_sha256": "b3bc3408ae5f6bcc56ed7e91888985316f2f8ba92b2f3dd02ed37f983d3b8104",
+  "custody": {
+    "binding_sha256": "8cf04ac8593ab968e10e7dad4af70640bbf9d5b7859db79cfd6efef28a14d4b4",
+    "cutoff_utc": "2026-12-23T16:00:00.000Z",
+    "distinct_authorities": 2,
+    "distinct_operators": 2,
+    "human_evidence_review_status": "NOT_PERFORMED",
+    "independent_human_evidence_review": false,
+    "independent_timestamp_proof": true,
+    "not_before_utc": "2026-12-20T15:22:56.000Z",
+    "note": "Independent RFC3161 timestamp proof for the separate Path research archive only. Not human evidence review and not a graded prediction.",
+    "purpose": "PATH_RESEARCH_ARCHIVE_TIMESTAMP_PROOF_NOT_A_LOCK",
+    "receipt_count": 2,
+    "receipts": [
+      {
+        "anchor_root_der_sha256": "65404bfc03a5eca3785ee4f3cf96c7bce5846c659749c10cb14c058cd283088f",
+        "authority_id": "reh37_tsa_b",
+        "endpoint": "https://synthetic.invalid/tsr",
+        "gen_time_utc": "2026-12-20T15:27:59.000Z",
+        "operator": "Rehearsal Operator B",
+        "response_sha256": "30e58099b9ca9148509800056ec5222d43d7a4d29217125473c9edfe865baf62",
+        "serial": "03",
+        "signer_cert_der_sha256": "d1eab4103b178df3b359e61f2dc20fc60b5b16d3ffd01bc7c936d07a41109fa0"
+      },
+      {
+        "anchor_root_der_sha256": "e27d4c90ee72559c5d01dbfe172832b0afc1903a67675180ce131a91f86f759b",
+        "authority_id": "reh37_tsa_c",
+        "endpoint": "https://synthetic.invalid/tsr",
+        "gen_time_utc": "2026-12-20T15:27:59.000Z",
+        "operator": "Rehearsal Operator C",
+        "response_sha256": "8e7940e92985f691130d35df4b69c1c250a7cd3ad98a89ed5b8102d7fc7fee91",
+        "serial": "03",
+        "signer_cert_der_sha256": "4ad57c5f958ca473627a150d44956194dbc910f307a2041706eeda4d5e66d6b1"
+      }
+    ],
+    "verified": true,
+    "version": "ats37-path-timestamp-custody-1.0"
+  },
+  "failed_authorities": [
+    "reh37_tsa_a"
+  ],
+  "human_evidence_review_status": "NOT_PERFORMED",
+  "independent_human_evidence_review": false,
+  "independent_timestamp_proof": true,
+  "no_bet": "NO BET",
+  "note": "Separate Path research archive custody. Path is not graded and the original 2027 validation protocol is preserved.",
+  "purpose": "PATH_RESEARCH_ARCHIVE_TIMESTAMP_PROOF_NOT_A_LOCK",
+  "receipts": [
+    {
+      "anchor_id": "reh37_tsa_b",
+      "anchor_operator": "Rehearsal Operator B",
+      "anchor_root_der_sha256": "65404bfc03a5eca3785ee4f3cf96c7bce5846c659749c10cb14c058cd283088f",
+      "authority_id": "reh37_tsa_b",
+      "binding_sha256": "8cf04ac8593ab968e10e7dad4af70640bbf9d5b7859db79cfd6efef28a14d4b4",
+      "endpoint": "https://synthetic.invalid/tsr",
+      "gen_time_utc": "2026-12-20T15:27:59.000Z",
+      "hash_algorithm": "sha256",
+      "http_status": 200,
+      "message_imprint_sha256": "8cf04ac8593ab968e10e7dad4af70640bbf9d5b7859db79cfd6efef28a14d4b4",
+      "nonce": "A430745D1B6D54B8",
+      "openssl_signer_verify": "OK",
+      "openssl_ts_verify": "OK",
+      "operator": "Rehearsal Operator B",
+      "policy_oid": "tsa_policy1",
+      "purpose": "PATH_RESEARCH_ARCHIVE_TIMESTAMP_PROOF_NOT_A_LOCK",
+      "query_b64": "MEQCAQEwMTANBglghkgBZQMEAgEFAAQgjPBKyFk6uWjhDn2tSvcGQLv51beFnbec/W7+8ooU1LQCCQCkMHRdG21UuAEB/w==",
+      "query_sha256": "7866ad838f72ec9673a2835aff5a46328bb81a2b7806e51b59b3d686785674cf",
+      "receipt_sha256": "3eaaee342d71782dfa787173933c7fda88aa54e212cb834755558318e68ca26b",
+      "requested_at_utc": "2026-12-20T15:27:56.000Z",
+      "response_b64": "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",
+      "response_sha256": "30e58099b9ca9148509800056ec5222d43d7a4d29217125473c9edfe865baf62",
+      "retrieved_at_utc": "2026-12-20T15:27:56.000Z",
+      "scheme": "rfc3161",
+      "serial": "03",
+      "signer_cert_der_sha256": "d1eab4103b178df3b359e61f2dc20fc60b5b16d3ffd01bc7c936d07a41109fa0",
+      "signer_subject": "CN = ATS35 Synthetic Test TSA reh37_tsa_b",
+      "submission_final_url": "https://synthetic.invalid/tsr",
+      "transport_https": true,
+      "tsa_name": "DirName:/CN=ATS35 Synthetic Test TSA reh37_tsa_b",
+      "version": "ats35-tsa-receipt-1.0"
+    },
+    {
+      "anchor_id": "reh37_tsa_c",
+      "anchor_operator": "Rehearsal Operator C",
+      "anchor_root_der_sha256": "e27d4c90ee72559c5d01dbfe172832b0afc1903a67675180ce131a91f86f759b",
+      "authority_id": "reh37_tsa_c",
+      "binding_sha256": "8cf04ac8593ab968e10e7dad4af70640bbf9d5b7859db79cfd6efef28a14d4b4",
+      "endpoint": "https://synthetic.invalid/tsr",
+      "gen_time_utc": "2026-12-20T15:27:59.000Z",
+      "hash_algorithm": "sha256",
+      "http_status": 200,
+      "message_imprint_sha256": "8cf04ac8593ab968e10e7dad4af70640bbf9d5b7859db79cfd6efef28a14d4b4",
+      "nonce": "B15ED63EEBEF5B18",
+      "openssl_signer_verify": "OK",
+      "openssl_ts_verify": "OK",
+      "operator": "Rehearsal Operator C",
+      "policy_oid": "tsa_policy1",
+      "purpose": "PATH_RESEARCH_ARCHIVE_TIMESTAMP_PROOF_NOT_A_LOCK",
+      "query_b64": "MEQCAQEwMTANBglghkgBZQMEAgEFAAQgjPBKyFk6uWjhDn2tSvcGQLv51beFnbec/W7+8ooU1LQCCQCxXtY+6+9bGAEB/w==",
+      "query_sha256": "121b89c55a1ab403e50d156effc12d3315e9d7fdb80f457b520e69d52ccaabaa",
+      "receipt_sha256": "7c0d4daf5c7bc81eb77407951f0cc6a01f1ff42359d84a9032ace4d5beb97fad",
+      "requested_at_utc": "2026-12-20T15:27:56.000Z",
+      "response_b64": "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",
+      "response_sha256": "8e7940e92985f691130d35df4b69c1c250a7cd3ad98a89ed5b8102d7fc7fee91",
+      "retrieved_at_utc": "2026-12-20T15:27:56.000Z",
+      "scheme": "rfc3161",
+      "serial": "03",
+      "signer_cert_der_sha256": "4ad57c5f958ca473627a150d44956194dbc910f307a2041706eeda4d5e66d6b1",
+      "signer_subject": "CN = ATS35 Synthetic Test TSA reh37_tsa_c",
+      "submission_final_url": "https://synthetic.invalid/tsr",
+      "transport_https": true,
+      "tsa_name": "DirName:/CN=ATS35 Synthetic Test TSA reh37_tsa_c",
+      "version": "ats35-tsa-receipt-1.0"
+    }
+  ],
+  "reservation": {
+    "holder": "ats37-rehearsal-path",
+    "key": "2026/week-16",
+    "lock_sha256": "8cf04ac8593ab968e10e7dad4af70640bbf9d5b7859db79cfd6efef28a14d4b4",
+    "metadata": {
+      "archive_sha256": "0ef6527e2f7ce563313c6fdb75abdeedbbf3cbaaeaab8879e95b4b0328866a4e",
+      "path_shadow_sha256": "661a7398175f352c5cedbc4a0ad8e27aec02362424f202f40c7b225688f124f7",
+      "purpose": "PATH_RESEARCH_ARCHIVE_TIMESTAMP_PROOF_NOT_A_LOCK",
+      "separate_research_archive": true,
+      "synthetic_only": true
+    },
+    "no_bet": "NO BET",
+    "note": "Atomic research-only first-lock reservation. The same holder and digest may retry; different digest or holder is rejected.",
+    "research_only": true,
+    "reservation_sha256": "991c1755a2805ccb87de126185c4ef5e7a3a09541e0cf61c90ab66c7523f31a0",
+    "reserved_at_utc": "2026-12-20T15:27:56.000Z",
+    "season": 2026,
+    "version": "ats36-reservation-1.0",
+    "week": 16
+  },
+  "season": 2026,
+  "version": "ats37-path-timestamp-bundle-1.0",
+  "week": 16,
+  "written_at_utc": "2026-12-20T15:27:56.000Z"
+}

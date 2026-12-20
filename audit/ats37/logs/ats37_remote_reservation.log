@@ -1,0 +1,21 @@
+{
+  "check_count": 17,
+  "checks_passed": 17,
+  "failed": [],
+  "no_bet": "NO BET",
+  "no_real_reservation_created": true,
+  "remote_ref_prefix": "refs/ats37-synthetic-tests/20261220T152745Z-e64f03ad",
+  "remote_ref_sha": "8f39a2af1f077c488a8427a3f0bf4ba2d9e1e511",
+  "status": "PASS",
+  "statuses": [
+    "conflict",
+    "conflict",
+    "conflict",
+    "conflict",
+    "created",
+    "conflict",
+    "conflict",
+    "conflict"
+  ],
+  "synthetic_test_ref": "refs/ats37-synthetic-tests/20261220T152745Z-e64f03ad/2026/week-16"
+}

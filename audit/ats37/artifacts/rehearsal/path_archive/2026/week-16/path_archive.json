@@ -1,0 +1,812 @@
+{
+  "archive": {
+    "cutoff_utc": "2026-12-23T16:00:00.000Z",
+    "evidence_manifest_sha256": "a6758288004ed87f73ed3bd2882b15f694c4b3a67b280d3b2f5053ad6d882abb",
+    "game_count": 16,
+    "game_ids": [
+      "2026_16_ARI_LA",
+      "2026_16_ATL_LAC",
+      "2026_16_BAL_LV",
+      "2026_16_BUF_MIA",
+      "2026_16_CAR_MIN",
+      "2026_16_CHI_NE",
+      "2026_16_CIN_NO",
+      "2026_16_CLE_NYG",
+      "2026_16_DAL_NYJ",
+      "2026_16_DEN_PHI",
+      "2026_16_DET_PIT",
+      "2026_16_GB_SEA",
+      "2026_16_HOU_SF",
+      "2026_16_IND_TB",
+      "2026_16_JAX_TEN",
+      "2026_16_KC_WAS"
+    ],
+    "game_ids_sha256": "44c8d29b4cb9e7a579c47d01f7516976e062eccaba65566c1d1ef6669af90cc5",
+    "graded": false,
+    "included_in_grading": false,
+    "included_in_locked_ats34_archive_rows": false,
+    "locked_at_utc": "2026-12-20T15:22:56.000Z",
+    "model": "path",
+    "model_versions": [
+      {
+        "model": "path",
+        "protocol_file": "ats31/protocol_2027.md",
+        "protocol_sha256": "9cb2b239d7c9328dd41e8318564f949b9beec783f28067d930fc82d86cd7dc26",
+        "required_feature_blocks": [
+          "core",
+          "movement",
+          "path"
+        ],
+        "role": "research_shadow_only_original_2027_protocol_preserved",
+        "source_files": {
+          "ats3/models.py": "130bac042d80123181499d20d8d9b95fc3c88ec83e16ed51996014a1e8e34c6d",
+          "ats31/models.py": "7584c0f76041e54065162ac9a4ba95ae7e03b0b2d07ea8bdbd6e4c63c858ca90"
+        },
+        "spec": [
+          "movement",
+          "path"
+        ],
+        "version": "ats31_path_locked"
+      }
+    ],
+    "model_versions_sha256": "388af99b29d67b7aad818ca815239ba2d5f3a2e3e5a6a20d485ab6fec65ec29f",
+    "no_2027": true,
+    "no_bet": "NO BET",
+    "not_the_locked_prediction_archive": true,
+    "note": "Path research shadow archive only. Separate from the locked ATS 3.4 secondary archive. Path is not graded. Original 2027 protocol preserved.",
+    "original_2027_protocol_preserved": true,
+    "path_shadow_sha256": "661a7398175f352c5cedbc4a0ad8e27aec02362424f202f40c7b225688f124f7",
+    "path_shadow_version": "ats36-path-shadow-1.0",
+    "predictions": [
+      {
+        "game_id": "2026_16_ARI_LA",
+        "mode": "full",
+        "model": "path",
+        "p": 0.52,
+        "side": "HOME"
+      },
+      {
+        "game_id": "2026_16_ATL_LAC",
+        "mode": "full",
+        "model": "path",
+        "p": 0.52,
+        "side": "HOME"
+      },
+      {
+        "game_id": "2026_16_BAL_LV",
+        "mode": "full",
+        "model": "path",
+        "p": 0.52,
+        "side": "HOME"
+      },
+      {
+        "game_id": "2026_16_BUF_MIA",
+        "mode": "full",
+        "model": "path",
+        "p": 0.52,
+        "side": "HOME"
+      },
+      {
+        "game_id": "2026_16_CAR_MIN",
+        "mode": "full",
+        "model": "path",
+        "p": 0.52,
+        "side": "HOME"
+      },
+      {
+        "game_id": "2026_16_CHI_NE",
+        "mode": "full",
+        "model": "path",
+        "p": 0.52,
+        "side": "HOME"
+      },
+      {
+        "game_id": "2026_16_CIN_NO",
+        "mode": "full",
+        "model": "path",
+        "p": 0.52,
+        "side": "HOME"
+      },
+      {
+        "game_id": "2026_16_CLE_NYG",
+        "mode": "full",
+        "model": "path",
+        "p": 0.52,
+        "side": "HOME"
+      },
+      {
+        "game_id": "2026_16_DAL_NYJ",
+        "mode": "full",
+        "model": "path",
+        "p": 0.52,
+        "side": "HOME"
+      },
+      {
+        "game_id": "2026_16_DEN_PHI",
+        "mode": "full",
+        "model": "path",
+        "p": 0.52,
+        "side": "HOME"
+      },
+      {
+        "game_id": "2026_16_DET_PIT",
+        "mode": "full",
+        "model": "path",
+        "p": 0.52,
+        "side": "HOME"
+      },
+      {
+        "game_id": "2026_16_GB_SEA",
+        "mode": "full",
+        "model": "path",
+        "p": 0.52,
+        "side": "HOME"
+      },
+      {
+        "game_id": "2026_16_HOU_SF",
+        "mode": "full",
+        "model": "path",
+        "p": 0.52,
+        "side": "HOME"
+      },
+      {
+        "game_id": "2026_16_IND_TB",
+        "mode": "full",
+        "model": "path",
+        "p": 0.52,
+        "side": "HOME"
+      },
+      {
+        "game_id": "2026_16_JAX_TEN",
+        "mode": "full",
+        "model": "path",
+        "p": 0.52,
+        "side": "HOME"
+      },
+      {
+        "game_id": "2026_16_KC_WAS",
+        "mode": "full",
+        "model": "path",
+        "p": 0.52,
+        "side": "HOME"
+      },
+      {
+        "game_id": "2026_16_ARI_LA",
+        "mode": "select",
+        "model": "path",
+        "p": 0.52,
+        "side": "PASS"
+      },
+      {
+        "game_id": "2026_16_ATL_LAC",
+        "mode": "select",
+        "model": "path",
+        "p": 0.52,
+        "side": "PASS"
+      },
+      {
+        "game_id": "2026_16_BAL_LV",
+        "mode": "select",
+        "model": "path",
+        "p": 0.52,
+        "side": "PASS"
+      },
+      {
+        "game_id": "2026_16_BUF_MIA",
+        "mode": "select",
+        "model": "path",
+        "p": 0.52,
+        "side": "PASS"
+      },
+      {
+        "game_id": "2026_16_CAR_MIN",
+        "mode": "select",
+        "model": "path",
+        "p": 0.52,
+        "side": "PASS"
+      },
+      {
+        "game_id": "2026_16_CHI_NE",
+        "mode": "select",
+        "model": "path",
+        "p": 0.52,
+        "side": "PASS"
+      },
+      {
+        "game_id": "2026_16_CIN_NO",
+        "mode": "select",
+        "model": "path",
+        "p": 0.52,
+        "side": "PASS"
+      },
+      {
+        "game_id": "2026_16_CLE_NYG",
+        "mode": "select",
+        "model": "path",
+        "p": 0.52,
+        "side": "PASS"
+      },
+      {
+        "game_id": "2026_16_DAL_NYJ",
+        "mode": "select",
+        "model": "path",
+        "p": 0.52,
+        "side": "PASS"
+      },
+      {
+        "game_id": "2026_16_DEN_PHI",
+        "mode": "select",
+        "model": "path",
+        "p": 0.52,
+        "side": "PASS"
+      },
+      {
+        "game_id": "2026_16_DET_PIT",
+        "mode": "select",
+        "model": "path",
+        "p": 0.52,
+        "side": "PASS"
+      },
+      {
+        "game_id": "2026_16_GB_SEA",
+        "mode": "select",
+        "model": "path",
+        "p": 0.52,
+        "side": "PASS"
+      },
+      {
+        "game_id": "2026_16_HOU_SF",
+        "mode": "select",
+        "model": "path",
+        "p": 0.52,
+        "side": "PASS"
+      },
+      {
+        "game_id": "2026_16_IND_TB",
+        "mode": "select",
+        "model": "path",
+        "p": 0.52,
+        "side": "PASS"
+      },
+      {
+        "game_id": "2026_16_JAX_TEN",
+        "mode": "select",
+        "model": "path",
+        "p": 0.52,
+        "side": "PASS"
+      },
+      {
+        "game_id": "2026_16_KC_WAS",
+        "mode": "select",
+        "model": "path",
+        "p": 0.52,
+        "side": "PASS"
+      }
+    ],
+    "primary_validation_untouched": true,
+    "research_only": true,
+    "season": 2026,
+    "separate_from_locked_ats34_archive": true,
+    "separate_research_archive": true,
+    "source_lock_sha256": "21a0252e3c8827b35fc1234d0086686af46bc7e9b5476b387159a872d3a40e7a",
+    "status": "NO BET",
+    "synthetic_only": true,
+    "version": "ats37-path-research-archive-1.0",
+    "warning": "SYNTHETIC ATS 3.7 REHEARSAL ONLY. TEST TSA KEYS ARE EPHEMERAL. NOT A REAL 2026 PREDICTION, LOCK, RECEIPT, GRADE OR BET. NO BET.",
+    "week": 16
+  },
+  "archive_sha256": "0ef6527e2f7ce563313c6fdb75abdeedbbf3cbaaeaab8879e95b4b0328866a4e",
+  "binding": {
+    "archive_sha256": "0ef6527e2f7ce563313c6fdb75abdeedbbf3cbaaeaab8879e95b4b0328866a4e",
+    "evidence_manifest_sha256": "a6758288004ed87f73ed3bd2882b15f694c4b3a67b280d3b2f5053ad6d882abb",
+    "game_count": 16,
+    "game_ids": [
+      "2026_16_ARI_LA",
+      "2026_16_ATL_LAC",
+      "2026_16_BAL_LV",
+      "2026_16_BUF_MIA",
+      "2026_16_CAR_MIN",
+      "2026_16_CHI_NE",
+      "2026_16_CIN_NO",
+      "2026_16_CLE_NYG",
+      "2026_16_DAL_NYJ",
+      "2026_16_DEN_PHI",
+      "2026_16_DET_PIT",
+      "2026_16_GB_SEA",
+      "2026_16_HOU_SF",
+      "2026_16_IND_TB",
+      "2026_16_JAX_TEN",
+      "2026_16_KC_WAS"
+    ],
+    "game_ids_sha256": "44c8d29b4cb9e7a579c47d01f7516976e062eccaba65566c1d1ef6669af90cc5",
+    "graded": false,
+    "included_in_grading": false,
+    "included_in_locked_ats34_archive_rows": false,
+    "model_versions": [
+      {
+        "model": "path",
+        "protocol_file": "ats31/protocol_2027.md",
+        "protocol_sha256": "9cb2b239d7c9328dd41e8318564f949b9beec783f28067d930fc82d86cd7dc26",
+        "required_feature_blocks": [
+          "core",
+          "movement",
+          "path"
+        ],
+        "role": "research_shadow_only_original_2027_protocol_preserved",
+        "source_files": {
+          "ats3/models.py": "130bac042d80123181499d20d8d9b95fc3c88ec83e16ed51996014a1e8e34c6d",
+          "ats31/models.py": "7584c0f76041e54065162ac9a4ba95ae7e03b0b2d07ea8bdbd6e4c63c858ca90"
+        },
+        "spec": [
+          "movement",
+          "path"
+        ],
+        "version": "ats31_path_locked"
+      }
+    ],
+    "model_versions_sha256": "388af99b29d67b7aad818ca815239ba2d5f3a2e3e5a6a20d485ab6fec65ec29f",
+    "no_2027": true,
+    "no_bet": "NO BET",
+    "path_shadow_sha256": "661a7398175f352c5cedbc4a0ad8e27aec02362424f202f40c7b225688f124f7",
+    "primary_2027_protocol_preserved": true,
+    "purpose": "PATH_RESEARCH_ARCHIVE_TIMESTAMP_PROOF_NOT_A_LOCK",
+    "research_only": true,
+    "season": 2026,
+    "separate_from_locked_ats34_archive": true,
+    "separate_research_archive": true,
+    "source_lock_sha256": "21a0252e3c8827b35fc1234d0086686af46bc7e9b5476b387159a872d3a40e7a",
+    "status": "NO BET",
+    "synthetic_only": true,
+    "version": "ats37-path-archive-binding-1.0",
+    "week": 16
+  },
+  "binding_sha256": "8cf04ac8593ab968e10e7dad4af70640bbf9d5b7859db79cfd6efef28a14d4b4",
+  "evidence_manifest": {
+    "as_of_utc": "2026-12-20T15:22:56.000Z",
+    "captured_classes": [
+      "defensive_disruption",
+      "injury",
+      "market",
+      "offensive_line",
+      "qb",
+      "weather"
+    ],
+    "collector_owned_timestamps": true,
+    "cutoff_utc": "2026-12-23T16:00:00.000Z",
+    "entries": [
+      {
+        "archive_time_proven": true,
+        "bytes": 145,
+        "collector_owned_timestamp": true,
+        "evidence_classes": [
+          "market"
+        ],
+        "final_url": "https://api.github.com/repos/nflverse/nfldata/commits?path=data/games.csv&per_page=1",
+        "first_publication_proven": false,
+        "http_status": 200,
+        "independent_timestamp": false,
+        "kind": "market_commit_metadata",
+        "publication_time_kind": "external_git_archive_commit_time",
+        "record_sha256": "86997fbac3c5a37b1081bd0c1a23cd07c8c1db8432c9bcbdc2faa92fc0e24ab4",
+        "requested_at_utc": "2026-12-20T14:22:56.000Z",
+        "retrieved_at_utc": "2026-12-20T14:22:58.000Z",
+        "seq": 1,
+        "sha256": "19c60665bde0dc9eae328033d0b5f89bd583523b9a511e5530eae326be9339c0",
+        "snapshot_path": "snapshots/19c60665bde0dc9eae328033d0b5f89bd583523b9a511e5530eae326be9339c0.bin",
+        "source_id": "nfldata_games_commits",
+        "url": "https://api.github.com/repos/nflverse/nfldata/commits?path=data/games.csv&per_page=1"
+      },
+      {
+        "archive_time_proven": false,
+        "bytes": 145,
+        "collector_owned_timestamp": true,
+        "evidence_classes": [
+          "market"
+        ],
+        "final_url": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
+        "first_publication_proven": false,
+        "http_status": 200,
+        "independent_timestamp": false,
+        "kind": "market_consensus_snapshot",
+        "publication_time_kind": "collector_receipt_only",
+        "record_sha256": "93181c3b1435c6837da34bac43fbb1f54cf77227dabe7eb0ad3a2053b8f7c4c6",
+        "requested_at_utc": "2026-12-20T14:23:06.000Z",
+        "retrieved_at_utc": "2026-12-20T14:23:08.000Z",
+        "seq": 2,
+        "sha256": "19c60665bde0dc9eae328033d0b5f89bd583523b9a511e5530eae326be9339c0",
+        "snapshot_path": "snapshots/19c60665bde0dc9eae328033d0b5f89bd583523b9a511e5530eae326be9339c0.bin",
+        "source_id": "nfldata_games_raw",
+        "url": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv"
+      },
+      {
+        "archive_time_proven": false,
+        "bytes": 145,
+        "collector_owned_timestamp": true,
+        "evidence_classes": [
+          "weather"
+        ],
+        "final_url": "https://api.open-meteo.com/v1/forecast?latitude=39.0&longitude=-76.6&hourly=temperature_2m,wind_speed_10m,precipitation&forecast_days=3&timezone=UTC",
+        "first_publication_proven": false,
+        "http_status": 200,
+        "independent_timestamp": false,
+        "kind": "weather_forecast",
+        "publication_time_kind": "collector_receipt_and_model_metadata",
+        "record_sha256": "02a52a3a53dcac27790a63545770273ecab9a495e8c02ece86ee9e8df57356d2",
+        "requested_at_utc": "2026-12-20T14:23:16.000Z",
+        "retrieved_at_utc": "2026-12-20T14:23:18.000Z",
+        "seq": 3,
+        "sha256": "19c60665bde0dc9eae328033d0b5f89bd583523b9a511e5530eae326be9339c0",
+        "snapshot_path": "snapshots/19c60665bde0dc9eae328033d0b5f89bd583523b9a511e5530eae326be9339c0.bin",
+        "source_id": "open_meteo_forecast",
+        "url": "https://api.open-meteo.com/v1/forecast?latitude=39.0&longitude=-76.6&hourly=temperature_2m,wind_speed_10m,precipitation&forecast_days=3&timezone=UTC"
+      },
+      {
+        "archive_time_proven": false,
+        "bytes": 145,
+        "collector_owned_timestamp": true,
+        "evidence_classes": [
+          "injury"
+        ],
+        "final_url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2026.csv.gz",
+        "first_publication_proven": false,
+        "http_status": 200,
+        "independent_timestamp": false,
+        "kind": "injury_report",
+        "publication_time_kind": "collector_receipt_only",
+        "record_sha256": "76da8bb24a694896ce8f3887ad8790b792db1fc0924f0079bad62ea90e3086e4",
+        "requested_at_utc": "2026-12-20T14:23:26.000Z",
+        "retrieved_at_utc": "2026-12-20T14:23:28.000Z",
+        "seq": 4,
+        "sha256": "19c60665bde0dc9eae328033d0b5f89bd583523b9a511e5530eae326be9339c0",
+        "snapshot_path": "snapshots/19c60665bde0dc9eae328033d0b5f89bd583523b9a511e5530eae326be9339c0.bin",
+        "source_id": "nflverse_injuries_2026",
+        "url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2026.csv.gz"
+      },
+      {
+        "archive_time_proven": false,
+        "bytes": 145,
+        "collector_owned_timestamp": true,
+        "evidence_classes": [
+          "qb"
+        ],
+        "final_url": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2026.csv.gz",
+        "first_publication_proven": false,
+        "http_status": 200,
+        "independent_timestamp": false,
+        "kind": "qb_depth_chart",
+        "publication_time_kind": "collector_receipt_only",
+        "record_sha256": "6e90b1d5c0d4d6197b82c3686f05e5dceaece37e6826b6dd84138f1cb6d445df",
+        "requested_at_utc": "2026-12-20T14:23:36.000Z",
+        "retrieved_at_utc": "2026-12-20T14:23:38.000Z",
+        "seq": 5,
+        "sha256": "19c60665bde0dc9eae328033d0b5f89bd583523b9a511e5530eae326be9339c0",
+        "snapshot_path": "snapshots/19c60665bde0dc9eae328033d0b5f89bd583523b9a511e5530eae326be9339c0.bin",
+        "source_id": "nflverse_depth_charts_2026",
+        "url": "https://github.com/nflverse/nflverse-data/releases/download/depth_charts/depth_charts_2026.csv.gz"
+      },
+      {
+        "archive_time_proven": false,
+        "bytes": 145,
+        "collector_owned_timestamp": true,
+        "evidence_classes": [
+          "injury",
+          "qb"
+        ],
+        "final_url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2026.csv.gz",
+        "first_publication_proven": false,
+        "http_status": 200,
+        "independent_timestamp": false,
+        "kind": "roster",
+        "publication_time_kind": "collector_receipt_only",
+        "record_sha256": "f0d1805296d090154d80fa424f364cad409eb6a266f56b458d0e853e5121d1fd",
+        "requested_at_utc": "2026-12-20T14:23:46.000Z",
+        "retrieved_at_utc": "2026-12-20T14:23:48.000Z",
+        "seq": 6,
+        "sha256": "19c60665bde0dc9eae328033d0b5f89bd583523b9a511e5530eae326be9339c0",
+        "snapshot_path": "snapshots/19c60665bde0dc9eae328033d0b5f89bd583523b9a511e5530eae326be9339c0.bin",
+        "source_id": "nflverse_weekly_rosters_2026",
+        "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2026.csv.gz"
+      },
+      {
+        "archive_time_proven": false,
+        "bytes": 145,
+        "collector_owned_timestamp": true,
+        "evidence_classes": [
+          "qb"
+        ],
+        "final_url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv.gz",
+        "first_publication_proven": false,
+        "http_status": 200,
+        "independent_timestamp": false,
+        "kind": "qb_stats",
+        "publication_time_kind": "collector_receipt_only",
+        "record_sha256": "5865267c7966129e06a3b23463d8c821535d2b5fecf057d9abc6995dd7d5a71c",
+        "requested_at_utc": "2026-12-20T14:23:56.000Z",
+        "retrieved_at_utc": "2026-12-20T14:23:58.000Z",
+        "seq": 7,
+        "sha256": "19c60665bde0dc9eae328033d0b5f89bd583523b9a511e5530eae326be9339c0",
+        "snapshot_path": "snapshots/19c60665bde0dc9eae328033d0b5f89bd583523b9a511e5530eae326be9339c0.bin",
+        "source_id": "nflverse_stats_player_week_2026",
+        "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv.gz"
+      },
+      {
+        "archive_time_proven": false,
+        "bytes": 145,
+        "collector_owned_timestamp": true,
+        "evidence_classes": [
+          "defensive_disruption",
+          "offensive_line"
+        ],
+        "final_url": "https://github.com/nflverse/nflverse-data/releases/download/stats_team/stats_team_week_2026.csv.gz",
+        "first_publication_proven": false,
+        "http_status": 200,
+        "independent_timestamp": false,
+        "kind": "trenches_stats",
+        "publication_time_kind": "collector_receipt_only",
+        "record_sha256": "1280af87be78eb4ad4f0fee8f9e6286a26e79dc22e98af07f91f6c2d63a6462c",
+        "requested_at_utc": "2026-12-20T14:24:06.000Z",
+        "retrieved_at_utc": "2026-12-20T14:24:08.000Z",
+        "seq": 8,
+        "sha256": "19c60665bde0dc9eae328033d0b5f89bd583523b9a511e5530eae326be9339c0",
+        "snapshot_path": "snapshots/19c60665bde0dc9eae328033d0b5f89bd583523b9a511e5530eae326be9339c0.bin",
+        "source_id": "nflverse_stats_team_week_2026",
+        "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_team/stats_team_week_2026.csv.gz"
+      }
+    ],
+    "expected_classes": [
+      "qb",
+      "injury",
+      "offensive_line",
+      "defensive_disruption",
+      "weather",
+      "market"
+    ],
+    "independent_custody": false,
+    "manifest_sha256": "a6758288004ed87f73ed3bd2882b15f694c4b3a67b280d3b2f5053ad6d882abb",
+    "missing_classes": [],
+    "note": "Collector receipt time and local hash chain are not independent proof.",
+    "records_considered": 8,
+    "rejected": [],
+    "store_head_sha256": "1280af87be78eb4ad4f0fee8f9e6286a26e79dc22e98af07f91f6c2d63a6462c",
+    "version": "ats34-evidence-1.0"
+  },
+  "path_shadow": {
+    "model": "path",
+    "original_2027_protocol_preserved": true,
+    "predictions": [
+      {
+        "game_id": "2026_16_ARI_LA",
+        "mode": "full",
+        "model": "path",
+        "p": 0.52,
+        "side": "HOME"
+      },
+      {
+        "game_id": "2026_16_ATL_LAC",
+        "mode": "full",
+        "model": "path",
+        "p": 0.52,
+        "side": "HOME"
+      },
+      {
+        "game_id": "2026_16_BAL_LV",
+        "mode": "full",
+        "model": "path",
+        "p": 0.52,
+        "side": "HOME"
+      },
+      {
+        "game_id": "2026_16_BUF_MIA",
+        "mode": "full",
+        "model": "path",
+        "p": 0.52,
+        "side": "HOME"
+      },
+      {
+        "game_id": "2026_16_CAR_MIN",
+        "mode": "full",
+        "model": "path",
+        "p": 0.52,
+        "side": "HOME"
+      },
+      {
+        "game_id": "2026_16_CHI_NE",
+        "mode": "full",
+        "model": "path",
+        "p": 0.52,
+        "side": "HOME"
+      },
+      {
+        "game_id": "2026_16_CIN_NO",
+        "mode": "full",
+        "model": "path",
+        "p": 0.52,
+        "side": "HOME"
+      },
+      {
+        "game_id": "2026_16_CLE_NYG",
+        "mode": "full",
+        "model": "path",
+        "p": 0.52,
+        "side": "HOME"
+      },
+      {
+        "game_id": "2026_16_DAL_NYJ",
+        "mode": "full",
+        "model": "path",
+        "p": 0.52,
+        "side": "HOME"
+      },
+      {
+        "game_id": "2026_16_DEN_PHI",
+        "mode": "full",
+        "model": "path",
+        "p": 0.52,
+        "side": "HOME"
+      },
+      {
+        "game_id": "2026_16_DET_PIT",
+        "mode": "full",
+        "model": "path",
+        "p": 0.52,
+        "side": "HOME"
+      },
+      {
+        "game_id": "2026_16_GB_SEA",
+        "mode": "full",
+        "model": "path",
+        "p": 0.52,
+        "side": "HOME"
+      },
+      {
+        "game_id": "2026_16_HOU_SF",
+        "mode": "full",
+        "model": "path",
+        "p": 0.52,
+        "side": "HOME"
+      },
+      {
+        "game_id": "2026_16_IND_TB",
+        "mode": "full",
+        "model": "path",
+        "p": 0.52,
+        "side": "HOME"
+      },
+      {
+        "game_id": "2026_16_JAX_TEN",
+        "mode": "full",
+        "model": "path",
+        "p": 0.52,
+        "side": "HOME"
+      },
+      {
+        "game_id": "2026_16_KC_WAS",
+        "mode": "full",
+        "model": "path",
+        "p": 0.52,
+        "side": "HOME"
+      },
+      {
+        "game_id": "2026_16_ARI_LA",
+        "mode": "select",
+        "model": "path",
+        "p": 0.52,
+        "side": "PASS"
+      },
+      {
+        "game_id": "2026_16_ATL_LAC",
+        "mode": "select",
+        "model": "path",
+        "p": 0.52,
+        "side": "PASS"
+      },
+      {
+        "game_id": "2026_16_BAL_LV",
+        "mode": "select",
+        "model": "path",
+        "p": 0.52,
+        "side": "PASS"
+      },
+      {
+        "game_id": "2026_16_BUF_MIA",
+        "mode": "select",
+        "model": "path",
+        "p": 0.52,
+        "side": "PASS"
+      },
+      {
+        "game_id": "2026_16_CAR_MIN",
+        "mode": "select",
+        "model": "path",
+        "p": 0.52,
+        "side": "PASS"
+      },
+      {
+        "game_id": "2026_16_CHI_NE",
+        "mode": "select",
+        "model": "path",
+        "p": 0.52,
+        "side": "PASS"
+      },
+      {
+        "game_id": "2026_16_CIN_NO",
+        "mode": "select",
+        "model": "path",
+        "p": 0.52,
+        "side": "PASS"
+      },
+      {
+        "game_id": "2026_16_CLE_NYG",
+        "mode": "select",
+        "model": "path",
+        "p": 0.52,
+        "side": "PASS"
+      },
+      {
+        "game_id": "2026_16_DAL_NYJ",
+        "mode": "select",
+        "model": "path",
+        "p": 0.52,
+        "side": "PASS"
+      },
+      {
+        "game_id": "2026_16_DEN_PHI",
+        "mode": "select",
+        "model": "path",
+        "p": 0.52,
+        "side": "PASS"
+      },
+      {
+        "game_id": "2026_16_DET_PIT",
+        "mode": "select",
+        "model": "path",
+        "p": 0.52,
+        "side": "PASS"
+      },
+      {
+        "game_id": "2026_16_GB_SEA",
+        "mode": "select",
+        "model": "path",
+        "p": 0.52,
+        "side": "PASS"
+      },
+      {
+        "game_id": "2026_16_HOU_SF",
+        "mode": "select",
+        "model": "path",
+        "p": 0.52,
+        "side": "PASS"
+      },
+      {
+        "game_id": "2026_16_IND_TB",
+        "mode": "select",
+        "model": "path",
+        "p": 0.52,
+        "side": "PASS"
+      },
+      {
+        "game_id": "2026_16_JAX_TEN",
+        "mode": "select",
+        "model": "path",
+        "p": 0.52,
+        "side": "PASS"
+      },
+      {
+        "game_id": "2026_16_KC_WAS",
+        "mode": "select",
+        "model": "path",
+        "p": 0.52,
+        "side": "PASS"
+      }
+    ],
+    "primary_validation_untouched": true,
+    "research_only": true,
+    "season": 2026,
+    "status": "NO BET",
+    "version": "ats36-path-shadow-1.0",
+    "warning": "SYNTHETIC CONCURRENCY AUDIT ONLY. EPHEMERAL TEST TSAs. NOT A REAL LOCK, RECEIPT, GRADE OR BET. NO BET.",
+    "week": 16
+  },
+  "version": "ats37-path-research-archive-1.0",
+  "warning": "SYNTHETIC ATS 3.7 REHEARSAL ONLY. TEST TSA KEYS ARE EPHEMERAL. NOT A REAL 2026 PREDICTION, LOCK, RECEIPT, GRADE OR BET. NO BET."
+}

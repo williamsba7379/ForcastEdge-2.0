@@ -1,0 +1,17 @@
+{
+  "holder": "ats37-rehearsal-secondary",
+  "key": "2026/week-16",
+  "lock_sha256": "21a0252e3c8827b35fc1234d0086686af46bc7e9b5476b387159a872d3a40e7a",
+  "metadata": {
+    "binding_sha256": "eebd53ed0f70b12a8956ac3c136179262bd41013d6c2ae4b9f34a945802c3887",
+    "path_shadow_sha256": "661a7398175f352c5cedbc4a0ad8e27aec02362424f202f40c7b225688f124f7"
+  },
+  "no_bet": "NO BET",
+  "note": "Atomic research-only first-lock reservation. The same holder and digest may retry; different digest or holder is rejected.",
+  "research_only": true,
+  "reservation_sha256": "8fc040d2647e2b17bc4d5ebeac25a3396eff3fffc4d5c199a023ff1ddf5175d3",
+  "reserved_at_utc": "2026-12-20T15:27:56.000Z",
+  "season": 2026,
+  "version": "ats36-reservation-1.0",
+  "week": 16
+}

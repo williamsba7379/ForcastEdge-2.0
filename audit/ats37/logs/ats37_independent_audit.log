@@ -1,0 +1,93 @@
+{
+  "check_count": 987,
+  "development_commit": "56172bc365918d6ad22f077d93dd3721d8e86c8e",
+  "failed": [],
+  "findings": {
+    "ats37_tests": 20,
+    "base_36_sources_unchanged": true,
+    "commands_stages": 6,
+    "dev_commit_only_ats37": true,
+    "dev_files": 23,
+    "executable_multi_book_odds_verified": false,
+    "existing_regression_tests": 113,
+    "human_evidence_review_status": "NOT_PERFORMED",
+    "live_distinct_tsa_operators": 4,
+    "live_path_archive_verified": true,
+    "live_path_distinct_operators": 2,
+    "live_path_included_in_grading": false,
+    "live_path_receipts_verified": 2,
+    "live_path_synthetic_only": true,
+    "live_server_times_verified": 4,
+    "live_tsa_receipts_verified": 4,
+    "locked_files_verified": 26,
+    "locked_secondary_models": 4,
+    "locked_secondary_rows": 128,
+    "market_rows_verified": 16,
+    "path_graded": false,
+    "path_shadow_rows": 32,
+    "physical_hosts": 1,
+    "physical_two_host_test_possible": false,
+    "real_2027_accessed": false,
+    "real_week16_grade_created": false,
+    "real_week16_lock_created": false,
+    "rehearsal_checks": 37,
+    "rehearsal_status": "PASS",
+    "remote_actual_git_race_status": "PASS",
+    "remote_checks": 17,
+    "remote_no_real_reservation": true,
+    "remote_one_winner": true,
+    "remote_test_refs_only": true,
+    "remote_workers": 8,
+    "tests_total": 133,
+    "true_clv_available": false,
+    "week15_completed_games": 3,
+    "week16_evidence_classes": 6,
+    "week16_evidence_sources": 8,
+    "week16_game_ids": 16,
+    "week16_ready_for_real_lock": false,
+    "week16_status": "NOT_READY_PRE_WINDOW",
+    "week16_window_state": "NOT_OPEN",
+    "weeks17_18_isolated_games": 32
+  },
+  "live_path_binding_sha256": {
+    "authorities": [
+      "digicert",
+      "sectigo"
+    ],
+    "operators": [
+      "DigiCert, Inc.",
+      "Sectigo Limited"
+    ],
+    "path_predictions": 32
+  },
+  "logs": {
+    "ats37_tests": 20,
+    "existing_regression_tests": 113,
+    "ok_lines": 133,
+    "secret_scan_passed": true,
+    "tests_total": 133
+  },
+  "rehearsal_grade_sha256": "07b02dfede62b42c95703e0780e63f4c21b3a62978951481379835d33658d984",
+  "rehearsal_lock_sha256": "21a0252e3c8827b35fc1234d0086686af46bc7e9b5476b387159a872d3a40e7a",
+  "remote_remote_ref_sha": "8f39a2af1f077c488a8427a3f0bf4ba2d9e1e511",
+  "status": "PASS",
+  "week16": {
+    "audit_checks": 18,
+    "classes": [
+      "defensive_disruption",
+      "injury",
+      "market",
+      "offensive_line",
+      "qb",
+      "weather"
+    ],
+    "command_stages": 6,
+    "commands": 29,
+    "evidence_sources": 8,
+    "market_rows": 16,
+    "readiness": "NOT_READY_PRE_WINDOW",
+    "week15_completed": 3,
+    "week16_games": 16,
+    "weeks17_18_games": 32
+  }
+}

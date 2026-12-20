@@ -1,0 +1,33 @@
+{
+  "anchors": [
+    {
+      "authority_id": "reh37_tsa_a",
+      "ca_file": "reh37_tsa_a_ca.pem",
+      "ca_file_sha256": "c266283b1069699693e52cd0ad2d143806aece35f93b69694b6b346b4c11b42b",
+      "ca_path": "reh37_tsa_a_ca.pem",
+      "endpoint": "https://synthetic.invalid/tsr",
+      "operator": "Rehearsal Operator A",
+      "root_der_sha256": "d03e1a969ba58dd5f219fec266c1c30caa967dc21c13b338c172bc13fd5fb00d"
+    },
+    {
+      "authority_id": "reh37_tsa_b",
+      "ca_file": "reh37_tsa_b_ca.pem",
+      "ca_file_sha256": "5f847bc0175b81603a079b1efb19d56b1d8107f54f0250f758dbbb9883db48de",
+      "ca_path": "reh37_tsa_b_ca.pem",
+      "endpoint": "https://synthetic.invalid/tsr",
+      "operator": "Rehearsal Operator B",
+      "root_der_sha256": "65404bfc03a5eca3785ee4f3cf96c7bce5846c659749c10cb14c058cd283088f"
+    },
+    {
+      "authority_id": "reh37_tsa_c",
+      "ca_file": "reh37_tsa_c_ca.pem",
+      "ca_file_sha256": "21cb17d8bb6415e61918df25166400513c9e0c5e0a0f37d9a07535843f748cc8",
+      "ca_path": "reh37_tsa_c_ca.pem",
+      "endpoint": "https://synthetic.invalid/tsr",
+      "operator": "Rehearsal Operator C",
+      "root_der_sha256": "e27d4c90ee72559c5d01dbfe172832b0afc1903a67675180ce131a91f86f759b"
+    }
+  ],
+  "version": "ats35-anchors-1.0",
+  "warning": "SYNTHETIC ATS 3.7 REHEARSAL ONLY. TEST TSA KEYS ARE EPHEMERAL. NOT A REAL 2026 PREDICTION, LOCK, RECEIPT, GRADE OR BET. NO BET."
+}

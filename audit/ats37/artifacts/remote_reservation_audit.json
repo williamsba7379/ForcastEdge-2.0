@@ -1,0 +1,269 @@
+{
+  "check_count": 17,
+  "checks": {
+    "all_worker_environments_ready": true,
+    "concurrent_remote_race_one_winner": true,
+    "independent_execution_environments_used": true,
+    "isolated_synthetic_ref_namespace": true,
+    "production_branch_refs_unchanged": true,
+    "real_reservation_refs_unchanged": true,
+    "remote_first_lock_record_unchanged_after_conflicts": true,
+    "remote_ref_atomic_sha_matches": true,
+    "remote_registry_unavailable_fails_closed": true,
+    "replacement_attempt_conflict_and_ref_unchanged": true,
+    "retry_same_holder_and_digest_idempotent": true,
+    "same_digest_different_holder_conflict": true,
+    "same_holder_different_digest_conflict": true,
+    "secrets_not_recorded_in_artifact": true,
+    "single_remote_ref_created": true,
+    "synthetic_refs_only_no_real_reservation_or_lock": true,
+    "winner_record_valid_and_remote_readback_matches": true
+  },
+  "checks_passed": 17,
+  "cross_host_note": "Atomicity comes from Git receive-pack creating the new ref once. Actual remote execution here is on one VM; a physical second host was not available.",
+  "execution_environment": {
+    "kernel_shared": true,
+    "mode": "separate Linux user/mount/PID/proc/UTS namespaces per worker on one physical host, plus separate temp cwds/HOME/TMPDIR/Git config",
+    "note": "Independent execution environments where available are Linux namespaces and isolated process filesystems on ONE physical host. This is not a physical two-host test.",
+    "physical_hosts": 1,
+    "physical_two_host_test_possible": false,
+    "separate_worktrees_or_cwds": true
+  },
+  "generated_at_utc": "2026-12-20T15:27:55.410Z",
+  "holder": "ats37-synthetic-holder-w05",
+  "no_bet": "NO BET",
+  "no_real_lock_created": true,
+  "no_real_reservation_created": true,
+  "note": "Actual GitHub remote atomic create-only reservation tests with isolated synthetic test refs only. Not a real Week 16 reservation, lock, receipt bundle or grade.",
+  "production_branches_checked": [
+    "refs/heads/main",
+    "refs/heads/research/forecastedge-spreads-ats-3-6",
+    "refs/heads/research/forecastedge-spreads-ats-3-6-audit"
+  ],
+  "production_refs_unchanged": true,
+  "real_reservation_refs_present_after": {
+    "refs/heads/main": "9bb1e7878b0f93c78c1aed4b4cb99d948b380858",
+    "refs/heads/research/forecastedge-spreads-ats-3-6": "36380d14387e9104093ba576120d86948936e578",
+    "refs/heads/research/forecastedge-spreads-ats-3-6-audit": "bdffe259ae4423fc53dc9f1f5daa30de19ef2cab"
+  },
+  "remote_checks": {
+    "expected_ref": "refs/ats37-synthetic-tests/20261220T152745Z-e64f03ad/2026/week-16",
+    "no_force_used": true,
+    "note": "The registry uses plain create-only git push. No --force is passed. An existing ref can only be read or rejected.",
+    "single_ref": true
+  },
+  "remote_ls_remote_line": "8f39a2af1f077c488a8427a3f0bf4ba2d9e1e511\trefs/ats37-synthetic-tests/20261220T152745Z-e64f03ad/2026/week-16",
+  "remote_record": {
+    "holder": "ats37-synthetic-holder-w05",
+    "key": "2026/week-16",
+    "lock_sha256": "785e077f8507003e1057cf34d212cec32db94127fe245f353351f51878752536",
+    "metadata": {
+      "no_bet": "NO BET",
+      "no_real_week16_lock": true,
+      "not_a_real_reservation": true,
+      "research_only": true,
+      "synthetic_test_ref": true,
+      "test_run_id": "20261220T152745Z-e64f03ad",
+      "warning": "Synthetic isolated Git test refs only. Not a real Week 16 reservation, prediction lock, receipt bundle or grade. NO BET.",
+      "worker": "w05"
+    },
+    "no_bet": "NO BET",
+    "note": "Atomic research-only first-lock reservation. The same holder and digest may retry; different digest or holder is rejected.",
+    "research_only": true,
+    "reservation_sha256": "a03f3a9b5a88bb3c9ba212caa5228c7c40367b88c7a170480274ebdb69908a5b",
+    "reserved_at_utc": "2026-12-20T15:27:45.000Z",
+    "season": 2026,
+    "version": "ats36-reservation-1.0",
+    "week": 16
+  },
+  "remote_ref_prefix": "refs/ats37-synthetic-tests/20261220T152745Z-e64f03ad",
+  "remote_ref_sha": "8f39a2af1f077c488a8427a3f0bf4ba2d9e1e511",
+  "remote_refs_after": {
+    "refs/ats37-synthetic-tests/20261220T152745Z-e64f03ad/2026/week-16": "8f39a2af1f077c488a8427a3f0bf4ba2d9e1e511"
+  },
+  "remote_url": "https://github.com/williamsba7379/ForcastEdge-2.0.git",
+  "retry_outcome": {
+    "created": false,
+    "record": {
+      "holder": "ats37-synthetic-holder-w05",
+      "key": "2026/week-16",
+      "lock_sha256": "785e077f8507003e1057cf34d212cec32db94127fe245f353351f51878752536",
+      "metadata": {
+        "no_bet": "NO BET",
+        "no_real_week16_lock": true,
+        "not_a_real_reservation": true,
+        "research_only": true,
+        "synthetic_test_ref": true,
+        "test_run_id": "20261220T152745Z-e64f03ad",
+        "warning": "Synthetic isolated Git test refs only. Not a real Week 16 reservation, prediction lock, receipt bundle or grade. NO BET.",
+        "worker": "w05"
+      },
+      "no_bet": "NO BET",
+      "note": "Atomic research-only first-lock reservation. The same holder and digest may retry; different digest or holder is rejected.",
+      "research_only": true,
+      "reservation_sha256": "a03f3a9b5a88bb3c9ba212caa5228c7c40367b88c7a170480274ebdb69908a5b",
+      "reserved_at_utc": "2026-12-20T15:27:45.000Z",
+      "season": 2026,
+      "version": "ats36-reservation-1.0",
+      "week": 16
+    },
+    "retry": true
+  },
+  "status": "PASS",
+  "synthetic_reservation_sha256": "785e077f8507003e1057cf34d212cec32db94127fe245f353351f51878752536",
+  "synthetic_test_ref": "refs/ats37-synthetic-tests/20261220T152745Z-e64f03ad/2026/week-16",
+  "test_refs_created": {
+    "refs/ats37-synthetic-tests/20261220T152745Z-e64f03ad/2026/week-16": "8f39a2af1f077c488a8427a3f0bf4ba2d9e1e511"
+  },
+  "test_refs_only": true,
+  "version": "ats37-remote-reservation-audit-1.0",
+  "warning": "Synthetic isolated Git test refs only. Not a real Week 16 reservation, prediction lock, receipt bundle or grade. NO BET.",
+  "worker_processes": [
+    {
+      "label": "w01",
+      "piped_hostname": "ats37ns-w01",
+      "returncode": 0,
+      "stderr_tail": ""
+    },
+    {
+      "label": "w02",
+      "piped_hostname": "ats37ns-w02",
+      "returncode": 0,
+      "stderr_tail": ""
+    },
+    {
+      "label": "w03",
+      "piped_hostname": "ats37ns-w03",
+      "returncode": 0,
+      "stderr_tail": ""
+    },
+    {
+      "label": "w04",
+      "piped_hostname": "ats37ns-w04",
+      "returncode": 0,
+      "stderr_tail": ""
+    },
+    {
+      "label": "w05",
+      "piped_hostname": "ats37ns-w05",
+      "returncode": 0,
+      "stderr_tail": ""
+    },
+    {
+      "label": "w06",
+      "piped_hostname": "ats37ns-w06",
+      "returncode": 0,
+      "stderr_tail": ""
+    },
+    {
+      "label": "w07",
+      "piped_hostname": "ats37ns-w07",
+      "returncode": 0,
+      "stderr_tail": ""
+    },
+    {
+      "label": "w08",
+      "piped_hostname": "ats37ns-w08",
+      "returncode": 0,
+      "stderr_tail": ""
+    }
+  ],
+  "workers": [
+    {
+      "created": false,
+      "digest": "4ec9bead5302c9a9dab1ed32c1d31282d82c5986c35e2b3758ae00e2d187561f",
+      "error": "first-lock reservation conflict: existing holder=ats37-synthetic-holder-w05 digest=785e077f8507; requested holder=ats37-synthetic-holder-w01 digest=4ec9bead5302",
+      "holder": "ats37-synthetic-holder-w01",
+      "hostname": "ats37ns-w01",
+      "namespace_isolated": true,
+      "pid": 1,
+      "retry": false,
+      "status": "conflict",
+      "worker": "w01"
+    },
+    {
+      "created": false,
+      "digest": "31e6d95d48941e47d8cb8fdc2f956c07e2dbaa4f6fa738dcd117bd87a2b77981",
+      "error": "first-lock reservation conflict: existing holder=ats37-synthetic-holder-w05 digest=785e077f8507; requested holder=ats37-synthetic-holder-w02 digest=31e6d95d4894",
+      "holder": "ats37-synthetic-holder-w02",
+      "hostname": "ats37ns-w02",
+      "namespace_isolated": true,
+      "pid": 1,
+      "retry": false,
+      "status": "conflict",
+      "worker": "w02"
+    },
+    {
+      "created": false,
+      "digest": "4cd4235735fe08d68c5e237fac6da7d7de2204c40fcc3ab641f1bf569c11e177",
+      "error": "first-lock reservation conflict: existing holder=ats37-synthetic-holder-w05 digest=785e077f8507; requested holder=ats37-synthetic-holder-w03 digest=4cd4235735fe",
+      "holder": "ats37-synthetic-holder-w03",
+      "hostname": "ats37ns-w03",
+      "namespace_isolated": true,
+      "pid": 1,
+      "retry": false,
+      "status": "conflict",
+      "worker": "w03"
+    },
+    {
+      "created": false,
+      "digest": "631f1b7326d8cb415cf34a9e0d9a17bca0ac1ddd533e4f45e65aa5e836af31f4",
+      "error": "first-lock reservation conflict: existing holder=ats37-synthetic-holder-w05 digest=785e077f8507; requested holder=ats37-synthetic-holder-w04 digest=631f1b7326d8",
+      "holder": "ats37-synthetic-holder-w04",
+      "hostname": "ats37ns-w04",
+      "namespace_isolated": true,
+      "pid": 1,
+      "retry": false,
+      "status": "conflict",
+      "worker": "w04"
+    },
+    {
+      "created": true,
+      "digest": "785e077f8507003e1057cf34d212cec32db94127fe245f353351f51878752536",
+      "error": null,
+      "holder": "ats37-synthetic-holder-w05",
+      "hostname": "ats37ns-w05",
+      "namespace_isolated": true,
+      "pid": 1,
+      "retry": false,
+      "status": "created",
+      "worker": "w05"
+    },
+    {
+      "created": false,
+      "digest": "d861f6c266b767b64733b098083d0c0cfaab3b99c4ba4202f7171b9b7b8f5e2b",
+      "error": "first-lock reservation conflict: existing holder=ats37-synthetic-holder-w05 digest=785e077f8507; requested holder=ats37-synthetic-holder-w06 digest=d861f6c266b7",
+      "holder": "ats37-synthetic-holder-w06",
+      "hostname": "ats37ns-w06",
+      "namespace_isolated": true,
+      "pid": 1,
+      "retry": false,
+      "status": "conflict",
+      "worker": "w06"
+    },
+    {
+      "created": false,
+      "digest": "a0b3f253d682a42829d45fc42e7b41914928be143c8615568cdac1545162b79a",
+      "error": "first-lock reservation conflict: existing holder=ats37-synthetic-holder-w05 digest=785e077f8507; requested holder=ats37-synthetic-holder-w07 digest=a0b3f253d682",
+      "holder": "ats37-synthetic-holder-w07",
+      "hostname": "ats37ns-w07",
+      "namespace_isolated": true,
+      "pid": 1,
+      "retry": false,
+      "status": "conflict",
+      "worker": "w07"
+    },
+    {
+      "created": false,
+      "digest": "11f00f8c1835c4c174818a59bb13f1bdfc643972f2bc70cb08da820fa76dc4b4",
+      "error": "first-lock reservation conflict: existing holder=ats37-synthetic-holder-w05 digest=785e077f8507; requested holder=ats37-synthetic-holder-w08 digest=11f00f8c1835",
+      "holder": "ats37-synthetic-holder-w08",
+      "hostname": "ats37ns-w08",
+      "namespace_isolated": true,
+      "pid": 1,
+      "retry": false,
+      "status": "conflict",
+      "worker": "w08"
+    }
+  ]
+}
