@@ -168,7 +168,7 @@ def verify_receipt_pilot(directory: Path, repo: Path, week: int, expected_commit
     return verified
 
 
-def grade_pilot(directory: Path, finals_path: Path, repo: Path, week: int,
+def _legacy_grade_pilot(directory: Path, finals_path: Path, repo: Path, week: int,
                 expected_commit: str, receipt_repo: str, receipt_commit: str,
                 receipt_path: str, expected_reviewer: str,
                 now: Optional[datetime] = None,
@@ -204,6 +204,10 @@ def grade_pilot(directory: Path, finals_path: Path, repo: Path, week: int,
         "source_manifest_sha256": handoff["source_manifest_sha256"],
         "snapshot_bundle_sha256": handoff["snapshot_bundle_sha256"],
     }
+
+
+def grade_pilot(*args, **kwargs):
+    raise CustodyError('Legacy grading disabled on Pareto 3.2; integrated custody required')
 
 
 def record_missing(directory: Path, week: int, reason: str, now: Optional[datetime] = None) -> Dict[str, Any]:
