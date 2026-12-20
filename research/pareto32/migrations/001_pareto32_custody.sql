@@ -231,7 +231,7 @@ returns jsonb
 language plpgsql
 security definer
 set search_path = pg_catalog, pareto32_custody
-as $
+as $$
 declare v_result jsonb;
 begin
     perform pg_catalog.pg_advisory_xact_lock(320026, p_week);
@@ -246,7 +246,7 @@ begin
     end if;
     return v_result;
 end;
-$;
+$$;
 
 -- Internal verification core with explicit server time. Not granted to API roles.
 create or replace function pareto32_custody.pareto32_require_binding_at(
