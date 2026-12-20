@@ -533,7 +533,6 @@ def main():
     audit_remaining_and_logs()
     result = dict(
         status="PASS",
-        audited_at_utc=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         independent=True,
         imports_project_code=False,
         research_only=True,
