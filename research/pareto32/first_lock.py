@@ -28,3 +28,12 @@ def require(root,week,digest):
     if json.loads(path.read_text())!={"week":week,"digest":digest}:
         raise ValueError("first-lock reservation mismatch")
     return path
+
+
+def reserve_binding(root, week, attempt, digest):
+    require(root, week, attempt)
+    return reserve(Path(root)/"bindings", week, digest)
+
+def require_binding(root, week, attempt, digest):
+    require(root, week, attempt)
+    return require(Path(root)/"bindings", week, digest)
