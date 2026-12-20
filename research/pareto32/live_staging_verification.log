@@ -1,0 +1,5 @@
+2026-12-20 staging project lsedvcyicbsjtehtnqox
+Migration at 00a6ac3ac903bf8aeb9603eed194985bb650c1da applied successfully after SQL quoting correction.
+Live SQL: reservations=0; RLS=true; anon schema usage=false; runner table insert=false; server protocol=pareto32-custody-v1; server time=2026-12-20T10:55:01.609776+00:00.
+Live wrapper synthetic prewindow call: BEFORE_WINDOW rejected; reservations=0.
+No live contention test, full regression rerun, REST credential provisioning or independent reviewer verification performed. NO BET. No real reservation.
