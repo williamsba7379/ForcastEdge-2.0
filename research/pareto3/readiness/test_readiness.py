@@ -17,8 +17,12 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from archive_retrieval import (
+    PRODUCTION_BOT_EMAIL, retrieve_original_archive,
+)
 from capture_weather import capture_week_weather
 from deadline_plan import assess_archive, build_plan
+from prepare_sources import build_source_bundle
 from live_adapter import (
     AdapterError, iso_z, load_frozen_model_b, load_weather_document, pilot_window,
     REPO_ROOT, required_cache_files, validate_weather_document,
@@ -27,8 +31,9 @@ from live_adapter import (
 from schedule_verify import load_espn_week, parse_utc, verify_schedule
 from snapshot_manifest import build_manifest, verify_manifest, write_manifest_csv
 from custody import (
-    COLLECTOR_REPO, CustodyError, make_handoff, make_receipt_document,
-    receipt_comment_body, verify_independent_receipt, verify_lock_against_handoff,
+    COLLECTOR_REPO, CustodyError, make_comment_receipt, make_handoff,
+    make_receipt_document, receipt_comment_body, verify_independent_receipt,
+    verify_lock_against_handoff,
 )
 
 ET = ZoneInfo("America/New_York")
@@ -410,7 +415,10 @@ class CustodyTests(unittest.TestCase):
         self.source = f"github-receipt:{self.repo}@{self.sha}:{self.path}"
         self.recorded = "2026-12-23T15:30:00Z"
         self.commit_date = "2026-12-23T15:30:05Z"
-        self.receipt = make_receipt_document(self.handoff, self.recorded, self.source)
+        self.receipt = make_receipt_document(self.handoff, self.recorded)
+        self.comment_receipt = make_comment_receipt(
+            self.receipt, self.repo, self.sha, self.path
+        )
 
     def _verify(self, receipt=None, commit_date=None, author="reviewer-x",
                 repo=None, sha=None, recorded_now=None, get_json=None, get_raw=None,
@@ -429,7 +437,9 @@ class CustodyTests(unittest.TestCase):
                 return [{
                     "id": 1,
                     "commit_id": sha,
-                    "body": comment_body if comment_body is not None else receipt_comment_body(receipt),
+                    "body": comment_body if comment_body is not None else receipt_comment_body(
+                        make_comment_receipt(receipt, repo, sha, self.path)
+                    ),
                     "user": {"login": comment_author or reviewer},
                     "created_at": comment_created,
                     "updated_at": comment_updated or comment_created,
@@ -465,7 +475,7 @@ class CustodyTests(unittest.TestCase):
         self.assertEqual(self._verify()["status"], "INDEPENDENT_RECEIPT_VERIFIED")
 
     def test_rejects_late_receipt_and_commit(self):
-        late = make_receipt_document(self.handoff, "2026-12-23T16:00:00Z", self.source)
+        late = make_receipt_document(self.handoff, "2026-12-23T16:00:00Z")
         with self.assertRaises(CustodyError) as ctx:
             self._verify(receipt=late, commit_date="2026-12-23T15:59:55Z")
         self.assertIn("LATE_RECEIPT", str(ctx.exception))
@@ -476,7 +486,7 @@ class CustodyTests(unittest.TestCase):
             self._verify(commit_date="2026-12-23T15:40:00Z")  # >300s from recorded
         with self.assertRaises(CustodyError):
             self._verify(recorded_now=self.now, commit_date="2026-12-23T15:30:00Z",
-                         receipt=make_receipt_document(self.handoff, "2026-12-23T15:45:00Z", self.source))
+                         receipt=make_receipt_document(self.handoff, "2026-12-23T15:45:00Z"))
 
     def test_rejects_missing_and_unavailable_channel(self):
         def missing(path):
@@ -495,7 +505,7 @@ class CustodyTests(unittest.TestCase):
         with self.assertRaises(CustodyError):
             self._verify(omit_comment=True)
         with self.assertRaises(CustodyError):
-            self._verify(comment_body=receipt_comment_body(dict(self.receipt, digest="0" * 64)))
+            self._verify(comment_body=receipt_comment_body(dict(self.comment_receipt, digest="0" * 64)))
         with self.assertRaises(CustodyError):
             self._verify(comment_updated="2026-12-23T15:35:00Z")
         with self.assertRaises(CustodyError):
@@ -511,11 +521,14 @@ class CustodyTests(unittest.TestCase):
     def test_rejects_collector_repo_and_source_mismatch(self):
         with self.assertRaises(CustodyError):
             self._verify(repo=COLLECTOR_REPO)
-        bad_source = dict(self.receipt, source="https://example.invalid/receipt")
+        bad_source = dict(self.comment_receipt, source="https://example.invalid/receipt")
         with self.assertRaises(CustodyError):
-            self._verify(receipt=bad_source)
+            self._verify(comment_body=receipt_comment_body(bad_source))
+        extra_source = dict(self.receipt, source=self.source)
+        with self.assertRaises(CustodyError):
+            self._verify(receipt=extra_source)
         bad_keys = dict(self.receipt)
-        bad_keys.pop("source")
+        bad_keys.pop("reviewer")
         with self.assertRaises(CustodyError):
             self._verify(receipt=bad_keys)
         bad_manifest = dict(self.receipt, source_manifest_sha256="0" * 64)
@@ -667,6 +680,134 @@ class DeadlineTests(unittest.TestCase):
                     Path(tmp), 16,
                     now=datetime(2026, 12, 22, 15, 59, tzinfo=timezone.utc),
                 )
+
+
+class ArchiveRetrievalTests(unittest.TestCase):
+    def setUp(self):
+        self.doc = _schedule_doc()
+        self.schedule = _schedule_map(self.doc)
+        self.now = datetime(2026, 12, 23, 15, 30, tzinfo=timezone.utc)
+        self.sha = "a" * 40
+
+    def _retrieve(self, card, commit_date, schema="four-model",
+                  commit_email=PRODUCTION_BOT_EMAIL, save=None, commits=None):
+        raw = json.dumps(card).encode("utf-8")
+        commit = {
+            "sha": self.sha,
+            "author": {"login": "github-actions[bot]"},
+            "committer": {"login": "github-actions[bot]"},
+            "commit": {
+                "committer": {"date": commit_date, "email": commit_email},
+                "message": "Update frozen four-model NFL comparison",
+            },
+        }
+        def get_json(path):
+            self.assertIn("/commits?", path)
+            return commits if commits is not None else [commit]
+        def get_raw(path):
+            return raw
+        return retrieve_original_archive(
+            repo="williamsba7379/ForcastEdge-2.0", branch="main", schema=schema,
+            now=self.now, schedule_map=self.schedule, save_archive=save,
+            get_json=get_json, get_raw=get_raw,
+        )
+
+    def test_tuesday_and_wednesday_archives_accepted_and_saved(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tuesday = self._retrieve(
+                _card(self.doc, "2026-12-22T09:35:00Z"),
+                "2026-12-22T09:36:00Z", save=Path(tmp) / "tuesday.json",
+            )
+            self.assertEqual(tuesday["status"], "ELIGIBLE_ORIGINAL_ARCHIVE")
+            self.assertEqual(tuesday["slot_classification"]["slot"], "tuesday_0430_et")
+            self.assertTrue((Path(tmp) / "tuesday.json").is_file())
+            wednesday = self._retrieve(
+                _card(self.doc, "2026-12-23T15:20:00Z"),
+                "2026-12-23T15:21:00Z", save=Path(tmp) / "wednesday.json",
+            )
+            self.assertEqual(wednesday["status"], "ELIGIBLE_ORIGINAL_ARCHIVE")
+            self.assertEqual(wednesday["slot_classification"]["slot"], "wednesday_1015_et")
+            prospective = self._retrieve(
+                _card(self.doc, "2026-12-23T14:50:00Z"),
+                "2026-12-23T14:51:00Z", schema="prospective",
+            )
+            self.assertEqual(prospective["status"], "ELIGIBLE_ORIGINAL_ARCHIVE")
+            self.assertIn("2026-12-24.json", prospective["archive_path"])
+
+    def test_rejects_missing_delayed_refresh_and_wrong_bot(self):
+        missing = self._retrieve(_card(self.doc), "2026-12-23T14:51:00Z", commits=[])
+        self.assertEqual(missing["status"], "MISSING")
+        late = self._retrieve(_card(self.doc, "2026-12-23T16:00:00Z"),
+                              "2026-12-23T15:59:00Z")
+        self.assertEqual(late["status"], "REJECTED")
+        late_commit = self._retrieve(_card(self.doc, "2026-12-23T14:50:00Z"),
+                                     "2026-12-23T16:00:00Z")
+        self.assertEqual(late_commit["status"], "REJECTED")
+        refresh = _card(self.doc, "2026-12-23T14:50:00Z")
+        refresh["changesFromOriginal"] = [{"game": "x"}]
+        self.assertEqual(
+            self._retrieve(refresh, "2026-12-23T14:51:00Z")["status"], "REJECTED"
+        )
+        wrong_bot = self._retrieve(
+            _card(self.doc, "2026-12-23T14:50:00Z"), "2026-12-23T14:51:00Z",
+            commit_email="someone@example.invalid",
+        )
+        self.assertEqual(wrong_bot["status"], "REJECTED")
+
+
+class SourceBundleTests(unittest.TestCase):
+    def test_builds_verified_source_bundle_without_lock(self):
+        now = datetime(2026, 12, 23, 14, 30, tzinfo=timezone.utc)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            cache = root / "cache"
+            cache.mkdir()
+            files = []
+            for name in required_cache_files():
+                path = cache / name
+                path.write_bytes(("source-bundle-test " + name + "\n").encode("utf-8"))
+                data = path.read_bytes()
+                files.append({"name": name, "bytes": len(data),
+                              "sha256": hashlib.sha256(data).hexdigest()})
+            weather = cache / "weather_pregame.json"
+            weather.write_text(json.dumps({"generated_at_utc": "2026-12-23T14:20:00Z"}) + "\n", encoding="utf-8")
+            wdata = weather.read_bytes()
+            manifest = {
+                "generated_at_utc": "2026-12-23T14:15:00Z",
+                "retrieved_at_utc": "2026-12-23T14:15:00Z",
+                "files": files,
+                "weather_file": weather.name,
+                "weather_file_bytes": len(wdata),
+                "weather_file_sha256": hashlib.sha256(wdata).hexdigest(),
+            }
+            (cache / "input_manifest.json").write_text(json.dumps(manifest) + "\n", encoding="utf-8")
+            pilot = root / "pilot"
+            pilot.mkdir()
+            (pilot / "slate.json").write_text("{}\n", encoding="utf-8")
+            (pilot / "feed.json").write_text("{}\n", encoding="utf-8")
+            schedule = root / "schedule.json"
+            schedule.write_text(json.dumps({"updatedAt": "2026-12-16T19:59:29Z"}), encoding="utf-8")
+            model_b = root / "model_b.json"
+            model_b.write_text(json.dumps({"frozenAt": "2026-12-23T14:00:00Z"}), encoding="utf-8")
+            report = {
+                "status": "INPUTS_VALIDATED",
+                "frozen_model_b": {"sha256": hashlib.sha256(model_b.read_bytes()).hexdigest()},
+                "weather": {"sha256": hashlib.sha256(weather.read_bytes()).hexdigest()},
+            }
+            (pilot / "adapter_report.json").write_text(json.dumps(report), encoding="utf-8")
+            result = build_source_bundle(
+                pilot, cache, model_b, schedule, "reviewer-x", now=now,
+            )
+            self.assertEqual(result["status"], "SOURCE_BUNDLE_READY")
+            self.assertEqual(result["entry_count"], 17 + 4)
+            verified = verify_manifest(
+                Path(result["manifest_file"]), Path(result["snapshot_dir"]),
+                window_start=datetime(2026, 12, 22, 16, 0, tzinfo=timezone.utc),
+                cutoff=datetime(2026, 12, 23, 16, 0, tzinfo=timezone.utc),
+                now=now,
+            )
+            self.assertEqual(verified["manifest_sha256"], result["manifest_sha256"])
+            self.assertFalse((pilot / "pilot-16.json").exists())
 
 
 class WeatherCaptureTests(unittest.TestCase):

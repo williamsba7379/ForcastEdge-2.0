@@ -27,10 +27,11 @@ import trial  # noqa: E402
 
 COLLECTOR_REPO = "williamsba7379/ForcastEdge-2.0"
 HANDOFF_STATUS = "AWAITING_INDEPENDENT_RECEIPT"
-RECEIPT_KEYS = (
+RECEIPT_FILE_KEYS = (
     "digest", "lock_sha256", "execution_commit", "source_manifest_sha256",
-    "snapshot_bundle_sha256", "week", "reviewer", "recorded", "source",
+    "snapshot_bundle_sha256", "week", "reviewer", "recorded",
 )
+RECEIPT_KEYS = RECEIPT_FILE_KEYS + ("source",)
 COMMIT_WINDOW_SECONDS = 300
 
 
@@ -187,8 +188,13 @@ def verify_lock_against_handoff(lock_path: Path, handoff: Dict[str, Any]) -> Dic
     return lock
 
 
-def make_receipt_document(handoff: Dict[str, Any], recorded: str, source: str) -> Dict[str, Any]:
-    """Exact receipt document a reviewer commits (reference helper; not collector-run)."""
+def make_receipt_document(handoff: Dict[str, Any], recorded: str) -> Dict[str, Any]:
+    """Exact receipt file a reviewer commits (reference helper; not collector-run).
+
+    The file cannot contain the SHA of the commit that contains it. The reviewer
+    posts the commit comment with the same fields plus the verified ``source``
+    reference computed from the receipt repository, commit SHA and path.
+    """
     return {
         "digest": handoff["canonical_digest"],
         "lock_sha256": handoff["lock_sha256"],
@@ -198,8 +204,18 @@ def make_receipt_document(handoff: Dict[str, Any], recorded: str, source: str) -
         "week": int(handoff["week"]),
         "reviewer": handoff["reviewer"],
         "recorded": recorded,
-        "source": source,
     }
+
+
+def make_comment_receipt(file_receipt: Dict[str, Any], repo: str, commit_sha: str,
+                         path: str) -> Dict[str, Any]:
+    """Add the verified source reference for the commit comment body."""
+    if set(file_receipt) != set(RECEIPT_FILE_KEYS):
+        raise CustodyError("receipt file has wrong or missing keys")
+    repo = _validate_repo(repo)
+    sha = _validate_commit_sha(commit_sha)
+    rel = _validate_rel_path(path)
+    return dict(file_receipt, source=f"github-receipt:{repo.lower()}@{sha}:{rel}")
 
 
 def receipt_comment_body(receipt: Dict[str, Any]) -> str:
@@ -285,8 +301,8 @@ def verify_independent_receipt(handoff: Dict[str, Any], lock_sha256_actual: str,
         receipt = json.loads(raw.decode("utf-8"))
     except Exception as exc:
         raise CustodyError(f"receipt file is not valid JSON: {exc}") from exc
-    if not isinstance(receipt, dict) or set(receipt) != set(RECEIPT_KEYS):
-        raise CustodyError("receipt has wrong or missing keys")
+    if not isinstance(receipt, dict) or set(receipt) != set(RECEIPT_FILE_KEYS):
+        raise CustodyError("receipt file has wrong or missing keys")
     if not isinstance(receipt["digest"], str) or receipt["digest"] != handoff.get("canonical_digest"):
         raise CustodyError("FORGED_RECEIPT: digest does not match the first canonical lock digest")
     if receipt["lock_sha256"] != handoff.get("lock_sha256") or receipt["lock_sha256"] != lock_sha256_actual:
@@ -311,10 +327,7 @@ def verify_independent_receipt(handoff: Dict[str, Any], lock_sha256_actual: str,
     if abs((commit_date - recorded).total_seconds()) > COMMIT_WINDOW_SECONDS:
         raise CustodyError("receipt recorded time disagrees with GitHub commit timestamp")
     expected_source = f"github-receipt:{repo.lower()}@{sha}:{rel}"
-    if receipt["source"] != expected_source:
-        raise CustodyError("receipt source reference does not match the verified commit/file")
-    if not isinstance(receipt["source"], str) or not receipt["source"].strip():
-        raise CustodyError("receipt source is blank")
+    expected_comment_receipt = dict(receipt, source=expected_source)
 
     matching_comments = []
     for comment in comments:
@@ -332,7 +345,7 @@ def verify_independent_receipt(handoff: Dict[str, Any], lock_sha256_actual: str,
             parsed_body = json.loads(body)
         except Exception:
             continue
-        if parsed_body == receipt:
+        if parsed_body == expected_comment_receipt:
             matching_comments.append(comment)
     if not matching_comments:
         raise CustodyError(
@@ -368,7 +381,7 @@ def verify_independent_receipt(handoff: Dict[str, Any], lock_sha256_actual: str,
         "receipt_for_trial": {
             "digest": receipt["digest"],
             "recorded": receipt["recorded"],
-            "source": receipt["source"],
+            "source": expected_source,
         },
         "metadata": {
             "repository": repo,

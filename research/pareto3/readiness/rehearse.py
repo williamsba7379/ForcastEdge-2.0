@@ -33,8 +33,8 @@ from live_adapter import (  # noqa: E402
 from schedule_verify import verify_schedule  # noqa: E402
 from snapshot_manifest import build_manifest, write_manifest_csv, verify_manifest  # noqa: E402
 from custody import (  # noqa: E402
-    COLLECTOR_REPO, CustodyError, make_receipt_document, receipt_comment_body,
-    verify_lock_against_handoff,
+    COLLECTOR_REPO, CustodyError, make_comment_receipt, make_receipt_document,
+    receipt_comment_body, verify_lock_against_handoff,
 )
 from pilot_procedure import (  # noqa: E402
     grade_pilot, lock_pilot, record_missing, repo_head, verify_receipt_pilot,
@@ -146,10 +146,11 @@ class MockGitHub:
             self.comments[key] = []
         else:
             created = comment_date or date_iso
+            full_receipt = make_comment_receipt(receipt, repo, sha, path)
             self.comments[key] = [{
                 "id": comment_id,
                 "commit_id": sha,
-                "body": comment_body if comment_body is not None else receipt_comment_body(receipt),
+                "body": comment_body if comment_body is not None else receipt_comment_body(full_receipt),
                 "user": {"login": comment_author or reviewer},
                 "created_at": created,
                 "updated_at": comment_updated or created,
@@ -476,7 +477,8 @@ def rehearse(cache_source: Path) -> Dict[str, Any]:
             handoff = load_json_unique(pilot_dir / "handoff.json", "handoff")
             receipt_sha = _sha("synthetic-week16-receipt-commit")
             expected_source = f"github-receipt:{RECEIPT_REPO.lower()}@{receipt_sha}:{RECEIPT_PATH}"
-            receipt_doc = make_receipt_document(handoff, iso_z(RECEIPT_RECORDED), expected_source)
+            receipt_doc = make_receipt_document(handoff, iso_z(RECEIPT_RECORDED))
+            comment_doc = make_comment_receipt(receipt_doc, RECEIPT_REPO, receipt_sha, RECEIPT_PATH)
             mock.register(
                 RECEIPT_REPO, receipt_sha, RECEIPT_PATH, receipt_doc, REVIEWER,
                 iso_z(RECEIPT_RECORDED + timedelta(seconds=5)),
@@ -557,11 +559,7 @@ def rehearse(cache_source: Path) -> Dict[str, Any]:
 
             case = fresh_case("case_late_receipt")
             late_sha = _sha("late-receipt-commit")
-            late_doc = make_receipt_document(handoff, iso_z(cutoff), expected_source)
-            mock.register(RECEIPT_REPO, late_sha, RECEIPT_PATH, late_doc, REVIEWER,
-                          iso_z(cutoff - timedelta(seconds=5)), "late synthetic receipt")
-            # Expected source embeds the commit sha; use matching reference.
-            late_doc["source"] = f"github-receipt:{RECEIPT_REPO.lower()}@{late_sha}:{RECEIPT_PATH}"
+            late_doc = make_receipt_document(handoff, iso_z(cutoff))
             mock.register(RECEIPT_REPO, late_sha, RECEIPT_PATH, late_doc, REVIEWER,
                           iso_z(cutoff - timedelta(seconds=5)), "late synthetic receipt")
             _expect_reject(checks, "receipt_late", "late_recorded_receipt_rejected", lambda: grade_pilot(
@@ -582,10 +580,7 @@ def rehearse(cache_source: Path) -> Dict[str, Any]:
 
             case = fresh_case("case_wrong_author")
             wrong_author_sha = _sha("wrong-author-commit")
-            wrong_author_doc = make_receipt_document(
-                handoff, iso_z(RECEIPT_RECORDED),
-                f"github-receipt:{RECEIPT_REPO.lower()}@{wrong_author_sha}:{RECEIPT_PATH}",
-            )
+            wrong_author_doc = make_receipt_document(handoff, iso_z(RECEIPT_RECORDED))
             mock.register(RECEIPT_REPO, wrong_author_sha, RECEIPT_PATH, wrong_author_doc,
                           REVIEWER, iso_z(RECEIPT_RECORDED + timedelta(seconds=5)),
                           "synthetic commit by wrong author", author="someone-else", committer="someone-else")
@@ -598,10 +593,7 @@ def rehearse(cache_source: Path) -> Dict[str, Any]:
 
             case = fresh_case("case_backdated_commit")
             backdated_sha = _sha("backdated-receipt-commit")
-            backdated_doc = make_receipt_document(
-                handoff, iso_z(RECEIPT_RECORDED),
-                f"github-receipt:{RECEIPT_REPO.lower()}@{backdated_sha}:{RECEIPT_PATH}",
-            )
+            backdated_doc = make_receipt_document(handoff, iso_z(RECEIPT_RECORDED))
             mock.register(
                 RECEIPT_REPO, backdated_sha, RECEIPT_PATH, backdated_doc, REVIEWER,
                 iso_z(RECEIPT_RECORDED + timedelta(seconds=5)), "backdated synthetic receipt commit",
@@ -617,10 +609,7 @@ def rehearse(cache_source: Path) -> Dict[str, Any]:
 
             case = fresh_case("case_missing_comment")
             no_comment_sha = _sha("missing-comment-receipt-commit")
-            no_comment_doc = make_receipt_document(
-                handoff, iso_z(RECEIPT_RECORDED),
-                f"github-receipt:{RECEIPT_REPO.lower()}@{no_comment_sha}:{RECEIPT_PATH}",
-            )
+            no_comment_doc = make_receipt_document(handoff, iso_z(RECEIPT_RECORDED))
             mock.register(
                 RECEIPT_REPO, no_comment_sha, RECEIPT_PATH, no_comment_doc, REVIEWER,
                 iso_z(RECEIPT_RECORDED + timedelta(seconds=5)), "receipt commit without server comment",
@@ -636,11 +625,11 @@ def rehearse(cache_source: Path) -> Dict[str, Any]:
 
             case = fresh_case("case_wrong_comment_body")
             wrong_comment_sha = _sha("wrong-comment-body-commit")
-            wrong_comment_doc = make_receipt_document(
-                handoff, iso_z(RECEIPT_RECORDED),
-                f"github-receipt:{RECEIPT_REPO.lower()}@{wrong_comment_sha}:{RECEIPT_PATH}",
+            wrong_comment_doc = make_receipt_document(handoff, iso_z(RECEIPT_RECORDED))
+            wrong_full = make_comment_receipt(
+                wrong_comment_doc, RECEIPT_REPO, wrong_comment_sha, RECEIPT_PATH
             )
-            wrong_comment_body = receipt_comment_body(dict(wrong_comment_doc, digest="0" * 64))
+            wrong_comment_body = receipt_comment_body(dict(wrong_full, digest="0" * 64))
             mock.register(
                 RECEIPT_REPO, wrong_comment_sha, RECEIPT_PATH, wrong_comment_doc, REVIEWER,
                 iso_z(RECEIPT_RECORDED + timedelta(seconds=5)), "receipt commit with wrong comment body",
@@ -656,10 +645,7 @@ def rehearse(cache_source: Path) -> Dict[str, Any]:
 
             case = fresh_case("case_collector_repo")
             collector_sha = _sha("collector-receipt-commit")
-            collector_doc = make_receipt_document(
-                handoff, iso_z(RECEIPT_RECORDED),
-                f"github-receipt:{COLLECTOR_REPO.lower()}@{collector_sha}:{RECEIPT_PATH}",
-            )
+            collector_doc = make_receipt_document(handoff, iso_z(RECEIPT_RECORDED))
             mock.register(COLLECTOR_REPO, collector_sha, RECEIPT_PATH, collector_doc,
                           REVIEWER, iso_z(RECEIPT_RECORDED + timedelta(seconds=5)),
                           "synthetic receipt in collector repository")
@@ -892,6 +878,7 @@ def rehearse(cache_source: Path) -> Dict[str, Any]:
                     "reviewer": REVIEWER,
                     "source": expected_source,
                     "document": receipt_doc,
+                    "comment_document": comment_doc,
                     "verification": verified["status"],
                     "server_comment_id": verified["metadata"].get("server_comment_id"),
                     "server_comment_created_at": verified["metadata"].get("server_comment_created_at"),

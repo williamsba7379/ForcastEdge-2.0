@@ -20,12 +20,17 @@ This package implements the acceptance gates in `research/pareto3/PILOT_READINES
 - `live_adapter.py` - research-only live input adapter producing `slate.json`, `feed.json` and `adapter_report.json` for `trial.py`. It reads frozen Model B only from an immutable production archive; derives B margin and checks its sign agrees with the frozen B pick; runs the pinned calibrated engine (`r21.build_wednesday_features` + `live_predict.predict_snapshot`) for B-FO/B-SO; computes `protection`, `disruption`, `schedule_delta`, `trend`; applies the pinned `Select` rule using engine first-order `matchup`/`rest` (zero on B=FO agreement). It also requires Week 15 complete, a hash-bound manifest covering every loaded file, and a pre-cutoff archived weather document. No network calls.
 - `capture_weather.py` - research-only fetch of the selected week's archived forecasts from the free Open-Meteo Previous Runs API using pre-cutoff lead times; validates everything, replaces the cache weather file and updates the manifest. Fails closed outside the window or if any forecast is missing/late.
 - `snapshot_manifest.py` - hashes source snapshot files and verifies the exact manifest header, SHA-256 values, capture window, publication <= capture, safe relative paths, and rejects unlisted files.
-- `custody.py` - independent first-lock digest custody via a reviewer-owned GitHub repository/commit plus a reviewer commit comment. The repository owner must match the reviewer account and must not be the collector account. Verification checks commit author/committer identity, GitHub commit timestamp, receipt schema, exact receipt in the reviewer's server-timestamped commit comment (`created_at`, unedited, after lock and before cutoff, within 300 seconds of `recorded`), first canonical lock digest, lock hash, execution commit, source manifest hash, snapshot bundle hash, recorded time, source reference, and rejection of collector repositories. No local self-attestation.
+- `prepare_sources.py` - copies all validated primary sources into `<pilot-dir>/source_snapshots/`, writes the hash-bound `source_snapshot_manifest.csv`, and refuses overwrite, outside-window calls, or lock creation. Raw snapshots stay outside the repository.
+- `archive_retrieval.py` - reads the oldest commit that added a production Week 16 archive from GitHub, fetches the original bytes at that commit, requires the production GitHub Actions bot identity and `load_frozen_model_b` acceptance, and reports missing/rejected without creating a lock. Covers Tuesday 04:30 ET and Wednesday 10:15 ET four-model paths; the prospective 16:00Z freeze remains too late.
+- `network_audit.py` - real live probe of Open-Meteo historical Week 16 weather, all 17 nflverse release assets, ESPN production and alternate hosts, and GitHub identity/reviewer availability. Read-only; writes no cache or pilot file.
+- `server_receipt_rehearsal.py` - posts and reads back a real GitHub commit comment on a clearly marked synthetic rehearsal commit, then confirms the independent verifier rejects it because the repository is collector-owned. Not an official receipt.
+- `COMMANDS_WEEK16.md` - exact copy-paste commands for December 22–23, including window guard, fresh fetch, pre-cutoff weather, archive retrieval, adapter, source bundle, lock, reviewer receipt/comment, missing-week record, official finals and grading.
+- `custody.py` - independent first-lock digest custody via a reviewer-owned GitHub repository/commit plus a reviewer commit comment. The receipt file has 8 keys (`digest`, `lock_sha256`, `execution_commit`, `source_manifest_sha256`, `snapshot_bundle_sha256`, `week`, `reviewer`, `recorded`); it does not contain its own commit SHA, so a real commit can be created. The reviewer posts a commit comment with the same 8 keys plus `source = github-receipt:<owner/repo>@<commit-sha>:<path>`. The repository owner must match the reviewer account and must not be the collector account. Verification checks commit author/committer identity, GitHub commit timestamp, exact receipt file schema, exact comment JSON (`created_at`, unedited, after lock and before cutoff, within 300 seconds of `recorded`), first canonical lock digest, lock hash, execution commit, source manifest hash, snapshot bundle hash, recorded time, source reference, and rejection of collector repositories. No local self-attestation.
 - `pilot_procedure.py` - complete operator wrapper: `lock`, `verify-receipt`, `grade`, `missing`. Only `grade` passes the verified receipt (exactly `digest`, `recorded`, `source`) to `trial.grade` after re-verifying local lock, source manifest and receipt. Duplicate locks/grades/missing records are rejected.
 - `deadline_plan.py` - research-only classification of production slots against cutoff and operational checkpoints. Does not edit production.
 - `rehearse.py` - synthetic Week 16 end-to-end rehearsal and 30-check fail-closed matrix in a temporary directory. Does not write any real lock into the repository.
 - `verify_history.py` - read-only exact reproduction check of all 175 historical 2026 Week 3-14 ledger rows through the adapter.
-- `test_readiness.py` - 24 focused self-contained unit tests for schedule verification, manifests, frozen archive schemas/fail-closed cases, weather lead/fields/window, cache manifest completeness, Week 15 completeness, deadline plan, weather capture, windows and custody.
+- `test_readiness.py` - 27 focused self-contained unit tests for schedule verification, manifests, frozen archive schemas/fail-closed cases, weather lead/fields/window, cache manifest completeness, Week 15 completeness, deadline plan, weather capture, source bundle creation, Tuesday/Wednesday archive retrieval, windows and custody.
 - `results/` - logs and JSON results from the audit runs.
 - `REPORT.md` - final readiness findings, logs summary, test results and GO/NO-GO certification.
 
@@ -54,9 +59,16 @@ Frozen Model B archive: one of the two production schemas, original and immutabl
 
 ## Commands
 
-Run from `research/pareto3/readiness` with `PYTHONDONTWRITEBYTECODE=1`:
+Run from `research/pareto3/readiness` with `PYTHONDONTWRITEBYTECODE=1`. For complete copy-paste commands for December 22-23, use `COMMANDS_WEEK16.md`:
 
 ```sh
+# Pre-window live network audit (historical weather, nflverse, ESPN, reviewer availability)
+python3 network_audit.py --out results/network_reachability.json
+
+# Live check/retrieval of an original Week 16 Model B archive (no lock)
+python3 archive_retrieval.py --branch main --schema four-model \
+  --save-archive <pilot-dir>/model_b_2026_week16.json
+
 # Independent schedule check
 python3 schedule_verify.py --schedule ../../../data/nfl-schedule.json \
   --independent-schedule <cache>/games.csv.gz --out <out>/schedule.json
@@ -69,6 +81,13 @@ python3 live_adapter.py --schedule ../../../data/nfl-schedule.json \
   --independent-schedule <cache>/games.csv.gz --frozen-b <production-week16.json> \
   --cache-dir <cache> --weather-cache <cache>/weather_pregame.json \
   --evidence-file <reviewed-evidence.json> --out-dir <pilot-dir>
+
+# Build hash-bound source snapshots and manifest in the pilot directory
+python3 prepare_sources.py --pilot-dir <pilot-dir> --cache-dir <cache> \
+  --model-b <pilot-dir>/model_b_2026_week16.json \
+  --schedule ../../../data/nfl-schedule.json --reviewer <reviewer> \
+  --model-b-commit <model-b-commit-sha> \
+  --model-b-repo-path data/four-model-head-to-head/2026-week-16.json
 
 # Operator lock (only inside window, before cutoff): writes pilot-16.json + handoff.json
 python3 pilot_procedure.py lock --dir <pilot-dir> \
@@ -97,10 +116,10 @@ python3 deadline_plan.py --week 16 --out results/deadline_resolution.json
 
 1. Collector runs `lock`; the lock must be created after window start and strictly before cutoff.
 2. Handoff (`handoff.json`) contains `canonical_digest` (first lock digest), `lock_sha256`, `execution_commit`, `source_manifest_sha256`, `snapshot_bundle_sha256`, `locked`, `cutoff`, `collector`, `reviewer`.
-3. Reviewer must commit a receipt outside collector control in a repository owned by the reviewer's GitHub account (repository owner must equal the reviewer handle; collector account repositories are rejected) with exact keys:
-   `digest`, `lock_sha256`, `execution_commit`, `source_manifest_sha256`, `snapshot_bundle_sha256`, `week`, `reviewer`, `recorded`, `source`.
-   `source` must be `github-receipt:<owner/repo>@<commit-sha>:<path>` (lowercase repo).
-4. Reviewer must also post a commit comment on that receipt commit containing the exact receipt JSON (`custody.receipt_comment_body(receipt)` compact sorted JSON). The verifier reads the GitHub API commit-comment list and requires the reviewer as comment author, exact JSON match, `updated_at == created_at`, and server `created_at` after lock and strictly before cutoff, within 300 seconds of `recorded`. A backdated commit without a pre-cutoff server comment is rejected.
+3. Reviewer must commit a receipt outside collector control in a repository owned by the reviewer's GitHub account (repository owner must equal the reviewer handle; collector account repositories are rejected) with exact 8 keys:
+   `digest`, `lock_sha256`, `execution_commit`, `source_manifest_sha256`, `snapshot_bundle_sha256`, `week`, `reviewer`, `recorded`.
+   The file cannot contain its own commit SHA. After committing, the reviewer posts a commit comment with those same 8 keys plus `source` set to `github-receipt:<owner/repo>@<commit-sha>:<path>` (lowercase repo).
+4. Reviewer must post that commit comment on the receipt commit as exact compact sorted JSON (`custody.make_comment_receipt` + `custody.receipt_comment_body`). The verifier reads the GitHub API commit-comment list and requires the reviewer as comment author, exact JSON match with the computed source, `updated_at == created_at`, and server `created_at` after lock and strictly before cutoff, within 300 seconds of `recorded`. A backdated commit without a pre-cutoff server comment is rejected.
 5. The GitHub commit timestamp and server comment time must both be after lock and strictly before cutoff. Reviewer retains original files; no local self-attestation.
 6. Collector verifies the receipt via GitHub API before `grade`; missing/forged/replaced/late/wrong-author/collector-repo/backdated-comment/missing-comment receipts are rejected and no grade file is written. If the reviewer is unavailable, record missing week.
 
@@ -122,4 +141,11 @@ PYTHONDONTWRITEBYTECODE=1 python3 verify_history.py --cache-dir <workspace>/mode
 sh ../../pareto3/replay.sh   # from readiness_work root: sh research/pareto3/replay.sh
 ```
 
-Expected: 24/24 unit tests, 30/30 rehearsal checks, 175/175 historical rows exact, existing replay 55/55 tests pass and `baseline.sha256` still matches. The existing replay needs untracked `raw/` reconstructed inputs; `raw/` is not committed.
+Expected: 27/27 unit tests, 30/30 rehearsal checks, 175/175 historical rows exact, existing replay 55/55 tests pass and `baseline.sha256` still matches. The existing replay needs untracked `raw/` reconstructed inputs; `raw/` is not committed.
+
+## Final infrastructure rehearsal results (2026-12-20)
+
+- `network_audit.py`: Open-Meteo historical 2025 Week 16 fixture PASS (16 games, lead days 2–6); nflverse 17/17 assets reachable; ESPN alternate public host returned all 16 approved Week 16 IDs; ESPN production host `site.api.espn.com` returned HTTP 403 from this machine; no separate reviewer GitHub account/repo available.
+- `archive_retrieval.py`: live checks on `main` and the upstream research branch returned `MISSING` for both four-model and prospective Week 16 archives. Tuesday and Wednesday archive retrieval paths pass with synthetic fixtures in `test_readiness.py`.
+- Real GitHub server-timestamped rehearsal: a synthetic receipt file and matching commit comment were posted on a clearly labeled rehearsal commit in `williamsba7379/ForcastEdge-2.0`; the independent verifier rejected it because the repository is collector-owned. See `results/server_timestamp_rehearsal.json`.
+- No real Week 16 lock, official receipt, or grade exists. Real pilot remains **NO-GO** until an eligible original Model B archive and an independent reviewer-owned GitHub account/repository are available before cutoff.
