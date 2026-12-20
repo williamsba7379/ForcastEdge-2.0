@@ -1,0 +1,17 @@
+model,mode,family,observed_units,p_raw,p_holm,p_bh
+movement,full,baseline,-41.678377,0.6,,
+movement,select,baseline,10.884682,0.0592,,
+market_disruption,full,challenger,-27.861195,0.4084,1.0,0.621542
+market_disruption,select,challenger,16.289008,0.0246,0.3444,0.21385
+market_agreement_only,full,challenger,-31.820485,0.44875,1.0,0.621542
+market_agreement_only,select,challenger,13.758433,0.03055,0.39715,0.21385
+market_agreement,full,challenger,-25.789509,0.40435,1.0,0.621542
+market_agreement,select,challenger,-0.642741,0.19975,1.0,0.466083
+market_situation,full,challenger,-57.960824,0.82035,1.0,0.82035
+market_situation,select,challenger,-12.087596,0.53275,1.0,0.621542
+selective_movement,full,challenger,-41.678377,0.6,1.0,0.646154
+selective_movement,select,challenger,10.884682,0.0592,0.7104,0.228375
+calibrated_movement,full,challenger,-36.397771,0.5277,1.0,0.621542
+calibrated_movement,select,challenger,10.1802,0.06525,0.71775,0.228375
+calibrated_verified,full,challenger,-17.738744,0.1991,1.0,0.466083
+calibrated_verified,select,challenger,-0.114778,0.34515,1.0,0.621542

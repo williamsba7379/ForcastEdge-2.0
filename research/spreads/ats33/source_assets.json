@@ -1,0 +1,118 @@
+{
+  "assets": {
+    "injuries_2023.csv.gz": {
+      "sha256": "fc8468eeeaff24151ee94d5d718116cee2baceee07b3ee151c4d42a6aec763e2",
+      "size": 140729,
+      "updated_at": "2024-09-04T07:15:42Z",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2023.csv.gz",
+      "used_for": "validity diagnostic only; not a model feature"
+    },
+    "injuries_2024.csv.gz": {
+      "sha256": "7fe70c7b1ec165e2fcdf57f29034f8ec104875071600e30eafdb1849591e2a45",
+      "size": 157383,
+      "updated_at": "2025-02-13T07:16:35Z",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2024.csv.gz",
+      "used_for": "validity diagnostic only; not a model feature"
+    },
+    "injuries_2025.csv.gz": {
+      "sha256": "6f1a882aa738b685dac09f15f67bc1f891c9bc258148c98138f8589c9b08300b",
+      "size": 127360,
+      "updated_at": "2026-09-07T12:23:41Z",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2025.csv.gz",
+      "used_for": "validity diagnostic only; not a model feature"
+    },
+    "injuries_2026.csv.gz": {
+      "sha256": "e2f2e16b5e4ff31f0f6c9de284c66c0383589a8385997a8114af4848285efa81",
+      "size": 105804,
+      "updated_at": "2026-12-19T17:01:20Z",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2026.csv.gz",
+      "used_for": "validity diagnostic only; not a model feature"
+    },
+    "stats_player_reg_2023.csv.gz": {
+      "sha256": "16411dad887584a921405968e0e60e015fa3e5be587fb897c3b62ccae2ecce36",
+      "size": 149796,
+      "updated_at": "2025-01-13T13:20:56Z",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/player_stats/stats_player_reg_2023.csv.gz",
+      "used_for": "validity diagnostic only; not a model feature"
+    },
+    "stats_player_reg_2024.csv.gz": {
+      "sha256": "0a1c20fc2931d81967177037144cb4c29157917e6be653dc517a12b0c77d9e54",
+      "size": 152616,
+      "updated_at": "2025-04-16T04:34:30Z",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/player_stats/stats_player_reg_2024.csv.gz",
+      "used_for": "validity diagnostic only; not a model feature"
+    },
+    "stats_player_week_2022.csv.gz": {
+      "sha256": "301d317fd7f186ff86abb31fb603180aa3332fade9ba7ce2999e267723927140",
+      "size": 1241009,
+      "updated_at": "2026-12-17T13:04:40Z",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2022.csv.gz",
+      "used_for": "base QB diffs in ats32/features.csv (event-time prior games only)"
+    },
+    "stats_player_week_2023.csv.gz": {
+      "sha256": "2d29133e90f92c8b66723c9ba66e7976e331885933040e74530a76b1c4fd115c",
+      "size": 1168901,
+      "updated_at": "2025-05-06T16:35:50Z",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/player_stats/stats_player_week_2023.csv.gz",
+      "used_for": "base QB diffs in ats32/features.csv (event-time prior games only)"
+    },
+    "stats_player_week_2024.csv.gz": {
+      "sha256": "6c3e4ff2648bd388d404ba34ffbb6d9714b677782f230585ba4975868131f7f5",
+      "size": 1176388,
+      "updated_at": "2025-05-06T16:35:37Z",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/player_stats/stats_player_week_2024.csv.gz",
+      "used_for": "base QB diffs in ats32/features.csv (event-time prior games only)"
+    },
+    "stats_player_week_2025.csv.gz": {
+      "sha256": "f1d4ae78726f8164b13ad60d1ee8c264753d92d266dc1f2f45a6086c0a21816a",
+      "size": 1262001,
+      "updated_at": "2026-12-17T13:05:59Z",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2025.csv.gz",
+      "used_for": "base QB diffs in ats32/features.csv (event-time prior games only)"
+    },
+    "stats_player_week_2026.csv.gz": {
+      "sha256": "60a929f1cf535642c350dec5a2965193f47c9b35cb31432ba6bebc382317d8bf",
+      "size": 940091,
+      "updated_at": "2026-12-19T10:02:17Z",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv.gz",
+      "used_for": "base QB diffs in ats32/features.csv (event-time prior games only)"
+    },
+    "stats_team_week_2022.csv.gz": {
+      "sha256": "93a2c7c5489e49b1e29c6fd47134b7bb08f36d87d124688a32e5f0d950ea716d",
+      "size": 76557,
+      "updated_at": "2026-12-17T13:04:42Z",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_team/stats_team_week_2022.csv.gz",
+      "used_for": "T1 prior team rates; base team diffs in ats32/features.csv"
+    },
+    "stats_team_week_2023.csv.gz": {
+      "sha256": "21de2fbd591f96e0a955c5dcc92eda92ae0b721c202e58d893d4391e65c410a2",
+      "size": 62155,
+      "updated_at": "2025-01-13T13:20:38Z",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/player_stats/stats_team_week_2023.csv.gz",
+      "used_for": "T1 prior team rates; base team diffs in ats32/features.csv"
+    },
+    "stats_team_week_2024.csv.gz": {
+      "sha256": "362969b31b4b327664ef8d3189d8133d646e67e677bd79281098f80402bfeffb",
+      "size": 61600,
+      "updated_at": "2025-05-06T16:35:39Z",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/player_stats/stats_team_week_2024.csv.gz",
+      "used_for": "T1 prior team rates; base team diffs in ats32/features.csv"
+    },
+    "stats_team_week_2025.csv.gz": {
+      "sha256": "ba9146b80301433caed848df7d03d53efd47607493c96971108eb29ade6af947",
+      "size": 76538,
+      "updated_at": "2026-12-17T13:06:01Z",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_team/stats_team_week_2025.csv.gz",
+      "used_for": "T1 prior team rates; base team diffs in ats32/features.csv"
+    },
+    "stats_team_week_2026.csv.gz": {
+      "sha256": "bbedfd475cef7530e9a8339fa255ee0bc53c57ef6a0ab0ebda92152492edf03f",
+      "size": 56825,
+      "updated_at": "2026-12-19T10:02:19Z",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_team/stats_team_week_2026.csv.gz",
+      "used_for": "T1 prior team rates; base team diffs in ats32/features.csv"
+    }
+  },
+  "created_utc": "2026-12-20T03:04:19Z",
+  "note": "Assets used to build ATS 3.3 features. Team weekly files are used for T1 prior-only interactions; player/QB, weather and injury metadata are documented for validity only."
+}
