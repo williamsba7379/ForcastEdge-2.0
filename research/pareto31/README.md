@@ -45,7 +45,10 @@ exactly these keys:
 - `canonical_digest` and `lock_sha256` bind the exact prediction lock.
 - `model_b_sha256` binds the exact original frozen Model B archive.
 - `source_manifest_sha256` and `snapshot_bundle_sha256` bind the exact source
-  snapshots.
+  snapshots. If `--source-manifest` and `--snapshot-dir` are supplied to
+  `verify`, the verifier also recomputes every listed snapshot hash, rejects
+  unlisted files, and requires the actual manifest SHA-256 and snapshot bundle
+  SHA-256 to equal the binding values.
 - For a real binding (`rehearsal = false`), `cutoff` must be the official
   2026-12-23T16:00:00Z cutoff (or the same Wednesday cutoff in later weeks) and
   `locked` must be inside the 24-hour capture window before cutoff.
@@ -176,6 +179,8 @@ python3 timestamp_procedure.py verify \
   --handoff "$PILOT_DIR/handoff.json" \
   --lock "$PILOT_DIR/pilot-16.json" \
   --model-b "$PILOT_DIR/model_b_2026_week16.json" \
+  --source-manifest "$PILOT_DIR/source_snapshot_manifest.csv" \
+  --snapshot-dir "$PILOT_DIR/source_snapshots" \
   --out "$PILOT_DIR/timestamp_custody_verification.json"
 ```
 

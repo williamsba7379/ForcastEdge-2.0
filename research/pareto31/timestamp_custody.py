@@ -278,15 +278,34 @@ def load_binding(path: Path) -> Dict[str, Any]:
     return obj
 
 
+def _load_snapshot_manifest_module():
+    import importlib.util
+
+    path = Path(__file__).resolve().parent.parent / "pareto3" / "readiness" / "snapshot_manifest.py"
+    if not path.is_file():
+        raise CustodyError("SOURCE_BUNDLE_MISMATCH", f"snapshot manifest verifier is missing: {path}")
+    spec = importlib.util.spec_from_file_location("pareto3_snapshot_manifest", path)
+    if spec is None or spec.loader is None:
+        raise CustodyError("SOURCE_BUNDLE_MISMATCH", "cannot load snapshot manifest verifier")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
 def verify_binding_materials(
     binding: Dict[str, Any],
     *,
     handoff: Optional[Dict[str, Any]] = None,
     lock_path: Optional[Path] = None,
     model_b_path: Optional[Path] = None,
+    manifest_path: Optional[Path] = None,
+    snapshot_dir: Optional[Path] = None,
+    now: Optional[datetime] = None,
 ) -> Dict[str, Any]:
-    """Re-check the binding against the retained lock, handoff and Model B file."""
+    """Re-check the binding against the retained lock, handoff, Model B and source bundle."""
     validate_binding(binding)
+    if (manifest_path is None) != (snapshot_dir is None):
+        raise CustodyError("INVALID_ARGUMENT", "manifest_path and snapshot_dir must be supplied together")
     checked: Dict[str, Any] = {}
     if handoff is not None:
         if not isinstance(handoff, dict):
@@ -321,6 +340,27 @@ def verify_binding_materials(
         if sha256_file(model_b_path) != binding["model_b_sha256"]:
             raise CustodyError("BINDING_MISMATCH", "Model B archive SHA-256 differs from binding")
         checked["model_b_match"] = True
+    if manifest_path is not None:
+        module = _load_snapshot_manifest_module()
+        cutoff = parse_utc(binding["cutoff"], "binding.cutoff")
+        check_now = now or utc_now()
+        if check_now.tzinfo is None:
+            raise CustodyError("INVALID_TIME", "now must be timezone-aware")
+        window_start = None if binding["rehearsal"] else pilot_window(binding["week"])[0]
+        try:
+            info = module.verify_manifest(
+                Path(manifest_path), Path(snapshot_dir),
+                window_start=window_start, cutoff=cutoff, now=check_now,
+            )
+        except Exception as exc:
+            raise CustodyError("SOURCE_BUNDLE_MISMATCH", str(exc)) from exc
+        if info["manifest_sha256"] != binding["source_manifest_sha256"]:
+            raise CustodyError("SOURCE_BUNDLE_MISMATCH", "source manifest SHA-256 differs from binding")
+        if info["bundle_sha256"] != binding["snapshot_bundle_sha256"]:
+            raise CustodyError("SOURCE_BUNDLE_MISMATCH", "snapshot bundle SHA-256 differs from binding")
+        checked["source_manifest_match"] = True
+        checked["snapshot_bundle_match"] = True
+        checked["source_snapshot_count"] = info["entry_count"]
     return checked
 
 
@@ -1549,6 +1589,8 @@ def verify_timestamp_bundle(
     handoff: Optional[Dict[str, Any]] = None,
     lock_path: Optional[Path] = None,
     model_b_path: Optional[Path] = None,
+    manifest_path: Optional[Path] = None,
+    snapshot_dir: Optional[Path] = None,
     header_provider: Optional[Callable[[int], Dict[str, Any]]] = None,
 ) -> Dict[str, Any]:
     """Verify one timestamp custody bundle against exact prediction/source hashes."""
@@ -1565,7 +1607,8 @@ def verify_timestamp_bundle(
             "synthetic rehearsal binding is rejected for official custody; pass explicit rehearsal policy only for tests",
         )
     materials = verify_binding_materials(
-        binding, handoff=handoff, lock_path=lock_path, model_b_path=model_b_path
+        binding, handoff=handoff, lock_path=lock_path, model_b_path=model_b_path,
+        manifest_path=manifest_path, snapshot_dir=snapshot_dir, now=now,
     )
     binding_sha = sha256_file(Path(binding_path))
 

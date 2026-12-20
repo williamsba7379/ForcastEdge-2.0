@@ -127,6 +127,8 @@ def write_binding_fixture(
     rehearsal: bool = True,
     week: int = 16,
     tag: str = "A",
+    source_manifest_sha256: str = "b" * 64,
+    snapshot_bundle_sha256: str = "c" * 64,
 ):
     directory.mkdir(parents=True, exist_ok=True)
     lock = {
@@ -151,9 +153,9 @@ def write_binding_fixture(
         "canonical_digest": tc.canonical_lock_digest(lock),
         "execution_commit": "a" * 40,
         "source_manifest_file": "source_snapshot_manifest.csv",
-        "source_manifest_sha256": "b" * 64,
+        "source_manifest_sha256": source_manifest_sha256,
         "snapshot_dir": "source_snapshots",
-        "snapshot_bundle_sha256": "c" * 64,
+        "snapshot_bundle_sha256": snapshot_bundle_sha256,
         "collector": "collector-test",
         "reviewer": "reviewer-test",
     }
@@ -289,6 +291,38 @@ class TimestampCustodyTests(unittest.TestCase):
         with self.assertRaises(tc.CustodyError) as ctx:
             tc.verify_binding_materials(binding, model_b_path=fx["model_b_path"])
         self.assertEqual(ctx.exception.code, "BINDING_MISMATCH")
+
+    def test_source_manifest_and_snapshot_bundle_binding(self):
+        directory = self.tmp / "source_bind"
+        snap_dir = directory / "source_snapshots"
+        snap_dir.mkdir(parents=True)
+        snapshot = snap_dir / "doc.txt"
+        snapshot.write_text("synthetic source snapshot\n", encoding="utf-8")
+        digest = tc.sha256_file(snapshot)
+        captured = tc.iso_z(self.now - timedelta(minutes=1))
+        manifest = directory / "source_snapshot_manifest.csv"
+        manifest.write_text(
+            "source_id,team,game,evidence_type,source_url,source_published_utc,captured_utc,snapshot_file,sha256,reviewer_id,reviewed_official,notes\n"
+            f"s1,,,raw,https://example.com/source,,{captured},doc.txt,{digest},tester,false,synthetic test row\n",
+            encoding="utf-8",
+        )
+        bundle = hashlib.sha256(f"doc.txt:{digest}".encode("utf-8")).hexdigest()
+        fx = write_binding_fixture(
+            directory, locked=self.now - timedelta(hours=1), cutoff=self.now + timedelta(hours=1),
+            source_manifest_sha256=tc.sha256_file(manifest), snapshot_bundle_sha256=bundle,
+        )
+        checked = tc.verify_binding_materials(
+            fx["binding"], manifest_path=manifest, snapshot_dir=snap_dir, now=self.now,
+        )
+        self.assertTrue(checked["source_manifest_match"])
+        self.assertTrue(checked["snapshot_bundle_match"])
+        self.assertEqual(checked["source_snapshot_count"], 1)
+        snapshot.write_text("tampered source snapshot\n", encoding="utf-8")
+        with self.assertRaises(tc.CustodyError) as ctx:
+            tc.verify_binding_materials(
+                fx["binding"], manifest_path=manifest, snapshot_dir=snap_dir, now=self.now,
+            )
+        self.assertEqual(ctx.exception.code, "SOURCE_BUNDLE_MISMATCH")
 
     def test_real_binding_enforces_december_23_window(self):
         locked = datetime(2026, 12, 23, 15, 0, tzinfo=UTC)

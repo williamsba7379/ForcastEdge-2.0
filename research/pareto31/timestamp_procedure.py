@@ -77,6 +77,8 @@ def main(argv: List[str] | None = None) -> int:
     p_verify.add_argument("--handoff", type=Path)
     p_verify.add_argument("--lock", type=Path)
     p_verify.add_argument("--model-b", type=Path)
+    p_verify.add_argument("--source-manifest", type=Path, help="Pareto 3.0 source_snapshot_manifest.csv")
+    p_verify.add_argument("--snapshot-dir", type=Path, help="Pareto 3.0 source_snapshots directory")
     p_verify.add_argument("--out", type=Path)
 
     args = parser.parse_args(argv)
@@ -173,6 +175,8 @@ def main(argv: List[str] | None = None) -> int:
                 handoff=handoff,
                 lock_path=args.lock,
                 model_b_path=args.model_b,
+                manifest_path=args.source_manifest,
+                snapshot_dir=args.snapshot_dir,
             )
             text = json.dumps(result, sort_keys=True, indent=2) + "\n"
             if args.out:
