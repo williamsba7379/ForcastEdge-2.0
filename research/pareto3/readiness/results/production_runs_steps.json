@@ -1,0 +1,248 @@
+[
+  {
+    "conclusion": "failure",
+    "job": "verify",
+    "job_id": 153885748932,
+    "run": 49928568542,
+    "steps": [
+      [
+        "Set up job",
+        "success"
+      ],
+      [
+        "Run actions/checkout@v4",
+        "success"
+      ],
+      [
+        "Independently verify delivery or fail the Actions check",
+        "failure"
+      ],
+      [
+        "Post Run actions/checkout@v4",
+        "success"
+      ],
+      [
+        "Complete job",
+        "success"
+      ]
+    ]
+  },
+  {
+    "conclusion": "skipped",
+    "job": "prepare",
+    "job_id": 153885752291,
+    "run": 49928568542,
+    "steps": []
+  },
+  {
+    "conclusion": "skipped",
+    "job": "deliver",
+    "job_id": 153885753776,
+    "run": 49928568542,
+    "steps": []
+  },
+  {
+    "conclusion": "failure",
+    "job": "verify",
+    "job_id": 153883056224,
+    "run": 49927789783,
+    "steps": [
+      [
+        "Set up job",
+        "success"
+      ],
+      [
+        "Run actions/checkout@v4",
+        "success"
+      ],
+      [
+        "Independently verify delivery or fail the Actions check",
+        "failure"
+      ],
+      [
+        "Post Run actions/checkout@v4",
+        "success"
+      ],
+      [
+        "Complete job",
+        "success"
+      ]
+    ]
+  },
+  {
+    "conclusion": "skipped",
+    "job": "deliver",
+    "job_id": 153883059068,
+    "run": 49927789783,
+    "steps": []
+  },
+  {
+    "conclusion": "skipped",
+    "job": "prepare",
+    "job_id": 153883059594,
+    "run": 49927789783,
+    "steps": []
+  },
+  {
+    "conclusion": "failure",
+    "job": "deliver",
+    "job_id": 153879632576,
+    "run": 49926779829,
+    "steps": [
+      [
+        "Set up job",
+        "success"
+      ],
+      [
+        "Run actions/checkout@v4",
+        "success"
+      ],
+      [
+        "Run python3 scripts/nfl_wednesday_delivery.py gate \"$SLOT\"",
+        "failure"
+      ],
+      [
+        "Run python3 scripts/nfl_wednesday_delivery.py deliver \"$SLOT\" --archive \"$RUNNER_TEMP/four-model-review.tar.gz\"",
+        "skipped"
+      ],
+      [
+        "Upload the Wednesday review archive",
+        "skipped"
+      ],
+      [
+        "Verify publication receipt",
+        "skipped"
+      ],
+      [
+        "Post Run actions/checkout@v4",
+        "success"
+      ],
+      [
+        "Complete job",
+        "success"
+      ]
+    ]
+  },
+  {
+    "conclusion": "skipped",
+    "job": "prepare",
+    "job_id": 153879634975,
+    "run": 49926779829,
+    "steps": []
+  },
+  {
+    "conclusion": "skipped",
+    "job": "verify",
+    "job_id": 153879635440,
+    "run": 49926779829,
+    "steps": []
+  },
+  {
+    "conclusion": "failure",
+    "job": "compare",
+    "job_id": 153880306344,
+    "run": 49926986335,
+    "steps": [
+      [
+        "Set up job",
+        "success"
+      ],
+      [
+        "Run actions/checkout@v4",
+        "success"
+      ],
+      [
+        "Freeze or grade identical NFL games",
+        "success"
+      ],
+      [
+        "Grade frozen four-model totals when final scores are available",
+        "failure"
+      ],
+      [
+        "Commit immutable picks and updated results",
+        "skipped"
+      ],
+      [
+        "Post Run actions/checkout@v4",
+        "success"
+      ],
+      [
+        "Complete job",
+        "success"
+      ]
+    ]
+  },
+  {
+    "conclusion": "failure",
+    "job": "compare",
+    "job_id": 153864857410,
+    "run": 49922584659,
+    "steps": [
+      [
+        "Set up job",
+        "success"
+      ],
+      [
+        "Run actions/checkout@v4",
+        "success"
+      ],
+      [
+        "Freeze or grade identical NFL games",
+        "success"
+      ],
+      [
+        "Grade frozen four-model totals when final scores are available",
+        "failure"
+      ],
+      [
+        "Commit immutable picks and updated results",
+        "skipped"
+      ],
+      [
+        "Post Run actions/checkout@v4",
+        "success"
+      ],
+      [
+        "Complete job",
+        "success"
+      ]
+    ]
+  },
+  {
+    "conclusion": "success",
+    "job": "head-to-head",
+    "job_id": 153859878535,
+    "run": 49921157446,
+    "steps": [
+      [
+        "Set up job",
+        "success"
+      ],
+      [
+        "Run actions/checkout@v4",
+        "success"
+      ],
+      [
+        "Determine run phase at 11 AM Eastern",
+        "success"
+      ],
+      [
+        "Freeze pregame predictions or grade completed games",
+        "skipped"
+      ],
+      [
+        "Save prospective records",
+        "skipped"
+      ],
+      [
+        "Post Run actions/checkout@v4",
+        "success"
+      ],
+      [
+        "Complete job",
+        "success"
+      ]
+    ]
+  }
+]

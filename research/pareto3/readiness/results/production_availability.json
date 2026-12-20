@@ -1,0 +1,814 @@
+{
+  "archives": {
+    "main": {
+      "branch": "main",
+      "dirs": {
+        "data/four-model-head-to-head": {
+          "count": 16,
+          "exists": true,
+          "names": [
+            "2026-week-8-all-four-rerun-oct-28.json",
+            "2026-week-8-qb-official-source-review.json",
+            "2026-week-8-qb-verification-triage.json",
+            "2026-week-8-refresh-20261028T231629Z.json",
+            "2026-week-8-refresh-20261028T231747Z.json",
+            "2026-week-8-refresh-20261029T035129Z.json",
+            "2026-week-8-refresh-20261029T035514Z.json",
+            "2026-week-8-refresh-20261029T074120Z.json",
+            "2026-week-8-refresh-20261029T083609Z.json",
+            "2026-week-8-results-report.json",
+            "2026-week-8-totals-graded.json",
+            "2026-week-8-totals-market-comparison.json",
+            "2026-week-8-totals-research.json",
+            "2026-week-8-updated-oct-28.json",
+            "2026-week-8-validated-pool-card.json",
+            "2026-week-8.json"
+          ]
+        },
+        "data/model-c-automated-draft.json": {
+          "exists": true,
+          "name": "model-c-automated-draft.json",
+          "sha": "e707b78c8810281250d9981c9d97b7128a00d2cb",
+          "size": 228614
+        },
+        "data/prospective-head-to-head": {
+          "count": 4,
+          "exists": true,
+          "names": [
+            "2026-10-22.json",
+            "2026-10-29.json",
+            "2026-11-05.json",
+            "2026-11-12.json"
+          ]
+        }
+      },
+      "four_model_frozen_cards": [
+        "2026-week-8.json"
+      ],
+      "latest_four_model_card": "2026-week-8.json",
+      "latest_prospective": "2026-11-12.json",
+      "prospective_snapshots": [
+        "2026-10-22.json",
+        "2026-10-29.json",
+        "2026-11-05.json",
+        "2026-11-12.json"
+      ],
+      "week16_four_model_present": false,
+      "week16_prospective_present": false
+    },
+    "research_branch": {
+      "branch": "research/pareto3-pilot-readiness-20261219",
+      "dirs": {
+        "data/four-model-head-to-head": {
+          "count": 16,
+          "exists": true,
+          "names": [
+            "2026-week-8-all-four-rerun-oct-28.json",
+            "2026-week-8-qb-official-source-review.json",
+            "2026-week-8-qb-verification-triage.json",
+            "2026-week-8-refresh-20261028T231629Z.json",
+            "2026-week-8-refresh-20261028T231747Z.json",
+            "2026-week-8-refresh-20261029T035129Z.json",
+            "2026-week-8-refresh-20261029T035514Z.json",
+            "2026-week-8-refresh-20261029T074120Z.json",
+            "2026-week-8-refresh-20261029T083609Z.json",
+            "2026-week-8-results-report.json",
+            "2026-week-8-totals-graded.json",
+            "2026-week-8-totals-market-comparison.json",
+            "2026-week-8-totals-research.json",
+            "2026-week-8-updated-oct-28.json",
+            "2026-week-8-validated-pool-card.json",
+            "2026-week-8.json"
+          ]
+        },
+        "data/model-c-automated-draft.json": {
+          "exists": true,
+          "name": "model-c-automated-draft.json",
+          "sha": "e707b78c8810281250d9981c9d97b7128a00d2cb",
+          "size": 228614
+        },
+        "data/prospective-head-to-head": {
+          "count": 4,
+          "exists": true,
+          "names": [
+            "2026-10-22.json",
+            "2026-10-29.json",
+            "2026-11-05.json",
+            "2026-11-12.json"
+          ]
+        }
+      },
+      "four_model_frozen_cards": [
+        "2026-week-8.json"
+      ],
+      "latest_four_model_card": "2026-week-8.json",
+      "latest_prospective": "2026-11-12.json",
+      "prospective_snapshots": [
+        "2026-10-22.json",
+        "2026-10-29.json",
+        "2026-11-05.json",
+        "2026-11-12.json"
+      ],
+      "week16_four_model_present": false,
+      "week16_prospective_present": false
+    }
+  },
+  "artifacts": {
+    "latest_ten": [
+      {
+        "created_at": "2026-12-19T23:59:48Z",
+        "name": "github-pages",
+        "workflow_run_id": 50556701795
+      },
+      {
+        "created_at": "2026-12-19T23:52:06Z",
+        "name": "github-pages",
+        "workflow_run_id": 50556014201
+      },
+      {
+        "created_at": "2026-12-19T21:13:48Z",
+        "name": "github-pages",
+        "workflow_run_id": 50540435799
+      },
+      {
+        "created_at": "2026-12-19T20:50:21Z",
+        "name": "github-pages",
+        "workflow_run_id": 50538071928
+      },
+      {
+        "created_at": "2026-12-19T19:16:37Z",
+        "name": "github-pages",
+        "workflow_run_id": 50528631018
+      },
+      {
+        "created_at": "2026-12-19T16:59:24Z",
+        "name": "github-pages",
+        "workflow_run_id": 50514269684
+      },
+      {
+        "created_at": "2026-12-19T16:27:26Z",
+        "name": "github-pages",
+        "workflow_run_id": 50511016592
+      },
+      {
+        "created_at": "2026-12-19T15:33:26Z",
+        "name": "github-pages",
+        "workflow_run_id": 50505439955
+      },
+      {
+        "created_at": "2026-12-19T15:10:48Z",
+        "name": "github-pages",
+        "workflow_run_id": 50503140301
+      },
+      {
+        "created_at": "2026-12-19T11:58:10Z",
+        "name": "github-pages",
+        "workflow_run_id": 50484455473
+      }
+    ],
+    "model_c_draft_artifacts": [],
+    "names": [
+      "github-pages",
+      "model-c-live-game-evidence-76db67df768eda7097786d26e762a8218035e5b2",
+      "model-c-live-game-evidence-81336e58347ec8c948dc5825a2314934aad27732",
+      "week9-integrity-research-only",
+      "week9-isolated-freeze-evidence",
+      "week9-readiness-audit",
+      "week9-shadow-review-only"
+    ],
+    "total_count": 33
+  },
+  "checked_at_utc": "2026-12-20T00:02:14Z",
+  "documented_runs": {
+    "49921157446": {
+      "conclusion": "success",
+      "created_at": "2026-12-16T22:29:12Z",
+      "event": "schedule",
+      "html_url": "https://github.com/williamsba7379/ForcastEdge-2.0/actions/runs/49921157446",
+      "jobs": [
+        {
+          "conclusion": "success",
+          "name": "head-to-head",
+          "steps": [
+            {
+              "conclusion": "success",
+              "name": "Set up job"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run actions/checkout@v4"
+            },
+            {
+              "conclusion": "success",
+              "name": "Determine run phase at 11 AM Eastern"
+            },
+            {
+              "conclusion": "skipped",
+              "name": "Freeze pregame predictions or grade completed games"
+            },
+            {
+              "conclusion": "skipped",
+              "name": "Save prospective records"
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@v4"
+            },
+            {
+              "conclusion": "success",
+              "name": "Complete job"
+            }
+          ]
+        }
+      ],
+      "name": "ForecastEdge prospective NFL head-to-head"
+    },
+    "49922584659": {
+      "conclusion": "failure",
+      "created_at": "2026-12-16T22:36:43Z",
+      "event": "schedule",
+      "html_url": "https://github.com/williamsba7379/ForcastEdge-2.0/actions/runs/49922584659",
+      "jobs": [
+        {
+          "conclusion": "failure",
+          "name": "compare",
+          "steps": [
+            {
+              "conclusion": "success",
+              "name": "Set up job"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run actions/checkout@v4"
+            },
+            {
+              "conclusion": "success",
+              "name": "Freeze or grade identical NFL games"
+            },
+            {
+              "conclusion": "failure",
+              "name": "Grade frozen four-model totals when final scores are available"
+            },
+            {
+              "conclusion": "skipped",
+              "name": "Commit immutable picks and updated results"
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@v4"
+            },
+            {
+              "conclusion": "success",
+              "name": "Complete job"
+            }
+          ]
+        }
+      ],
+      "name": "Four-model NFL head-to-head"
+    },
+    "49926779829": {
+      "conclusion": "failure",
+      "created_at": "2026-12-16T23:00:06Z",
+      "event": "schedule",
+      "html_url": "https://github.com/williamsba7379/ForcastEdge-2.0/actions/runs/49926779829",
+      "jobs": [
+        {
+          "conclusion": "failure",
+          "name": "deliver",
+          "steps": [
+            {
+              "conclusion": "success",
+              "name": "Set up job"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run actions/checkout@v4"
+            },
+            {
+              "conclusion": "failure",
+              "name": "Run python3 scripts/nfl_wednesday_delivery.py gate \"$SLOT\""
+            },
+            {
+              "conclusion": "skipped",
+              "name": "Run python3 scripts/nfl_wednesday_delivery.py deliver \"$SLOT\" --archive \"$RUNNER_TEMP/four-model-review.tar.gz\""
+            },
+            {
+              "conclusion": "skipped",
+              "name": "Upload the Wednesday review archive"
+            },
+            {
+              "conclusion": "skipped",
+              "name": "Verify publication receipt"
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@v4"
+            },
+            {
+              "conclusion": "success",
+              "name": "Complete job"
+            }
+          ]
+        },
+        {
+          "conclusion": "skipped",
+          "name": "prepare",
+          "steps": []
+        },
+        {
+          "conclusion": "skipped",
+          "name": "verify",
+          "steps": []
+        }
+      ],
+      "name": "ForecastEdge NFL Wednesday review edition"
+    },
+    "49926986335": {
+      "conclusion": "failure",
+      "created_at": "2026-12-16T23:01:10Z",
+      "event": "schedule",
+      "html_url": "https://github.com/williamsba7379/ForcastEdge-2.0/actions/runs/49926986335",
+      "jobs": [
+        {
+          "conclusion": "failure",
+          "name": "compare",
+          "steps": [
+            {
+              "conclusion": "success",
+              "name": "Set up job"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run actions/checkout@v4"
+            },
+            {
+              "conclusion": "success",
+              "name": "Freeze or grade identical NFL games"
+            },
+            {
+              "conclusion": "failure",
+              "name": "Grade frozen four-model totals when final scores are available"
+            },
+            {
+              "conclusion": "skipped",
+              "name": "Commit immutable picks and updated results"
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@v4"
+            },
+            {
+              "conclusion": "success",
+              "name": "Complete job"
+            }
+          ]
+        }
+      ],
+      "name": "Four-model NFL head-to-head"
+    },
+    "49927789783": {
+      "conclusion": "failure",
+      "created_at": "2026-12-16T23:05:30Z",
+      "event": "schedule",
+      "html_url": "https://github.com/williamsba7379/ForcastEdge-2.0/actions/runs/49927789783",
+      "jobs": [
+        {
+          "conclusion": "failure",
+          "name": "verify",
+          "steps": [
+            {
+              "conclusion": "success",
+              "name": "Set up job"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run actions/checkout@v4"
+            },
+            {
+              "conclusion": "failure",
+              "name": "Independently verify delivery or fail the Actions check"
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@v4"
+            },
+            {
+              "conclusion": "success",
+              "name": "Complete job"
+            }
+          ]
+        },
+        {
+          "conclusion": "skipped",
+          "name": "deliver",
+          "steps": []
+        },
+        {
+          "conclusion": "skipped",
+          "name": "prepare",
+          "steps": []
+        }
+      ],
+      "name": "ForecastEdge NFL Wednesday review edition"
+    },
+    "49928568542": {
+      "conclusion": "failure",
+      "created_at": "2026-12-16T23:09:48Z",
+      "event": "schedule",
+      "html_url": "https://github.com/williamsba7379/ForcastEdge-2.0/actions/runs/49928568542",
+      "jobs": [
+        {
+          "conclusion": "failure",
+          "name": "verify",
+          "steps": [
+            {
+              "conclusion": "success",
+              "name": "Set up job"
+            },
+            {
+              "conclusion": "success",
+              "name": "Run actions/checkout@v4"
+            },
+            {
+              "conclusion": "failure",
+              "name": "Independently verify delivery or fail the Actions check"
+            },
+            {
+              "conclusion": "success",
+              "name": "Post Run actions/checkout@v4"
+            },
+            {
+              "conclusion": "success",
+              "name": "Complete job"
+            }
+          ]
+        },
+        {
+          "conclusion": "skipped",
+          "name": "prepare",
+          "steps": []
+        },
+        {
+          "conclusion": "skipped",
+          "name": "deliver",
+          "steps": []
+        }
+      ],
+      "name": "ForecastEdge NFL Wednesday review edition"
+    }
+  },
+  "repo": "williamsba7379/ForcastEdge-2.0",
+  "source": "GitHub REST API read-only; token not recorded",
+  "workflows": {
+    "forecastedge-prospective.yml": {
+      "latest": [
+        {
+          "conclusion": "success",
+          "created_at": "2026-12-16T22:29:12Z",
+          "event": "schedule",
+          "head_branch": "main",
+          "html_url": "https://github.com/williamsba7379/ForcastEdge-2.0/actions/runs/49921157446",
+          "id": 49921157446,
+          "name": "ForecastEdge prospective NFL head-to-head",
+          "status": "completed",
+          "updated_at": "2026-12-16T22:29:23Z"
+        },
+        {
+          "conclusion": "success",
+          "created_at": "2026-12-16T07:16:35Z",
+          "event": "schedule",
+          "head_branch": "main",
+          "html_url": "https://github.com/williamsba7379/ForcastEdge-2.0/actions/runs/49742245051",
+          "id": 49742245051,
+          "name": "ForecastEdge prospective NFL head-to-head",
+          "status": "completed",
+          "updated_at": "2026-12-16T07:16:44Z"
+        },
+        {
+          "conclusion": "success",
+          "created_at": "2026-12-10T05:27:26Z",
+          "event": "schedule",
+          "head_branch": "main",
+          "html_url": "https://github.com/williamsba7379/ForcastEdge-2.0/actions/runs/48479675154",
+          "id": 48479675154,
+          "name": "ForecastEdge prospective NFL head-to-head",
+          "status": "completed",
+          "updated_at": "2026-12-10T05:27:39Z"
+        },
+        {
+          "conclusion": "success",
+          "created_at": "2026-12-09T01:09:06Z",
+          "event": "schedule",
+          "head_branch": "main",
+          "html_url": "https://github.com/williamsba7379/ForcastEdge-2.0/actions/runs/48202317198",
+          "id": 48202317198,
+          "name": "ForecastEdge prospective NFL head-to-head",
+          "status": "completed",
+          "updated_at": "2026-12-09T01:09:14Z"
+        }
+      ],
+      "total_in_scanned": 4
+    },
+    "forecastedge-schedule.yml": {
+      "latest": [
+        {
+          "conclusion": "success",
+          "created_at": "2026-12-19T15:32:34Z",
+          "event": "schedule",
+          "head_branch": "main",
+          "html_url": "https://github.com/williamsba7379/ForcastEdge-2.0/actions/runs/50505414014",
+          "id": 50505414014,
+          "name": "Update NFL matchup schedule",
+          "status": "completed",
+          "updated_at": "2026-12-19T15:32:51Z"
+        },
+        {
+          "conclusion": "success",
+          "created_at": "2026-12-18T16:26:22Z",
+          "event": "schedule",
+          "head_branch": "main",
+          "html_url": "https://github.com/williamsba7379/ForcastEdge-2.0/actions/runs/50337928977",
+          "id": 50337928977,
+          "name": "Update NFL matchup schedule",
+          "status": "completed",
+          "updated_at": "2026-12-18T16:26:38Z"
+        },
+        {
+          "conclusion": "success",
+          "created_at": "2026-12-17T16:47:34Z",
+          "event": "schedule",
+          "head_branch": "main",
+          "html_url": "https://github.com/williamsba7379/ForcastEdge-2.0/actions/runs/50105403454",
+          "id": 50105403454,
+          "name": "Update NFL matchup schedule",
+          "status": "completed",
+          "updated_at": "2026-12-17T16:47:51Z"
+        },
+        {
+          "conclusion": "success",
+          "created_at": "2026-12-16T19:59:25Z",
+          "event": "schedule",
+          "head_branch": "main",
+          "html_url": "https://github.com/williamsba7379/ForcastEdge-2.0/actions/runs/49891209178",
+          "id": 49891209178,
+          "name": "Update NFL matchup schedule",
+          "status": "completed",
+          "updated_at": "2026-12-16T19:59:36Z"
+        },
+        {
+          "conclusion": "success",
+          "created_at": "2026-12-16T04:49:07Z",
+          "event": "schedule",
+          "head_branch": "main",
+          "html_url": "https://github.com/williamsba7379/ForcastEdge-2.0/actions/runs/49721282179",
+          "id": 49721282179,
+          "name": "Update NFL matchup schedule",
+          "status": "completed",
+          "updated_at": "2026-12-16T04:49:20Z"
+        },
+        {
+          "conclusion": "success",
+          "created_at": "2026-12-15T07:51:58Z",
+          "event": "schedule",
+          "head_branch": "main",
+          "html_url": "https://github.com/williamsba7379/ForcastEdge-2.0/actions/runs/49491852105",
+          "id": 49491852105,
+          "name": "Update NFL matchup schedule",
+          "status": "completed",
+          "updated_at": "2026-12-15T07:52:10Z"
+        },
+        {
+          "conclusion": "success",
+          "created_at": "2026-12-14T02:06:23Z",
+          "event": "schedule",
+          "head_branch": "main",
+          "html_url": "https://github.com/williamsba7379/ForcastEdge-2.0/actions/runs/49196123971",
+          "id": 49196123971,
+          "name": "Update NFL matchup schedule",
+          "status": "completed",
+          "updated_at": "2026-12-14T02:06:37Z"
+        },
+        {
+          "conclusion": "success",
+          "created_at": "2026-12-13T02:10:47Z",
+          "event": "schedule",
+          "head_branch": "main",
+          "html_url": "https://github.com/williamsba7379/ForcastEdge-2.0/actions/runs/49054972522",
+          "id": 49054972522,
+          "name": "Update NFL matchup schedule",
+          "status": "completed",
+          "updated_at": "2026-12-13T02:10:59Z"
+        },
+        {
+          "conclusion": "success",
+          "created_at": "2026-12-12T03:36:27Z",
+          "event": "schedule",
+          "head_branch": "main",
+          "html_url": "https://github.com/williamsba7379/ForcastEdge-2.0/actions/runs/48926057370",
+          "id": 48926057370,
+          "name": "Update NFL matchup schedule",
+          "status": "completed",
+          "updated_at": "2026-12-12T03:36:40Z"
+        },
+        {
+          "conclusion": "success",
+          "created_at": "2026-12-11T03:43:01Z",
+          "event": "schedule",
+          "head_branch": "main",
+          "html_url": "https://github.com/williamsba7379/ForcastEdge-2.0/actions/runs/48707863846",
+          "id": 48707863846,
+          "name": "Update NFL matchup schedule",
+          "status": "completed",
+          "updated_at": "2026-12-11T03:43:14Z"
+        }
+      ],
+      "total_in_scanned": 14
+    },
+    "model-c-draft.yml": {
+      "latest": [
+        {
+          "conclusion": "failure",
+          "created_at": "2026-12-16T23:09:48Z",
+          "event": "schedule",
+          "head_branch": "main",
+          "html_url": "https://github.com/williamsba7379/ForcastEdge-2.0/actions/runs/49928568542",
+          "id": 49928568542,
+          "name": "ForecastEdge NFL Wednesday review edition",
+          "status": "completed",
+          "updated_at": "2026-12-16T23:10:03Z"
+        },
+        {
+          "conclusion": "failure",
+          "created_at": "2026-12-16T23:05:30Z",
+          "event": "schedule",
+          "head_branch": "main",
+          "html_url": "https://github.com/williamsba7379/ForcastEdge-2.0/actions/runs/49927789783",
+          "id": 49927789783,
+          "name": "ForecastEdge NFL Wednesday review edition",
+          "status": "completed",
+          "updated_at": "2026-12-16T23:05:44Z"
+        },
+        {
+          "conclusion": "failure",
+          "created_at": "2026-12-16T23:00:06Z",
+          "event": "schedule",
+          "head_branch": "main",
+          "html_url": "https://github.com/williamsba7379/ForcastEdge-2.0/actions/runs/49926779829",
+          "id": 49926779829,
+          "name": "ForecastEdge NFL Wednesday review edition",
+          "status": "completed",
+          "updated_at": "2026-12-16T23:00:14Z"
+        },
+        {
+          "conclusion": "failure",
+          "created_at": "2026-12-16T22:50:28Z",
+          "event": "schedule",
+          "head_branch": "main",
+          "html_url": "https://github.com/williamsba7379/ForcastEdge-2.0/actions/runs/49925091926",
+          "id": 49925091926,
+          "name": "ForecastEdge NFL Wednesday review edition",
+          "status": "completed",
+          "updated_at": "2026-12-16T22:50:36Z"
+        },
+        {
+          "conclusion": "failure",
+          "created_at": "2026-12-16T22:44:43Z",
+          "event": "schedule",
+          "head_branch": "main",
+          "html_url": "https://github.com/williamsba7379/ForcastEdge-2.0/actions/runs/49924050629",
+          "id": 49924050629,
+          "name": "ForecastEdge NFL Wednesday review edition",
+          "status": "completed",
+          "updated_at": "2026-12-16T22:44:53Z"
+        },
+        {
+          "conclusion": "failure",
+          "created_at": "2026-12-16T22:37:43Z",
+          "event": "schedule",
+          "head_branch": "main",
+          "html_url": "https://github.com/williamsba7379/ForcastEdge-2.0/actions/runs/49922771189",
+          "id": 49922771189,
+          "name": "ForecastEdge NFL Wednesday review edition",
+          "status": "completed",
+          "updated_at": "2026-12-16T22:37:51Z"
+        },
+        {
+          "conclusion": "failure",
+          "created_at": "2026-12-10T06:21:50Z",
+          "event": "schedule",
+          "head_branch": "main",
+          "html_url": "https://github.com/williamsba7379/ForcastEdge-2.0/actions/runs/48486736615",
+          "id": 48486736615,
+          "name": "ForecastEdge NFL Wednesday review edition",
+          "status": "completed",
+          "updated_at": "2026-12-10T06:22:00Z"
+        },
+        {
+          "conclusion": "failure",
+          "created_at": "2026-12-10T06:17:12Z",
+          "event": "schedule",
+          "head_branch": "main",
+          "html_url": "https://github.com/williamsba7379/ForcastEdge-2.0/actions/runs/48486123642",
+          "id": 48486123642,
+          "name": "ForecastEdge NFL Wednesday review edition",
+          "status": "completed",
+          "updated_at": "2026-12-10T06:17:23Z"
+        },
+        {
+          "conclusion": "failure",
+          "created_at": "2026-12-10T06:12:39Z",
+          "event": "schedule",
+          "head_branch": "main",
+          "html_url": "https://github.com/williamsba7379/ForcastEdge-2.0/actions/runs/48485514458",
+          "id": 48485514458,
+          "name": "ForecastEdge NFL Wednesday review edition",
+          "status": "completed",
+          "updated_at": "2026-12-10T06:12:48Z"
+        },
+        {
+          "conclusion": "failure",
+          "created_at": "2026-12-10T06:01:59Z",
+          "event": "schedule",
+          "head_branch": "main",
+          "html_url": "https://github.com/williamsba7379/ForcastEdge-2.0/actions/runs/48484084229",
+          "id": 48484084229,
+          "name": "ForecastEdge NFL Wednesday review edition",
+          "status": "completed",
+          "updated_at": "2026-12-10T06:02:08Z"
+        }
+      ],
+      "total_in_scanned": 13
+    },
+    "nfl-four-model-head-to-head.yml": {
+      "latest": [
+        {
+          "conclusion": "failure",
+          "created_at": "2026-12-16T23:01:10Z",
+          "event": "schedule",
+          "head_branch": "main",
+          "html_url": "https://github.com/williamsba7379/ForcastEdge-2.0/actions/runs/49926986335",
+          "id": 49926986335,
+          "name": "Four-model NFL head-to-head",
+          "status": "completed",
+          "updated_at": "2026-12-16T23:01:24Z"
+        },
+        {
+          "conclusion": "failure",
+          "created_at": "2026-12-16T22:36:43Z",
+          "event": "schedule",
+          "head_branch": "main",
+          "html_url": "https://github.com/williamsba7379/ForcastEdge-2.0/actions/runs/49922584659",
+          "id": 49922584659,
+          "name": "Four-model NFL head-to-head",
+          "status": "completed",
+          "updated_at": "2026-12-16T22:36:59Z"
+        },
+        {
+          "conclusion": "failure",
+          "created_at": "2026-12-16T04:29:22Z",
+          "event": "schedule",
+          "head_branch": "main",
+          "html_url": "https://github.com/williamsba7379/ForcastEdge-2.0/actions/runs/49718624164",
+          "id": 49718624164,
+          "name": "Four-model NFL head-to-head",
+          "status": "completed",
+          "updated_at": "2026-12-16T04:29:37Z"
+        },
+        {
+          "conclusion": "failure",
+          "created_at": "2026-12-10T06:14:18Z",
+          "event": "schedule",
+          "head_branch": "main",
+          "html_url": "https://github.com/williamsba7379/ForcastEdge-2.0/actions/runs/48485730933",
+          "id": 48485730933,
+          "name": "Four-model NFL head-to-head",
+          "status": "completed",
+          "updated_at": "2026-12-10T06:14:29Z"
+        },
+        {
+          "conclusion": "failure",
+          "created_at": "2026-12-10T05:40:47Z",
+          "event": "schedule",
+          "head_branch": "main",
+          "html_url": "https://github.com/williamsba7379/ForcastEdge-2.0/actions/runs/48481366771",
+          "id": 48481366771,
+          "name": "Four-model NFL head-to-head",
+          "status": "completed",
+          "updated_at": "2026-12-10T05:40:57Z"
+        },
+        {
+          "conclusion": "failure",
+          "created_at": "2026-12-08T21:30:30Z",
+          "event": "schedule",
+          "head_branch": "main",
+          "html_url": "https://github.com/williamsba7379/ForcastEdge-2.0/actions/runs/48165959101",
+          "id": 48165959101,
+          "name": "Four-model NFL head-to-head",
+          "status": "completed",
+          "updated_at": "2026-12-08T21:30:38Z"
+        }
+      ],
+      "total_in_scanned": 6
+    }
+  }
+}

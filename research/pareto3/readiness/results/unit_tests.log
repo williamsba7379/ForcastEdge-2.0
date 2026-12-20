@@ -1,0 +1,22 @@
+test_accepts_valid_receipt (test_readiness.CustodyTests.test_accepts_valid_receipt) ... ok
+test_lock_hash_and_handoff_verification (test_readiness.CustodyTests.test_lock_hash_and_handoff_verification) ... ok
+test_rejects_collector_repo_and_source_mismatch (test_readiness.CustodyTests.test_rejects_collector_repo_and_source_mismatch) ... ok
+test_rejects_forged_wrong_reviewer_and_wrong_commit (test_readiness.CustodyTests.test_rejects_forged_wrong_reviewer_and_wrong_commit) ... ok
+test_rejects_late_receipt_and_commit (test_readiness.CustodyTests.test_rejects_late_receipt_and_commit) ... ok
+test_rejects_missing_and_unavailable_channel (test_readiness.CustodyTests.test_rejects_missing_and_unavailable_channel) ... ok
+test_accepts_frozen_card_of_both_production_schemas (test_readiness.FrozenArchiveTests.test_accepts_frozen_card_of_both_production_schemas) ... ok
+test_pilot_window_boundaries (test_readiness.FrozenArchiveTests.test_pilot_window_boundaries) ... ok
+test_rejects_delayed_refresh_graded_missing_bad_matchup (test_readiness.FrozenArchiveTests.test_rejects_delayed_refresh_graded_missing_bad_matchup) ... ok
+test_weather_document_fail_closed (test_readiness.FrozenArchiveTests.test_weather_document_fail_closed) ... ok
+test_rejects_stale_future_and_bad_url_and_duplicate_ids (test_readiness.ManifestTests.test_rejects_stale_future_and_bad_url_and_duplicate_ids) ... ok
+test_rejects_tampered_snapshot_extra_file_and_manifest (test_readiness.ManifestTests.test_rejects_tampered_snapshot_extra_file_and_manifest) ... ok
+test_verify_accepts_valid_manifest (test_readiness.ManifestTests.test_verify_accepts_valid_manifest) ... ok
+test_accepts_real_16_game_slate (test_readiness.ScheduleTests.test_accepts_real_16_game_slate) ... ok
+test_rejects_duplicate_espn_id_or_team (test_readiness.ScheduleTests.test_rejects_duplicate_espn_id_or_team) ... ok
+test_rejects_incomplete_or_duplicate_coverage (test_readiness.ScheduleTests.test_rejects_incomplete_or_duplicate_coverage) ... ok
+test_rejects_kickoff_mismatch (test_readiness.ScheduleTests.test_rejects_kickoff_mismatch) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.020s
+
+OK

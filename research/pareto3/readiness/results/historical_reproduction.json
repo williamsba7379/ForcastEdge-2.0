@@ -1,0 +1,146 @@
+{
+  "analysis": "Adapter exact historical feature reproduction (2026 Week 3-14)",
+  "b_fo_disagreement_rows_checked_for_matchup_rest": 8,
+  "cache": {
+    "dir": "/workspace/chats/f08de51b29bcc5f0a44bc618/modelb_work/cache_r2",
+    "hashes": {
+      "form_sha256": "ff1eaa2b918ec08ced05ed86a3b633f27b09b6801235e5c79d77ef4589efc167",
+      "games_sha256": "184690fdcc8c83ddea223b1455225ad4f0466948de1e5b6a6819a27add9e08eb",
+      "input_manifest_sha256": "dd8dc73f831bcad2ad11cf27cf6f3e7c2185d002a05ae84f30a61a247900f3e4",
+      "ledger_sha256": "0a8ee33f2a3e743ad92cc155d04c3359d718120c654636b6d780f0533c635383",
+      "weather_sha256": "074fc5b2a7b1d26d8068cf421819519c0de61730af4a0d4a13f7996a51204dc8"
+    }
+  },
+  "expected_rows": 175,
+  "fields_checked": [
+    "B",
+    "FO",
+    "SO",
+    "Select",
+    "margin",
+    "protection",
+    "disruption",
+    "schedule_delta",
+    "trend",
+    "matchup",
+    "rest (B!=FO only)"
+  ],
+  "mismatch_counts": {
+    "B": 0,
+    "FO": 0,
+    "SO": 0,
+    "Select": 0,
+    "disruption": 0,
+    "margin": 0,
+    "matchup": 0,
+    "protection": 0,
+    "rest": 0,
+    "schedule_delta": 0,
+    "trend": 0
+  },
+  "mismatches": [],
+  "rows_checked": 175,
+  "sample_rows": [
+    {
+      "features": {
+        "B": 1,
+        "FO": 1,
+        "SO": 1,
+        "Select": 1,
+        "disruption": 0.000822,
+        "margin": 28.5,
+        "protection": 0.01511,
+        "schedule_delta": 1.7,
+        "trend": 28.5
+      },
+      "game_id": "2026_03_ARI_SF",
+      "matchup": 0.0,
+      "rest": 0.0,
+      "week": 3
+    },
+    {
+      "features": {
+        "B": 1,
+        "FO": 1,
+        "SO": 1,
+        "Select": 1,
+        "disruption": 0.020026,
+        "margin": 13.5,
+        "protection": 0.007712,
+        "schedule_delta": 5.8,
+        "trend": 13.5
+      },
+      "game_id": "2026_03_ATL_GB",
+      "matchup": 0.0,
+      "rest": 0.0,
+      "week": 3
+    },
+    {
+      "features": {
+        "B": 1,
+        "FO": 0,
+        "SO": 0,
+        "Select": 0,
+        "disruption": -0.015925,
+        "margin": 0.5,
+        "protection": 0.020419,
+        "schedule_delta": -2.0,
+        "trend": 0.5
+      },
+      "game_id": "2026_03_BAL_DAL",
+      "matchup": -1.8,
+      "rest": 0.0,
+      "week": 3
+    },
+    {
+      "features": {
+        "B": 0,
+        "FO": 0,
+        "SO": 0,
+        "Select": 0,
+        "disruption": -0.004153,
+        "margin": -13.0,
+        "protection": -0.025581,
+        "schedule_delta": 0.0,
+        "trend": -13.0
+      },
+      "game_id": "2026_03_CAR_CLE",
+      "matchup": 0.0,
+      "rest": 0.0,
+      "week": 3
+    },
+    {
+      "features": {
+        "B": 0,
+        "FO": 0,
+        "SO": 0,
+        "Select": 0,
+        "disruption": 0.012794,
+        "margin": -13.5,
+        "protection": 0.005251,
+        "schedule_delta": -2.5,
+        "trend": -13.5
+      },
+      "game_id": "2026_03_CIN_PIT",
+      "matchup": 0.0,
+      "rest": 0.0,
+      "week": 3
+    }
+  ],
+  "status": "PASS",
+  "warning": "Retrospective verification only. Not a live Week 16 input and not a substitute for frozen B.",
+  "weeks": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ]
+}

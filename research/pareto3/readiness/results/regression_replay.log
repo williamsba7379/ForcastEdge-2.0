@@ -1,0 +1,88 @@
+Python 3.12.3
+test_attempts (test_research.TestResearch.test_attempts) ... ok
+test_boundaries (test_research.TestResearch.test_boundaries) ... ok
+test_cap (test_research.TestResearch.test_cap) ... ok
+test_changes (test_research.TestResearch.test_changes) ... ok
+test_confirmation (test_research.TestResearch.test_confirmation) ... ok
+test_cutoffs (test_research.TestResearch.test_cutoffs) ... ok
+test_late (test_research.TestResearch.test_late) ... ok
+test_nan (test_research.TestResearch.test_nan) ... ok
+test_no_future_training (test_research.TestResearch.test_no_future_training) ... ok
+test_no_initial_training (test_research.TestResearch.test_no_initial_training) ... ok
+test_packet (test_research.TestResearch.test_packet) ... ok
+test_packets (test_research.TestResearch.test_packets) ... ok
+test_votes (test_research.TestResearch.test_votes) ... ok
+test_week14 (test_research.TestResearch.test_week14) ... ok
+test_cohort (verify.Verification.test_cohort) ... ok
+test_disagreements (verify.Verification.test_disagreements) ... ok
+test_reconstruct (verify.Verification.test_reconstruct) ... ok
+test_scores (verify.Verification.test_scores) ... ok
+test_shared (verify.Verification.test_shared) ... ok
+test_weighted (verify.Verification.test_weighted) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.643s
+
+OK
+{2024: (40, 25, 20, 10, 5), 2025: (40, 20, 20, 20, 0), 2026: (40, 20, 20, 20, 0)}
+all 295 {'7plus': 137, 'under1': 19, '1to3': 56, '3to7': 83} {'multi_score': 109, 'close': 102, 'one_score': 84} 19 103 {'A': 563, 'B': 568, 'C': 563, 'CQB': 563, 'Equal': 563, 'FO': 570, 'SO': 568, 'Select': 578, 'Proposed': 571, 'Match': 575, 'Rest': 575, 'Protection': 575, 'Disruption': 574, 'Pressure': 578, 'Weather': 578, 'Combined': 578, 'PressureEdge': 568, 'Schedule': 567, 'WideSchedule': 577}
+test 208 {'1to3': 38, '7plus': 97, '3to7': 63, 'under1': 10} {'close': 75, 'multi_score': 76, 'one_score': 57} 15 76 {'A': 419, 'B': 424, 'C': 419, 'CQB': 419, 'Equal': 419, 'Weighted': 428, 'FO': 425, 'SO': 423, 'Select': 432, 'Proposed': 425, 'Match': 429, 'Rest': 430, 'Protection': 429, 'Disruption': 428, 'Pressure': 431, 'Weather': 432, 'Combined': 431, 'NestedSelect': 430, 'NestedE': 426, 'PressureEdge': 424, 'Schedule': 423, 'WideSchedule': 430}
+2023 87 {'7plus': 40, 'under1': 9, '1to3': 18, '3to7': 20} {'multi_score': 33, 'close': 27, 'one_score': 27} 4 27 {'A': 144, 'B': 144, 'C': 144, 'CQB': 144, 'Equal': 144, 'FO': 145, 'SO': 145, 'Select': 146, 'Proposed': 146, 'Match': 146, 'Rest': 145, 'Protection': 146, 'Disruption': 146, 'Pressure': 147, 'Weather': 146, 'Combined': 147, 'PressureEdge': 144, 'Schedule': 144, 'WideSchedule': 147}
+2024 73 {'1to3': 13, '7plus': 36, '3to7': 19, 'under1': 5} {'close': 23, 'multi_score': 25, 'one_score': 25} 5 29 {'A': 155, 'B': 158, 'C': 155, 'CQB': 155, 'Equal': 155, 'Weighted': 158, 'FO': 158, 'SO': 158, 'Select': 162, 'Proposed': 158, 'Match': 161, 'Rest': 160, 'Protection': 160, 'Disruption': 159, 'Pressure': 160, 'Weather': 162, 'Combined': 160, 'NestedSelect': 162, 'NestedE': 158, 'PressureEdge': 157, 'Schedule': 161, 'WideSchedule': 163}
+2025 81 {'7plus': 32, '3to7': 30, '1to3': 17, 'under1': 2} {'multi_score': 32, 'one_score': 20, 'close': 29} 8 30 {'A': 153, 'B': 151, 'C': 153, 'CQB': 153, 'Equal': 153, 'Weighted': 151, 'FO': 148, 'SO': 148, 'Select': 151, 'Proposed': 151, 'Match': 150, 'Rest': 150, 'Protection': 151, 'Disruption': 151, 'Pressure': 153, 'Weather': 151, 'Combined': 153, 'NestedSelect': 151, 'NestedE': 151, 'PressureEdge': 153, 'Schedule': 144, 'WideSchedule': 150}
+2026 54 {'7plus': 29, '3to7': 14, '1to3': 8, 'under1': 3} {'multi_score': 19, 'close': 23, 'one_score': 12} 2 17 {'A': 111, 'B': 115, 'C': 111, 'CQB': 111, 'Equal': 111, 'Weighted': 119, 'FO': 119, 'SO': 117, 'Select': 119, 'Proposed': 116, 'Match': 118, 'Rest': 120, 'Protection': 118, 'Disruption': 118, 'Pressure': 118, 'Weather': 119, 'Combined': 118, 'NestedSelect': 117, 'NestedE': 117, 'PressureEdge': 114, 'Schedule': 118, 'WideSchedule': 117}
+all 295 {'under1': [19, 47], '1to3': [56, 123], '3to7': [83, 233], '7plus': [137, 430]} {'B': [568, 15, 25, -10, 0.15386], 'Select': [578, 0, 0, 0, 1], 'Rest': [575, 2, 5, -3, 0.453125], 'Trend': [559, 30, 49, -19, 0.042165], 'Trench': [568, 14, 24, -10, 0.143307], 'TwoSignals': [568, 4, 14, -10, 0.030884]}
+evaluation 208 {'under1': [10, 29], '1to3': [38, 89], '3to7': [63, 178], '7plus': [97, 314]} {'B': [424, 11, 19, -8, 0.200488], 'Select': [432, 0, 0, 0, 1], 'Weighted': [428, 3, 7, -4, 0.34375], 'Rest': [430, 1, 3, -2, 0.625], 'Trend': [417, 23, 38, -15, 0.072177], 'Trench': [424, 12, 20, -8, 0.215327], 'TwoSignals': [426, 4, 10, -6, 0.179565]}
+2023 87 {'under1': [9, 18], '1to3': [18, 34], '3to7': [20, 55], '7plus': [40, 116]} {'B': [144, 4, 6, -2, 0.753906], 'Select': [146, 0, 0, 0, 1], 'Rest': [145, 1, 2, -1, 1], 'Trend': [142, 7, 11, -4, 0.480682], 'Trench': [144, 2, 4, -2, 0.6875], 'TwoSignals': [142, 0, 4, -4, 0.125]}
+2024 73 {'under1': [5, 14], '1to3': [13, 30], '3to7': [19, 54], '7plus': [36, 124]} {'B': [158, 4, 8, -4, 0.387695], 'Select': [162, 0, 0, 0, 1], 'Weighted': [158, 3, 7, -4, 0.34375], 'Rest': [160, 0, 2, -2, 0.5], 'Trend': [159, 7, 10, -3, 0.629059], 'Trench': [155, 2, 9, -7, 0.06543], 'TwoSignals': [160, 1, 3, -2, 0.625]}
+2025 81 {'under1': [2, 10], '1to3': [17, 37], '3to7': [30, 68], '7plus': [32, 107]} {'B': [151, 6, 6, 0, 1], 'Select': [151, 0, 0, 0, 1], 'Weighted': [151, 0, 0, 0, 1], 'Rest': [150, 0, 1, -1, 1], 'Trend': [148, 13, 16, -3, 0.711071], 'Trench': [152, 8, 7, 1, 1], 'TwoSignals': [150, 2, 3, -1, 1]}
+2026 54 {'under1': [3, 5], '1to3': [8, 22], '3to7': [14, 56], '7plus': [29, 83]} {'B': [115, 1, 5, -4, 0.21875], 'Select': [119, 0, 0, 0, 1], 'Weighted': [119, 0, 0, 0, 1], 'Rest': [120, 1, 0, 1, 1], 'Trend': [110, 3, 12, -9, 0.035156], 'Trench': [117, 2, 4, -2, 0.6875], 'TwoSignals': [116, 1, 4, -3, 0.375]}
+test_bad_source (test_pilot.Pilot.test_bad_source) ... ok
+test_bad_time_type (test_pilot.Pilot.test_bad_time_type) ... ok
+test_current_evidence (test_pilot.Pilot.test_current_evidence) ... ok
+test_date (test_pilot.Pilot.test_date) ... ok
+test_future_feed (test_pilot.Pilot.test_future_feed) ... ok
+test_gap (test_pilot.Pilot.test_gap) ... ok
+test_grade (test_pilot.Pilot.test_grade) ... ok
+test_late (test_pilot.Pilot.test_late) ... ok
+test_line (test_pilot.Pilot.test_line) ... ok
+test_line_id_blank (test_pilot.Pilot.test_line_id_blank) ... ok
+test_line_id_duplicate (test_pilot.Pilot.test_line_id_duplicate) ... ok
+test_line_id_missing (test_pilot.Pilot.test_line_id_missing) ... ok
+test_missing (test_pilot.Pilot.test_missing) ... ok
+test_no_overwrite (test_pilot.Pilot.test_no_overwrite) ... ok
+test_nonfinite (test_pilot.Pilot.test_nonfinite) ... ok
+test_nonfinite_qb (test_pilot.Pilot.test_nonfinite_qb) ... ok
+test_partial (test_pilot.Pilot.test_partial) ... ok
+test_postgame (test_pilot.Pilot.test_postgame) ... ok
+test_qb (test_pilot.Pilot.test_qb) ... ok
+test_receipt (test_pilot.Pilot.test_receipt) ... ok
+test_repeat (test_pilot.Pilot.test_repeat) ... ok
+test_select (test_pilot.Pilot.test_select) ... ok
+test_stale_feed (test_pilot.Pilot.test_stale_feed) ... ok
+test_stale_ol_capture (test_pilot.Pilot.test_stale_ol_capture) ... ok
+test_stale_qb_capture (test_pilot.Pilot.test_stale_qb_capture) ... ok
+test_stale_result (test_pilot.Pilot.test_stale_result) ... ok
+test_stale_slate (test_pilot.Pilot.test_stale_slate) ... ok
+test_tamper (test_pilot.Pilot.test_tamper) ... ok
+test_team (test_pilot.Pilot.test_team) ... ok
+test_tie (test_pilot.Pilot.test_tie) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.011s
+
+OK
+test_hashes (__main__.Replay.test_hashes) ... ok
+test_injury_availability (__main__.Replay.test_injury_availability) ... ok
+test_replay (__main__.Replay.test_replay) ... ok
+test_results (__main__.Replay.test_results) ... ok
+test_schedule_and_rates (__main__.Replay.test_schedule_and_rates) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.306s
+
+OK
+2023 injury rows 197 timestamped 197
+2024 injury rows 201 timestamped 201
+2025 injury rows 237 timestamped 0
+2026 injury rows 174 timestamped 0
