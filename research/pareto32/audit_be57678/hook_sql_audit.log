@@ -1,0 +1,21 @@
+PASS hook_callable_by_supabase_auth_admin
+PASS dedicated_user_role_replaced_with_runner :: "pareto32_custody_runner"
+PASS required_claims_preserved :: aal,amr,aud,exp,iat,iss,sub,role,email,phone,session_id,app_metadata,is_anonymous,user_metadata
+PASS exp_claim_unchanged :: 4102444800
+PASS dedicated_user_sub_unchanged :: 8ccaa7af-909f-44e7-84cb-67cdccb56be6
+PASS all_optional_input_claims_preserved
+PASS other_user_role_unchanged :: "authenticated"
+PASS anonymous_event_not_given_runner_role :: "authenticated"
+PASS non_authenticated_role_not_changed :: "service_role"
+PASS hook_execute_denied_for_anon :: permission denied for function pareto32_runner_access_token_hook
+PASS hook_privilege_false_for_anon :: {"allowed":false}
+PASS hook_execute_denied_for_authenticated :: permission denied for function pareto32_runner_access_token_hook
+PASS hook_privilege_false_for_authenticated :: {"allowed":false}
+PASS hook_execute_denied_for_service_role :: permission denied for function pareto32_runner_access_token_hook
+PASS hook_privilege_false_for_service_role :: {"allowed":false}
+PASS hook_execute_denied_for_pareto32_custody_runner :: permission denied for function pareto32_runner_access_token_hook
+PASS hook_privilege_false_for_pareto32_custody_runner :: {"allowed":false}
+PASS authenticator_is_member_of_runner_role :: {"member":true}
+PASS authenticator_can_switch_to_runner_and_call_server_time :: {"protocol":"pareto32-custody-v1","server_now":"2026-12-20T11:24:04.417+00:00"}
+PASS runner_table_select_still_denied :: permission denied for table reservations
+{"status":"PASS","total":20,"passed":20,"failed":0}

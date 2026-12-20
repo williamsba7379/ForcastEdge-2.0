@@ -1,0 +1,72 @@
+{
+  "checked_utc": "2026-12-20T11:26:39.942Z",
+  "purpose": "Local cryptographic feasibility test of a static Custom OIDC issuer for runner authentication without Supabase signing-key rotation",
+  "live_project_touched": false,
+  "live_reservations_created": 0,
+  "public_issuer_created": false,
+  "private_key_logged": false,
+  "limitations": [
+    "Ephemeral key exists only in this Node process and was not written to disk or published.",
+    "No public HTTPS issuer was deployed. No Supabase Third-Party Auth integration was added.",
+    "Does not prove live Supabase Custom OIDC acceptance. Owner must configure the provider and run read-only store-status."
+  ],
+  "warning": "Research only. NO BET. No real reservation, key rotation, new account, paid service or production change.",
+  "summary": {
+    "status": "PASS",
+    "total": 7,
+    "passed": 7,
+    "failed": 0,
+    "live_integration_tested": false
+  },
+  "checks": [
+    {
+      "name": "local_oidc_discovery_has_https_issuer_and_jwks_uri",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "local_jwks_has_ec_p256_signing_key_with_kid",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "local_runner_jwt_header_has_alg_and_kid",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "local_runner_jwt_payload_has_runner_role_and_finite_future_exp",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "local_es256_signature_verifies_against_public_jwk",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "local_es256_signature_verifies_from_exported_jwks",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "local_tampered_payload_fails_signature",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "sample_public_discovery": {
+    "issuer": "https://runner-issuer.example.invalid",
+    "jwks_uri_shape": "https://<host>/.well-known/jwks.json",
+    "alg": "ES256",
+    "kid_present": true
+  },
+  "sample_claims": {
+    "iss": "https://runner-issuer.example.invalid",
+    "sub": "pareto32-custody-runner",
+    "aud": "authenticated",
+    "role": "pareto32_custody_runner",
+    "iat": 1797765999,
+    "exp": 1797767799
+  }
+}

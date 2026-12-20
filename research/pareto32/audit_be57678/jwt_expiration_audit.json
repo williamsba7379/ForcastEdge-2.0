@@ -1,0 +1,133 @@
+{
+  "checked_utc": "2026-12-20T11:24:02Z",
+  "checks": [
+    {
+      "detail": "",
+      "name": "valid_future_int_exp_accepted",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "name": "valid_future_float_exp_accepted",
+      "pass": true
+    },
+    {
+      "detail": "CONFIG_INVALID: PARETO32_CUSTODY_JWT requires a finite future exp",
+      "name": "missing_exp_rejected",
+      "pass": true
+    },
+    {
+      "detail": "CONFIG_INVALID: PARETO32_CUSTODY_JWT requires a finite future exp",
+      "name": "null_exp_rejected",
+      "pass": true
+    },
+    {
+      "detail": "CONFIG_INVALID: PARETO32_CUSTODY_JWT requires a finite future exp",
+      "name": "bool_true_exp_rejected",
+      "pass": true
+    },
+    {
+      "detail": "CONFIG_INVALID: PARETO32_CUSTODY_JWT requires a finite future exp",
+      "name": "bool_false_exp_rejected",
+      "pass": true
+    },
+    {
+      "detail": "CONFIG_INVALID: PARETO32_CUSTODY_JWT requires a finite future exp",
+      "name": "string_exp_rejected",
+      "pass": true
+    },
+    {
+      "detail": "CONFIG_INVALID: PARETO32_CUSTODY_JWT requires a finite future exp",
+      "name": "list_exp_rejected",
+      "pass": true
+    },
+    {
+      "detail": "CONFIG_INVALID: PARETO32_CUSTODY_JWT requires a finite future exp",
+      "name": "object_exp_rejected",
+      "pass": true
+    },
+    {
+      "detail": "CONFIG_INVALID: PARETO32_CUSTODY_JWT requires a finite future exp",
+      "name": "nan_exp_rejected",
+      "pass": true
+    },
+    {
+      "detail": "CONFIG_INVALID: PARETO32_CUSTODY_JWT requires a finite future exp",
+      "name": "positive_infinity_exp_rejected",
+      "pass": true
+    },
+    {
+      "detail": "CONFIG_INVALID: PARETO32_CUSTODY_JWT requires a finite future exp",
+      "name": "negative_infinity_exp_rejected",
+      "pass": true
+    },
+    {
+      "detail": "CONFIG_INVALID: PARETO32_CUSTODY_JWT requires a finite future exp",
+      "name": "expired_past_exp_rejected",
+      "pass": true
+    },
+    {
+      "detail": "CONFIG_INVALID: PARETO32_CUSTODY_JWT requires a finite future exp",
+      "name": "zero_exp_rejected",
+      "pass": true
+    },
+    {
+      "detail": "CONFIG_INVALID: PARETO32_CUSTODY_JWT requires a finite future exp",
+      "name": "negative_exp_rejected",
+      "pass": true
+    },
+    {
+      "detail": "CONFIG_INVALID: PARETO32_CUSTODY_JWT role must be pareto32_custody_runner; service_role and anonymous roles are rejected",
+      "name": "wrong_role_rejected",
+      "pass": true
+    },
+    {
+      "detail": "CONFIG_INVALID: PARETO32_CUSTODY_JWT requires a finite future exp",
+      "name": "constructor_rejects_missing_exp",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "name": "constructor_accepts_finite_future_exp",
+      "pass": true
+    },
+    {
+      "detail": "CONFIG_INVALID: PARETO32_CUSTODY_JWT requires a finite future exp",
+      "name": "from_env_rejects_missing_exp",
+      "pass": true
+    },
+    {
+      "detail": "exit=1 status=REJECTED code=CONFIG_INVALID",
+      "name": "cli_store_status_rejects_missing_exp_before_network",
+      "pass": true
+    }
+  ],
+  "findings": [
+    {
+      "detail": "int too large to convert to float",
+      "exception": "OverflowError",
+      "id": "F2",
+      "severity": "low",
+      "summary": "A 400-digit integer exp raises uncaught OverflowError instead of CustodyStoreError CONFIG_INVALID; constructor still fails closed and no store is created."
+    }
+  ],
+  "huge_integer_exp_probe": {
+    "behavior": "uncaught OverflowError",
+    "detail": "int too large to convert to float",
+    "typed_error": false
+  },
+  "live_reservations_created": 0,
+  "module": "/workspace/chats/f08de51b29bcc5f0a44bc618/pareto3_audit2/readiness_work/research/pareto32/custody_store.py",
+  "module_imported_by_audit": true,
+  "module_sha256": "d49e0a17ea37f6b3681bebd5f4bc5cf2e2749809e3b8bed9bfc72f0348ccd72f",
+  "network_calls_made": false,
+  "purpose": "Independent verification of runner JWT expiration repair against the actual repository module",
+  "summary": {
+    "failed": 0,
+    "findings": 1,
+    "passed": 20,
+    "status": "PASS_WITH_NONBLOCKING_FINDING",
+    "total": 20
+  },
+  "warning": "Local audit only. Research only. NO BET. No key rotation, paid services or production changes."
+}

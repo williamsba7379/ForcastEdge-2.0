@@ -1,0 +1,15 @@
+PASS public_jwks_reachable :: keys=1
+PASS public_jwks_has_asymmetric_key :: [{"alg": "ES256", "kty": "EC", "kid": "6c1ccfa7-8c9f-457d-9891-5f603491d119", "use": "sig"}]
+PASS unauthenticated_rest_requires_api_key :: {"message":"No API key found in request","hint":"No `apikey` request header or url param was found."}
+PASS unauthenticated_auth_settings_requires_api_key :: {"message":"No API key found in request","hint":"No `apikey` request header or url param was found."}
+PASS simulated_auth_hook_runner_claims_accepted_by_module
+PASS authenticated_role_rejected_by_module :: PARETO32_CUSTODY_JWT role must be pareto32_custody_runner; service_role and anonymous roles are rejected
+PASS runner_claims_construct_actual_store
+PASS publishable_key_only_in_apikey_header
+PASS legacy_hs256_local_signature_matches_synthetic_secret
+PASS legacy_hs256_runner_payload_accepted_by_local_module :: synthetic signature only; server acceptance unknown
+PASS secret_key_rejected_by_module :: SUPABASE_PUBLISHABLE_KEY must not be a secret key
+PASS service_role_token_rejected_by_module :: PARETO32_CUSTODY_JWT role must be pareto32_custody_runner; service_role and anonymous roles are rejected
+PASS actual_local_hook_output_claims_accepted_by_module :: role=pareto32_custody_runner
+PASS live_store_credentials_missing_as_expected :: SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,PARETO32_CUSTODY_JWT
+{"alternatives_count": 9, "failed": 0, "live_auth_ready": false, "passed": 14, "recommended_alternative": "existing_auth_custom_access_token_hook", "status": "LOCAL_PASS_LIVE_BLOCKED", "total_checks": 14}

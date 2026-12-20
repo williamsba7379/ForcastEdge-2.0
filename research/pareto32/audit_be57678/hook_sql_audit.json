@@ -1,0 +1,152 @@
+{
+  "checked_utc": "2026-12-20T11:24:04.419Z",
+  "purpose": "Local PGlite test of proposed Custom Access Token Hook and actual Pareto 3.2 migration, without rotating project signing keys",
+  "engine": "PGlite 0.6.3 local PostgreSQL-compatible WASM",
+  "migration_sha256": "7846630368d15e061b27fc609ce3e242a0d98f8eba7eee562c3316b14a6cc3d3",
+  "hook_function": "public.pareto32_runner_access_token_hook(jsonb)",
+  "dedicated_user_uuid_placeholder": "8ccaa7af-909f-44e7-84cb-67cdccb56be6",
+  "live_project_touched": false,
+  "live_reservations_created": 0,
+  "limitations": [
+    "Local PGlite only; no live Supabase Auth, PostgREST or API gateway was called.",
+    "Does not prove Supabase Auth accepts the modified role claim. Supabase docs list required claims and show role rewriting examples; live staging smoke test is still required.",
+    "The hook UUID is a placeholder; owner must replace it with the real dedicated runner Auth user UUID.",
+    "No project signing key was imported, changed or rotated."
+  ],
+  "warning": "Research only. NO BET. No real reservation, key rotation, paid service or production change.",
+  "summary": {
+    "status": "PASS",
+    "total": 20,
+    "passed": 20,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "name": "hook_callable_by_supabase_auth_admin",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "dedicated_user_role_replaced_with_runner",
+      "pass": true,
+      "detail": "\"pareto32_custody_runner\""
+    },
+    {
+      "name": "required_claims_preserved",
+      "pass": true,
+      "detail": "aal,amr,aud,exp,iat,iss,sub,role,email,phone,session_id,app_metadata,is_anonymous,user_metadata"
+    },
+    {
+      "name": "exp_claim_unchanged",
+      "pass": true,
+      "detail": "4102444800"
+    },
+    {
+      "name": "dedicated_user_sub_unchanged",
+      "pass": true,
+      "detail": "8ccaa7af-909f-44e7-84cb-67cdccb56be6"
+    },
+    {
+      "name": "all_optional_input_claims_preserved",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "other_user_role_unchanged",
+      "pass": true,
+      "detail": "\"authenticated\""
+    },
+    {
+      "name": "anonymous_event_not_given_runner_role",
+      "pass": true,
+      "detail": "\"authenticated\""
+    },
+    {
+      "name": "non_authenticated_role_not_changed",
+      "pass": true,
+      "detail": "\"service_role\""
+    },
+    {
+      "name": "hook_execute_denied_for_anon",
+      "pass": true,
+      "detail": "permission denied for function pareto32_runner_access_token_hook"
+    },
+    {
+      "name": "hook_privilege_false_for_anon",
+      "pass": true,
+      "detail": "{\"allowed\":false}"
+    },
+    {
+      "name": "hook_execute_denied_for_authenticated",
+      "pass": true,
+      "detail": "permission denied for function pareto32_runner_access_token_hook"
+    },
+    {
+      "name": "hook_privilege_false_for_authenticated",
+      "pass": true,
+      "detail": "{\"allowed\":false}"
+    },
+    {
+      "name": "hook_execute_denied_for_service_role",
+      "pass": true,
+      "detail": "permission denied for function pareto32_runner_access_token_hook"
+    },
+    {
+      "name": "hook_privilege_false_for_service_role",
+      "pass": true,
+      "detail": "{\"allowed\":false}"
+    },
+    {
+      "name": "hook_execute_denied_for_pareto32_custody_runner",
+      "pass": true,
+      "detail": "permission denied for function pareto32_runner_access_token_hook"
+    },
+    {
+      "name": "hook_privilege_false_for_pareto32_custody_runner",
+      "pass": true,
+      "detail": "{\"allowed\":false}"
+    },
+    {
+      "name": "authenticator_is_member_of_runner_role",
+      "pass": true,
+      "detail": "{\"member\":true}"
+    },
+    {
+      "name": "authenticator_can_switch_to_runner_and_call_server_time",
+      "pass": true,
+      "detail": "{\"protocol\":\"pareto32-custody-v1\",\"server_now\":\"2026-12-20T11:24:04.417+00:00\"}"
+    },
+    {
+      "name": "runner_table_select_still_denied",
+      "pass": true,
+      "detail": "permission denied for table reservations"
+    }
+  ],
+  "dedicated_claims": {
+    "aal": "aal1",
+    "amr": [
+      {
+        "method": "password",
+        "timestamp": 1797760000
+      }
+    ],
+    "aud": "authenticated",
+    "exp": 4102444800,
+    "iat": 1797760000,
+    "iss": "https://lsedvcyicbsjtehtnqox.supabase.co/auth/v1",
+    "sub": "8ccaa7af-909f-44e7-84cb-67cdccb56be6",
+    "role": "pareto32_custody_runner",
+    "email": "runner@example.invalid",
+    "phone": "",
+    "session_id": "4b938a09-5372-4177-a314-cfa292099ea2",
+    "app_metadata": {
+      "provider": "email",
+      "providers": [
+        "email"
+      ]
+    },
+    "is_anonymous": false,
+    "user_metadata": {}
+  },
+  "dedicated_exp": 4102444800
+}

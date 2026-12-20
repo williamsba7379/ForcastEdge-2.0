@@ -1,0 +1,228 @@
+{
+  "purpose": "Independent audit of Pareto 3.2 runner JWT expiration repair and no-rotation restricted runner authentication",
+  "audited_commit": "be57678ced120b4e5d4f4150cbe6387436b4096a",
+  "repair_commit": "4309f3b62c29554b9e6df7cdb1a56f649024eda9",
+  "prior_audit_base": "0d5e58cae926c00eb4a9a45eece14d47d1d23842",
+  "generated_utc": "2026-12-20T11:28:44Z",
+  "live_project_touched": false,
+  "live_reservations_created": 0,
+  "signing_keys_rotated": false,
+  "warning": "Research only. NO BET. No ATS work, paid services, production deployment or key rotation.",
+  "files": [
+    {
+      "path": "research/pareto32/tools/audit_jwt_expiration.py",
+      "bytes": 9562,
+      "sha256": "2a3c7a52a5ad3c402bde2877c26bbc720f9e9e02823f7f659f32f39ee2108b2a"
+    },
+    {
+      "path": "research/pareto32/tools/audit_hook_sql.mjs",
+      "bytes": 9358,
+      "sha256": "bf84543e80e7b1b010daefd4398744e3e312e0fa51d9ebbfd9f7afbf43f91ee3"
+    },
+    {
+      "path": "research/pareto32/tools/audit_auth_alternatives.py",
+      "bytes": 20124,
+      "sha256": "74b5a3a9d5a53abdb8953d79329cfd4d7ef7634665ea19027f925d9fab387613"
+    },
+    {
+      "path": "research/pareto32/tools/audit_oidc_local.mjs",
+      "bytes": 5002,
+      "sha256": "08571cd13696c9105dce040b1f7044293804e7be451c3af53b1ab2fd61fa7555"
+    },
+    {
+      "path": "research/pareto32/live_staging_verification.log",
+      "bytes": 557,
+      "sha256": "34a12e842f2214966ae63b47256e791f683899fb8c5789f5825a2176e9754e76"
+    },
+    {
+      "path": "research/pareto32/audit_be57678/AUDIT_REPORT.md",
+      "bytes": 21821,
+      "sha256": "fd35cb85e50c3d7df4e83f0ab2d9cc27089099b82abbd7911a82a02b02dc1755"
+    },
+    {
+      "path": "research/pareto32/audit_be57678/audit_clock_contention.json",
+      "bytes": 6194,
+      "sha256": "f65b70e50f62e96002700ece626bd417ada5d6b87834ab520dec124979e4c5ef"
+    },
+    {
+      "path": "research/pareto32/audit_be57678/audit_clock_contention.log",
+      "bytes": 3332,
+      "sha256": "fc356fbc7b03758058e305333fa2f44d1bd756c6a2c437b94b0d61b1a962b7ed"
+    },
+    {
+      "path": "research/pareto32/audit_be57678/auth_alternatives_audit.json",
+      "bytes": 13178,
+      "sha256": "d0eb22a10a0a027c3c9b9220368941e1015befb47bc34385d9737602edd5bf05"
+    },
+    {
+      "path": "research/pareto32/audit_be57678/auth_alternatives_audit.log",
+      "bytes": 1582,
+      "sha256": "ef5d631e500ff675c673f05f9c157cab08ce0fff7b9e5e5b01f1751082f5d416"
+    },
+    {
+      "path": "research/pareto32/audit_be57678/hook_sql_audit.json",
+      "bytes": 4705,
+      "sha256": "40fe007874f82238fe62471e9c998822e7613c10fc9b45021bf733aee86f4f41"
+    },
+    {
+      "path": "research/pareto32/audit_be57678/hook_sql_audit.log",
+      "bytes": 1616,
+      "sha256": "7713f882345b945c171fc5161236ae615bbaeeca1b9c2b9c055efe1e1e8b1b58"
+    },
+    {
+      "path": "research/pareto32/audit_be57678/jwt_expiration_audit.json",
+      "bytes": 4261,
+      "sha256": "b18505aca3aaa2ec8551a3eafd4dea0200c84e2f94d38b37beb546bda346be84"
+    },
+    {
+      "path": "research/pareto32/audit_be57678/jwt_expiration_audit.log",
+      "bytes": 2099,
+      "sha256": "5b8ad6efb59b1c2d77f9cad1c1fdb04c4b12ddae1b18121498dfc76e63f908b5"
+    },
+    {
+      "path": "research/pareto32/audit_be57678/live_p32_crypto/fixture/binding.json",
+      "bytes": 761,
+      "sha256": "83e076740018263b49e57d802a0eb9fe0a826a328e691353489ce6ff72b0c809"
+    },
+    {
+      "path": "research/pareto32/audit_be57678/live_p32_crypto/fixture/handoff.json",
+      "bytes": 816,
+      "sha256": "18f9f83abd2f2bdeadfb747778b0adf358afaea6843886c0fabf2452a20858e5"
+    },
+    {
+      "path": "research/pareto32/audit_be57678/live_p32_crypto/fixture/model_b_synthetic.json",
+      "bytes": 64,
+      "sha256": "1e2928380dd1833dad9a82736835cb3411198aaf6aea975d6fe81c4a40524c59"
+    },
+    {
+      "path": "research/pareto32/audit_be57678/live_p32_crypto/fixture/pilot-16.json",
+      "bytes": 159,
+      "sha256": "c379e458395497672f6e026adcb9672eb0167a85653ead93985ec525feb2ab32"
+    },
+    {
+      "path": "research/pareto32/audit_be57678/live_p32_crypto/fixture/source_snapshot_manifest.csv",
+      "bytes": 366,
+      "sha256": "3a7cc0662a1b634937030099f544eb440628c81e332cb78042f39cdaba36256b"
+    },
+    {
+      "path": "research/pareto32/audit_be57678/live_p32_crypto/fixture/source_snapshots/p32_synthetic_source.txt",
+      "bytes": 69,
+      "sha256": "3cdff35a274901b0b4c09c12e4894a8523a726d4e22375fbdd71ae7c9fa5c576"
+    },
+    {
+      "path": "research/pareto32/audit_be57678/live_p32_crypto/freetsa.tsq",
+      "bytes": 69,
+      "sha256": "66617620c20128a1b263af528a2450107213c3050ea5998d4f0f7631d46d0803"
+    },
+    {
+      "path": "research/pareto32/audit_be57678/live_p32_crypto/freetsa.tsr",
+      "bytes": 4662,
+      "sha256": "e705eb3b8d352b9d66aa50a550bce284e002895bbeccd2f40a7f58438a369ebb"
+    },
+    {
+      "path": "research/pareto32/audit_be57678/live_p32_crypto/live_p32_crypto_report.json",
+      "bytes": 13015,
+      "sha256": "1f538601286e38e9558fe6c005d80707f40d8d3edcb3d5abe60964ab967d15de"
+    },
+    {
+      "path": "research/pareto32/audit_be57678/live_p32_crypto/open-tsa.tsq",
+      "bytes": 70,
+      "sha256": "10be7108a760e8bcfe4722ff27fad6a5e32f4f51b05779201e6a87dde5e0c743"
+    },
+    {
+      "path": "research/pareto32/audit_be57678/live_p32_crypto/open-tsa.tsr",
+      "bytes": 2514,
+      "sha256": "8f9dd6cc34bb107480db5a4a71b0bf8846029ac400ee3dde9d954f025a3f61ab"
+    },
+    {
+      "path": "research/pareto32/audit_be57678/live_p32_crypto/sigstore.tsq",
+      "bytes": 70,
+      "sha256": "d1465a63cf7ae89e74fce28135bc56876f1b1e0844ca70810395531a180d119d"
+    },
+    {
+      "path": "research/pareto32/audit_be57678/live_p32_crypto/sigstore.tsr",
+      "bytes": 1263,
+      "sha256": "0a48bc12d1081db164abeed5d34e82c2d6a8dd3448e0dec15c0418eb534e628d"
+    },
+    {
+      "path": "research/pareto32/audit_be57678/live_p32_crypto.log",
+      "bytes": 709,
+      "sha256": "ae76c6c7987ac1ad27f7a63bcd2c352afbba100588c9f663797295842b659775"
+    },
+    {
+      "path": "research/pareto32/audit_be57678/oidc_local_audit.json",
+      "bytes": 2183,
+      "sha256": "a69a3e672cd9d75dbf19970db93613bc3c86e73b8269cc7bd6cc22cc16207d30"
+    },
+    {
+      "path": "research/pareto32/audit_be57678/oidc_local_audit.log",
+      "bytes": 454,
+      "sha256": "75319452f91eadf854e0117dafd52896fc0b3ca3ebbb4e089cbfa917f7d1e4be"
+    },
+    {
+      "path": "research/pareto32/audit_be57678/readiness.json",
+      "bytes": 11400,
+      "sha256": "3a43b111a95257263ca2000fe56a70238c752d7a57c8975695d5b234e129f401"
+    },
+    {
+      "path": "research/pareto32/audit_be57678/readiness.log",
+      "bytes": 6160,
+      "sha256": "8f5c0ff25e2b01eb93d308d1df2da975d1442cc36132b91c08e8cb2a22216a8b"
+    },
+    {
+      "path": "research/pareto32/audit_be57678/regression_pareto31_timestamp.log",
+      "bytes": 2253,
+      "sha256": "606cde715107c406e9b2ed3e13bf55f37e1f395e49d04d5f0f3979bfd51d5869"
+    },
+    {
+      "path": "research/pareto32/audit_be57678/regression_pareto3_readiness.log",
+      "bytes": 3655,
+      "sha256": "c21a08805f8ea684b46f0671a4ae917c6dda83d364340f7e6eaec1992e039a6d"
+    },
+    {
+      "path": "research/pareto32/audit_be57678/regression_pareto3_rehearse.log",
+      "bytes": 329,
+      "sha256": "7853e1cf6f16652bc758cc46584ec90cdcbf984535843d4a7014fd837f7478fc"
+    },
+    {
+      "path": "research/pareto32/audit_be57678/regression_pareto3_test_pilot.log",
+      "bytes": 1777,
+      "sha256": "832e4201952292dbae0af85f741ca5066f97bc7afcf1d5055540a1bc5f1b167c"
+    },
+    {
+      "path": "research/pareto32/audit_be57678/regression_replay.log",
+      "bytes": 8250,
+      "sha256": "c8820ed6ee80141ba5d3d171053e1e6c82d5824f7436705a7e37bdb47f838419"
+    },
+    {
+      "path": "research/pareto32/audit_be57678/rehearsal_synthetic.json",
+      "bytes": 20392,
+      "sha256": "b5f05748e1845348bb0b4fd93b9e398b1f76acf14052edf15a9997009ea7f816"
+    },
+    {
+      "path": "research/pareto32/audit_be57678/reviewer_alternatives_live.json",
+      "bytes": 23819,
+      "sha256": "d418623d0b5934df81aaf42973d41dfcf02a4373e4878b8146b893800837a1b2"
+    },
+    {
+      "path": "research/pareto32/audit_be57678/sql_security_concurrency.json",
+      "bytes": 11260,
+      "sha256": "8afd9b968cd49045ca6433cc06eeb1f8f637836421a5daddcc3d877bbe9c97e3"
+    },
+    {
+      "path": "research/pareto32/audit_be57678/sql_security_concurrency.log",
+      "bytes": 6340,
+      "sha256": "c4fd734d8a25c776e1e8fe359b57e4ecb6b5eda5738936bc0b06501b1fd47e61"
+    },
+    {
+      "path": "research/pareto32/audit_be57678/store_status_missing_env.log",
+      "bytes": 218,
+      "sha256": "eabda5d7ac8de80a22b7c61cac84d538fbbba6d3c7ef0802ab80c5c872d33b00"
+    },
+    {
+      "path": "research/pareto32/audit_be57678/test_pareto32_full.log",
+      "bytes": 5170,
+      "sha256": "cd08b6eaae135fbf2cd77ca504d0eb1740d12f5faeeec9d6f62f56756a7a8d6d"
+    }
+  ]
+}

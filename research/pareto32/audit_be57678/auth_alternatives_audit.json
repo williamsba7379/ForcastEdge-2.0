@@ -1,0 +1,249 @@
+{
+  "alternatives": [
+    {
+      "feasible_now_without_owner_credentials": false,
+      "feasible_with_existing_project": true,
+      "id": "existing_auth_custom_access_token_hook",
+      "local_test": "PASS in local PGlite hook SQL test; sample claims accepted by actual module. Live Supabase Auth acceptance not tested.",
+      "name": "Free Supabase Auth Custom Access Token hook for one dedicated user",
+      "notes": "Uses the existing Supabase Auth asymmetric signing key (current JWKS kid 6c1ccfa7-8c9f-457d-9891-5f603491d119). Supabase docs list a role enum example (anon/authenticated) but also show rewriting role through a hook; public reports show custom role claims reach PostgREST when the Postgres role exists. Live staging smoke test is mandatory. The migration already grants runner role to authenticator and revokes table access.",
+      "paid_services": false,
+      "requirements": [
+        "Create one dedicated Supabase Auth email/password user in staging; keep password owner-side and do not enable public sign-up for it.",
+        "Create a Postgres hook function in public that changes only role to pareto32_custody_runner when user_id/sub equals that exact user UUID, role is authenticated and is_anonymous is false; preserve all required claims; return object with claims key.",
+        "Grant execute and schema usage to supabase_auth_admin only; revoke execute from public, anon, authenticated, service_role and pareto32_custody_runner; do not use security definer.",
+        "Enable Authentication > Hooks > Custom Access Token to select the function.",
+        "Sign in through /auth/v1/token?grant_type=password using the publishable key, verify decoded role/exp, then set the returned access_token as PARETO32_CUSTODY_JWT and run read-only store-status.",
+        "Use the refresh_token to mint a fresh short-lived access token before later verify/grade steps; do not log or commit credentials or tokens."
+      ],
+      "rotates_existing_signing_keys": false,
+      "status": "RECOMMENDED_BUT_BLOCKED_ON_OWNER_CONFIG_AND_LIVE_SMOKE_TEST"
+    },
+    {
+      "feasible_now_without_owner_credentials": false,
+      "feasible_with_existing_project": true,
+      "id": "legacy_hs256_secret_if_still_accepted",
+      "local_test": "Payload accepted by actual module; signature is not verified locally. No legacy secret is available in env; Supabase acceptance not tested.",
+      "name": "Owner-minted HS256 runner JWT with existing legacy JWT secret",
+      "notes": "Not recommended. The legacy shared secret can mint other roles if legacy keys remain enabled; it weakens separation compared with asymmetric keys. If revoked, this option cannot work. Never use legacy anon or service_role keys as the runner JWT.",
+      "paid_services": false,
+      "requirements": [
+        "Staging owner must confirm in Dashboard JWT Keys that the legacy JWT secret is present and not revoked; the public JWKS shows only ES256, so it cannot prove legacy HS256 acceptance.",
+        "Owner signs a short-lived HS256 JWT offline with alg HS256, payload role pareto32_custody_runner and finite future exp; use header/payload checks identical to the ES256 token.",
+        "Keep the legacy secret owner-side only; put only the minted short-lived token in PARETO32_CUSTODY_JWT.",
+        "Run read-only store-status with the publishable key in apikey and the token in Authorization; 401 means legacy HS256 is not accepted."
+      ],
+      "rotates_existing_signing_keys": false,
+      "status": "CONDITIONAL_BLOCKED_UNVERIFIED_AND_LOWER_SECURITY"
+    },
+    {
+      "feasible_now_without_owner_credentials": false,
+      "feasible_with_existing_project": false,
+      "id": "import_new_signing_key_without_rotation",
+      "local_test": "Not feasible by documented behavior: a new key starts as standby and its signatures are not accepted until Rotate keys is clicked.",
+      "name": "Import a new project signing key and sign runner JWT without rotating current key",
+      "notes": "Supabase docs: Create a new key accepts current key only; new key has not created any JWTs yet. Do not use under the no-rotation constraint.",
+      "paid_services": false,
+      "requirements": [
+        "Would require importing an owner private key and rotating keys; rotation is forbidden by this request."
+      ],
+      "rotates_existing_signing_keys": false,
+      "status": "REJECTED_BY_DOCUMENTED_SUPABASE_BEHAVIOR"
+    },
+    {
+      "feasible_now_without_owner_credentials": false,
+      "feasible_with_existing_project": false,
+      "id": "mint_with_existing_hosted_es256_key",
+      "local_test": "Not tested; private key is held by Supabase and is not exportable.",
+      "name": "Sign with the existing hosted ES256 private key",
+      "notes": "Only Supabase Auth can sign with this key; use the Custom Access Token hook alternative to have Supabase Auth sign a runner-role token.",
+      "paid_services": false,
+      "requirements": [
+        "Private key access is unavailable by design."
+      ],
+      "rotates_existing_signing_keys": false,
+      "status": "IMPOSSIBLE_WITH_CURRENT_RESOURCES"
+    },
+    {
+      "feasible_now_without_owner_credentials": false,
+      "feasible_with_existing_project": true,
+      "id": "custom_oidc_third_party_auth",
+      "local_test": "Not tested live. Public discovery/JWKS concept checked only; no owner Supabase token to add integration and no ready public issuer using existing free resources.",
+      "name": "Add a Custom OIDC provider in Supabase Third-Party Auth",
+      "notes": "No existing free OIDC account or public issuer is configured. A static HTTPS issuer (for example on free GitHub Pages with .nojekyll) plus a generated key pair is technically possible without rotating Supabase keys, but would require owner-side account/publication and Supabase owner credentials; it was not created or published by this audit. Managed providers such as Auth0, Firebase, Clerk, Cognito or WorkOS need new accounts/credentials and are not existing resources. Confirm no paid plan is required before use.",
+      "paid_services": false,
+      "requirements": [
+        "Provide a public HTTPS OIDC issuer with /.well-known/openid-configuration, an asymmetric JWKS with kid, and JWTs carrying role=pareto32_custody_runner, finite future exp and iat.",
+        "Add it in Authentication > Third-Party Auth > Add provider > Custom OIDC (or Management API) on the staging project.",
+        "Keep the issuer private key owner-side; collector receives only short-lived token.",
+        "Live smoke test with read-only store-status; check CORS/RLS notes in Supabase Custom OIDC docs."
+      ],
+      "rotates_existing_signing_keys": false,
+      "status": "FEASIBLE_IN_PRINCIPLE_BLOCKED_NO_ISSUER_AND_NO_OWNER_ACCESS"
+    },
+    {
+      "feasible_now_without_owner_credentials": false,
+      "feasible_with_existing_project": false,
+      "id": "builtin_authenticated_role_without_hook",
+      "local_test": "Actual module rejects role=authenticated and role=anon for PARETO32_CUSTODY_JWT; migration revokes RPC execute from those roles.",
+      "name": "Use normal Supabase Auth token with authenticated/anon role",
+      "notes": "A hook or third-party provider must add the runner role claim; normal Auth tokens cannot call the restricted RPCs.",
+      "paid_services": false,
+      "requirements": [],
+      "rotates_existing_signing_keys": false,
+      "status": "REJECTED"
+    },
+    {
+      "feasible_now_without_owner_credentials": false,
+      "feasible_with_existing_project": false,
+      "id": "secret_key_or_service_role",
+      "local_test": "Actual module rejects sb_secret_ and service_role tokens with CONFIG_INVALID.",
+      "name": "Use Supabase secret key or legacy service_role token",
+      "notes": "Bypasses RLS and violates the restricted-runner design. Never use in collector.",
+      "paid_services": false,
+      "requirements": [],
+      "rotates_existing_signing_keys": false,
+      "status": "REJECTED_NOT_RESTRICTED"
+    },
+    {
+      "feasible_now_without_owner_credentials": false,
+      "feasible_with_existing_project": false,
+      "id": "direct_postgres_login_role",
+      "local_test": "Not tested; migration defines runner as NOLOGIN and client uses restricted RPC HTTP only.",
+      "name": "Enable direct Postgres login for pareto32_custody_runner",
+      "notes": "Would alter the role/security model and need database credentials/network access; not the restricted REST runner path.",
+      "paid_services": false,
+      "requirements": [],
+      "rotates_existing_signing_keys": false,
+      "status": "REJECTED_OUTSIDE_RESTRICTED_DESIGN"
+    },
+    {
+      "feasible_now_without_owner_credentials": false,
+      "feasible_with_existing_project": true,
+      "id": "rotate_signing_keys",
+      "local_test": "Not tested; explicitly forbidden by this request.",
+      "name": "Import owner private key as standby and rotate current signing key",
+      "notes": "Existing prior recommendation required rotation; user now requires no rotation.",
+      "paid_services": false,
+      "requirements": [],
+      "rotates_existing_signing_keys": true,
+      "status": "REJECTED_BY_CONSTRAINT"
+    }
+  ],
+  "checked_utc": "2026-12-20T11:26:32Z",
+  "checks": [
+    {
+      "detail": "keys=1",
+      "name": "public_jwks_reachable",
+      "pass": true
+    },
+    {
+      "detail": "[{\"alg\": \"ES256\", \"kty\": \"EC\", \"kid\": \"6c1ccfa7-8c9f-457d-9891-5f603491d119\", \"use\": \"sig\"}]",
+      "name": "public_jwks_has_asymmetric_key",
+      "pass": true
+    },
+    {
+      "detail": "{\"message\":\"No API key found in request\",\"hint\":\"No `apikey` request header or url param was found.\"}",
+      "name": "unauthenticated_rest_requires_api_key",
+      "pass": true
+    },
+    {
+      "detail": "{\"message\":\"No API key found in request\",\"hint\":\"No `apikey` request header or url param was found.\"}",
+      "name": "unauthenticated_auth_settings_requires_api_key",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "name": "simulated_auth_hook_runner_claims_accepted_by_module",
+      "pass": true
+    },
+    {
+      "detail": "PARETO32_CUSTODY_JWT role must be pareto32_custody_runner; service_role and anonymous roles are rejected",
+      "name": "authenticated_role_rejected_by_module",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "name": "runner_claims_construct_actual_store",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "name": "publishable_key_only_in_apikey_header",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "name": "legacy_hs256_local_signature_matches_synthetic_secret",
+      "pass": true
+    },
+    {
+      "detail": "synthetic signature only; server acceptance unknown",
+      "name": "legacy_hs256_runner_payload_accepted_by_local_module",
+      "pass": true
+    },
+    {
+      "detail": "SUPABASE_PUBLISHABLE_KEY must not be a secret key",
+      "name": "secret_key_rejected_by_module",
+      "pass": true
+    },
+    {
+      "detail": "PARETO32_CUSTODY_JWT role must be pareto32_custody_runner; service_role and anonymous roles are rejected",
+      "name": "service_role_token_rejected_by_module",
+      "pass": true
+    },
+    {
+      "detail": "role=pareto32_custody_runner",
+      "name": "actual_local_hook_output_claims_accepted_by_module",
+      "pass": true
+    },
+    {
+      "detail": "SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,PARETO32_CUSTODY_JWT",
+      "name": "live_store_credentials_missing_as_expected",
+      "pass": true
+    }
+  ],
+  "live_project_ref": "lsedvcyicbsjtehtnqox",
+  "live_project_touched": false,
+  "live_reservations_created": 0,
+  "live_writes_made": false,
+  "missing_env_names": [
+    "SUPABASE_URL",
+    "SUPABASE_PUBLISHABLE_KEY",
+    "PARETO32_CUSTODY_JWT"
+  ],
+  "module": "/workspace/chats/f08de51b29bcc5f0a44bc618/pareto3_audit2/readiness_work/research/pareto32/custody_store.py",
+  "module_sha256": "d49e0a17ea37f6b3681bebd5f4bc5cf2e2749809e3b8bed9bfc72f0348ccd72f",
+  "public_probes": {
+    "/auth/v1/.well-known/jwks.json": {
+      "http_status": 200,
+      "keys": [
+        {
+          "alg": "ES256",
+          "kid": "6c1ccfa7-8c9f-457d-9891-5f603491d119",
+          "kty": "EC",
+          "use": "sig"
+        }
+      ]
+    },
+    "/auth/v1/settings": {
+      "body": "{\"message\":\"No API key found in request\",\"hint\":\"No `apikey` request header or url param was found.\"}",
+      "http_status": 401
+    },
+    "/rest/v1/": {
+      "body": "{\"message\":\"No API key found in request\",\"hint\":\"No `apikey` request header or url param was found.\"}",
+      "http_status": 401
+    }
+  },
+  "purpose": "Investigate secure restricted Supabase runner authentication without rotating existing project signing keys, and test feasible alternatives using existing free resources",
+  "summary": {
+    "alternatives_count": 9,
+    "failed": 0,
+    "live_auth_ready": false,
+    "passed": 14,
+    "recommended_alternative": "existing_auth_custom_access_token_hook",
+    "status": "LOCAL_PASS_LIVE_BLOCKED",
+    "total_checks": 14
+  },
+  "warning": "Research only. NO BET. No real reservation, key rotation, new account, paid service or production change."
+}

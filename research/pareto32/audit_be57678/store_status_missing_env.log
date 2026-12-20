@@ -1,0 +1,6 @@
+{
+  "code": "CONFIG_MISSING",
+  "command": "store-status",
+  "reason": "CONFIG_MISSING: missing required environment variable(s): SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, PARETO32_CUSTODY_JWT",
+  "status": "REJECTED"
+}

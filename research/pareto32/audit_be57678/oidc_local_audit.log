@@ -1,0 +1,8 @@
+PASS local_oidc_discovery_has_https_issuer_and_jwks_uri
+PASS local_jwks_has_ec_p256_signing_key_with_kid
+PASS local_runner_jwt_header_has_alg_and_kid
+PASS local_runner_jwt_payload_has_runner_role_and_finite_future_exp
+PASS local_es256_signature_verifies_against_public_jwk
+PASS local_es256_signature_verifies_from_exported_jwks
+PASS local_tampered_payload_fails_signature
+{"status":"PASS","total":7,"passed":7,"failed":0,"live_integration_tested":false}

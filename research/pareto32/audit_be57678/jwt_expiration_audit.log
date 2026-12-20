@@ -1,0 +1,22 @@
+PASS valid_future_int_exp_accepted
+PASS valid_future_float_exp_accepted
+PASS missing_exp_rejected :: CONFIG_INVALID: PARETO32_CUSTODY_JWT requires a finite future exp
+PASS null_exp_rejected :: CONFIG_INVALID: PARETO32_CUSTODY_JWT requires a finite future exp
+PASS bool_true_exp_rejected :: CONFIG_INVALID: PARETO32_CUSTODY_JWT requires a finite future exp
+PASS bool_false_exp_rejected :: CONFIG_INVALID: PARETO32_CUSTODY_JWT requires a finite future exp
+PASS string_exp_rejected :: CONFIG_INVALID: PARETO32_CUSTODY_JWT requires a finite future exp
+PASS list_exp_rejected :: CONFIG_INVALID: PARETO32_CUSTODY_JWT requires a finite future exp
+PASS object_exp_rejected :: CONFIG_INVALID: PARETO32_CUSTODY_JWT requires a finite future exp
+PASS nan_exp_rejected :: CONFIG_INVALID: PARETO32_CUSTODY_JWT requires a finite future exp
+PASS positive_infinity_exp_rejected :: CONFIG_INVALID: PARETO32_CUSTODY_JWT requires a finite future exp
+PASS negative_infinity_exp_rejected :: CONFIG_INVALID: PARETO32_CUSTODY_JWT requires a finite future exp
+PASS expired_past_exp_rejected :: CONFIG_INVALID: PARETO32_CUSTODY_JWT requires a finite future exp
+PASS zero_exp_rejected :: CONFIG_INVALID: PARETO32_CUSTODY_JWT requires a finite future exp
+PASS negative_exp_rejected :: CONFIG_INVALID: PARETO32_CUSTODY_JWT requires a finite future exp
+PASS wrong_role_rejected :: CONFIG_INVALID: PARETO32_CUSTODY_JWT role must be pareto32_custody_runner; service_role and anonymous roles are rejected
+PASS constructor_rejects_missing_exp :: CONFIG_INVALID: PARETO32_CUSTODY_JWT requires a finite future exp
+PASS constructor_accepts_finite_future_exp
+PASS from_env_rejects_missing_exp :: CONFIG_INVALID: PARETO32_CUSTODY_JWT requires a finite future exp
+PASS cli_store_status_rejects_missing_exp_before_network :: exit=1 status=REJECTED code=CONFIG_INVALID
+FINDING F2 (low): A 400-digit integer exp raises uncaught OverflowError instead of CustodyStoreError CONFIG_INVALID; constructor still fails closed and no store is created.
+{"failed": 0, "findings": 1, "passed": 20, "status": "PASS_WITH_NONBLOCKING_FINDING", "total": 20}
