@@ -1,0 +1,166 @@
+{
+  "checked_utc": "2026-12-20T11:02:57.784Z",
+  "engine": "PGlite 0.6.3 local PostgreSQL-compatible with controlled Node Date.now clock",
+  "commit_under_audit": "69e877d16117307c5755e40f15e6d7a90abe37a1",
+  "migration_sha256": "7846630368d15e061b27fc609ce3e242a0d98f8eba7eee562c3316b14a6cc3d3",
+  "live_project_touched": false,
+  "warning": "Local audit only. No live staging call and no real reservation. Research only. NO BET.",
+  "summary": {
+    "status": "PASS",
+    "total": 30,
+    "passed": 30,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "name": "controlled_clock_drives_actual_clock_timestamp",
+      "pass": true,
+      "detail": "2026-12-23T15:59:59.500Z"
+    },
+    {
+      "name": "wrapper_before_window_rejected_clock",
+      "pass": true,
+      "detail": "BEFORE_WINDOW: server time is before the capture window"
+    },
+    {
+      "name": "before_window_leaves_zero_rows",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "wrapper_insert_before_cutoff_in_tx",
+      "pass": true,
+      "detail": "{\"week\":16,\"phase\":\"RESERVE\",\"season\":2026,\"collector\":\"audit-collector\",\"cutoff_at\":\"2026-12-23T16:00:00+00:00\",\"locked_at\":\"2026-12-23T15:00:00+00:00\",\"attemp"
+    },
+    {
+      "name": "wrapper_acquires_advisory_xact_lock_320026_week",
+      "pass": true,
+      "detail": "[{\"classid\":320026,\"objid\":16,\"granted\":true,\"pid\":42}]"
+    },
+    {
+      "name": "rollback_leaves_zero_rows_and_no_lock_held",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "wrapper_success_before_cutoff",
+      "pass": true,
+      "detail": "{\"week\":16,\"phase\":\"RESERVE\",\"season\":2026,\"collector\":\"audit-collector\",\"cutoff_at\":\"2026-12-23T16:00:00+00:00\",\"locked_at\":\"2026-12-23T15:00:00+00:00\",\"attempt_id\":\"222222222222222222222222222222222"
+    },
+    {
+      "name": "successful_row_reserved_before_cutoff",
+      "pass": true,
+      "detail": "[{\"season\":2026,\"week\":16,\"attempt_id\":\"2222222222222222222222222222222222222222222222222222222222222222\",\"binding_sha256\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"canonical_digest\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"lock_sha256\":\"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\",\"execution_commit\":\"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee\",\"source_manifest_sha256\":\"fffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+      "name": "duplicate_week_rejected_before_cutoff",
+      "pass": true,
+      "detail": "RESERVATION_EXISTS: first lock is already reserved for this season and week"
+    },
+    {
+      "name": "duplicate_leaves_single_original_row",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "wrapper_exact_cutoff_rejected",
+      "pass": true,
+      "detail": "DEADLINE_CLOSED: server time is at or after the cutoff"
+    },
+    {
+      "name": "exact_cutoff_leaves_week17_zero_rows",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "wrapper_after_cutoff_rejected",
+      "pass": true,
+      "detail": "DEADLINE_CLOSED: server time is at or after the cutoff"
+    },
+    {
+      "name": "after_cutoff_leaves_week17_zero_rows",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "concurrent_wrapper_exactly_one_winner",
+      "pass": true,
+      "detail": "winners=1"
+    },
+    {
+      "name": "concurrent_wrapper_losers_reservation_exists",
+      "pass": true,
+      "detail": "RESERVATION_EXISTS,RESERVATION_EXISTS,RESERVATION_EXISTS,RESERVATION_EXISTS,RESERVATION_EXISTS,RESERVATION_EXISTS,RESERVATION_EXISTS,RESERVATION_EXISTS,RESERVATION_EXISTS,RESERVATION_EXISTS,RESERVATION_EXISTS,RESERVATION_EXISTS,RESERVATION_EXISTS,RESERVATION_EXISTS,RESERVATION_EXISTS,RESERVATION_EXISTS,RESERVATION_EXISTS,RESERVATION_EXISTS,RESERVATION_EXISTS"
+    },
+    {
+      "name": "concurrent_wrapper_single_stored_row",
+      "pass": true,
+      "detail": "[{\"season\":2026,\"week\":18,\"attempt_id\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"binding_sha256\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"canonical_digest\":\"cccccccccc"
+    },
+    {
+      "name": "concurrent_wrapper_no_advisory_lock_left",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "contention_commit_first_host_inside_window",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "contention_b_waits_until_first_transaction_ends",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "contention_commit_late_waiter_rejected_deadline",
+      "pass": true,
+      "detail": "{\"ok\":false,\"error\":\"DEADLINE_CLOSED: server time is at or after the cutoff\"}"
+    },
+    {
+      "name": "contention_commit_single_winner_row_before_cutoff",
+      "pass": true,
+      "detail": "[{\"season\":2026,\"week\":16,\"attempt_id\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"binding_sha256\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"canonical_digest\":\"cccccccccccccccccccccccccccccccccccccccccccccccccc"
+    },
+    {
+      "name": "contention_commit_no_lock_left",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "contention_rollback_first_host_inside_window",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "contention_rollback_b_waits_until_first_transaction_ends",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "contention_rollback_waiter_rejected_deadline_no_stale_insert",
+      "pass": true,
+      "detail": "{\"ok\":false,\"error\":\"DEADLINE_CLOSED: server time is at or after the cutoff\"}"
+    },
+    {
+      "name": "contention_rollback_leaves_zero_rows",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "post_insert_recheck_rejects_cutoff_crossing",
+      "pass": true,
+      "detail": "DEADLINE_CLOSED: cutoff crossed during reservation"
+    },
+    {
+      "name": "post_insert_recheck_rolls_back_insert_zero_rows",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "post_insert_recheck_no_lock_left",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

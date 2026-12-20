@@ -1,0 +1,68 @@
+{
+  "blockers": [
+    "Supabase staging custody: BLOCKED_CONFIG_MISSING - Missing environment variables: SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, PARETO32_CUSTODY_JWT. The SQL migration cannot be applied or called on live staging without a Supabase owner/access token.",
+    "Independent reviewer: BLOCKED_REVIEWER_UNAVAILABLE - NO-GO for live pilot reviewer gate: no genuine independent evidence reviewer identity exists on current free resources. Only the collector account williamsba7379 is available; collaborator list has no other person, organizations is empty, invitations cannot be read (403), GH_RECEIPT_TOKEN is unset, and PARETO32_REVIEWER/PARETO32_REVIEWER_REPO are unset. Free timestamp authorities/notaries cannot review evidence; using a collector-controlled second account or a TSA as reviewer would weaken blind testing and is rejected. Exact unblock: an independent human with their own GitHub account and reviewer-owned repository commits week16/receipt.json and posts the exact receipt comment between lock and cutoff.",
+    "Original Model B archive: BLOCKED_ARCHIVE_MISSING - No eligible original frozen Model B Week 16 archive (four-model 2026-week-16.json or prospective 2026-12-24.json) exists on main or the integration branch; production archive generation cannot be triggered before cutoff without production writes.",
+    "Capture window not open until 2026-12-22T16:00:00Z (2026-12-22 11:00 ET); real lock/receipts/grade are forbidden before then."
+  ],
+  "certifications": {
+    "live_pilot": {
+      "blockers": [
+        "Supabase staging custody: BLOCKED_CONFIG_MISSING - Missing environment variables: SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, PARETO32_CUSTODY_JWT. The SQL migration cannot be applied or called on live staging without a Supabase owner/access token.",
+        "Independent reviewer: BLOCKED_REVIEWER_UNAVAILABLE - NO-GO for live pilot reviewer gate: no genuine independent evidence reviewer identity exists on current free resources. Only the collector account williamsba7379 is available; collaborator list has no other person, organizations is empty, invitations cannot be read (403), GH_RECEIPT_TOKEN is unset, and PARETO32_REVIEWER/PARETO32_REVIEWER_REPO are unset. Free timestamp authorities/notaries cannot review evidence; using a collector-controlled second account or a TSA as reviewer would weaken blind testing and is rejected. Exact unblock: an independent human with their own GitHub account and reviewer-owned repository commits week16/receipt.json and posts the exact receipt comment between lock and cutoff.",
+        "Original Model B archive: BLOCKED_ARCHIVE_MISSING - No eligible original frozen Model B Week 16 archive (four-model 2026-week-16.json or prospective 2026-12-24.json) exists on main or the integration branch; production archive generation cannot be triggered before cutoff without production writes.",
+        "Capture window not open until 2026-12-22T16:00:00Z (2026-12-22 11:00 ET); real lock/receipts/grade are forbidden before then."
+      ],
+      "verdict": "NO-GO"
+    },
+    "production": {
+      "blockers": [
+        "Explicitly out of scope for this research task: no production merges or deployments permitted.",
+        "No production Supabase/staging credentials, no independent evidence reviewer, no eligible original Week 16 archive, and no live pilot result.",
+        "Production schedules and workflows were intentionally not modified."
+      ],
+      "verdict": "NO-GO"
+    },
+    "research": {
+      "blockers": null,
+      "verdict": "GO"
+    },
+    "unattended_execution": {
+      "blockers": [
+        "No verified unattended credential provisioning (Supabase runner JWT + service owner access, reviewer token/public repo availability).",
+        "No verified independent reviewer receipt automation or monitoring; manual dual-control is required.",
+        "No real live happy-path rehearsal inside the actual window has been observed yet."
+      ],
+      "verdict": "NO-GO"
+    }
+  },
+  "checked_utc": "2026-12-20T11:05:12Z",
+  "checks": {
+    "independent_reviewer": {
+      "blocker": "NO-GO for live pilot reviewer gate: no genuine independent evidence reviewer identity exists on current free resources. Only the collector account williamsba7379 is available; collaborator list has no other person, organizations is empty, invitations cannot be read (403), GH_RECEIPT_TOKEN is unset, and PARETO32_REVIEWER/PARETO32_REVIEWER_REPO are unset. Free timestamp authorities/notaries cannot review evidence; using a collector-controlled second account or a TSA as reviewer would weaken blind testing and is rejected. Exact unblock: an independent human with their own GitHub account and reviewer-owned repository commits week16/receipt.json and posts the exact receipt comment between lock and cutoff.",
+      "status": "BLOCKED_REVIEWER_UNAVAILABLE"
+    },
+    "original_model_b_archive": {
+      "blocker": "No eligible original frozen Model B Week 16 archive (four-model 2026-week-16.json or prospective 2026-12-24.json) exists on main or the integration branch; production archive generation cannot be triggered before cutoff without production writes.",
+      "status": "BLOCKED_ARCHIVE_MISSING"
+    },
+    "supabase_staging_custody": {
+      "blocker": "Missing environment variables: SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, PARETO32_CUSTODY_JWT. The SQL migration cannot be applied or called on live staging without a Supabase owner/access token.",
+      "status": "BLOCKED_CONFIG_MISSING"
+    }
+  },
+  "deadline": {
+    "cutoff_eastern": "2026-12-23T11:00:00-05:00",
+    "cutoff_eastern_clock": "2026-12-23 11:00 America/New_York (EST, UTC-5)",
+    "cutoff_utc": "2026-12-23T16:00:00Z",
+    "deadline_rule": "lock and all collection/receipts strictly before 2026-12-23T16:00:00Z; equality rejected; no extension",
+    "now_eastern": "2026-12-20T06:05:12.471226-05:00",
+    "now_utc": "2026-12-20T11:05:12Z",
+    "seconds_to_cutoff": 276887,
+    "seconds_to_window_start": 190487,
+    "window_start_eastern": "2026-12-22T11:00:00-05:00",
+    "window_start_utc": "2026-12-22T16:00:00Z",
+    "window_state": "PRE_WINDOW"
+  },
+  "live_ready": false
+}

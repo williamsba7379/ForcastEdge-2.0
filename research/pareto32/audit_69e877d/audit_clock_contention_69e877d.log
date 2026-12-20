@@ -1,0 +1,31 @@
+PASS controlled_clock_drives_actual_clock_timestamp :: 2026-12-23T15:59:59.500Z
+PASS wrapper_before_window_rejected_clock :: BEFORE_WINDOW: server time is before the capture window
+PASS before_window_leaves_zero_rows
+PASS wrapper_insert_before_cutoff_in_tx :: {"week":16,"phase":"RESERVE","season":2026,"collector":"audit-collector","cutoff_at":"2026-12-23T16:00:00+00:00","locked_at":"2026-12-23T15:00:00+00:00","attemp
+PASS wrapper_acquires_advisory_xact_lock_320026_week :: [{"classid":320026,"objid":16,"granted":true,"pid":42}]
+PASS rollback_leaves_zero_rows_and_no_lock_held
+PASS wrapper_success_before_cutoff :: {"week":16,"phase":"RESERVE","season":2026,"collector":"audit-collector","cutoff_at":"2026-12-23T16:00:00+00:00","locked_at":"2026-12-23T15:00:00+00:00","attempt_id":"222222222222222222222222222222222
+PASS successful_row_reserved_before_cutoff :: [{"season":2026,"week":16,"attempt_id":"2222222222222222222222222222222222222222222222222222222222222222","binding_sha256":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","canonical_digest":"cccccccccccccccccccccccccccccc
+PASS duplicate_week_rejected_before_cutoff :: RESERVATION_EXISTS: first lock is already reserved for this season and week
+PASS duplicate_leaves_single_original_row
+PASS wrapper_exact_cutoff_rejected :: DEADLINE_CLOSED: server time is at or after the cutoff
+PASS exact_cutoff_leaves_week17_zero_rows
+PASS wrapper_after_cutoff_rejected :: DEADLINE_CLOSED: server time is at or after the cutoff
+PASS after_cutoff_leaves_week17_zero_rows
+PASS concurrent_wrapper_exactly_one_winner :: winners=1
+PASS concurrent_wrapper_losers_reservation_exists :: RESERVATION_EXISTS,RESERVATION_EXISTS,RESERVATION_EXISTS,RESERVATION_EXISTS,RESERVATION_EXISTS,RESERVATION_EXISTS,RESERVATION_EXISTS,RESERVATION_EXISTS,RESERVATION_EXISTS,RESERVATION_EXISTS,RESERVATION_EXISTS,RESERVATION_EXISTS,RESERVATION_
+PASS concurrent_wrapper_single_stored_row :: [{"season":2026,"week":18,"attempt_id":"0000000000000000000000000000000000000000000000000000000000000000","binding_sha256":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","canonical_digest":"cccccccccc
+PASS concurrent_wrapper_no_advisory_lock_left
+PASS contention_commit_first_host_inside_window
+PASS contention_b_waits_until_first_transaction_ends
+PASS contention_commit_late_waiter_rejected_deadline :: {"ok":false,"error":"DEADLINE_CLOSED: server time is at or after the cutoff"}
+PASS contention_commit_single_winner_row_before_cutoff :: [{"season":2026,"week":16,"attempt_id":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","binding_sha256":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","canonical_digest":"cccccccccccccccccccccccccccccc
+PASS contention_commit_no_lock_left
+PASS contention_rollback_first_host_inside_window
+PASS contention_rollback_b_waits_until_first_transaction_ends
+PASS contention_rollback_waiter_rejected_deadline_no_stale_insert :: {"ok":false,"error":"DEADLINE_CLOSED: server time is at or after the cutoff"}
+PASS contention_rollback_leaves_zero_rows :: []
+PASS post_insert_recheck_rejects_cutoff_crossing :: DEADLINE_CLOSED: cutoff crossed during reservation
+PASS post_insert_recheck_rolls_back_insert_zero_rows :: []
+PASS post_insert_recheck_no_lock_left
+{"status":"PASS","total":30,"passed":30,"failed":0}

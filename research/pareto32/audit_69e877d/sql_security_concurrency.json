@@ -1,0 +1,327 @@
+{
+  "checked_utc": "2026-12-20T11:04:43.046Z",
+  "engine": "PGlite 0.6.3 local PostgreSQL-compatible",
+  "summary": {
+    "status": "PASS",
+    "total": 63,
+    "passed": 63,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "name": "migration_apply",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "migration_reapply_idempotent",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "rls_enabled",
+      "pass": true,
+      "detail": "{\"relrowsecurity\":true,\"runner_select\":false,\"runner_insert\":false,\"anon_select\":false,\"runner_usage\":true,\"runner_create\":false,\"anon_usage\":false,\"runner_reserve_exec\":true,\"runner_core_exec\":false,\"anon_reserve_exec\":false}"
+    },
+    {
+      "name": "runner_no_direct_table_access",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "anon_no_table_access",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "runner_schema_usage_only",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "anon_no_schema_usage",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "runner_can_execute_public_rpc",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "runner_cannot_execute_internal_core",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "anon_cannot_execute_rpc",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "no_public_or_broad_function_acl",
+      "pass": true,
+      "detail": "{\"bad\":0}"
+    },
+    {
+      "name": "authenticator_member_of_runner",
+      "pass": true,
+      "detail": "{\"member\":true,\"anon_member\":false,\"authenticated_member\":false}"
+    },
+    {
+      "name": "anon_and_authenticated_not_runner_members",
+      "pass": true,
+      "detail": "{\"member\":true,\"anon_member\":false,\"authenticated_member\":false}"
+    },
+    {
+      "name": "runner_can_call_server_time",
+      "pass": true,
+      "detail": "{\"protocol\":\"pareto32-custody-v1\",\"server_now\":\"2026-12-20T11:04:42.931+00:00\"}"
+    },
+    {
+      "name": "runner_table_select_denied",
+      "pass": true,
+      "detail": "permission denied for table reservations"
+    },
+    {
+      "name": "runner_table_insert_denied",
+      "pass": true,
+      "detail": "permission denied for table reservations"
+    },
+    {
+      "name": "runner_internal_core_denied",
+      "pass": true,
+      "detail": "permission denied for function pareto32_reserve_first_lock_at"
+    },
+    {
+      "name": "runner_trigger_function_denied",
+      "pass": true,
+      "detail": "permission denied for function pareto32_forbid_mutation"
+    },
+    {
+      "name": "anon_rpc_denied",
+      "pass": true,
+      "detail": "permission denied for schema pareto32_custody"
+    },
+    {
+      "name": "anon_table_denied",
+      "pass": true,
+      "detail": "permission denied for schema pareto32_custody"
+    },
+    {
+      "name": "authenticated_rpc_denied",
+      "pass": true,
+      "detail": "permission denied for schema pareto32_custody"
+    },
+    {
+      "name": "authenticated_table_denied",
+      "pass": true,
+      "detail": "permission denied for schema pareto32_custody"
+    },
+    {
+      "name": "service_role_rpc_denied",
+      "pass": true,
+      "detail": "permission denied for schema pareto32_custody"
+    },
+    {
+      "name": "service_role_table_denied",
+      "pass": true,
+      "detail": "permission denied for schema pareto32_custody"
+    },
+    {
+      "name": "authenticator_can_switch_to_runner",
+      "pass": true,
+      "detail": "{\"protocol\":\"pareto32-custody-v1\",\"server_now\":\"2026-12-20T11:04:42.955+00:00\"}"
+    },
+    {
+      "name": "public_reserve_before_window_rejected",
+      "pass": true,
+      "detail": "BEFORE_WINDOW: server time is before the capture window"
+    },
+    {
+      "name": "public_require_missing_rejected",
+      "pass": true,
+      "detail": "RESERVATION_MISSING: no first-lock reservation exists for this season and week"
+    },
+    {
+      "name": "reserve_before_window_rejected",
+      "pass": true,
+      "detail": "BEFORE_WINDOW: server time is before the capture window"
+    },
+    {
+      "name": "locked_before_window_rejected",
+      "pass": true,
+      "detail": "LOCK_OUTSIDE_WINDOW: locked_at is outside the capture window"
+    },
+    {
+      "name": "reserve_at_exact_cutoff_rejected",
+      "pass": true,
+      "detail": "DEADLINE_CLOSED: server time is at or after the cutoff"
+    },
+    {
+      "name": "locked_at_exact_cutoff_rejected",
+      "pass": true,
+      "detail": "LOCK_OUTSIDE_WINDOW: locked_at is outside the capture window"
+    },
+    {
+      "name": "wrong_cutoff_rejected",
+      "pass": true,
+      "detail": "INVALID_CUTOFF: cutoff must equal the official week cutoff"
+    },
+    {
+      "name": "future_lock_rejected",
+      "pass": true,
+      "detail": "LOCK_IN_FUTURE: locked_at is after server time"
+    },
+    {
+      "name": "wrong_season_rejected",
+      "pass": true,
+      "detail": "INVALID_SEASON_WEEK: season 2026 and week 16-18 are required"
+    },
+    {
+      "name": "wrong_week_rejected",
+      "pass": true,
+      "detail": "INVALID_SEASON_WEEK: season 2026 and week 16-18 are required"
+    },
+    {
+      "name": "uppercase_hash_rejected",
+      "pass": true,
+      "detail": "INVALID_BINDING: lowercase 64-hex required"
+    },
+    {
+      "name": "blank_collector_rejected",
+      "pass": true,
+      "detail": "INVALID_COLLECTOR: nonblank collector required"
+    },
+    {
+      "name": "concurrent_race_exactly_one_winner",
+      "pass": true,
+      "detail": "winners=1"
+    },
+    {
+      "name": "concurrent_race_all_losers_reservation_exists",
+      "pass": true,
+      "detail": "RESERVATION_EXISTS,RESERVATION_EXISTS,RESERVATION_EXISTS,RESERVATION_EXISTS,RESERVATION_EXISTS,RESERVATION_EXISTS,RESERVATION_EXISTS,RESERVATION_EXISTS,RESERVATION_EXISTS,RESERVATION_EXISTS,RESERVATION_EXISTS,RESERVATION_EXISTS,RESERVATION_EXISTS,RESERVATION_EXISTS,RESERVATION_EXISTS,RESERVATION_EXISTS,RESERVATION_EXISTS,RESERVATION_EXISTS,RESERVATION_EXISTS"
+    },
+    {
+      "name": "race_single_stored_row",
+      "pass": true,
+      "detail": "[{\"season\":2026,\"week\":16,\"attempt_id\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"binding_sha256\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"canonical_digest\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"lock_sha256\":\"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\",\"execution_commit\":\"eeeeeeeeeeeeeeeeeeeeeee"
+    },
+    {
+      "name": "race_winner_binding_matches",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "duplicate_week_rejected",
+      "pass": true,
+      "detail": "RESERVATION_EXISTS: first lock is already reserved for this season and week"
+    },
+    {
+      "name": "independent_week_17_reserved",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "binding_mismatch_attempt_rejected",
+      "pass": true,
+      "detail": "BINDING_MISMATCH: supplied digest, hashes or metadata do not match the immutable first-lock reservation"
+    },
+    {
+      "name": "binding_mismatch_binding_rejected",
+      "pass": true,
+      "detail": "BINDING_MISMATCH: supplied digest, hashes or metadata do not match the immutable first-lock reservation"
+    },
+    {
+      "name": "binding_mismatch_canonical_rejected",
+      "pass": true,
+      "detail": "BINDING_MISMATCH: supplied digest, hashes or metadata do not match the immutable first-lock reservation"
+    },
+    {
+      "name": "binding_mismatch_lock_rejected",
+      "pass": true,
+      "detail": "BINDING_MISMATCH: supplied digest, hashes or metadata do not match the immutable first-lock reservation"
+    },
+    {
+      "name": "binding_mismatch_commit_rejected",
+      "pass": true,
+      "detail": "BINDING_MISMATCH: supplied digest, hashes or metadata do not match the immutable first-lock reservation"
+    },
+    {
+      "name": "binding_mismatch_manifest_rejected",
+      "pass": true,
+      "detail": "BINDING_MISMATCH: supplied digest, hashes or metadata do not match the immutable first-lock reservation"
+    },
+    {
+      "name": "binding_mismatch_snapshot_rejected",
+      "pass": true,
+      "detail": "BINDING_MISMATCH: supplied digest, hashes or metadata do not match the immutable first-lock reservation"
+    },
+    {
+      "name": "binding_mismatch_locked_rejected",
+      "pass": true,
+      "detail": "BINDING_MISMATCH: supplied digest, hashes or metadata do not match the immutable first-lock reservation"
+    },
+    {
+      "name": "binding_mismatch_collector_rejected",
+      "pass": true,
+      "detail": "BINDING_MISMATCH: supplied digest, hashes or metadata do not match the immutable first-lock reservation"
+    },
+    {
+      "name": "require_before_lock_rejected",
+      "pass": true,
+      "detail": "SERVER_TIME_BEFORE_LOCK: server time is before the reserved lock time"
+    },
+    {
+      "name": "grade_before_cutoff_rejected",
+      "pass": true,
+      "detail": "GRADE_BEFORE_CUTOFF: grading is forbidden before the official cutoff"
+    },
+    {
+      "name": "invalid_phase_rejected",
+      "pass": true,
+      "detail": "INVALID_PHASE: VERIFY or GRADE required"
+    },
+    {
+      "name": "verify_exact_binding_ok",
+      "pass": true,
+      "detail": "{\"week\":16,\"phase\":\"VERIFY\",\"season\":2026,\"collector\":\"collector-test\",\"cutoff_at\":\"2026-12-23T16:00:00+00:00\",\"locked_at\":\"2026-12-23T15:00:00+00:00\",\"attempt_id\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"server_now\":\"2026-12-23T15:05:00+00:00\",\"lock_sha256\":\"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\",\"reserved_at\":\"2026-12-23T15:10:00+00:00\",\"wind"
+    },
+    {
+      "name": "grade_at_cutoff_boundary_ok",
+      "pass": true,
+      "detail": "{\"week\":16,\"phase\":\"GRADE\",\"season\":2026,\"collector\":\"collector-test\",\"cutoff_at\":\"2026-12-23T16:00:00+00:00\",\"locked_at\":\"2026-12-23T15:00:00+00:00\",\"attempt_id\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"server_now\":\"2026-12-23T16:00:00+00:00\",\"lock_sha256\":\"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\",\"reserved_at\":\"2026-12-23T15:10:00+00:00\",\"windo"
+    },
+    {
+      "name": "require_missing_week_rejected",
+      "pass": true,
+      "detail": "RESERVATION_MISSING: no first-lock reservation exists for this season and week"
+    },
+    {
+      "name": "update_rejected",
+      "pass": true,
+      "detail": "IMMUTABLE_RESERVATION: UPDATE is forbidden on pareto32_custody.reservations"
+    },
+    {
+      "name": "delete_rejected",
+      "pass": true,
+      "detail": "IMMUTABLE_RESERVATION: DELETE is forbidden on pareto32_custody.reservations"
+    },
+    {
+      "name": "truncate_rejected",
+      "pass": true,
+      "detail": "IMMUTABLE_RESERVATION: TRUNCATE is forbidden on pareto32_custody.reservations"
+    },
+    {
+      "name": "rows_unchanged_after_immutability_checks",
+      "pass": true,
+      "detail": "rows=2"
+    },
+    {
+      "name": "public_wrapper_server_clock_before_window",
+      "pass": true,
+      "detail": "BEFORE_WINDOW: server time is before the capture window"
+    }
+  ]
+}
