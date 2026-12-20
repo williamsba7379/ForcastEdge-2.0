@@ -1,0 +1,64 @@
+PASS migration_apply
+PASS migration_reapply_idempotent
+PASS rls_enabled :: {"relrowsecurity":true,"runner_select":false,"runner_insert":false,"anon_select":false,"runner_usage":true,"runner_create":false,"anon_usage":false,"runner_reserve_exec":true,"runner_core_exec":false,
+PASS runner_no_direct_table_access
+PASS anon_no_table_access
+PASS runner_schema_usage_only
+PASS anon_no_schema_usage
+PASS runner_can_execute_public_rpc
+PASS runner_cannot_execute_internal_core
+PASS anon_cannot_execute_rpc
+PASS no_public_or_broad_function_acl :: {"bad":0}
+PASS authenticator_member_of_runner :: {"member":true,"anon_member":false,"authenticated_member":false}
+PASS anon_and_authenticated_not_runner_members :: {"member":true,"anon_member":false,"authenticated_member":false}
+PASS runner_can_call_server_time :: {"protocol":"pareto32-custody-v1","server_now":"2026-12-20T10:32:55.327+00:00"}
+PASS runner_table_select_denied :: permission denied for table reservations
+PASS runner_table_insert_denied :: permission denied for table reservations
+PASS runner_internal_core_denied :: permission denied for function pareto32_reserve_first_lock_at
+PASS runner_trigger_function_denied :: permission denied for function pareto32_forbid_mutation
+PASS anon_rpc_denied :: permission denied for schema pareto32_custody
+PASS anon_table_denied :: permission denied for schema pareto32_custody
+PASS authenticated_rpc_denied :: permission denied for schema pareto32_custody
+PASS authenticated_table_denied :: permission denied for schema pareto32_custody
+PASS service_role_rpc_denied :: permission denied for schema pareto32_custody
+PASS service_role_table_denied :: permission denied for schema pareto32_custody
+PASS authenticator_can_switch_to_runner :: {"protocol":"pareto32-custody-v1","server_now":"2026-12-20T10:32:55.353+00:00"}
+PASS public_reserve_before_window_rejected :: BEFORE_WINDOW: server time is before the capture window
+PASS public_require_missing_rejected :: RESERVATION_MISSING: no first-lock reservation exists for this season and week
+PASS reserve_before_window_rejected :: BEFORE_WINDOW: server time is before the capture window
+PASS locked_before_window_rejected :: LOCK_OUTSIDE_WINDOW: locked_at is outside the capture window
+PASS reserve_at_exact_cutoff_rejected :: DEADLINE_CLOSED: server time is at or after the cutoff
+PASS locked_at_exact_cutoff_rejected :: LOCK_OUTSIDE_WINDOW: locked_at is outside the capture window
+PASS wrong_cutoff_rejected :: INVALID_CUTOFF: cutoff must equal the official week cutoff
+PASS future_lock_rejected :: LOCK_IN_FUTURE: locked_at is after server time
+PASS wrong_season_rejected :: INVALID_SEASON_WEEK: season 2026 and week 16-18 are required
+PASS wrong_week_rejected :: INVALID_SEASON_WEEK: season 2026 and week 16-18 are required
+PASS uppercase_hash_rejected :: INVALID_BINDING: lowercase 64-hex required
+PASS blank_collector_rejected :: INVALID_COLLECTOR: nonblank collector required
+PASS concurrent_race_exactly_one_winner :: winners=1
+PASS concurrent_race_all_losers_reservation_exists :: RESERVATION_EXISTS,RESERVATION_EXISTS,RESERVATION_EXISTS,RESERVATION_EXISTS,RESERVATION_EXISTS,RESERVATION_EXISTS,RESERVATION_EXISTS,RESERVATION_EXISTS,RESERVATION_EXISTS,RESERVATION_EXISTS,RESERVATIO
+PASS race_single_stored_row :: [{"season":2026,"week":16,"attempt_id":"0000000000000000000000000000000000000000000000000000000000000000","binding_sha256":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","canonical
+PASS race_winner_binding_matches
+PASS duplicate_week_rejected :: RESERVATION_EXISTS: first lock is already reserved for this season and week
+PASS independent_week_17_reserved
+PASS binding_mismatch_attempt_rejected :: BINDING_MISMATCH: supplied digest, hashes or metadata do not match the immutable first-lock reservation
+PASS binding_mismatch_binding_rejected :: BINDING_MISMATCH: supplied digest, hashes or metadata do not match the immutable first-lock reservation
+PASS binding_mismatch_canonical_rejected :: BINDING_MISMATCH: supplied digest, hashes or metadata do not match the immutable first-lock reservation
+PASS binding_mismatch_lock_rejected :: BINDING_MISMATCH: supplied digest, hashes or metadata do not match the immutable first-lock reservation
+PASS binding_mismatch_commit_rejected :: BINDING_MISMATCH: supplied digest, hashes or metadata do not match the immutable first-lock reservation
+PASS binding_mismatch_manifest_rejected :: BINDING_MISMATCH: supplied digest, hashes or metadata do not match the immutable first-lock reservation
+PASS binding_mismatch_snapshot_rejected :: BINDING_MISMATCH: supplied digest, hashes or metadata do not match the immutable first-lock reservation
+PASS binding_mismatch_locked_rejected :: BINDING_MISMATCH: supplied digest, hashes or metadata do not match the immutable first-lock reservation
+PASS binding_mismatch_collector_rejected :: BINDING_MISMATCH: supplied digest, hashes or metadata do not match the immutable first-lock reservation
+PASS require_before_lock_rejected :: SERVER_TIME_BEFORE_LOCK: server time is before the reserved lock time
+PASS grade_before_cutoff_rejected :: GRADE_BEFORE_CUTOFF: grading is forbidden before the official cutoff
+PASS invalid_phase_rejected :: INVALID_PHASE: VERIFY or GRADE required
+PASS verify_exact_binding_ok :: {"week":16,"phase":"VERIFY","season":2026,"collector":"collector-test","cutoff_at":"2026-12-23T16:00:00+00:00","locked_at":"2026-12-23T15:00:00+00:00","attempt_id":"00000000000000000000000000000000000
+PASS grade_at_cutoff_boundary_ok :: {"week":16,"phase":"GRADE","season":2026,"collector":"collector-test","cutoff_at":"2026-12-23T16:00:00+00:00","locked_at":"2026-12-23T15:00:00+00:00","attempt_id":"000000000000000000000000000000000000
+PASS require_missing_week_rejected :: RESERVATION_MISSING: no first-lock reservation exists for this season and week
+PASS update_rejected :: IMMUTABLE_RESERVATION: UPDATE is forbidden on pareto32_custody.reservations
+PASS delete_rejected :: IMMUTABLE_RESERVATION: DELETE is forbidden on pareto32_custody.reservations
+PASS truncate_rejected :: IMMUTABLE_RESERVATION: TRUNCATE is forbidden on pareto32_custody.reservations
+PASS rows_unchanged_after_immutability_checks :: rows=2
+PASS public_wrapper_server_clock_before_window :: BEFORE_WINDOW: server time is before the capture window
+{"status":"PASS","total":63,"passed":63,"failed":0}

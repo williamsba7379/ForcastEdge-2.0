@@ -1,0 +1,664 @@
+{
+  "adapter": {
+    "adapter_report_sha256": "785339211d65a9eea4a8b72a54ab2f4cb0ace5915ac0fafebb7692ef5f1faa24",
+    "cache_manifest_sha256": "7868e8d9826083fb66b875f8facd8717c480560cc2ff3cc7cc76b1a3f52ff47e",
+    "frozen_model_b_frozen_at": "2026-12-23T14:00:00Z",
+    "frozen_model_b_kind": "four-model-head-to-head",
+    "frozen_model_b_sha256": "a54c98307b62d6ad6d9ae9dc08de2a1c867769b14a243551e67e332ba4ead78f",
+    "games": [
+      {
+        "away": "ARI",
+        "features": {
+          "B": 1,
+          "FO": 1,
+          "SO": 1,
+          "Select": 1,
+          "disruption": 0.016469,
+          "margin": 5.64,
+          "protection": -0.000146,
+          "schedule_delta": -0.78309,
+          "trend": -5.833333
+        },
+        "game_id": "2026_16_ARI_NO",
+        "home": "NO",
+        "matchup": 0.0,
+        "rest": 0.0
+      },
+      {
+        "away": "BUF",
+        "features": {
+          "B": 0,
+          "FO": 0,
+          "SO": 0,
+          "Select": 0,
+          "disruption": 0.011319,
+          "margin": -4.0,
+          "protection": 0.011048,
+          "schedule_delta": 0.11292,
+          "trend": 10.5
+        },
+        "game_id": "2026_16_BUF_DEN",
+        "home": "DEN",
+        "matchup": 0.0,
+        "rest": 0.0
+      },
+      {
+        "away": "CAR",
+        "features": {
+          "B": 1,
+          "FO": 1,
+          "SO": 1,
+          "Select": 1,
+          "disruption": 0.011687,
+          "margin": 3.22,
+          "protection": 0.002463,
+          "schedule_delta": 0.3666,
+          "trend": -1.166667
+        },
+        "game_id": "2026_16_CAR_PIT",
+        "home": "PIT",
+        "matchup": 0.0,
+        "rest": 0.0
+      },
+      {
+        "away": "CIN",
+        "features": {
+          "B": 0,
+          "FO": 0,
+          "SO": 0,
+          "Select": 0,
+          "disruption": 0.001522,
+          "margin": -9.71,
+          "protection": -0.010345,
+          "schedule_delta": -0.90704,
+          "trend": 8.833333
+        },
+        "game_id": "2026_16_CIN_IND",
+        "home": "IND",
+        "matchup": 0.0,
+        "rest": 0.0
+      },
+      {
+        "away": "CLE",
+        "features": {
+          "B": 0,
+          "FO": 0,
+          "SO": 0,
+          "Select": 0,
+          "disruption": -0.00299,
+          "margin": -2.86,
+          "protection": 0.031712,
+          "schedule_delta": 0.31565,
+          "trend": -13.166667
+        },
+        "game_id": "2026_16_CLE_BAL",
+        "home": "BAL",
+        "matchup": 0.0,
+        "rest": 0.0
+      },
+      {
+        "away": "GB",
+        "features": {
+          "B": 1,
+          "FO": 1,
+          "SO": 1,
+          "Select": 1,
+          "disruption": 0.007147,
+          "margin": 7.21,
+          "protection": -0.002735,
+          "schedule_delta": 0.27574,
+          "trend": 2.5
+        },
+        "game_id": "2026_16_GB_CHI",
+        "home": "CHI",
+        "matchup": 0.0,
+        "rest": 0.0
+      },
+      {
+        "away": "HOU",
+        "features": {
+          "B": 0,
+          "FO": 0,
+          "SO": 0,
+          "Select": 0,
+          "disruption": -0.014505,
+          "margin": -7.28,
+          "protection": -0.032847,
+          "schedule_delta": -0.96008,
+          "trend": -3.166667
+        },
+        "game_id": "2026_16_HOU_PHI",
+        "home": "PHI",
+        "matchup": 0.0,
+        "rest": 0.0
+      },
+      {
+        "away": "JAX",
+        "features": {
+          "B": 0,
+          "FO": 0,
+          "SO": 0,
+          "Select": 0,
+          "disruption": 0.020109,
+          "margin": -9.07,
+          "protection": 0.005732,
+          "schedule_delta": -1.14496,
+          "trend": -10.5
+        },
+        "game_id": "2026_16_JAX_DAL",
+        "home": "DAL",
+        "matchup": 0.0,
+        "rest": 0.0
+      },
+      {
+        "away": "LAC",
+        "features": {
+          "B": 0,
+          "FO": 0,
+          "SO": 0,
+          "Select": 0,
+          "disruption": -0.005557,
+          "margin": -0.93,
+          "protection": 0.012848,
+          "schedule_delta": 0.94065,
+          "trend": -16.166667
+        },
+        "game_id": "2026_16_LAC_MIA",
+        "home": "MIA",
+        "matchup": 0.0,
+        "rest": 0.0
+      },
+      {
+        "away": "LA",
+        "features": {
+          "B": 1,
+          "FO": 1,
+          "SO": 1,
+          "Select": 1,
+          "disruption": 0.024243,
+          "margin": 3.36,
+          "protection": -0.030061,
+          "schedule_delta": 0.14758,
+          "trend": 19.833333
+        },
+        "game_id": "2026_16_LA_SEA",
+        "home": "SEA",
+        "matchup": 0.0,
+        "rest": 0.0
+      },
+      {
+        "away": "NE",
+        "features": {
+          "B": 0,
+          "FO": 0,
+          "SO": 0,
+          "Select": 0,
+          "disruption": 0.01472,
+          "margin": -2.43,
+          "protection": 0.000907,
+          "schedule_delta": -3.34979,
+          "trend": 3.5
+        },
+        "game_id": "2026_16_NE_NYJ",
+        "home": "NYJ",
+        "matchup": 0.0,
+        "rest": 0.0
+      },
+      {
+        "away": "NYG",
+        "features": {
+          "B": 1,
+          "FO": 1,
+          "SO": 1,
+          "Select": 1,
+          "disruption": 0.021603,
+          "margin": 8.79,
+          "protection": 0.023251,
+          "schedule_delta": -0.54832,
+          "trend": 19.5
+        },
+        "game_id": "2026_16_NYG_DET",
+        "home": "DET",
+        "matchup": 0.0,
+        "rest": 0.0
+      },
+      {
+        "away": "SF",
+        "features": {
+          "B": 0,
+          "FO": 0,
+          "SO": 0,
+          "Select": 0,
+          "disruption": -0.001776,
+          "margin": -0.86,
+          "protection": 0.010024,
+          "schedule_delta": -0.4291,
+          "trend": -6.833333
+        },
+        "game_id": "2026_16_SF_KC",
+        "home": "KC",
+        "matchup": 0.0,
+        "rest": 0.0
+      },
+      {
+        "away": "TB",
+        "features": {
+          "B": 0,
+          "FO": 0,
+          "SO": 0,
+          "Select": 0,
+          "disruption": -0.000497,
+          "margin": -5.22,
+          "protection": 0.034384,
+          "schedule_delta": 1.43855,
+          "trend": -7.5
+        },
+        "game_id": "2026_16_TB_ATL",
+        "home": "ATL",
+        "matchup": 0.0,
+        "rest": 0.0
+      },
+      {
+        "away": "TEN",
+        "features": {
+          "B": 1,
+          "FO": 1,
+          "SO": 1,
+          "Select": 1,
+          "disruption": 0.009446,
+          "margin": 3.92,
+          "protection": -0.011382,
+          "schedule_delta": 0.10977,
+          "trend": -6.5
+        },
+        "game_id": "2026_16_TEN_LV",
+        "home": "LV",
+        "matchup": 0.0,
+        "rest": 0.0
+      },
+      {
+        "away": "WAS",
+        "features": {
+          "B": 1,
+          "FO": 1,
+          "SO": 1,
+          "Select": 1,
+          "disruption": 0.049938,
+          "margin": 6.64,
+          "protection": -0.001597,
+          "schedule_delta": 1.9354,
+          "trend": 7.5
+        },
+        "game_id": "2026_16_WAS_MIN",
+        "home": "MIN",
+        "matchup": 0.0,
+        "rest": 0.0
+      }
+    ],
+    "status": "INPUTS_VALIDATED",
+    "weather_sha256": "26779f21dbcd6c0272e7e9380cd80224f901466dbc37af8516cebe1c9f35d360"
+  },
+  "capture_now": "2026-12-23T15:00:00Z",
+  "checks": [
+    {
+      "category": "complete_procedure",
+      "expected": "ACCEPT",
+      "name": "independent_receipt_verified",
+      "observed": "INDEPENDENT_RECEIPT_VERIFIED",
+      "pass": true
+    },
+    {
+      "category": "complete_procedure",
+      "expected": "ACCEPT",
+      "name": "synthetic_grade_completed",
+      "observed": "GRADED",
+      "pass": true,
+      "ties": 0,
+      "wins": {
+        "B": 7,
+        "Select": 7,
+        "Trench": 8,
+        "Trend": 7,
+        "TwoSignals": 7
+      }
+    },
+    {
+      "category": "receipt_forged",
+      "error_type": "CustodyError",
+      "expected": "REJECT",
+      "message": "FORGED_RECEIPT: digest does not match the first canonical lock digest",
+      "name": "forged_digest_rejected",
+      "observed": "REJECTED",
+      "pass": true
+    },
+    {
+      "category": "receipt_replaced",
+      "error_type": "CustodyError",
+      "expected": "REJECT",
+      "message": "LOCK_REPLACED_OR_TAMPERED: lock file hash differs from handoff",
+      "name": "replaced_lock_rejected",
+      "observed": "REJECTED",
+      "pass": true
+    },
+    {
+      "category": "receipt_late",
+      "error_type": "CustodyError",
+      "expected": "REJECT",
+      "message": "LATE_RECEIPT: receipt recorded time is at or after cutoff",
+      "name": "late_recorded_receipt_rejected",
+      "observed": "REJECTED",
+      "pass": true
+    },
+    {
+      "category": "receipt_missing",
+      "error_type": "CustodyError",
+      "expected": "REJECT",
+      "message": "RECEIPT_MISSING: independent receipt commit or file was not found (HTTP 404)",
+      "name": "missing_commit_or_file_rejected",
+      "observed": "REJECTED",
+      "pass": true
+    },
+    {
+      "category": "receipt_forged",
+      "error_type": "CustodyError",
+      "expected": "REJECT",
+      "message": "receipt commit author/committer is not the independent reviewer",
+      "name": "wrong_reviewer_identity_rejected",
+      "observed": "REJECTED",
+      "pass": true
+    },
+    {
+      "category": "custody_timestamp",
+      "error_type": "CustodyError",
+      "expected": "REJECT",
+      "message": "RECEIPT_COMMENT_INVALID: LATE_RECEIPT: receipt comment server time is at or after cutoff",
+      "name": "backdated_commit_with_late_server_comment_rejected",
+      "observed": "REJECTED",
+      "pass": true
+    },
+    {
+      "category": "custody_timestamp",
+      "error_type": "CustodyError",
+      "expected": "REJECT",
+      "message": "RECEIPT_COMMENT_MISSING: no reviewer commit comment contains the exact receipt JSON",
+      "name": "missing_server_timestamp_comment_rejected",
+      "observed": "REJECTED",
+      "pass": true
+    },
+    {
+      "category": "custody_timestamp",
+      "error_type": "CustodyError",
+      "expected": "REJECT",
+      "message": "RECEIPT_COMMENT_MISSING: no reviewer commit comment contains the exact receipt JSON",
+      "name": "comment_body_mismatch_rejected",
+      "observed": "REJECTED",
+      "pass": true
+    },
+    {
+      "category": "receipt_replaced",
+      "error_type": "CustodyError",
+      "expected": "REJECT",
+      "message": "receipt repository must be outside collector control; collector repo rejected",
+      "name": "collector_controlled_repository_rejected",
+      "observed": "REJECTED",
+      "pass": true
+    },
+    {
+      "category": "reviewer_unavailable",
+      "error_type": "CustodyError",
+      "expected": "REJECT",
+      "message": "REVIEWER_UNAVAILABLE: GitHub receipt channel returned HTTP 503",
+      "name": "unavailable_reviewer_channel_rejected",
+      "observed": "REJECTED",
+      "pass": true
+    },
+    {
+      "category": "reviewer_unavailable",
+      "duplicate_message": "refusing duplicate or overwriting operation; files already exist: ['/tmp/pareto3-week16-rehearsal-ckf86luj/case_missing_week/missing-week.json']",
+      "duplicate_missing_rejected": true,
+      "expected": "ACCEPT",
+      "missing_file": "/tmp/pareto3-week16-rehearsal-ckf86luj/case_missing_week/missing-week.json",
+      "name": "missing_week_recorded_without_lock",
+      "no_lock_created": true,
+      "observed": "ACCEPTED",
+      "pass": true
+    },
+    {
+      "category": "tampered_snapshot",
+      "error_type": "ValueError",
+      "expected": "REJECT",
+      "message": "synthetic_frozen_model_b: snapshot hash mismatch for synthetic_model_b_week16.json",
+      "name": "modified_source_snapshot_rejected",
+      "observed": "REJECTED",
+      "pass": true
+    },
+    {
+      "category": "tampered_snapshot",
+      "error_type": "CustodyError",
+      "expected": "REJECT",
+      "message": "TAMPERED_MANIFEST: source manifest hash differs from handoff",
+      "name": "modified_manifest_rejected",
+      "observed": "REJECTED",
+      "pass": true
+    },
+    {
+      "category": "duplicate_lock",
+      "error_type": "CustodyError",
+      "expected": "REJECT",
+      "message": "refusing duplicate or overwriting operation; files already exist: ['/tmp/pareto3-week16-rehearsal-ckf86luj/case_duplicate_lock/pilot-16.json', '/tmp/pareto3-week16-rehearsal-ckf86luj/case_duplicate_lock/handoff.json']",
+      "name": "second_lock_attempt_rejected",
+      "observed": "REJECTED",
+      "pass": true
+    },
+    {
+      "category": "missing_inputs",
+      "error_type": "ValueError",
+      "expected": "REJECT",
+      "message": "invalid or incomplete trial record",
+      "name": "missing_feed_game_rejected",
+      "observed": "REJECTED",
+      "pass": true
+    },
+    {
+      "category": "missing_inputs",
+      "error_type": "AdapterError",
+      "expected": "REJECT",
+      "message": "weather snapshot is missing game 2026_16_ARI_NO",
+      "name": "missing_weather_game_rejected",
+      "observed": "REJECTED",
+      "pass": true
+    },
+    {
+      "category": "stale_evidence",
+      "error_type": "AdapterError",
+      "expected": "REJECT",
+      "message": "2026_16_ARI_NO: weather issue time is not before cutoff",
+      "name": "weather_issue_at_or_after_cutoff_rejected",
+      "observed": "REJECTED",
+      "pass": true
+    },
+    {
+      "category": "missing_inputs",
+      "error_type": "AdapterError",
+      "expected": "REJECT",
+      "message": "2026_16_ARI_NO: weather wind_mph is missing",
+      "name": "weather_missing_wind_field_rejected",
+      "observed": "REJECTED",
+      "pass": true
+    },
+    {
+      "category": "stale_evidence",
+      "error_type": "AdapterError",
+      "expected": "REJECT",
+      "message": "2026_16_ARI_NO: weather issue time is not before cutoff",
+      "name": "production_24h_weather_lead_rejected",
+      "observed": "REJECTED",
+      "pass": true
+    },
+    {
+      "category": "stale_evidence",
+      "error_type": "ValueError",
+      "expected": "REJECT",
+      "message": "invalid or incomplete trial record",
+      "name": "pre_window_capture_rejected",
+      "observed": "REJECTED",
+      "pass": true
+    },
+    {
+      "category": "delayed_model_b",
+      "error_type": "AdapterError",
+      "expected": "REJECT",
+      "message": "Model B archive is delayed: frozenAt is at or after cutoff",
+      "name": "model_b_frozen_at_cutoff_rejected",
+      "observed": "REJECTED",
+      "pass": true
+    },
+    {
+      "category": "incomplete_coverage",
+      "error_type": "AdapterError",
+      "expected": "REJECT",
+      "message": "frozen Model B archive must contain exactly 16 games",
+      "name": "fifteen_game_frozen_archive_rejected",
+      "observed": "REJECTED",
+      "pass": true
+    },
+    {
+      "category": "deadline_violation",
+      "error_type": "CustodyError",
+      "expected": "REJECT",
+      "message": "lock refused outside the capture window: now=2026-12-23T16:00:00Z start=2026-12-22T16:00:00Z cutoff=2026-12-23T16:00:00Z",
+      "name": "lock_at_cutoff_rejected",
+      "observed": "REJECTED",
+      "pass": true
+    },
+    {
+      "category": "deadline_violation",
+      "error_type": "AdapterError",
+      "expected": "REJECT",
+      "message": "lock window is not open: now=2026-12-22T15:59:00Z start=2026-12-22T16:00:00Z cutoff=2026-12-23T16:00:00Z",
+      "name": "adapter_before_window_rejected",
+      "observed": "REJECTED",
+      "pass": true
+    },
+    {
+      "category": "stale_evidence",
+      "error_type": "AdapterError",
+      "expected": "REJECT",
+      "message": "cache manifest generated_at_utc is outside the 24-hour window: 2026-12-17T18:46:20Z",
+      "name": "stale_cache_manifest_rejected",
+      "observed": "REJECTED",
+      "pass": true
+    },
+    {
+      "category": "source_integrity",
+      "error_type": "AdapterError",
+      "expected": "REJECT",
+      "message": "unlisted cache files present: ['rogue.csv.gz']",
+      "name": "unlisted_cache_file_rejected",
+      "observed": "REJECTED",
+      "pass": true
+    },
+    {
+      "category": "source_integrity",
+      "error_type": "AdapterError",
+      "expected": "REJECT",
+      "message": "cache file missing or unsafe: injuries_2026.csv.gz",
+      "name": "missing_required_cache_file_rejected",
+      "observed": "REJECTED",
+      "pass": true
+    },
+    {
+      "category": "receipt_forged",
+      "error_type": "CustodyError",
+      "expected": "REJECT",
+      "message": "handoff execution commit differs from the requested commit",
+      "name": "wrong_execution_commit_rejected",
+      "observed": "REJECTED",
+      "pass": true
+    }
+  ],
+  "cutoff": "2026-12-23T16:00:00Z",
+  "execution_commit_used": "d68d5f818005d18a9650b4823cadf601d7c32891",
+  "grade": {
+    "digest": "f05d3e0c24ea1ff4c212fe1ea3a9db5b3f77bde7a9e0a1f993039e332ed31c27",
+    "gains": 0,
+    "grade_sha256": "ae107dfd52207fabfbaad5030675db8588537fe4b8a5ebbe94a43b6f3aeb3f3b",
+    "losses": 0,
+    "status": "GRADED",
+    "ties": 0,
+    "wins": {
+      "B": 7,
+      "Select": 7,
+      "Trench": 8,
+      "Trend": 7,
+      "TwoSignals": 7
+    }
+  },
+  "grade_now": "2026-12-29T12:00:00Z",
+  "lock": {
+    "canonical_digest": "f05d3e0c24ea1ff4c212fe1ea3a9db5b3f77bde7a9e0a1f993039e332ed31c27",
+    "cutoff": "2026-12-23T16:00:00Z",
+    "execution_commit": "d68d5f818005d18a9650b4823cadf601d7c32891",
+    "handoff_file": "/tmp/pareto3-week16-rehearsal-ckf86luj/pilot/handoff.json",
+    "lock_file": "/tmp/pareto3-week16-rehearsal-ckf86luj/pilot/pilot-16.json",
+    "lock_sha256": "fd6a891f03314af5d9f159edf467b5f512d02a499f8c586d76818d1e130461bb",
+    "locked": "2026-12-23T15:00:00Z",
+    "snapshot_bundle_sha256": "7687a548fc966ecf8d220a8b4469d0ec79c794463f52d6d4162a7b91f7fdbd6a",
+    "source_manifest_sha256": "6b2ce3a6030a802378c4e4abbb19dc90042cf8f5fb3fd381d8ce7a92b4903a80",
+    "status": "LOCKED",
+    "week": 16
+  },
+  "receipt": {
+    "comment_document": {
+      "digest": "f05d3e0c24ea1ff4c212fe1ea3a9db5b3f77bde7a9e0a1f993039e332ed31c27",
+      "execution_commit": "d68d5f818005d18a9650b4823cadf601d7c32891",
+      "lock_sha256": "fd6a891f03314af5d9f159edf467b5f512d02a499f8c586d76818d1e130461bb",
+      "recorded": "2026-12-23T15:30:00Z",
+      "reviewer": "reviewer-synthetic",
+      "snapshot_bundle_sha256": "7687a548fc966ecf8d220a8b4469d0ec79c794463f52d6d4162a7b91f7fdbd6a",
+      "source": "github-receipt:reviewer-synthetic/pareto3-receipts@60389c2943093ba4b540fe54f7816e5e6710a7c8:week16/receipt.json",
+      "source_manifest_sha256": "6b2ce3a6030a802378c4e4abbb19dc90042cf8f5fb3fd381d8ce7a92b4903a80",
+      "week": 16
+    },
+    "commit_sha": "60389c2943093ba4b540fe54f7816e5e6710a7c8",
+    "document": {
+      "digest": "f05d3e0c24ea1ff4c212fe1ea3a9db5b3f77bde7a9e0a1f993039e332ed31c27",
+      "execution_commit": "d68d5f818005d18a9650b4823cadf601d7c32891",
+      "lock_sha256": "fd6a891f03314af5d9f159edf467b5f512d02a499f8c586d76818d1e130461bb",
+      "recorded": "2026-12-23T15:30:00Z",
+      "reviewer": "reviewer-synthetic",
+      "snapshot_bundle_sha256": "7687a548fc966ecf8d220a8b4469d0ec79c794463f52d6d4162a7b91f7fdbd6a",
+      "source_manifest_sha256": "6b2ce3a6030a802378c4e4abbb19dc90042cf8f5fb3fd381d8ce7a92b4903a80",
+      "week": 16
+    },
+    "path": "week16/receipt.json",
+    "repo": "reviewer-synthetic/pareto3-receipts",
+    "reviewer": "reviewer-synthetic",
+    "server_comment_created_at": "2026-12-23T15:30:05Z",
+    "server_comment_id": 1,
+    "source": "github-receipt:reviewer-synthetic/pareto3-receipts@60389c2943093ba4b540fe54f7816e5e6710a7c8:week16/receipt.json",
+    "verification": "INDEPENDENT_RECEIPT_VERIFIED"
+  },
+  "receipt_recorded": "2026-12-23T15:30:00Z",
+  "rehearsal": "SYNTHETIC Week 16 end-to-end rehearsal",
+  "schedule": {
+    "espn_schedule_sha256": "cb16f1dd12ca0b1989b8573b2170680179d132eb54368d53c32898bea95f9351",
+    "game_count": 16,
+    "nflverse_schedule_sha256": "39b354b75fceba1ee68c357a83dfb26ef26ce0338acf1c846562d4432a2ec8d7",
+    "status": "VERIFIED",
+    "team_count": 32
+  },
+  "source_manifest": {
+    "bundle_sha256": "7687a548fc966ecf8d220a8b4469d0ec79c794463f52d6d4162a7b91f7fdbd6a",
+    "entry_count": 5,
+    "manifest_sha256": "6b2ce3a6030a802378c4e4abbb19dc90042cf8f5fb3fd381d8ce7a92b4903a80"
+  },
+  "status": "PASS",
+  "summary": {
+    "failed": 0,
+    "passed": 30,
+    "total": 30
+  },
+  "warning": "Synthetic temporary inputs only. No real Week 16 lock or receipt was created.",
+  "window_start": "2026-12-22T16:00:00Z"
+}

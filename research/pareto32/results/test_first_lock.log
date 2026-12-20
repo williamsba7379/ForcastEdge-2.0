@@ -1,0 +1,9 @@
+test_attempt_id_is_deterministic_and_validated (test_first_lock.FirstLockTests.test_attempt_id_is_deterministic_and_validated) ... ok
+test_local_filesystem_reservation_is_disabled (test_first_lock.FirstLockTests.test_local_filesystem_reservation_is_disabled) ... ok
+test_reservation_fields_bind_exact_binding (test_first_lock.FirstLockTests.test_reservation_fields_bind_exact_binding) ... ok
+test_reservation_fields_reject_wrong_commit_and_invalid_binding (test_first_lock.FirstLockTests.test_reservation_fields_reject_wrong_commit_and_invalid_binding) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK

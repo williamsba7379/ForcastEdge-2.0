@@ -1,0 +1,296 @@
+{
+  "authorities": {
+    "freetsa": {
+      "authority": "freetsa",
+      "fetch": {
+        "authority": "freetsa",
+        "request_path": "results/live_p32_crypto_20261220/freetsa.tsq",
+        "request_sha256": "ff83725cde15aab34e860160e7aa93f48ad159aff73cdf6a66a24d62c3910948",
+        "response_bytes": 4663,
+        "response_path": "results/live_p32_crypto_20261220/freetsa.tsr",
+        "response_sha256": "416b958fc58ebb37327cf06017aea91e1f9d349ecf9adcc2c25af2e67ed1f29c",
+        "url": "https://freetsa.org/tsr"
+      },
+      "ok": true,
+      "verified": {
+        "authority": "freetsa",
+        "binding_sha256": "7043a7c5d22d7d747a7f250c274560574a33733a56509955ea2c6c32e5cf40a7",
+        "chain_sha256": null,
+        "cutoff": "2026-12-20T11:11:27Z",
+        "gen_time": "2026-12-20T10:41:27.537000Z",
+        "gen_time_epoch": 1797763287.537,
+        "hash_algorithm": "sha256",
+        "locked": "2026-12-20T10:11:27Z",
+        "message_imprint": "7043a7c5d22d7d747a7f250c274560574a33733a56509955ea2c6c32e5cf40a7",
+        "nonce": "42b56ef675075a4c",
+        "policy_oid": "tsa_policy1",
+        "request": {
+          "message_imprint": "7043a7c5d22d7d747a7f250c274560574a33733a56509955ea2c6c32e5cf40a7",
+          "nonce": "42b56ef675075a4c",
+          "request_sha256": "ff83725cde15aab34e860160e7aa93f48ad159aff73cdf6a66a24d62c3910948"
+        },
+        "response_sha256": "416b958fc58ebb37327cf06017aea91e1f9d349ecf9adcc2c25af2e67ed1f29c",
+        "root_sha256": "2151b61137ffa86bf664691ba67e7da0b19f98c758e3d228d5d8ebf27e044438",
+        "serial": "0x0AFD09E7",
+        "status": "RFC3161_VERIFIED",
+        "tsa": "DirName:/O=Free TSA/OU=TSA/description=This certificate digitally signs documents and time stamp requests made using the freetsa.org online services/CN=www.freetsa.org/emailAddress=busilezas@mailbox.org/L=Wuerzburg/C=DE/ST=Bayern",
+        "url": "https://freetsa.org/tsr",
+        "verified_at": "2026-12-20T10:41:27Z"
+      }
+    },
+    "open-tsa": {
+      "authority": "open-tsa",
+      "fetch": {
+        "authority": "open-tsa",
+        "request_path": "results/live_p32_crypto_20261220/open-tsa.tsq",
+        "request_sha256": "df8b6129e1a34c96417d06fb778d7b251774d4894140eea388c28600061e9d7c",
+        "response_bytes": 2514,
+        "response_path": "results/live_p32_crypto_20261220/open-tsa.tsr",
+        "response_sha256": "aa0247dca09e4e0f4af3aae38cf5c9f115d7ea5016edd0500a0d147ed0fb82d5",
+        "url": "https://tsr.open-tsa.eu"
+      },
+      "ok": true,
+      "verified": {
+        "authority": "open-tsa",
+        "binding_sha256": "7043a7c5d22d7d747a7f250c274560574a33733a56509955ea2c6c32e5cf40a7",
+        "chain_sha256": "a7a3f5b520805bc243c6955ebd7ff5e1041f11d77c0fdf6ee213a22df27268e1",
+        "cutoff": "2026-12-20T11:11:27Z",
+        "gen_time": "2026-12-20T10:41:28Z",
+        "gen_time_epoch": 1797763288.0,
+        "hash_algorithm": "sha256",
+        "locked": "2026-12-20T10:11:27Z",
+        "message_imprint": "7043a7c5d22d7d747a7f250c274560574a33733a56509955ea2c6c32e5cf40a7",
+        "nonce": "a47cebd987ff0545",
+        "policy_oid": "1.3.6.1.4.1.68131.1.1",
+        "request": {
+          "message_imprint": "7043a7c5d22d7d747a7f250c274560574a33733a56509955ea2c6c32e5cf40a7",
+          "nonce": "a47cebd987ff0545",
+          "request_sha256": "df8b6129e1a34c96417d06fb778d7b251774d4894140eea388c28600061e9d7c"
+        },
+        "response_sha256": "aa0247dca09e4e0f4af3aae38cf5c9f115d7ea5016edd0500a0d147ed0fb82d5",
+        "root_sha256": "0edd16f56d0dcbdc18742dbaecadbe48a28973cb8b522290a26be40fd99bfff8",
+        "serial": "0x060450",
+        "status": "RFC3161_VERIFIED",
+        "tsa": "DirName:/C=DE/O=open-tsa.eu/CN=open-tsa.eu TSA Signing Certificate",
+        "url": "https://tsr.open-tsa.eu",
+        "verified_at": "2026-12-20T10:41:28Z"
+      }
+    },
+    "sigstore": {
+      "authority": "sigstore",
+      "fetch": {
+        "authority": "sigstore",
+        "request_path": "results/live_p32_crypto_20261220/sigstore.tsq",
+        "request_sha256": "b69812c9bd81b8434451c6ac67c059395cd7edef2038ae37aa5e2ae85b4e3f12",
+        "response_bytes": 1262,
+        "response_path": "results/live_p32_crypto_20261220/sigstore.tsr",
+        "response_sha256": "3dc807d341971861a12111b59b4b8ccc1acdfc663349e7cd90548bbcc918de00",
+        "url": "https://timestamp.sigstore.dev/api/v1/timestamp"
+      },
+      "ok": true,
+      "verified": {
+        "authority": "sigstore",
+        "binding_sha256": "7043a7c5d22d7d747a7f250c274560574a33733a56509955ea2c6c32e5cf40a7",
+        "chain_sha256": null,
+        "cutoff": "2026-12-20T11:11:27Z",
+        "gen_time": "2026-12-20T10:41:28Z",
+        "gen_time_epoch": 1797763288.0,
+        "hash_algorithm": "sha256",
+        "locked": "2026-12-20T10:11:27Z",
+        "message_imprint": "7043a7c5d22d7d747a7f250c274560574a33733a56509955ea2c6c32e5cf40a7",
+        "nonce": "84ac1d6bbc93e5e5",
+        "policy_oid": "1.3.6.1.4.1.57264.2",
+        "request": {
+          "message_imprint": "7043a7c5d22d7d747a7f250c274560574a33733a56509955ea2c6c32e5cf40a7",
+          "nonce": "84ac1d6bbc93e5e5",
+          "request_sha256": "b69812c9bd81b8434451c6ac67c059395cd7edef2038ae37aa5e2ae85b4e3f12"
+        },
+        "response_sha256": "3dc807d341971861a12111b59b4b8ccc1acdfc663349e7cd90548bbcc918de00",
+        "root_sha256": "bf6960b216d500905b7f71129be406a60a38a3dd34eea82fad5b36cc22dbb03f",
+        "serial": "0xDFF7D7F0C72523E37B120C04DBB64F64DB10530D",
+        "status": "RFC3161_VERIFIED",
+        "tsa": "DirName:/O=sigstore.dev/CN=sigstore-tsa",
+        "url": "https://timestamp.sigstore.dev/api/v1/timestamp",
+        "verified_at": "2026-12-20T10:41:28Z"
+      }
+    }
+  },
+  "binding_sha256": "7043a7c5d22d7d747a7f250c274560574a33733a56509955ea2c6c32e5cf40a7",
+  "bundle": {
+    "binding_sha256": "7043a7c5d22d7d747a7f250c274560574a33733a56509955ea2c6c32e5cf40a7",
+    "materials": {
+      "handoff_match": true,
+      "lock_match": true,
+      "model_b_match": true,
+      "snapshot_bundle_match": true,
+      "source_manifest_match": true,
+      "source_snapshot_count": 1
+    },
+    "policy": {
+      "require_ots": false,
+      "require_rfc3161": 2,
+      "trusted_authorities": [
+        "freetsa",
+        "open-tsa",
+        "sigstore"
+      ]
+    },
+    "rfc3161": [
+      {
+        "authority": "freetsa",
+        "binding_sha256": "7043a7c5d22d7d747a7f250c274560574a33733a56509955ea2c6c32e5cf40a7",
+        "chain_sha256": null,
+        "cutoff": "2026-12-20T11:11:27Z",
+        "gen_time": "2026-12-20T10:41:27.537000Z",
+        "gen_time_epoch": 1797763287.537,
+        "hash_algorithm": "sha256",
+        "locked": "2026-12-20T10:11:27Z",
+        "message_imprint": "7043a7c5d22d7d747a7f250c274560574a33733a56509955ea2c6c32e5cf40a7",
+        "nonce": "42b56ef675075a4c",
+        "policy_oid": "tsa_policy1",
+        "request": {
+          "message_imprint": "7043a7c5d22d7d747a7f250c274560574a33733a56509955ea2c6c32e5cf40a7",
+          "nonce": "42b56ef675075a4c",
+          "request_sha256": "ff83725cde15aab34e860160e7aa93f48ad159aff73cdf6a66a24d62c3910948"
+        },
+        "response_sha256": "416b958fc58ebb37327cf06017aea91e1f9d349ecf9adcc2c25af2e67ed1f29c",
+        "root_sha256": "2151b61137ffa86bf664691ba67e7da0b19f98c758e3d228d5d8ebf27e044438",
+        "serial": "0x0AFD09E7",
+        "status": "RFC3161_VERIFIED",
+        "tsa": "DirName:/O=Free TSA/OU=TSA/description=This certificate digitally signs documents and time stamp requests made using the freetsa.org online services/CN=www.freetsa.org/emailAddress=busilezas@mailbox.org/L=Wuerzburg/C=DE/ST=Bayern",
+        "url": "https://freetsa.org/tsr",
+        "verified_at": "2026-12-20T10:41:28Z"
+      },
+      {
+        "authority": "open-tsa",
+        "binding_sha256": "7043a7c5d22d7d747a7f250c274560574a33733a56509955ea2c6c32e5cf40a7",
+        "chain_sha256": "a7a3f5b520805bc243c6955ebd7ff5e1041f11d77c0fdf6ee213a22df27268e1",
+        "cutoff": "2026-12-20T11:11:27Z",
+        "gen_time": "2026-12-20T10:41:28Z",
+        "gen_time_epoch": 1797763288.0,
+        "hash_algorithm": "sha256",
+        "locked": "2026-12-20T10:11:27Z",
+        "message_imprint": "7043a7c5d22d7d747a7f250c274560574a33733a56509955ea2c6c32e5cf40a7",
+        "nonce": "a47cebd987ff0545",
+        "policy_oid": "1.3.6.1.4.1.68131.1.1",
+        "request": {
+          "message_imprint": "7043a7c5d22d7d747a7f250c274560574a33733a56509955ea2c6c32e5cf40a7",
+          "nonce": "a47cebd987ff0545",
+          "request_sha256": "df8b6129e1a34c96417d06fb778d7b251774d4894140eea388c28600061e9d7c"
+        },
+        "response_sha256": "aa0247dca09e4e0f4af3aae38cf5c9f115d7ea5016edd0500a0d147ed0fb82d5",
+        "root_sha256": "0edd16f56d0dcbdc18742dbaecadbe48a28973cb8b522290a26be40fd99bfff8",
+        "serial": "0x060450",
+        "status": "RFC3161_VERIFIED",
+        "tsa": "DirName:/C=DE/O=open-tsa.eu/CN=open-tsa.eu TSA Signing Certificate",
+        "url": "https://tsr.open-tsa.eu",
+        "verified_at": "2026-12-20T10:41:28Z"
+      },
+      {
+        "authority": "sigstore",
+        "binding_sha256": "7043a7c5d22d7d747a7f250c274560574a33733a56509955ea2c6c32e5cf40a7",
+        "chain_sha256": null,
+        "cutoff": "2026-12-20T11:11:27Z",
+        "gen_time": "2026-12-20T10:41:28Z",
+        "gen_time_epoch": 1797763288.0,
+        "hash_algorithm": "sha256",
+        "locked": "2026-12-20T10:11:27Z",
+        "message_imprint": "7043a7c5d22d7d747a7f250c274560574a33733a56509955ea2c6c32e5cf40a7",
+        "nonce": "84ac1d6bbc93e5e5",
+        "policy_oid": "1.3.6.1.4.1.57264.2",
+        "request": {
+          "message_imprint": "7043a7c5d22d7d747a7f250c274560574a33733a56509955ea2c6c32e5cf40a7",
+          "nonce": "84ac1d6bbc93e5e5",
+          "request_sha256": "b69812c9bd81b8434451c6ac67c059395cd7edef2038ae37aa5e2ae85b4e3f12"
+        },
+        "response_sha256": "3dc807d341971861a12111b59b4b8ccc1acdfc663349e7cd90548bbcc918de00",
+        "root_sha256": "bf6960b216d500905b7f71129be406a60a38a3dd34eea82fad5b36cc22dbb03f",
+        "serial": "0xDFF7D7F0C72523E37B120C04DBB64F64DB10530D",
+        "status": "RFC3161_VERIFIED",
+        "tsa": "DirName:/O=sigstore.dev/CN=sigstore-tsa",
+        "url": "https://timestamp.sigstore.dev/api/v1/timestamp",
+        "verified_at": "2026-12-20T10:41:28Z"
+      }
+    ],
+    "status": "TIMESTAMP_CUSTODY_VERIFIED"
+  },
+  "checks": [
+    {
+      "detail": [
+        "freetsa",
+        "open-tsa",
+        "sigstore"
+      ],
+      "name": "at_least_two_live_rfc3161_verified",
+      "pass": true
+    },
+    {
+      "detail": [
+        "results/live_p32_crypto_20261220/freetsa.tsq",
+        "results/live_p32_crypto_20261220/open-tsa.tsq",
+        "results/live_p32_crypto_20261220/sigstore.tsq"
+      ],
+      "name": "original_requests_retained",
+      "pass": true
+    },
+    {
+      "detail": {
+        "count": 3,
+        "status": "TIMESTAMP_CUSTODY_VERIFIED"
+      },
+      "name": "dual_policy_bundle_verified",
+      "pass": true
+    },
+    {
+      "detail": {
+        "handoff_match": true,
+        "lock_match": true,
+        "model_b_match": true,
+        "snapshot_bundle_match": true,
+        "source_manifest_match": true,
+        "source_snapshot_count": 1
+      },
+      "name": "source_manifest_and_bundle_match",
+      "pass": true
+    },
+    {
+      "detail": [
+        "freetsa",
+        "open-tsa",
+        "sigstore"
+      ],
+      "name": "pinned_trust_roots_used",
+      "pass": true
+    },
+    {
+      "detail": "REHEARSAL_BINDING",
+      "name": "official_policy_rejects_rehearsal",
+      "pass": true
+    },
+    {
+      "detail": "RECEIPT_MISSING",
+      "name": "single_receipt_rejected",
+      "pass": true
+    },
+    {
+      "detail": "RECEIPT_INVALID",
+      "name": "missing_original_request_rejected",
+      "pass": true
+    },
+    {
+      "detail": "SOURCE_BUNDLE_MISMATCH",
+      "name": "tampered_source_snapshot_rejected",
+      "pass": true
+    }
+  ],
+  "failures": [],
+  "finished_utc": "2026-12-20T10:41:28Z",
+  "overall": "PASS",
+  "purpose": "Pareto 3.2 live dual RFC 3161 + source manifest cryptographic test (synthetic, NOT real lock)",
+  "started_utc": "2026-12-20T10:41:27Z",
+  "verified_authorities": [
+    "freetsa",
+    "open-tsa",
+    "sigstore"
+  ]
+}

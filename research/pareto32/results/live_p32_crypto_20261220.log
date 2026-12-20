@@ -1,0 +1,47 @@
+{
+  "overall": "PASS",
+  "verified_authorities": [
+    "freetsa",
+    "open-tsa",
+    "sigstore"
+  ],
+  "checks": [
+    [
+      "at_least_two_live_rfc3161_verified",
+      true
+    ],
+    [
+      "original_requests_retained",
+      true
+    ],
+    [
+      "dual_policy_bundle_verified",
+      true
+    ],
+    [
+      "source_manifest_and_bundle_match",
+      true
+    ],
+    [
+      "pinned_trust_roots_used",
+      true
+    ],
+    [
+      "official_policy_rejects_rehearsal",
+      true
+    ],
+    [
+      "single_receipt_rejected",
+      true
+    ],
+    [
+      "missing_original_request_rejected",
+      true
+    ],
+    [
+      "tampered_source_snapshot_rejected",
+      true
+    ]
+  ],
+  "failures": []
+}

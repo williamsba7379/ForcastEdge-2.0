@@ -1,0 +1,26 @@
+{
+  "checked_utc": "2026-12-20T10:48:47Z",
+  "conclusion": "NO-GO for live pilot reviewer gate: no genuine independent evidence reviewer identity exists on current free resources. Only the collector account williamsba7379 is available; collaborator list has no other person, organizations is empty, invitations cannot be read (403), GH_RECEIPT_TOKEN is unset, and PARETO32_REVIEWER/PARETO32_REVIEWER_REPO are unset. Free timestamp authorities/notaries cannot review evidence; using a collector-controlled second account or a TSA as reviewer would weaken blind testing and is rejected. Exact unblock: an independent human with their own GitHub account and reviewer-owned repository commits week16/receipt.json and posts the exact receipt comment between lock and cutoff.",
+  "existing_independent_reviewer_identity": false,
+  "probes_summary": {
+    "authenticated_login": "williamsba7379",
+    "collaborators": [
+      "williamsba7379"
+    ],
+    "configured_reviewer": null,
+    "configured_reviewer_check": null,
+    "configured_reviewer_repo": null,
+    "org_invitations_count": 0,
+    "org_invitations_http_status": 403,
+    "organizations": [],
+    "other_collaborators": [],
+    "repositories": [
+      "williamsba7379/ForcastEdge-2.0"
+    ],
+    "user_invitations_count": 0,
+    "user_invitations_http_status": null,
+    "user_keys_count": 0,
+    "user_ssh_signing_keys_count": 0
+  },
+  "reviewer_available_now": false
+}

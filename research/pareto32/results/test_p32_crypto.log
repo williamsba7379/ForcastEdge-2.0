@@ -1,0 +1,12 @@
+test_dual_real_rfc3161_and_source_manifest_verify (test_p32_crypto.Pareto32CryptoTests.test_dual_real_rfc3161_and_source_manifest_verify) ... ok
+test_duplicate_authority_and_request_mismatch_rejected (test_p32_crypto.Pareto32CryptoTests.test_duplicate_authority_and_request_mismatch_rejected) ... ok
+test_integrated_receipt_validator_rejects_missing_request (test_p32_crypto.Pareto32CryptoTests.test_integrated_receipt_validator_rejects_missing_request) ... ok
+test_official_policy_rejects_rehearsal_binding_with_real_receipts (test_p32_crypto.Pareto32CryptoTests.test_official_policy_rejects_rehearsal_binding_with_real_receipts) ... ok
+test_policy_requires_two_when_only_one_receipt_is_supplied (test_p32_crypto.Pareto32CryptoTests.test_policy_requires_two_when_only_one_receipt_is_supplied) ... ok
+test_tampered_source_snapshot_and_manifest_rejected (test_p32_crypto.Pareto32CryptoTests.test_tampered_source_snapshot_and_manifest_rejected) ... ok
+test_untrusted_certificate_and_altered_binding_rejected (test_p32_crypto.Pareto32CryptoTests.test_untrusted_certificate_and_altered_binding_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.581s
+
+OK

@@ -1,0 +1,35 @@
+test_bad_source (test_pilot.Pilot.test_bad_source) ... ok
+test_bad_time_type (test_pilot.Pilot.test_bad_time_type) ... ok
+test_current_evidence (test_pilot.Pilot.test_current_evidence) ... ok
+test_date (test_pilot.Pilot.test_date) ... ok
+test_future_feed (test_pilot.Pilot.test_future_feed) ... ok
+test_gap (test_pilot.Pilot.test_gap) ... ok
+test_grade (test_pilot.Pilot.test_grade) ... ok
+test_late (test_pilot.Pilot.test_late) ... ok
+test_line (test_pilot.Pilot.test_line) ... ok
+test_line_id_blank (test_pilot.Pilot.test_line_id_blank) ... ok
+test_line_id_duplicate (test_pilot.Pilot.test_line_id_duplicate) ... ok
+test_line_id_missing (test_pilot.Pilot.test_line_id_missing) ... ok
+test_missing (test_pilot.Pilot.test_missing) ... ok
+test_no_overwrite (test_pilot.Pilot.test_no_overwrite) ... ok
+test_nonfinite (test_pilot.Pilot.test_nonfinite) ... ok
+test_nonfinite_qb (test_pilot.Pilot.test_nonfinite_qb) ... ok
+test_partial (test_pilot.Pilot.test_partial) ... ok
+test_postgame (test_pilot.Pilot.test_postgame) ... ok
+test_qb (test_pilot.Pilot.test_qb) ... ok
+test_receipt (test_pilot.Pilot.test_receipt) ... ok
+test_repeat (test_pilot.Pilot.test_repeat) ... ok
+test_select (test_pilot.Pilot.test_select) ... ok
+test_stale_feed (test_pilot.Pilot.test_stale_feed) ... ok
+test_stale_ol_capture (test_pilot.Pilot.test_stale_ol_capture) ... ok
+test_stale_qb_capture (test_pilot.Pilot.test_stale_qb_capture) ... ok
+test_stale_result (test_pilot.Pilot.test_stale_result) ... ok
+test_stale_slate (test_pilot.Pilot.test_stale_slate) ... ok
+test_tamper (test_pilot.Pilot.test_tamper) ... ok
+test_team (test_pilot.Pilot.test_team) ... ok
+test_tie (test_pilot.Pilot.test_tie) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.011s
+
+OK
