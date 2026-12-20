@@ -1,0 +1,73 @@
+{
+  "version": "ats37-week16-commands-1.0",
+  "warning": "RESEARCH ONLY. NO BET. Run from forecastedge-ats37/research/spreads in one Bash session. Execute Stage 1-5 only after 2026-12-21 11:30 PM Eastern (2026-12-22T04:30:00.000Z) and strictly before 2026-12-23 11:00 AM Eastern (2026-12-23T16:00:00.000Z). No deadline extension, no retrospective lock, no paid services, no production changes.",
+  "setup_commands": [
+    "PY=../../../venv/bin/python",
+    "STORE=../../../scratch/ats37_week16_store",
+    "WORK=../../../scratch/ats37_week16_work",
+    "ARCHIVE=../../../scratch/ats37_week16_archive",
+    "PATH_ARCHIVE=../../../scratch/ats37_week16_path_archive",
+    "REGISTRY=../../../scratch/ats37_week16_local_registry",
+    "PATH_REGISTRY=../../../scratch/ats37_week16_path_local_registry",
+    "CUTOFF=2026-12-23T16:00:00.000Z",
+    "mkdir -p \"$WORK\""
+  ],
+  "stages": [
+    {
+      "stage": "0_prewindow_verify",
+      "gate": "Pre-window verification only. No real lock or reservation. This stage must not run Stage 1-5 before the window opens.",
+      "commands": [
+        "$PY -m unittest discover -v",
+        "$PY -m ats37.week16_ops audit --store ../../../scratch/ats36_store --now 2026-12-20T17:00:00Z --out \"$WORK/prewindow_audit.json\""
+      ]
+    },
+    {
+      "stage": "1_in_window_evidence",
+      "gate": "Gate 1: require window_state=OPEN, week15_complete=true, ready_for_real_lock=true, missing_classes=[], 16 verified 2026_16_* game IDs, and all evidence retrieved inside the window before lock. Stop on any failure.",
+      "commands": [
+        "$PY -m ats34.collector capture-all --store \"$STORE\" --cutoff \"$CUTOFF\"",
+        "$PY -m ats34.collector verify --store \"$STORE\"",
+        "$PY -m ats36.week16 prepare --store \"$STORE\" --refresh-dir \"$WORK/isolated_inputs\" --coverage-out \"$WORK/schedule_coverage.json\" --package-out \"$WORK/execution_package.json\" --out \"$WORK/readiness.json\"",
+        "LOCKED_AT=$(date -u +%Y-%m-%dT%H:%M:%S.000Z)",
+        "$PY -m ats37.operational gate --readiness \"$WORK/readiness.json\" --store \"$STORE\" --now \"$LOCKED_AT\" --out \"$WORK/gate1.json\""
+      ]
+    },
+    {
+      "stage": "2_manifest_build_binding",
+      "gate": "Gate 2: mandatory manifest covers all 8 sources and 6 classes strictly inside the window; reviewed_feature_rows.json contains 16 games and all locked feature blocks; built payload has 128 secondary rows and separate Path shadow has 32 rows; complete binding matches.",
+      "commands": [
+        "$PY -m ats36.lock manifest --store \"$STORE\" --cutoff \"$CUTOFF\" --as-of \"$LOCKED_AT\" --out \"$WORK/evidence_manifest.json\"",
+        "$PY -m ats37.week16_build build --readiness \"$WORK/readiness.json\" --features \"$WORK/reviewed_feature_rows.json\" --manifest \"$WORK/evidence_manifest.json\" --store \"$STORE\" --locked-at \"$LOCKED_AT\" --cutoff \"$CUTOFF\" --now \"$LOCKED_AT\" --out-payload \"$WORK/payload.json\" --out-path-shadow \"$WORK/path_shadow.json\" --out-feature-snapshot \"$WORK/feature_snapshot.json\" --out-schedule \"$WORK/schedule.json\" --out-summary \"$WORK/build_summary.json\"",
+        "$PY -m ats36.lock binding --payload \"$WORK/payload.json\" --manifest \"$WORK/evidence_manifest.json\" --path-shadow \"$WORK/path_shadow.json\" --store \"$STORE\" --out \"$WORK/binding.json\""
+      ]
+    },
+    {
+      "stage": "3_reservation_tsa_publish",
+      "gate": "Gate 3/4: reservation is atomic and first; real RFC 3161 fallback must verify at least 2 distinct operators strictly before cutoff; immutable secondary archive and immutable separate Path archive are written once; no replacement, duplicate, pre-window or late write is allowed.",
+      "commands": [
+        "$PY -m ats37.operational publish --archive \"$ARCHIVE\" --payload \"$WORK/payload.json\" --manifest \"$WORK/evidence_manifest.json\" --path-shadow \"$WORK/path_shadow.json\" --readiness \"$WORK/readiness.json\" --store \"$STORE\" --local-registry \"$REGISTRY\" --holder ats37-week16-primary --preferred freetsa,digicert,sectigo,globalsign --now \"$(date -u +%Y-%m-%dT%H:%M:%S.000Z)\" --out \"$WORK/published.json\"",
+        "$PY -m ats37.path_archive publish --archive \"$PATH_ARCHIVE\" --payload \"$WORK/payload.json\" --path-shadow \"$WORK/path_shadow.json\" --manifest \"$WORK/evidence_manifest.json\" --store \"$STORE\" --local-registry \"$PATH_REGISTRY\" --holder ats37-path-week16 --preferred freetsa,digicert,sectigo,globalsign --now \"$(date -u +%Y-%m-%dT%H:%M:%S.000Z)\" --out \"$WORK/path_published.json\""
+      ]
+    },
+    {
+      "stage": "4_verify",
+      "gate": "Gate 4: verify the locked secondary archive and the separate Path research archive. Path must remain ungraded and outside the locked ATS 3.4 archive model set.",
+      "commands": [
+        "$PY -m ats37.operational verify --archive \"$ARCHIVE\" --store \"$STORE\" --now \"$(date -u +%Y-%m-%dT%H:%M:%S.000Z)\" --out \"$WORK/verified.json\"",
+        "$PY -m ats37.path_archive verify --archive \"$PATH_ARCHIVE\" --store \"$STORE\" --now \"$(date -u +%Y-%m-%dT%H:%M:%S.000Z)\" --out \"$WORK/path_verified.json\""
+      ]
+    },
+    {
+      "stage": "5_scores_grade",
+      "gate": "Gate 5: do not capture scores before 2026-12-29T04:30:00.000Z. Require all 16 final scores, no fabricated/backdated data, no duplicate grade, 8 NO BET metric rows for 4 locked secondary models only, Path not graded.",
+      "commands": [
+        "$PY -m ats37.operational capture-scores --store \"$STORE\" --url \"https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=20261225-20261229&limit=100\" --cutoff 2026-12-29T06:00:00Z > \"$WORK/scores_capture.json\"",
+        "SCORES_RECORD=$($PY -c 'import json,sys; print(json.load(open(sys.argv[1]))[\"record_sha256\"])' \"$WORK/scores_capture.json\")",
+        "LOCK_SHA=$($PY -c 'import json,sys; print(json.load(open(sys.argv[1]))[\"written\"][\"lock_sha256\"])' \"$WORK/published.json\")",
+        "GRADE_AT=$(date -u +%Y-%m-%dT%H:%M:%S.000Z)",
+        "$PY -m ats37.operational grade --archive \"$ARCHIVE\" --store \"$STORE\" --season 2026 --week 16 --scores-record \"$SCORES_RECORD\" --expected-lock-sha \"$LOCK_SHA\" --graded-at \"$GRADE_AT\" --out \"$WORK/grade.json\"",
+        "$PY -m ats36.lock verify-grade --archive \"$ARCHIVE\" --store \"$STORE\" --season 2026 --week 16 --scores-record \"$SCORES_RECORD\" --out \"$WORK/grade_verified.json\""
+      ]
+    }
+  ]
+}

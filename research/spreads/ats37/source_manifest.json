@@ -1,0 +1,118 @@
+{
+  "file_count": 22,
+  "files": [
+    {
+      "bytes": 3557,
+      "path": "CUSTODY.md",
+      "sha256": "0ee9c69d3911bb94d2b4ded9d3bea2f3eb59998af3715b5ade7de24120b564d4"
+    },
+    {
+      "bytes": 4574,
+      "path": "PROTOCOL.md",
+      "sha256": "a683a7ba833f2e5968cc308d5723f68b923e33ac01a08c6767f0b211e7ea3105"
+    },
+    {
+      "bytes": 7708,
+      "path": "README.md",
+      "sha256": "5af19d10351a37380fe5b933e1b9d2e06be26bfe15ac65da61f44d1a975b7d34"
+    },
+    {
+      "bytes": 8103,
+      "path": "WEEK16_RUNBOOK.md",
+      "sha256": "fcce64b66bc236e7c2035ebe9e2d69930934363119968d4cb35afced8567174d"
+    },
+    {
+      "bytes": 71,
+      "path": "__init__.py",
+      "sha256": "163d58ee571c7963a7b32dbcfd2df930828b7e5fb33dcc43047f71b7a97e3499"
+    },
+    {
+      "bytes": 6425,
+      "path": "commands_week16.json",
+      "sha256": "9a7650b4bc185a1d204f2341a8aad41012317b7b00edd08bf6352457bd066176"
+    },
+    {
+      "bytes": 5358,
+      "path": "live_path_archive_audit.json",
+      "sha256": "96de8e756c7a62c70f005bc827e99f16e2f3d67b26262c549005ede2dc99b162"
+    },
+    {
+      "bytes": 27306,
+      "path": "live_path_archive_timestamps.json",
+      "sha256": "d83253e95ea21083b700b843a98e9eb074d9b2ef0b6c6a90be8fd9a8cb8526c7"
+    },
+    {
+      "bytes": 48994,
+      "path": "live_timestamp_audit.json",
+      "sha256": "3f4261f69182f595453a04d25c8a3f61480466d8405ba22a410be190ebd27db0"
+    },
+    {
+      "bytes": 21842,
+      "path": "operational.py",
+      "sha256": "39aa6d4da19479324ce319ec51acbbde136246ec882d1e60ad6cfacaeeecabd7"
+    },
+    {
+      "bytes": 39719,
+      "path": "path_archive.py",
+      "sha256": "f4647084f17eac5928f185f073f3889b739825bfe54c0ac706c44c676a58b9ec"
+    },
+    {
+      "bytes": 1678,
+      "path": "protocol.py",
+      "sha256": "b1cf338f2d2bf82a37f96f03ef469140f290be31a5921efaede4f3a1ca7bfe38"
+    },
+    {
+      "bytes": 9252,
+      "path": "rehearsal_synthetic.json",
+      "sha256": "d3f69ef88fd4cb124ed4b84b0da2fe3685cae6f8ff6484fedda9d2abbe58206b"
+    },
+    {
+      "bytes": 26865,
+      "path": "rehearse.py",
+      "sha256": "dad386e6174416f41b7a2738399e8531d6ce2a35aff0aeeb99b567d7074f70fb"
+    },
+    {
+      "bytes": 21928,
+      "path": "remote_reservation.py",
+      "sha256": "0daa40c192137fb398166fab0ffea0db55c997251592834b477a04f370a67021"
+    },
+    {
+      "bytes": 10817,
+      "path": "remote_reservation_audit.json",
+      "sha256": "7dad34f4393c04e50a3c93f0621f7aa37e984f7caf3f1bc007a0a05d077a5ab0"
+    },
+    {
+      "bytes": 25128,
+      "path": "synthetic_path_research_archive.json",
+      "sha256": "cfff7b0da60bfa8a280610eedb53941145b63dc88559265c5098cac55534e7b5"
+    },
+    {
+      "bytes": 18903,
+      "path": "test_ats37.py",
+      "sha256": "2571f46662026294453a17fe664c2f6965fa3bb46756e224190b7067bf9c3a83"
+    },
+    {
+      "bytes": 15044,
+      "path": "timestamp_audit.py",
+      "sha256": "aef411c46561e1eb5e497723e65093d6c539cea8678cf171c1822ca5ba564cf0"
+    },
+    {
+      "bytes": 14758,
+      "path": "week16_build.py",
+      "sha256": "2092d16bdc7f0b68d1cb1d1ac78743c18d9a1f09fde5c683d60f5da04b3a4430"
+    },
+    {
+      "bytes": 15448,
+      "path": "week16_operational_audit.json",
+      "sha256": "4273615d0e9167fc50d7cde4e861ce2f3f4ac162fe6073c7db433b788223e92d"
+    },
+    {
+      "bytes": 16773,
+      "path": "week16_ops.py",
+      "sha256": "0ecb246b0f89b641edc4bbd94d498411416f2d2432a986911711b9ef22d2f849"
+    }
+  ],
+  "no_bet": "NO BET",
+  "version": "ats37-source-manifest-1.0",
+  "warning": "Research only. NO BET. No real Week 16 lock created pre-window."
+}
