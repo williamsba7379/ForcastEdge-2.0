@@ -1,0 +1,25 @@
+runner login verified launcher audit 2026-12-21T17:07:30Z
+pinned_approved_commit=7dae54fdbc0c022a223c30ab461c6f5e85ba7ae3
+--- verify-only receipt ---
+APPROVED_COMMIT=7dae54fdbc0c022a223c30ab461c6f5e85ba7ae3
+VERIFIED_FILE=research/pareto32/runner_login/index.html SHA256=5860e0e379bd4019e6644347bedb06ca10c053dee2ef70786068642c7a1469ed BYTES=2465
+VERIFIED_FILE=research/pareto32/runner_login/app.js SHA256=b47a5761dd215f1b77a702736457306b48a5edb8627e5ba55af36bac03df219a BYTES=11580
+VERIFIED_FILE=research/pareto32/runner_login/style.css SHA256=cc7ec33fc3a80f48bcc5efd3a41098f3bbf4f365c6a85e206c6b56869fdfde80 BYTES=2735
+VERIFIED_FILE=research/pareto32/runner_login/serve.py SHA256=0c650c588fa6064b9262740919b01e44178bfa19bd937fb8607aa9164739a531 BYTES=4572
+VERIFIED_FILE=research/pareto32/runner_login/robots.txt SHA256=331ea9090db0c9f6f597bd9840fd5b171830f6e0b3ba1cb24dfa91f0c95aedc1 BYTES=26
+VERIFIED_FILE=research/pareto32/runner_login/README.md SHA256=9cd06225150267b8c3db33fc7a53f1d74c5ea087d1356257678659447cde019b BYTES=4025
+VERIFY_RESULT=PASS FILES=6
+VERIFY_ONLY_EXIT=0
+--- launcher tests ---
+test_hash_mismatch_fails_closed (__main__.VerifiedLauncherTests.test_hash_mismatch_fails_closed) ... ok
+test_host_override_is_not_accepted (__main__.VerifiedLauncherTests.test_host_override_is_not_accepted) ... ok
+test_missing_approved_commit_fails_closed (__main__.VerifiedLauncherTests.test_missing_approved_commit_fails_closed) ... ok
+test_pinned_hashes_match_approved_git_commit (__main__.VerifiedLauncherTests.test_pinned_hashes_match_approved_git_commit) ... ok
+test_serves_exact_verified_bytes_on_loopback_only (__main__.VerifiedLauncherTests.test_serves_exact_verified_bytes_on_loopback_only) ... ok
+test_verify_only_reports_all_pinned_files (__main__.VerifiedLauncherTests.test_verify_only_reports_all_pinned_files) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.113s
+
+OK
+TEST_EXIT=0
