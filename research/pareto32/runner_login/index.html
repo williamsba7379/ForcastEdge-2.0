@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://lsedvcyicbsjtehtnqox.supabase.co/auth/v1/token https://lsedvcyicbsjtehtnqox.supabase.co/rest/v1/rpc/ https://lsedvcyicbsjtehtnqox.supabase.co/rest/v1/reservations; img-src 'none'; font-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; object-src 'none'; manifest-src 'none'; media-src 'none'; worker-src 'none'">
+  <meta http-equiv="Cache-Control" content="no-store">
+  <title>Pareto 3.2 Runner Sign-In</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="panel">
+    <header class="masthead">
+      <p class="eyebrow">ForecastEdge NFL Staging 3.1 · Temporary access check</p>
+      <h1>Pareto 3.2 runner sign-in</h1>
+      <p class="lede">Enter the existing runner email and password. This page sends them only to the pinned Supabase Auth endpoint. It shows status codes only.</p>
+    </header>
+
+    <div class="field">
+      <label for="publishable-key">Publishable key (public)</label>
+      <input id="publishable-key" type="password" inputmode="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="4096" aria-describedby="key-hint">
+      <p id="key-hint" class="hint">Use the public key that starts with <code>sb_publishable_</code>. Never paste a secret key or service_role key.</p>
+    </div>
+
+    <div class="field">
+      <label for="email">Runner email</label>
+      <input id="email" type="email" inputmode="email" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="320">
+    </div>
+
+    <div class="field">
+      <label for="password">Runner password</label>
+      <input id="password" type="password" autocomplete="current-password" maxlength="1024">
+    </div>
+
+    <button id="sign-in" type="button">Sign in and verify</button>
+
+    <p id="status" class="status" role="status" aria-live="polite">IDLE</p>
+
+    <p class="note">Research only. NO BET. This page does not change accounts or passwords and does not create reservations. It discards the returned access token after the read-only permission check.</p>
+  </main>
+  <script src="./app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,417 @@
+{
+  "checked_utc": "2026-12-21T16:42:14.847Z",
+  "purpose": "Build and test a temporary independent sign-in page for ForecastEdge NFL Staging 3.1 (lsedvcyicbsjtehtnqox) without live credential use",
+  "page_dir": "research/pareto32/runner_login",
+  "pinned_origin": "https://lsedvcyicbsjtehtnqox.supabase.co",
+  "endpoint_auth": "https://lsedvcyicbsjtehtnqox.supabase.co/auth/v1/token?grant_type=password",
+  "endpoint_rpc_base": "https://lsedvcyicbsjtehtnqox.supabase.co/rest/v1/rpc/",
+  "endpoint_table_check": "https://lsedvcyicbsjtehtnqox.supabase.co/rest/v1/reservations?select=season,week&limit=1",
+  "browser": "Playwright Chromium headless",
+  "live_auth_login_tested": false,
+  "live_project_mutated": false,
+  "live_reservations_created": 0,
+  "live_writes_made": false,
+  "live_accounts_changed": false,
+  "live_password_reset": false,
+  "live_readonly_probes": {
+    "auth_token_preflight": {
+      "status": 200,
+      "allowOrigin": "*",
+      "allowMethods": "GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS,TRACE,CONNECT",
+      "allowHeaders": "apikey,content-type"
+    },
+    "rpc_preflight": {
+      "status": 200,
+      "allowOrigin": "*",
+      "allowMethods": "GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS,TRACE,CONNECT",
+      "allowHeaders": "apikey,authorization,content-type,content-profile,accept-profile"
+    },
+    "table_preflight": {
+      "status": 200,
+      "allowOrigin": "*",
+      "allowMethods": "GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS,TRACE,CONNECT",
+      "allowHeaders": "apikey,authorization,accept-profile"
+    },
+    "jwks": {
+      "status": 200,
+      "keyCount": 1,
+      "algs": [
+        "ES256"
+      ],
+      "kids": [
+        "6c1ccfa7-8c9f-457d-9891-5f603491d119"
+      ]
+    }
+  },
+  "limitations": [
+    "No publishable key or runner credentials exist in this environment, so live Auth sign-in and live permission checks were not run.",
+    "Browser flows used synthetic mock responses for the pinned Supabase origin; no live Auth token was issued or tested.",
+    "The page accepts the public publishable key at runtime because no key is configured in the environment; it rejects every key that does not start with sb_publishable_.",
+    "Actual browser network inspection can still see request bodies and headers; the page itself never logs or displays passwords or tokens and does not store them."
+  ],
+  "warning": "Research only. NO BET. No real reservation, account change, password reset, production change, paid service or token output.",
+  "summary": {
+    "status": "PASS",
+    "total": 71,
+    "passed": 71,
+    "failed": 0,
+    "live_credential_test": "NOT_RUN_NO_CREDENTIALS"
+  },
+  "checks": [
+    {
+      "name": "page_served_http_200",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "csp_header_present_and_strict",
+      "pass": true,
+      "detail": "length=404"
+    },
+    {
+      "name": "csp_meta_matches_header",
+      "pass": true,
+      "detail": "identical"
+    },
+    {
+      "name": "csp_connect_src_pins_only_three_supabase_paths",
+      "pass": true,
+      "detail": "auth + rpc + reservations only"
+    },
+    {
+      "name": "security_headers_present",
+      "pass": true,
+      "detail": "cache/referrer/nosniff/permissions"
+    },
+    {
+      "name": "page_has_no_form_and_no_inline_script",
+      "pass": true,
+      "detail": "no form, inline script, inline style or inline handlers"
+    },
+    {
+      "name": "password_and_key_inputs_are_masked",
+      "pass": true,
+      "detail": "both masked"
+    },
+    {
+      "name": "button_is_type_button",
+      "pass": true,
+      "detail": "no implicit submit"
+    },
+    {
+      "name": "app_js_has_no_logging_storage_or_dom_sinks",
+      "pass": true,
+      "detail": "no logs/storage/sinks"
+    },
+    {
+      "name": "app_js_pins_exact_endpoints",
+      "pass": true,
+      "detail": "constant strings"
+    },
+    {
+      "name": "style_css_loaded_and_nonempty",
+      "pass": true,
+      "detail": "bytes=2735"
+    },
+    {
+      "name": "robots_disallows_all",
+      "pass": true,
+      "detail": "noindex"
+    },
+    {
+      "name": "server_rejects_post_with_405",
+      "pass": true,
+      "detail": "status=405"
+    },
+    {
+      "name": "server_returns_404_for_unknown_path",
+      "pass": true,
+      "detail": "status=404"
+    },
+    {
+      "name": "secret_key_rejected_before_network",
+      "pass": true,
+      "detail": "requests=0"
+    },
+    {
+      "name": "legacy_anon_jwt_rejected_before_network",
+      "pass": true,
+      "detail": "requests=0"
+    },
+    {
+      "name": "secret_key_cleared_and_not_in_dom",
+      "pass": true,
+      "detail": "cleared"
+    },
+    {
+      "name": "legacy_key_cleared_and_not_in_dom",
+      "pass": true,
+      "detail": "cleared"
+    },
+    {
+      "name": "password_cleared_after_key_reject",
+      "pass": true,
+      "detail": "cleared"
+    },
+    {
+      "name": "key_reject_has_no_page_errors",
+      "pass": true,
+      "detail": "errors=0"
+    },
+    {
+      "name": "empty_password_rejected_before_network",
+      "pass": true,
+      "detail": "requests=0"
+    },
+    {
+      "name": "invalid_email_rejected_before_network",
+      "pass": true,
+      "detail": "requests=0"
+    },
+    {
+      "name": "input_reject_has_no_page_errors",
+      "pass": true,
+      "detail": "errors=0"
+    },
+    {
+      "name": "invalid_credentials_single_auth_request",
+      "pass": true,
+      "detail": "requests=1"
+    },
+    {
+      "name": "auth_request_exact_method_url_query",
+      "pass": true,
+      "detail": "POST /auth/v1/token?grant_type=password"
+    },
+    {
+      "name": "auth_request_publishable_key_only_in_apikey",
+      "pass": true,
+      "detail": "apikey only"
+    },
+    {
+      "name": "auth_request_no_referer_or_cookie",
+      "pass": true,
+      "detail": "no referer/cookie"
+    },
+    {
+      "name": "auth_request_body_only_email_password",
+      "pass": true,
+      "detail": "exact fields"
+    },
+    {
+      "name": "auth_error_shows_code_only",
+      "pass": true,
+      "detail": "no raw message/email"
+    },
+    {
+      "name": "auth_error_no_secret_in_dom_or_url",
+      "pass": true,
+      "detail": "clean"
+    },
+    {
+      "name": "auth_error_password_cleared",
+      "pass": true,
+      "detail": "cleared"
+    },
+    {
+      "name": "auth_error_no_storage_or_cookie",
+      "pass": true,
+      "detail": "empty"
+    },
+    {
+      "name": "auth_error_no_page_errors_or_secret_logs",
+      "pass": true,
+      "detail": "errors=0 console=2"
+    },
+    {
+      "name": "rate_limit_maps_to_auth_rate_limited",
+      "pass": true,
+      "detail": "requests=1"
+    },
+    {
+      "name": "normal_authenticated_role_rejected",
+      "pass": true,
+      "detail": "requests=1"
+    },
+    {
+      "name": "wrong_role_token_not_displayed",
+      "pass": true,
+      "detail": "clean"
+    },
+    {
+      "name": "wrong_role_no_page_errors",
+      "pass": true,
+      "detail": "errors=0"
+    },
+    {
+      "name": "expired_runner_token_rejected",
+      "pass": true,
+      "detail": "requests=1"
+    },
+    {
+      "name": "hs256_token_rejected",
+      "pass": true,
+      "detail": "requests=1"
+    },
+    {
+      "name": "malformed_auth_body_rejected",
+      "pass": true,
+      "detail": "requests=1"
+    },
+    {
+      "name": "runner_verified_status",
+      "pass": true,
+      "detail": "RUNNER_VERIFIED"
+    },
+    {
+      "name": "success_exact_request_count_and_sequence",
+      "pass": true,
+      "detail": "POST /auth/v1/token | POST /rest/v1/rpc/pareto32_server_time | POST /rest/v1/rpc/pareto32_get_reservation | GET /rest/v1/reservations"
+    },
+    {
+      "name": "all_requests_same_pinned_origin",
+      "pass": true,
+      "detail": "count=4"
+    },
+    {
+      "name": "no_write_rpc_or_table_mutation",
+      "pass": true,
+      "detail": "read-only verification"
+    },
+    {
+      "name": "auth_request_exact_payload_and_headers",
+      "pass": true,
+      "detail": "email+password only"
+    },
+    {
+      "name": "rpc_server_time_headers_and_body",
+      "pass": true,
+      "detail": "profiles+auth+empty body"
+    },
+    {
+      "name": "rpc_get_reservation_read_only_body",
+      "pass": true,
+      "detail": "season=2026 week=16"
+    },
+    {
+      "name": "table_denial_request_uses_profile_and_bearer",
+      "pass": true,
+      "detail": "GET only"
+    },
+    {
+      "name": "secrets_not_in_any_request_url",
+      "pass": true,
+      "detail": "no URL leakage"
+    },
+    {
+      "name": "password_email_key_cleared_after_success",
+      "pass": true,
+      "detail": "all cleared"
+    },
+    {
+      "name": "success_only_code_status_displayed",
+      "pass": true,
+      "detail": "no response data"
+    },
+    {
+      "name": "success_no_secret_in_dom_html_or_url",
+      "pass": true,
+      "detail": "clean"
+    },
+    {
+      "name": "success_no_storage_cookie_or_global_inline",
+      "pass": true,
+      "detail": "empty"
+    },
+    {
+      "name": "success_url_unchanged",
+      "pass": true,
+      "detail": "http://127.0.0.1:36483/"
+    },
+    {
+      "name": "success_no_page_errors_or_secret_logs",
+      "pass": true,
+      "detail": "errors=0 console=2"
+    },
+    {
+      "name": "table_select_allowed_is_reported",
+      "pass": true,
+      "detail": "requests=4"
+    },
+    {
+      "name": "unexposed_schema_is_reported",
+      "pass": true,
+      "detail": "requests=4"
+    },
+    {
+      "name": "server_time_denied_stops_flow",
+      "pass": true,
+      "detail": "requests=2"
+    },
+    {
+      "name": "get_reservation_denied_stops_before_table",
+      "pass": true,
+      "detail": "requests=3"
+    },
+    {
+      "name": "auth_network_failure_maps_to_code",
+      "pass": true,
+      "detail": "AUTH_NETWORK_ERROR"
+    },
+    {
+      "name": "auth_network_failure_clears_password",
+      "pass": true,
+      "detail": "errors=0"
+    },
+    {
+      "name": "csp_blocks_external_host",
+      "pass": true,
+      "detail": "blocked"
+    },
+    {
+      "name": "csp_blocks_non_whitelisted_supabase_path",
+      "pass": true,
+      "detail": "blocked"
+    },
+    {
+      "name": "csp_blocks_inline_script_injection",
+      "pass": true,
+      "detail": "true"
+    },
+    {
+      "name": "csp_probe_makes_no_supabase_network_request",
+      "pass": true,
+      "detail": "requests=0"
+    },
+    {
+      "name": "csp_probe_has_no_page_errors",
+      "pass": true,
+      "detail": "errors=0"
+    },
+    {
+      "name": "live_auth_cors_preflight_allows_browser",
+      "pass": true,
+      "detail": "{\"status\":200,\"allowOrigin\":\"*\"}"
+    },
+    {
+      "name": "live_rpc_cors_preflight_allows_browser",
+      "pass": true,
+      "detail": "{\"status\":200,\"allowOrigin\":\"*\"}"
+    },
+    {
+      "name": "live_table_cors_preflight_allows_browser",
+      "pass": true,
+      "detail": "{\"status\":200,\"allowOrigin\":\"*\"}"
+    },
+    {
+      "name": "live_jwks_is_es256",
+      "pass": true,
+      "detail": "{\"status\":200,\"keyCount\":1,\"algs\":[\"ES256\"]}"
+    },
+    {
+      "name": "static_server_only_saw_expected_hygiene_post",
+      "pass": true,
+      "detail": "post_lines=1"
+    }
+  ]
+}
