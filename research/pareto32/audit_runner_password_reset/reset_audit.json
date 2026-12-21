@@ -1,0 +1,1175 @@
+{
+  "checked_utc": "2026-12-21T19:42:53.472Z",
+  "purpose": "Build and test a research-only single-account password reset mechanism for the Pareto 3.2 runner using Supabase auth.admin.updateUserById() with mock accounts only",
+  "branch": "research/pareto32-final-pilot-integration",
+  "target_uid": "fa3a5a4d-a83d-49b1-be71-c92b9eeef9d5",
+  "project_ref": "lsedvcyicbsjtehtnqox",
+  "official_sdk": "@supabase/supabase-js@2.121.0",
+  "source_id": "D958-98F2-667B",
+  "pinned_hashes": {
+    "index.html": "3476c9ff2d57258fa667a67f14061f2072aaaffc0899c40192aa38850006a1fe",
+    "app.js": "ca176b2164bf93f02e97c4d085137cea8ffce6edf2ac5a6f5ee3427b75c56a98",
+    "style.css": "bd1e1f7bd3d09392b7d3ddd4a4bfbb9767e332ba8c05d5c179cf000e580655f4",
+    "integrity.js": "7467645920905a992a9b97926ad1fd1588d9058cbc2bd778208f0645092cfb2a",
+    "robots.txt": "331ea9090db0c9f6f597bd9840fd5b171830f6e0b3ba1cb24dfa91f0c95aedc1"
+  },
+  "sri": {
+    "style.css": "sha256-vR4fe9PQk5K3093UpL+7l2fjMrqMBdXBec8ADlgGVfQ=",
+    "app.js": "sha256-yhdrIWS/k/Aul8TQhRN86o/85u3yrFpvXuNCe3XFapg=",
+    "integrity.js": "sha256-dGdkWSCQWpkqm5eSatH9FYjZBYy8K9d4II8GRQks+yo="
+  },
+  "live_supabase_requests": 0,
+  "real_password_reset": false,
+  "deployed": false,
+  "test_mode": "loopback mock Supabase server with mock accounts",
+  "runner_role_expected": "pareto32_custody_runner",
+  "expected_auth_role": "authenticated",
+  "data_schema": "pareto32_custody",
+  "browser": {
+    "requested_engine": "Playwright WebKit headless",
+    "device_profile": "iPhone 13",
+    "version": "27.2",
+    "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+    "ran": true,
+    "skipped_reason": "",
+    "screenshot": "audit_runner_password_reset/iphone_preview.png"
+  },
+  "summary": {
+    "status": "PASS",
+    "total": 224,
+    "passed": 224,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "name": "source_uses_official_supabase_admin_updateUserById",
+      "pass": true,
+      "detail": "official SDK call with pinned UID and password-only attribute"
+    },
+    {
+      "name": "source_has_single_update_call",
+      "pass": true,
+      "detail": "one admin.auth.admin.updateUserById call"
+    },
+    {
+      "name": "source_pins_project_and_target_constants",
+      "pass": true,
+      "detail": "lsedvcyicbsjtehtnqox fa3a5a4d-a83d-49b1-be71-c92b9eeef9d5"
+    },
+    {
+      "name": "source_does_not_read_url_or_target_from_env",
+      "pass": true,
+      "detail": "URL and UID are constants"
+    },
+    {
+      "name": "source_rejects_secret_as_publishable_and_publishable_as_secret",
+      "pass": true,
+      "detail": "key class checks and admin/target separation"
+    },
+    {
+      "name": "source_uses_single_use_hashed_codes_before_update",
+      "pass": true,
+      "detail": "claim before await/update"
+    },
+    {
+      "name": "package_pins_official_supabase_js",
+      "pass": true,
+      "detail": "2.121.0"
+    },
+    {
+      "name": "page_sri_matches_file_bytes",
+      "pass": true,
+      "detail": "three SRI pins match bytes"
+    },
+    {
+      "name": "page_integrity_js_pins_app_and_style_hashes",
+      "pass": true,
+      "detail": "two asset hash pins match"
+    },
+    {
+      "name": "page_source_id_pinned_and_matches_assets",
+      "pass": true,
+      "detail": "D958-98F2-667B"
+    },
+    {
+      "name": "page_csp_meta_matches_server_csp",
+      "pass": true,
+      "detail": "identical"
+    },
+    {
+      "name": "page_csp_is_self_only_with_no_supabase_origin",
+      "pass": true,
+      "detail": "connect-src self only; keys and project host stay server-side"
+    },
+    {
+      "name": "page_js_calls_only_fixed_same_origin_api_paths",
+      "pass": true,
+      "detail": "/api/admin/authorize,/api/reset"
+    },
+    {
+      "name": "page_initial_controls_all_disabled",
+      "pass": true,
+      "detail": "controls=7"
+    },
+    {
+      "name": "page_has_no_form_inline_script_style_or_handlers",
+      "pass": true,
+      "detail": "no form, inline script, inline style or inline handler"
+    },
+    {
+      "name": "page_inputs_are_masked_and_autocomplete_off",
+      "pass": true,
+      "detail": "masked secrets and type=button"
+    },
+    {
+      "name": "page_iphone_meta_and_css_features_present",
+      "pass": true,
+      "detail": "viewport-fit, dvh, safe area, zoom guard, touch"
+    },
+    {
+      "name": "page_shows_fixed_target_uid",
+      "pass": true,
+      "detail": "fa3a5a4d-a83d-49b1-be71-c92b9eeef9d5"
+    },
+    {
+      "name": "page_js_has_no_logging_storage_or_dom_sinks",
+      "pass": true,
+      "detail": "no console, storage, cookies or injection sinks"
+    },
+    {
+      "name": "page_sets_text_only_via_textcontent",
+      "pass": true,
+      "detail": "textContent only"
+    },
+    {
+      "name": "robots_disallows_all",
+      "pass": true,
+      "detail": "noindex"
+    },
+    {
+      "name": "committed_sources_have_no_real_secret_or_jwt_pattern",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "gitignore_excludes_node_modules_and_env",
+      "pass": true,
+      "detail": ".gitignore set; no .env file"
+    },
+    {
+      "name": "server_source_has_no_cors_or_cookie_or_console_logging",
+      "pass": true,
+      "detail": "loopback bind; no CORS, cookies or console logging"
+    },
+    {
+      "name": "server_logs_only_fixed_fields",
+      "pass": true,
+      "detail": "route labels, method, HTTP status and stable code only"
+    },
+    {
+      "name": "service_has_no_console_or_disk_or_process_writes",
+      "pass": true,
+      "detail": "no logs or file writes in service"
+    },
+    {
+      "name": "admin_and_service_keys_never_in_page_or_api_responses_source",
+      "pass": true,
+      "detail": "browser code has no key or bearer logic"
+    },
+    {
+      "name": "real_config_pins_url_and_ignores_override_env",
+      "pass": true,
+      "detail": "https://lsedvcyicbsjtehtnqox.supabase.co"
+    },
+    {
+      "name": "config_rejects_missing_service_key",
+      "pass": true,
+      "detail": "CONFIG_SERVICE_KEY_INVALID_OR_MISSING"
+    },
+    {
+      "name": "config_rejects_publishable_as_service_key",
+      "pass": true,
+      "detail": "CONFIG_SERVICE_KEY_INVALID_OR_MISSING"
+    },
+    {
+      "name": "config_rejects_non_service_legacy_jwt",
+      "pass": true,
+      "detail": "CONFIG_SERVICE_KEY_INVALID_OR_MISSING"
+    },
+    {
+      "name": "config_rejects_missing_publishable_key",
+      "pass": true,
+      "detail": "CONFIG_PUBLISHABLE_KEY_INVALID_OR_MISSING"
+    },
+    {
+      "name": "config_rejects_secret_as_publishable_key",
+      "pass": true,
+      "detail": "CONFIG_PUBLISHABLE_KEY_INVALID_OR_MISSING"
+    },
+    {
+      "name": "config_rejects_mock_url_without_test_mode",
+      "pass": true,
+      "detail": "CONFIG_MOCK_URL_WITHOUT_TEST_MODE"
+    },
+    {
+      "name": "config_rejects_bad_test_mode_flag",
+      "pass": true,
+      "detail": "CONFIG_INVALID_P32_RESET_TEST_MODE"
+    },
+    {
+      "name": "config_accepts_new_secret_key_and_normalizes_allowlist",
+      "pass": true,
+      "detail": "admins=2"
+    },
+    {
+      "name": "config_requires_admin_allowlist",
+      "pass": true,
+      "detail": "CONFIG_ADMIN_ALLOWLIST_MISSING"
+    },
+    {
+      "name": "config_rejects_bad_admin_uuid",
+      "pass": true,
+      "detail": "CONFIG_ADMIN_ALLOWLIST_INVALID"
+    },
+    {
+      "name": "config_rejects_target_uid_as_admin",
+      "pass": true,
+      "detail": "CONFIG_ADMIN_ALLOWLIST_CONTAINS_TARGET"
+    },
+    {
+      "name": "config_rejects_real_ttl_below_60_seconds",
+      "pass": true,
+      "detail": "CONFIG_INVALID_P32_AUTHORIZATION_TTL_SECONDS"
+    },
+    {
+      "name": "config_rejects_ttl_above_1800_seconds",
+      "pass": true,
+      "detail": "CONFIG_INVALID_P32_AUTHORIZATION_TTL_SECONDS"
+    },
+    {
+      "name": "config_rejects_bad_port",
+      "pass": true,
+      "detail": "CONFIG_INVALID_P32_RESET_PORT"
+    },
+    {
+      "name": "config_rejects_bad_timeout",
+      "pass": true,
+      "detail": "CONFIG_INVALID_P32_UPSTREAM_TIMEOUT_MS"
+    },
+    {
+      "name": "test_config_rejects_https_mock_url",
+      "pass": true,
+      "detail": "CONFIG_INVALID_P32_MOCK_SUPABASE_URL"
+    },
+    {
+      "name": "test_config_rejects_external_mock_host",
+      "pass": true,
+      "detail": "CONFIG_INVALID_P32_MOCK_SUPABASE_URL"
+    },
+    {
+      "name": "test_config_rejects_mock_url_path",
+      "pass": true,
+      "detail": "CONFIG_INVALID_P32_MOCK_SUPABASE_URL"
+    },
+    {
+      "name": "test_config_rejects_real_service_key",
+      "pass": true,
+      "detail": "CONFIG_TEST_SERVICE_KEY_INVALID"
+    },
+    {
+      "name": "test_config_rejects_real_publishable_key",
+      "pass": true,
+      "detail": "CONFIG_TEST_PUBLISHABLE_KEY_INVALID"
+    },
+    {
+      "name": "test_config_allows_short_ttl_and_window",
+      "pass": true,
+      "detail": "http://127.0.0.1:43123"
+    },
+    {
+      "name": "password_policy_accepts_valid_and_rejects_weak",
+      "pass": true,
+      "detail": "12-72 bytes, letter + digit, no control characters"
+    },
+    {
+      "name": "authorize_success_creates_code",
+      "pass": true,
+      "detail": "http=201 status=AUTHORIZATION_CREATED"
+    },
+    {
+      "name": "authorize_response_has_only_expected_fields",
+      "pass": true,
+      "detail": "fields=authorization_code,expires_at,expires_in_seconds,status,target_uid"
+    },
+    {
+      "name": "authorize_upstream_sequence_exact",
+      "pass": true,
+      "detail": "POST /auth/v1/token | GET /auth/v1/user | GET /auth/v1/admin/users/fa3a5a4d-a83d-49b1-be71-c92b9eeef9d5 | POST /auth/v1/logout"
+    },
+    {
+      "name": "authorize_upstream_key_classes_are_correct",
+      "pass": true,
+      "detail": "publishable for auth, service for admin, session for logout"
+    },
+    {
+      "name": "authorize_request_password_not_in_mock_calls",
+      "pass": true,
+      "detail": "no request values recorded"
+    },
+    {
+      "name": "authorize_admin_session_revoked",
+      "pass": true,
+      "detail": "active=0"
+    },
+    {
+      "name": "authorize_no_mock_violations",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "authorize_response_has_no_password_token_key_or_canary",
+      "pass": true,
+      "detail": "clean response"
+    },
+    {
+      "name": "authorize_logs_clean_and_fixed_shape",
+      "pass": true,
+      "detail": "entries=1"
+    },
+    {
+      "name": "authorize_logs_do_not_include_code",
+      "pass": true,
+      "detail": "code not logged"
+    },
+    {
+      "name": "authorize_stats_counts_one_active",
+      "pass": true,
+      "detail": "{\"active_authorizations\":1,\"tracked_authorizations\":1}"
+    },
+    {
+      "name": "authorize_response_has_no_cookie_or_cors",
+      "pass": true,
+      "detail": "no cookie/CORS"
+    },
+    {
+      "name": "authorize_rejects_target_override_extra_and_bad_shape",
+      "pass": true,
+      "detail": "400 INVALID_INPUT; no upstream call"
+    },
+    {
+      "name": "authorize_bad_password_1_rejected",
+      "pass": true,
+      "detail": "http=401 status=ADMIN_AUTH_FAILED"
+    },
+    {
+      "name": "authorize_bad_password_2_rejected",
+      "pass": true,
+      "detail": "http=401 status=ADMIN_AUTH_FAILED"
+    },
+    {
+      "name": "authorize_bad_password_3_rejected",
+      "pass": true,
+      "detail": "http=401 status=ADMIN_AUTH_FAILED"
+    },
+    {
+      "name": "authorize_rate_limit_blocks_before_upstream",
+      "pass": true,
+      "detail": "http=429 calls=3"
+    },
+    {
+      "name": "authorize_failed_attempts_only_reach_token_endpoint",
+      "pass": true,
+      "detail": "calls=3"
+    },
+    {
+      "name": "authorize_bad_password_logs_and_body_clean",
+      "pass": true,
+      "detail": "entries=4"
+    },
+    {
+      "name": "authorize_rate_limit_window_expires",
+      "pass": true,
+      "detail": "http=201 status=AUTHORIZATION_CREATED"
+    },
+    {
+      "name": "authorize_non_allowlisted_user_rejected",
+      "pass": true,
+      "detail": "http=403 status=ADMIN_NOT_AUTHORIZED"
+    },
+    {
+      "name": "authorize_non_allowlisted_user_never_reads_or_writes_target",
+      "pass": true,
+      "detail": "admin_gets=1"
+    },
+    {
+      "name": "authorize_intruder_session_revoked",
+      "pass": true,
+      "detail": "active=0"
+    },
+    {
+      "name": "authorize_no_violations_after_rejects",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "authorize_independent_user_mismatch_rejected",
+      "pass": true,
+      "detail": "http=401 status=ADMIN_AUTH_FAILED"
+    },
+    {
+      "name": "authorize_independent_getuser_failure_rejected",
+      "pass": true,
+      "detail": "http=401 status=ADMIN_AUTH_FAILED"
+    },
+    {
+      "name": "authorize_upstream_429_maps_to_admin_rate_limited",
+      "pass": true,
+      "detail": "http=429 status=ADMIN_RATE_LIMITED"
+    },
+    {
+      "name": "authorize_upstream_timeout_maps_to_unavailable",
+      "pass": true,
+      "detail": "http=503 elapsed_ms=126"
+    },
+    {
+      "name": "authorize_timeout_logs_clean",
+      "pass": true,
+      "detail": "entries=1"
+    },
+    {
+      "name": "authorize_preflight_target_get_404_blocks",
+      "pass": true,
+      "detail": "http=409 status=TARGET_NOT_FOUND"
+    },
+    {
+      "name": "authorize_preflight_target_get_500_blocks",
+      "pass": true,
+      "detail": "http=503 status=TARGET_CHECK_FAILED"
+    },
+    {
+      "name": "authorize_preflight_target_role_override_blocks",
+      "pass": true,
+      "detail": "http=409 status=TARGET_ROLE_UNEXPECTED"
+    },
+    {
+      "name": "authorize_preflight_target_aud_override_blocks",
+      "pass": true,
+      "detail": "http=409 status=TARGET_ROLE_UNEXPECTED"
+    },
+    {
+      "name": "authorize_preflight_target_email_missing_blocks",
+      "pass": true,
+      "detail": "http=409 status=TARGET_MISMATCH"
+    },
+    {
+      "name": "authorize_preflight_target_anonymous_blocks",
+      "pass": true,
+      "detail": "http=409 status=TARGET_MISMATCH"
+    },
+    {
+      "name": "authorize_preflight_target_id_override_blocks",
+      "pass": true,
+      "detail": "http=409 status=TARGET_MISMATCH"
+    },
+    {
+      "name": "reset_success_returns_confirmed",
+      "pass": true,
+      "detail": "http=200 status=RESET_CONFIRMED"
+    },
+    {
+      "name": "reset_success_upstream_sequence_exact",
+      "pass": true,
+      "detail": "GET /auth/v1/admin/users/fa3a5a4d-a83d-49b1-be71-c92b9eeef9d5 | PUT /auth/v1/admin/users/fa3a5a4d-a83d-49b1-be71-c92b9eeef9d5 | GET /auth/v1/admin/users/fa3a5a4d-a83d-49b1-be71-c92b9eeef9d5 | POST /auth/v1/token | POST /rest/v1/rpc/pareto32_server_time | POST /rest/v1/rpc/pareto32_get_reservation |"
+    },
+    {
+      "name": "reset_update_uses_official_path_and_password_only_body",
+      "pass": true,
+      "detail": "PUT /auth/v1/admin/users/<target> {password}"
+    },
+    {
+      "name": "reset_only_target_uid_used_as_admin_path",
+      "pass": true,
+      "detail": "pinned UID only"
+    },
+    {
+      "name": "reset_runner_password_changed_in_mock",
+      "pass": true,
+      "detail": "mock password updated; old password not stored"
+    },
+    {
+      "name": "reset_verification_signs_in_once_with_new_password",
+      "pass": true,
+      "detail": "token_calls=1"
+    },
+    {
+      "name": "reset_verification_is_read_only_with_expected_shapes",
+      "pass": true,
+      "detail": "POST /rest/v1/rpc/pareto32_server_time 200 | POST /rest/v1/rpc/pareto32_get_reservation 200 | GET /rest/v1/reservations 401"
+    },
+    {
+      "name": "reset_sessions_revoked_after_verification",
+      "pass": true,
+      "detail": "admin=0 runner=0"
+    },
+    {
+      "name": "reset_no_mock_violations",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "reset_response_body_only_status_no_secret",
+      "pass": true,
+      "detail": "body is status code only"
+    },
+    {
+      "name": "reset_logs_have_no_password_code_token_key_or_email",
+      "pass": true,
+      "detail": "entries=2"
+    },
+    {
+      "name": "reset_response_has_no_cookie_or_cors",
+      "pass": true,
+      "detail": "none"
+    },
+    {
+      "name": "reset_code_single_use_replay_rejected",
+      "pass": true,
+      "detail": "http=409 status=AUTHORIZATION_USED updates=1"
+    },
+    {
+      "name": "mock_runner_token_has_runner_role_and_pinned_uid",
+      "pass": true,
+      "detail": "ES256 runner-role and admin mock tokens"
+    },
+    {
+      "name": "authorize_expiry_matches_ttl",
+      "pass": true,
+      "detail": "expires_at=2025-10-09T08:56:00.000Z"
+    },
+    {
+      "name": "reset_expired_code_rejected_without_update",
+      "pass": true,
+      "detail": "http=410 status=AUTHORIZATION_EXPIRED"
+    },
+    {
+      "name": "reset_expired_code_stays_rejected",
+      "pass": true,
+      "detail": "http=410 status=AUTHORIZATION_EXPIRED"
+    },
+    {
+      "name": "reset_concurrent_replay_exactly_one_wins",
+      "pass": true,
+      "detail": "409:AUTHORIZATION_USED | 200:RESET_CONFIRMED"
+    },
+    {
+      "name": "reset_concurrent_replay_only_one_password_applied",
+      "pass": true,
+      "detail": "one new mock password stored"
+    },
+    {
+      "name": "reset_concurrent_no_violations",
+      "pass": true,
+      "detail": "violations=0"
+    },
+    {
+      "name": "reset_invalid_and_malformed_codes_rejected_without_upstream",
+      "pass": true,
+      "detail": "http=400 status=AUTHORIZATION_INVALID"
+    },
+    {
+      "name": "reset_rate_limit_blocks_before_code_check",
+      "pass": true,
+      "detail": "http=429 status=RESET_RATE_LIMITED"
+    },
+    {
+      "name": "reset_rate_limit_logs_clean",
+      "pass": true,
+      "detail": "entries=4"
+    },
+    {
+      "name": "reset_weak_passwords_rejected",
+      "pass": true,
+      "detail": "five weak string cases + non-string"
+    },
+    {
+      "name": "reset_bad_shape_and_target_override_rejected_without_consuming",
+      "pass": true,
+      "detail": "400 INVALID_INPUT; code still active"
+    },
+    {
+      "name": "reset_weak_attempts_do_not_consume_code",
+      "pass": true,
+      "detail": "http=200 status=RESET_CONFIRMED"
+    },
+    {
+      "name": "reset_update_500_maps_to_reset_failed",
+      "pass": true,
+      "detail": "http=502 status=RESET_FAILED"
+    },
+    {
+      "name": "reset_failed_update_burns_code",
+      "pass": true,
+      "detail": "http=409 status=AUTHORIZATION_USED"
+    },
+    {
+      "name": "reset_update_failure_logs_clean",
+      "pass": true,
+      "detail": "entries=3"
+    },
+    {
+      "name": "reset_update_timeout_maps_to_reset_failed",
+      "pass": true,
+      "detail": "http=502 elapsed_ms=124"
+    },
+    {
+      "name": "reset_update_timeout_logs_clean",
+      "pass": true,
+      "detail": "entries=2"
+    },
+    {
+      "name": "reset_precheck_failure_blocks_update_and_burns_code",
+      "pass": true,
+      "detail": "http=409 status=TARGET_NOT_FOUND"
+    },
+    {
+      "name": "reset_precheck_failure_code_burned",
+      "pass": true,
+      "detail": "http=409 status=AUTHORIZATION_USED"
+    },
+    {
+      "name": "reset_post_update_role_detected",
+      "pass": true,
+      "detail": "http=502 status=RESET_DONE_ROLE_CHANGED"
+    },
+    {
+      "name": "reset_post_update_role_code_used",
+      "pass": true,
+      "detail": "http=409 status=AUTHORIZATION_USED"
+    },
+    {
+      "name": "reset_post_update_role_logs_clean_and_sessions_revoked",
+      "pass": true,
+      "detail": "entries=3"
+    },
+    {
+      "name": "reset_post_update_aud_detected",
+      "pass": true,
+      "detail": "http=502 status=RESET_DONE_ROLE_CHANGED"
+    },
+    {
+      "name": "reset_post_update_aud_code_used",
+      "pass": true,
+      "detail": "http=409 status=AUTHORIZATION_USED"
+    },
+    {
+      "name": "reset_post_update_aud_logs_clean_and_sessions_revoked",
+      "pass": true,
+      "detail": "entries=3"
+    },
+    {
+      "name": "reset_post_update_app_metadata_detected",
+      "pass": true,
+      "detail": "http=502 status=RESET_DONE_METADATA_CHANGED"
+    },
+    {
+      "name": "reset_post_update_app_metadata_code_used",
+      "pass": true,
+      "detail": "http=409 status=AUTHORIZATION_USED"
+    },
+    {
+      "name": "reset_post_update_app_metadata_logs_clean_and_sessions_revoked",
+      "pass": true,
+      "detail": "entries=3"
+    },
+    {
+      "name": "reset_post_update_user_metadata_detected",
+      "pass": true,
+      "detail": "http=502 status=RESET_DONE_METADATA_CHANGED"
+    },
+    {
+      "name": "reset_post_update_user_metadata_code_used",
+      "pass": true,
+      "detail": "http=409 status=AUTHORIZATION_USED"
+    },
+    {
+      "name": "reset_post_update_user_metadata_logs_clean_and_sessions_revoked",
+      "pass": true,
+      "detail": "entries=3"
+    },
+    {
+      "name": "reset_post_update_email_detected",
+      "pass": true,
+      "detail": "http=502 status=RESET_DONE_EMAIL_CHANGED"
+    },
+    {
+      "name": "reset_post_update_email_code_used",
+      "pass": true,
+      "detail": "http=409 status=AUTHORIZATION_USED"
+    },
+    {
+      "name": "reset_post_update_email_logs_clean_and_sessions_revoked",
+      "pass": true,
+      "detail": "entries=3"
+    },
+    {
+      "name": "reset_post_update_phone_detected",
+      "pass": true,
+      "detail": "http=502 status=RESET_DONE_EMAIL_CHANGED"
+    },
+    {
+      "name": "reset_post_update_phone_code_used",
+      "pass": true,
+      "detail": "http=409 status=AUTHORIZATION_USED"
+    },
+    {
+      "name": "reset_post_update_phone_logs_clean_and_sessions_revoked",
+      "pass": true,
+      "detail": "entries=3"
+    },
+    {
+      "name": "reset_post_update_id_detected",
+      "pass": true,
+      "detail": "http=502 status=RESET_DONE_UID_CHANGED"
+    },
+    {
+      "name": "reset_post_update_id_code_used",
+      "pass": true,
+      "detail": "http=409 status=AUTHORIZATION_USED"
+    },
+    {
+      "name": "reset_post_update_id_logs_clean_and_sessions_revoked",
+      "pass": true,
+      "detail": "entries=3"
+    },
+    {
+      "name": "reset_post_update_is_anonymous_detected",
+      "pass": true,
+      "detail": "http=502 status=RESET_DONE_IDENTITY_CHANGED"
+    },
+    {
+      "name": "reset_post_update_is_anonymous_code_used",
+      "pass": true,
+      "detail": "http=409 status=AUTHORIZATION_USED"
+    },
+    {
+      "name": "reset_post_update_is_anonymous_logs_clean_and_sessions_revoked",
+      "pass": true,
+      "detail": "entries=3"
+    },
+    {
+      "name": "reset_verify_hook_inactive_role_authenticated",
+      "pass": true,
+      "detail": "http=502 status=RESET_DONE_ROLE_NOT_VERIFIED"
+    },
+    {
+      "name": "reset_verify_hook_inactive_role_authenticated_clean",
+      "pass": true,
+      "detail": "entries=2"
+    },
+    {
+      "name": "reset_verify_runner_role_override",
+      "pass": true,
+      "detail": "http=502 status=RESET_DONE_ROLE_NOT_VERIFIED"
+    },
+    {
+      "name": "reset_verify_runner_role_override_clean",
+      "pass": true,
+      "detail": "entries=2"
+    },
+    {
+      "name": "reset_verify_runner_token_hs256",
+      "pass": true,
+      "detail": "http=502 status=RESET_DONE_ROLE_NOT_VERIFIED"
+    },
+    {
+      "name": "reset_verify_runner_token_hs256_clean",
+      "pass": true,
+      "detail": "entries=2"
+    },
+    {
+      "name": "reset_verify_runner_token_sub_other",
+      "pass": true,
+      "detail": "http=502 status=RESET_DONE_UID_NOT_VERIFIED"
+    },
+    {
+      "name": "reset_verify_runner_token_sub_other_clean",
+      "pass": true,
+      "detail": "entries=2"
+    },
+    {
+      "name": "reset_verify_runner_token_anonymous",
+      "pass": true,
+      "detail": "http=502 status=RESET_DONE_UID_NOT_VERIFIED"
+    },
+    {
+      "name": "reset_verify_runner_token_anonymous_clean",
+      "pass": true,
+      "detail": "entries=2"
+    },
+    {
+      "name": "reset_verify_runner_token_expired",
+      "pass": true,
+      "detail": "http=502 status=RESET_DONE_TOKEN_NOT_VERIFIED"
+    },
+    {
+      "name": "reset_verify_runner_token_expired_clean",
+      "pass": true,
+      "detail": "entries=2"
+    },
+    {
+      "name": "reset_verify_runner_signin_400",
+      "pass": true,
+      "detail": "http=502 status=RESET_DONE_SIGNIN_FAILED"
+    },
+    {
+      "name": "reset_verify_runner_signin_400_clean",
+      "pass": true,
+      "detail": "entries=2"
+    },
+    {
+      "name": "reset_verify_server_time_401",
+      "pass": true,
+      "detail": "http=502 status=RESET_DONE_RPC_DENIED"
+    },
+    {
+      "name": "reset_verify_server_time_401_clean",
+      "pass": true,
+      "detail": "entries=2"
+    },
+    {
+      "name": "reset_verify_server_time_500",
+      "pass": true,
+      "detail": "http=502 status=RESET_DONE_STORE_UNAVAILABLE"
+    },
+    {
+      "name": "reset_verify_server_time_500_clean",
+      "pass": true,
+      "detail": "entries=2"
+    },
+    {
+      "name": "reset_verify_server_time_406",
+      "pass": true,
+      "detail": "http=502 status=RESET_DONE_SCHEMA_NOT_EXPOSED"
+    },
+    {
+      "name": "reset_verify_server_time_406_clean",
+      "pass": true,
+      "detail": "entries=2"
+    },
+    {
+      "name": "reset_verify_server_time_invalid_body",
+      "pass": true,
+      "detail": "http=502 status=RESET_DONE_RPC_RESPONSE_INVALID"
+    },
+    {
+      "name": "reset_verify_server_time_invalid_body_clean",
+      "pass": true,
+      "detail": "entries=2"
+    },
+    {
+      "name": "reset_verify_reservation_403",
+      "pass": true,
+      "detail": "http=502 status=RESET_DONE_RPC_DENIED"
+    },
+    {
+      "name": "reset_verify_reservation_403_clean",
+      "pass": true,
+      "detail": "entries=2"
+    },
+    {
+      "name": "reset_verify_reservation_invalid_body",
+      "pass": true,
+      "detail": "http=502 status=RESET_DONE_RPC_RESPONSE_INVALID"
+    },
+    {
+      "name": "reset_verify_reservation_invalid_body_clean",
+      "pass": true,
+      "detail": "entries=2"
+    },
+    {
+      "name": "reset_verify_table_read_allowed",
+      "pass": true,
+      "detail": "http=502 status=RESET_DONE_PERMISSION_NOT_RESTRICTED"
+    },
+    {
+      "name": "reset_verify_table_read_allowed_clean",
+      "pass": true,
+      "detail": "entries=2"
+    },
+    {
+      "name": "reset_verify_table_schema_not_exposed",
+      "pass": true,
+      "detail": "http=502 status=RESET_DONE_SCHEMA_NOT_EXPOSED"
+    },
+    {
+      "name": "reset_verify_table_schema_not_exposed_clean",
+      "pass": true,
+      "detail": "entries=2"
+    },
+    {
+      "name": "reset_verify_table_other_status",
+      "pass": true,
+      "detail": "http=502 status=RESET_DONE_PERMISSION_CHECK_FAILED"
+    },
+    {
+      "name": "reset_verify_table_other_status_clean",
+      "pass": true,
+      "detail": "entries=2"
+    },
+    {
+      "name": "reset_verify_timeout_maps_to_verify_unavailable",
+      "pass": true,
+      "detail": "http=502 elapsed_ms=129"
+    },
+    {
+      "name": "reset_verify_timeout_logs_clean_and_session_revoked",
+      "pass": true,
+      "detail": "entries=2"
+    },
+    {
+      "name": "reset_logout_failure_is_best_effort",
+      "pass": true,
+      "detail": "http=200 status=RESET_CONFIRMED"
+    },
+    {
+      "name": "http_index_headers_strict",
+      "pass": true,
+      "detail": "all security headers exact"
+    },
+    {
+      "name": "http_no_cookie_no_cors_headers",
+      "pass": true,
+      "detail": "no Set-Cookie or CORS"
+    },
+    {
+      "name": "http_static_assets_served_without_keys",
+      "pass": true,
+      "detail": "checked=5"
+    },
+    {
+      "name": "http_head_returns_empty_200",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "http_static_write_methods_405",
+      "pass": true,
+      "detail": "Allow GET, HEAD"
+    },
+    {
+      "name": "http_api_non_post_405_json",
+      "pass": true,
+      "detail": "Allow POST"
+    },
+    {
+      "name": "http_api_requires_json_content_type",
+      "pass": true,
+      "detail": "http=415 status=UNSUPPORTED_MEDIA_TYPE"
+    },
+    {
+      "name": "http_api_rejects_cross_origin_and_cross_site",
+      "pass": true,
+      "detail": "origin=403 sec-fetch=403"
+    },
+    {
+      "name": "http_api_accepts_same_origin_request",
+      "pass": true,
+      "detail": "http=400 status=AUTHORIZATION_INVALID"
+    },
+    {
+      "name": "http_api_null_origin_only_with_same_origin_fetch_metadata",
+      "pass": true,
+      "detail": "403/403/400"
+    },
+    {
+      "name": "http_query_strings_rejected_404",
+      "pass": true,
+      "detail": "404,404,404"
+    },
+    {
+      "name": "http_unknown_and_private_paths_404",
+      "pass": true,
+      "detail": "404,404,404,404,404,404,404,404,404,404"
+    },
+    {
+      "name": "http_malformed_and_empty_json_400",
+      "pass": true,
+      "detail": "400/400"
+    },
+    {
+      "name": "http_oversized_body_413",
+      "pass": true,
+      "detail": "http=413 status=REQUEST_TOO_LARGE"
+    },
+    {
+      "name": "http_unknown_path_not_logged",
+      "pass": true,
+      "detail": "log uses fixed label only"
+    },
+    {
+      "name": "http_logs_fixed_shape_no_input_data",
+      "pass": true,
+      "detail": "entries=35"
+    },
+    {
+      "name": "http_no_responses_set_cookie_or_cors",
+      "pass": true,
+      "detail": "responses=6"
+    },
+    {
+      "name": "subprocess_real_entrypoint_end_to_end",
+      "pass": true,
+      "detail": "page=200 authorize=201 reset=200 replay=409 updates=1"
+    },
+    {
+      "name": "subprocess_output_has_no_password_token_key_or_code",
+      "pass": true,
+      "detail": "stdout_bytes=683 stderr_bytes=0"
+    },
+    {
+      "name": "subprocess_stdout_is_fixed_json_logs_only",
+      "pass": true,
+      "detail": "lines=6 exit=0 stderr_bytes=0"
+    },
+    {
+      "name": "subprocess_refuses_start_without_real_config",
+      "pass": true,
+      "detail": "exit=1"
+    },
+    {
+      "name": "browser_integrity_gate_verified",
+      "pass": true,
+      "detail": "SOURCE_VERIFIED D958-98F2-667B"
+    },
+    {
+      "name": "browser_controls_enabled_after_gate",
+      "pass": true,
+      "detail": "disabled=0"
+    },
+    {
+      "name": "browser_iphone_layout_no_overflow",
+      "pass": true,
+      "detail": "viewport=390x664 scroll=390 panel=14..376"
+    },
+    {
+      "name": "browser_iphone_touch_targets_and_16px_text",
+      "pass": true,
+      "detail": "{\"admin-email\":48,\"admin-password\":48,\"authorize\":52,\"reset-code\":48,\"new-password\":48,\"confirm-password\":48,\"reset\":52}"
+    },
+    {
+      "name": "browser_iphone_profile_and_secure_context",
+      "pass": true,
+      "detail": "Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1"
+    },
+    {
+      "name": "browser_initial_state_empty_and_approval_hidden",
+      "pass": true,
+      "detail": "no storage, cookie or approval code"
+    },
+    {
+      "name": "browser_gate_makes_no_api_or_supabase_request",
+      "pass": true,
+      "detail": "requests=6"
+    },
+    {
+      "name": "browser_admin_authorization_creates_one_time_code",
+      "pass": true,
+      "detail": "status=AUTHORIZATION_CREATED code_shown=true"
+    },
+    {
+      "name": "browser_admin_password_cleared_after_request",
+      "pass": true,
+      "detail": "cleared; no storage/cookie/url data"
+    },
+    {
+      "name": "browser_admin_password_not_in_dom_or_url",
+      "pass": true,
+      "detail": "admin password absent"
+    },
+    {
+      "name": "browser_admin_step_no_console_or_page_errors",
+      "pass": true,
+      "detail": "console=0 errors=0 []"
+    },
+    {
+      "name": "browser_reset_confirmed_and_inputs_cleared",
+      "pass": true,
+      "detail": "status=RESET_CONFIRMED"
+    },
+    {
+      "name": "browser_reset_no_secret_in_dom_or_url",
+      "pass": true,
+      "detail": "secrets absent"
+    },
+    {
+      "name": "browser_success_no_console_or_page_errors",
+      "pass": true,
+      "detail": "console=0 errors=0 []"
+    },
+    {
+      "name": "browser_requests_same_origin_only",
+      "pass": true,
+      "detail": "requests=8 api=2"
+    },
+    {
+      "name": "browser_success_mock_updated_once_and_sessions_revoked",
+      "pass": true,
+      "detail": "updates=1 violations=0"
+    },
+    {
+      "name": "browser_api_logs_no_secret_or_code",
+      "pass": true,
+      "detail": "api_logs=2"
+    },
+    {
+      "name": "browser_replay_shows_code_used",
+      "pass": true,
+      "detail": "AUTHORIZATION_USED"
+    },
+    {
+      "name": "browser_client_validation_shows_codes_without_request",
+      "pass": true,
+      "detail": "PASSWORD_MISMATCH / NEW_PASSWORD_WEAK / AUTHORIZATION_INVALID offline"
+    },
+    {
+      "name": "browser_pagehide_clears_secrets_and_pageshow_resets_status",
+      "pass": true,
+      "detail": "cleared"
+    },
+    {
+      "name": "browser_final_console_only_expected_409_resource_message",
+      "pass": true,
+      "detail": "console=1 errors=0 [{\"type\":\"error\",\"text\":\"Failed to load resource: the server responded with a status of 409 (Conflict)\"}]"
+    },
+    {
+      "name": "browser_screenshot_saved",
+      "pass": true,
+      "detail": "bytes=584819"
+    },
+    {
+      "name": "browser_tampered_app_js_fails_closed",
+      "pass": true,
+      "detail": "SOURCE_MISMATCH BLOCKED disabled=7"
+    },
+    {
+      "name": "browser_tampered_source_id_fails_closed",
+      "pass": true,
+      "detail": "SOURCE_ID_MISMATCH BLOCKED disabled=7"
+    },
+    {
+      "name": "browser_csp_blocks_external_supabase_and_inline",
+      "pass": true,
+      "detail": "blocked/blocked/inline=true"
+    }
+  ],
+  "limitations": [
+    "All tests use mock accounts and a loopback mock Supabase Auth/PostgREST server. No live Supabase request was made.",
+    "No real password was reset. No account, project setting, deployment or production resource was changed.",
+    "The mock server checks paths, headers, key classes and body field names. It does not prove real Supabase server behavior or the real target record contents.",
+    "Browser tests use a Playwright device profile, not a physical iPhone. The local server is loopback HTTP; a real deployment needs an HTTPS reverse proxy as described in the README.",
+    "Post-reset verification assumes the custom access token hook gives the runner role pareto32_custody_runner and the four read-only RPC permissions match the approved SQL migration.",
+    "The post-reset verification sign-in creates a short-lived Supabase session. The mechanism revokes it with a local sign-out. If that sign-out fails, the session expires on its own.",
+    "The administrator password sign-in uses Supabase Auth password grant. MFA-enrolled admin accounts need an MFA-capable flow before live use.",
+    "JavaScript strings cannot be zeroed. Passwords and tokens stay in memory only and are never logged, stored or returned."
+  ]
+}

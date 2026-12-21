@@ -1,0 +1,228 @@
+runner password reset audit 2026-12-21T19:42:53.472Z
+source_id=D958-98F2-667B target_uid=fa3a5a4d-a83d-49b1-be71-c92b9eeef9d5 project_ref=lsedvcyicbsjtehtnqox
+browser=Playwright WebKit headless 27.2 Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
+PASS source_uses_official_supabase_admin_updateUserById :: official SDK call with pinned UID and password-only attribute
+PASS source_has_single_update_call :: one admin.auth.admin.updateUserById call
+PASS source_pins_project_and_target_constants :: lsedvcyicbsjtehtnqox fa3a5a4d-a83d-49b1-be71-c92b9eeef9d5
+PASS source_does_not_read_url_or_target_from_env :: URL and UID are constants
+PASS source_rejects_secret_as_publishable_and_publishable_as_secret :: key class checks and admin/target separation
+PASS source_uses_single_use_hashed_codes_before_update :: claim before await/update
+PASS package_pins_official_supabase_js :: 2.121.0
+PASS page_sri_matches_file_bytes :: three SRI pins match bytes
+PASS page_integrity_js_pins_app_and_style_hashes :: two asset hash pins match
+PASS page_source_id_pinned_and_matches_assets :: D958-98F2-667B
+PASS page_csp_meta_matches_server_csp :: identical
+PASS page_csp_is_self_only_with_no_supabase_origin :: connect-src self only; keys and project host stay server-side
+PASS page_js_calls_only_fixed_same_origin_api_paths :: /api/admin/authorize,/api/reset
+PASS page_initial_controls_all_disabled :: controls=7
+PASS page_has_no_form_inline_script_style_or_handlers :: no form, inline script, inline style or inline handler
+PASS page_inputs_are_masked_and_autocomplete_off :: masked secrets and type=button
+PASS page_iphone_meta_and_css_features_present :: viewport-fit, dvh, safe area, zoom guard, touch
+PASS page_shows_fixed_target_uid :: fa3a5a4d-a83d-49b1-be71-c92b9eeef9d5
+PASS page_js_has_no_logging_storage_or_dom_sinks :: no console, storage, cookies or injection sinks
+PASS page_sets_text_only_via_textcontent :: textContent only
+PASS robots_disallows_all :: noindex
+PASS committed_sources_have_no_real_secret_or_jwt_pattern
+PASS gitignore_excludes_node_modules_and_env :: .gitignore set; no .env file
+PASS server_source_has_no_cors_or_cookie_or_console_logging :: loopback bind; no CORS, cookies or console logging
+PASS server_logs_only_fixed_fields :: route labels, method, HTTP status and stable code only
+PASS service_has_no_console_or_disk_or_process_writes :: no logs or file writes in service
+PASS admin_and_service_keys_never_in_page_or_api_responses_source :: browser code has no key or bearer logic
+PASS real_config_pins_url_and_ignores_override_env :: https://lsedvcyicbsjtehtnqox.supabase.co
+PASS config_rejects_missing_service_key :: CONFIG_SERVICE_KEY_INVALID_OR_MISSING
+PASS config_rejects_publishable_as_service_key :: CONFIG_SERVICE_KEY_INVALID_OR_MISSING
+PASS config_rejects_non_service_legacy_jwt :: CONFIG_SERVICE_KEY_INVALID_OR_MISSING
+PASS config_rejects_missing_publishable_key :: CONFIG_PUBLISHABLE_KEY_INVALID_OR_MISSING
+PASS config_rejects_secret_as_publishable_key :: CONFIG_PUBLISHABLE_KEY_INVALID_OR_MISSING
+PASS config_rejects_mock_url_without_test_mode :: CONFIG_MOCK_URL_WITHOUT_TEST_MODE
+PASS config_rejects_bad_test_mode_flag :: CONFIG_INVALID_P32_RESET_TEST_MODE
+PASS config_accepts_new_secret_key_and_normalizes_allowlist :: admins=2
+PASS config_requires_admin_allowlist :: CONFIG_ADMIN_ALLOWLIST_MISSING
+PASS config_rejects_bad_admin_uuid :: CONFIG_ADMIN_ALLOWLIST_INVALID
+PASS config_rejects_target_uid_as_admin :: CONFIG_ADMIN_ALLOWLIST_CONTAINS_TARGET
+PASS config_rejects_real_ttl_below_60_seconds :: CONFIG_INVALID_P32_AUTHORIZATION_TTL_SECONDS
+PASS config_rejects_ttl_above_1800_seconds :: CONFIG_INVALID_P32_AUTHORIZATION_TTL_SECONDS
+PASS config_rejects_bad_port :: CONFIG_INVALID_P32_RESET_PORT
+PASS config_rejects_bad_timeout :: CONFIG_INVALID_P32_UPSTREAM_TIMEOUT_MS
+PASS test_config_rejects_https_mock_url :: CONFIG_INVALID_P32_MOCK_SUPABASE_URL
+PASS test_config_rejects_external_mock_host :: CONFIG_INVALID_P32_MOCK_SUPABASE_URL
+PASS test_config_rejects_mock_url_path :: CONFIG_INVALID_P32_MOCK_SUPABASE_URL
+PASS test_config_rejects_real_service_key :: CONFIG_TEST_SERVICE_KEY_INVALID
+PASS test_config_rejects_real_publishable_key :: CONFIG_TEST_PUBLISHABLE_KEY_INVALID
+PASS test_config_allows_short_ttl_and_window :: http://127.0.0.1:43123
+PASS password_policy_accepts_valid_and_rejects_weak :: 12-72 bytes, letter + digit, no control characters
+PASS authorize_success_creates_code :: http=201 status=AUTHORIZATION_CREATED
+PASS authorize_response_has_only_expected_fields :: fields=authorization_code,expires_at,expires_in_seconds,status,target_uid
+PASS authorize_upstream_sequence_exact :: POST /auth/v1/token | GET /auth/v1/user | GET /auth/v1/admin/users/fa3a5a4d-a83d-49b1-be71-c92b9eeef9d5 | POST /auth/v1/logout
+PASS authorize_upstream_key_classes_are_correct :: publishable for auth, service for admin, session for logout
+PASS authorize_request_password_not_in_mock_calls :: no request values recorded
+PASS authorize_admin_session_revoked :: active=0
+PASS authorize_no_mock_violations
+PASS authorize_response_has_no_password_token_key_or_canary :: clean response
+PASS authorize_logs_clean_and_fixed_shape :: entries=1
+PASS authorize_logs_do_not_include_code :: code not logged
+PASS authorize_stats_counts_one_active :: {"active_authorizations":1,"tracked_authorizations":1}
+PASS authorize_response_has_no_cookie_or_cors :: no cookie/CORS
+PASS authorize_rejects_target_override_extra_and_bad_shape :: 400 INVALID_INPUT; no upstream call
+PASS authorize_bad_password_1_rejected :: http=401 status=ADMIN_AUTH_FAILED
+PASS authorize_bad_password_2_rejected :: http=401 status=ADMIN_AUTH_FAILED
+PASS authorize_bad_password_3_rejected :: http=401 status=ADMIN_AUTH_FAILED
+PASS authorize_rate_limit_blocks_before_upstream :: http=429 calls=3
+PASS authorize_failed_attempts_only_reach_token_endpoint :: calls=3
+PASS authorize_bad_password_logs_and_body_clean :: entries=4
+PASS authorize_rate_limit_window_expires :: http=201 status=AUTHORIZATION_CREATED
+PASS authorize_non_allowlisted_user_rejected :: http=403 status=ADMIN_NOT_AUTHORIZED
+PASS authorize_non_allowlisted_user_never_reads_or_writes_target :: admin_gets=1
+PASS authorize_intruder_session_revoked :: active=0
+PASS authorize_no_violations_after_rejects
+PASS authorize_independent_user_mismatch_rejected :: http=401 status=ADMIN_AUTH_FAILED
+PASS authorize_independent_getuser_failure_rejected :: http=401 status=ADMIN_AUTH_FAILED
+PASS authorize_upstream_429_maps_to_admin_rate_limited :: http=429 status=ADMIN_RATE_LIMITED
+PASS authorize_upstream_timeout_maps_to_unavailable :: http=503 elapsed_ms=126
+PASS authorize_timeout_logs_clean :: entries=1
+PASS authorize_preflight_target_get_404_blocks :: http=409 status=TARGET_NOT_FOUND
+PASS authorize_preflight_target_get_500_blocks :: http=503 status=TARGET_CHECK_FAILED
+PASS authorize_preflight_target_role_override_blocks :: http=409 status=TARGET_ROLE_UNEXPECTED
+PASS authorize_preflight_target_aud_override_blocks :: http=409 status=TARGET_ROLE_UNEXPECTED
+PASS authorize_preflight_target_email_missing_blocks :: http=409 status=TARGET_MISMATCH
+PASS authorize_preflight_target_anonymous_blocks :: http=409 status=TARGET_MISMATCH
+PASS authorize_preflight_target_id_override_blocks :: http=409 status=TARGET_MISMATCH
+PASS reset_success_returns_confirmed :: http=200 status=RESET_CONFIRMED
+PASS reset_success_upstream_sequence_exact :: GET /auth/v1/admin/users/fa3a5a4d-a83d-49b1-be71-c92b9eeef9d5 | PUT /auth/v1/admin/users/fa3a5a4d-a83d-49b1-be71-c92b9eeef9d5 | GET /auth/v1/admin/users/fa3a5a4d-a83d-49b1-be71-c92b9eeef9d5 | POST /auth/v1/token | POST /rest/v1/rpc/pareto32_server_time | POST /rest/v1/rpc/pareto32_get_reservation |
+PASS reset_update_uses_official_path_and_password_only_body :: PUT /auth/v1/admin/users/<target> {password}
+PASS reset_only_target_uid_used_as_admin_path :: pinned UID only
+PASS reset_runner_password_changed_in_mock :: mock password updated; old password not stored
+PASS reset_verification_signs_in_once_with_new_password :: token_calls=1
+PASS reset_verification_is_read_only_with_expected_shapes :: POST /rest/v1/rpc/pareto32_server_time 200 | POST /rest/v1/rpc/pareto32_get_reservation 200 | GET /rest/v1/reservations 401
+PASS reset_sessions_revoked_after_verification :: admin=0 runner=0
+PASS reset_no_mock_violations
+PASS reset_response_body_only_status_no_secret :: body is status code only
+PASS reset_logs_have_no_password_code_token_key_or_email :: entries=2
+PASS reset_response_has_no_cookie_or_cors :: none
+PASS reset_code_single_use_replay_rejected :: http=409 status=AUTHORIZATION_USED updates=1
+PASS mock_runner_token_has_runner_role_and_pinned_uid :: ES256 runner-role and admin mock tokens
+PASS authorize_expiry_matches_ttl :: expires_at=2025-10-09T08:56:00.000Z
+PASS reset_expired_code_rejected_without_update :: http=410 status=AUTHORIZATION_EXPIRED
+PASS reset_expired_code_stays_rejected :: http=410 status=AUTHORIZATION_EXPIRED
+PASS reset_concurrent_replay_exactly_one_wins :: 409:AUTHORIZATION_USED | 200:RESET_CONFIRMED
+PASS reset_concurrent_replay_only_one_password_applied :: one new mock password stored
+PASS reset_concurrent_no_violations :: violations=0
+PASS reset_invalid_and_malformed_codes_rejected_without_upstream :: http=400 status=AUTHORIZATION_INVALID
+PASS reset_rate_limit_blocks_before_code_check :: http=429 status=RESET_RATE_LIMITED
+PASS reset_rate_limit_logs_clean :: entries=4
+PASS reset_weak_passwords_rejected :: five weak string cases + non-string
+PASS reset_bad_shape_and_target_override_rejected_without_consuming :: 400 INVALID_INPUT; code still active
+PASS reset_weak_attempts_do_not_consume_code :: http=200 status=RESET_CONFIRMED
+PASS reset_update_500_maps_to_reset_failed :: http=502 status=RESET_FAILED
+PASS reset_failed_update_burns_code :: http=409 status=AUTHORIZATION_USED
+PASS reset_update_failure_logs_clean :: entries=3
+PASS reset_update_timeout_maps_to_reset_failed :: http=502 elapsed_ms=124
+PASS reset_update_timeout_logs_clean :: entries=2
+PASS reset_precheck_failure_blocks_update_and_burns_code :: http=409 status=TARGET_NOT_FOUND
+PASS reset_precheck_failure_code_burned :: http=409 status=AUTHORIZATION_USED
+PASS reset_post_update_role_detected :: http=502 status=RESET_DONE_ROLE_CHANGED
+PASS reset_post_update_role_code_used :: http=409 status=AUTHORIZATION_USED
+PASS reset_post_update_role_logs_clean_and_sessions_revoked :: entries=3
+PASS reset_post_update_aud_detected :: http=502 status=RESET_DONE_ROLE_CHANGED
+PASS reset_post_update_aud_code_used :: http=409 status=AUTHORIZATION_USED
+PASS reset_post_update_aud_logs_clean_and_sessions_revoked :: entries=3
+PASS reset_post_update_app_metadata_detected :: http=502 status=RESET_DONE_METADATA_CHANGED
+PASS reset_post_update_app_metadata_code_used :: http=409 status=AUTHORIZATION_USED
+PASS reset_post_update_app_metadata_logs_clean_and_sessions_revoked :: entries=3
+PASS reset_post_update_user_metadata_detected :: http=502 status=RESET_DONE_METADATA_CHANGED
+PASS reset_post_update_user_metadata_code_used :: http=409 status=AUTHORIZATION_USED
+PASS reset_post_update_user_metadata_logs_clean_and_sessions_revoked :: entries=3
+PASS reset_post_update_email_detected :: http=502 status=RESET_DONE_EMAIL_CHANGED
+PASS reset_post_update_email_code_used :: http=409 status=AUTHORIZATION_USED
+PASS reset_post_update_email_logs_clean_and_sessions_revoked :: entries=3
+PASS reset_post_update_phone_detected :: http=502 status=RESET_DONE_EMAIL_CHANGED
+PASS reset_post_update_phone_code_used :: http=409 status=AUTHORIZATION_USED
+PASS reset_post_update_phone_logs_clean_and_sessions_revoked :: entries=3
+PASS reset_post_update_id_detected :: http=502 status=RESET_DONE_UID_CHANGED
+PASS reset_post_update_id_code_used :: http=409 status=AUTHORIZATION_USED
+PASS reset_post_update_id_logs_clean_and_sessions_revoked :: entries=3
+PASS reset_post_update_is_anonymous_detected :: http=502 status=RESET_DONE_IDENTITY_CHANGED
+PASS reset_post_update_is_anonymous_code_used :: http=409 status=AUTHORIZATION_USED
+PASS reset_post_update_is_anonymous_logs_clean_and_sessions_revoked :: entries=3
+PASS reset_verify_hook_inactive_role_authenticated :: http=502 status=RESET_DONE_ROLE_NOT_VERIFIED
+PASS reset_verify_hook_inactive_role_authenticated_clean :: entries=2
+PASS reset_verify_runner_role_override :: http=502 status=RESET_DONE_ROLE_NOT_VERIFIED
+PASS reset_verify_runner_role_override_clean :: entries=2
+PASS reset_verify_runner_token_hs256 :: http=502 status=RESET_DONE_ROLE_NOT_VERIFIED
+PASS reset_verify_runner_token_hs256_clean :: entries=2
+PASS reset_verify_runner_token_sub_other :: http=502 status=RESET_DONE_UID_NOT_VERIFIED
+PASS reset_verify_runner_token_sub_other_clean :: entries=2
+PASS reset_verify_runner_token_anonymous :: http=502 status=RESET_DONE_UID_NOT_VERIFIED
+PASS reset_verify_runner_token_anonymous_clean :: entries=2
+PASS reset_verify_runner_token_expired :: http=502 status=RESET_DONE_TOKEN_NOT_VERIFIED
+PASS reset_verify_runner_token_expired_clean :: entries=2
+PASS reset_verify_runner_signin_400 :: http=502 status=RESET_DONE_SIGNIN_FAILED
+PASS reset_verify_runner_signin_400_clean :: entries=2
+PASS reset_verify_server_time_401 :: http=502 status=RESET_DONE_RPC_DENIED
+PASS reset_verify_server_time_401_clean :: entries=2
+PASS reset_verify_server_time_500 :: http=502 status=RESET_DONE_STORE_UNAVAILABLE
+PASS reset_verify_server_time_500_clean :: entries=2
+PASS reset_verify_server_time_406 :: http=502 status=RESET_DONE_SCHEMA_NOT_EXPOSED
+PASS reset_verify_server_time_406_clean :: entries=2
+PASS reset_verify_server_time_invalid_body :: http=502 status=RESET_DONE_RPC_RESPONSE_INVALID
+PASS reset_verify_server_time_invalid_body_clean :: entries=2
+PASS reset_verify_reservation_403 :: http=502 status=RESET_DONE_RPC_DENIED
+PASS reset_verify_reservation_403_clean :: entries=2
+PASS reset_verify_reservation_invalid_body :: http=502 status=RESET_DONE_RPC_RESPONSE_INVALID
+PASS reset_verify_reservation_invalid_body_clean :: entries=2
+PASS reset_verify_table_read_allowed :: http=502 status=RESET_DONE_PERMISSION_NOT_RESTRICTED
+PASS reset_verify_table_read_allowed_clean :: entries=2
+PASS reset_verify_table_schema_not_exposed :: http=502 status=RESET_DONE_SCHEMA_NOT_EXPOSED
+PASS reset_verify_table_schema_not_exposed_clean :: entries=2
+PASS reset_verify_table_other_status :: http=502 status=RESET_DONE_PERMISSION_CHECK_FAILED
+PASS reset_verify_table_other_status_clean :: entries=2
+PASS reset_verify_timeout_maps_to_verify_unavailable :: http=502 elapsed_ms=129
+PASS reset_verify_timeout_logs_clean_and_session_revoked :: entries=2
+PASS reset_logout_failure_is_best_effort :: http=200 status=RESET_CONFIRMED
+PASS http_index_headers_strict :: all security headers exact
+PASS http_no_cookie_no_cors_headers :: no Set-Cookie or CORS
+PASS http_static_assets_served_without_keys :: checked=5
+PASS http_head_returns_empty_200 :: status=200
+PASS http_static_write_methods_405 :: Allow GET, HEAD
+PASS http_api_non_post_405_json :: Allow POST
+PASS http_api_requires_json_content_type :: http=415 status=UNSUPPORTED_MEDIA_TYPE
+PASS http_api_rejects_cross_origin_and_cross_site :: origin=403 sec-fetch=403
+PASS http_api_accepts_same_origin_request :: http=400 status=AUTHORIZATION_INVALID
+PASS http_api_null_origin_only_with_same_origin_fetch_metadata :: 403/403/400
+PASS http_query_strings_rejected_404 :: 404,404,404
+PASS http_unknown_and_private_paths_404 :: 404,404,404,404,404,404,404,404,404,404
+PASS http_malformed_and_empty_json_400 :: 400/400
+PASS http_oversized_body_413 :: http=413 status=REQUEST_TOO_LARGE
+PASS http_unknown_path_not_logged :: log uses fixed label only
+PASS http_logs_fixed_shape_no_input_data :: entries=35
+PASS http_no_responses_set_cookie_or_cors :: responses=6
+PASS subprocess_real_entrypoint_end_to_end :: page=200 authorize=201 reset=200 replay=409 updates=1
+PASS subprocess_output_has_no_password_token_key_or_code :: stdout_bytes=683 stderr_bytes=0
+PASS subprocess_stdout_is_fixed_json_logs_only :: lines=6 exit=0 stderr_bytes=0
+PASS subprocess_refuses_start_without_real_config :: exit=1
+PASS browser_integrity_gate_verified :: SOURCE_VERIFIED D958-98F2-667B
+PASS browser_controls_enabled_after_gate :: disabled=0
+PASS browser_iphone_layout_no_overflow :: viewport=390x664 scroll=390 panel=14..376
+PASS browser_iphone_touch_targets_and_16px_text :: {"admin-email":48,"admin-password":48,"authorize":52,"reset-code":48,"new-password":48,"confirm-password":48,"reset":52}
+PASS browser_iphone_profile_and_secure_context :: Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
+PASS browser_initial_state_empty_and_approval_hidden :: no storage, cookie or approval code
+PASS browser_gate_makes_no_api_or_supabase_request :: requests=6
+PASS browser_admin_authorization_creates_one_time_code :: status=AUTHORIZATION_CREATED code_shown=true
+PASS browser_admin_password_cleared_after_request :: cleared; no storage/cookie/url data
+PASS browser_admin_password_not_in_dom_or_url :: admin password absent
+PASS browser_admin_step_no_console_or_page_errors :: console=0 errors=0 []
+PASS browser_reset_confirmed_and_inputs_cleared :: status=RESET_CONFIRMED
+PASS browser_reset_no_secret_in_dom_or_url :: secrets absent
+PASS browser_success_no_console_or_page_errors :: console=0 errors=0 []
+PASS browser_requests_same_origin_only :: requests=8 api=2
+PASS browser_success_mock_updated_once_and_sessions_revoked :: updates=1 violations=0
+PASS browser_api_logs_no_secret_or_code :: api_logs=2
+PASS browser_replay_shows_code_used :: AUTHORIZATION_USED
+PASS browser_client_validation_shows_codes_without_request :: PASSWORD_MISMATCH / NEW_PASSWORD_WEAK / AUTHORIZATION_INVALID offline
+PASS browser_pagehide_clears_secrets_and_pageshow_resets_status :: cleared
+PASS browser_final_console_only_expected_409_resource_message :: console=1 errors=0 [{"type":"error","text":"Failed to load resource: the server responded with a status of 409 (Conflict)"}]
+PASS browser_screenshot_saved :: bytes=584819
+PASS browser_tampered_app_js_fails_closed :: SOURCE_MISMATCH BLOCKED disabled=7
+PASS browser_tampered_source_id_fails_closed :: SOURCE_ID_MISMATCH BLOCKED disabled=7
+PASS browser_csp_blocks_external_supabase_and_inline :: blocked/blocked/inline=true
+SUMMARY {"status":"PASS","total":224,"passed":224,"failed":0}

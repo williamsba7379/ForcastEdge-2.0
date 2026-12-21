@@ -1,0 +1,17 @@
+{
+  "name": "pareto32-runner-password-reset",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Research-only single-account password reset mechanism for the Pareto 3.2 runner using Supabase auth.admin.updateUserById(). NO BET.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server/server.mjs",
+    "test": "node ../tools/test_runner_password_reset.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.121.0"
+  }
+}

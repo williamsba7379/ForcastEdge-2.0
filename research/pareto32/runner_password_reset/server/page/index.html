@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="theme-color" content="#081321">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'none'; font-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; object-src 'none'; manifest-src 'none'; media-src 'none'; worker-src 'none'">
+  <meta http-equiv="Cache-Control" content="no-store">
+  <title>Pareto 3.2 Runner Password Reset</title>
+  <link rel="stylesheet" href="./style.css" integrity="sha256-vR4fe9PQk5K3093UpL+7l2fjMrqMBdXBec8ADlgGVfQ=">
+  <script src="./app.js" defer integrity="sha256-yhdrIWS/k/Aul8TQhRN86o/85u3yrFpvXuNCe3XFapg="></script>
+  <script src="./integrity.js" defer integrity="sha256-dGdkWSCQWpkqm5eSatH9FYjZBYy8K9d4II8GRQks+yo="></script>
+</head>
+<body>
+  <main class="panel">
+    <header class="masthead">
+      <p class="eyebrow">ForecastEdge NFL Staging 3.1 · Research only · NO BET</p>
+      <h1>Pareto 3.2 runner password reset</h1>
+      <p class="lede">An administrator must approve each reset first. This page sends data only to this site. Secret keys stay on the server. The page shows status codes only.</p>
+    </header>
+
+    <section id="integrity" class="integrity" data-state="checking" aria-labelledby="integrity-title">
+      <div class="integrity-head">
+        <span id="integrity-title" class="integrity-title">Source check</span>
+        <span id="integrity-status" class="integrity-status" role="status" aria-live="polite">CHECKING_SOURCE</span>
+      </div>
+      <p class="integrity-id">Source code: <code id="source-id" data-source-id="D958-98F2-667B">PENDING</code></p>
+      <p class="hint">All controls stay off until the page checks its script and style files.</p>
+    </section>
+
+    <p class="target">Target account (fixed):<br><code>fa3a5a4d-a83d-49b1-be71-c92b9eeef9d5</code></p>
+
+    <section class="section" aria-labelledby="admin-title">
+      <h2 id="admin-title">Step 1: Admin approval</h2>
+      <p class="section-intro">The administrator signs in with their own account. Supabase Auth must confirm the account. Then the site makes one code.</p>
+      <div class="field">
+        <label for="admin-email">Admin email</label>
+        <input id="admin-email" type="email" inputmode="email" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" maxlength="320" disabled>
+      </div>
+      <div class="field">
+        <label for="admin-password">Admin password</label>
+        <input id="admin-password" type="password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="1024" disabled>
+        <p class="hint">The admin password is cleared at once. The server does not log or keep it.</p>
+      </div>
+      <button id="authorize" type="button" disabled>Create one-time code</button>
+      <p id="authorize-status" class="status" role="status" aria-live="polite">IDLE</p>
+      <div id="approval" class="approval" hidden>
+        <p class="approval-label">One-time code</p>
+        <code id="approval-code" class="approval-code">PENDING</code>
+        <p id="approval-expiry" class="approval-expiry"></p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="reset-title">
+      <h2 id="reset-title">Step 2: Set the runner password</h2>
+      <p class="section-intro">Type the one-time code and the new runner password. The server checks the code, updates only the runner password, then checks the account again.</p>
+      <div class="field">
+        <label for="reset-code">One-time code</label>
+        <input id="reset-code" type="password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" maxlength="128" disabled>
+      </div>
+      <div class="field">
+        <label for="new-password">New runner password</label>
+        <input id="new-password" type="password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" maxlength="72" disabled>
+        <p class="hint">Use 12 to 72 characters. Include at least one letter and one digit.</p>
+      </div>
+      <div class="field">
+        <label for="confirm-password">Type the new password again</label>
+        <input id="confirm-password" type="password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="72" disabled>
+      </div>
+      <button id="reset" type="button" disabled>Reset runner password</button>
+      <p id="reset-status" class="status" role="status" aria-live="polite">IDLE</p>
+    </section>
+
+    <p class="note">Research only. NO BET. No real password was reset for this page. The code works once and expires. If Safari offers to save a password, choose Not Now. Close the tab when you finish.</p>
+  </main>
+</body>
+</html>
