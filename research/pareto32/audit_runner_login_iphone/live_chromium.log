@@ -1,0 +1,14 @@
+runner login iphone live webkit 2026-12-21T17:46:49.021Z
+url=https://pareto32-runner-login-iphone-th8197-preview.freebuff.site
+source_id=580B-8837-E1BF
+PASS live_page_http_200 :: status=200
+PASS live_integrity_gate_verified_expected_source_id :: SOURCE_VERIFIED 580B-8837-E1BF
+PASS live_controls_enabled_only_after_gate :: {"publishable-key":{"disabled":false,"height":48,"fontSize":16},"email":{"disabled":false,"height":48,"fontSize":16},"password":{"disabled":false,"height":48,"fontSize":16},"sign-in":{"disabled":false,"height":52,"fontSize":16}}
+PASS live_iphone_layout_fits_without_horizontal_scroll :: viewport=390x664 scroll=390 panel=14..376
+PASS live_touch_targets_and_text_are_large_enough :: {"publishable-key":{"disabled":false,"height":48,"fontSize":16},"email":{"disabled":false,"height":48,"fontSize":16},"password":{"disabled":false,"height":48,"fontSize":16},"sign-in":{"disabled":false,"height":52,"fontSize":16}}
+PASS live_user_agent_is_iphone_safari :: Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
+PASS live_touch_and_secure_context_active :: touchstart=true coarse=true secure=true
+PASS live_no_storage_or_cookie_before_sign_in :: local=0 session=0 cookie= status=IDLE
+PASS live_no_external_or_supabase_requests_before_sign_in :: external=0 supabase=0 total=6
+PASS live_no_page_errors_or_secret_console :: errors=0 console=0
+{"status":"PASS","total":10,"passed":10,"failed":0}

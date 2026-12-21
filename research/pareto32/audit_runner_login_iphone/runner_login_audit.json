@@ -1,0 +1,556 @@
+{
+  "checked_utc": "2026-12-21T17:44:53.591Z",
+  "purpose": "Build and test a temporary iPhone Safari sign-in page for ForecastEdge NFL Staging 3.1 (lsedvcyicbsjtehtnqox) without live credential use",
+  "approved_app_js_sha256": "b47a5761dd215f1b77a702736457306b48a5edb8627e5ba55af36bac03df219a",
+  "site_dir": "research/pareto32/runner_login_iphone/site",
+  "page_dir": "research/pareto32/runner_login_iphone/site/public",
+  "source_id": "580B-8837-E1BF",
+  "pinned_hashes": {
+    "index.html": "8d68653a5c570199db5c0c7ff440273d11087cb32231e1fefdf6d148c17259b8",
+    "app.js": "b47a5761dd215f1b77a702736457306b48a5edb8627e5ba55af36bac03df219a",
+    "style.css": "ee04f82e491230e86c52984739c8e074cbd85eb2d6104b1ce52d3f44ac438f08",
+    "integrity.js": "a0a792ee93719fcace8a2add56f426461ec800018d75798d1a949fcede0ac911",
+    "robots.txt": "331ea9090db0c9f6f597bd9840fd5b171830f6e0b3ba1cb24dfa91f0c95aedc1"
+  },
+  "pinned_origin": "https://lsedvcyicbsjtehtnqox.supabase.co",
+  "endpoint_auth": "https://lsedvcyicbsjtehtnqox.supabase.co/auth/v1/token?grant_type=password",
+  "endpoint_rpc_base": "https://lsedvcyicbsjtehtnqox.supabase.co/rest/v1/rpc/",
+  "endpoint_table_check": "https://lsedvcyicbsjtehtnqox.supabase.co/rest/v1/reservations?select=season,week&limit=1",
+  "device_profile": "iPhone 13",
+  "browser_engine": "Playwright WebKit headless",
+  "browser_version": "27.2",
+  "user_agent_observed": "Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+  "live_auth_login_tested": false,
+  "live_project_mutated": false,
+  "live_reservations_created": 0,
+  "live_writes_made": false,
+  "live_accounts_changed": false,
+  "live_password_reset": false,
+  "live_readonly_probes": {
+    "auth_token_preflight": {
+      "status": 200,
+      "allowOrigin": "*",
+      "allowMethods": "GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS,TRACE,CONNECT",
+      "allowHeaders": "apikey,content-type"
+    },
+    "rpc_preflight": {
+      "status": 200,
+      "allowOrigin": "*",
+      "allowMethods": "GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS,TRACE,CONNECT",
+      "allowHeaders": "apikey,authorization,content-type,content-profile,accept-profile"
+    },
+    "table_preflight": {
+      "status": 200,
+      "allowOrigin": "*",
+      "allowMethods": "GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS,TRACE,CONNECT",
+      "allowHeaders": "apikey,authorization,accept-profile"
+    },
+    "jwks": {
+      "status": 200,
+      "keyCount": 1,
+      "algs": [
+        "ES256"
+      ],
+      "kids": [
+        "6c1ccfa7-8c9f-457d-9891-5f603491d119"
+      ]
+    }
+  },
+  "limitations": [
+    "No publishable key or runner credentials exist in this environment, so live Auth sign-in and live permission checks were not run.",
+    "Browser flows used synthetic mock responses for the pinned Supabase origin; no live Auth token was issued or tested.",
+    "The page accepts the public publishable key at runtime because no key is configured in the environment; it rejects every key that does not start with sb_publishable_.",
+    "Playwright WebKit with an iPhone 13 profile is close to iOS Safari but is not a physical iPhone.",
+    "Actual browser network inspection can still see request bodies and headers; the page itself never logs or displays passwords or tokens and does not store them."
+  ],
+  "warning": "Research only. NO BET. No real reservation, account change, password reset, production change, paid service, ATS work or token output.",
+  "summary": {
+    "status": "PASS",
+    "total": 96,
+    "passed": 96,
+    "failed": 0,
+    "live_credential_test": "NOT_RUN_NO_CREDENTIALS"
+  },
+  "checks": [
+    {
+      "name": "page_served_http_200",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "app_js_matches_approved_commit_hash",
+      "pass": true,
+      "detail": "b47a5761dd215f1b77a702736457306b48a5edb8627e5ba55af36bac03df219a"
+    },
+    {
+      "name": "csp_header_present_and_strict",
+      "pass": true,
+      "detail": "length=411"
+    },
+    {
+      "name": "csp_meta_matches_header",
+      "pass": true,
+      "detail": "identical"
+    },
+    {
+      "name": "csp_connect_src_allows_self_and_only_three_supabase_paths",
+      "pass": true,
+      "detail": "connect-src 'self' https://lsedvcyicbsjtehtnqox.supabase.co/auth/v1/token https://lsedvcyicbsjtehtnqox.supabase.co/rest/v1/rpc/ https://lsedvcyicbsjtehtnqox.supabase.co/rest/v1/reservations"
+    },
+    {
+      "name": "security_headers_present",
+      "pass": true,
+      "detail": "cache/referrer/nosniff/permissions"
+    },
+    {
+      "name": "https_page_hardening_headers_present",
+      "pass": true,
+      "detail": "frame/hsts/corp/permitted"
+    },
+    {
+      "name": "sri_pins_style_script_and_integrity_script",
+      "pass": true,
+      "detail": "three SRI values match bytes"
+    },
+    {
+      "name": "integrity_js_pins_app_and_style_hashes",
+      "pass": true,
+      "detail": "app.js + style.css"
+    },
+    {
+      "name": "source_id_matches_pinned_assets",
+      "pass": true,
+      "detail": "580B-8837-E1BF"
+    },
+    {
+      "name": "page_has_no_form_and_no_inline_script",
+      "pass": true,
+      "detail": "no form, inline script, inline style or inline handlers"
+    },
+    {
+      "name": "password_and_key_inputs_are_masked",
+      "pass": true,
+      "detail": "both masked"
+    },
+    {
+      "name": "button_is_type_button",
+      "pass": true,
+      "detail": "no implicit submit"
+    },
+    {
+      "name": "initial_controls_disabled_until_integrity_check",
+      "pass": true,
+      "detail": "all four controls start disabled"
+    },
+    {
+      "name": "iphone_viewport_and_mobile_meta_present",
+      "pass": true,
+      "detail": "viewport-fit=cover + mobile meta"
+    },
+    {
+      "name": "iphone_css_features_present",
+      "pass": true,
+      "detail": "dvh/safe-area/zoom/touch/mobile media"
+    },
+    {
+      "name": "app_js_has_no_logging_storage_or_dom_sinks",
+      "pass": true,
+      "detail": "no logs/storage/sinks"
+    },
+    {
+      "name": "integrity_js_has_no_logging_storage_or_dom_sinks",
+      "pass": true,
+      "detail": "no logs/storage/sinks"
+    },
+    {
+      "name": "app_js_pins_exact_endpoints",
+      "pass": true,
+      "detail": "constant strings"
+    },
+    {
+      "name": "style_css_loaded_and_hash_matches",
+      "pass": true,
+      "detail": "bytes=4745"
+    },
+    {
+      "name": "robots_disallows_all",
+      "pass": true,
+      "detail": "noindex"
+    },
+    {
+      "name": "worker_rejects_write_methods_with_405",
+      "pass": true,
+      "detail": "POST/PUT/PATCH/DELETE"
+    },
+    {
+      "name": "worker_head_returns_200_without_body",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "worker_returns_404_for_unknown_query_and_private_paths",
+      "pass": true,
+      "detail": "missing/query/README/deploy.json"
+    },
+    {
+      "name": "integrity_gate_passes_with_expected_source_id",
+      "pass": true,
+      "detail": "SOURCE_VERIFIED 580B-8837-E1BF"
+    },
+    {
+      "name": "controls_enabled_after_integrity_pass",
+      "pass": true,
+      "detail": "disabled=0"
+    },
+    {
+      "name": "iphone_layout_no_horizontal_overflow",
+      "pass": true,
+      "detail": "viewport=390 scroll=390 panel=14..376"
+    },
+    {
+      "name": "iphone_touch_targets_and_16px_text",
+      "pass": true,
+      "detail": "{\"publishable-key\":{\"height\":48,\"width\":328,\"fontSize\":16},\"email\":{\"height\":48,\"width\":328,\"fontSize\":16},\"password\":{\"height\":48,\"width\":328,\"fontSize\":16},\"sign-in\":{\"height\":52,\"width\":328,\"fontSize\":16}}"
+    },
+    {
+      "name": "iphone_safari_profile_and_secure_context",
+      "pass": true,
+      "detail": "Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1 touchstart=true coarse=true"
+    },
+    {
+      "name": "integrity_gate_has_no_secret_logs",
+      "pass": true,
+      "detail": "errors=0"
+    },
+    {
+      "name": "integrity_gate_makes_no_supabase_request",
+      "pass": true,
+      "detail": "requests=0"
+    },
+    {
+      "name": "tampered_app_js_blocked_by_sri_and_gate",
+      "pass": true,
+      "detail": "SOURCE_MISMATCH BLOCKED"
+    },
+    {
+      "name": "tampered_app_js_keeps_controls_disabled",
+      "pass": true,
+      "detail": "disabled=4"
+    },
+    {
+      "name": "tampered_app_js_makes_no_supabase_request",
+      "pass": true,
+      "detail": "requests=0"
+    },
+    {
+      "name": "tampered_app_js_has_no_page_errors_or_secret_logs",
+      "pass": true,
+      "detail": "errors=0"
+    },
+    {
+      "name": "missing_app_js_fails_closed",
+      "pass": true,
+      "detail": "SOURCE_CHECK_FAILED BLOCKED"
+    },
+    {
+      "name": "missing_app_js_makes_no_supabase_request",
+      "pass": true,
+      "detail": "requests=0"
+    },
+    {
+      "name": "source_id_tamper_fails_closed",
+      "pass": true,
+      "detail": "SOURCE_ID_MISMATCH BLOCKED"
+    },
+    {
+      "name": "source_id_tamper_makes_no_supabase_request",
+      "pass": true,
+      "detail": "requests=0"
+    },
+    {
+      "name": "secret_key_rejected_before_network",
+      "pass": true,
+      "detail": "requests=0"
+    },
+    {
+      "name": "legacy_anon_jwt_rejected_before_network",
+      "pass": true,
+      "detail": "requests=0"
+    },
+    {
+      "name": "secret_key_cleared_and_not_in_dom",
+      "pass": true,
+      "detail": "cleared"
+    },
+    {
+      "name": "legacy_key_cleared_and_not_in_dom",
+      "pass": true,
+      "detail": "cleared"
+    },
+    {
+      "name": "password_cleared_after_key_reject",
+      "pass": true,
+      "detail": "cleared"
+    },
+    {
+      "name": "key_reject_has_no_page_errors",
+      "pass": true,
+      "detail": "errors=0"
+    },
+    {
+      "name": "empty_password_rejected_before_network",
+      "pass": true,
+      "detail": "requests=0"
+    },
+    {
+      "name": "invalid_email_rejected_before_network",
+      "pass": true,
+      "detail": "requests=0"
+    },
+    {
+      "name": "input_reject_has_no_page_errors",
+      "pass": true,
+      "detail": "errors=0"
+    },
+    {
+      "name": "invalid_credentials_single_auth_request",
+      "pass": true,
+      "detail": "requests=1"
+    },
+    {
+      "name": "auth_request_exact_method_url_query",
+      "pass": true,
+      "detail": "POST /auth/v1/token?grant_type=password"
+    },
+    {
+      "name": "auth_request_publishable_key_only_in_apikey",
+      "pass": true,
+      "detail": "apikey only"
+    },
+    {
+      "name": "auth_request_no_referer_or_cookie",
+      "pass": true,
+      "detail": "no referer/cookie"
+    },
+    {
+      "name": "auth_request_body_only_email_password",
+      "pass": true,
+      "detail": "exact fields"
+    },
+    {
+      "name": "auth_error_shows_code_only",
+      "pass": true,
+      "detail": "no raw message/email"
+    },
+    {
+      "name": "auth_error_no_secret_in_dom_or_url",
+      "pass": true,
+      "detail": "clean"
+    },
+    {
+      "name": "auth_error_password_cleared",
+      "pass": true,
+      "detail": "cleared"
+    },
+    {
+      "name": "auth_error_no_storage_or_cookie",
+      "pass": true,
+      "detail": "empty"
+    },
+    {
+      "name": "auth_error_no_page_errors_or_secret_logs",
+      "pass": true,
+      "detail": "errors=0 console=1"
+    },
+    {
+      "name": "rate_limit_maps_to_auth_rate_limited",
+      "pass": true,
+      "detail": "requests=1"
+    },
+    {
+      "name": "normal_authenticated_role_rejected",
+      "pass": true,
+      "detail": "requests=1"
+    },
+    {
+      "name": "wrong_role_token_not_displayed",
+      "pass": true,
+      "detail": "clean"
+    },
+    {
+      "name": "wrong_role_no_page_errors",
+      "pass": true,
+      "detail": "errors=0"
+    },
+    {
+      "name": "expired_runner_token_rejected",
+      "pass": true,
+      "detail": "requests=1"
+    },
+    {
+      "name": "hs256_token_rejected",
+      "pass": true,
+      "detail": "requests=1"
+    },
+    {
+      "name": "malformed_auth_body_rejected",
+      "pass": true,
+      "detail": "requests=1"
+    },
+    {
+      "name": "runner_verified_status",
+      "pass": true,
+      "detail": "RUNNER_VERIFIED"
+    },
+    {
+      "name": "success_exact_request_count_and_sequence",
+      "pass": true,
+      "detail": "POST /auth/v1/token | POST /rest/v1/rpc/pareto32_server_time | POST /rest/v1/rpc/pareto32_get_reservation | GET /rest/v1/reservations"
+    },
+    {
+      "name": "all_requests_same_pinned_origin",
+      "pass": true,
+      "detail": "count=4"
+    },
+    {
+      "name": "no_write_rpc_or_table_mutation",
+      "pass": true,
+      "detail": "read-only verification"
+    },
+    {
+      "name": "auth_request_exact_payload_and_headers",
+      "pass": true,
+      "detail": "email+password only"
+    },
+    {
+      "name": "rpc_server_time_headers_and_body",
+      "pass": true,
+      "detail": "profiles+auth+empty body"
+    },
+    {
+      "name": "rpc_get_reservation_read_only_body",
+      "pass": true,
+      "detail": "season=2026 week=16"
+    },
+    {
+      "name": "table_denial_request_uses_profile_and_bearer",
+      "pass": true,
+      "detail": "GET only"
+    },
+    {
+      "name": "secrets_not_in_any_request_url",
+      "pass": true,
+      "detail": "no URL leakage"
+    },
+    {
+      "name": "password_email_key_cleared_after_success",
+      "pass": true,
+      "detail": "all cleared"
+    },
+    {
+      "name": "success_only_code_status_displayed",
+      "pass": true,
+      "detail": "no response data"
+    },
+    {
+      "name": "success_no_secret_in_dom_html_or_url",
+      "pass": true,
+      "detail": "clean"
+    },
+    {
+      "name": "success_no_storage_cookie_or_global_inline",
+      "pass": true,
+      "detail": "empty"
+    },
+    {
+      "name": "success_url_unchanged",
+      "pass": true,
+      "detail": "http://127.0.0.1:35811/"
+    },
+    {
+      "name": "success_no_page_errors_or_secret_logs",
+      "pass": true,
+      "detail": "errors=0 console=1"
+    },
+    {
+      "name": "table_select_allowed_is_reported",
+      "pass": true,
+      "detail": "requests=4"
+    },
+    {
+      "name": "unexposed_schema_is_reported",
+      "pass": true,
+      "detail": "requests=4"
+    },
+    {
+      "name": "server_time_denied_stops_flow",
+      "pass": true,
+      "detail": "requests=2"
+    },
+    {
+      "name": "get_reservation_denied_stops_before_table",
+      "pass": true,
+      "detail": "requests=3"
+    },
+    {
+      "name": "auth_network_failure_maps_to_code",
+      "pass": true,
+      "detail": "AUTH_NETWORK_ERROR"
+    },
+    {
+      "name": "auth_network_failure_clears_password",
+      "pass": true,
+      "detail": "errors=0"
+    },
+    {
+      "name": "csp_blocks_external_host",
+      "pass": true,
+      "detail": "blocked"
+    },
+    {
+      "name": "csp_blocks_non_whitelisted_supabase_path",
+      "pass": true,
+      "detail": "blocked"
+    },
+    {
+      "name": "csp_blocks_inline_script_injection",
+      "pass": true,
+      "detail": "true"
+    },
+    {
+      "name": "csp_probe_makes_no_supabase_network_request",
+      "pass": true,
+      "detail": "requests=0"
+    },
+    {
+      "name": "csp_probe_has_no_page_errors",
+      "pass": true,
+      "detail": "errors=0"
+    },
+    {
+      "name": "live_auth_cors_preflight_allows_browser",
+      "pass": true,
+      "detail": "{\"status\":200,\"allowOrigin\":\"*\"}"
+    },
+    {
+      "name": "live_rpc_cors_preflight_allows_browser",
+      "pass": true,
+      "detail": "{\"status\":200,\"allowOrigin\":\"*\"}"
+    },
+    {
+      "name": "live_table_cors_preflight_allows_browser",
+      "pass": true,
+      "detail": "{\"status\":200,\"allowOrigin\":\"*\"}"
+    },
+    {
+      "name": "live_jwks_is_es256",
+      "pass": true,
+      "detail": "{\"status\":200,\"keyCount\":1,\"algs\":[\"ES256\"]}"
+    },
+    {
+      "name": "worker_saw_only_expected_four_write_hygiene_requests",
+      "pass": true,
+      "detail": "POST / 405 | PUT / 405 | PATCH / 405 | DELETE / 405"
+    }
+  ]
+}

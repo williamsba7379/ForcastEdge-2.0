@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="theme-color" content="#081321">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' https://lsedvcyicbsjtehtnqox.supabase.co/auth/v1/token https://lsedvcyicbsjtehtnqox.supabase.co/rest/v1/rpc/ https://lsedvcyicbsjtehtnqox.supabase.co/rest/v1/reservations; img-src 'none'; font-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; object-src 'none'; manifest-src 'none'; media-src 'none'; worker-src 'none'">
+  <meta http-equiv="Cache-Control" content="no-store">
+  <title>Pareto 3.2 Runner Sign-In</title>
+  <link rel="stylesheet" href="./style.css" integrity="sha256-7gT4LkkSMOhsUphHOcjgdMvYXrLWEEsc5S0/RKxDjwg=">
+  <script src="./app.js" defer integrity="sha256-tHpXYd0hXxt3pwJzZFcwa0il7bhiflulWvNrrAPfIZo="></script>
+  <script src="./integrity.js" defer integrity="sha256-oKeS7pNxn8rOiirdVvQmRh7IAAGNdXmNGpSfzt4KyRE="></script>
+</head>
+<body>
+  <main class="panel">
+    <header class="masthead">
+      <p class="eyebrow">ForecastEdge NFL Staging 3.1 · Temporary access check</p>
+      <h1>Pareto 3.2 runner sign-in</h1>
+      <p class="lede">Enter the existing runner email and password. This page sends them only to the pinned Supabase Auth endpoint. It shows status codes only.</p>
+    </header>
+
+    <section id="integrity" class="integrity" data-state="checking" aria-labelledby="integrity-title">
+      <div class="integrity-head">
+        <span id="integrity-title" class="integrity-title">Source check</span>
+        <span id="integrity-status" class="integrity-status" role="status" aria-live="polite">CHECKING_SOURCE</span>
+      </div>
+      <p class="integrity-id">Source code: <code id="source-id" data-source-id="580B-8837-E1BF">PENDING</code></p>
+      <p class="hint">Sign-in stays off until the page checks its script and style files.</p>
+    </section>
+
+    <div class="field">
+      <label for="publishable-key">Publishable key (public)</label>
+      <input id="publishable-key" type="password" inputmode="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" maxlength="4096" aria-describedby="key-hint" disabled>
+      <p id="key-hint" class="hint">Use the public key that starts with <code>sb_publishable_</code>. Never paste a secret key or service_role key.</p>
+    </div>
+
+    <div class="field">
+      <label for="email">Runner email</label>
+      <input id="email" type="email" inputmode="email" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" maxlength="320" disabled>
+    </div>
+
+    <div class="field">
+      <label for="password">Runner password</label>
+      <input id="password" type="password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="1024" disabled>
+    </div>
+
+    <button id="sign-in" type="button" disabled>Sign in and verify</button>
+
+    <p id="status" class="status" role="status" aria-live="polite">IDLE</p>
+
+    <p class="note">Research only. NO BET. This page does not change accounts or passwords and does not create reservations. It discards the returned access token after the read-only permission check. If Safari offers to save the password, choose Not Now.</p>
+  </main>
+</body>
+</html>

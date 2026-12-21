@@ -1,0 +1,100 @@
+runner login iphone audit 2026-12-21T17:44:53.591Z
+source_id=580B-8837-E1BF
+browser=Playwright WebKit headless 27.2
+PASS page_served_http_200 :: status=200
+PASS app_js_matches_approved_commit_hash :: b47a5761dd215f1b77a702736457306b48a5edb8627e5ba55af36bac03df219a
+PASS csp_header_present_and_strict :: length=411
+PASS csp_meta_matches_header :: identical
+PASS csp_connect_src_allows_self_and_only_three_supabase_paths :: connect-src 'self' https://lsedvcyicbsjtehtnqox.supabase.co/auth/v1/token https://lsedvcyicbsjtehtnqox.supabase.co/rest/v1/rpc/ https://lsedvcyicbsjtehtnqox.supabase.co/rest/v1/reservations
+PASS security_headers_present :: cache/referrer/nosniff/permissions
+PASS https_page_hardening_headers_present :: frame/hsts/corp/permitted
+PASS sri_pins_style_script_and_integrity_script :: three SRI values match bytes
+PASS integrity_js_pins_app_and_style_hashes :: app.js + style.css
+PASS source_id_matches_pinned_assets :: 580B-8837-E1BF
+PASS page_has_no_form_and_no_inline_script :: no form, inline script, inline style or inline handlers
+PASS password_and_key_inputs_are_masked :: both masked
+PASS button_is_type_button :: no implicit submit
+PASS initial_controls_disabled_until_integrity_check :: all four controls start disabled
+PASS iphone_viewport_and_mobile_meta_present :: viewport-fit=cover + mobile meta
+PASS iphone_css_features_present :: dvh/safe-area/zoom/touch/mobile media
+PASS app_js_has_no_logging_storage_or_dom_sinks :: no logs/storage/sinks
+PASS integrity_js_has_no_logging_storage_or_dom_sinks :: no logs/storage/sinks
+PASS app_js_pins_exact_endpoints :: constant strings
+PASS style_css_loaded_and_hash_matches :: bytes=4745
+PASS robots_disallows_all :: noindex
+PASS worker_rejects_write_methods_with_405 :: POST/PUT/PATCH/DELETE
+PASS worker_head_returns_200_without_body :: status=200
+PASS worker_returns_404_for_unknown_query_and_private_paths :: missing/query/README/deploy.json
+PASS integrity_gate_passes_with_expected_source_id :: SOURCE_VERIFIED 580B-8837-E1BF
+PASS controls_enabled_after_integrity_pass :: disabled=0
+PASS iphone_layout_no_horizontal_overflow :: viewport=390 scroll=390 panel=14..376
+PASS iphone_touch_targets_and_16px_text :: {"publishable-key":{"height":48,"width":328,"fontSize":16},"email":{"height":48,"width":328,"fontSize":16},"password":{"height":48,"width":328,"fontSize":16},"sign-in":{"height":52,"width":328,"fontSize":16}}
+PASS iphone_safari_profile_and_secure_context :: Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1 touchstart=true coarse=true
+PASS integrity_gate_has_no_secret_logs :: errors=0
+PASS integrity_gate_makes_no_supabase_request :: requests=0
+PASS tampered_app_js_blocked_by_sri_and_gate :: SOURCE_MISMATCH BLOCKED
+PASS tampered_app_js_keeps_controls_disabled :: disabled=4
+PASS tampered_app_js_makes_no_supabase_request :: requests=0
+PASS tampered_app_js_has_no_page_errors_or_secret_logs :: errors=0
+PASS missing_app_js_fails_closed :: SOURCE_CHECK_FAILED BLOCKED
+PASS missing_app_js_makes_no_supabase_request :: requests=0
+PASS source_id_tamper_fails_closed :: SOURCE_ID_MISMATCH BLOCKED
+PASS source_id_tamper_makes_no_supabase_request :: requests=0
+PASS secret_key_rejected_before_network :: requests=0
+PASS legacy_anon_jwt_rejected_before_network :: requests=0
+PASS secret_key_cleared_and_not_in_dom :: cleared
+PASS legacy_key_cleared_and_not_in_dom :: cleared
+PASS password_cleared_after_key_reject :: cleared
+PASS key_reject_has_no_page_errors :: errors=0
+PASS empty_password_rejected_before_network :: requests=0
+PASS invalid_email_rejected_before_network :: requests=0
+PASS input_reject_has_no_page_errors :: errors=0
+PASS invalid_credentials_single_auth_request :: requests=1
+PASS auth_request_exact_method_url_query :: POST /auth/v1/token?grant_type=password
+PASS auth_request_publishable_key_only_in_apikey :: apikey only
+PASS auth_request_no_referer_or_cookie :: no referer/cookie
+PASS auth_request_body_only_email_password :: exact fields
+PASS auth_error_shows_code_only :: no raw message/email
+PASS auth_error_no_secret_in_dom_or_url :: clean
+PASS auth_error_password_cleared :: cleared
+PASS auth_error_no_storage_or_cookie :: empty
+PASS auth_error_no_page_errors_or_secret_logs :: errors=0 console=1
+PASS rate_limit_maps_to_auth_rate_limited :: requests=1
+PASS normal_authenticated_role_rejected :: requests=1
+PASS wrong_role_token_not_displayed :: clean
+PASS wrong_role_no_page_errors :: errors=0
+PASS expired_runner_token_rejected :: requests=1
+PASS hs256_token_rejected :: requests=1
+PASS malformed_auth_body_rejected :: requests=1
+PASS runner_verified_status :: RUNNER_VERIFIED
+PASS success_exact_request_count_and_sequence :: POST /auth/v1/token | POST /rest/v1/rpc/pareto32_server_time | POST /rest/v1/rpc/pareto32_get_reservation | GET /rest/v1/reservations
+PASS all_requests_same_pinned_origin :: count=4
+PASS no_write_rpc_or_table_mutation :: read-only verification
+PASS auth_request_exact_payload_and_headers :: email+password only
+PASS rpc_server_time_headers_and_body :: profiles+auth+empty body
+PASS rpc_get_reservation_read_only_body :: season=2026 week=16
+PASS table_denial_request_uses_profile_and_bearer :: GET only
+PASS secrets_not_in_any_request_url :: no URL leakage
+PASS password_email_key_cleared_after_success :: all cleared
+PASS success_only_code_status_displayed :: no response data
+PASS success_no_secret_in_dom_html_or_url :: clean
+PASS success_no_storage_cookie_or_global_inline :: empty
+PASS success_url_unchanged :: http://127.0.0.1:35811/
+PASS success_no_page_errors_or_secret_logs :: errors=0 console=1
+PASS table_select_allowed_is_reported :: requests=4
+PASS unexposed_schema_is_reported :: requests=4
+PASS server_time_denied_stops_flow :: requests=2
+PASS get_reservation_denied_stops_before_table :: requests=3
+PASS auth_network_failure_maps_to_code :: AUTH_NETWORK_ERROR
+PASS auth_network_failure_clears_password :: errors=0
+PASS csp_blocks_external_host :: blocked
+PASS csp_blocks_non_whitelisted_supabase_path :: blocked
+PASS csp_blocks_inline_script_injection :: true
+PASS csp_probe_makes_no_supabase_network_request :: requests=0
+PASS csp_probe_has_no_page_errors :: errors=0
+PASS live_auth_cors_preflight_allows_browser :: {"status":200,"allowOrigin":"*"}
+PASS live_rpc_cors_preflight_allows_browser :: {"status":200,"allowOrigin":"*"}
+PASS live_table_cors_preflight_allows_browser :: {"status":200,"allowOrigin":"*"}
+PASS live_jwks_is_es256 :: {"status":200,"keyCount":1,"algs":["ES256"]}
+PASS worker_saw_only_expected_four_write_hygiene_requests :: POST / 405 | PUT / 405 | PATCH / 405 | DELETE / 405
+{"status":"PASS","total":96,"passed":96,"failed":0,"live_credential_test":"NOT_RUN_NO_CREDENTIALS"}

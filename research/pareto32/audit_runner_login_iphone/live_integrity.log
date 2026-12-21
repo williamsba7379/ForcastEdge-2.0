@@ -1,0 +1,24 @@
+runner login iphone live integrity 2026-12-21T17:45:51.414Z
+url=https://pareto32-runner-login-iphone-th8197-preview.freebuff.site
+source_id=580B-8837-E1BF
+PASS live_route_root_matches_committed_source :: status=200 sha256=8d68653a5c570199db5c0c7ff440273d11087cb32231e1fefdf6d148c17259b8 bytes=3631
+PASS live_route_index.html_matches_committed_source :: status=200 sha256=8d68653a5c570199db5c0c7ff440273d11087cb32231e1fefdf6d148c17259b8 bytes=3631
+PASS live_route_app.js_matches_committed_source :: status=200 sha256=b47a5761dd215f1b77a702736457306b48a5edb8627e5ba55af36bac03df219a bytes=11580
+PASS live_route_style.css_matches_committed_source :: status=200 sha256=ee04f82e491230e86c52984739c8e074cbd85eb2d6104b1ce52d3f44ac438f08 bytes=4745
+PASS live_route_integrity.js_matches_committed_source :: status=200 sha256=a0a792ee93719fcace8a2add56f426461ec800018d75798d1a949fcede0ac911 bytes=3750
+PASS live_route_robots.txt_matches_committed_source :: status=200 sha256=331ea9090db0c9f6f597bd9840fd5b171830f6e0b3ba1cb24dfa91f0c95aedc1 bytes=26
+PASS live_app_js_matches_approved_commit_hash :: b47a5761dd215f1b77a702736457306b48a5edb8627e5ba55af36bac03df219a
+PASS live_csp_header_exact :: default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' https://lsedvcyicbsjtehtnqox.supabase.co/auth/v1/token https://lsedvcyicbsjtehtnqox.supabase.co/rest/v1/rpc/ https://lsedvcyicbsjtehtnqox.supabase.co/rest/v1/reservations; img-src 'none'; font-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; object-src 'none'; manifest-src 'none'; media-src 'none'; worker
+PASS live_meta_csp_matches_header :: exact match
+PASS live_security_headers_present :: CSP/no-store+no-transform/referrer/nosniff/permissions/frame/HSTS/CORP
+PASS live_browser_html_not_modified_by_edge :: iphone_navigation_sha256=8d68653a5c570199db5c0c7ff440273d11087cb32231e1fefdf6d148c17259b8 edge_beacon=absent
+PASS live_all_public_routes_return_200 :: /=200 /index.html=200 /app.js=200 /style.css=200 /integrity.js=200 /robots.txt=200
+PASS live_html_sri_matches_live_assets :: app=sha256-tHpXYd0hXxt3pwJzZFcwa0il7bhiflulWvNrrAPfIZo= style=sha256-7gT4LkkSMOhsUphHOcjgdMvYXrLWEEsc5S0/RKxDjwg= integrity=sha256-oKeS7pNxn8rOiirdVvQmRh7IAAGNdXmNGpSfzt4KyRE=
+PASS live_integrity_js_pins_live_app_and_style_hashes :: app=b47a5761dd215f1b77a702736457306b48a5edb8627e5ba55af36bac03df219a style=ee04f82e491230e86c52984739c8e074cbd85eb2d6104b1ce52d3f44ac438f08
+PASS live_source_id_matches_live_assets :: 580B-8837-E1BF from app.js + style.css hashes
+PASS live_controls_start_disabled :: all four controls disabled in live HTML
+PASS live_robots_disallows_all :: Disallow: /
+PASS live_write_methods_rejected_405_without_cookie :: POST=405 PUT=405 PATCH=405 DELETE=405
+PASS live_head_returns_200_empty_body :: status=200 body=0
+PASS live_private_and_unknown_paths_return_404 :: /README.md=404 /deploy.json=404 /worker.js=404 /integrity.json=404 /missing=404 /?x=1=404
+{"status":"PASS","total":20,"passed":20,"failed":0,"source_id":"580B-8837-E1BF"}

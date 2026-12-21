@@ -1,0 +1,82 @@
+{
+  "checked_utc": "2026-12-21T17:46:49.021Z",
+  "purpose": "Open the deployed iPhone sign-in page in WebKit and verify the source gate without credentials",
+  "url": "https://pareto32-runner-login-iphone-th8197-preview.freebuff.site",
+  "browser": "Playwright chromium headless",
+  "browser_version": "161.0.8219.4",
+  "device_profile": "iPhone 13",
+  "observed_user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+  "source_id": "580B-8837-E1BF",
+  "requests_before_sign_in": [
+    "https://pareto32-runner-login-iphone-th8197-preview.freebuff.site/",
+    "https://pareto32-runner-login-iphone-th8197-preview.freebuff.site/style.css",
+    "https://pareto32-runner-login-iphone-th8197-preview.freebuff.site/app.js",
+    "https://pareto32-runner-login-iphone-th8197-preview.freebuff.site/integrity.js",
+    "https://pareto32-runner-login-iphone-th8197-preview.freebuff.site/app.js",
+    "https://pareto32-runner-login-iphone-th8197-preview.freebuff.site/style.css"
+  ],
+  "console_messages": [],
+  "page_errors": [],
+  "live_auth_login_tested": false,
+  "live_supabase_requests_made": false,
+  "live_project_mutated": false,
+  "warning": "Research only. NO BET. No real reservation, account change, password reset, production change, paid service, ATS work or token output.",
+  "summary": {
+    "status": "PASS",
+    "total": 10,
+    "passed": 10,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "name": "live_page_http_200",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "live_integrity_gate_verified_expected_source_id",
+      "pass": true,
+      "detail": "SOURCE_VERIFIED 580B-8837-E1BF"
+    },
+    {
+      "name": "live_controls_enabled_only_after_gate",
+      "pass": true,
+      "detail": "{\"publishable-key\":{\"disabled\":false,\"height\":48,\"fontSize\":16},\"email\":{\"disabled\":false,\"height\":48,\"fontSize\":16},\"password\":{\"disabled\":false,\"height\":48,\"fontSize\":16},\"sign-in\":{\"disabled\":false,\"height\":52,\"fontSize\":16}}"
+    },
+    {
+      "name": "live_iphone_layout_fits_without_horizontal_scroll",
+      "pass": true,
+      "detail": "viewport=390x664 scroll=390 panel=14..376"
+    },
+    {
+      "name": "live_touch_targets_and_text_are_large_enough",
+      "pass": true,
+      "detail": "{\"publishable-key\":{\"disabled\":false,\"height\":48,\"fontSize\":16},\"email\":{\"disabled\":false,\"height\":48,\"fontSize\":16},\"password\":{\"disabled\":false,\"height\":48,\"fontSize\":16},\"sign-in\":{\"disabled\":false,\"height\":52,\"fontSize\":16}}"
+    },
+    {
+      "name": "live_user_agent_is_iphone_safari",
+      "pass": true,
+      "detail": "Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1"
+    },
+    {
+      "name": "live_touch_and_secure_context_active",
+      "pass": true,
+      "detail": "touchstart=true coarse=true secure=true"
+    },
+    {
+      "name": "live_no_storage_or_cookie_before_sign_in",
+      "pass": true,
+      "detail": "local=0 session=0 cookie= status=IDLE"
+    },
+    {
+      "name": "live_no_external_or_supabase_requests_before_sign_in",
+      "pass": true,
+      "detail": "external=0 supabase=0 total=6"
+    },
+    {
+      "name": "live_no_page_errors_or_secret_console",
+      "pass": true,
+      "detail": "errors=0 console=0"
+    }
+  ]
+}
