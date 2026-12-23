@@ -1,0 +1,51 @@
+{
+  "audited_commit": "a2e9d62dff5d0a0acff8a144e4beb9b6430f246a",
+  "conclusion": "Publication-side official pinned authority and remote gates pass. Official recovery does not re-validate journal anchors against pinned production anchors. Actual operational readiness is not demonstrated by synthetic rehearsals.",
+  "generated_at_utc": "2026-12-23T20:53:46.000Z",
+  "no_bet": "NO BET",
+  "official_gate_tests": {
+    "actual_official_publication_attempted": false,
+    "distinct_operators": 4,
+    "independent_test": "test_independent_official_pinned_authority_and_remote_gates",
+    "local_registry_rejected_for_official": true,
+    "official_anchor_gate_accepts_exact_production": true,
+    "official_anchor_gate_rejects_synthetic_and_mutated_anchors": true,
+    "official_requires_git_ref_remote_atomic_registry": true,
+    "production_anchors": [
+      "freetsa",
+      "digicert",
+      "sectigo",
+      "globalsign"
+    ],
+    "production_roots_match_pinned_sha256": true,
+    "reason_not_attempted": "Week 17 and Week 18 real publication windows are not open. The task prohibits premature real locks. Synthetic rehearsal success does not establish actual operational readiness.",
+    "result": "PASS",
+    "synthetic_payload_rejected_for_official": true,
+    "synthetic_rehearsals_pass_76_of_76": true,
+    "synthetic_week17_package_verify": "27/27 PASS",
+    "synthetic_week18_package_verify": "27/27 PASS",
+    "week17_readiness": "WAITING_FOR_PUBLICATION_WINDOW; ready_to_publish_now=false; premature_lock_created=false; files_created=[]",
+    "week18_readiness": "WAITING_FOR_PUBLICATION_WINDOW; ready_to_publish_now=false; premature_lock_created=false; files_created=[]"
+  },
+  "recovery_anchor_review": {
+    "evidence_type": "source inspection; not dynamically exploited end-to-end",
+    "findings": [
+      "recovery.py does not call custody.load_anchors() or authority.validate_pinned_anchors()/validate_production_anchors().",
+      "For an official=True journal, payload must be non-synthetic and the pinned remote and remote reservation are verified, but the receipt anchor set is taken from the journal itself.",
+      "A crafted official journal using ephemeral synthetic TSA anchors could therefore pass the recovery authorization and archive verification checks if its payload, fixed window, remote record, remote reservation and timestamps satisfy the remaining checks.",
+      "This undermines the claim that official recovery enforces the pinned production authority set."
+    ],
+    "lines": {
+      "393_466": "recover_primary passes anchors into archive40.verify_archive_root with allow_synthetic=not official",
+      "525_612": "Path recovery passes anchors into archive40.verify_path_archive_root",
+      "879_886": "doc_anchors = doc.get('anchors'); anchors = doc_anchors if anchors is None else anchors; equality checked only against doc_anchors",
+      "893_1010": "recover_from_journal calls build_primary_artifacts/build_path_artifacts, verify_authorization, recover_primary/recover_path using those journal-supplied anchors"
+    },
+    "runbook_invocation": "WEEK17_WEEK18_RUNBOOK.md section 8 calls recover_from_journal(journal_path, evidence_store=..., pinned_remote=..., official=True) without an anchors argument.",
+    "source_file": "research/spreads/ats40/recovery.py",
+    "source_sha256": "76e6334d173a9de777150ec6f6bd9b6e52130c6443f4ba26690c6c017e6bb7b7",
+    "status": "MATERIAL SOURCE-INSPECTION FINDING (not executed end-to-end because the official window is closed and real locks are prohibited)"
+  },
+  "research_only": true,
+  "version": "ats40-independent-official-authority-review-1.0"
+}

@@ -1,0 +1,161 @@
+{
+  "generated_at_utc": "2026-12-23T20:47:55.000Z",
+  "modules": [
+    "ats40_independent_audit.test_independent_f3_security_property",
+    "ats40_independent_audit.test_independent_adversarial_audit"
+  ],
+  "subtests": [
+    {
+      "error": null,
+      "status": "PASS",
+      "subtest": "(mode='primary')",
+      "test": "ats40_independent_audit.test_independent_f3_security_property.IndependentF3SecurityPropertyTests.test_backdated_publication_rejected_without_archive_writes"
+    },
+    {
+      "error": null,
+      "status": "PASS",
+      "subtest": "(mode='path')",
+      "test": "ats40_independent_audit.test_independent_f3_security_property.IndependentF3SecurityPropertyTests.test_backdated_publication_rejected_without_archive_writes"
+    },
+    {
+      "error": null,
+      "status": "PASS",
+      "subtest": "(mode='primary')",
+      "test": "ats40_independent_audit.test_independent_f3_security_property.IndependentF3SecurityPropertyTests.test_valid_publication_chronology_accepted"
+    },
+    {
+      "error": null,
+      "status": "PASS",
+      "subtest": "(mode='path')",
+      "test": "ats40_independent_audit.test_independent_f3_security_property.IndependentF3SecurityPropertyTests.test_valid_publication_chronology_accepted"
+    },
+    {
+      "error": null,
+      "status": "PASS",
+      "subtest": "(mode='primary')",
+      "test": "ats40_independent_audit.test_independent_adversarial_audit.IndependentAdversarialAuditTests.test_fabricated_precutoff_acceptance_accepted_after_late_remote_push"
+    },
+    {
+      "error": null,
+      "status": "PASS",
+      "subtest": "(mode='path')",
+      "test": "ats40_independent_audit.test_independent_adversarial_audit.IndependentAdversarialAuditTests.test_fabricated_precutoff_acceptance_accepted_after_late_remote_push"
+    },
+    {
+      "error": null,
+      "status": "PASS",
+      "subtest": "(mode='primary')",
+      "test": "ats40_independent_audit.test_independent_adversarial_audit.IndependentAdversarialAuditTests.test_independent_failed_abort_write_fails_closed"
+    },
+    {
+      "error": null,
+      "status": "PASS",
+      "subtest": "(mode='path')",
+      "test": "ats40_independent_audit.test_independent_adversarial_audit.IndependentAdversarialAuditTests.test_independent_failed_abort_write_fails_closed"
+    },
+    {
+      "error": null,
+      "status": "PASS",
+      "subtest": "(mode='primary')",
+      "test": "ats40_independent_audit.test_independent_adversarial_audit.IndependentAdversarialAuditTests.test_independent_late_commitment_creation_rejected_before_journal"
+    },
+    {
+      "error": null,
+      "status": "PASS",
+      "subtest": "(mode='path')",
+      "test": "ats40_independent_audit.test_independent_adversarial_audit.IndependentAdversarialAuditTests.test_independent_late_commitment_creation_rejected_before_journal"
+    },
+    {
+      "error": null,
+      "status": "PASS",
+      "subtest": "(mode='primary')",
+      "test": "ats40_independent_audit.test_independent_adversarial_audit.IndependentAdversarialAuditTests.test_independent_late_remote_acceptance_aborts_with_no_archive"
+    },
+    {
+      "error": null,
+      "status": "PASS",
+      "subtest": "(mode='path')",
+      "test": "ats40_independent_audit.test_independent_adversarial_audit.IndependentAdversarialAuditTests.test_independent_late_remote_acceptance_aborts_with_no_archive"
+    },
+    {
+      "error": null,
+      "status": "PASS",
+      "subtest": "(mode='primary', stage='commit_after_remote_record')",
+      "test": "ats40_independent_audit.test_independent_adversarial_audit.IndependentAdversarialAuditTests.test_independent_real_sigkill_boundaries_primary_and_path"
+    },
+    {
+      "error": null,
+      "status": "PASS",
+      "subtest": "(mode='primary', stage='commit_after_final_journal')",
+      "test": "ats40_independent_audit.test_independent_adversarial_audit.IndependentAdversarialAuditTests.test_independent_real_sigkill_boundaries_primary_and_path"
+    },
+    {
+      "error": null,
+      "status": "PASS",
+      "subtest": "(mode='path', stage='commit_after_remote_record')",
+      "test": "ats40_independent_audit.test_independent_adversarial_audit.IndependentAdversarialAuditTests.test_independent_real_sigkill_boundaries_primary_and_path"
+    },
+    {
+      "error": null,
+      "status": "PASS",
+      "subtest": "(mode='path', stage='commit_after_final_journal')",
+      "test": "ats40_independent_audit.test_independent_adversarial_audit.IndependentAdversarialAuditTests.test_independent_real_sigkill_boundaries_primary_and_path"
+    },
+    {
+      "error": null,
+      "status": "PASS",
+      "subtest": "(mode='primary')",
+      "test": "ats40_independent_audit.test_independent_adversarial_audit.IndependentAdversarialAuditTests.test_independent_replay_and_tamper_rejected"
+    },
+    {
+      "error": null,
+      "status": "PASS",
+      "subtest": "(mode='path')",
+      "test": "ats40_independent_audit.test_independent_adversarial_audit.IndependentAdversarialAuditTests.test_independent_replay_and_tamper_rejected"
+    }
+  ],
+  "subtests_failed": 0,
+  "subtests_passed": 18,
+  "subtests_total": 18,
+  "test_cases": [
+    {
+      "status": "PASS",
+      "test": "ats40_independent_audit.test_independent_f3_security_property.IndependentF3SecurityPropertyTests.test_backdated_publication_rejected_without_archive_writes"
+    },
+    {
+      "status": "PASS",
+      "test": "ats40_independent_audit.test_independent_f3_security_property.IndependentF3SecurityPropertyTests.test_valid_publication_chronology_accepted"
+    },
+    {
+      "status": "PASS",
+      "test": "ats40_independent_audit.test_independent_adversarial_audit.IndependentAdversarialAuditTests.test_fabricated_precutoff_acceptance_accepted_after_late_remote_push"
+    },
+    {
+      "status": "PASS",
+      "test": "ats40_independent_audit.test_independent_adversarial_audit.IndependentAdversarialAuditTests.test_independent_failed_abort_write_fails_closed"
+    },
+    {
+      "status": "PASS",
+      "test": "ats40_independent_audit.test_independent_adversarial_audit.IndependentAdversarialAuditTests.test_independent_late_commitment_creation_rejected_before_journal"
+    },
+    {
+      "status": "PASS",
+      "test": "ats40_independent_audit.test_independent_adversarial_audit.IndependentAdversarialAuditTests.test_independent_late_remote_acceptance_aborts_with_no_archive"
+    },
+    {
+      "status": "PASS",
+      "test": "ats40_independent_audit.test_independent_adversarial_audit.IndependentAdversarialAuditTests.test_independent_official_pinned_authority_and_remote_gates"
+    },
+    {
+      "status": "PASS",
+      "test": "ats40_independent_audit.test_independent_adversarial_audit.IndependentAdversarialAuditTests.test_independent_real_sigkill_boundaries_primary_and_path"
+    },
+    {
+      "status": "PASS",
+      "test": "ats40_independent_audit.test_independent_adversarial_audit.IndependentAdversarialAuditTests.test_independent_replay_and_tamper_rejected"
+    }
+  ],
+  "tests_ok": true,
+  "tests_run": 9,
+  "version": "ats40-independent-audit-subtests-1.0"
+}

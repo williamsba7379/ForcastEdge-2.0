@@ -1,0 +1,54 @@
+[primary] statement proofs issued at 2026-12-23T20:48:29.005066+00:00 max_ex=2026-12-23T20:48:28+00:00 max_ac=2026-12-23T20:48:28+00:00 cutoff=2026-12-23T20:48:42+00:00 remote_ref_before_push=False
+[primary] pushed remote ref AFTER cutoff at 2026-12-23T20:48:42.614139+00:00: c6ab1f6e6f76ba9ff467ca32152282552adcc1dc	refs/ats40-recovery-commitments/2026/week-17/primary
+{
+  "acceptance_proof_before_cutoff": true,
+  "acceptance_receipt_max_gen_time_utc": "2026-12-23T20:48:28.000Z",
+  "archive_files": [
+    "2026/week-17/lock.json",
+    "2026/week-17/path_shadow.json",
+    "2026/week-17/timestamps.json",
+    "archive_manifest.jsonl"
+  ],
+  "cutoff_utc": "2026-12-23T20:48:42.000Z",
+  "existence_receipt_max_gen_time_utc": "2026-12-23T20:48:28.000Z",
+  "mode": "primary",
+  "precomputed_remote_head_oid": "c6ab1f6e6f76ba9ff467ca32152282552adcc1dc",
+  "recovery_accepted": true,
+  "recovery_error": null,
+  "recovery_fresh_clock_after_cutoff": true,
+  "recovery_fresh_trusted_time_utc": "2026-12-23T20:48:42.943Z",
+  "recovery_status": "recovered",
+  "remote_push_after_cutoff": true,
+  "remote_push_at_utc": "2026-12-23T20:48:42.614Z",
+  "remote_ref_after_push": "c6ab1f6e6f76ba9ff467ca32152282552adcc1dc\trefs/ats40-recovery-commitments/2026/week-17/primary",
+  "remote_ref_present_after_push": true,
+  "remote_ref_present_before_push": false,
+  "statement_issued_at_utc": "2026-12-23T20:48:29.005Z",
+  "vulnerability_confirmed": true
+}
+[path] statement proofs issued at 2026-12-23T20:48:44.826395+00:00 max_ex=2026-12-23T20:48:44+00:00 max_ac=2026-12-23T20:48:44+00:00 cutoff=2026-12-23T20:48:58+00:00 remote_ref_before_push=False
+[path] pushed remote ref AFTER cutoff at 2026-12-23T20:48:58.639461+00:00: b85a88d66f8f6d6ef2cc2f58b7f991fbe4eca7d3	refs/ats40-recovery-commitments/2026/week-17/path
+{
+  "acceptance_proof_before_cutoff": true,
+  "acceptance_receipt_max_gen_time_utc": "2026-12-23T20:48:44.000Z",
+  "archive_files": [
+    "2026/week-17/path_archive.json",
+    "2026/week-17/timestamps.json"
+  ],
+  "cutoff_utc": "2026-12-23T20:48:58.000Z",
+  "existence_receipt_max_gen_time_utc": "2026-12-23T20:48:44.000Z",
+  "mode": "path",
+  "precomputed_remote_head_oid": "b85a88d66f8f6d6ef2cc2f58b7f991fbe4eca7d3",
+  "recovery_accepted": true,
+  "recovery_error": null,
+  "recovery_fresh_clock_after_cutoff": true,
+  "recovery_fresh_trusted_time_utc": "2026-12-23T20:48:59.020Z",
+  "recovery_status": "recovered",
+  "remote_push_after_cutoff": true,
+  "remote_push_at_utc": "2026-12-23T20:48:58.639Z",
+  "remote_ref_after_push": "b85a88d66f8f6d6ef2cc2f58b7f991fbe4eca7d3\trefs/ats40-recovery-commitments/2026/week-17/path",
+  "remote_ref_present_after_push": true,
+  "remote_ref_present_before_push": false,
+  "statement_issued_at_utc": "2026-12-23T20:48:44.826Z",
+  "vulnerability_confirmed": true
+}

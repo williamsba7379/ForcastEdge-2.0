@@ -1,0 +1,254 @@
+{
+  "generated_at_utc": "2026-12-23T20:46:31.000Z",
+  "modules": [
+    "ats40.test_ats40_commitment_security"
+  ],
+  "subtests": [
+    {
+      "error": null,
+      "status": "PASS",
+      "subtest": "(mode='primary')",
+      "test": "ats40.test_ats40_commitment_security.ATS40CommitmentSecurityTests.test_backdated_publication_clock_rejected_before_journal_and_archive"
+    },
+    {
+      "error": null,
+      "status": "PASS",
+      "subtest": "(mode='path')",
+      "test": "ats40.test_ats40_commitment_security.ATS40CommitmentSecurityTests.test_backdated_publication_clock_rejected_before_journal_and_archive"
+    },
+    {
+      "error": null,
+      "status": "PASS",
+      "subtest": "(mode='primary')",
+      "test": "ats40.test_ats40_commitment_security.ATS40CommitmentSecurityTests.test_failed_abort_writes_fail_closed_primary_and_path"
+    },
+    {
+      "error": null,
+      "status": "PASS",
+      "subtest": "(mode='primary', trigger='proof_failure')",
+      "test": "ats40.test_ats40_commitment_security.ATS40CommitmentSecurityTests.test_failed_abort_writes_fail_closed_primary_and_path"
+    },
+    {
+      "error": null,
+      "status": "PASS",
+      "subtest": "(mode='path')",
+      "test": "ats40.test_ats40_commitment_security.ATS40CommitmentSecurityTests.test_failed_abort_writes_fail_closed_primary_and_path"
+    },
+    {
+      "error": null,
+      "status": "PASS",
+      "subtest": "(mode='path', trigger='proof_failure')",
+      "test": "ats40.test_ats40_commitment_security.ATS40CommitmentSecurityTests.test_failed_abort_writes_fail_closed_primary_and_path"
+    },
+    {
+      "error": null,
+      "status": "PASS",
+      "subtest": "(mode='primary')",
+      "test": "ats40.test_ats40_commitment_security.ATS40CommitmentSecurityTests.test_network_delay_late_proof_issuance_fails_closed_primary_and_path"
+    },
+    {
+      "error": null,
+      "status": "PASS",
+      "subtest": "(mode='path')",
+      "test": "ats40.test_ats40_commitment_security.ATS40CommitmentSecurityTests.test_network_delay_late_proof_issuance_fails_closed_primary_and_path"
+    },
+    {
+      "error": null,
+      "status": "PASS",
+      "subtest": "(mode='primary')",
+      "test": "ats40.test_ats40_commitment_security.ATS40CommitmentSecurityTests.test_network_delay_late_remote_acceptance_aborts_primary_and_path"
+    },
+    {
+      "error": null,
+      "status": "PASS",
+      "subtest": "(mode='path')",
+      "test": "ats40.test_ats40_commitment_security.ATS40CommitmentSecurityTests.test_network_delay_late_remote_acceptance_aborts_primary_and_path"
+    },
+    {
+      "error": null,
+      "status": "PASS",
+      "subtest": "(mode='primary', stage='commit_before_draft_journal')",
+      "test": "ats40.test_ats40_commitment_security.ATS40CommitmentSecurityTests.test_real_sigkill_at_every_commitment_boundary_primary_and_path"
+    },
+    {
+      "error": null,
+      "status": "PASS",
+      "subtest": "(mode='primary', stage='commit_after_draft_journal')",
+      "test": "ats40.test_ats40_commitment_security.ATS40CommitmentSecurityTests.test_real_sigkill_at_every_commitment_boundary_primary_and_path"
+    },
+    {
+      "error": null,
+      "status": "PASS",
+      "subtest": "(mode='primary', stage='commit_before_remote_record')",
+      "test": "ats40.test_ats40_commitment_security.ATS40CommitmentSecurityTests.test_real_sigkill_at_every_commitment_boundary_primary_and_path"
+    },
+    {
+      "error": null,
+      "status": "PASS",
+      "subtest": "(mode='primary', stage='commit_after_remote_record')",
+      "test": "ats40.test_ats40_commitment_security.ATS40CommitmentSecurityTests.test_real_sigkill_at_every_commitment_boundary_primary_and_path"
+    },
+    {
+      "error": null,
+      "status": "PASS",
+      "subtest": "(mode='primary', stage='commit_after_readback')",
+      "test": "ats40.test_ats40_commitment_security.ATS40CommitmentSecurityTests.test_real_sigkill_at_every_commitment_boundary_primary_and_path"
+    },
+    {
+      "error": null,
+      "status": "PASS",
+      "subtest": "(mode='primary', stage='commit_after_post_commit_clock')",
+      "test": "ats40.test_ats40_commitment_security.ATS40CommitmentSecurityTests.test_real_sigkill_at_every_commitment_boundary_primary_and_path"
+    },
+    {
+      "error": null,
+      "status": "PASS",
+      "subtest": "(mode='primary', stage='commit_after_existence_proof')",
+      "test": "ats40.test_ats40_commitment_security.ATS40CommitmentSecurityTests.test_real_sigkill_at_every_commitment_boundary_primary_and_path"
+    },
+    {
+      "error": null,
+      "status": "PASS",
+      "subtest": "(mode='primary', stage='commit_after_acceptance_proof')",
+      "test": "ats40.test_ats40_commitment_security.ATS40CommitmentSecurityTests.test_real_sigkill_at_every_commitment_boundary_primary_and_path"
+    },
+    {
+      "error": null,
+      "status": "PASS",
+      "subtest": "(mode='primary', stage='commit_after_authorization_built')",
+      "test": "ats40.test_ats40_commitment_security.ATS40CommitmentSecurityTests.test_real_sigkill_at_every_commitment_boundary_primary_and_path"
+    },
+    {
+      "error": null,
+      "status": "PASS",
+      "subtest": "(mode='primary', stage='commit_after_final_journal')",
+      "test": "ats40.test_ats40_commitment_security.ATS40CommitmentSecurityTests.test_real_sigkill_at_every_commitment_boundary_primary_and_path"
+    },
+    {
+      "error": null,
+      "status": "PASS",
+      "subtest": "(mode='path', stage='commit_before_draft_journal')",
+      "test": "ats40.test_ats40_commitment_security.ATS40CommitmentSecurityTests.test_real_sigkill_at_every_commitment_boundary_primary_and_path"
+    },
+    {
+      "error": null,
+      "status": "PASS",
+      "subtest": "(mode='path', stage='commit_after_draft_journal')",
+      "test": "ats40.test_ats40_commitment_security.ATS40CommitmentSecurityTests.test_real_sigkill_at_every_commitment_boundary_primary_and_path"
+    },
+    {
+      "error": null,
+      "status": "PASS",
+      "subtest": "(mode='path', stage='commit_before_remote_record')",
+      "test": "ats40.test_ats40_commitment_security.ATS40CommitmentSecurityTests.test_real_sigkill_at_every_commitment_boundary_primary_and_path"
+    },
+    {
+      "error": null,
+      "status": "PASS",
+      "subtest": "(mode='path', stage='commit_after_remote_record')",
+      "test": "ats40.test_ats40_commitment_security.ATS40CommitmentSecurityTests.test_real_sigkill_at_every_commitment_boundary_primary_and_path"
+    },
+    {
+      "error": null,
+      "status": "PASS",
+      "subtest": "(mode='path', stage='commit_after_readback')",
+      "test": "ats40.test_ats40_commitment_security.ATS40CommitmentSecurityTests.test_real_sigkill_at_every_commitment_boundary_primary_and_path"
+    },
+    {
+      "error": null,
+      "status": "PASS",
+      "subtest": "(mode='path', stage='commit_after_post_commit_clock')",
+      "test": "ats40.test_ats40_commitment_security.ATS40CommitmentSecurityTests.test_real_sigkill_at_every_commitment_boundary_primary_and_path"
+    },
+    {
+      "error": null,
+      "status": "PASS",
+      "subtest": "(mode='path', stage='commit_after_existence_proof')",
+      "test": "ats40.test_ats40_commitment_security.ATS40CommitmentSecurityTests.test_real_sigkill_at_every_commitment_boundary_primary_and_path"
+    },
+    {
+      "error": null,
+      "status": "PASS",
+      "subtest": "(mode='path', stage='commit_after_acceptance_proof')",
+      "test": "ats40.test_ats40_commitment_security.ATS40CommitmentSecurityTests.test_real_sigkill_at_every_commitment_boundary_primary_and_path"
+    },
+    {
+      "error": null,
+      "status": "PASS",
+      "subtest": "(mode='path', stage='commit_after_authorization_built')",
+      "test": "ats40.test_ats40_commitment_security.ATS40CommitmentSecurityTests.test_real_sigkill_at_every_commitment_boundary_primary_and_path"
+    },
+    {
+      "error": null,
+      "status": "PASS",
+      "subtest": "(mode='path', stage='commit_after_final_journal')",
+      "test": "ats40.test_ats40_commitment_security.ATS40CommitmentSecurityTests.test_real_sigkill_at_every_commitment_boundary_primary_and_path"
+    },
+    {
+      "error": null,
+      "status": "PASS",
+      "subtest": "(mode='primary', stage='before_timestamps')",
+      "test": "ats40.test_ats40_commitment_security.ATS40CommitmentSecurityTests.test_real_sigkill_at_remaining_publication_boundaries"
+    },
+    {
+      "error": null,
+      "status": "PASS",
+      "subtest": "(mode='primary', stage='after_timestamps')",
+      "test": "ats40.test_ats40_commitment_security.ATS40CommitmentSecurityTests.test_real_sigkill_at_remaining_publication_boundaries"
+    },
+    {
+      "error": null,
+      "status": "PASS",
+      "subtest": "(mode='path', stage='path_after_bundle')",
+      "test": "ats40.test_ats40_commitment_security.ATS40CommitmentSecurityTests.test_real_sigkill_at_remaining_publication_boundaries"
+    },
+    {
+      "error": null,
+      "status": "PASS",
+      "subtest": "(mode='primary')",
+      "test": "ats40.test_ats40_commitment_security.ATS40CommitmentSecurityTests.test_replay_and_tampered_authorization_rejected_primary_and_path"
+    },
+    {
+      "error": null,
+      "status": "PASS",
+      "subtest": "(mode='path')",
+      "test": "ats40.test_ats40_commitment_security.ATS40CommitmentSecurityTests.test_replay_and_tampered_authorization_rejected_primary_and_path"
+    }
+  ],
+  "subtests_failed": 0,
+  "subtests_passed": 35,
+  "subtests_total": 35,
+  "test_cases": [
+    {
+      "status": "PASS",
+      "test": "ats40.test_ats40_commitment_security.ATS40CommitmentSecurityTests.test_backdated_publication_clock_rejected_before_journal_and_archive"
+    },
+    {
+      "status": "PASS",
+      "test": "ats40.test_ats40_commitment_security.ATS40CommitmentSecurityTests.test_failed_abort_writes_fail_closed_primary_and_path"
+    },
+    {
+      "status": "PASS",
+      "test": "ats40.test_ats40_commitment_security.ATS40CommitmentSecurityTests.test_network_delay_late_proof_issuance_fails_closed_primary_and_path"
+    },
+    {
+      "status": "PASS",
+      "test": "ats40.test_ats40_commitment_security.ATS40CommitmentSecurityTests.test_network_delay_late_remote_acceptance_aborts_primary_and_path"
+    },
+    {
+      "status": "PASS",
+      "test": "ats40.test_ats40_commitment_security.ATS40CommitmentSecurityTests.test_real_sigkill_at_every_commitment_boundary_primary_and_path"
+    },
+    {
+      "status": "PASS",
+      "test": "ats40.test_ats40_commitment_security.ATS40CommitmentSecurityTests.test_real_sigkill_at_remaining_publication_boundaries"
+    },
+    {
+      "status": "PASS",
+      "test": "ats40.test_ats40_commitment_security.ATS40CommitmentSecurityTests.test_replay_and_tampered_authorization_rejected_primary_and_path"
+    }
+  ],
+  "tests_ok": true,
+  "tests_run": 7,
+  "version": "ats40-independent-audit-subtests-1.0"
+}

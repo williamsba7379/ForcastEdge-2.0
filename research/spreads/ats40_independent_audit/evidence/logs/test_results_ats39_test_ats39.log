@@ -1,0 +1,12 @@
+test_01_protocol_approval_prospective_and_docs (ats39.test_ats39.ATS39Tests.test_01_protocol_approval_prospective_and_docs) ... ok
+test_02_policy_accepts_both_consistent_pairs_and_fails_closed (ats39.test_ats39.ATS39Tests.test_02_policy_accepts_both_consistent_pairs_and_fails_closed) ... ok
+test_03_runtime_publication_verification_and_grade_gates (ats39.test_ats39.ATS39Tests.test_03_runtime_publication_verification_and_grade_gates) ... ok
+test_04_standalone_build_repairs_paths_and_metadata (ats39.test_ats39.ATS39Tests.test_04_standalone_build_repairs_paths_and_metadata) ... ok
+test_05_standalone_failure_scenarios (ats39.test_ats39.ATS39Tests.test_05_standalone_failure_scenarios) ... ok
+test_06_schedule_weeks_17_18_and_failure_scenarios (ats39.test_ats39.ATS39Tests.test_06_schedule_weeks_17_18_and_failure_scenarios) ... ok
+test_07_live_integration_and_standalone_failure_if_configured (ats39.test_ats39.ATS39Tests.test_07_live_integration_and_standalone_failure_if_configured) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 8.555s
+
+OK

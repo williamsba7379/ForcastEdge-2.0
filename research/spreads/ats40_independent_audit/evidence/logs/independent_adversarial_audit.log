@@ -1,0 +1,84 @@
+test_fabricated_precutoff_acceptance_accepted_after_late_remote_push (ats40_independent_audit.test_independent_adversarial_audit.IndependentAdversarialAuditTests.test_fabricated_precutoff_acceptance_accepted_after_late_remote_push) ... [primary] statement proofs issued at 2026-12-23T20:43:20.088502+00:00 max_ex=2026-12-23T20:43:19+00:00 max_ac=2026-12-23T20:43:19+00:00 cutoff=2026-12-23T20:43:33+00:00 remote_ref_before_push=False
+[primary] pushed remote ref AFTER cutoff at 2026-12-23T20:43:33.699736+00:00: 4f3bb5b68255dfed0caa4db52d50fd98748a91ba	refs/ats40-recovery-commitments/2026/week-17/primary
+{
+  "acceptance_proof_before_cutoff": true,
+  "acceptance_receipt_max_gen_time_utc": "2026-12-23T20:43:19.000Z",
+  "archive_files": [
+    "2026/week-17/lock.json",
+    "2026/week-17/path_shadow.json",
+    "2026/week-17/timestamps.json",
+    "archive_manifest.jsonl"
+  ],
+  "cutoff_utc": "2026-12-23T20:43:33.000Z",
+  "existence_receipt_max_gen_time_utc": "2026-12-23T20:43:19.000Z",
+  "mode": "primary",
+  "precomputed_remote_head_oid": "4f3bb5b68255dfed0caa4db52d50fd98748a91ba",
+  "recovery_accepted": true,
+  "recovery_error": null,
+  "recovery_fresh_clock_after_cutoff": true,
+  "recovery_fresh_trusted_time_utc": "2026-12-23T20:43:34.204Z",
+  "recovery_status": "recovered",
+  "remote_push_after_cutoff": true,
+  "remote_push_at_utc": "2026-12-23T20:43:33.699Z",
+  "remote_ref_after_push": "4f3bb5b68255dfed0caa4db52d50fd98748a91ba\trefs/ats40-recovery-commitments/2026/week-17/primary",
+  "remote_ref_present_after_push": true,
+  "remote_ref_present_before_push": false,
+  "statement_issued_at_utc": "2026-12-23T20:43:20.088Z",
+  "vulnerability_confirmed": true
+}
+[path] statement proofs issued at 2026-12-23T20:43:42.103981+00:00 max_ex=2026-12-23T20:43:41+00:00 max_ac=2026-12-23T20:43:41+00:00 cutoff=2026-12-23T20:43:50+00:00 remote_ref_before_push=False
+[path] pushed remote ref AFTER cutoff at 2026-12-23T20:43:50.510749+00:00: e62bd4e818e7b9b384d5febb381efeac89046bf2	refs/ats40-recovery-commitments/2026/week-17/path
+{
+  "acceptance_proof_before_cutoff": true,
+  "acceptance_receipt_max_gen_time_utc": "2026-12-23T20:43:41.000Z",
+  "archive_files": [
+    "2026/week-17/path_archive.json",
+    "2026/week-17/timestamps.json"
+  ],
+  "cutoff_utc": "2026-12-23T20:43:50.000Z",
+  "existence_receipt_max_gen_time_utc": "2026-12-23T20:43:41.000Z",
+  "mode": "path",
+  "precomputed_remote_head_oid": "e62bd4e818e7b9b384d5febb381efeac89046bf2",
+  "recovery_accepted": true,
+  "recovery_error": null,
+  "recovery_fresh_clock_after_cutoff": true,
+  "recovery_fresh_trusted_time_utc": "2026-12-23T20:43:50.979Z",
+  "recovery_status": "recovered",
+  "remote_push_after_cutoff": true,
+  "remote_push_at_utc": "2026-12-23T20:43:50.510Z",
+  "remote_ref_after_push": "e62bd4e818e7b9b384d5febb381efeac89046bf2\trefs/ats40-recovery-commitments/2026/week-17/path",
+  "remote_ref_present_after_push": true,
+  "remote_ref_present_before_push": false,
+  "statement_issued_at_utc": "2026-12-23T20:43:42.103Z",
+  "vulnerability_confirmed": true
+}
+ok
+test_independent_failed_abort_write_fails_closed (ats40_independent_audit.test_independent_adversarial_audit.IndependentAdversarialAuditTests.test_independent_failed_abort_write_fails_closed) ... ok
+test_independent_late_commitment_creation_rejected_before_journal (ats40_independent_audit.test_independent_adversarial_audit.IndependentAdversarialAuditTests.test_independent_late_commitment_creation_rejected_before_journal) ... ok
+test_independent_late_remote_acceptance_aborts_with_no_archive (ats40_independent_audit.test_independent_adversarial_audit.IndependentAdversarialAuditTests.test_independent_late_remote_acceptance_aborts_with_no_archive) ... 
+  test_independent_late_remote_acceptance_aborts_with_no_archive (ats40_independent_audit.test_independent_adversarial_audit.IndependentAdversarialAuditTests.test_independent_late_remote_acceptance_aborts_with_no_archive) (mode='primary') ... FAIL
+  test_independent_late_remote_acceptance_aborts_with_no_archive (ats40_independent_audit.test_independent_adversarial_audit.IndependentAdversarialAuditTests.test_independent_late_remote_acceptance_aborts_with_no_archive) (mode='path') ... FAIL
+test_independent_official_pinned_authority_and_remote_gates (ats40_independent_audit.test_independent_adversarial_audit.IndependentAdversarialAuditTests.test_independent_official_pinned_authority_and_remote_gates) ... ok
+test_independent_real_sigkill_boundaries_primary_and_path (ats40_independent_audit.test_independent_adversarial_audit.IndependentAdversarialAuditTests.test_independent_real_sigkill_boundaries_primary_and_path) ... ok
+test_independent_replay_and_tamper_rejected (ats40_independent_audit.test_independent_adversarial_audit.IndependentAdversarialAuditTests.test_independent_replay_and_tamper_rejected) ... ok
+
+======================================================================
+FAIL: test_independent_late_remote_acceptance_aborts_with_no_archive (ats40_independent_audit.test_independent_adversarial_audit.IndependentAdversarialAuditTests.test_independent_late_remote_acceptance_aborts_with_no_archive) (mode='primary')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7ea56122bc2648ad4a96f3a9/forecastedge-ats40-independent-certification-audit/research/spreads/ats40_independent_audit/test_independent_adversarial_audit.py", line 202, in test_independent_late_remote_acceptance_aborts_with_no_archive
+    self.assertTrue(any(
+AssertionError: False is not true : ['refs/ats40-recovery-commitments/2026/week-17/primary', 'refs/ats40-recovery-commitments/2026/week-17/primary-abort', 'refs/audit-adv-reservations/2026/week-17']
+
+======================================================================
+FAIL: test_independent_late_remote_acceptance_aborts_with_no_archive (ats40_independent_audit.test_independent_adversarial_audit.IndependentAdversarialAuditTests.test_independent_late_remote_acceptance_aborts_with_no_archive) (mode='path')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/chats/7ea56122bc2648ad4a96f3a9/forecastedge-ats40-independent-certification-audit/research/spreads/ats40_independent_audit/test_independent_adversarial_audit.py", line 202, in test_independent_late_remote_acceptance_aborts_with_no_archive
+    self.assertTrue(any(
+AssertionError: False is not true : ['refs/ats40-recovery-commitments/2026/week-17/path', 'refs/ats40-recovery-commitments/2026/week-17/path-abort', 'refs/audit-adv-reservations/2026/week-17']
+
+----------------------------------------------------------------------
+Ran 7 tests in 60.583s
+
+FAILED (failures=2)

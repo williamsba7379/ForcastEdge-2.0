@@ -1,0 +1,69 @@
+test_backdated_publication_rejected_without_archive_writes (ats40_independent_audit.test_independent_f3_security_property.IndependentF3SecurityPropertyTests.test_backdated_publication_rejected_without_archive_writes) ... ok
+test_valid_publication_chronology_accepted (ats40_independent_audit.test_independent_f3_security_property.IndependentF3SecurityPropertyTests.test_valid_publication_chronology_accepted) ... ok
+test_fabricated_precutoff_acceptance_accepted_after_late_remote_push (ats40_independent_audit.test_independent_adversarial_audit.IndependentAdversarialAuditTests.test_fabricated_precutoff_acceptance_accepted_after_late_remote_push) ... [primary] statement proofs issued at 2026-12-23T20:47:02.495251+00:00 max_ex=2026-12-23T20:47:02+00:00 max_ac=2026-12-23T20:47:02+00:00 cutoff=2026-12-23T20:47:16+00:00 remote_ref_before_push=False
+[primary] pushed remote ref AFTER cutoff at 2026-12-23T20:47:16.507799+00:00: 42d1b0ebae4d3a1a17685dbc26caf305318be474	refs/ats40-recovery-commitments/2026/week-17/primary
+{
+  "acceptance_proof_before_cutoff": true,
+  "acceptance_receipt_max_gen_time_utc": "2026-12-23T20:47:02.000Z",
+  "archive_files": [
+    "2026/week-17/lock.json",
+    "2026/week-17/path_shadow.json",
+    "2026/week-17/timestamps.json",
+    "archive_manifest.jsonl"
+  ],
+  "cutoff_utc": "2026-12-23T20:47:16.000Z",
+  "existence_receipt_max_gen_time_utc": "2026-12-23T20:47:02.000Z",
+  "mode": "primary",
+  "precomputed_remote_head_oid": "42d1b0ebae4d3a1a17685dbc26caf305318be474",
+  "recovery_accepted": true,
+  "recovery_error": null,
+  "recovery_fresh_clock_after_cutoff": true,
+  "recovery_fresh_trusted_time_utc": "2026-12-23T20:47:16.904Z",
+  "recovery_status": "recovered",
+  "remote_push_after_cutoff": true,
+  "remote_push_at_utc": "2026-12-23T20:47:16.507Z",
+  "remote_ref_after_push": "42d1b0ebae4d3a1a17685dbc26caf305318be474\trefs/ats40-recovery-commitments/2026/week-17/primary",
+  "remote_ref_present_after_push": true,
+  "remote_ref_present_before_push": false,
+  "statement_issued_at_utc": "2026-12-23T20:47:02.495Z",
+  "vulnerability_confirmed": true
+}
+[path] statement proofs issued at 2026-12-23T20:47:19.551384+00:00 max_ex=2026-12-23T20:47:19+00:00 max_ac=2026-12-23T20:47:19+00:00 cutoff=2026-12-23T20:47:33+00:00 remote_ref_before_push=False
+[path] pushed remote ref AFTER cutoff at 2026-12-23T20:47:33.566664+00:00: 7abcea08ff652f29269659288904f046bf6969d4	refs/ats40-recovery-commitments/2026/week-17/path
+{
+  "acceptance_proof_before_cutoff": true,
+  "acceptance_receipt_max_gen_time_utc": "2026-12-23T20:47:19.000Z",
+  "archive_files": [
+    "2026/week-17/path_archive.json",
+    "2026/week-17/timestamps.json"
+  ],
+  "cutoff_utc": "2026-12-23T20:47:33.000Z",
+  "existence_receipt_max_gen_time_utc": "2026-12-23T20:47:19.000Z",
+  "mode": "path",
+  "precomputed_remote_head_oid": "7abcea08ff652f29269659288904f046bf6969d4",
+  "recovery_accepted": true,
+  "recovery_error": null,
+  "recovery_fresh_clock_after_cutoff": true,
+  "recovery_fresh_trusted_time_utc": "2026-12-23T20:47:34.026Z",
+  "recovery_status": "recovered",
+  "remote_push_after_cutoff": true,
+  "remote_push_at_utc": "2026-12-23T20:47:33.566Z",
+  "remote_ref_after_push": "7abcea08ff652f29269659288904f046bf6969d4\trefs/ats40-recovery-commitments/2026/week-17/path",
+  "remote_ref_present_after_push": true,
+  "remote_ref_present_before_push": false,
+  "statement_issued_at_utc": "2026-12-23T20:47:19.551Z",
+  "vulnerability_confirmed": true
+}
+ok
+test_independent_failed_abort_write_fails_closed (ats40_independent_audit.test_independent_adversarial_audit.IndependentAdversarialAuditTests.test_independent_failed_abort_write_fails_closed) ... ok
+test_independent_late_commitment_creation_rejected_before_journal (ats40_independent_audit.test_independent_adversarial_audit.IndependentAdversarialAuditTests.test_independent_late_commitment_creation_rejected_before_journal) ... ok
+test_independent_late_remote_acceptance_aborts_with_no_archive (ats40_independent_audit.test_independent_adversarial_audit.IndependentAdversarialAuditTests.test_independent_late_remote_acceptance_aborts_with_no_archive) ... ok
+test_independent_official_pinned_authority_and_remote_gates (ats40_independent_audit.test_independent_adversarial_audit.IndependentAdversarialAuditTests.test_independent_official_pinned_authority_and_remote_gates) ... ok
+test_independent_real_sigkill_boundaries_primary_and_path (ats40_independent_audit.test_independent_adversarial_audit.IndependentAdversarialAuditTests.test_independent_real_sigkill_boundaries_primary_and_path) ... ok
+test_independent_replay_and_tamper_rejected (ats40_independent_audit.test_independent_adversarial_audit.IndependentAdversarialAuditTests.test_independent_replay_and_tamper_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 63.765s
+
+OK
+AUDIT_CAPTURE 9 tests, 18 / 18 subtests; tests_ok True

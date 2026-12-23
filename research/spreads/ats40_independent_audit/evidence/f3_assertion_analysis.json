@@ -1,0 +1,63 @@
+{
+  "audited_commit": "a2e9d62dff5d0a0acff8a144e4beb9b6430f246a",
+  "conclusion": "Original F3 assertion confirmed defective and unsatisfiable by construction. Original 48/49 result is reported separately. Corrected independent security-property result is PASS: backdated publication is rejected with no archive, and valid publication chronology is accepted.",
+  "generated_at_utc": "2026-12-23T20:49:50.000Z",
+  "no_bet": "NO BET",
+  "old_failed_checks_now_pass": {
+    "F1_late_commitment.late_commit_path_no_late_archive_files": true,
+    "F1_late_commitment.late_commit_path_recovery_rejected_after_cutoff_commit": true,
+    "F1_late_commitment.late_commit_primary_no_late_archive_files": true,
+    "F1_late_commitment.late_commit_primary_recovery_rejected_after_cutoff_commit": true,
+    "F2_sigkill_gap.sigkill_gap_path_no_late_archive_files": true,
+    "F2_sigkill_gap.sigkill_gap_path_recovery_rejected_before_write": true,
+    "F2_sigkill_gap.sigkill_gap_primary_no_late_archive_files": true,
+    "F2_sigkill_gap.sigkill_gap_primary_recovery_rejected_before_write": true,
+    "F3_timestamp_authenticity.timestamp_backdated_publication_before_receipts_rejected": true,
+    "F3_timestamp_authenticity.timestamp_publication_time_not_before_receipt_gen_time": false,
+    "F4_remote_abort.abort_write_failure_recovery_rejected_before_write": true
+  },
+  "old_failed_now_pass_count": 10,
+  "old_failed_total": 11,
+  "original_f3_assertion": {
+    "assertion_result": false,
+    "code_expression": "forged_dt >= min_gen (adversarial_audit.py line 552)",
+    "fixture_forged_expression": "forged_pub = zulu(ctx[\"lock_dt\"] + timedelta(minutes=1)) (line 525)",
+    "fixture_lock_expression": "lock_dt = now_dt - timedelta(minutes=5); now_dt = real_now + timedelta(seconds=8) (_base_inputs lines 92-94)",
+    "forged_publication_time_utc": "2026-12-23T20:31:54.000Z",
+    "forged_seconds_before_first_receipt": 232.0,
+    "name": "F3_timestamp_authenticity.timestamp_publication_time_not_before_receipt_gen_time",
+    "publication_is_minutes_before_first_receipt": true,
+    "reason": "The fixture fixes forged_pub at lock_dt+1min, while real_now at test start makes lock_dt = real_now-292s, so forged_pub = real_now-232s. The two synthetic RFC3161 receipts are issued later during the test and are cryptographically verified. Thus forged_pub is always about 232 seconds before min(receipt genTime), and forged_dt >= min_gen is always false for any implementation that issues receipts after the fixture sets lock_dt. No recovery implementation can change the fixture values.",
+    "receipt_gen_times_utc": [
+      "2026-12-23T20:35:46.000Z",
+      "2026-12-23T20:35:46.000Z"
+    ],
+    "unsatisfiable_by_construction": true
+  },
+  "original_harness_file": "research/spreads/ats40_audit/adversarial_audit.py",
+  "original_harness_sha256": "b355455d61191f16044c3cd3627b1d3488497551d7eb7758c274c0d13813d3f2",
+  "original_result": {
+    "check_count": 49,
+    "check_names_identical": true,
+    "checks_passed": 48,
+    "failed_checks": [
+      "F3_timestamp_authenticity.timestamp_publication_time_not_before_receipt_gen_time"
+    ],
+    "status": "FAIL"
+  },
+  "paired_f3_property": {
+    "attack_archive_files": [],
+    "attack_bundle_published_at_utc": null,
+    "attack_recovery_error": "recovery journal commitment mismatch or tampered frozen bytes",
+    "backdated_attack_rejected_without_archive": true,
+    "independent_log": "evidence/logs/independent_audit_suite.log",
+    "independent_result": "2 tests OK; 4 primary/Path subtests PASS (backdated rejected; valid chronology accepted)",
+    "independent_security_property_test": "ats40_independent_audit/test_independent_f3_security_property.py",
+    "independent_subtests_file": "evidence/independent_audit_subtests.json",
+    "original_paired_check": "F3_timestamp_authenticity.timestamp_backdated_publication_before_receipts_rejected",
+    "original_paired_check_result": true,
+    "security_property_holds": true
+  },
+  "research_only": true,
+  "version": "ats40-independent-f3-analysis-1.0"
+}

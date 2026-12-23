@@ -1,0 +1,252 @@
+{
+  "details": {
+    "binding": {
+      "binding_sha256": "6f6b92d3c4fcba1b789371db113412eb21c7065b375df44ca70d3ccda9301cc3",
+      "evidence_manifest_sha256": "68d29948861990b3062ee3d7d0ca1adadb0e48bda761482795d8c090fdd02de2",
+      "feature_snapshot_sha256": "84de56ca57d61be48e40939e7f867aef6c9d4c6af326f6174dda259670cdeb15",
+      "game_ids_sha256": "f6ea9274727e01642aea539e8cc1cdadc1e16a1fb16c33e872c5d4ed2ec2715a",
+      "lock_sha256": "c881477172ecea5c7111993c27f7d12989df1b371f550b7673082a50d21c77d9",
+      "market_snapshot_rows": 16,
+      "market_snapshot_sha256": "4d705c9d72f80e8ea9da8d1b5d5e2209bcd8d995b243c542f010c368cb2bf758",
+      "model_versions": [
+        {
+          "model": "path",
+          "protocol_file": "ats31/protocol_2027.md",
+          "protocol_sha256": "9cb2b239d7c9328dd41e8318564f949b9beec783f28067d930fc82d86cd7dc26",
+          "required_feature_blocks": [
+            "core",
+            "movement",
+            "path"
+          ],
+          "role": "research_shadow_only_original_2027_protocol_preserved",
+          "source_files": {
+            "ats3/models.py": "130bac042d80123181499d20d8d9b95fc3c88ec83e16ed51996014a1e8e34c6d",
+            "ats31/models.py": "7584c0f76041e54065162ac9a4ba95ae7e03b0b2d07ea8bdbd6e4c63c858ca90"
+          },
+          "spec": [
+            "movement",
+            "path"
+          ],
+          "version": "ats31_path_locked"
+        },
+        {
+          "model": "movement",
+          "protocol_file": null,
+          "protocol_sha256": null,
+          "required_feature_blocks": [
+            "core",
+            "movement"
+          ],
+          "role": "secondary_baseline",
+          "source_files": {
+            "ats3/models.py": "130bac042d80123181499d20d8d9b95fc3c88ec83e16ed51996014a1e8e34c6d",
+            "ats33/models.py": "aabfa5baba67914fa7ebdde24a173c760548b9b23ab6e4fe0e0eed255b149471",
+            "ats34/models.py": "c326db81627cd6c0c83fa1f2e5efc777fe1f929b67957fe961c1664afbe22088"
+          },
+          "spec": [
+            "movement"
+          ],
+          "version": "ats34_fixed_secondary_set"
+        },
+        {
+          "model": "ats33_market_disruption",
+          "protocol_file": null,
+          "protocol_sha256": null,
+          "required_feature_blocks": [
+            "core",
+            "movement",
+            "disruption"
+          ],
+          "role": "secondary_challenger",
+          "source_files": {
+            "ats3/models.py": "130bac042d80123181499d20d8d9b95fc3c88ec83e16ed51996014a1e8e34c6d",
+            "ats33/models.py": "aabfa5baba67914fa7ebdde24a173c760548b9b23ab6e4fe0e0eed255b149471",
+            "ats34/models.py": "c326db81627cd6c0c83fa1f2e5efc777fe1f929b67957fe961c1664afbe22088"
+          },
+          "spec": [
+            "movement",
+            "disruption"
+          ],
+          "version": "ats33_fixed_preregistered"
+        },
+        {
+          "model": "ats33_market_agreement_only",
+          "protocol_file": null,
+          "protocol_sha256": null,
+          "required_feature_blocks": [
+            "core",
+            "movement",
+            "agreement"
+          ],
+          "role": "secondary_challenger",
+          "source_files": {
+            "ats3/models.py": "130bac042d80123181499d20d8d9b95fc3c88ec83e16ed51996014a1e8e34c6d",
+            "ats33/models.py": "aabfa5baba67914fa7ebdde24a173c760548b9b23ab6e4fe0e0eed255b149471",
+            "ats34/models.py": "c326db81627cd6c0c83fa1f2e5efc777fe1f929b67957fe961c1664afbe22088"
+          },
+          "spec": [
+            "movement",
+            "agreement"
+          ],
+          "version": "ats33_fixed_preregistered"
+        },
+        {
+          "model": "ats32_market_trenches",
+          "protocol_file": null,
+          "protocol_sha256": null,
+          "required_feature_blocks": [
+            "core",
+            "movement",
+            "trenches"
+          ],
+          "role": "secondary_challenger",
+          "source_files": {
+            "ats3/models.py": "130bac042d80123181499d20d8d9b95fc3c88ec83e16ed51996014a1e8e34c6d",
+            "ats32/models.py": "01902ed813d322169f6fed00102db46a665556a184e3983b8435cd917eb5506b",
+            "ats34/models.py": "c326db81627cd6c0c83fa1f2e5efc777fe1f929b67957fe961c1664afbe22088"
+          },
+          "spec": [
+            "movement",
+            "trenches"
+          ],
+          "version": "ats32_fixed_locked"
+        }
+      ],
+      "model_versions_sha256": "91991e8a6a8d64a0bc9d9ec13441acd602f0699f78a260ac429ced5ae7edb0bc",
+      "path_shadow_sha256": "d9fb2632d2b16af83f5f003a6f2288e031ed56d17f032fcacd729e1a12f747db",
+      "schedule_sha256": "a4f7f981af603c04dc4eeb565f6f531cc35636c606eb294e7bf6899becfa04ee"
+    },
+    "path_archive": {
+      "path_archive_sha256": "f1b40577f5d43482ff1181479da73ab1463c3a1f87624aef1402eba707c6abf5",
+      "path_binding_sha256": "2a573ae1142047f231aebed4a292f55481fdf397cd7eea41ef7b74ad3cccf835",
+      "path_timestamps_bundle_sha256": "3d2672757ec1d5a9b89cfdaaaf2cf8d85027b46bac88938c1da74e597849dcd1",
+      "receipt_authorities": [
+        "freetsa",
+        "digicert"
+      ],
+      "source_lock_sha256": "c881477172ecea5c7111993c27f7d12989df1b371f550b7673082a50d21c77d9"
+    },
+    "remote_refs": {
+      "audit": "779781895536046dd4216cc318888cae88144534",
+      "dev": "56172bc365918d6ad22f077d93dd3721d8e86c8e",
+      "live_evidence": "28c007ac5ae9c0fb5e901fb0074e9e961581b441",
+      "path_reservation": "9733a6f9cf42d4b91471b1764e5d5d71ec5f2310",
+      "primary_reservation": "fd1884e75276a830dfe93934c7ccd769dcff0f5d"
+    },
+    "roots": {
+      "digicert": {
+        "cert_source": "http://cacerts.digicert.com/DigiCertTrustedRootG4.crt",
+        "der_sha256": "552f7bdcf1a7af9e6ce672017f4f12abf77240c78e761ac203d1d9d20ac89988",
+        "endpoint": "http://timestamp.digicert.com",
+        "operator": "DigiCert, Inc."
+      },
+      "freetsa": {
+        "cert_source": "https://freetsa.org/files/cacert.pem",
+        "der_sha256": "a6379e7cecc05faa3cbf076013d745e327bbbaa38c0b9af22469d4701d18aabc",
+        "endpoint": "https://freetsa.org/tsr",
+        "operator": "Free TSA"
+      },
+      "globalsign": {
+        "cert_source": "https://secure.globalsign.com/cacert/root-r6.crt",
+        "der_sha256": "2cabeafe37d06ca22aba7391c0033d25982952c453647349763a3ab5ad6ccf69",
+        "endpoint": "http://timestamp.globalsign.com/tsa/r6advanced1",
+        "operator": "GlobalSign nv-sa"
+      },
+      "sectigo": {
+        "cert_source": "http://crt.sectigo.com/USERTrustRSACertificationAuthority.crt",
+        "der_sha256": "e793c9b02fd8aa13e21c31228accb08119643b749c898964b1746d46c3d4cbd2",
+        "endpoint": "https://timestamp.sectigo.com",
+        "operator": "Sectigo Limited"
+      }
+    },
+    "schedule": {
+      "calendar_2027_but_season_2026": true,
+      "isolated_only": true,
+      "late_capture_record_sha256": "41345320e91cdf438039e0e5c158b07df7a08c081371b9990607bb94d700b2b5",
+      "late_capture_retrieved_at_utc": "2026-12-23T08:55:38.415Z",
+      "late_snapshot_sha256": "1c39c370bbccc067995f96afff6c0c52c4b9938c02fcf67de0bb5b4be8e696a8",
+      "production_schedule_modified": false,
+      "production_schedule_sha256": "cb16f1dd12ca0b1989b8573b2170680179d132eb54368d53c32898bea95f9351",
+      "production_schedule_weeks_present": [
+        15,
+        16
+      ],
+      "weeks": {
+        "week16": {
+          "coverage_games_match": true,
+          "coverage_kickoffs_match": true,
+          "coverage_market_fields_populated_count": 0,
+          "coverage_metadata_match": true,
+          "coverage_source_record_matches": true,
+          "espn_ids_valid": true,
+          "first_kickoff_utc_matches_coverage": true,
+          "game_ids_valid": true,
+          "gamedays": [
+            "2026-12-24",
+            "2026-12-25",
+            "2026-12-26",
+            "2026-12-27",
+            "2026-12-28"
+          ],
+          "games": 16,
+          "kickoff_first_utc": "2026-12-25T01:15:00.000Z",
+          "kickoff_last_utc": "2026-12-29T01:15:00.000Z",
+          "last_kickoff_utc_matches_coverage": true,
+          "teams": 32,
+          "unique_espn_ids": 16,
+          "unique_game_ids": 16
+        },
+        "week17": {
+          "coverage_games_match": true,
+          "coverage_kickoffs_match": true,
+          "coverage_market_fields_populated_count": 16,
+          "coverage_metadata_match": true,
+          "coverage_source_record_matches": true,
+          "espn_ids_valid": true,
+          "first_kickoff_utc_matches_coverage": true,
+          "game_ids_valid": true,
+          "gamedays": [
+            "2026-12-31",
+            "2027-01-03",
+            "2027-01-04"
+          ],
+          "games": 16,
+          "kickoff_first_utc": "2027-01-01T01:15:00.000Z",
+          "kickoff_last_utc": "2027-01-05T01:15:00.000Z",
+          "last_kickoff_utc_matches_coverage": true,
+          "teams": 32,
+          "unique_espn_ids": 16,
+          "unique_game_ids": 16
+        },
+        "week18": {
+          "coverage_games_match": true,
+          "coverage_kickoffs_match": true,
+          "coverage_market_fields_populated_count": 0,
+          "coverage_metadata_match": true,
+          "coverage_source_record_matches": true,
+          "espn_ids_valid": true,
+          "first_kickoff_utc_matches_coverage": true,
+          "game_ids_valid": true,
+          "gamedays": [
+            "2027-01-10"
+          ],
+          "games": 16,
+          "kickoff_first_utc": "2027-01-10T18:00:00.000Z",
+          "kickoff_last_utc": "2027-01-10T18:00:00.000Z",
+          "last_kickoff_utc_matches_coverage": true,
+          "teams": 32,
+          "unique_espn_ids": 16,
+          "unique_game_ids": 16
+        }
+      }
+    }
+  },
+  "result_file": "/workspace/chats/7ea56122bc2648ad4a96f3a9/forecastedge-ats40-independent-certification-audit/research/spreads/ats40_independent_audit/evidence/independent_audit_211.json",
+  "summary": {
+    "all_passed": true,
+    "failed": 0,
+    "failed_checks": [],
+    "passed": 211,
+    "total": 211
+  }
+}

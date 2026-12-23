@@ -1,0 +1,13 @@
+test_backdated_publication_clock_rejected_before_journal_and_archive (ats40.test_ats40_commitment_security.ATS40CommitmentSecurityTests.test_backdated_publication_clock_rejected_before_journal_and_archive) ... ok
+test_failed_abort_writes_fail_closed_primary_and_path (ats40.test_ats40_commitment_security.ATS40CommitmentSecurityTests.test_failed_abort_writes_fail_closed_primary_and_path) ... ok
+test_network_delay_late_proof_issuance_fails_closed_primary_and_path (ats40.test_ats40_commitment_security.ATS40CommitmentSecurityTests.test_network_delay_late_proof_issuance_fails_closed_primary_and_path) ... ok
+test_network_delay_late_remote_acceptance_aborts_primary_and_path (ats40.test_ats40_commitment_security.ATS40CommitmentSecurityTests.test_network_delay_late_remote_acceptance_aborts_primary_and_path) ... ok
+test_real_sigkill_at_every_commitment_boundary_primary_and_path (ats40.test_ats40_commitment_security.ATS40CommitmentSecurityTests.test_real_sigkill_at_every_commitment_boundary_primary_and_path) ... ok
+test_real_sigkill_at_remaining_publication_boundaries (ats40.test_ats40_commitment_security.ATS40CommitmentSecurityTests.test_real_sigkill_at_remaining_publication_boundaries) ... ok
+test_replay_and_tampered_authorization_rejected_primary_and_path (ats40.test_ats40_commitment_security.ATS40CommitmentSecurityTests.test_replay_and_tampered_authorization_rejected_primary_and_path) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 96.630s
+
+OK
+AUDIT_CAPTURE 7 tests, 35 / 35 subtests; tests_ok True

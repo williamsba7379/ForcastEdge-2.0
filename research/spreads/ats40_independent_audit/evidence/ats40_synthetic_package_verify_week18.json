@@ -1,0 +1,877 @@
+{
+  "binding": {
+    "sha256": "3340308640dd51d6b3ba8687a5cc62618e8e06706d8f72def967caf3ba614959"
+  },
+  "checks": [
+    {
+      "detail": {
+        "season": 2026,
+        "week": 18,
+        "week_rel": "2026/week-18"
+      },
+      "name": "package.week_parameters",
+      "ok": true
+    },
+    {
+      "detail": {
+        "files": 21
+      },
+      "name": "package.file_hash_manifest",
+      "ok": true
+    },
+    {
+      "detail": {
+        "allowed": true,
+        "approval": "USER_APPROVED_OPTION_B_PROSPECTIVE_ONLY",
+        "approved_date_utc": "2026-12-23",
+        "disclosure_required": true,
+        "human_evidence_review_performed": false,
+        "human_evidence_review_status": "NOT_PERFORMED",
+        "note": "Human-review absence is explicitly disclosed and permitted only by the approved prospective ATS 3.9 policy. This is not human review and must not be described as human review.",
+        "policy": "DISCLOSED_ABSENCE_ALLOWED",
+        "prospective_only": true,
+        "retroactive_application": false,
+        "version": "ats39-human-review-policy-1.0"
+      },
+      "name": "human_review.timestamps",
+      "ok": true
+    },
+    {
+      "detail": {
+        "allowed": true,
+        "approval": "USER_APPROVED_OPTION_B_PROSPECTIVE_ONLY",
+        "approved_date_utc": "2026-12-23",
+        "disclosure_required": true,
+        "human_evidence_review_performed": false,
+        "human_evidence_review_status": "NOT_PERFORMED",
+        "note": "Human-review absence is explicitly disclosed and permitted only by the approved prospective ATS 3.9 policy. This is not human review and must not be described as human review.",
+        "policy": "DISCLOSED_ABSENCE_ALLOWED",
+        "prospective_only": true,
+        "retroactive_application": false,
+        "version": "ats39-human-review-policy-1.0"
+      },
+      "name": "human_review.path_timestamps",
+      "ok": true
+    },
+    {
+      "detail": {
+        "allowed": true,
+        "approval": "USER_APPROVED_OPTION_B_PROSPECTIVE_ONLY",
+        "approved_date_utc": "2026-12-23",
+        "disclosure_required": true,
+        "human_evidence_review_performed": false,
+        "human_evidence_review_status": "NOT_PERFORMED",
+        "note": "Human-review absence is explicitly disclosed and permitted only by the approved prospective ATS 3.9 policy. This is not human review and must not be described as human review.",
+        "policy": "DISCLOSED_ABSENCE_ALLOWED",
+        "prospective_only": true,
+        "retroactive_application": false,
+        "version": "ats39-human-review-policy-1.0"
+      },
+      "name": "human_review.published",
+      "ok": true
+    },
+    {
+      "detail": {
+        "allowed": true,
+        "approval": "USER_APPROVED_OPTION_B_PROSPECTIVE_ONLY",
+        "approved_date_utc": "2026-12-23",
+        "disclosure_required": true,
+        "human_evidence_review_performed": false,
+        "human_evidence_review_status": "NOT_PERFORMED",
+        "note": "Human-review absence is explicitly disclosed and permitted only by the approved prospective ATS 3.9 policy. This is not human review and must not be described as human review.",
+        "policy": "DISCLOSED_ABSENCE_ALLOWED",
+        "prospective_only": true,
+        "retroactive_application": false,
+        "version": "ats39-human-review-policy-1.0"
+      },
+      "name": "human_review.path_published",
+      "ok": true
+    },
+    {
+      "detail": {
+        "allowed": true,
+        "approval": "USER_APPROVED_OPTION_B_PROSPECTIVE_ONLY",
+        "approved_date_utc": "2026-12-23",
+        "disclosure_required": true,
+        "human_evidence_review_performed": false,
+        "human_evidence_review_status": "NOT_PERFORMED",
+        "note": "Human-review absence is explicitly disclosed and permitted only by the approved prospective ATS 3.9 policy. This is not human review and must not be described as human review.",
+        "policy": "DISCLOSED_ABSENCE_ALLOWED",
+        "prospective_only": true,
+        "retroactive_application": false,
+        "version": "ats39-human-review-policy-1.0"
+      },
+      "name": "human_review.feature_provenance",
+      "ok": true
+    },
+    {
+      "detail": {
+        "independent_der_sha256": "313c11d99f93a101c175c63b25a31784111d4293b54915693b88f830734d0fd3",
+        "pinned_der_sha256": "313c11d99f93a101c175c63b25a31784111d4293b54915693b88f830734d0fd3",
+        "source": "/tmp/ats40_audit_pkgs_gmx1j_5x/roots_w18/pkg40_w18_tsa_a.pem"
+      },
+      "name": "roots.pkg40_w18_tsa_a.independent_matches_pinned",
+      "ok": true
+    },
+    {
+      "detail": {
+        "independent_der_sha256": "6accca12fc17b14a6389071b8aba52a01f6f2ad6c918bc0c354bc5e7ac3c1641",
+        "pinned_der_sha256": "6accca12fc17b14a6389071b8aba52a01f6f2ad6c918bc0c354bc5e7ac3c1641",
+        "source": "/tmp/ats40_audit_pkgs_gmx1j_5x/roots_w18/pkg40_w18_tsa_b.pem"
+      },
+      "name": "roots.pkg40_w18_tsa_b.independent_matches_pinned",
+      "ok": true
+    },
+    {
+      "detail": "bf35a2d344e2120dbfac86011040c39b17acbe092b8c3068d554e67f2fdd2015",
+      "name": "lock.canonical_and_published_digest",
+      "ok": true
+    },
+    {
+      "detail": "03d9fa69246ec1c72d961489ab15f09fe68ea349582e9d4ad981b6409d6b36fc",
+      "name": "path_shadow.canonical_digest",
+      "ok": true
+    },
+    {
+      "detail": {
+        "games": 16,
+        "week": 18
+      },
+      "name": "lock.payload_validation",
+      "ok": true
+    },
+    {
+      "detail": {
+        "cutoff_utc": "2026-12-24T02:37:58.000Z",
+        "synthetic": true,
+        "window_open_utc": "2026-12-23T18:32:58.000Z"
+      },
+      "name": "lock.week_bounds_complete",
+      "ok": true
+    },
+    {
+      "detail": "86d223d653cc51186426ac3fef64dbccc77d6c261d67e9a07da4228281e83cff",
+      "name": "evidence_manifest.self_digest_and_store",
+      "ok": true
+    },
+    {
+      "detail": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        {
+          "feature_rows_sha256": "be22f26d7944c5db0b9ad4e3f4011245c1cc2eaefb6f9692245865ea5ff8351e",
+          "rows": 16
+        }
+      ],
+      "name": "feature_snapshot.links",
+      "ok": true
+    },
+    {
+      "detail": [
+        null,
+        null,
+        {
+          "games": 16
+        }
+      ],
+      "name": "schedule.work_link",
+      "ok": true
+    },
+    {
+      "detail": [
+        null,
+        {
+          "files": 7
+        }
+      ],
+      "name": "feature_provenance.locked_pipeline_code_hashes",
+      "ok": true
+    },
+    {
+      "detail": {
+        "binding_sha256": "3340308640dd51d6b3ba8687a5cc62618e8e06706d8f72def967caf3ba614959",
+        "game_ids_sha256": "333838e052884acce77d4c2ee6b7c69457311cf9506975cf952a2dde38189517",
+        "market_snapshot_sha256": "40420412e0d631e0e83a8dd2f45976952666eb1bba70b91a01499ba21a7e3d5f",
+        "model_versions_sha256": "91991e8a6a8d64a0bc9d9ec13441acd602f0699f78a260ac429ced5ae7edb0bc",
+        "season": 2026,
+        "week": 18
+      },
+      "name": "binding.canonical_independent",
+      "ok": true
+    },
+    {
+      "detail": {
+        "head_sha256": "14aed451fa7f1d7d35f7bb6843ccf61b8c96a42ece904e17faa9f18c02de9e8c",
+        "records": 1
+      },
+      "name": "archive_manifest.hash_chain",
+      "ok": true
+    },
+    {
+      "detail": {
+        "archive_root": "/tmp/ats40_audit_pkgs_gmx1j_5x/package_w18/artifacts/archive",
+        "boolean_only_timestamp_proof_accepted": false,
+        "complete_binding_verified": true,
+        "cryptographic_receipt_verification": true,
+        "human_evidence_review_status": "NOT_PERFORMED",
+        "human_review_not_implied": true,
+        "independent_timestamp_proof": true,
+        "lock": {
+          "binding_sha256": "3340308640dd51d6b3ba8687a5cc62618e8e06706d8f72def967caf3ba614959",
+          "bundle_sha256": "da4d20094d8cc62b51e5a5554d2a1bd555195db190e83a63adb3782b1cd319d4",
+          "cryptographic_receipt_verification": {
+            "binding_sha256": "3340308640dd51d6b3ba8687a5cc62618e8e06706d8f72def967caf3ba614959",
+            "boolean_only_rejected": true,
+            "cryptographic": true,
+            "cutoff_utc": "2026-12-24T02:37:58.000Z",
+            "distinct_authorities": 2,
+            "distinct_operators": 2,
+            "locked_at_utc": "2026-12-23T20:32:58.000Z",
+            "note": "Each RFC3161 token was verified with OpenSSL against a pinned root and bound to the exact publication binding digest. This proves independent timestamping only, not human review.",
+            "openssl_rfc3161_verified": true,
+            "purpose": "PROSPECTIVE_PREDICTION_LOCK",
+            "receipt_count": 2,
+            "receipts": [
+              {
+                "anchor_root_der_sha256": "313c11d99f93a101c175c63b25a31784111d4293b54915693b88f830734d0fd3",
+                "authority_id": "pkg40_w18_tsa_a",
+                "endpoint": "https://synthetic.invalid/tsr",
+                "gen_time_utc": "2026-12-23T20:37:48.000Z",
+                "message_imprint_sha256": "3340308640dd51d6b3ba8687a5cc62618e8e06706d8f72def967caf3ba614959",
+                "openssl_verified": true,
+                "operator": "Package W18 Operator A",
+                "response_sha256": "378901782f82d5c228a2a4c5907cbf2f99ae971d3d3a2c605c482793143f702d",
+                "serial": "02",
+                "signer_cert_der_sha256": "6ae76d00f21dfee1166f8cba4084ec89b53e5480406b0b339ddc264ad6269027"
+              },
+              {
+                "anchor_root_der_sha256": "6accca12fc17b14a6389071b8aba52a01f6f2ad6c918bc0c354bc5e7ac3c1641",
+                "authority_id": "pkg40_w18_tsa_b",
+                "endpoint": "https://synthetic.invalid/tsr",
+                "gen_time_utc": "2026-12-23T20:37:48.000Z",
+                "message_imprint_sha256": "3340308640dd51d6b3ba8687a5cc62618e8e06706d8f72def967caf3ba614959",
+                "openssl_verified": true,
+                "operator": "Package W18 Operator B",
+                "response_sha256": "91a8f2a57dd98ca98328b950e434261ef27e0ac879a56379d540a7c97b3a0084",
+                "serial": "02",
+                "signer_cert_der_sha256": "129be3c28939a7f11a8012ea1bd1a2e28f34ae94c0f33b01b3fa1fd08b73d2fe"
+              }
+            ],
+            "verified": true,
+            "version": "ats40-cryptographic-receipt-verification-1.0"
+          },
+          "distinct_authorities": 2,
+          "distinct_operators": 2,
+          "game_ids": [
+            "2026_18_ARI_LA",
+            "2026_18_ATL_LAC",
+            "2026_18_BAL_LV",
+            "2026_18_BUF_MIA",
+            "2026_18_CAR_MIN",
+            "2026_18_CHI_NE",
+            "2026_18_CIN_NO",
+            "2026_18_CLE_NYG",
+            "2026_18_DAL_NYJ",
+            "2026_18_DEN_PHI",
+            "2026_18_DET_PIT",
+            "2026_18_GB_SEA",
+            "2026_18_HOU_SF",
+            "2026_18_IND_TB",
+            "2026_18_JAX_TEN",
+            "2026_18_KC_WAS"
+          ],
+          "gen_times": [
+            "2026-12-23T20:37:48.000Z",
+            "2026-12-23T20:37:48.000Z"
+          ],
+          "hidden_boolean_only_proof_accepted": false,
+          "human_review": {
+            "allowed": true,
+            "approval": "USER_APPROVED_OPTION_B_PROSPECTIVE_ONLY",
+            "approved_date_utc": "2026-12-23",
+            "disclosure_required": true,
+            "human_evidence_review_performed": false,
+            "human_evidence_review_status": "NOT_PERFORMED",
+            "note": "Human-review absence is explicitly disclosed and permitted only by the approved prospective ATS 3.9 policy. This is not human review and must not be described as human review.",
+            "policy": "DISCLOSED_ABSENCE_ALLOWED",
+            "prospective_only": true,
+            "retroactive_application": false,
+            "version": "ats39-human-review-policy-1.0"
+          },
+          "included_in_grading": false,
+          "independent_timestamp_proof": true,
+          "lock_path": "2026/week-18/lock.json",
+          "lock_sha256": "bf35a2d344e2120dbfac86011040c39b17acbe092b8c3068d554e67f2fdd2015",
+          "path_shadow_graded": false,
+          "path_shadow_sha256": "03d9fa69246ec1c72d961489ab15f09fe68ea349582e9d4ad981b6409d6b36fc",
+          "published_at_utc": "2026-12-23T20:37:48.924Z",
+          "receipt_count": 2,
+          "season": 2026,
+          "synthetic": true,
+          "synthetic_grading_deadline_min": "2027-01-10T21:15:00.000Z",
+          "week": 18
+        },
+        "locks": [
+          "2026/week-18/lock.json"
+        ],
+        "manifest_head_sha256": "14aed451fa7f1d7d35f7bb6843ccf61b8c96a42ece904e17faa9f18c02de9e8c",
+        "no_2027": true,
+        "no_bet": "NO BET",
+        "path_never_graded": true,
+        "path_shadows": 1,
+        "records": 1,
+        "season": 2026,
+        "timestamp_bundles": 1,
+        "verified": true,
+        "verified_locks": [
+          {
+            "binding_sha256": "3340308640dd51d6b3ba8687a5cc62618e8e06706d8f72def967caf3ba614959",
+            "bundle_sha256": "da4d20094d8cc62b51e5a5554d2a1bd555195db190e83a63adb3782b1cd319d4",
+            "cryptographic_receipt_verification": {
+              "binding_sha256": "3340308640dd51d6b3ba8687a5cc62618e8e06706d8f72def967caf3ba614959",
+              "boolean_only_rejected": true,
+              "cryptographic": true,
+              "cutoff_utc": "2026-12-24T02:37:58.000Z",
+              "distinct_authorities": 2,
+              "distinct_operators": 2,
+              "locked_at_utc": "2026-12-23T20:32:58.000Z",
+              "note": "Each RFC3161 token was verified with OpenSSL against a pinned root and bound to the exact publication binding digest. This proves independent timestamping only, not human review.",
+              "openssl_rfc3161_verified": true,
+              "purpose": "PROSPECTIVE_PREDICTION_LOCK",
+              "receipt_count": 2,
+              "receipts": [
+                {
+                  "anchor_root_der_sha256": "313c11d99f93a101c175c63b25a31784111d4293b54915693b88f830734d0fd3",
+                  "authority_id": "pkg40_w18_tsa_a",
+                  "endpoint": "https://synthetic.invalid/tsr",
+                  "gen_time_utc": "2026-12-23T20:37:48.000Z",
+                  "message_imprint_sha256": "3340308640dd51d6b3ba8687a5cc62618e8e06706d8f72def967caf3ba614959",
+                  "openssl_verified": true,
+                  "operator": "Package W18 Operator A",
+                  "response_sha256": "378901782f82d5c228a2a4c5907cbf2f99ae971d3d3a2c605c482793143f702d",
+                  "serial": "02",
+                  "signer_cert_der_sha256": "6ae76d00f21dfee1166f8cba4084ec89b53e5480406b0b339ddc264ad6269027"
+                },
+                {
+                  "anchor_root_der_sha256": "6accca12fc17b14a6389071b8aba52a01f6f2ad6c918bc0c354bc5e7ac3c1641",
+                  "authority_id": "pkg40_w18_tsa_b",
+                  "endpoint": "https://synthetic.invalid/tsr",
+                  "gen_time_utc": "2026-12-23T20:37:48.000Z",
+                  "message_imprint_sha256": "3340308640dd51d6b3ba8687a5cc62618e8e06706d8f72def967caf3ba614959",
+                  "openssl_verified": true,
+                  "operator": "Package W18 Operator B",
+                  "response_sha256": "91a8f2a57dd98ca98328b950e434261ef27e0ac879a56379d540a7c97b3a0084",
+                  "serial": "02",
+                  "signer_cert_der_sha256": "129be3c28939a7f11a8012ea1bd1a2e28f34ae94c0f33b01b3fa1fd08b73d2fe"
+                }
+              ],
+              "verified": true,
+              "version": "ats40-cryptographic-receipt-verification-1.0"
+            },
+            "distinct_authorities": 2,
+            "distinct_operators": 2,
+            "game_ids": [
+              "2026_18_ARI_LA",
+              "2026_18_ATL_LAC",
+              "2026_18_BAL_LV",
+              "2026_18_BUF_MIA",
+              "2026_18_CAR_MIN",
+              "2026_18_CHI_NE",
+              "2026_18_CIN_NO",
+              "2026_18_CLE_NYG",
+              "2026_18_DAL_NYJ",
+              "2026_18_DEN_PHI",
+              "2026_18_DET_PIT",
+              "2026_18_GB_SEA",
+              "2026_18_HOU_SF",
+              "2026_18_IND_TB",
+              "2026_18_JAX_TEN",
+              "2026_18_KC_WAS"
+            ],
+            "gen_times": [
+              "2026-12-23T20:37:48.000Z",
+              "2026-12-23T20:37:48.000Z"
+            ],
+            "hidden_boolean_only_proof_accepted": false,
+            "human_review": {
+              "allowed": true,
+              "approval": "USER_APPROVED_OPTION_B_PROSPECTIVE_ONLY",
+              "approved_date_utc": "2026-12-23",
+              "disclosure_required": true,
+              "human_evidence_review_performed": false,
+              "human_evidence_review_status": "NOT_PERFORMED",
+              "note": "Human-review absence is explicitly disclosed and permitted only by the approved prospective ATS 3.9 policy. This is not human review and must not be described as human review.",
+              "policy": "DISCLOSED_ABSENCE_ALLOWED",
+              "prospective_only": true,
+              "retroactive_application": false,
+              "version": "ats39-human-review-policy-1.0"
+            },
+            "included_in_grading": false,
+            "independent_timestamp_proof": true,
+            "lock_path": "2026/week-18/lock.json",
+            "lock_sha256": "bf35a2d344e2120dbfac86011040c39b17acbe092b8c3068d554e67f2fdd2015",
+            "path_shadow_graded": false,
+            "path_shadow_sha256": "03d9fa69246ec1c72d961489ab15f09fe68ea349582e9d4ad981b6409d6b36fc",
+            "published_at_utc": "2026-12-23T20:37:48.924Z",
+            "receipt_count": 2,
+            "season": 2026,
+            "synthetic": true,
+            "synthetic_grading_deadline_min": "2027-01-10T21:15:00.000Z",
+            "week": 18
+          }
+        ],
+        "version": "ats40-archive-verification-1.0",
+        "week": 18
+      },
+      "name": "archive_root.week_specific_custody",
+      "ok": true
+    },
+    {
+      "detail": [
+        null,
+        null,
+        null,
+        null,
+        {
+          "bundle_sha256": "da4d20094d8cc62b51e5a5554d2a1bd555195db190e83a63adb3782b1cd319d4"
+        }
+      ],
+      "name": "timestamps.bundle_and_binding_links",
+      "ok": true
+    },
+    {
+      "detail": [
+        null,
+        {
+          "binding_sha256": "3340308640dd51d6b3ba8687a5cc62618e8e06706d8f72def967caf3ba614959",
+          "boolean_only_rejected": true,
+          "cryptographic": true,
+          "cutoff_utc": "2026-12-24T02:37:58.000Z",
+          "distinct_authorities": 2,
+          "distinct_operators": 2,
+          "locked_at_utc": "2026-12-23T20:32:58.000Z",
+          "note": "Each RFC3161 token was verified with OpenSSL against a pinned root and bound to the exact publication binding digest. This proves independent timestamping only, not human review.",
+          "openssl_rfc3161_verified": true,
+          "purpose": "PROSPECTIVE_PREDICTION_LOCK",
+          "receipt_count": 2,
+          "receipts": [
+            {
+              "anchor_root_der_sha256": "313c11d99f93a101c175c63b25a31784111d4293b54915693b88f830734d0fd3",
+              "authority_id": "pkg40_w18_tsa_a",
+              "endpoint": "https://synthetic.invalid/tsr",
+              "gen_time_utc": "2026-12-23T20:37:48.000Z",
+              "message_imprint_sha256": "3340308640dd51d6b3ba8687a5cc62618e8e06706d8f72def967caf3ba614959",
+              "openssl_verified": true,
+              "operator": "Package W18 Operator A",
+              "response_sha256": "378901782f82d5c228a2a4c5907cbf2f99ae971d3d3a2c605c482793143f702d",
+              "serial": "02",
+              "signer_cert_der_sha256": "6ae76d00f21dfee1166f8cba4084ec89b53e5480406b0b339ddc264ad6269027"
+            },
+            {
+              "anchor_root_der_sha256": "6accca12fc17b14a6389071b8aba52a01f6f2ad6c918bc0c354bc5e7ac3c1641",
+              "authority_id": "pkg40_w18_tsa_b",
+              "endpoint": "https://synthetic.invalid/tsr",
+              "gen_time_utc": "2026-12-23T20:37:48.000Z",
+              "message_imprint_sha256": "3340308640dd51d6b3ba8687a5cc62618e8e06706d8f72def967caf3ba614959",
+              "openssl_verified": true,
+              "operator": "Package W18 Operator B",
+              "response_sha256": "91a8f2a57dd98ca98328b950e434261ef27e0ac879a56379d540a7c97b3a0084",
+              "serial": "02",
+              "signer_cert_der_sha256": "129be3c28939a7f11a8012ea1bd1a2e28f34ae94c0f33b01b3fa1fd08b73d2fe"
+            }
+          ],
+          "verified": true,
+          "version": "ats40-cryptographic-receipt-verification-1.0"
+        }
+      ],
+      "name": "receipts.secondary_week_crypto_verification",
+      "ok": true
+    },
+    {
+      "detail": {
+        "archive_sha256": "de5d1c272def132a58692b2699fa9bede54965672516574229aa9126055c6926",
+        "binding_sha256": "3c8667c4545e5caf39baf9e20ba8c22963b3a138d19ae78f75225791263fe632",
+        "graded": false,
+        "included_in_grading": false,
+        "week": 18
+      },
+      "name": "path_archive.week_specific_and_not_graded",
+      "ok": true
+    },
+    {
+      "detail": [
+        null,
+        null,
+        null,
+        null,
+        {
+          "bundle_sha256": "1460953e377bfa070e37246365f7a24b6e2971189e2cb4dd5151e9aba69c9ea3"
+        }
+      ],
+      "name": "path_timestamps.bundle_links",
+      "ok": true
+    },
+    {
+      "detail": [
+        null,
+        {
+          "binding_sha256": "3c8667c4545e5caf39baf9e20ba8c22963b3a138d19ae78f75225791263fe632",
+          "boolean_only_rejected": true,
+          "cryptographic": true,
+          "cutoff_utc": "2026-12-24T02:37:58.000Z",
+          "distinct_authorities": 2,
+          "distinct_operators": 2,
+          "locked_at_utc": "2026-12-23T20:32:58.000Z",
+          "note": "Each RFC3161 token was verified with OpenSSL against a pinned root and bound to the exact publication binding digest. This proves independent timestamping only, not human review.",
+          "openssl_rfc3161_verified": true,
+          "purpose": "PATH_RESEARCH_ARCHIVE_TIMESTAMP_PROOF_NOT_A_LOCK",
+          "receipt_count": 2,
+          "receipts": [
+            {
+              "anchor_root_der_sha256": "313c11d99f93a101c175c63b25a31784111d4293b54915693b88f830734d0fd3",
+              "authority_id": "pkg40_w18_tsa_a",
+              "endpoint": "https://synthetic.invalid/tsr",
+              "gen_time_utc": "2026-12-23T20:37:49.000Z",
+              "message_imprint_sha256": "3c8667c4545e5caf39baf9e20ba8c22963b3a138d19ae78f75225791263fe632",
+              "openssl_verified": true,
+              "operator": "Package W18 Operator A",
+              "response_sha256": "ba21c1729986cd8a9d5acb21cd21ddf22a97616deab25f6a119f3eb464e3afb1",
+              "serial": "03",
+              "signer_cert_der_sha256": "6ae76d00f21dfee1166f8cba4084ec89b53e5480406b0b339ddc264ad6269027"
+            },
+            {
+              "anchor_root_der_sha256": "6accca12fc17b14a6389071b8aba52a01f6f2ad6c918bc0c354bc5e7ac3c1641",
+              "authority_id": "pkg40_w18_tsa_b",
+              "endpoint": "https://synthetic.invalid/tsr",
+              "gen_time_utc": "2026-12-23T20:37:49.000Z",
+              "message_imprint_sha256": "3c8667c4545e5caf39baf9e20ba8c22963b3a138d19ae78f75225791263fe632",
+              "openssl_verified": true,
+              "operator": "Package W18 Operator B",
+              "response_sha256": "41ec9e32ddf5f7539aa1413f7ddd596e2bf5f1b660d8378faff53c07e94b469f",
+              "serial": "03",
+              "signer_cert_der_sha256": "129be3c28939a7f11a8012ea1bd1a2e28f34ae94c0f33b01b3fa1fd08b73d2fe"
+            }
+          ],
+          "verified": true,
+          "version": "ats40-cryptographic-receipt-verification-1.0"
+        }
+      ],
+      "name": "receipts.path_week_crypto_verification",
+      "ok": true
+    },
+    {
+      "detail": {
+        "games": 16,
+        "late_snapshot_sha256": "8be8ede3b55a8f3925970acf528cb7ab383b51ff0853a68b78899ba0c29acf38",
+        "week": 18
+      },
+      "name": "market_snapshot.raw_late_matches_lock",
+      "ok": true
+    },
+    {
+      "detail": {
+        "calendar_2027_events_in_season_2026": {
+          "week17": true,
+          "week18": true
+        },
+        "capture_record_sha256": "41b5dda766dbcede9b45b099405e5a63d9f7927ca2105ede7df35a82f2679c50",
+        "no_2027_season_rows": true,
+        "production_schedule_modified": false,
+        "raw_snapshot_sha256": "8be8ede3b55a8f3925970acf528cb7ab383b51ff0853a68b78899ba0c29acf38",
+        "weeks": {
+          "week16": {
+            "first_kickoff_utc": "2026-12-25T01:15:00.000Z",
+            "gamedays": [
+              "2026-12-24",
+              "2026-12-25",
+              "2026-12-26",
+              "2026-12-27",
+              "2026-12-28"
+            ],
+            "games": 16,
+            "last_kickoff_utc": "2026-12-29T01:15:00.000Z",
+            "teams": 32
+          },
+          "week17": {
+            "first_kickoff_utc": "2027-01-01T01:15:00.000Z",
+            "gamedays": [
+              "2026-12-31",
+              "2027-01-01",
+              "2027-01-02",
+              "2027-01-03",
+              "2027-01-04"
+            ],
+            "games": 16,
+            "last_kickoff_utc": "2027-01-05T01:15:00.000Z",
+            "teams": 32
+          },
+          "week18": {
+            "first_kickoff_utc": "2027-01-10T18:00:00.000Z",
+            "gamedays": [
+              "2027-01-10"
+            ],
+            "games": 16,
+            "last_kickoff_utc": "2027-01-10T18:00:00.000Z",
+            "teams": 32
+          }
+        }
+      },
+      "name": "schedule.weeks17_18_isolated_coverage",
+      "ok": true
+    }
+  ],
+  "human_review_policy": "DISCLOSED_ABSENCE_ALLOWED",
+  "human_review_policy_approval": "USER_APPROVED_OPTION_B_PROSPECTIVE_ONLY",
+  "human_review_policy_prospective_only": true,
+  "human_review_policy_results": {
+    "feature_provenance": {
+      "allowed": true,
+      "approval": "USER_APPROVED_OPTION_B_PROSPECTIVE_ONLY",
+      "approved_date_utc": "2026-12-23",
+      "disclosure_required": true,
+      "human_evidence_review_performed": false,
+      "human_evidence_review_status": "NOT_PERFORMED",
+      "note": "Human-review absence is explicitly disclosed and permitted only by the approved prospective ATS 3.9 policy. This is not human review and must not be described as human review.",
+      "policy": "DISCLOSED_ABSENCE_ALLOWED",
+      "prospective_only": true,
+      "retroactive_application": false,
+      "version": "ats39-human-review-policy-1.0"
+    },
+    "path_published": {
+      "allowed": true,
+      "approval": "USER_APPROVED_OPTION_B_PROSPECTIVE_ONLY",
+      "approved_date_utc": "2026-12-23",
+      "disclosure_required": true,
+      "human_evidence_review_performed": false,
+      "human_evidence_review_status": "NOT_PERFORMED",
+      "note": "Human-review absence is explicitly disclosed and permitted only by the approved prospective ATS 3.9 policy. This is not human review and must not be described as human review.",
+      "policy": "DISCLOSED_ABSENCE_ALLOWED",
+      "prospective_only": true,
+      "retroactive_application": false,
+      "version": "ats39-human-review-policy-1.0"
+    },
+    "path_timestamps": {
+      "allowed": true,
+      "approval": "USER_APPROVED_OPTION_B_PROSPECTIVE_ONLY",
+      "approved_date_utc": "2026-12-23",
+      "disclosure_required": true,
+      "human_evidence_review_performed": false,
+      "human_evidence_review_status": "NOT_PERFORMED",
+      "note": "Human-review absence is explicitly disclosed and permitted only by the approved prospective ATS 3.9 policy. This is not human review and must not be described as human review.",
+      "policy": "DISCLOSED_ABSENCE_ALLOWED",
+      "prospective_only": true,
+      "retroactive_application": false,
+      "version": "ats39-human-review-policy-1.0"
+    },
+    "published": {
+      "allowed": true,
+      "approval": "USER_APPROVED_OPTION_B_PROSPECTIVE_ONLY",
+      "approved_date_utc": "2026-12-23",
+      "disclosure_required": true,
+      "human_evidence_review_performed": false,
+      "human_evidence_review_status": "NOT_PERFORMED",
+      "note": "Human-review absence is explicitly disclosed and permitted only by the approved prospective ATS 3.9 policy. This is not human review and must not be described as human review.",
+      "policy": "DISCLOSED_ABSENCE_ALLOWED",
+      "prospective_only": true,
+      "retroactive_application": false,
+      "version": "ats39-human-review-policy-1.0"
+    },
+    "timestamps": {
+      "allowed": true,
+      "approval": "USER_APPROVED_OPTION_B_PROSPECTIVE_ONLY",
+      "approved_date_utc": "2026-12-23",
+      "disclosure_required": true,
+      "human_evidence_review_performed": false,
+      "human_evidence_review_status": "NOT_PERFORMED",
+      "note": "Human-review absence is explicitly disclosed and permitted only by the approved prospective ATS 3.9 policy. This is not human review and must not be described as human review.",
+      "policy": "DISCLOSED_ABSENCE_ALLOWED",
+      "prospective_only": true,
+      "retroactive_application": false,
+      "version": "ats39-human-review-policy-1.0"
+    }
+  },
+  "human_review_policy_version": "ats39-human-review-policy-1.0",
+  "no_2027": true,
+  "no_bet": "NO BET",
+  "nodeployment": true,
+  "package_root": "/tmp/ats40_audit_pkgs_gmx1j_5x/package_w18",
+  "path_archive": {
+    "archive_path": "2026/week-18/path_archive.json",
+    "archive_sha256": "de5d1c272def132a58692b2699fa9bede54965672516574229aa9126055c6926",
+    "binding_sha256": "3c8667c4545e5caf39baf9e20ba8c22963b3a138d19ae78f75225791263fe632",
+    "boolean_only_timestamp_proof_accepted": false,
+    "canonical_path_verification": {
+      "archive_sha256": "de5d1c272def132a58692b2699fa9bede54965672516574229aa9126055c6926",
+      "binding_sha256": "3c8667c4545e5caf39baf9e20ba8c22963b3a138d19ae78f75225791263fe632",
+      "game_ids": [
+        "2026_18_ARI_LA",
+        "2026_18_ATL_LAC",
+        "2026_18_BAL_LV",
+        "2026_18_BUF_MIA",
+        "2026_18_CAR_MIN",
+        "2026_18_CHI_NE",
+        "2026_18_CIN_NO",
+        "2026_18_CLE_NYG",
+        "2026_18_DAL_NYJ",
+        "2026_18_DEN_PHI",
+        "2026_18_DET_PIT",
+        "2026_18_GB_SEA",
+        "2026_18_HOU_SF",
+        "2026_18_IND_TB",
+        "2026_18_JAX_TEN",
+        "2026_18_KC_WAS"
+      ],
+      "graded": false,
+      "included_in_grading": false,
+      "no_2027": true,
+      "no_bet": "NO BET",
+      "original_2027_protocol_preserved": true,
+      "path_predictions": 32,
+      "path_shadow_sha256": "03d9fa69246ec1c72d961489ab15f09fe68ea349582e9d4ad981b6409d6b36fc",
+      "research_only": true,
+      "season": 2026,
+      "separate_from_locked_ats34_archive": true,
+      "source_lock_sha256": "bf35a2d344e2120dbfac86011040c39b17acbe092b8c3068d554e67f2fdd2015",
+      "synthetic_only": true,
+      "week": 18
+    },
+    "cryptographic_receipt_verification": true,
+    "game_count": 16,
+    "graded": false,
+    "human_review": {
+      "allowed": true,
+      "approval": "USER_APPROVED_OPTION_B_PROSPECTIVE_ONLY",
+      "approved_date_utc": "2026-12-23",
+      "disclosure_required": true,
+      "human_evidence_review_performed": false,
+      "human_evidence_review_status": "NOT_PERFORMED",
+      "note": "Human-review absence is explicitly disclosed and permitted only by the approved prospective ATS 3.9 policy. This is not human review and must not be described as human review.",
+      "policy": "DISCLOSED_ABSENCE_ALLOWED",
+      "prospective_only": true,
+      "retroactive_application": false,
+      "version": "ats39-human-review-policy-1.0"
+    },
+    "included_in_grading": false,
+    "included_in_locked_ats34_archive_rows": false,
+    "independent_timestamp_proof": true,
+    "no_2027": true,
+    "no_bet": "NO BET",
+    "original_2027_protocol_preserved": true,
+    "path_predictions": 32,
+    "path_shadow_graded": false,
+    "path_shadow_sha256": "03d9fa69246ec1c72d961489ab15f09fe68ea349582e9d4ad981b6409d6b36fc",
+    "research_only": true,
+    "season": 2026,
+    "separate_from_locked_ats34_archive": true,
+    "timestamp_custody": {
+      "bundle_sha256": "1460953e377bfa070e37246365f7a24b6e2971189e2cb4dd5151e9aba69c9ea3",
+      "cryptographic_receipt_verification": {
+        "binding_sha256": "3c8667c4545e5caf39baf9e20ba8c22963b3a138d19ae78f75225791263fe632",
+        "boolean_only_rejected": true,
+        "cryptographic": true,
+        "cutoff_utc": "2026-12-24T02:37:58.000Z",
+        "distinct_authorities": 2,
+        "distinct_operators": 2,
+        "locked_at_utc": "2026-12-23T20:32:58.000Z",
+        "note": "Each RFC3161 token was verified with OpenSSL against a pinned root and bound to the exact publication binding digest. This proves independent timestamping only, not human review.",
+        "openssl_rfc3161_verified": true,
+        "purpose": "PATH_RESEARCH_ARCHIVE_TIMESTAMP_PROOF_NOT_A_LOCK",
+        "receipt_count": 2,
+        "receipts": [
+          {
+            "anchor_root_der_sha256": "313c11d99f93a101c175c63b25a31784111d4293b54915693b88f830734d0fd3",
+            "authority_id": "pkg40_w18_tsa_a",
+            "endpoint": "https://synthetic.invalid/tsr",
+            "gen_time_utc": "2026-12-23T20:37:49.000Z",
+            "message_imprint_sha256": "3c8667c4545e5caf39baf9e20ba8c22963b3a138d19ae78f75225791263fe632",
+            "openssl_verified": true,
+            "operator": "Package W18 Operator A",
+            "response_sha256": "ba21c1729986cd8a9d5acb21cd21ddf22a97616deab25f6a119f3eb464e3afb1",
+            "serial": "03",
+            "signer_cert_der_sha256": "6ae76d00f21dfee1166f8cba4084ec89b53e5480406b0b339ddc264ad6269027"
+          },
+          {
+            "anchor_root_der_sha256": "6accca12fc17b14a6389071b8aba52a01f6f2ad6c918bc0c354bc5e7ac3c1641",
+            "authority_id": "pkg40_w18_tsa_b",
+            "endpoint": "https://synthetic.invalid/tsr",
+            "gen_time_utc": "2026-12-23T20:37:49.000Z",
+            "message_imprint_sha256": "3c8667c4545e5caf39baf9e20ba8c22963b3a138d19ae78f75225791263fe632",
+            "openssl_verified": true,
+            "operator": "Package W18 Operator B",
+            "response_sha256": "41ec9e32ddf5f7539aa1413f7ddd596e2bf5f1b660d8378faff53c07e94b469f",
+            "serial": "03",
+            "signer_cert_der_sha256": "129be3c28939a7f11a8012ea1bd1a2e28f34ae94c0f33b01b3fa1fd08b73d2fe"
+          }
+        ],
+        "verified": true,
+        "version": "ats40-cryptographic-receipt-verification-1.0"
+      },
+      "no_bet": "NO BET",
+      "purpose": "PATH_RESEARCH_ARCHIVE_TIMESTAMP_PROOF_NOT_A_LOCK",
+      "reservation": {
+        "holder": "synthetic-package-path-18",
+        "key": "2026/week-18",
+        "lock_sha256": "3c8667c4545e5caf39baf9e20ba8c22963b3a138d19ae78f75225791263fe632",
+        "metadata": {
+          "archive_sha256": "de5d1c272def132a58692b2699fa9bede54965672516574229aa9126055c6926",
+          "path_shadow_sha256": "03d9fa69246ec1c72d961489ab15f09fe68ea349582e9d4ad981b6409d6b36fc",
+          "purpose": "PATH_RESEARCH_ARCHIVE_TIMESTAMP_PROOF_NOT_A_LOCK",
+          "reservation_registry_kind": "local-file-not-remote",
+          "separate_research_archive": true,
+          "shared_remote_atomic": false,
+          "synthetic_only": true
+        },
+        "no_bet": "NO BET",
+        "note": "Atomic research-only first-lock reservation. The same holder and digest may retry; different digest or holder is rejected.",
+        "research_only": true,
+        "reservation_sha256": "37aff033a080cfe0ff295183fee864298194af07764a0bcdfff0f744f1fa38a9",
+        "reserved_at_utc": "2026-12-23T20:37:58.000Z",
+        "season": 2026,
+        "version": "ats36-reservation-1.0",
+        "week": 18
+      },
+      "synthetic_only": true
+    },
+    "unauthorized_path_grading_rejected": true,
+    "verified": true,
+    "version": "ats40-path-archive-verification-1.0",
+    "week": 18
+  },
+  "prospective_only": true,
+  "retroactive_policy_application": false,
+  "roots": {
+    "pkg40_w18_tsa_a": {
+      "der_sha256": "313c11d99f93a101c175c63b25a31784111d4293b54915693b88f830734d0fd3",
+      "matches_pinned": true,
+      "pem": "/tmp/ats40_roots_7_hs_lkx/pkg40_w18_tsa_a_independent_root.pem",
+      "source": "/tmp/ats40_audit_pkgs_gmx1j_5x/roots_w18/pkg40_w18_tsa_a.pem"
+    },
+    "pkg40_w18_tsa_b": {
+      "der_sha256": "6accca12fc17b14a6389071b8aba52a01f6f2ad6c918bc0c354bc5e7ac3c1641",
+      "matches_pinned": true,
+      "pem": "/tmp/ats40_roots_7_hs_lkx/pkg40_w18_tsa_b_independent_root.pem",
+      "source": "/tmp/ats40_audit_pkgs_gmx1j_5x/roots_w18/pkg40_w18_tsa_b.pem"
+    }
+  },
+  "schedule_coverage": [
+    16,
+    17,
+    18
+  ],
+  "season": 2026,
+  "summary": {
+    "all_passed": true,
+    "checks_failed": 0,
+    "checks_passed": 27,
+    "checks_total": 27,
+    "failed_checks": []
+  },
+  "verified_at_utc": "2026-12-23T20:37:50.159Z",
+  "version": "ats40-package-verification-1.0",
+  "week": 18,
+  "week_rel": "2026/week-18"
+}
