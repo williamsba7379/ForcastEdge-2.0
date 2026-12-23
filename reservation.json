@@ -1,0 +1,20 @@
+{
+  "holder": "ats37-path-week16",
+  "key": "2026/week-16",
+  "lock_sha256": "2a573ae1142047f231aebed4a292f55481fdf397cd7eea41ef7b74ad3cccf835",
+  "metadata": {
+    "archive_sha256": "f1b40577f5d43482ff1181479da73ab1463c3a1f87624aef1402eba707c6abf5",
+    "path_shadow_sha256": "d9fb2632d2b16af83f5f003a6f2288e031ed56d17f032fcacd729e1a12f747db",
+    "purpose": "PATH_RESEARCH_ARCHIVE_TIMESTAMP_PROOF_NOT_A_LOCK",
+    "separate_research_archive": true,
+    "synthetic_only": false
+  },
+  "no_bet": "NO BET",
+  "note": "Atomic research-only first-lock reservation. The same holder and digest may retry; different digest or holder is rejected.",
+  "research_only": true,
+  "reservation_sha256": "ff521f02e0659ab4ab5bf41048d71a5ee2ab3bc74b798939ab7d85f8d6336a0a",
+  "reserved_at_utc": "2026-12-23T08:56:55.000Z",
+  "season": 2026,
+  "version": "ats36-reservation-1.0",
+  "week": 16
+}
