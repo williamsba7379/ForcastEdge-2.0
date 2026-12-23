@@ -1,0 +1,17 @@
+test_01_complete_publication_timing_and_season_required (ats40.test_ats40.ATS40FindingTests.test_01_complete_publication_timing_and_season_required) ... ok
+test_01_operational_publication_aborts_before_reservation (ats40.test_ats40.ATS40FindingTests.test_01_operational_publication_aborts_before_reservation) ... ok
+test_02_boolean_timestamp_proof_insufficient_and_crypto_bound (ats40.test_ats40.ATS40FindingTests.test_02_boolean_timestamp_proof_insufficient_and_crypto_bound) ... ok
+test_03_week_specific_deadlines_and_final_completion (ats40.test_ats40.ATS40FindingTests.test_03_week_specific_deadlines_and_final_completion) ... ok
+test_04_path_graded_true_rejected_in_every_gate (ats40.test_ats40.ATS40FindingTests.test_04_path_graded_true_rejected_in_every_gate) ... ok
+test_05_timezone_naive_timestamps_rejected (ats40.test_ats40.ATS40FindingTests.test_05_timezone_naive_timestamps_rejected) ... ok
+test_06_verifier_generalized_and_ats39_reproduction_evidence (ats40.test_ats40.ATS40FindingTests.test_06_verifier_generalized_and_ats39_reproduction_evidence) ... ok
+test_week17_and_week18_operational_rehearsals (ats40.test_ats40.ATS40RehearsalTests.test_week17_and_week18_operational_rehearsals) ... ok
+test_generalized_verifier_cli_uses_explicit_week (ats40.test_ats40.ATS40SyntheticPackageTests.test_generalized_verifier_cli_uses_explicit_week) ... ok
+test_generalized_verifier_rejects_wrong_week (ats40.test_ats40.ATS40SyntheticPackageTests.test_generalized_verifier_rejects_wrong_week) ... ok
+test_generalized_verifier_weeks17_and_18_pass (ats40.test_ats40.ATS40SyntheticPackageTests.test_generalized_verifier_weeks17_and_18_pass) ... ok
+test_path_graded_true_tamper_rejected_by_archive_verifier (ats40.test_ats40.ATS40SyntheticPackageTests.test_path_graded_true_tamper_rejected_by_archive_verifier) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 17.075s
+
+OK

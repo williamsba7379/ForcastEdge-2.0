@@ -1,0 +1,149 @@
+{
+  "base_commit": "5623603588e1f9df8193d997f6c4c2d002f5bbf6",
+  "branch": "research/forecastedge-spreads-ats-4-0",
+  "checks": {
+    "ats37_regression": {
+      "log": "test_results_ats37_reproduced.log",
+      "passed": 20,
+      "status": "OK",
+      "total": 20
+    },
+    "ats38_regression": {
+      "log": "test_results_ats38_reproduced.log",
+      "passed": 8,
+      "status": "OK",
+      "total": 8
+    },
+    "ats39_findings_reproduced": true,
+    "ats39_live_verify_reproduced": {
+      "all_passed": true,
+      "checks_failed": 0,
+      "checks_passed": 31,
+      "checks_total": 31,
+      "failed_checks": []
+    },
+    "ats39_regression": {
+      "log": "test_results_ats39_reproduced.log",
+      "passed": 7,
+      "status": "OK",
+      "total": 7
+    },
+    "ats40_live_week16_verify": {
+      "all_passed": true,
+      "checks_failed": 0,
+      "checks_passed": 30,
+      "checks_total": 30,
+      "failed_checks": []
+    },
+    "ats40_operational_rehearsals": {
+      "checks_passed": 76,
+      "checks_total": 76,
+      "status": "PASS",
+      "week17": {
+        "check_count": 38,
+        "checks_passed": 38,
+        "failed_checks": [],
+        "status": "PASS"
+      },
+      "week18": {
+        "check_count": 38,
+        "checks_passed": 38,
+        "failed_checks": [],
+        "status": "PASS"
+      }
+    },
+    "ats40_synthetic_package_verify_week17": {
+      "all_passed": true,
+      "checks_failed": 0,
+      "checks_passed": 27,
+      "checks_total": 27,
+      "failed_checks": []
+    },
+    "ats40_synthetic_package_verify_week18": {
+      "all_passed": true,
+      "checks_failed": 0,
+      "checks_passed": 27,
+      "checks_total": 27,
+      "failed_checks": []
+    },
+    "ats40_tests": {
+      "log": "test_results_ats40.log",
+      "passed": 12,
+      "status": "OK",
+      "total": 12
+    },
+    "existing_verifier_original": {
+      "all_passed": true,
+      "passed": 64,
+      "total": 64
+    },
+    "independent_audit_211_reproduced": {
+      "all_passed": true,
+      "failed": 0,
+      "failed_checks": [],
+      "passed": 211,
+      "total": 211
+    },
+    "portable_reproduction_offline": {
+      "all_passed": true,
+      "byte_identical_to_package": true,
+      "feature_rows_16_sha256": "5d177de4199e57d34d3fe15339706e5c907508c48960466d557612f9ee2a077c",
+      "historical_games_29_sha256": "607aef94fd2d9fedc9f8605f1100d5565282a5c418d2b9de15ad87bd07d6475f",
+      "network_blocked": true
+    }
+  },
+  "evidence_file_sha256": {
+    "EVIDENCE_REPORT.md": "63e9ef4490a014545ed082f28cfe75628445e54145d004d3eaae53b85e7948ce",
+    "REPRODUCE.md": "9ef24043cb6d62255b263f3c4f6808f4e9e210ba5f294d7d3ac46044e38879fd",
+    "ats39_findings_reproduced.json": "1b45f73e9a94e088a1c067323efd8c60d20d84677ac25059e9badc0d545389b7",
+    "ats39_live_verify_reproduced.json": "b941212fd0216a8c15a5242aabfebad4bf9b31d97120f1109990d0f7d15fdc9e",
+    "ats40_live_week16_verify.json": "7c21a6ee27d4375c321d33ebe8effa84c9302dba67b5fba20f5b81c79ab3e442",
+    "ats40_rehearsals_week17_week18.json": "a182abe0e2e799da8dcb97cc72b0cb7e1e2f83852cb0e207641f20eb6e45ada6",
+    "ats40_synthetic_package_verify_week17.json": "639572d5f4decdc45770ffb454f676e7379fb2987f0aac6a5fdf70f13af99ddf",
+    "ats40_synthetic_package_verify_week18.json": "1288e7779e4154df7fd491f672a49a1744a49da29d18ba19119d0a2f20d17c22",
+    "build_evidence.py": "5933a594a1fcdcc83cb9ebce1a757700d1da153c0ab12e5f61a5e878dc348576",
+    "existing_64_checks_original.json": "7eee4cec66a4d8c35112a4a16be743ab54fe8c103f64147dc08a2c0b06133a16",
+    "independent_audit_211_reproduced.json": "6246f0c1072fe7131d2bc51779eae42c5d86db2f1644d5a212fb76c857b77796",
+    "portable_network_block_probe.json": "6cc20872351aa96b608935bc45593e890c6baf92412cda9653c8a73f34300168",
+    "portable_reproduce_offline.json": "b2bf64c3653ab9527843d488db2defcf697e703c389dfaf0d9e9558d6fe4d310",
+    "reproduce_ats39_findings.py": "10deb1a116124a21957aece44b34178a547e8de2dc9a33dbd1c8f05248f41b00",
+    "test_results_ats37_reproduced.log": "997f3dec4e11fc86d9fd76bdccf755d7db6ece749b675425174d2e5fb7e21bfa",
+    "test_results_ats38_reproduced.log": "28805258c6a28672c3d841bb4ac8b9c63b2ae2677b9b0353995f5e37c0ef1a87",
+    "test_results_ats39_reproduced.log": "746e7a277a8cca8cc4d13d1c1afde5e3e74e4e5f85659233c58c3fc0e7be9e4f",
+    "test_results_ats40.log": "b3cd4cc523c0321bce4e944ce4d6db7b1cdc03d3e2c8c952bc7daa6ca445c920"
+  },
+  "generated_at_utc": "2026-12-23T12:11:28.000Z",
+  "human_evidence_review_performed": false,
+  "human_evidence_review_status": "NOT_PERFORMED",
+  "no_2027_season_outcomes": true,
+  "no_bet": "NO BET",
+  "option_b_approval": "I approve Option B (DISCLOSED_ABSENCE_ALLOWED) for prospective ATS protocol versions only.",
+  "option_b_policy": "DISCLOSED_ABSENCE_ALLOWED",
+  "preservation": {
+    "approved_prospective_option_b_preserved": true,
+    "blind_2027_validation_preserved": true,
+    "live_package_manifest_valid": true,
+    "live_schedule_sha256": "cb16f1dd12ca0b1989b8573b2170680179d132eb54368d53c32898bea95f9351",
+    "live_week16_lock_sha256": "c881477172ecea5c7111993c27f7d12989df1b371f550b7673082a50d21c77d9",
+    "live_week16_path_archive_sha256": "3371da72972965d2304a9e45702cb13e53e8fc3d1948cc0c5c44fcd6977a12b5",
+    "model_b_killa_b_pareto_agent_bridge_preserved": true,
+    "no_bet_preserved": true,
+    "paid_services_used": false,
+    "production_deployment": false,
+    "production_schedule_sha256": "cb16f1dd12ca0b1989b8573b2170680179d132eb54368d53c32898bea95f9351",
+    "real_week17_week18_lock_created": false,
+    "retrospective_changes": false,
+    "schedules_checked": {
+      "forecastedge-ats36": "cb16f1dd12ca0b1989b8573b2170680179d132eb54368d53c32898bea95f9351",
+      "forecastedge-ats37": "cb16f1dd12ca0b1989b8573b2170680179d132eb54368d53c32898bea95f9351",
+      "forecastedge-ats37-week16-live": "cb16f1dd12ca0b1989b8573b2170680179d132eb54368d53c32898bea95f9351",
+      "forecastedge-ats38": "cb16f1dd12ca0b1989b8573b2170680179d132eb54368d53c32898bea95f9351",
+      "forecastedge-ats39": "cb16f1dd12ca0b1989b8573b2170680179d132eb54368d53c32898bea95f9351",
+      "forecastedge-ats40": "cb16f1dd12ca0b1989b8573b2170680179d132eb54368d53c32898bea95f9351"
+    },
+    "week16_frozen_predictions_preserved": true,
+    "week16_grading_performed": false
+  },
+  "research_only": true,
+  "version": "ats40-evidence-summary-1.0"
+}

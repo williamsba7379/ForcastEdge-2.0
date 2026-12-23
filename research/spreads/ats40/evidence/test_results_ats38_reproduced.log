@@ -1,0 +1,13 @@
+test_01_protocol_and_isolation (ats38.test_ats38.ATS38Tests.test_01_protocol_and_isolation) ... ok
+test_02_human_review_policy_fail_closed (ats38.test_ats38.ATS38Tests.test_02_human_review_policy_fail_closed) ... ok
+test_03_canonical_bytes_file_and_manifest_chain (ats38.test_ats38.ATS38Tests.test_03_canonical_bytes_file_and_manifest_chain) ... ok
+test_04_model_versions_binding_and_path_archive_tamper (ats38.test_ats38.ATS38Tests.test_04_model_versions_binding_and_path_archive_tamper) ... ok
+test_05_receipt_record_tamper_without_openssl (ats38.test_ats38.ATS38Tests.test_05_receipt_record_tamper_without_openssl) ... ok
+test_06_schedule_coverage_weeks_17_18_and_tamper (ats38.test_ats38.ATS38Tests.test_06_schedule_coverage_weeks_17_18_and_tamper) ... ok
+test_07_reproduction_artifacts_and_tamper (ats38.test_ats38.ATS38Tests.test_07_reproduction_artifacts_and_tamper) ... ok
+test_08_live_package_integration_if_configured (ats38.test_ats38.ATS38Tests.test_08_live_package_integration_if_configured) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.839s
+
+OK

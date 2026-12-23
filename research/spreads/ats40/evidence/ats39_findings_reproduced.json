@@ -1,0 +1,173 @@
+{
+  "all_six_reproduced": true,
+  "findings": {
+    "ATS39-01": {
+      "evidence": "Calling publication_gate with no season, week, now, locked_at, window_open or cutoff succeeded; mandatory publication gates were bypassed by omitted arguments.",
+      "old_result": {
+        "deadline_extension_allowed": false,
+        "human_review": {
+          "allowed": true,
+          "approval": "USER_APPROVED_OPTION_B_PROSPECTIVE_ONLY",
+          "approved_date_utc": "2026-12-23",
+          "disclosure_required": true,
+          "human_evidence_review_performed": false,
+          "human_evidence_review_status": "NOT_PERFORMED",
+          "note": "Human-review absence is explicitly disclosed and permitted only by the approved prospective ATS 3.9 policy. This is not human review and must not be described as human review.",
+          "policy": "DISCLOSED_ABSENCE_ALLOWED",
+          "prospective_only": true,
+          "retroactive_application": false,
+          "version": "ats39-human-review-policy-1.0"
+        },
+        "independent_timestamp_proof": true,
+        "label": "finding_01",
+        "no_2027": true,
+        "no_bet": "NO BET",
+        "retrospective_policy_application": false
+      },
+      "reproduced": true,
+      "signature": "(document, *, season=None, now_utc=None, locked_at_utc=None, window_open_utc=None, cutoff_utc=None, label='publication')"
+    },
+    "ATS39-02": {
+      "evidence": "Boolean independent_timestamp_proof=true passed both gates with no receipts, no binding digest and no cryptographic verification.",
+      "publication_gate_result": {
+        "deadline_extension_allowed": false,
+        "human_review": {
+          "allowed": true,
+          "approval": "USER_APPROVED_OPTION_B_PROSPECTIVE_ONLY",
+          "approved_date_utc": "2026-12-23",
+          "disclosure_required": true,
+          "human_evidence_review_performed": false,
+          "human_evidence_review_status": "NOT_PERFORMED",
+          "note": "Human-review absence is explicitly disclosed and permitted only by the approved prospective ATS 3.9 policy. This is not human review and must not be described as human review.",
+          "policy": "DISCLOSED_ABSENCE_ALLOWED",
+          "prospective_only": true,
+          "retroactive_application": false,
+          "version": "ats39-human-review-policy-1.0"
+        },
+        "independent_timestamp_proof": true,
+        "label": "finding_02",
+        "no_2027": true,
+        "no_bet": "NO BET",
+        "retrospective_policy_application": false
+      },
+      "receipts_supplied": 0,
+      "reproduced": true,
+      "verification_gate_result": {
+        "allowed": true,
+        "approval": "USER_APPROVED_OPTION_B_PROSPECTIVE_ONLY",
+        "approved_date_utc": "2026-12-23",
+        "disclosure_required": true,
+        "human_evidence_review_performed": false,
+        "human_evidence_review_status": "NOT_PERFORMED",
+        "note": "Human-review absence is explicitly disclosed and permitted only by the approved prospective ATS 3.9 policy. This is not human review and must not be described as human review.",
+        "policy": "DISCLOSED_ABSENCE_ALLOWED",
+        "prospective_only": true,
+        "retroactive_application": false,
+        "version": "ats39-human-review-policy-1.0"
+      }
+    },
+    "ATS39-03": {
+      "evidence": "grade_gate has no week parameter and always uses the Week 16 earliest score capture time 2026-12-29T04:30Z.",
+      "reproduced": true,
+      "result": {
+        "earliest_score_capture_utc": "2026-12-29T04:30:00.000Z",
+        "early_grading_allowed": false,
+        "graded_at_utc": "2026-12-29T04:30:00.000Z",
+        "no_2027": true,
+        "no_bet": "NO BET",
+        "season": 2026
+      },
+      "signature": "(season, graded_at_utc, earliest_score_capture_utc='2026-12-29T04:30:00.000Z')",
+      "week_parameter_present": false
+    },
+    "ATS39-04": {
+      "evidence": "graded=true with included_in_grading=false, graded=true without included_in_grading, and included_in_locked_ats34_archive_rows=true all passed.",
+      "graded_true_included_false_result": {
+        "allowed": true,
+        "approval": "USER_APPROVED_OPTION_B_PROSPECTIVE_ONLY",
+        "approved_date_utc": "2026-12-23",
+        "disclosure_required": true,
+        "human_evidence_review_performed": false,
+        "human_evidence_review_status": "NOT_PERFORMED",
+        "note": "Human-review absence is explicitly disclosed and permitted only by the approved prospective ATS 3.9 policy. This is not human review and must not be described as human review.",
+        "policy": "DISCLOSED_ABSENCE_ALLOWED",
+        "prospective_only": true,
+        "retroactive_application": false,
+        "version": "ats39-human-review-policy-1.0"
+      },
+      "graded_true_only_result": {
+        "allowed": true,
+        "approval": "USER_APPROVED_OPTION_B_PROSPECTIVE_ONLY",
+        "approved_date_utc": "2026-12-23",
+        "disclosure_required": true,
+        "human_evidence_review_performed": false,
+        "human_evidence_review_status": "NOT_PERFORMED",
+        "note": "Human-review absence is explicitly disclosed and permitted only by the approved prospective ATS 3.9 policy. This is not human review and must not be described as human review.",
+        "policy": "DISCLOSED_ABSENCE_ALLOWED",
+        "prospective_only": true,
+        "retroactive_application": false,
+        "version": "ats39-human-review-policy-1.0"
+      },
+      "locked_rows_true_result": {
+        "allowed": true,
+        "approval": "USER_APPROVED_OPTION_B_PROSPECTIVE_ONLY",
+        "approved_date_utc": "2026-12-23",
+        "disclosure_required": true,
+        "human_evidence_review_performed": false,
+        "human_evidence_review_status": "NOT_PERFORMED",
+        "note": "Human-review absence is explicitly disclosed and permitted only by the approved prospective ATS 3.9 policy. This is not human review and must not be described as human review.",
+        "policy": "DISCLOSED_ABSENCE_ALLOWED",
+        "prospective_only": true,
+        "retroactive_application": false,
+        "version": "ats39-human-review-policy-1.0"
+      },
+      "reproduced": true
+    },
+    "ATS39-05": {
+      "ats38_hardening_parse_utc_result": "2026-12-23T09:00:00+00:00",
+      "ats39_runtime_parse_utc_result": "2026-12-23T09:00:00+00:00",
+      "evidence": "Timezone-naive timestamp parsed by ATS 3.9 runtime and ATS 3.8 hardening; a receipt with three naive timestamps passed record verification.",
+      "input_naive_timestamp": "2026-12-23T09:00:00",
+      "naive_receipt_verification_result": {
+        "anchor_root_der_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "authority_id": "freetsa",
+        "endpoint": "https://freetsa.org/tsr",
+        "gen_time_utc": "2026-12-23T08:56:41.364",
+        "operator": "Free TSA",
+        "response_sha256": "59625192f77f79e2b26a5b966ffda6b825fc59cc6bd465b634903ee46b41074e",
+        "serial": "0B118C52",
+        "signer_cert_der_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      },
+      "reproduced": true
+    },
+    "ATS39-06": {
+      "evidence": "verify_live_package has no week parameter and looked for artifacts/archive/2026/week-16/lock.json when given a Week 17 directory.",
+      "reproduced": true,
+      "verify_live_package_parameters": [
+        "package_root",
+        "roots_dir",
+        "code_repo",
+        "dev_commit",
+        "policy",
+        "live_repo",
+        "live_commit",
+        "repro_dir",
+        "verify_openssl",
+        "root_overrides"
+      ],
+      "week17_probe_failed": [
+        {
+          "detail": {
+            "error": "[Errno 2] No such file or directory: '/tmp/ats39_week17_probe_ez66btxw/package/artifacts/archive/2026/week-16/lock.json'"
+          },
+          "name": "package.load",
+          "ok": false
+        }
+      ],
+      "week_parameter_present": false
+    }
+  },
+  "non_bet": "NO BET",
+  "version": "ats40-ats39-finding-reproduction-1.0",
+  "warning": "RESEARCH ONLY. NO BET. Replays ATS 3.9 defects."
+}

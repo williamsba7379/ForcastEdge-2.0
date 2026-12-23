@@ -1,0 +1,35 @@
+{
+  "all_passed": true,
+  "feature_rows_16": {
+    "byte_identical_to_package": true,
+    "games": 16,
+    "provenance_fields_match": true,
+    "regenerated_market_paths_portable": true,
+    "sha256": "5d177de4199e57d34d3fe15339706e5c907508c48960466d557612f9ee2a077c"
+  },
+  "historical_games_29": {
+    "all_passed": true,
+    "byte_identical_to_package": true,
+    "checks": {
+      "agreement": true,
+      "disruption": true,
+      "qb_pass_epa_diff": true,
+      "rest_diff": true,
+      "trenches": true
+    },
+    "game_count": 29,
+    "object_equal_to_package": true,
+    "sha256": "607aef94fd2d9fedc9f8605f1100d5565282a5c418d2b9de15ad87bd07d6475f",
+    "weeks_game_counts": {
+      "2026_13": 14,
+      "2026_14": 15
+    }
+  },
+  "outputs": {
+    "historical_reproduction": "locked_week14_reproduction.json",
+    "provenance": "feature_provenance.json",
+    "rows": "reviewed_feature_rows.json"
+  },
+  "prospective_only": true,
+  "retroactive_policy_application": false
+}
