@@ -412,6 +412,16 @@ def verify_archive_root(archive_root, anchors, *, season=None, week=None,
         require(bundle.get("locked_at_utc") == payload.get("locked_at_utc") and
                 bundle.get("cutoff_utc") == payload.get("cutoff_utc"),
                 "custody bundle times differ from lock")
+        if "published_at_utc" in bundle:
+            published = _strict_parse(bundle.get("published_at_utc"),
+                                      "custody_bundle.published_at_utc")
+            locked_t = _strict_parse(payload.get("locked_at_utc"),
+                                     "lock.locked_at_utc")
+            cutoff_t = _strict_parse(payload.get("cutoff_utc"),
+                                     "lock.cutoff_utc")
+            require(locked_t <= published < cutoff_t,
+                    "actual publication time outside lock/cutoff window")
+        record_publication_time = bundle.get("published_at_utc")
         try:
             custody.validate_path_shadow(shadow, payload)
             manifest = bundle.get("evidence_manifest")
@@ -483,6 +493,7 @@ def verify_archive_root(archive_root, anchors, *, season=None, week=None,
             "distinct_operators": actual_crypto["distinct_operators"],
             "receipt_count": actual_crypto["receipt_count"],
             "gen_times": [r["gen_time_utc"] for r in actual_crypto["receipts"]],
+            "published_at_utc": bundle.get("published_at_utc"),
             "cryptographic_receipt_verification": actual_crypto,
             "human_review": policy,
             "independent_timestamp_proof": True,
@@ -610,6 +621,12 @@ def verify_path_archive_root(path_archive_root, anchors, *,
     bundle_body = {k: v for k, v in bundle.items() if k != "bundle_sha256"}
     require(bundle.get("bundle_sha256") == _canon_sha(bundle_body),
             "Path timestamp bundle hash mismatch")
+    for time_key in ("written_at_utc", "published_at_utc"):
+        if time_key in bundle:
+            t = _strict_parse(bundle.get(time_key),
+                              "path_timestamp_bundle." + time_key)
+            require(locked_dt <= t < cutoff_dt,
+                    "Path publication time outside lock/cutoff window: " + time_key)
     require(bundle.get("independent_timestamp_proof") is True,
             "Path timestamp bundle must claim independent_timestamp_proof=true")
     try:

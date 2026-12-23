@@ -147,6 +147,12 @@ def verify_receipt_cryptographic(receipt, expected_binding_sha256,
     finally:
         if created_td is not None:
             created_td.cleanup()
+    _require(meta.get("operator") == anchor.get("operator"),
+             "verified receipt operator differs from pinned anchor for " + str(aid))
+    _require(meta.get("endpoint") == anchor.get("endpoint"),
+             "verified receipt endpoint differs from pinned anchor for " + str(aid))
+    _require(meta.get("anchor_root_der_sha256") == anchor.get("root_der_sha256"),
+             "verified receipt root differs from pinned anchor for " + str(aid))
     _require(meta.get("gen_time_utc") == receipt.get("gen_time_utc"),
              "verified genTime differs from receipt record")
     _require(meta.get("message_imprint_sha256", expected_binding_sha256) ==

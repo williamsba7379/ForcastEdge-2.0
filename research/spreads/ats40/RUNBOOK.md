@@ -1,34 +1,72 @@
-# ATS 4.0 Runbook (Research Only, NO BET)
+# ATS 4.0 Final Readiness Runbook (Research Only, NO BET)
 
-All commands run from `forecastedge-ats40/research/spreads` with
+All commands run from `forecastedge-ats40-readiness/research/spreads` with
 `PY=../../../venv/bin/python` and `PYTHONPATH=.`. Do not edit the immutable
-Week 16 package at `28c007a` worktree. No command deploys or creates a real
-Week 17/18 lock.
+Week 16 package at `28c007a` worktree. No command deploys production or
+creates a real Week 17/18 lock. The real Week 17-18 operational runbook is
+`WEEK17_WEEK18_RUNBOOK.md`.
 
-## 1. Run ATS 4.0 tests
+## 1. Run ATS 4.0 test suites
 
 ```bash
 PYTHONPATH=. ../../../venv/bin/python -m unittest ats40.test_ats40 -v
+PYTHONPATH=. ../../../venv/bin/python -m unittest ats40.test_ats40_final_readiness -v
 ```
 
-Expected: 12 tests OK.
+Expected: original suite 12/12 OK; new targeted suite 11/11 OK. The new suite
+includes the 104 targeted check matrices for ATS40-01..05.
 
-## 2. Run Week 17/18 synthetic rehearsals
+## 2. Run the targeted repair evidence checks
+
+```bash
+PYTHONPATH=. ../../../venv/bin/python ats40/evidence/reproduce_ats40_repairs.py
+```
+
+Expected: 104/104 PASS and Week 17 readiness
+`WAITING_FOR_PUBLICATION_WINDOW`, `premature_lock_created: false`. Outputs:
+`ats40_repair_checks.json`, `week17_plan.json`, `week18_plan.json`,
+`week17_readiness_check.json`.
+
+To include real prior-week completion status from the live Week 16 archive
+(read-only, no lock creation), set:
+
+```bash
+export ATS40_READINESS_ARCHIVE="<live-package>/artifacts/archive"
+export ATS40_READINESS_STORE="<live-package>/artifacts/store"
+```
+
+## 3. Week 17/18 plan and non-mutating readiness check
+
+```bash
+PYTHONPATH=. ../../../venv/bin/python -m ats40.readiness plan --week 17
+PYTHONPATH=. ../../../venv/bin/python -m ats40.readiness check --week 17 \
+  --now "$(date -u +%Y-%m-%dT%H:%M:%S.000Z)" \
+  --archive-root "<primary-archive>" --anchors <anchors.json> \
+  --store "<evidence-store>"
+```
+
+Do not run real publication before the fixed window opens and the prior-week
+completion gate passes. See `WEEK17_WEEK18_RUNBOOK.md`.
+
+## 4. Recover an interrupted publication
+
+If publication is interrupted, keep the recovery journal written outside the
+archive. Run:
 
 ```bash
 PYTHONPATH=. ../../../venv/bin/python - <<'PY'
 import json
-from ats40 import rehearsals
-r = rehearsals.run_all_rehearsals()
-print(json.dumps({"status": r["status"], "passed": r["checks_passed"],
-                  "total": r["checks_total"]}, indent=2))
+from ats40 import recovery
+print(json.dumps(recovery.recover_from_journal(
+    "/secure/ats40/week17_recovery.json",
+    evidence_store="<evidence-store>"), indent=2))
 PY
 ```
 
-Expected: PASS, 76/76 checks (38 checks per week). Ephemeral keys and synthetic
-evidence only; no real lock is created.
+Recovery never overwrites frozen records. A mismatching frozen file fails
+closed and is left untouched. A second recovery reports `already_complete`.
 
-## 3. Verify a fixed-week package
+## 5. Verify a fixed-week package
 
 ```bash
 PYTHONPATH=. ../../../venv/bin/python -m ats40.verify_package verify-package \
@@ -38,51 +76,19 @@ PYTHONPATH=. ../../../venv/bin/python -m ats40.verify_package verify-package \
   --season 2026 --week 17
 ```
 
-Use `--week 18` with a Week 18 package; use `--week 16` with a Week 16
-package. A package for a different week is rejected.
+Use `--week 18` with a Week 18 package; use `--week 16` with the live Week 16
+package. Wrong-week packages fail closed.
 
-For live immutable Week 16 verification:
+## 6. Reproduce legacy regressions and full evidence
 
-```bash
-PYTHONPATH=. ../../../venv/bin/python -m ats40.verify_package verify-package \
-  --package "$W/forecastedge-ats37-week16-live/audit/ats37_week16_live" \
-  --roots-dir "$W/scratch/ats38_audit/roots" \
-  --code-repo "$W/forecastedge-ats37" \
-  --dev-commit 56172bc365918d6ad22f077d93dd3721d8e86c8e \
-  --season 2026 --week 16 \
-  --live-repo "$W/forecastedge-ats37-week16-live" \
-  --live-commit 28c007ac5ae9c0fb5e901fb0074e9e961581b441 \
-  --repro-dir "$W/scratch/ats39_final_repro" \
-  --out ats40/evidence/ats40_live_week16_verify.json
-```
+Follow `evidence/REPRODUCE.md`. Expected reproduced counts: 513/513 prior
+checks, plus 104/104 targeted repair checks and 11/11 new tests.
 
-Expected: 30/30 checks passed. Wrong-week packages fail closed.
+## 7. Failure handling
 
-## 4. Reproduce legacy regressions
-
-Set the ATS39 live environment variables documented in
-`../ats39/evidence/REPRODUCE.md`, then run:
-
-```bash
-PYTHONPATH=. ../../../venv/bin/python -m unittest ats37.test_ats37 -v
-PYTHONPATH=. ../../../venv/bin/python -m unittest ats38.test_ats38 -v
-PYTHONPATH=. ../../../venv/bin/python -m unittest ats39.test_ats39 -v
-```
-
-Expected: 20/20, 8/8 and 7/7 OK.
-
-## 5. Build evidence and verify checksums
-
-```bash
-# With optional ATS40_LIVE_* env vars for live Week 16 verification:
-PYTHONPATH=. ../../../venv/bin/python ats40/evidence/build_evidence.py
-cd ats40/evidence && sha256sum -c EVIDENCE_SHA256SUMS.txt
-```
-
-## 6. Failure handling
-
-All ATS 4.0 gates fail closed with `OperationalGateError`,
+All gates fail closed with `OperationalGateError`,
 `RuntimeGateError`, `ArchiveVerificationError`, `CryptoReceiptError`,
-`TimestampError` or TSA/reservation errors. Never bypass a gate, extend an
-expired deadline, modify a frozen Week 16 artifact, add Path rows to grading,
-or create 2027 outcomes. NO BET.
+`AuthorityError`, `ReservationPolicyError`, `ReadinessError`,
+`RecoveryError`, `TrustedTimeError` or `TimestampError`. Never bypass a gate,
+extend an expired deadline, edit frozen Week 16 artifacts, overwrite a frozen
+record, add Path to grading, or create 2027 outcomes. NO BET.

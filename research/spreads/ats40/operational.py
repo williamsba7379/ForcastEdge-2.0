@@ -3,8 +3,12 @@
 This module is the operational entry point. It calls the ATS 4.0 mandatory
 preflight gates before any reservation or network request, requires actual
 OpenSSL RFC 3161 receipt verification before any immutable write, rejects
-timezone-naive timestamps and unauthorized Path grading, and uses week-specific
-grading deadlines and verified final-game completion.
+timezone-naive timestamps and unauthorized Path grading, rechecks trusted time
+after network work and immediately before immutable writes, requires shared
+remote atomic reservations for official publication, applies identical pinned
+authority checks to primary and Path publication, uses week-specific grading
+deadlines and verified final-game completion, and supports safe interrupted
+multi-file recovery.
 """
 from __future__ import annotations
 
@@ -22,7 +26,7 @@ from ats36 import reservation as resmod
 from ats37 import path_archive as pa
 from ats38 import hardening as h38
 from ats40 import archive as archive40
-from ats40 import crypto, runtime
+from ats40 import authority, crypto, readiness, recovery, reservations, runtime, trusted_time
 from ats40 import protocol as p40
 from ats40.timeparse import TimestampError, parse_utc, validate_utc_fields, zulu
 
@@ -57,6 +61,18 @@ def _require(condition, message):
 def _synthetic_document(payload):
     return (payload.get("synthetic_only") is True or
             payload.get("synthetic_rehearsal") is True)
+
+
+def _sample_publication_time(clock, *, label, locked_at_utc, window_open_utc,
+                             cutoff_utc):
+    try:
+        sampled = trusted_time.sample_trusted_time(clock, label)
+        return trusted_time.validate_publication_instant(
+            sampled, locked_at_utc=locked_at_utc,
+            window_open_utc=window_open_utc, cutoff_utc=cutoff_utc,
+            label=label)
+    except trusted_time.TrustedTimeError as exc:
+        raise OperationalGateError(str(exc)) from exc
 
 
 def _prepare_payload_for_publication(payload, *, season, week, now_utc,
@@ -117,94 +133,73 @@ def _claims_document(payload_doc, independent_human_evidence_review,
     return doc
 
 
+def _production_anchors_or_error():
+    try:
+        return custody.load_anchors()
+    except custody.CustodyError as exc:
+        raise OperationalGateError(
+            "official production anchors unavailable: " + str(exc)) from exc
+
+
+def _validate_anchor_gate(anchors, *, official, endpoints, label,
+                          production_anchors=None):
+    try:
+        return authority.validate_pinned_anchors(
+            anchors, official=official, production_anchors=production_anchors,
+            endpoints=endpoints, label=label)
+    except authority.AuthorityError as exc:
+        raise OperationalGateError(str(exc)) from exc
+
+
+def _validate_registry_gate(registry, *, official, label):
+    try:
+        return reservations.require_reservation_registry(
+            registry, official=official, label=label)
+    except reservations.ReservationPolicyError as exc:
+        raise OperationalGateError(str(exc)) from exc
+
+
 def _write_ats40_lock(archive_root, payload, manifest, receipts, path_shadow,
                       cutoff_utc, schedule_games, anchors, prepared,
-                      reservation, custody_summary, claims):
-    """Exclusive immutable write of shadow, lock, archive manifest, timestamp bundle."""
-    root = Path(archive_root)
+                      reservation, custody_summary, claims, blob,
+                      publication_time_provider, fault_hook=None):
+    """Exclusive immutable write with fresh trusted time immediately before write."""
+    pub_s = publication_time_provider()
     try:
-        a34_archive.validate_payload(payload, cutoff_utc=cutoff_utc,
-                                     schedule_games=schedule_games)
-    except ValueError as exc:
-        raise OperationalGateError("lock payload validation failed: " + str(exc)) from exc
-    season, week = int(payload["season"]), int(payload["week"])
-    if season >= 2027:
-        raise OperationalGateError("must not lock 2027 or later")
+        prewrite_gate = runtime.publication_preflight_gate(
+            blob["gate_doc"], season=blob["season"], week=blob["week"],
+            now_utc=pub_s, locked_at_utc=payload.get("locked_at_utc"),
+            window_open_utc=blob["open_s"], cutoff_utc=cutoff_utc,
+            official=blob["official"], label="pre-write publication")
+    except runtime.RuntimeGateError as exc:
+        raise OperationalGateError(str(exc)) from exc
     try:
-        custody._check_manifest(manifest, payload, evidence_store=None)
-        custody.validate_path_shadow(path_shadow, payload)
-    except custody.CustodyError as exc:
-        raise OperationalGateError("archive component validation failed: " + str(exc)) from exc
-    lock_sha = h38.sha256_bytes(h38.canonical_json_bytes(payload) + b"\n")
-    shadow_sha = h38.sha256_bytes(b36.path_shadow_bytes(path_shadow))
-    binding, binding_sha = archive40.build_binding(
-        payload, manifest, shadow_sha, b36.model_versions())
-    if (prepared.get("lock_sha256") != lock_sha or
-            prepared.get("path_shadow_sha256") != shadow_sha or
-            prepared.get("binding_sha256") != binding_sha or
-            prepared.get("binding") != binding or
-            prepared.get("binding_sha256") != binding_sha):
-        raise OperationalGateError("prepared binding does not match current components")
-    if reservation is not None:
-        try:
-            resmod.validate_record(reservation, season, week)
-        except resmod.ReservationError as exc:
-            raise OperationalGateError("reservation invalid: " + str(exc)) from exc
-        if reservation.get("lock_sha256") != lock_sha:
-            raise OperationalGateError("reservation lock digest does not match lock")
-    existing = custody._duplicate_exists(root, season, week)
-    if existing is not None:
-        raise custody.DuplicateCustodiedLockError(
-            "duplicate lock rejected; existing first-lock file: " + existing)
-    # Write Path shadow first with exclusive create, then lock, then bundle.
-    custody._write_new(root / custody._shadow_rel(season, week),
-                       b36.path_shadow_bytes(path_shadow).decode("utf-8"))
+        artifacts = recovery.build_primary_artifacts(
+            payload, manifest, path_shadow, receipts, anchors, reservation,
+            custody_summary, claims, pub_s, cutoff_utc, schedule_games,
+            prepared=prepared)
+    except recovery.RecoveryError as exc:
+        raise OperationalGateError(str(exc)) from exc
     try:
-        written = a34_archive.write_lock(root, payload, cutoff_utc=cutoff_utc,
-                                         schedule_games=schedule_games)
-    except a34_archive.DuplicateLockError as exc:
-        raise custody.DuplicateCustodiedLockError(
-            "duplicate lock rejected; first lock is immutable") from exc
-    if written["lock_sha256"] != lock_sha:
-        raise OperationalGateError("written lock digest differs from prepared digest")
-    bundle = dict(
-        version=p40.SECONDARY_BUNDLE_VERSION,
-        season=season, week=week,
-        lock_path=custody._lock_rel(season, week),
-        path_shadow_path=custody._shadow_rel(season, week),
-        lock_sha256=lock_sha,
-        path_shadow_sha256=shadow_sha,
-        locked_at_utc=payload["locked_at_utc"],
-        cutoff_utc=payload["cutoff_utc"],
-        binding=binding,
-        binding_sha256=binding_sha,
-        evidence_manifest=manifest,
-        receipts=receipts,
-        custody=custody_summary,
-        reservation=reservation,
-        independent_timestamp_proof=True,
-        independent_human_evidence_review=claims["independent_human_evidence_review"],
-        human_evidence_review_status=claims["human_evidence_review_status"],
-        note=("TSA receipts bind the complete prediction archive, evidence manifest, "
-              "model versions, game IDs, market snapshot, feature/schedule digests "
-              "and Path research-shadow digest. Independent timestamp proof only; "
-              "not independent human evidence review."),
-    )
-    bundle["bundle_sha256"] = _canon_sha(bundle)
-    custody._write_new(root / custody._ts_rel(season, week),
-                       h38.canonical_json_bytes(bundle).decode("utf-8") + "\n")
-    return dict(
-        lock_path=str(root / custody._lock_rel(season, week)),
-        path_shadow_path=str(root / custody._shadow_rel(season, week)),
-        lock_sha256=lock_sha,
-        path_shadow_sha256=shadow_sha,
-        binding_sha256=binding_sha,
-        timestamps_path=str(root / custody._ts_rel(season, week)),
-        bundle_sha256=bundle["bundle_sha256"],
-        custody=custody_summary,
-        reservation=reservation,
-        written_at_utc=None,
-    )
+        written = recovery.write_new_primary(
+            archive_root, artifacts, cutoff_utc, schedule_games,
+            fault_hook=fault_hook)
+    except recovery.RecoveryError as exc:
+        raise OperationalGateError(str(exc)) from exc
+    return {
+        "lock_path": written["lock_path"],
+        "path_shadow_path": written["path_shadow_path"],
+        "lock_sha256": written["lock_sha256"],
+        "path_shadow_sha256": written["path_shadow_sha256"],
+        "binding_sha256": written["binding_sha256"],
+        "timestamps_path": written["timestamps_path"],
+        "bundle_sha256": written["bundle_sha256"],
+        "custody": custody_summary,
+        "reservation": reservation,
+        "written_at_utc": pub_s,
+        "published_at_utc": pub_s,
+        "prewrite_gate": prewrite_gate,
+    }
 
 
 def publish_strict(archive_root, payload, manifest, path_shadow, cutoff_utc,
@@ -213,10 +208,12 @@ def publish_strict(archive_root, payload, manifest, path_shadow, cutoff_utc,
                    preferred=None, timeout=30, retries=2, retry_delay=0.0,
                    issuer=None, endpoints=None,
                    independent_human_evidence_review=False,
-                   human_evidence_review_status="NOT_PERFORMED"):
-    """Actual ATS 4.0 publication path: preflight -> reserve -> receipts -> gate -> write."""
-    _require(registry is not None,
-             "atomic first-lock reservation registry is required")
+                   human_evidence_review_status="NOT_PERFORMED",
+                   clock=None, fault_hook=None, recovery_journal=None,
+                   primary_archive_root=None):
+    """Actual ATS 4.0 publication path with time rechecks and remote reservations."""
+    registry_policy = _validate_registry_gate(
+        registry, official=official, label="primary publication")
     payload_doc = _prepare_payload_for_publication(
         payload, season=season, week=week, now_utc=now_utc,
         window_open_utc=window_open_utc, cutoff_utc=cutoff_utc, official=official)
@@ -253,24 +250,20 @@ def publish_strict(archive_root, payload, manifest, path_shadow, cutoff_utc,
         runtime.reject_unauthorized_grading(path_shadow, "publication_path_shadow")
     except runtime.RuntimeGateError as exc:
         raise OperationalGateError(str(exc)) from exc
-    if official:
+    production_anchors = _production_anchors_or_error() if official else None
+    authority_gate = _validate_anchor_gate(
+        anchors, official=official, endpoints=endpoints,
+        production_anchors=production_anchors, label="primary publication")
+    prior_gate = None
+    if official and week > 16:
+        root_for_prior = primary_archive_root or archive_root
         try:
-            production_anchors = custody.load_anchors()
-        except custody.CustodyError as exc:
-            raise OperationalGateError("official production anchors unavailable: " +
-                                       str(exc)) from exc
-        if not isinstance(anchors, dict) or set(anchors) != set(production_anchors):
+            prior_gate = readiness.prior_week_completion_gate(
+                root_for_prior, season, week, now_utc=now_s, anchors=anchors,
+                evidence_store=evidence_store, allow_synthetic=False)
+        except (readiness.ReadinessError, ValueError) as exc:
             raise OperationalGateError(
-                "official publication requires the pinned production anchors")
-        for aid, anchor in anchors.items():
-            pinned = production_anchors[aid]
-            for key in ("operator", "endpoint", "root_der_sha256"):
-                if anchor.get(key) != pinned.get(key):
-                    raise OperationalGateError(
-                        "official publication anchor mismatch for " + aid + ": " + key)
-    else:
-        _require(isinstance(anchors, dict) and anchors,
-                 "synthetic publication requires explicit ephemeral anchors")
+                "prior-week completion gate failed: " + str(exc)) from exc
     existing = custody._duplicate_exists(archive_root, season, week)
     if existing is not None:
         raise custody.DuplicateCustodiedLockError(
@@ -280,48 +273,87 @@ def publish_strict(archive_root, payload, manifest, path_shadow, cutoff_utc,
             payload_doc, manifest, path_shadow, evidence_store=evidence_store)
     except ValueError as exc:
         raise OperationalGateError("complete binding preparation failed: " + str(exc)) from exc
-    # Reservation is created only after all preflight gates pass.
     reservation_outcome = None
     reservation_record = None
-    if registry is not None:
-        try:
-            outcome = registry.reserve(
-                season, week, prepared["lock_sha256"], holder,
-                metadata=dict(binding_sha256=prepared["binding_sha256"],
-                              path_shadow_sha256=prepared["path_shadow_sha256"]),
-                now_utc=now_s)
-        except resmod.ReservationError as exc:
-            raise OperationalGateError("reservation failed closed: " + str(exc)) from exc
-        reservation_record = outcome["record"]
-        reservation_outcome = dict(created=outcome["created"], retry=outcome["retry"],
-                                   conflict=False)
-    # Issue receipts with fallback; actual OpenSSL verification occurs below.
     try:
-        fb = fallback.issue_with_fallback(
-            prepared["binding_sha256"], anchors, payload_doc["locked_at_utc"],
-            cut_s, now_utc=now_s, preferred=preferred,
-            minimum_authorities=2, minimum_operators=2, timeout=timeout,
-            retries=retries, retry_delay=retry_delay, issuer=issuer,
-            endpoints=endpoints, purpose=p40.PRIMARY_TIMESTAMP_PURPOSE)
-    except Exception:
-        raise
+        outcome = registry.reserve(
+            season, week, prepared["lock_sha256"], holder,
+            metadata=dict(binding_sha256=prepared["binding_sha256"],
+                          path_shadow_sha256=prepared["path_shadow_sha256"],
+                          reservation_registry_kind=registry_policy["registry_kind"],
+                          shared_remote_atomic=registry_policy["shared_remote_atomic"]),
+            now_utc=now_s)
+    except resmod.ReservationError as exc:
+        raise OperationalGateError("reservation failed closed: " + str(exc)) from exc
+    reservation_record = outcome["record"]
+    reservation_outcome = dict(created=outcome["created"], retry=outcome["retry"],
+                               conflict=False)
+    # Trusted time recheck immediately after reservation/network work.
+    post_reservation_s = _sample_publication_time(
+        clock, label="post-reservation", locked_at_utc=payload_doc["locked_at_utc"],
+        window_open_utc=open_s, cutoff_utc=cut_s)
+    try:
+        post_reservation_gate = runtime.publication_preflight_gate(
+            gate_doc, season=season, week=week, now_utc=post_reservation_s,
+            locked_at_utc=payload_doc.get("locked_at_utc"),
+            window_open_utc=open_s, cutoff_utc=cut_s, official=official,
+            label="post-reservation")
+    except runtime.RuntimeGateError as exc:
+        raise OperationalGateError(str(exc)) from exc
+    # Network operation: TSA receipt issuance with fallback.
+    fb = fallback.issue_with_fallback(
+        prepared["binding_sha256"], anchors, payload_doc["locked_at_utc"],
+        cut_s, now_utc=now_s, preferred=preferred,
+        minimum_authorities=2, minimum_operators=2, timeout=timeout,
+        retries=retries, retry_delay=retry_delay, issuer=issuer,
+        endpoints=endpoints, purpose=p40.PRIMARY_TIMESTAMP_PURPOSE)
+    # Trusted time recheck immediately after TSA network work and crypto gate.
+    post_network_s = _sample_publication_time(
+        clock, label="post-network", locked_at_utc=payload_doc["locked_at_utc"],
+        window_open_utc=open_s, cutoff_utc=cut_s)
     gate_doc["independent_timestamp_proof"] = True
     try:
         post_gate = runtime.publication_gate(
-            gate_doc, season=season, week=week, now_utc=now_s,
+            gate_doc, season=season, week=week, now_utc=post_network_s,
             locked_at_utc=payload_doc["locked_at_utc"],
             window_open_utc=open_s, cutoff_utc=cut_s,
             binding_sha256=prepared["binding_sha256"],
             receipts=fb["receipts"], anchors=anchors,
             purpose=p40.PRIMARY_TIMESTAMP_PURPOSE, official=official)
-    except runtime.RuntimeGateError as exc:
+    except (runtime.RuntimeGateError, crypto.CryptoReceiptError) as exc:
         raise OperationalGateError(str(exc)) from exc
+    if recovery_journal:
+        recovery.write_journal(
+            recovery_journal, "primary",
+            dict(archive_root=str(archive_root), payload=payload_doc,
+                 manifest=manifest, path_shadow=path_shadow,
+                 receipts=fb["receipts"], anchors=anchors,
+                 reservation=reservation_record, custody=fb["custody"],
+                 claims=claims, cutoff_utc=cut_s, schedule_games=schedule_games,
+                 publication_time_utc=post_network_s, official=bool(official),
+                 evidence_store=str(evidence_store) if evidence_store else None))
+    blob = {
+        "gate_doc": gate_doc, "season": season, "week": week,
+        "open_s": open_s, "official": official,
+    }
     written = _write_ats40_lock(
         archive_root, payload_doc, manifest, fb["receipts"], path_shadow, cut_s,
         schedule_games, anchors, prepared, reservation_record, fb["custody"],
-        claims)
-    written["written_at_utc"] = now_s
+        claims, blob,
+        lambda: _sample_publication_time(
+            clock, label="pre-write", locked_at_utc=payload_doc["locked_at_utc"],
+            window_open_utc=open_s, cutoff_utc=cut_s),
+        fault_hook=fault_hook)
+    if recovery_journal:
+        try:
+            Path(recovery_journal).unlink()
+        except FileNotFoundError:
+            pass
+    actual_pub_s = written["published_at_utc"]
     written["reservation_outcome"] = reservation_outcome
+    written["reservation_policy"] = registry_policy
+    written["authority_gate"] = authority_gate
+    written["prior_week_completion"] = prior_gate
     written["fallback"] = dict(
         used=fb["fallback_used"],
         failed_authorities=fb["failed_authorities"],
@@ -334,8 +366,19 @@ def publish_strict(archive_root, payload, manifest, path_shadow, cutoff_utc,
     written["operational_gate"] = {
         "preflight": preflight,
         "evidence": evidence_gate,
+        "post_reservation": post_reservation_gate,
         "post_receipt_crypto": post_gate,
+        "pre_write": written["prewrite_gate"],
     }
+    written["trusted_time_rechecks"] = {
+        "initial_gate_time_utc": now_s,
+        "post_reservation_recheck_at_utc": post_reservation_s,
+        "post_network_recheck_at_utc": post_network_s,
+        "pre_write_recheck_at_utc": actual_pub_s,
+        "actual_publication_time_utc": actual_pub_s,
+        "trusted_clock_rechecks": 4,
+    }
+    written["actual_publication_time_utc"] = actual_pub_s
     written["independent_timestamp_proof"] = True
     written["cryptographic_receipt_verification"] = True
     written["boolean_only_timestamp_proof_accepted"] = False
@@ -343,13 +386,12 @@ def publish_strict(archive_root, payload, manifest, path_shadow, cutoff_utc,
         claims["independent_human_evidence_review"])
     written["human_evidence_review_status"] = claims["human_evidence_review_status"]
     written["no_bet"] = p40.NO_BET
-    # Full generalized archive verification after write.
     try:
         verification = archive40.verify_archive_root(
             archive_root, anchors, season=season, week=week,
             expected_digest=written["lock_sha256"],
             evidence_store=evidence_store, allow_synthetic=not official,
-            require_reservation=True, now_utc=now_s)
+            require_reservation=True, now_utc=actual_pub_s)
     except archive40.ArchiveVerificationError as exc:
         raise OperationalGateError("post-write archive verification failed: " +
                                    str(exc)) from exc
@@ -364,9 +406,12 @@ def publish_path_strict(path_archive_root, path_shadow, payload, manifest,
                         retries=2, retry_delay=0.0, issuer=None, endpoints=None,
                         warning=None,
                         independent_human_evidence_review=False,
-                        human_evidence_review_status="NOT_PERFORMED"):
+                        human_evidence_review_status="NOT_PERFORMED",
+                        clock=None, fault_hook=None, recovery_journal=None,
+                        primary_archive_root=None):
     """Actual separate Path archive publication with strict gates and no grading."""
-    _require(registry is not None, "atomic Path reservation registry is required")
+    registry_policy = _validate_registry_gate(
+        registry, official=official, label="Path publication")
     payload_doc = _prepare_payload_for_publication(
         payload, season=season, week=week, now_utc=now_utc,
         window_open_utc=window_open_utc, cutoff_utc=cutoff_utc, official=official)
@@ -404,20 +449,24 @@ def publish_path_strict(path_archive_root, path_shadow, payload, manifest,
     if not official and not path_synthetic:
         raise OperationalGateError(
             "non-official Path publication requires explicit synthetic marker")
-    if not isinstance(anchors, dict) or not anchors:
-        raise OperationalGateError("pinned anchors are required for Path publication")
-    if official:
-        try:
-            production_anchors = custody.load_anchors()
-        except custody.CustodyError as exc:
-            raise OperationalGateError("official production anchors unavailable: " +
-                                       str(exc)) from exc
-        if set(anchors) != set(production_anchors):
+    production_anchors = _production_anchors_or_error() if official else None
+    authority_gate = _validate_anchor_gate(
+        anchors, official=official, endpoints=endpoints,
+        production_anchors=production_anchors, label="Path publication")
+    prior_gate = None
+    if official and week > 16:
+        if primary_archive_root is None:
             raise OperationalGateError(
-                "official Path publication requires the pinned production anchors")
-        for aid, anchor in anchors.items():
-            if anchor.get("root_der_sha256") != production_anchors[aid].get("root_der_sha256"):
-                raise OperationalGateError("official Path anchor mismatch for " + aid)
+                "official Path publication requires primary_archive_root for the "
+                "prior-week completion gate")
+        try:
+            prior_gate = readiness.prior_week_completion_gate(
+                primary_archive_root, season, week, now_utc=now_s,
+                anchors=anchors, evidence_store=evidence_store,
+                allow_synthetic=False)
+        except (readiness.ReadinessError, ValueError) as exc:
+            raise OperationalGateError(
+                "prior-week completion gate failed: " + str(exc)) from exc
     try:
         record = pa.build_path_record(
             path_shadow, payload_doc, manifest, synthetic_only=path_synthetic,
@@ -438,73 +487,112 @@ def publish_path_strict(path_archive_root, path_shadow, payload, manifest,
                           path_shadow_sha256=record["archive"]["path_shadow_sha256"],
                           purpose=p40.PATH_TIMESTAMP_PURPOSE,
                           separate_research_archive=True,
-                          synthetic_only=bool(path_synthetic)),
+                          synthetic_only=bool(path_synthetic),
+                          reservation_registry_kind=registry_policy["registry_kind"],
+                          shared_remote_atomic=registry_policy["shared_remote_atomic"]),
             now_utc=now_s)
     except resmod.ReservationError as exc:
         raise OperationalGateError("Path reservation failed closed: " + str(exc)) from exc
     reservation_record = outcome["record"]
+    post_reservation_s = _sample_publication_time(
+        clock, label="Path post-reservation",
+        locked_at_utc=payload_doc["locked_at_utc"],
+        window_open_utc=open_s, cutoff_utc=cut_s)
     try:
-        fb = pa.issue_path_with_fallback(
-            record["binding_sha256"], anchors, payload_doc["locked_at_utc"],
-            cut_s, now_utc=now_s, preferred=preferred, retries=retries,
-            retry_delay=retry_delay, issuer=issuer, timeout=timeout,
-            endpoints=endpoints)
-    except Exception:
-        raise
-    bundle = dict(
-        version=p40.PATH_BUNDLE_VERSION,
-        purpose=p40.PATH_TIMESTAMP_PURPOSE,
-        season=season, week=week,
-        archive_sha256=record["archive_sha256"],
-        binding_sha256=record["binding_sha256"],
-        written_at_utc=now_s,
-        receipts=fb["receipts"],
-        custody=fb["custody"],
-        attempts=fb["attempts"],
-        failed_authorities=fb["failed_authorities"],
-        reservation=reservation_record,
-        anchors=anchors,
-        independent_timestamp_proof=True,
-        independent_human_evidence_review=claims["independent_human_evidence_review"],
-        human_evidence_review_status=claims["human_evidence_review_status"],
-        no_bet=p40.NO_BET,
-        note=("Separate Path research archive custody. Path is not graded and the "
-              "original 2027 validation protocol is preserved."),
-    )
-    bundle["bundle_sha256"] = pa._bundle_digest(bundle)
+        post_reservation_gate = runtime.publication_preflight_gate(
+            gate_doc, season=season, week=week, now_utc=post_reservation_s,
+            locked_at_utc=payload_doc.get("locked_at_utc"),
+            window_open_utc=open_s, cutoff_utc=cut_s, official=official,
+            label="Path post-reservation")
+    except runtime.RuntimeGateError as exc:
+        raise OperationalGateError(str(exc)) from exc
+    fb = pa.issue_path_with_fallback(
+        record["binding_sha256"], anchors, payload_doc["locked_at_utc"],
+        cut_s, now_utc=now_s, preferred=preferred, retries=retries,
+        retry_delay=retry_delay, issuer=issuer, timeout=timeout,
+        endpoints=endpoints)
+    post_network_s = _sample_publication_time(
+        clock, label="Path post-network",
+        locked_at_utc=payload_doc["locked_at_utc"],
+        window_open_utc=open_s, cutoff_utc=cut_s)
     gate_doc["independent_timestamp_proof"] = True
     try:
         post_gate = runtime.publication_gate(
-            gate_doc, season=season, week=week, now_utc=now_s,
+            gate_doc, season=season, week=week, now_utc=post_network_s,
             locked_at_utc=payload_doc["locked_at_utc"],
             window_open_utc=open_s, cutoff_utc=cut_s,
             binding_sha256=record["binding_sha256"], receipts=fb["receipts"],
             anchors=anchors, purpose=p40.PATH_TIMESTAMP_PURPOSE, official=official)
+    except (runtime.RuntimeGateError, crypto.CryptoReceiptError) as exc:
+        raise OperationalGateError(str(exc)) from exc
+    path_claims = dict(claims,
+                       attempts=fb["attempts"],
+                       failed_authorities=fb["failed_authorities"])
+    if recovery_journal:
+        recovery.write_journal(
+            recovery_journal, "path",
+            dict(path_archive_root=str(path_archive_root),
+                 payload=payload_doc, manifest=manifest, path_shadow=path_shadow,
+                 receipts=fb["receipts"], anchors=anchors,
+                 reservation=reservation_record, custody=fb["custody"],
+                 claims=path_claims, cutoff_utc=cut_s,
+                 publication_time_utc=post_network_s, official=bool(official),
+                 evidence_store=str(evidence_store) if evidence_store else None,
+                 warning=warning))
+    pre_write_s = _sample_publication_time(
+        clock, label="Path pre-write", locked_at_utc=payload_doc["locked_at_utc"],
+        window_open_utc=open_s, cutoff_utc=cut_s)
+    try:
+        prewrite_gate = runtime.publication_preflight_gate(
+            gate_doc, season=season, week=week, now_utc=pre_write_s,
+            locked_at_utc=payload_doc.get("locked_at_utc"),
+            window_open_utc=open_s, cutoff_utc=cut_s, official=official,
+            label="Path pre-write publication")
     except runtime.RuntimeGateError as exc:
         raise OperationalGateError(str(exc)) from exc
-    pa._write_new(archive_path, json.dumps(record, indent=2, sort_keys=True) + "\n")
-    pa._write_new(ts_path, json.dumps(bundle, indent=2, sort_keys=True) + "\n")
+    try:
+        artifacts = recovery.build_path_artifacts(
+            path_shadow, payload_doc, manifest, fb["receipts"], anchors,
+            reservation_record, fb["custody"], path_claims, pre_write_s, cut_s,
+            warning=warning,
+            prepared=dict(archive_sha256=record["archive_sha256"],
+                          binding_sha256=record["binding_sha256"]))
+    except recovery.RecoveryError as exc:
+        raise OperationalGateError(str(exc)) from exc
+    try:
+        written = recovery.write_new_path(root, artifacts, fault_hook=fault_hook)
+    except recovery.RecoveryError as exc:
+        raise OperationalGateError(str(exc)) from exc
+    if recovery_journal:
+        try:
+            Path(recovery_journal).unlink()
+        except FileNotFoundError:
+            pass
+    actual_pub_s = pre_write_s
     try:
         verified = archive40.verify_path_archive_root(
             root, anchors, season=season, week=week,
             source_payload=payload_doc, store_root=evidence_store,
-            now_utc=now_s, require_reservation=True)
+            now_utc=actual_pub_s, require_reservation=True)
     except archive40.ArchiveVerificationError as exc:
         raise OperationalGateError("post-write Path verification failed: " +
                                    str(exc)) from exc
     return {
-        "archive_path": str(archive_path),
-        "timestamps_path": str(ts_path),
-        "archive_sha256": record["archive_sha256"],
-        "binding_sha256": record["binding_sha256"],
+        "archive_path": written["archive_path"],
+        "timestamps_path": written["timestamps_path"],
+        "archive_sha256": written["archive_sha256"],
+        "binding_sha256": written["binding_sha256"],
         "path_shadow_sha256": record["archive"]["path_shadow_sha256"],
-        "bundle_sha256": bundle["bundle_sha256"],
+        "bundle_sha256": written["bundle_sha256"],
         "path_predictions": 32,
         "path_shadow_graded": False,
         "included_in_grading": False,
         "graded": False,
         "reservation": reservation_record,
         "reservation_outcome": dict(created=outcome["created"], retry=outcome["retry"]),
+        "reservation_policy": registry_policy,
+        "authority_gate": authority_gate,
+        "prior_week_completion": prior_gate,
         "fallback": dict(
             used=fb["fallback_used"],
             failed_authorities=fb["failed_authorities"],
@@ -515,8 +603,20 @@ def publish_path_strict(path_archive_root, path_shadow, payload, manifest,
         "operational_gate": {
             "preflight": preflight,
             "evidence": evidence_gate,
+            "post_reservation": post_reservation_gate,
             "post_receipt_crypto": post_gate,
+            "pre_write": prewrite_gate,
         },
+        "trusted_time_rechecks": {
+            "initial_gate_time_utc": now_s,
+            "post_reservation_recheck_at_utc": post_reservation_s,
+            "post_network_recheck_at_utc": post_network_s,
+            "pre_write_recheck_at_utc": pre_write_s,
+            "actual_publication_time_utc": actual_pub_s,
+            "trusted_clock_rechecks": 4,
+        },
+        "actual_publication_time_utc": actual_pub_s,
+        "written_at_utc": actual_pub_s,
         "verification": verified,
         "independent_timestamp_proof": True,
         "cryptographic_receipt_verification": True,
@@ -563,7 +663,6 @@ def grade_strict(archive_root, store_root, scores_record, expected_lock_sha256,
     _require(isinstance(expected_lock_sha256, str) and
              all(c in "0123456789abcdef" for c in expected_lock_sha256),
              "expected lock SHA-256 invalid")
-    # Full archive check covers actual receipts, Path shadow no-grading and manifest.
     try:
         archive40.verify_archive_root(
             archive_root, anchors, season=season, week=week,
@@ -574,7 +673,6 @@ def grade_strict(archive_root, store_root, scores_record, expected_lock_sha256,
     except archive40.ArchiveVerificationError as exc:
         raise OperationalGateError("archive verification failed before grading: " +
                                    str(exc)) from exc
-    # Reject any stray Path archive grading claim in the archive directory.
     for path in Path(archive_root).glob("**/path_archive.json"):
         try:
             doc = json.loads(path.read_text(encoding="utf-8"))
@@ -611,7 +709,6 @@ def grade_strict(archive_root, store_root, scores_record, expected_lock_sha256,
         raise OperationalGateError(
             "incomplete final scores: missing " + str(len(missing)) + " games: " +
             ",".join(missing[:5]))
-    # All final scores must be usable integers for the lock games.
     for gid in sorted(game_ids):
         try:
             hs, as_ = scores[gid]

@@ -1,124 +1,88 @@
 {
-  "base_commit": "5623603588e1f9df8193d997f6c4c2d002f5bbf6",
-  "branch": "research/forecastedge-spreads-ats-4-0",
-  "checks": {
-    "ats37_regression": {
-      "log": "test_results_ats37_reproduced.log",
-      "passed": 20,
-      "status": "OK",
-      "total": 20
-    },
-    "ats38_regression": {
-      "log": "test_results_ats38_reproduced.log",
-      "passed": 8,
-      "status": "OK",
-      "total": 8
-    },
-    "ats39_findings_reproduced": true,
-    "ats39_live_verify_reproduced": {
-      "all_passed": true,
-      "checks_failed": 0,
-      "checks_passed": 31,
-      "checks_total": 31,
-      "failed_checks": []
-    },
-    "ats39_regression": {
-      "log": "test_results_ats39_reproduced.log",
-      "passed": 7,
-      "status": "OK",
-      "total": 7
-    },
-    "ats40_live_week16_verify": {
-      "all_passed": true,
-      "checks_failed": 0,
-      "checks_passed": 30,
-      "checks_total": 30,
-      "failed_checks": []
-    },
-    "ats40_operational_rehearsals": {
-      "checks_passed": 76,
-      "checks_total": 76,
-      "status": "PASS",
-      "week17": {
-        "check_count": 38,
-        "checks_passed": 38,
-        "failed_checks": [],
-        "status": "PASS"
+  "additional_targeted_checks": {
+    "ats39_findings_reproduced_all_six": true,
+    "file": "ats40_repair_checks.json",
+    "findings": {
+      "ATS40-01": {
+        "passed": 8,
+        "status": "PASS",
+        "total": 8
       },
-      "week18": {
-        "check_count": 38,
-        "checks_passed": 38,
-        "failed_checks": [],
-        "status": "PASS"
+      "ATS40-02": {
+        "passed": 42,
+        "status": "PASS",
+        "total": 42
+      },
+      "ATS40-03": {
+        "passed": 15,
+        "status": "PASS",
+        "total": 15
+      },
+      "ATS40-04": {
+        "passed": 20,
+        "status": "PASS",
+        "total": 20
+      },
+      "ATS40-05": {
+        "passed": 19,
+        "status": "PASS",
+        "total": 19
       }
     },
-    "ats40_synthetic_package_verify_week17": {
-      "all_passed": true,
-      "checks_failed": 0,
-      "checks_passed": 27,
-      "checks_total": 27,
-      "failed_checks": []
+    "new_tests": {
+      "log": "test_results_ats40_final_readiness.log",
+      "passed": 11,
+      "total": 11
     },
-    "ats40_synthetic_package_verify_week18": {
-      "all_passed": true,
-      "checks_failed": 0,
-      "checks_passed": 27,
-      "checks_total": 27,
-      "failed_checks": []
-    },
-    "ats40_tests": {
-      "log": "test_results_ats40.log",
-      "passed": 12,
-      "status": "OK",
-      "total": 12
-    },
-    "existing_verifier_original": {
-      "all_passed": true,
-      "passed": 64,
-      "total": 64
-    },
-    "independent_audit_211_reproduced": {
-      "all_passed": true,
-      "failed": 0,
-      "failed_checks": [],
-      "passed": 211,
-      "total": 211
-    },
+    "passed": 104,
     "portable_reproduction_offline": {
       "all_passed": true,
       "byte_identical_to_package": true,
       "feature_rows_16_sha256": "5d177de4199e57d34d3fe15339706e5c907508c48960466d557612f9ee2a077c",
       "historical_games_29_sha256": "607aef94fd2d9fedc9f8605f1100d5565282a5c418d2b9de15ad87bd07d6475f",
       "network_blocked": true
-    }
+    },
+    "status": "PASS",
+    "total": 104
   },
+  "base_commit": "0592dfb4b76915f4b246e1b9f7861097c74ec99d",
+  "branch": "research/forecastedge-spreads-ats-4-0-readiness",
   "evidence_file_sha256": {
-    "EVIDENCE_REPORT.md": "63e9ef4490a014545ed082f28cfe75628445e54145d004d3eaae53b85e7948ce",
-    "REPRODUCE.md": "9ef24043cb6d62255b263f3c4f6808f4e9e210ba5f294d7d3ac46044e38879fd",
-    "ats39_findings_reproduced.json": "1b45f73e9a94e088a1c067323efd8c60d20d84677ac25059e9badc0d545389b7",
-    "ats39_live_verify_reproduced.json": "b941212fd0216a8c15a5242aabfebad4bf9b31d97120f1109990d0f7d15fdc9e",
-    "ats40_live_week16_verify.json": "7c21a6ee27d4375c321d33ebe8effa84c9302dba67b5fba20f5b81c79ab3e442",
-    "ats40_rehearsals_week17_week18.json": "a182abe0e2e799da8dcb97cc72b0cb7e1e2f83852cb0e207641f20eb6e45ada6",
-    "ats40_synthetic_package_verify_week17.json": "639572d5f4decdc45770ffb454f676e7379fb2987f0aac6a5fdf70f13af99ddf",
-    "ats40_synthetic_package_verify_week18.json": "1288e7779e4154df7fd491f672a49a1744a49da29d18ba19119d0a2f20d17c22",
+    "EVIDENCE_REPORT.md": "fc55af038b04c3f9808c8a90c995dbb393665afbd58f1e1ce1c1c3e4292c836f",
+    "REPRODUCE.md": "f8ec2dca23a0dc3f0360b4c121bf4320acd35db61c4a8ee4fa5937eafa41b7e5",
+    "ats39_findings_reproduced.json": "e4557fe244beb8a4ec4a9d2d13a67850cac78fa272f2748f505e13b0367642ca",
+    "ats39_live_verify_reproduced.json": "52fc3fecda1f882d2341032e31aafc01f5f88be831c052346a015482e90fc8e9",
+    "ats40_live_week16_verify.json": "ad5c368afed4eee029ff19a5727d7a672493c03347b1605dc2bac849007bdc46",
+    "ats40_rehearsals_week17_week18.json": "0b23fdcb8149555a9b6b333c942c04d4c9903400b666d4fc7cfcad8372662c78",
+    "ats40_repair_checks.json": "f4d24cc90322ab33698e48f1ab567d37185f80aea92005533661b40d9c77ac1c",
+    "ats40_synthetic_package_verify_week17.json": "80dee29d8219695628f7d523280214d7506a67d7e4b90c0d1a084e9d7de7fe2c",
+    "ats40_synthetic_package_verify_week18.json": "dd13be7a841d880842b6c7743e82946d680d9c949085adcd18b7dd98445bfea0",
     "build_evidence.py": "5933a594a1fcdcc83cb9ebce1a757700d1da153c0ab12e5f61a5e878dc348576",
+    "build_evidence_run.log": "35db5a789b1fac6a922b2da3c7dff2da4e6c43e9fc74cd7cbaaa12085fdb5b79",
     "existing_64_checks_original.json": "7eee4cec66a4d8c35112a4a16be743ab54fe8c103f64147dc08a2c0b06133a16",
-    "independent_audit_211_reproduced.json": "6246f0c1072fe7131d2bc51779eae42c5d86db2f1644d5a212fb76c857b77796",
+    "independent_audit_211_reproduced.json": "8a14303684e33ef250562b706e3727a705fe759a94ead2e38da28df11b4d11e2",
     "portable_network_block_probe.json": "6cc20872351aa96b608935bc45593e890c6baf92412cda9653c8a73f34300168",
     "portable_reproduce_offline.json": "b2bf64c3653ab9527843d488db2defcf697e703c389dfaf0d9e9558d6fe4d310",
     "reproduce_ats39_findings.py": "10deb1a116124a21957aece44b34178a547e8de2dc9a33dbd1c8f05248f41b00",
-    "test_results_ats37_reproduced.log": "997f3dec4e11fc86d9fd76bdccf755d7db6ece749b675425174d2e5fb7e21bfa",
-    "test_results_ats38_reproduced.log": "28805258c6a28672c3d841bb4ac8b9c63b2ae2677b9b0353995f5e37c0ef1a87",
-    "test_results_ats39_reproduced.log": "746e7a277a8cca8cc4d13d1c1afde5e3e74e4e5f85659233c58c3fc0e7be9e4f",
-    "test_results_ats40.log": "b3cd4cc523c0321bce4e944ce4d6db7b1cdc03d3e2c8c952bc7daa6ca445c920"
+    "reproduce_ats40_repairs.py": "5b0563b3281eac5bd16e328c6856458742053f61c55a2ab990c2bbdec73dd0b2",
+    "reproduce_ats40_repairs_run.log": "9b2543e66ac409d53414a79b4619f1a68750256320a9e99abaf34890f3d3e737",
+    "test_results_ats37_reproduced.log": "a853fb9a77a2fc546828004015680a0c6b14617946fbaf8db3155e02c0252554",
+    "test_results_ats38_reproduced.log": "3767ec2cef0d7ceeb171c2385f8ca918571c4a8c21a898acb115785e193e7d79",
+    "test_results_ats39_reproduced.log": "87ddf926890a51ff075dc3da1ca653cb7de3f55011a4fa67268ab9cd384f143a",
+    "test_results_ats40.log": "d241d76792642267b49ab4581d4c530b296e50d254a5c5ce93530a1c716df566",
+    "test_results_ats40_final_readiness.log": "cd37e54c9b1fda2bfd5fc7c89041c1ebe98dfa9ab0c72406ede6aa543299a0c5",
+    "week17_plan.json": "589b1788a49b01aca0943e10414d83dae140a7465a6d4c2752a6d561751679c3",
+    "week17_readiness_check.json": "f08874c8d0c831e2edc6dcd875f375c9ac9d60e8a67007ba7b0160a2e137ffdf",
+    "week18_plan.json": "5cee044836811f42566c2ed66e70de72167902e8f176c29684a73a1a47410a27"
   },
-  "generated_at_utc": "2026-12-23T12:11:28.000Z",
+  "generated_at_utc": "2026-12-23T14:09:24.000Z",
   "human_evidence_review_performed": false,
   "human_evidence_review_status": "NOT_PERFORMED",
   "no_2027_season_outcomes": true,
   "no_bet": "NO BET",
   "option_b_approval": "I approve Option B (DISCLOSED_ABSENCE_ALLOWED) for prospective ATS protocol versions only.",
   "option_b_policy": "DISCLOSED_ABSENCE_ALLOWED",
+  "original_ats39_base_commit": "5623603588e1f9df8193d997f6c4c2d002f5bbf6",
   "preservation": {
     "approved_prospective_option_b_preserved": true,
     "blind_2027_validation_preserved": true,
@@ -139,11 +103,80 @@
       "forecastedge-ats37-week16-live": "cb16f1dd12ca0b1989b8573b2170680179d132eb54368d53c32898bea95f9351",
       "forecastedge-ats38": "cb16f1dd12ca0b1989b8573b2170680179d132eb54368d53c32898bea95f9351",
       "forecastedge-ats39": "cb16f1dd12ca0b1989b8573b2170680179d132eb54368d53c32898bea95f9351",
-      "forecastedge-ats40": "cb16f1dd12ca0b1989b8573b2170680179d132eb54368d53c32898bea95f9351"
+      "forecastedge-ats40-readiness": "cb16f1dd12ca0b1989b8573b2170680179d132eb54368d53c32898bea95f9351"
     },
     "week16_frozen_predictions_preserved": true,
     "week16_grading_performed": false
   },
+  "previously_reported_checks": {
+    "checks": {
+      "ats37_regression": {
+        "log": "test_results_ats37_reproduced.log",
+        "passed": 20,
+        "total": 20
+      },
+      "ats38_regression": {
+        "log": "test_results_ats38_reproduced.log",
+        "passed": 8,
+        "total": 8
+      },
+      "ats39_live_verify_reproduced": {
+        "file": "ats39_live_verify_reproduced.json",
+        "passed": 31,
+        "total": 31
+      },
+      "ats39_regression": {
+        "log": "test_results_ats39_reproduced.log",
+        "passed": 7,
+        "total": 7
+      },
+      "ats40_live_week16_verify": {
+        "file": "ats40_live_week16_verify.json",
+        "passed": 30,
+        "total": 30
+      },
+      "ats40_operational_rehearsals": {
+        "file": "ats40_rehearsals_week17_week18.json",
+        "passed": 76,
+        "total": 76
+      },
+      "ats40_original_tests": {
+        "log": "test_results_ats40.log",
+        "passed": 12,
+        "total": 12
+      },
+      "ats40_synthetic_package_verify_week17": {
+        "file": "ats40_synthetic_package_verify_week17.json",
+        "passed": 27,
+        "total": 27
+      },
+      "ats40_synthetic_package_verify_week18": {
+        "file": "ats40_synthetic_package_verify_week18.json",
+        "passed": 27,
+        "total": 27
+      },
+      "existing_verifier_original": {
+        "file": "existing_64_checks_original.json",
+        "passed": 64,
+        "total": 64
+      },
+      "independent_audit_211_reproduced": {
+        "file": "independent_audit_211_reproduced.json",
+        "passed": 211,
+        "total": 211
+      }
+    },
+    "passed": 513,
+    "total": 513
+  },
   "research_only": true,
-  "version": "ats40-evidence-summary-1.0"
+  "version": "ats40-final-readiness-evidence-summary-1.0",
+  "week17_readiness": {
+    "file": "week17_readiness_check.json",
+    "files_created": [],
+    "phase": "WAITING_FOR_PUBLICATION_WINDOW",
+    "premature_lock_created": false,
+    "prior_week_completed": false,
+    "ready_to_publish_now": false
+  }
 }

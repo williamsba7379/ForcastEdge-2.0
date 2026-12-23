@@ -1,126 +1,100 @@
-# ATS 4.0 Operational Hardening — Actual Execution Evidence
+# ATS 4.0 Final Readiness Repair - Actual Execution Evidence
 
 Generated from real tool execution in the cloud workspace on 2026-12-23 UTC.
 Research only. **NO BET.** Prospective only. No production deployment. No real
-Week 17/18 lock or grade was created. No paid services were used.
+Week 17/18 lock or grade was created. No paid services were used. No 2027
+season outcomes were created. ATS 4.1 was not started.
 
-- Branch: `research/forecastedge-spreads-ats-4-0`
-- Base commit: `5623603588e1f9df8193d997f6c4c2d002f5bbf6`
+- Branch: `research/forecastedge-spreads-ats-4-0-readiness`
+- Repair base commit: `0592dfb4b76915f4b246e1b9f7861097c74ec99d` (ATS 4.0)
+- Original ATS 3.9 base: `5623603588e1f9df8193d997f6c4c2d002f5bbf6`
 - Machine summary: `ats40_evidence_summary.json`
 - Evidence checksums: `EVIDENCE_SHA256SUMS.txt`
 
-## 1. ATS39 findings independently reproduced
-
-`reproduce_ats39_findings.py` executed against the verified ATS 3.9 code and
-wrote `ats39_findings_reproduced.json`: `all_six_reproduced: true`.
-
-- ATS39-01: optional publication timing/season parameters bypassed the
-  mandatory gate.
-- ATS39-02: Boolean `independent_timestamp_proof` accepted without actual
-  receipts.
-- ATS39-03: grading deadline hardcoded to Week 16.
-- ATS39-04: Path `graded=true` not explicitly rejected in every case.
-- ATS39-05: timezone-naive timestamp accepted.
-- ATS39-06: verifier hardcoded to Week 16 (Week 17 probe looked for the Week 16
-  archive path).
-
-## 2. Test and regression results
+## 1. All 513 previously reported checks reproduced
 
 | Check | Result | Raw evidence |
 |---|---|---|
-| ATS 4.0 tests (`ats40.test_ats40`) | 12/12 OK in 12.4s | `test_results_ats40.log` |
-| Existing ATS 3.7 suite | 20/20 OK | `test_results_ats37_reproduced.log` |
-| Existing ATS 3.8 suite | 8/8 OK | `test_results_ats38_reproduced.log` |
-| Existing ATS 3.9 suite (with live env) | 7/7 OK | `test_results_ats39_reproduced.log` |
-| Existing original Week 16 verifier | 64/64, `all_passed: true` | `existing_64_checks_original.json` |
-| Existing ATS 3.9 live verifier | 31/31 | `ats39_live_verify_reproduced.json` |
-| Existing independent audit | 211/211 | `independent_audit_211_reproduced.json` |
-| ATS 4.0 generalized verifier on live Week 16 | 30/30 | `ats40_live_week16_verify.json` |
-| ATS 4.0 generalized verifier on synthetic Week 17 package | 27/27 | `ats40_synthetic_package_verify_week17.json` |
-| ATS 4.0 generalized verifier on synthetic Week 18 package | 27/27 | `ats40_synthetic_package_verify_week18.json` |
+| ATS 4.0 original tests (`ats40.test_ats40`) | 12/12 OK | `test_results_ats40.log` |
+| ATS 3.7 suite | 20/20 OK | `test_results_ats37_reproduced.log` |
+| ATS 3.8 suite | 8/8 OK | `test_results_ats38_reproduced.log` |
+| ATS 3.9 suite with live env | 7/7 OK | `test_results_ats39_reproduced.log` |
+| Original Week 16 verifier | 64/64, all passed | `existing_64_checks_original.json` |
+| ATS 3.9 live verifier | 31/31 | `ats39_live_verify_reproduced.json` |
+| Independent audit | 211/211 | `independent_audit_211_reproduced.json` |
+| ATS 4.0 live Week 16 verifier | 30/30 | `ats40_live_week16_verify.json` |
+| ATS 4.0 synthetic Week 17 package | 27/27 | `ats40_synthetic_package_verify_week17.json` |
+| ATS 4.0 synthetic Week 18 package | 27/27 | `ats40_synthetic_package_verify_week18.json` |
+| Synthetic Week 17/18 operational rehearsals | 76/76 PASS | `ats40_rehearsals_week17_week18.json` |
+| **Prior checks total** | **513/513** | all files above |
 
-ATS 4.0 tests include: complete timing/season rejection, actual operational
-`publish_strict` abort before reservation with forced preflight failure,
-Boolean timestamp proof rejection, direct crypto-verifier call in the
-publication gate, week-specific deadline/completion tests, recursive Path
-grading rejection, timezone-naive rejection, real archive Path `graded=true`
-tamper rejection, generalized Weeks 17/18 package verification and wrong-week
-rejection, verifier CLI `--week 18`, and full Week 17/18 rehearsals.
+Additional retained checks: ATS39 findings reproduced all six
+(`ats39_findings_reproduced.json`); offline portable reproduction under the
+network-blocking shim returned `network_blocked: true` and exit 0
+(`portable_network_block_probe.json`, `portable_reproduce_offline.json`),
+with 16 feature rows SHA-256
+`5d177de4199e57d34d3fe15339706e5c907508c48960466d557612f9ee2a077c` and 29
+historical games SHA-256
+`607aef94fd2d9fedc9f8605f1100d5565282a5c418d2b9de15ad87bd07d6475f`.
 
-## 3. Portable reproduction with networking disabled
+## 2. Additional targeted tests and repair check matrices
 
-- `unshare -n` was not permitted in this VM; networking was disabled with an
-  `LD_PRELOAD` shim blocking `socket`, `connect` and `getaddrinfo`.
-- Pre-run probe: `{"network_blocked": true, "error": "[Errno 13] Permission denied"}`
-  (`portable_network_block_probe.json`).
-- `python -m ats39.verify_package reproduce-standalone` ran under that shim and
-  returned exit 0, `all_passed: true` (`portable_reproduce_offline.json`).
-- Byte-identical results: 16 feature rows SHA-256
-  `5d177de4199e57d34d3fe15339706e5c907508c48960466d557612f9ee2a077c`;
-  29 historical games SHA-256
-  `607aef94fd2d9fedc9f8605f1100d5565282a5c418d2b9de15ad87bd07d6475f`.
+- New targeted tests: **11/11 OK** (`test_results_ats40_final_readiness.log`).
+- New targeted check matrices: **104/104 PASS** (`ats40_repair_checks.json`).
 
-## 4. Synthetic Week 17 and Week 18 operational rehearsals
+| Finding | Targeted checks | Result | Key actual observations |
+|---|---|---|---|
+| ATS40-01 | 8/8 PASS | PASS | Trusted clock crossing cutoff after reservation, after network TSA work and immediately before immutable write each failed closed with `trusted time crossed the hard cutoff; deadline expired`; no lock/shadow/timestamp files remained. Naive trusted clock rejected (`timezone-naive datetime rejected`). Valid primary and Path runs recorded the actual pre-write trusted time in output and bundle `published_at_utc`/`written_at_utc`; 4 trusted clock rechecks recorded. |
+| ATS40-02 | 42/42 PASS | PASS | Real child processes were killed with `SIGKILL` (return code -9) at stages before shadow, after shadow, after lock before manifest, after manifest, before Path archive and after Path archive before bundle. Recovery completed each partial archive with OpenSSL receipt verification; existing frozen lock/shadow/Path record bytes and existing manifest prefix stayed byte-identical; second recovery returned `already_complete` with no rewrite. Tampered frozen shadow rejected and left unchanged; no lock was created. |
+| ATS40-03 | 15/15 PASS | PASS | Host-local registry rejected for official primary and Path publication (`official publication requires a shared remote atomic reservation registry`), before reservation, network or write. Git-ref shared remote registry passed policy then failed official synthetic probe as expected. Actual six-process race on an isolated bare Git remote: exactly 1 created reservation, 5 `ReservationConflict`, 1 remote ref. Same-holder 4-worker race: 4 idempotent successes, 0 conflicts, 1 identical reservation digest, 1 ref. Same-holder/same-digest retry idempotent; different holder or digest conflicts; single ref not overwritten. |
+| ATS40-04 | 20/20 PASS | PASS | Shared gate rejected missing authority, extra authority, changed operator, changed endpoint, changed root, anchor authority-id mismatch and endpoint override. Actual official primary and Path publication returned identical rejection fragments for every mutation, with zero issuer calls and no files created. Receipt-level operator, endpoint, anchor root and anchor operator mismatches all rejected by actual crypto verification. |
+| ATS40-05 | 19/19 PASS | PASS | Week 17 and Week 18 plans contain exact fixed deadlines and all seven gate stages. Eligible evidence at window open accepted; pre-window, at-lock and at-cutoff evidence rejected. Missing prior-week grade blocked Week 18 with `grade.json missing`; verified synthetic Week 17 lock plus real 16/16 grade passed and recomputed from store with 128 rows and 0 Path rows. Runbook exists and contains every required gate. | 
 
-`build_evidence.py` executed `rehearsals.run_all_rehearsals()` on the actual
-ATS 4.0 publication, Path publication and grading paths. Result: **PASS
-76/76** (`ats40_rehearsals_week17_week18.json`), 38/38 in each week.
+## 3. Week 17 readiness without a premature lock
 
-Actual observed fail-closed results included:
+`week17_readiness_check.json` at real preparation time reports:
 
-| Scenario | Week 17 observed result |
-|---|---|
-| Missing weather evidence | `OperationalGateError`: required evidence classes missing `['weather']`; no receipts, no reservation, no files |
-| Expired publication deadline | `OperationalGateError`: publication deadline expired at/after hard cutoff; no calls/reservation/write |
-| Duplicate reservation | `OperationalGateError`: first-lock reservation conflict; existing holder/digest preserved; no calls/write |
-| Boolean timestamp proof | `RuntimeGateError` at publication and verification gates; Boolean claim insufficient |
-| False timestamp claim (tampered genTime) | Rejected after actual crypto verification; no lock, Path shadow or timestamp files written |
-| Tampered receipt bundle | Rejected by actual archive/OpenSSL verification |
-| Path `graded=true` tamper | `ArchiveVerificationError`: unauthorized grading claim `archive.graded=True`; Path must never be graded |
-| Path graded shadow publication | Rejected before reservation/write |
-| Premature grading | Rejected: final scores captured before all games complete with completion buffer; no grade file |
-| Old Week 16 deadline used for Week 18 | Rejected before Week 18 deadline/completion |
-| Missing final score | Rejected: incomplete final scores, missing 1 game |
-| Week deadline with completion floor already met | Rejected by fixed Week 17/18 grading deadline when scores are 5 minutes early |
-| Valid grading after week deadline and 16/16 completion | Accepted; 128 result rows (no Path), 8 metric rows, NO BET, `no_2027`, Path not graded |
-| Duplicate grade | Rejected |
-| Wrong-week archive verification | Rejected |
-| Actual publication/Path gate integration | `preflight`, `evidence`, `post_receipt_crypto` gates recorded on actual published outputs; OpenSSL RFC 3161 verified; Boolean-only rejected |
+- `phase`: `WAITING_FOR_PUBLICATION_WINDOW`
+- `ready_to_publish_now`: `false`
+- `prior_week.completed`: `false` (Week 16 grade is not yet due/completed)
+- `premature_lock_created`: `false`
+- `files_created`: `[]`
+- no Week 17 lock exists in the live Week 16 package or repair worktree.
 
-Synthetic publication windows are near the real clock because ephemeral TSAs
-sign real current time. Official Week 17/18 windows, deadlines, before-window,
-at-cutoff and completion-floor behavior were tested separately with fixed
-protocol configs. No real lock/receipt/grade/prediction/bet was created.
+The real Week 17 window opens `2026-12-29T04:30:00.000Z`; hard cutoff is
+`2026-12-30T16:00:00.000Z`; grading deadline is `2027-01-05T04:30:00.000Z`.
+The complete real sequence is in `WEEK17_WEEK18_RUNBOOK.md`.
 
-## 5. Finding-by-finding GO/NO-GO certification
+## 4. Finding-by-finding GO/NO-GO certification
 
 | Finding | Verdict | Basis |
 |---|---|---|
-| ATS39-01 complete timing/season gates | **GO** | Mandatory complete parameters enforced in preflight/evidence/publication gates; actual `publish_strict` forced-preflight test aborts before reservation/reserve registry and archive files; rehearsals reject missing/expired timing. |
-| ATS39-02 cryptographic receipt binding | **GO** | Actual OpenSSL RFC 3161 verification required in publication/verification/archive paths with two independent authorities/operators; Boolean-only proof rejected; tampered receipts rejected; live Week 16 archive verified 30/30. |
-| ATS39-03 week-specific deadlines and final-game completion | **GO** | Fixed Week 16/17/18 configs from verified schedule; week-specific deadline and 195-minute completion/16-of-16 scores enforced; old-week, premature, missing and early probes rejected; valid Week 17/18 grades accepted; 76/76 rehearsal checks. |
-| ATS39-04 unauthorized Path grading rejection | **GO** | Recursive rejection across runtime gates, Path publication and archive verification; explicit `graded=false`/inclusion false checks; tampered `graded=true` Path archive rejected; live Week 16 Path archive verified not graded. |
-| ATS39-05 timezone-naive timestamp rejection | **GO** | Strict UTC parser/recursive field scan rejects naive timestamps at publication, verification, grading, archive and package verifier; tests cover multiple naive forms. |
-| ATS39-06 generalized verifier Weeks 17-18 | **GO** | `verify_package.py --season --week` has no hardcoded Week 16 paths; live Week 16 30/30; synthetic Week 17 27/27; synthetic Week 18 27/27; wrong-week requests fail closed; CLI Week 18 succeeds. |
+| ATS40-01 trusted time recheck and actual publication time | **GO** | Implemented in actual `publish_strict`/`publish_path_strict`; 8/8 targeted checks; deadline crossings after network and before write fail closed with no immutable files; valid runs record actual publication time in bundle and output. |
+| ATS40-02 safe interrupted multi-file recovery | **GO** | Implemented primary and Path recovery with journal, frozen-byte checks, append-only manifest recovery and idempotent re-verification; 42/42 checks including real `SIGKILL` at six stages and tamper rejection. |
+| ATS40-03 shared remote atomic reservations for official publication | **GO** | Official primary/Path reject local registry before side effects; multi-worker bare remote race 15/15 checks; one winner for distinct holders/digests and one identical idempotent reservation for same holder/digest. |
+| ATS40-04 identical primary/Path pinned authority checks | **GO** | Single shared gate used by both actual paths; 20/20 checks including all authority/operator/endpoint/root mutations and receipt metadata verification; zero side effects on rejection. |
+| ATS40-05 Week 17-18 real execution runbook and gates | **GO** | Complete runbook plus executable non-mutating readiness, evidence eligibility, prior-week completion and plan gates; 19/19 checks; Week 17 readiness reports waiting with no premature lock. |
 
-**No NO-GO finding remains in the requested scope.** No real Week 17/18
-official package exists yet by design; official boundaries are protocol-tested
-and synthetic operational rehearsals are complete.
+**No NO-GO finding remains in the requested scope.**
 
-## 6. Preservation and limits
+## 5. Preservation and limits
 
-- Live Week 16 package manifest `sha256sum -c results/package_sha256.txt` exit
-  0; frozen lock SHA-256
-  `c881477172ecea5c7111993c27f7d12989df1b371f550b7673082a50d21c77d9`;
-  Path archive SHA-256
+- Live Week 16 package manifest `sha256sum -c results/package_sha256.txt`
+  exit 0 (99 files).
+- Frozen Week 16 lock SHA-256
+  `c881477172ecea5c7111993c27f7d12989df1b371f550b7673082a50d21c77d9`.
+- Frozen Week 16 Path archive SHA-256
   `3371da72972965d2304a9e45702cb13e53e8fc3d1948cc0c5c44fcd6977a12b5`.
-- Six checked schedule files (ATS 3.6-4.0 worktrees and live worktree) all have
-  SHA-256 `cb16f1dd12ca0b1989b8573b2170680179d132eb54368d53c32898bea95f9351`.
-- Week 16 frozen predictions, approved prospective Option B, NO BET, 2027 blind
-  validation, Model B, KILLA B, Pareto, Agent Bridge, production and all five
-  schedules are preserved; no retrospective changes, no deployment, no paid
-  services, no early grading, no 2027 outcomes.
-- **Limitation:** the implementation is an isolated research branch, not merged
-  or deployed; human-review absence is disclosed under the approved Option B
-  policy and is not human review; synthetic TSAs are ephemeral and only
-  synthetic/near-current windows are exercised for live OpenSSL signing.
+- Six checked schedule files (ATS 3.6, 3.7, 3.7 live, 3.8, 3.9, 4.0) all
+  have SHA-256
+  `cb16f1dd12ca0b1989b8573b2170680179d132eb54368d53c32898bea95f9351`.
+- All five schedules, Week 16 frozen predictions, approved prospective Option
+  B, NO BET, 2027 blind validation, Model B, KILLA B, Pareto, Agent Bridge and
+  production are preserved.
+- No retrospective changes, no deployment, no paid services, no early
+  grading, no Week 17 lock and no 2027 outcomes.
+- **Limits:** this is an isolated research branch, not merged or deployed.
+  Synthetic TSAs are ephemeral offline test keys; no real Week 17/18 package
+  exists before its window. Human-review absence is disclosed under the
+  approved Option B policy and is not human review. Recovery requires the
+  saved recovery journal and evidence store from the interrupted publication.

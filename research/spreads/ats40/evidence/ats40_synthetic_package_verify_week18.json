@@ -1,6 +1,6 @@
 {
   "binding": {
-    "sha256": "4bf82ba0c2ffa0012224dd995f206923e8f0e1e714d0f17366a6a47466d980a7"
+    "sha256": "47e9dca46f79710257943e9f9e136d3d77a7b3b221ef6709176c16cf388e6d5a"
   },
   "checks": [
     {
@@ -106,24 +106,24 @@
     },
     {
       "detail": {
-        "independent_der_sha256": "ee05735c869db3765d23cdb639be4ba2de7e7208717a417f56ea62a93b9454e7",
-        "pinned_der_sha256": "ee05735c869db3765d23cdb639be4ba2de7e7208717a417f56ea62a93b9454e7",
-        "source": "/tmp/ats40_evidence_pkgs_5mqf3h8f/roots_w18/pkg40_w18_tsa_a.pem"
+        "independent_der_sha256": "8f2370618817dce8f02d6d7023230de7712de2e9f4cf8d063416ae945d82a4e1",
+        "pinned_der_sha256": "8f2370618817dce8f02d6d7023230de7712de2e9f4cf8d063416ae945d82a4e1",
+        "source": "/tmp/ats40_evidence_pkgs_eeb1febi/roots_w18/pkg40_w18_tsa_a.pem"
       },
       "name": "roots.pkg40_w18_tsa_a.independent_matches_pinned",
       "ok": true
     },
     {
       "detail": {
-        "independent_der_sha256": "103c99a5766feaf6c107f5e8b37871606e5ac5b6dc293d64670647e582f472a8",
-        "pinned_der_sha256": "103c99a5766feaf6c107f5e8b37871606e5ac5b6dc293d64670647e582f472a8",
-        "source": "/tmp/ats40_evidence_pkgs_5mqf3h8f/roots_w18/pkg40_w18_tsa_b.pem"
+        "independent_der_sha256": "58b3a9237826a24cbb3a725ed6ff5227e81c9e7c73f01fbf9100dd4c1e05d8d1",
+        "pinned_der_sha256": "58b3a9237826a24cbb3a725ed6ff5227e81c9e7c73f01fbf9100dd4c1e05d8d1",
+        "source": "/tmp/ats40_evidence_pkgs_eeb1febi/roots_w18/pkg40_w18_tsa_b.pem"
       },
       "name": "roots.pkg40_w18_tsa_b.independent_matches_pinned",
       "ok": true
     },
     {
-      "detail": "0ab9f24a711a214e7f83e483dc4e1f46f54349a63d67e23bf543ef099084c01b",
+      "detail": "bece8797b9d653651f9f6444a598c9dcc8c2b363cb02e9ece398701593b839fe",
       "name": "lock.canonical_and_published_digest",
       "ok": true
     },
@@ -142,15 +142,15 @@
     },
     {
       "detail": {
-        "cutoff_utc": "2026-12-23T18:07:56.000Z",
+        "cutoff_utc": "2026-12-23T20:05:51.000Z",
         "synthetic": true,
-        "window_open_utc": "2026-12-23T10:02:56.000Z"
+        "window_open_utc": "2026-12-23T12:00:51.000Z"
       },
       "name": "lock.week_bounds_complete",
       "ok": true
     },
     {
-      "detail": "b505e7d052cbee5d3ab457d8ba8eec550df485d09324bc5bbfad246f1224b814",
+      "detail": "b668321381ae9610b85be111832db47be5d74caad2f770dcc18d0993136b5ed7",
       "name": "evidence_manifest.self_digest_and_store",
       "ok": true
     },
@@ -193,7 +193,7 @@
     },
     {
       "detail": {
-        "binding_sha256": "4bf82ba0c2ffa0012224dd995f206923e8f0e1e714d0f17366a6a47466d980a7",
+        "binding_sha256": "47e9dca46f79710257943e9f9e136d3d77a7b3b221ef6709176c16cf388e6d5a",
         "game_ids_sha256": "333838e052884acce77d4c2ee6b7c69457311cf9506975cf952a2dde38189517",
         "market_snapshot_sha256": "40420412e0d631e0e83a8dd2f45976952666eb1bba70b91a01499ba21a7e3d5f",
         "model_versions_sha256": "91991e8a6a8d64a0bc9d9ec13441acd602f0699f78a260ac429ced5ae7edb0bc",
@@ -205,7 +205,7 @@
     },
     {
       "detail": {
-        "head_sha256": "5b83c911808537a3eab9ae2bef0f8f55525a12176d6687fc44a80169769b29da",
+        "head_sha256": "8fd42752dd1c6a4135c1f21c84af2f3d0c7560d517facfc11413023e1de37d58",
         "records": 1
       },
       "name": "archive_manifest.hash_chain",
@@ -213,7 +213,7 @@
     },
     {
       "detail": {
-        "archive_root": "/tmp/ats40_evidence_pkgs_5mqf3h8f/package_w18/artifacts/archive",
+        "archive_root": "/tmp/ats40_evidence_pkgs_eeb1febi/package_w18/artifacts/archive",
         "boolean_only_timestamp_proof_accepted": false,
         "complete_binding_verified": true,
         "cryptographic_receipt_verification": true,
@@ -221,44 +221,44 @@
         "human_review_not_implied": true,
         "independent_timestamp_proof": true,
         "lock": {
-          "binding_sha256": "4bf82ba0c2ffa0012224dd995f206923e8f0e1e714d0f17366a6a47466d980a7",
-          "bundle_sha256": "6f937064c73470ef04c1e1b5b3cec1f02fd0c2e1acbc89179cf70848d19e5849",
+          "binding_sha256": "47e9dca46f79710257943e9f9e136d3d77a7b3b221ef6709176c16cf388e6d5a",
+          "bundle_sha256": "2d4ec1994acee1bd755af3ad58c4c8adf4535276a57578e144df4341f1ad7b9b",
           "cryptographic_receipt_verification": {
-            "binding_sha256": "4bf82ba0c2ffa0012224dd995f206923e8f0e1e714d0f17366a6a47466d980a7",
+            "binding_sha256": "47e9dca46f79710257943e9f9e136d3d77a7b3b221ef6709176c16cf388e6d5a",
             "boolean_only_rejected": true,
             "cryptographic": true,
-            "cutoff_utc": "2026-12-23T18:07:56.000Z",
+            "cutoff_utc": "2026-12-23T20:05:51.000Z",
             "distinct_authorities": 2,
             "distinct_operators": 2,
-            "locked_at_utc": "2026-12-23T12:02:56.000Z",
+            "locked_at_utc": "2026-12-23T14:00:51.000Z",
             "note": "Each RFC3161 token was verified with OpenSSL against a pinned root and bound to the exact publication binding digest. This proves independent timestamping only, not human review.",
             "openssl_rfc3161_verified": true,
             "purpose": "PROSPECTIVE_PREDICTION_LOCK",
             "receipt_count": 2,
             "receipts": [
               {
-                "anchor_root_der_sha256": "ee05735c869db3765d23cdb639be4ba2de7e7208717a417f56ea62a93b9454e7",
+                "anchor_root_der_sha256": "8f2370618817dce8f02d6d7023230de7712de2e9f4cf8d063416ae945d82a4e1",
                 "authority_id": "pkg40_w18_tsa_a",
                 "endpoint": "https://synthetic.invalid/tsr",
-                "gen_time_utc": "2026-12-23T12:07:46.000Z",
-                "message_imprint_sha256": "4bf82ba0c2ffa0012224dd995f206923e8f0e1e714d0f17366a6a47466d980a7",
+                "gen_time_utc": "2026-12-23T14:05:41.000Z",
+                "message_imprint_sha256": "47e9dca46f79710257943e9f9e136d3d77a7b3b221ef6709176c16cf388e6d5a",
                 "openssl_verified": true,
                 "operator": "Package W18 Operator A",
-                "response_sha256": "d8556a6d093e3d4f233277313693b6a3f16a516ca98ba9360a41c91b63dc71e0",
+                "response_sha256": "457104c1ab992eb2f07be73b9b00d68df2b3f2ef91ed8cd03e0b2518e56f3a9f",
                 "serial": "02",
-                "signer_cert_der_sha256": "345c533f2e3cc17ad41cb32b61eb54516d6662c6487b47b3adbcc974748c4e19"
+                "signer_cert_der_sha256": "d79dea19d8500f7d2eaffef52601f1d52c9b6f86c4285b801c0dc268c2aa3018"
               },
               {
-                "anchor_root_der_sha256": "103c99a5766feaf6c107f5e8b37871606e5ac5b6dc293d64670647e582f472a8",
+                "anchor_root_der_sha256": "58b3a9237826a24cbb3a725ed6ff5227e81c9e7c73f01fbf9100dd4c1e05d8d1",
                 "authority_id": "pkg40_w18_tsa_b",
                 "endpoint": "https://synthetic.invalid/tsr",
-                "gen_time_utc": "2026-12-23T12:07:46.000Z",
-                "message_imprint_sha256": "4bf82ba0c2ffa0012224dd995f206923e8f0e1e714d0f17366a6a47466d980a7",
+                "gen_time_utc": "2026-12-23T14:05:41.000Z",
+                "message_imprint_sha256": "47e9dca46f79710257943e9f9e136d3d77a7b3b221ef6709176c16cf388e6d5a",
                 "openssl_verified": true,
                 "operator": "Package W18 Operator B",
-                "response_sha256": "526bb2a428d84884537fcce88d57791d150cca3feb3b988cf44adcb4edaeab9a",
+                "response_sha256": "2b775c21a34c84d3aa8f3d55f60e6bc6f9e648648b9e3611fd0683dc6a8c2aa5",
                 "serial": "02",
-                "signer_cert_der_sha256": "08f9f13502e48289835c0bcc1d92c6b6c3d970dc206a37b145c54c8af25e8c01"
+                "signer_cert_der_sha256": "304bb4a789fb44d5f19a15a8a09df3cf80250c940f9fd414bc4d2bc1b5f1c4eb"
               }
             ],
             "verified": true,
@@ -285,8 +285,8 @@
             "2026_18_KC_WAS"
           ],
           "gen_times": [
-            "2026-12-23T12:07:46.000Z",
-            "2026-12-23T12:07:46.000Z"
+            "2026-12-23T14:05:41.000Z",
+            "2026-12-23T14:05:41.000Z"
           ],
           "hidden_boolean_only_proof_accepted": false,
           "human_review": {
@@ -305,9 +305,10 @@
           "included_in_grading": false,
           "independent_timestamp_proof": true,
           "lock_path": "2026/week-18/lock.json",
-          "lock_sha256": "0ab9f24a711a214e7f83e483dc4e1f46f54349a63d67e23bf543ef099084c01b",
+          "lock_sha256": "bece8797b9d653651f9f6444a598c9dcc8c2b363cb02e9ece398701593b839fe",
           "path_shadow_graded": false,
           "path_shadow_sha256": "03d9fa69246ec1c72d961489ab15f09fe68ea349582e9d4ad981b6409d6b36fc",
+          "published_at_utc": "2026-12-23T14:05:41.659Z",
           "receipt_count": 2,
           "season": 2026,
           "synthetic": true,
@@ -317,7 +318,7 @@
         "locks": [
           "2026/week-18/lock.json"
         ],
-        "manifest_head_sha256": "5b83c911808537a3eab9ae2bef0f8f55525a12176d6687fc44a80169769b29da",
+        "manifest_head_sha256": "8fd42752dd1c6a4135c1f21c84af2f3d0c7560d517facfc11413023e1de37d58",
         "no_2027": true,
         "no_bet": "NO BET",
         "path_never_graded": true,
@@ -328,44 +329,44 @@
         "verified": true,
         "verified_locks": [
           {
-            "binding_sha256": "4bf82ba0c2ffa0012224dd995f206923e8f0e1e714d0f17366a6a47466d980a7",
-            "bundle_sha256": "6f937064c73470ef04c1e1b5b3cec1f02fd0c2e1acbc89179cf70848d19e5849",
+            "binding_sha256": "47e9dca46f79710257943e9f9e136d3d77a7b3b221ef6709176c16cf388e6d5a",
+            "bundle_sha256": "2d4ec1994acee1bd755af3ad58c4c8adf4535276a57578e144df4341f1ad7b9b",
             "cryptographic_receipt_verification": {
-              "binding_sha256": "4bf82ba0c2ffa0012224dd995f206923e8f0e1e714d0f17366a6a47466d980a7",
+              "binding_sha256": "47e9dca46f79710257943e9f9e136d3d77a7b3b221ef6709176c16cf388e6d5a",
               "boolean_only_rejected": true,
               "cryptographic": true,
-              "cutoff_utc": "2026-12-23T18:07:56.000Z",
+              "cutoff_utc": "2026-12-23T20:05:51.000Z",
               "distinct_authorities": 2,
               "distinct_operators": 2,
-              "locked_at_utc": "2026-12-23T12:02:56.000Z",
+              "locked_at_utc": "2026-12-23T14:00:51.000Z",
               "note": "Each RFC3161 token was verified with OpenSSL against a pinned root and bound to the exact publication binding digest. This proves independent timestamping only, not human review.",
               "openssl_rfc3161_verified": true,
               "purpose": "PROSPECTIVE_PREDICTION_LOCK",
               "receipt_count": 2,
               "receipts": [
                 {
-                  "anchor_root_der_sha256": "ee05735c869db3765d23cdb639be4ba2de7e7208717a417f56ea62a93b9454e7",
+                  "anchor_root_der_sha256": "8f2370618817dce8f02d6d7023230de7712de2e9f4cf8d063416ae945d82a4e1",
                   "authority_id": "pkg40_w18_tsa_a",
                   "endpoint": "https://synthetic.invalid/tsr",
-                  "gen_time_utc": "2026-12-23T12:07:46.000Z",
-                  "message_imprint_sha256": "4bf82ba0c2ffa0012224dd995f206923e8f0e1e714d0f17366a6a47466d980a7",
+                  "gen_time_utc": "2026-12-23T14:05:41.000Z",
+                  "message_imprint_sha256": "47e9dca46f79710257943e9f9e136d3d77a7b3b221ef6709176c16cf388e6d5a",
                   "openssl_verified": true,
                   "operator": "Package W18 Operator A",
-                  "response_sha256": "d8556a6d093e3d4f233277313693b6a3f16a516ca98ba9360a41c91b63dc71e0",
+                  "response_sha256": "457104c1ab992eb2f07be73b9b00d68df2b3f2ef91ed8cd03e0b2518e56f3a9f",
                   "serial": "02",
-                  "signer_cert_der_sha256": "345c533f2e3cc17ad41cb32b61eb54516d6662c6487b47b3adbcc974748c4e19"
+                  "signer_cert_der_sha256": "d79dea19d8500f7d2eaffef52601f1d52c9b6f86c4285b801c0dc268c2aa3018"
                 },
                 {
-                  "anchor_root_der_sha256": "103c99a5766feaf6c107f5e8b37871606e5ac5b6dc293d64670647e582f472a8",
+                  "anchor_root_der_sha256": "58b3a9237826a24cbb3a725ed6ff5227e81c9e7c73f01fbf9100dd4c1e05d8d1",
                   "authority_id": "pkg40_w18_tsa_b",
                   "endpoint": "https://synthetic.invalid/tsr",
-                  "gen_time_utc": "2026-12-23T12:07:46.000Z",
-                  "message_imprint_sha256": "4bf82ba0c2ffa0012224dd995f206923e8f0e1e714d0f17366a6a47466d980a7",
+                  "gen_time_utc": "2026-12-23T14:05:41.000Z",
+                  "message_imprint_sha256": "47e9dca46f79710257943e9f9e136d3d77a7b3b221ef6709176c16cf388e6d5a",
                   "openssl_verified": true,
                   "operator": "Package W18 Operator B",
-                  "response_sha256": "526bb2a428d84884537fcce88d57791d150cca3feb3b988cf44adcb4edaeab9a",
+                  "response_sha256": "2b775c21a34c84d3aa8f3d55f60e6bc6f9e648648b9e3611fd0683dc6a8c2aa5",
                   "serial": "02",
-                  "signer_cert_der_sha256": "08f9f13502e48289835c0bcc1d92c6b6c3d970dc206a37b145c54c8af25e8c01"
+                  "signer_cert_der_sha256": "304bb4a789fb44d5f19a15a8a09df3cf80250c940f9fd414bc4d2bc1b5f1c4eb"
                 }
               ],
               "verified": true,
@@ -392,8 +393,8 @@
               "2026_18_KC_WAS"
             ],
             "gen_times": [
-              "2026-12-23T12:07:46.000Z",
-              "2026-12-23T12:07:46.000Z"
+              "2026-12-23T14:05:41.000Z",
+              "2026-12-23T14:05:41.000Z"
             ],
             "hidden_boolean_only_proof_accepted": false,
             "human_review": {
@@ -412,9 +413,10 @@
             "included_in_grading": false,
             "independent_timestamp_proof": true,
             "lock_path": "2026/week-18/lock.json",
-            "lock_sha256": "0ab9f24a711a214e7f83e483dc4e1f46f54349a63d67e23bf543ef099084c01b",
+            "lock_sha256": "bece8797b9d653651f9f6444a598c9dcc8c2b363cb02e9ece398701593b839fe",
             "path_shadow_graded": false,
             "path_shadow_sha256": "03d9fa69246ec1c72d961489ab15f09fe68ea349582e9d4ad981b6409d6b36fc",
+            "published_at_utc": "2026-12-23T14:05:41.659Z",
             "receipt_count": 2,
             "season": 2026,
             "synthetic": true,
@@ -435,7 +437,7 @@
         null,
         null,
         {
-          "bundle_sha256": "6f937064c73470ef04c1e1b5b3cec1f02fd0c2e1acbc89179cf70848d19e5849"
+          "bundle_sha256": "2d4ec1994acee1bd755af3ad58c4c8adf4535276a57578e144df4341f1ad7b9b"
         }
       ],
       "name": "timestamps.bundle_and_binding_links",
@@ -445,41 +447,41 @@
       "detail": [
         null,
         {
-          "binding_sha256": "4bf82ba0c2ffa0012224dd995f206923e8f0e1e714d0f17366a6a47466d980a7",
+          "binding_sha256": "47e9dca46f79710257943e9f9e136d3d77a7b3b221ef6709176c16cf388e6d5a",
           "boolean_only_rejected": true,
           "cryptographic": true,
-          "cutoff_utc": "2026-12-23T18:07:56.000Z",
+          "cutoff_utc": "2026-12-23T20:05:51.000Z",
           "distinct_authorities": 2,
           "distinct_operators": 2,
-          "locked_at_utc": "2026-12-23T12:02:56.000Z",
+          "locked_at_utc": "2026-12-23T14:00:51.000Z",
           "note": "Each RFC3161 token was verified with OpenSSL against a pinned root and bound to the exact publication binding digest. This proves independent timestamping only, not human review.",
           "openssl_rfc3161_verified": true,
           "purpose": "PROSPECTIVE_PREDICTION_LOCK",
           "receipt_count": 2,
           "receipts": [
             {
-              "anchor_root_der_sha256": "ee05735c869db3765d23cdb639be4ba2de7e7208717a417f56ea62a93b9454e7",
+              "anchor_root_der_sha256": "8f2370618817dce8f02d6d7023230de7712de2e9f4cf8d063416ae945d82a4e1",
               "authority_id": "pkg40_w18_tsa_a",
               "endpoint": "https://synthetic.invalid/tsr",
-              "gen_time_utc": "2026-12-23T12:07:46.000Z",
-              "message_imprint_sha256": "4bf82ba0c2ffa0012224dd995f206923e8f0e1e714d0f17366a6a47466d980a7",
+              "gen_time_utc": "2026-12-23T14:05:41.000Z",
+              "message_imprint_sha256": "47e9dca46f79710257943e9f9e136d3d77a7b3b221ef6709176c16cf388e6d5a",
               "openssl_verified": true,
               "operator": "Package W18 Operator A",
-              "response_sha256": "d8556a6d093e3d4f233277313693b6a3f16a516ca98ba9360a41c91b63dc71e0",
+              "response_sha256": "457104c1ab992eb2f07be73b9b00d68df2b3f2ef91ed8cd03e0b2518e56f3a9f",
               "serial": "02",
-              "signer_cert_der_sha256": "345c533f2e3cc17ad41cb32b61eb54516d6662c6487b47b3adbcc974748c4e19"
+              "signer_cert_der_sha256": "d79dea19d8500f7d2eaffef52601f1d52c9b6f86c4285b801c0dc268c2aa3018"
             },
             {
-              "anchor_root_der_sha256": "103c99a5766feaf6c107f5e8b37871606e5ac5b6dc293d64670647e582f472a8",
+              "anchor_root_der_sha256": "58b3a9237826a24cbb3a725ed6ff5227e81c9e7c73f01fbf9100dd4c1e05d8d1",
               "authority_id": "pkg40_w18_tsa_b",
               "endpoint": "https://synthetic.invalid/tsr",
-              "gen_time_utc": "2026-12-23T12:07:46.000Z",
-              "message_imprint_sha256": "4bf82ba0c2ffa0012224dd995f206923e8f0e1e714d0f17366a6a47466d980a7",
+              "gen_time_utc": "2026-12-23T14:05:41.000Z",
+              "message_imprint_sha256": "47e9dca46f79710257943e9f9e136d3d77a7b3b221ef6709176c16cf388e6d5a",
               "openssl_verified": true,
               "operator": "Package W18 Operator B",
-              "response_sha256": "526bb2a428d84884537fcce88d57791d150cca3feb3b988cf44adcb4edaeab9a",
+              "response_sha256": "2b775c21a34c84d3aa8f3d55f60e6bc6f9e648648b9e3611fd0683dc6a8c2aa5",
               "serial": "02",
-              "signer_cert_der_sha256": "08f9f13502e48289835c0bcc1d92c6b6c3d970dc206a37b145c54c8af25e8c01"
+              "signer_cert_der_sha256": "304bb4a789fb44d5f19a15a8a09df3cf80250c940f9fd414bc4d2bc1b5f1c4eb"
             }
           ],
           "verified": true,
@@ -491,8 +493,8 @@
     },
     {
       "detail": {
-        "archive_sha256": "dd9ff5b372216a8d31c8f56eebbd37519ea6284f820484cf1096670ecf81f1ab",
-        "binding_sha256": "8d390989caa36fa940f8cf9aa23c86c5f0abc7f83c6841d919a738c941bf44c5",
+        "archive_sha256": "2d93d5d43487efbf8e664f2712b05cf48c7b2f2e9aced1f91cdc5baa7e583fe6",
+        "binding_sha256": "d082209a7533163312df6af0b0e9d67bfe0dd17166ace893f1af09fca4926dbf",
         "graded": false,
         "included_in_grading": false,
         "week": 18
@@ -507,7 +509,7 @@
         null,
         null,
         {
-          "bundle_sha256": "a81f1b19f285ef2952654cd265ba881fca0bab414d8cdc17ed55d3973282c9ec"
+          "bundle_sha256": "980540b58d005ae9c5bb3829a2471280c15e175ed8c5347d5ecd6e8547f21e65"
         }
       ],
       "name": "path_timestamps.bundle_links",
@@ -517,41 +519,41 @@
       "detail": [
         null,
         {
-          "binding_sha256": "8d390989caa36fa940f8cf9aa23c86c5f0abc7f83c6841d919a738c941bf44c5",
+          "binding_sha256": "d082209a7533163312df6af0b0e9d67bfe0dd17166ace893f1af09fca4926dbf",
           "boolean_only_rejected": true,
           "cryptographic": true,
-          "cutoff_utc": "2026-12-23T18:07:56.000Z",
+          "cutoff_utc": "2026-12-23T20:05:51.000Z",
           "distinct_authorities": 2,
           "distinct_operators": 2,
-          "locked_at_utc": "2026-12-23T12:02:56.000Z",
+          "locked_at_utc": "2026-12-23T14:00:51.000Z",
           "note": "Each RFC3161 token was verified with OpenSSL against a pinned root and bound to the exact publication binding digest. This proves independent timestamping only, not human review.",
           "openssl_rfc3161_verified": true,
           "purpose": "PATH_RESEARCH_ARCHIVE_TIMESTAMP_PROOF_NOT_A_LOCK",
           "receipt_count": 2,
           "receipts": [
             {
-              "anchor_root_der_sha256": "ee05735c869db3765d23cdb639be4ba2de7e7208717a417f56ea62a93b9454e7",
+              "anchor_root_der_sha256": "8f2370618817dce8f02d6d7023230de7712de2e9f4cf8d063416ae945d82a4e1",
               "authority_id": "pkg40_w18_tsa_a",
               "endpoint": "https://synthetic.invalid/tsr",
-              "gen_time_utc": "2026-12-23T12:07:46.000Z",
-              "message_imprint_sha256": "8d390989caa36fa940f8cf9aa23c86c5f0abc7f83c6841d919a738c941bf44c5",
+              "gen_time_utc": "2026-12-23T14:05:41.000Z",
+              "message_imprint_sha256": "d082209a7533163312df6af0b0e9d67bfe0dd17166ace893f1af09fca4926dbf",
               "openssl_verified": true,
               "operator": "Package W18 Operator A",
-              "response_sha256": "3a3501e78a7713fc563f7692bcc0f49ffecb76099735aca9ab97b20210383ebd",
+              "response_sha256": "dd6c3ee5b563092fa70f037f85630c0bca5f2a40234a604f68050fca0bfa8537",
               "serial": "03",
-              "signer_cert_der_sha256": "345c533f2e3cc17ad41cb32b61eb54516d6662c6487b47b3adbcc974748c4e19"
+              "signer_cert_der_sha256": "d79dea19d8500f7d2eaffef52601f1d52c9b6f86c4285b801c0dc268c2aa3018"
             },
             {
-              "anchor_root_der_sha256": "103c99a5766feaf6c107f5e8b37871606e5ac5b6dc293d64670647e582f472a8",
+              "anchor_root_der_sha256": "58b3a9237826a24cbb3a725ed6ff5227e81c9e7c73f01fbf9100dd4c1e05d8d1",
               "authority_id": "pkg40_w18_tsa_b",
               "endpoint": "https://synthetic.invalid/tsr",
-              "gen_time_utc": "2026-12-23T12:07:47.000Z",
-              "message_imprint_sha256": "8d390989caa36fa940f8cf9aa23c86c5f0abc7f83c6841d919a738c941bf44c5",
+              "gen_time_utc": "2026-12-23T14:05:41.000Z",
+              "message_imprint_sha256": "d082209a7533163312df6af0b0e9d67bfe0dd17166ace893f1af09fca4926dbf",
               "openssl_verified": true,
               "operator": "Package W18 Operator B",
-              "response_sha256": "cecde336e01293daacae60a319a6a7e94668e845bb1ad38fa4b7c624f69d9040",
+              "response_sha256": "863b8f6b75dcf25c578b25c311a35dfd6eacb1f0c66735f6feb30a93f67600c1",
               "serial": "03",
-              "signer_cert_der_sha256": "08f9f13502e48289835c0bcc1d92c6b6c3d970dc206a37b145c54c8af25e8c01"
+              "signer_cert_der_sha256": "304bb4a789fb44d5f19a15a8a09df3cf80250c940f9fd414bc4d2bc1b5f1c4eb"
             }
           ],
           "verified": true,
@@ -576,7 +578,7 @@
           "week17": true,
           "week18": true
         },
-        "capture_record_sha256": "c479907ebe11a3d2d46020bb97e366c909784cf131e14b98565374266f2f8525",
+        "capture_record_sha256": "1dc6bcc52e15ddd5eee10bb3de78e17dfa7237b96b2fde0d460cb06f087329ae",
         "no_2027_season_rows": true,
         "production_schedule_modified": false,
         "raw_snapshot_sha256": "8be8ede3b55a8f3925970acf528cb7ab383b51ff0853a68b78899ba0c29acf38",
@@ -696,15 +698,15 @@
   "no_2027": true,
   "no_bet": "NO BET",
   "nodeployment": true,
-  "package_root": "/tmp/ats40_evidence_pkgs_5mqf3h8f/package_w18",
+  "package_root": "/tmp/ats40_evidence_pkgs_eeb1febi/package_w18",
   "path_archive": {
     "archive_path": "2026/week-18/path_archive.json",
-    "archive_sha256": "dd9ff5b372216a8d31c8f56eebbd37519ea6284f820484cf1096670ecf81f1ab",
-    "binding_sha256": "8d390989caa36fa940f8cf9aa23c86c5f0abc7f83c6841d919a738c941bf44c5",
+    "archive_sha256": "2d93d5d43487efbf8e664f2712b05cf48c7b2f2e9aced1f91cdc5baa7e583fe6",
+    "binding_sha256": "d082209a7533163312df6af0b0e9d67bfe0dd17166ace893f1af09fca4926dbf",
     "boolean_only_timestamp_proof_accepted": false,
     "canonical_path_verification": {
-      "archive_sha256": "dd9ff5b372216a8d31c8f56eebbd37519ea6284f820484cf1096670ecf81f1ab",
-      "binding_sha256": "8d390989caa36fa940f8cf9aa23c86c5f0abc7f83c6841d919a738c941bf44c5",
+      "archive_sha256": "2d93d5d43487efbf8e664f2712b05cf48c7b2f2e9aced1f91cdc5baa7e583fe6",
+      "binding_sha256": "d082209a7533163312df6af0b0e9d67bfe0dd17166ace893f1af09fca4926dbf",
       "game_ids": [
         "2026_18_ARI_LA",
         "2026_18_ATL_LAC",
@@ -733,7 +735,7 @@
       "research_only": true,
       "season": 2026,
       "separate_from_locked_ats34_archive": true,
-      "source_lock_sha256": "0ab9f24a711a214e7f83e483dc4e1f46f54349a63d67e23bf543ef099084c01b",
+      "source_lock_sha256": "bece8797b9d653651f9f6444a598c9dcc8c2b363cb02e9ece398701593b839fe",
       "synthetic_only": true,
       "week": 18
     },
@@ -766,43 +768,43 @@
     "season": 2026,
     "separate_from_locked_ats34_archive": true,
     "timestamp_custody": {
-      "bundle_sha256": "a81f1b19f285ef2952654cd265ba881fca0bab414d8cdc17ed55d3973282c9ec",
+      "bundle_sha256": "980540b58d005ae9c5bb3829a2471280c15e175ed8c5347d5ecd6e8547f21e65",
       "cryptographic_receipt_verification": {
-        "binding_sha256": "8d390989caa36fa940f8cf9aa23c86c5f0abc7f83c6841d919a738c941bf44c5",
+        "binding_sha256": "d082209a7533163312df6af0b0e9d67bfe0dd17166ace893f1af09fca4926dbf",
         "boolean_only_rejected": true,
         "cryptographic": true,
-        "cutoff_utc": "2026-12-23T18:07:56.000Z",
+        "cutoff_utc": "2026-12-23T20:05:51.000Z",
         "distinct_authorities": 2,
         "distinct_operators": 2,
-        "locked_at_utc": "2026-12-23T12:02:56.000Z",
+        "locked_at_utc": "2026-12-23T14:00:51.000Z",
         "note": "Each RFC3161 token was verified with OpenSSL against a pinned root and bound to the exact publication binding digest. This proves independent timestamping only, not human review.",
         "openssl_rfc3161_verified": true,
         "purpose": "PATH_RESEARCH_ARCHIVE_TIMESTAMP_PROOF_NOT_A_LOCK",
         "receipt_count": 2,
         "receipts": [
           {
-            "anchor_root_der_sha256": "ee05735c869db3765d23cdb639be4ba2de7e7208717a417f56ea62a93b9454e7",
+            "anchor_root_der_sha256": "8f2370618817dce8f02d6d7023230de7712de2e9f4cf8d063416ae945d82a4e1",
             "authority_id": "pkg40_w18_tsa_a",
             "endpoint": "https://synthetic.invalid/tsr",
-            "gen_time_utc": "2026-12-23T12:07:46.000Z",
-            "message_imprint_sha256": "8d390989caa36fa940f8cf9aa23c86c5f0abc7f83c6841d919a738c941bf44c5",
+            "gen_time_utc": "2026-12-23T14:05:41.000Z",
+            "message_imprint_sha256": "d082209a7533163312df6af0b0e9d67bfe0dd17166ace893f1af09fca4926dbf",
             "openssl_verified": true,
             "operator": "Package W18 Operator A",
-            "response_sha256": "3a3501e78a7713fc563f7692bcc0f49ffecb76099735aca9ab97b20210383ebd",
+            "response_sha256": "dd6c3ee5b563092fa70f037f85630c0bca5f2a40234a604f68050fca0bfa8537",
             "serial": "03",
-            "signer_cert_der_sha256": "345c533f2e3cc17ad41cb32b61eb54516d6662c6487b47b3adbcc974748c4e19"
+            "signer_cert_der_sha256": "d79dea19d8500f7d2eaffef52601f1d52c9b6f86c4285b801c0dc268c2aa3018"
           },
           {
-            "anchor_root_der_sha256": "103c99a5766feaf6c107f5e8b37871606e5ac5b6dc293d64670647e582f472a8",
+            "anchor_root_der_sha256": "58b3a9237826a24cbb3a725ed6ff5227e81c9e7c73f01fbf9100dd4c1e05d8d1",
             "authority_id": "pkg40_w18_tsa_b",
             "endpoint": "https://synthetic.invalid/tsr",
-            "gen_time_utc": "2026-12-23T12:07:47.000Z",
-            "message_imprint_sha256": "8d390989caa36fa940f8cf9aa23c86c5f0abc7f83c6841d919a738c941bf44c5",
+            "gen_time_utc": "2026-12-23T14:05:41.000Z",
+            "message_imprint_sha256": "d082209a7533163312df6af0b0e9d67bfe0dd17166ace893f1af09fca4926dbf",
             "openssl_verified": true,
             "operator": "Package W18 Operator B",
-            "response_sha256": "cecde336e01293daacae60a319a6a7e94668e845bb1ad38fa4b7c624f69d9040",
+            "response_sha256": "863b8f6b75dcf25c578b25c311a35dfd6eacb1f0c66735f6feb30a93f67600c1",
             "serial": "03",
-            "signer_cert_der_sha256": "08f9f13502e48289835c0bcc1d92c6b6c3d970dc206a37b145c54c8af25e8c01"
+            "signer_cert_der_sha256": "304bb4a789fb44d5f19a15a8a09df3cf80250c940f9fd414bc4d2bc1b5f1c4eb"
           }
         ],
         "verified": true,
@@ -813,19 +815,21 @@
       "reservation": {
         "holder": "synthetic-package-path-18",
         "key": "2026/week-18",
-        "lock_sha256": "8d390989caa36fa940f8cf9aa23c86c5f0abc7f83c6841d919a738c941bf44c5",
+        "lock_sha256": "d082209a7533163312df6af0b0e9d67bfe0dd17166ace893f1af09fca4926dbf",
         "metadata": {
-          "archive_sha256": "dd9ff5b372216a8d31c8f56eebbd37519ea6284f820484cf1096670ecf81f1ab",
+          "archive_sha256": "2d93d5d43487efbf8e664f2712b05cf48c7b2f2e9aced1f91cdc5baa7e583fe6",
           "path_shadow_sha256": "03d9fa69246ec1c72d961489ab15f09fe68ea349582e9d4ad981b6409d6b36fc",
           "purpose": "PATH_RESEARCH_ARCHIVE_TIMESTAMP_PROOF_NOT_A_LOCK",
+          "reservation_registry_kind": "local-file-not-remote",
           "separate_research_archive": true,
+          "shared_remote_atomic": false,
           "synthetic_only": true
         },
         "no_bet": "NO BET",
         "note": "Atomic research-only first-lock reservation. The same holder and digest may retry; different digest or holder is rejected.",
         "research_only": true,
-        "reservation_sha256": "a7e3592235ce0828ccef09c9cfe8651f47f83e8028780341b62c1c98aebd3ac5",
-        "reserved_at_utc": "2026-12-23T12:07:56.000Z",
+        "reservation_sha256": "ea5906746263cf22f637627213dae224be8763b0b2a8b73b8743d985f9ebc17c",
+        "reserved_at_utc": "2026-12-23T14:05:51.000Z",
         "season": 2026,
         "version": "ats36-reservation-1.0",
         "week": 18
@@ -841,16 +845,16 @@
   "retroactive_policy_application": false,
   "roots": {
     "pkg40_w18_tsa_a": {
-      "der_sha256": "ee05735c869db3765d23cdb639be4ba2de7e7208717a417f56ea62a93b9454e7",
+      "der_sha256": "8f2370618817dce8f02d6d7023230de7712de2e9f4cf8d063416ae945d82a4e1",
       "matches_pinned": true,
-      "pem": "/tmp/ats40_roots_p675ygpp/pkg40_w18_tsa_a_independent_root.pem",
-      "source": "/tmp/ats40_evidence_pkgs_5mqf3h8f/roots_w18/pkg40_w18_tsa_a.pem"
+      "pem": "/tmp/ats40_roots_zrsc07sx/pkg40_w18_tsa_a_independent_root.pem",
+      "source": "/tmp/ats40_evidence_pkgs_eeb1febi/roots_w18/pkg40_w18_tsa_a.pem"
     },
     "pkg40_w18_tsa_b": {
-      "der_sha256": "103c99a5766feaf6c107f5e8b37871606e5ac5b6dc293d64670647e582f472a8",
+      "der_sha256": "58b3a9237826a24cbb3a725ed6ff5227e81c9e7c73f01fbf9100dd4c1e05d8d1",
       "matches_pinned": true,
-      "pem": "/tmp/ats40_roots_p675ygpp/pkg40_w18_tsa_b_independent_root.pem",
-      "source": "/tmp/ats40_evidence_pkgs_5mqf3h8f/roots_w18/pkg40_w18_tsa_b.pem"
+      "pem": "/tmp/ats40_roots_zrsc07sx/pkg40_w18_tsa_b_independent_root.pem",
+      "source": "/tmp/ats40_evidence_pkgs_eeb1febi/roots_w18/pkg40_w18_tsa_b.pem"
     }
   },
   "schedule_coverage": [
@@ -866,7 +870,7 @@
     "checks_total": 27,
     "failed_checks": []
   },
-  "verified_at_utc": "2026-12-23T12:07:48.140Z",
+  "verified_at_utc": "2026-12-23T14:05:42.647Z",
   "version": "ats40-package-verification-1.0",
   "week": 18,
   "week_rel": "2026/week-18"
