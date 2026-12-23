@@ -2,7 +2,7 @@
   "checks_passed": 104,
   "checks_total": 104,
   "failed_checks": {},
-  "generated_at_utc": "2026-12-23T14:05:43.000Z",
+  "generated_at_utc": "2026-12-23T16:53:39.000Z",
   "no_bet": "NO BET",
   "no_real_week17_week18_lock_created": true,
   "repairs": {
@@ -39,8 +39,8 @@
           "value": null
         },
         "path_valid": {
-          "actual_publication_time_utc": "2026-12-23T14:05:52.000Z",
-          "bundle_written_at_utc": "2026-12-23T14:05:52.000Z",
+          "actual_publication_time_utc": "2026-12-23T16:53:48.000Z",
+          "bundle_written_at_utc": "2026-12-23T16:53:48.000Z",
           "clock_calls": 3,
           "error": null
         },
@@ -63,16 +63,16 @@
           "value": null
         },
         "primary_valid": {
-          "actual_publication_time_utc": "2026-12-23T14:05:52.000Z",
-          "bundle_published_at_utc": "2026-12-23T14:05:52.000Z",
+          "actual_publication_time_utc": "2026-12-23T16:53:48.000Z",
+          "bundle_published_at_utc": "2026-12-23T16:53:48.000Z",
           "clock_calls": 3,
           "error": null,
           "trusted_time_rechecks": {
-            "actual_publication_time_utc": "2026-12-23T14:05:52.000Z",
-            "initial_gate_time_utc": "2026-12-23T14:05:54.000Z",
-            "post_network_recheck_at_utc": "2026-12-23T14:05:51.000Z",
-            "post_reservation_recheck_at_utc": "2026-12-23T14:05:50.000Z",
-            "pre_write_recheck_at_utc": "2026-12-23T14:05:52.000Z",
+            "actual_publication_time_utc": "2026-12-23T16:53:48.000Z",
+            "initial_gate_time_utc": "2026-12-23T16:53:50.000Z",
+            "post_network_recheck_at_utc": "2026-12-23T16:53:47.000Z",
+            "post_reservation_recheck_at_utc": "2026-12-23T16:53:46.000Z",
+            "pre_write_recheck_at_utc": "2026-12-23T16:53:48.000Z",
             "trusted_clock_rechecks": 4
           }
         }
@@ -133,13 +133,13 @@
           "actions": [
             "write_path_timestamp_bundle"
           ],
-          "archive_sha256": "57162d5053a7d07b8e0970512429e1f4f1a35af09754d5e2831d027912d519b9",
-          "bundle_sha256": "2912882d1dae6ae11ea553674087c7d61f31acf01811321e889fe9502f2994e9",
+          "archive_sha256": "775b210501019c4325f71dffd842489d318fbaaede461359649839d3062d19ee",
+          "bundle_sha256": "2241a14c135b8bad514f339281209fb1307f706143d0dacb04f1ef5636cc937e",
           "frozen_after": {
-            "2026/week-17/path_archive.json": "a6491dc11a66b6e1f4b0574dd3007ed4d536e40500f11bfdd6eb8e8a7113e6ee"
+            "2026/week-17/path_archive.json": "ea8e9114f1b789cda4a4b3f19723bed585e9a18b8f0a76793eec28ca1572c2cf"
           },
           "frozen_before": {
-            "2026/week-17/path_archive.json": "a6491dc11a66b6e1f4b0574dd3007ed4d536e40500f11bfdd6eb8e8a7113e6ee"
+            "2026/week-17/path_archive.json": "ea8e9114f1b789cda4a4b3f19723bed585e9a18b8f0a76793eec28ca1572c2cf"
           },
           "journal_exists": true,
           "killed_by_sigkill": true,
@@ -155,10 +155,10 @@
             "write_path_archive_record",
             "write_path_timestamp_bundle"
           ],
-          "archive_sha256": "a32ac2934f92a3515c135029f178d03d434c612ce654719c6e8196937a3ac9c7",
-          "bundle_sha256": "2f58c5758212b1f116206aace2697d6d564046d6d199afe3b13dc694f173ed9f",
+          "archive_sha256": "c9e3915e0fda4e85ad545b8e561b40e387e58157565117eabcafb1f65d5ae8f2",
+          "bundle_sha256": "8db5ba138c10c86577d4792a138ab57e69f814372693d31dcd894c940a61372b",
           "frozen_after": {
-            "2026/week-17/path_archive.json": "cdf60ce4430b2139489a7a2db00f6813a873138205c61e26c851fa0fd687e924"
+            "2026/week-17/path_archive.json": "0ebbb1aae5a2df90f0507864b90df2ca545b7e581cfe70e57603be9b982f67e9"
           },
           "frozen_before": {},
           "journal_exists": true,
@@ -175,19 +175,19 @@
             "append_missing_manifest_record",
             "write_timestamp_bundle"
           ],
-          "bundle_sha256": "c877a3fbc754b395f43c3ffc485636276f755970dda2b693d6b47c1530e1f4c7",
+          "bundle_sha256": "cbb41ced037d2efb6a2f6f71bf3a6ea49e7c4d129fda11fa71c5ad580487fc11",
           "frozen_after": {
-            "2026/week-17/lock.json": "1178cf4e5990284d7593a029d3e9c336d720bebfaf489dab501d37f317f5171b",
+            "2026/week-17/lock.json": "2faca31acc3ac4cfb94a55885286def5c24def8e33c0e838839ab9b401281729",
             "2026/week-17/path_shadow.json": "4b4d6259d025a682dbb269ebe1d2dc75c54dc52382d15859a9998a257d40e185",
-            "archive_manifest.jsonl": "d181b037fc3babb95731636a1c37a138ae2d7869b71d6fd401b09a3e9f0aae51"
+            "archive_manifest.jsonl": "2fa137b38ccc6310ec9d730b2db0bc040bc424098320a6261be6b35ee5345bf5"
           },
           "frozen_before": {
-            "2026/week-17/lock.json": "1178cf4e5990284d7593a029d3e9c336d720bebfaf489dab501d37f317f5171b",
+            "2026/week-17/lock.json": "2faca31acc3ac4cfb94a55885286def5c24def8e33c0e838839ab9b401281729",
             "2026/week-17/path_shadow.json": "4b4d6259d025a682dbb269ebe1d2dc75c54dc52382d15859a9998a257d40e185"
           },
           "journal_exists": true,
           "killed_by_sigkill": true,
-          "lock_sha256": "1178cf4e5990284d7593a029d3e9c336d720bebfaf489dab501d37f317f5171b",
+          "lock_sha256": "2faca31acc3ac4cfb94a55885286def5c24def8e33c0e838839ab9b401281729",
           "mode": "primary",
           "partial_state_matches_expected": true,
           "returncode": -9,
@@ -199,20 +199,20 @@
           "actions": [
             "write_timestamp_bundle"
           ],
-          "bundle_sha256": "6db0cb780ea32bc39f2f8a3c5c23c905867b2c8500d367d14deb29e6d1bc62ca",
+          "bundle_sha256": "15b17ef39df5637710531797292c3033d5441d344554d31201026b8e21a9f17a",
           "frozen_after": {
-            "2026/week-17/lock.json": "be679c3df491b54c83329e2ec90ce7adf3e994ef65835837b71595bcadebeb43",
+            "2026/week-17/lock.json": "f14a06f7279e87429a490c66a63f423887466002748d5cfa4e17f835e6350afe",
             "2026/week-17/path_shadow.json": "4b4d6259d025a682dbb269ebe1d2dc75c54dc52382d15859a9998a257d40e185",
-            "archive_manifest.jsonl": "9c6ac5a4a5821ead1ddf94bf25952f4b20d3eab1ed2e88d152af4a38ec1d9c17"
+            "archive_manifest.jsonl": "9a9ff17be3af41c57c644e60f1dd53b0086479234e0e28accd45f50be8cca027"
           },
           "frozen_before": {
-            "2026/week-17/lock.json": "be679c3df491b54c83329e2ec90ce7adf3e994ef65835837b71595bcadebeb43",
+            "2026/week-17/lock.json": "f14a06f7279e87429a490c66a63f423887466002748d5cfa4e17f835e6350afe",
             "2026/week-17/path_shadow.json": "4b4d6259d025a682dbb269ebe1d2dc75c54dc52382d15859a9998a257d40e185",
-            "archive_manifest.jsonl": "9c6ac5a4a5821ead1ddf94bf25952f4b20d3eab1ed2e88d152af4a38ec1d9c17"
+            "archive_manifest.jsonl": "9a9ff17be3af41c57c644e60f1dd53b0086479234e0e28accd45f50be8cca027"
           },
           "journal_exists": true,
           "killed_by_sigkill": true,
-          "lock_sha256": "be679c3df491b54c83329e2ec90ce7adf3e994ef65835837b71595bcadebeb43",
+          "lock_sha256": "f14a06f7279e87429a490c66a63f423887466002748d5cfa4e17f835e6350afe",
           "mode": "primary",
           "partial_state_matches_expected": true,
           "returncode": -9,
@@ -226,18 +226,18 @@
             "append_manifest_record",
             "write_timestamp_bundle"
           ],
-          "bundle_sha256": "0b89d72d318fdb5a789e0cc1d29af7ce49a98b34fd78fc7869d1b154da16cc6e",
+          "bundle_sha256": "802af6e955dd8043bf348bc6fef7c4034bbe94dbbec4bb05b11fa0d70243701b",
           "frozen_after": {
-            "2026/week-17/lock.json": "0b267234f079d9ec9aa64afd1afd63ff4be6306090952fb9c89d452a62bfead3",
+            "2026/week-17/lock.json": "fbc79d19d06b9d5b540961726b9d60fc32ace290a8436bf237582fbb10e5c1c2",
             "2026/week-17/path_shadow.json": "4b4d6259d025a682dbb269ebe1d2dc75c54dc52382d15859a9998a257d40e185",
-            "archive_manifest.jsonl": "7f382afc321953ff77fcffb1111adb971e6b5e4ae0662efa54686acad221cfcc"
+            "archive_manifest.jsonl": "6769c1b14c0203aa4d8774c088411683f73643f5adb56f0dd5de9d2a55e535b2"
           },
           "frozen_before": {
             "2026/week-17/path_shadow.json": "4b4d6259d025a682dbb269ebe1d2dc75c54dc52382d15859a9998a257d40e185"
           },
           "journal_exists": true,
           "killed_by_sigkill": true,
-          "lock_sha256": "0b267234f079d9ec9aa64afd1afd63ff4be6306090952fb9c89d452a62bfead3",
+          "lock_sha256": "fbc79d19d06b9d5b540961726b9d60fc32ace290a8436bf237582fbb10e5c1c2",
           "mode": "primary",
           "partial_state_matches_expected": true,
           "returncode": -9,
@@ -252,16 +252,16 @@
             "append_manifest_record",
             "write_timestamp_bundle"
           ],
-          "bundle_sha256": "a21bf5989c82eee1d2b809abf13dc13c2192c62c2f2d77ba209f5a0b1a5b551f",
+          "bundle_sha256": "9f256f9e4447cff190c4ad0b743a3a1e1522ed3d2354be59516cfcd9734e26cf",
           "frozen_after": {
-            "2026/week-17/lock.json": "4cc53453d4a006344c2df85dee2f30d245c59c093ccb405018c014ec0090e692",
+            "2026/week-17/lock.json": "95d98771bc89c903f277d3f11a71d0994d5f71f922ce053d04e26d1fc47e3b41",
             "2026/week-17/path_shadow.json": "4b4d6259d025a682dbb269ebe1d2dc75c54dc52382d15859a9998a257d40e185",
-            "archive_manifest.jsonl": "a1b0035a61fc62f04dc4deb20596b0284472a01aa928abe5039ea29847cfc741"
+            "archive_manifest.jsonl": "682e3e5096f2778af760fffb30749fa4b25ef35a8fc8e12559c165ab3a3b3f4e"
           },
           "frozen_before": {},
           "journal_exists": true,
           "killed_by_sigkill": true,
-          "lock_sha256": "4cc53453d4a006344c2df85dee2f30d245c59c093ccb405018c014ec0090e692",
+          "lock_sha256": "95d98771bc89c903f277d3f11a71d0994d5f71f922ce053d04e26d1fc47e3b41",
           "mode": "primary",
           "partial_state_matches_expected": true,
           "returncode": -9,
@@ -315,7 +315,7 @@
             "official": true,
             "official_requires_shared_remote_atomic": true,
             "registry_kind": "git-ref-remote-atomic",
-            "remote": "/tmp/ats40_remote_res_e9st_cf1/bare.git",
+            "remote": "/tmp/ats40_remote_res_w8hrl0t0/bare.git",
             "shared_remote_atomic": true,
             "version": "ats40-reservation-policy-1.0"
           },
@@ -333,7 +333,7 @@
             {
               "holder": "worker-0",
               "result": {
-                "error": "first-lock reservation conflict: existing holder=worker-1 digest=aaaaaaaaaaaa; requested holder=worker-0 digest=aaaaaaaaaaaa",
+                "error": "first-lock reservation conflict: existing holder=worker-4 digest=aaaaaaaaaaaa; requested holder=worker-0 digest=aaaaaaaaaaaa",
                 "error_type": "ReservationConflict",
                 "ok": false
               },
@@ -343,12 +343,9 @@
             {
               "holder": "worker-1",
               "result": {
-                "created": true,
-                "holder": "worker-1",
-                "lock_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-                "ok": true,
-                "reservation_sha256": "eb51da7933280a6ba6296ad67b1c1af88c7e092fadb103d8cc958c70426de08e",
-                "retry": false
+                "error": "first-lock reservation conflict: existing holder=worker-4 digest=aaaaaaaaaaaa; requested holder=worker-1 digest=aaaaaaaaaaaa",
+                "error_type": "ReservationConflict",
+                "ok": false
               },
               "returncode": 0,
               "stderr_tail": ""
@@ -356,7 +353,7 @@
             {
               "holder": "worker-2",
               "result": {
-                "error": "first-lock reservation conflict: existing holder=worker-1 digest=aaaaaaaaaaaa; requested holder=worker-2 digest=aaaaaaaaaaaa",
+                "error": "first-lock reservation conflict: existing holder=worker-4 digest=aaaaaaaaaaaa; requested holder=worker-2 digest=aaaaaaaaaaaa",
                 "error_type": "ReservationConflict",
                 "ok": false
               },
@@ -366,7 +363,7 @@
             {
               "holder": "worker-3",
               "result": {
-                "error": "first-lock reservation conflict: existing holder=worker-1 digest=aaaaaaaaaaaa; requested holder=worker-3 digest=aaaaaaaaaaaa",
+                "error": "first-lock reservation conflict: existing holder=worker-4 digest=aaaaaaaaaaaa; requested holder=worker-3 digest=aaaaaaaaaaaa",
                 "error_type": "ReservationConflict",
                 "ok": false
               },
@@ -376,9 +373,12 @@
             {
               "holder": "worker-4",
               "result": {
-                "error": "first-lock reservation conflict: existing holder=worker-1 digest=aaaaaaaaaaaa; requested holder=worker-4 digest=aaaaaaaaaaaa",
-                "error_type": "ReservationConflict",
-                "ok": false
+                "created": true,
+                "holder": "worker-4",
+                "lock_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "ok": true,
+                "reservation_sha256": "25bdf8be4b0d8eed1831da0eed19134f112d6997a2f6d3a6b9475d233a323dfd",
+                "retry": false
               },
               "returncode": 0,
               "stderr_tail": ""
@@ -386,7 +386,7 @@
             {
               "holder": "worker-5",
               "result": {
-                "error": "first-lock reservation conflict: existing holder=worker-1 digest=aaaaaaaaaaaa; requested holder=worker-5 digest=aaaaaaaaaaaa",
+                "error": "first-lock reservation conflict: existing holder=worker-4 digest=aaaaaaaaaaaa; requested holder=worker-5 digest=aaaaaaaaaaaa",
                 "error_type": "ReservationConflict",
                 "ok": false
               },
@@ -419,38 +419,38 @@
             {
               "holder": "same-holder",
               "result": {
+                "created": false,
+                "holder": "same-holder",
+                "lock_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                "ok": true,
+                "reservation_sha256": "8d30f297e97147a4984ddd67945697c27ec86fb0e708be55cca9cd4a5c9ea108",
+                "retry": true
+              },
+              "returncode": 0,
+              "stderr_tail": ""
+            },
+            {
+              "holder": "same-holder",
+              "result": {
+                "created": false,
+                "holder": "same-holder",
+                "lock_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                "ok": true,
+                "reservation_sha256": "8d30f297e97147a4984ddd67945697c27ec86fb0e708be55cca9cd4a5c9ea108",
+                "retry": true
+              },
+              "returncode": 0,
+              "stderr_tail": ""
+            },
+            {
+              "holder": "same-holder",
+              "result": {
                 "created": true,
                 "holder": "same-holder",
                 "lock_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
                 "ok": true,
                 "reservation_sha256": "8d30f297e97147a4984ddd67945697c27ec86fb0e708be55cca9cd4a5c9ea108",
                 "retry": false
-              },
-              "returncode": 0,
-              "stderr_tail": ""
-            },
-            {
-              "holder": "same-holder",
-              "result": {
-                "created": false,
-                "holder": "same-holder",
-                "lock_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-                "ok": true,
-                "reservation_sha256": "8d30f297e97147a4984ddd67945697c27ec86fb0e708be55cca9cd4a5c9ea108",
-                "retry": true
-              },
-              "returncode": 0,
-              "stderr_tail": ""
-            },
-            {
-              "holder": "same-holder",
-              "result": {
-                "created": false,
-                "holder": "same-holder",
-                "lock_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-                "ok": true,
-                "reservation_sha256": "8d30f297e97147a4984ddd67945697c27ec86fb0e708be55cca9cd4a5c9ea108",
-                "retry": true
               },
               "returncode": 0,
               "stderr_tail": ""
@@ -821,7 +821,7 @@
         },
         "prior_week": {
           "completed": {
-            "grade_path": "/tmp/ats40_ready_yb4e4y7b/package_w17/artifacts/archive/2026/week-17/grade.json",
+            "grade_path": "/tmp/ats40_ready_vbr2nk9k/package_w17/artifacts/archive/2026/week-17/grade.json",
             "grade_recomputed_from_store": true,
             "grade_summary": {
               "graded_at_utc": "2027-01-05T04:35:00.000Z",
@@ -837,19 +837,19 @@
             "no_bet": "NO BET",
             "prior_week": 17,
             "prior_week_completed": true,
-            "prior_week_lock_sha256": "04b92a1ed0352a73046230fcff2edcee91413c66f62fc070e36d50dd420fa444",
+            "prior_week_lock_sha256": "28555549d0bf05ab4400e6320652ff1f3750d15d647dcdd6260580a0453bc639",
             "prior_week_required": true,
             "season": 2026,
             "version": "ats40-prior-week-completion-1.0",
             "week": 18
           },
-          "grade_sha256": "496441e4c7c84dd556af19cffc263eed5f8e4ff15503223abcead48d6ecfe51a",
+          "grade_sha256": "7f84e4a65306f2abb15c4f55abcb52231caa006fb6ca78da74742dd07c10fd81",
           "missing_grade_error": "ReadinessError: prior Week 17 is not completed: grade.json missing"
         },
         "runbook": {
           "exists": true,
           "missing_tokens": [],
-          "path": "/workspace/chats/7ea56122bc2648ad4a96f3a9/forecastedge-ats40-readiness/research/spreads/ats40/WEEK17_WEEK18_RUNBOOK.md"
+          "path": "/workspace/chats/7ea56122bc2648ad4a96f3a9/forecastedge-ats40-recovery-repair/research/spreads/ats40/WEEK17_WEEK18_RUNBOOK.md"
         },
         "week17_evidence_boundaries": {
           "at_cutoff": "ReadinessError: locked_at_utc must be strictly before fixed cutoff",

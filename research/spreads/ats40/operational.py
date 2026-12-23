@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import copy
 import json
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 from ats34 import archive as a34_archive
@@ -159,47 +159,89 @@ def _validate_registry_gate(registry, *, official, label):
         raise OperationalGateError(str(exc)) from exc
 
 
-def _write_ats40_lock(archive_root, payload, manifest, receipts, path_shadow,
-                      cutoff_utc, schedule_games, anchors, prepared,
-                      reservation, custody_summary, claims, blob,
-                      publication_time_provider, fault_hook=None):
-    """Exclusive immutable write with fresh trusted time immediately before write."""
-    pub_s = publication_time_provider()
+def _commitment_store_for(registry, *, official, label):
+    if isinstance(registry, resmod.GitRefReservationRegistry):
+        return reservations.git_commitment_store_spec(registry.remote)
+    if isinstance(registry, resmod.LocalFileRegistry) and not official:
+        return reservations.local_commitment_store_spec(
+            Path(registry.root) / "recovery-commitments")
+    raise OperationalGateError(
+        label + ": recovery journal requires a supported commitment destination")
+
+
+def _reservation_registry_spec(registry):
+    if isinstance(registry, resmod.GitRefReservationRegistry):
+        return {"kind": "git-ref-remote-atomic",
+                "remote": reservations.normalize_remote(registry.remote),
+                "ref_prefix": registry.ref_prefix}
+    if isinstance(registry, resmod.LocalFileRegistry):
+        return {"kind": "local-file-not-remote-synthetic",
+                "root": reservations.normalize_destination(registry.root),
+                "ref_prefix": None}
+    return {"kind": reservations.registry_kind(registry),
+            "remote": None, "root": None, "ref_prefix": None}
+
+
+def _commit_recovery_journal(journal_path, kind, data, store_spec, *, clock,
+                             locked_at_utc, window_open_utc, cutoff_utc, label):
+    """Write journal after final deadline check, then commit it durably."""
     try:
-        prewrite_gate = runtime.publication_preflight_gate(
-            blob["gate_doc"], season=blob["season"], week=blob["week"],
-            now_utc=pub_s, locked_at_utc=payload.get("locked_at_utc"),
-            window_open_utc=blob["open_s"], cutoff_utc=cutoff_utc,
-            official=blob["official"], label="pre-write publication")
-    except runtime.RuntimeGateError as exc:
-        raise OperationalGateError(str(exc)) from exc
-    try:
-        artifacts = recovery.build_primary_artifacts(
-            payload, manifest, path_shadow, receipts, anchors, reservation,
-            custody_summary, claims, pub_s, cutoff_utc, schedule_games,
-            prepared=prepared)
+        doc = recovery.write_journal(journal_path, kind, data)
     except recovery.RecoveryError as exc:
         raise OperationalGateError(str(exc)) from exc
+    store = reservations.commitment_registry_for_spec(store_spec)
+    season = doc["commitment"]["season"]
+    week = doc["commitment"]["week"]
     try:
-        written = recovery.write_new_primary(
+        record = store.record(
+            kind, season, week, doc["journal_sha256"], doc["commitment"],
+            publication_time_utc=doc["publication_time_utc"],
+            cutoff_utc=doc["cutoff_utc"])
+    except reservations.CommitmentError as exc:
+        try:
+            Path(journal_path).unlink()
+        except FileNotFoundError:
+            pass
+        raise OperationalGateError(
+            label + ": recovery commitment failed closed: " + str(exc)) from exc
+    post_commit_s = None
+    if store_spec.get("pinned_shared_remote"):
+        raw = None
+        try:
+            raw = trusted_time.sample_trusted_time(
+                clock, label + " post-commitment")
+            post_commit_s = trusted_time.validate_publication_instant(
+                raw, locked_at_utc=locked_at_utc,
+                window_open_utc=window_open_utc, cutoff_utc=cutoff_utc,
+                label=label + " post-commitment")
+        except trusted_time.TrustedTimeError as exc:
+            try:
+                aborted_at = (zulu(parse_utc(raw)) if raw is not None
+                              else zulu(datetime.now(timezone.utc)))
+            except Exception:
+                aborted_at = zulu(datetime.now(timezone.utc))
+            try:
+                store.abort(kind, season, week, doc["journal_sha256"],
+                            str(exc), aborted_at)
+            except Exception:
+                pass
+            try:
+                Path(journal_path).unlink()
+            except FileNotFoundError:
+                pass
+            raise OperationalGateError(str(exc)) from exc
+    return doc, record, post_commit_s
+
+
+def _write_ats40_lock(archive_root, artifacts, cutoff_utc, schedule_games,
+                      fault_hook=None):
+    """Exclusive immutable write of final pre-validated frozen bytes."""
+    try:
+        return recovery.write_new_primary(
             archive_root, artifacts, cutoff_utc, schedule_games,
             fault_hook=fault_hook)
     except recovery.RecoveryError as exc:
         raise OperationalGateError(str(exc)) from exc
-    return {
-        "lock_path": written["lock_path"],
-        "path_shadow_path": written["path_shadow_path"],
-        "lock_sha256": written["lock_sha256"],
-        "path_shadow_sha256": written["path_shadow_sha256"],
-        "binding_sha256": written["binding_sha256"],
-        "timestamps_path": written["timestamps_path"],
-        "bundle_sha256": written["bundle_sha256"],
-        "custody": custody_summary,
-        "reservation": reservation,
-        "written_at_utc": pub_s,
-        "published_at_utc": pub_s,
-        "prewrite_gate": prewrite_gate,
-    }
 
 
 def publish_strict(archive_root, payload, manifest, path_shadow, cutoff_utc,
@@ -254,6 +296,9 @@ def publish_strict(archive_root, payload, manifest, path_shadow, cutoff_utc,
     authority_gate = _validate_anchor_gate(
         anchors, official=official, endpoints=endpoints,
         production_anchors=production_anchors, label="primary publication")
+    if official and not recovery_journal:
+        raise OperationalGateError(
+            "official primary publication requires a mandatory recovery journal")
     prior_gate = None
     if official and week > 16:
         root_for_prior = primary_archive_root or archive_root
@@ -322,34 +367,66 @@ def publish_strict(archive_root, payload, manifest, path_shadow, cutoff_utc,
             purpose=p40.PRIMARY_TIMESTAMP_PURPOSE, official=official)
     except (runtime.RuntimeGateError, crypto.CryptoReceiptError) as exc:
         raise OperationalGateError(str(exc)) from exc
+    pre_write_s = _sample_publication_time(
+        clock, label="pre-write", locked_at_utc=payload_doc["locked_at_utc"],
+        window_open_utc=open_s, cutoff_utc=cut_s)
+    try:
+        prewrite_gate = runtime.publication_preflight_gate(
+            gate_doc, season=season, week=week, now_utc=pre_write_s,
+            locked_at_utc=payload_doc.get("locked_at_utc"),
+            window_open_utc=open_s, cutoff_utc=cut_s, official=official,
+            label="pre-write publication")
+    except runtime.RuntimeGateError as exc:
+        raise OperationalGateError(str(exc)) from exc
+    try:
+        artifacts = recovery.build_primary_artifacts(
+            payload_doc, manifest, path_shadow, fb["receipts"], anchors,
+            reservation_record, fb["custody"], claims, pre_write_s, cut_s,
+            schedule_games, prepared=prepared)
+    except recovery.RecoveryError as exc:
+        raise OperationalGateError(str(exc)) from exc
+    commitment_doc = None
+    post_commit_s = None
+    reservation_registry_spec = _reservation_registry_spec(registry)
     if recovery_journal:
-        recovery.write_journal(
+        store_spec = _commitment_store_for(
+            registry, official=official, label="primary publication")
+        commitment = recovery.build_commitment(
+            "primary", destination_root=archive_root, artifacts=artifacts,
+            reservation=reservation_record, receipts=fb["receipts"],
+            anchors=anchors, payload=payload_doc,
+            publication_time_utc=pre_write_s, cutoff_utc=cut_s,
+            commitment_store=store_spec,
+            reservation_registry=reservation_registry_spec)
+        commitment_doc, _record, post_commit_s = _commit_recovery_journal(
             recovery_journal, "primary",
             dict(archive_root=str(archive_root), payload=payload_doc,
                  manifest=manifest, path_shadow=path_shadow,
                  receipts=fb["receipts"], anchors=anchors,
                  reservation=reservation_record, custody=fb["custody"],
                  claims=claims, cutoff_utc=cut_s, schedule_games=schedule_games,
-                 publication_time_utc=post_network_s, official=bool(official),
-                 evidence_store=str(evidence_store) if evidence_store else None))
-    blob = {
-        "gate_doc": gate_doc, "season": season, "week": week,
-        "open_s": open_s, "official": official,
-    }
+                 publication_time_utc=pre_write_s, official=bool(official),
+                 evidence_store=str(evidence_store) if evidence_store else None,
+                 commitment=commitment, commitment_store=store_spec,
+                 reservation_registry=reservation_registry_spec),
+            store_spec, clock=clock,
+            locked_at_utc=payload_doc["locked_at_utc"],
+            window_open_utc=open_s, cutoff_utc=cut_s,
+            label="primary publication")
     written = _write_ats40_lock(
-        archive_root, payload_doc, manifest, fb["receipts"], path_shadow, cut_s,
-        schedule_games, anchors, prepared, reservation_record, fb["custody"],
-        claims, blob,
-        lambda: _sample_publication_time(
-            clock, label="pre-write", locked_at_utc=payload_doc["locked_at_utc"],
-            window_open_utc=open_s, cutoff_utc=cut_s),
-        fault_hook=fault_hook)
+        archive_root, artifacts, cut_s, schedule_games, fault_hook=fault_hook)
     if recovery_journal:
         try:
             Path(recovery_journal).unlink()
         except FileNotFoundError:
             pass
-    actual_pub_s = written["published_at_utc"]
+    actual_pub_s = artifacts["publication_time_utc"]
+    written = dict(written)
+    written.update({
+        "custody": fb["custody"], "reservation": reservation_record,
+        "written_at_utc": actual_pub_s, "published_at_utc": actual_pub_s,
+        "prewrite_gate": prewrite_gate,
+    })
     written["reservation_outcome"] = reservation_outcome
     written["reservation_policy"] = registry_policy
     written["authority_gate"] = authority_gate
@@ -370,14 +447,21 @@ def publish_strict(archive_root, payload, manifest, path_shadow, cutoff_utc,
         "post_receipt_crypto": post_gate,
         "pre_write": written["prewrite_gate"],
     }
-    written["trusted_time_rechecks"] = {
+    rechecks = {
         "initial_gate_time_utc": now_s,
         "post_reservation_recheck_at_utc": post_reservation_s,
         "post_network_recheck_at_utc": post_network_s,
-        "pre_write_recheck_at_utc": actual_pub_s,
+        "pre_write_recheck_at_utc": pre_write_s,
         "actual_publication_time_utc": actual_pub_s,
-        "trusted_clock_rechecks": 4,
+        "trusted_clock_rechecks": 5 if post_commit_s is not None else 4,
     }
+    if post_commit_s is not None:
+        rechecks["post_commitment_recheck_at_utc"] = post_commit_s
+    written["trusted_time_rechecks"] = rechecks
+    if commitment_doc is not None:
+        written["recovery_journal_sha256"] = commitment_doc["journal_sha256"]
+        written["recovery_commitment_sha256"] = (
+            commitment_doc["commitment"]["commitment_sha256"])
     written["actual_publication_time_utc"] = actual_pub_s
     written["independent_timestamp_proof"] = True
     written["cryptographic_receipt_verification"] = True
@@ -453,6 +537,9 @@ def publish_path_strict(path_archive_root, path_shadow, payload, manifest,
     authority_gate = _validate_anchor_gate(
         anchors, official=official, endpoints=endpoints,
         production_anchors=production_anchors, label="Path publication")
+    if official and not recovery_journal:
+        raise OperationalGateError(
+            "official Path publication requires a mandatory recovery journal")
     prior_gate = None
     if official and week > 16:
         if primary_archive_root is None:
@@ -528,17 +615,6 @@ def publish_path_strict(path_archive_root, path_shadow, payload, manifest,
     path_claims = dict(claims,
                        attempts=fb["attempts"],
                        failed_authorities=fb["failed_authorities"])
-    if recovery_journal:
-        recovery.write_journal(
-            recovery_journal, "path",
-            dict(path_archive_root=str(path_archive_root),
-                 payload=payload_doc, manifest=manifest, path_shadow=path_shadow,
-                 receipts=fb["receipts"], anchors=anchors,
-                 reservation=reservation_record, custody=fb["custody"],
-                 claims=path_claims, cutoff_utc=cut_s,
-                 publication_time_utc=post_network_s, official=bool(official),
-                 evidence_store=str(evidence_store) if evidence_store else None,
-                 warning=warning))
     pre_write_s = _sample_publication_time(
         clock, label="Path pre-write", locked_at_utc=payload_doc["locked_at_utc"],
         window_open_utc=open_s, cutoff_utc=cut_s)
@@ -559,6 +635,35 @@ def publish_path_strict(path_archive_root, path_shadow, payload, manifest,
                           binding_sha256=record["binding_sha256"]))
     except recovery.RecoveryError as exc:
         raise OperationalGateError(str(exc)) from exc
+    commitment_doc = None
+    post_commit_s = None
+    reservation_registry_spec = _reservation_registry_spec(registry)
+    if recovery_journal:
+        store_spec = _commitment_store_for(
+            registry, official=official, label="Path publication")
+        commitment = recovery.build_commitment(
+            "path", destination_root=path_archive_root, artifacts=artifacts,
+            reservation=reservation_record, receipts=fb["receipts"],
+            anchors=anchors, payload=payload_doc,
+            publication_time_utc=pre_write_s, cutoff_utc=cut_s,
+            commitment_store=store_spec,
+            reservation_registry=reservation_registry_spec)
+        commitment_doc, _record, post_commit_s = _commit_recovery_journal(
+            recovery_journal, "path",
+            dict(path_archive_root=str(path_archive_root),
+                 payload=payload_doc, manifest=manifest, path_shadow=path_shadow,
+                 receipts=fb["receipts"], anchors=anchors,
+                 reservation=reservation_record, custody=fb["custody"],
+                 claims=path_claims, cutoff_utc=cut_s,
+                 publication_time_utc=pre_write_s, official=bool(official),
+                 evidence_store=str(evidence_store) if evidence_store else None,
+                 warning=warning, commitment=commitment,
+                 commitment_store=store_spec,
+                 reservation_registry=reservation_registry_spec),
+            store_spec, clock=clock,
+            locked_at_utc=payload_doc["locked_at_utc"],
+            window_open_utc=open_s, cutoff_utc=cut_s,
+            label="Path publication")
     try:
         written = recovery.write_new_path(root, artifacts, fault_hook=fault_hook)
     except recovery.RecoveryError as exc:
@@ -607,14 +712,20 @@ def publish_path_strict(path_archive_root, path_shadow, payload, manifest,
             "post_receipt_crypto": post_gate,
             "pre_write": prewrite_gate,
         },
-        "trusted_time_rechecks": {
+        "trusted_time_rechecks": dict({
             "initial_gate_time_utc": now_s,
             "post_reservation_recheck_at_utc": post_reservation_s,
             "post_network_recheck_at_utc": post_network_s,
             "pre_write_recheck_at_utc": pre_write_s,
             "actual_publication_time_utc": actual_pub_s,
-            "trusted_clock_rechecks": 4,
-        },
+            "trusted_clock_rechecks": 5 if post_commit_s is not None else 4,
+        }, **(({"post_commitment_recheck_at_utc": post_commit_s})
+               if post_commit_s is not None else {})),
+        "recovery_journal_sha256": (commitment_doc["journal_sha256"]
+                                    if commitment_doc is not None else None),
+        "recovery_commitment_sha256": (
+            commitment_doc["commitment"]["commitment_sha256"]
+            if commitment_doc is not None else None),
         "actual_publication_time_utc": actual_pub_s,
         "written_at_utc": actual_pub_s,
         "verification": verified,

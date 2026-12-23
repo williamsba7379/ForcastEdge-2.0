@@ -875,25 +875,25 @@
     "digicert": {
       "der_sha256": "552f7bdcf1a7af9e6ce672017f4f12abf77240c78e761ac203d1d9d20ac89988",
       "matches_pinned": true,
-      "pem": "/tmp/ats40_roots_22vuc0ke/digicert_independent_root.pem",
+      "pem": "/tmp/ats40_roots_orbtec18/digicert_independent_root.pem",
       "source": "/workspace/chats/7ea56122bc2648ad4a96f3a9/scratch/ats38_audit/roots/digicert_root_g4.crt"
     },
     "freetsa": {
       "der_sha256": "a6379e7cecc05faa3cbf076013d745e327bbbaa38c0b9af22469d4701d18aabc",
       "matches_pinned": true,
-      "pem": "/tmp/ats40_roots_22vuc0ke/freetsa_independent_root.pem",
+      "pem": "/tmp/ats40_roots_orbtec18/freetsa_independent_root.pem",
       "source": "/workspace/chats/7ea56122bc2648ad4a96f3a9/scratch/ats38_audit/roots/freetsa_cacert.pem"
     },
     "globalsign": {
       "der_sha256": "2cabeafe37d06ca22aba7391c0033d25982952c453647349763a3ab5ad6ccf69",
       "matches_pinned": true,
-      "pem": "/tmp/ats40_roots_22vuc0ke/globalsign_independent_root.pem",
+      "pem": "/tmp/ats40_roots_orbtec18/globalsign_independent_root.pem",
       "source": "/workspace/chats/7ea56122bc2648ad4a96f3a9/scratch/ats38_audit/roots/globalsign_root_r6.crt"
     },
     "sectigo": {
       "der_sha256": "e793c9b02fd8aa13e21c31228accb08119643b749c898964b1746d46c3d4cbd2",
       "matches_pinned": true,
-      "pem": "/tmp/ats40_roots_22vuc0ke/sectigo_independent_root.pem",
+      "pem": "/tmp/ats40_roots_orbtec18/sectigo_independent_root.pem",
       "source": "/workspace/chats/7ea56122bc2648ad4a96f3a9/scratch/ats38_audit/roots/sectigo_usertrust.crt"
     }
   },
@@ -910,7 +910,7 @@
     "checks_total": 30,
     "failed_checks": []
   },
-  "verified_at_utc": "2026-12-23T14:05:43.396Z",
+  "verified_at_utc": "2026-12-23T16:53:39.258Z",
   "version": "ats40-package-verification-1.0",
   "week": 16,
   "week_rel": "2026/week-16"

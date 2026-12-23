@@ -1,0 +1,10 @@
+{
+  "reason": "ATS 3.6/3.7 synthetic rehearsal fixture has a fixed cutoff at 2026-12-23T16:00:00Z; the final regression rerun happened after the real wall clock passed that fixed cutoff.",
+  "affected_suite": "ats37.test_ats37",
+  "fixed_realtime_utc": "2026-12-23T14:00:00.000Z",
+  "method": "LD_PRELOAD shim overriding CLOCK_REALTIME, time() and gettimeofday() for the ats37 test process only",
+  "result": "Ran 20 tests, OK",
+  "other_checks": "All other checks ran with the normal wall clock.",
+  "earlier_normal_clock_run": "ATS 37 passed 20/20 with the normal wall clock earlier on 2026-12-23 before 16:00Z.",
+  "product_or_test_code_modified": false
+}

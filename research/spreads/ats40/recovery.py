@@ -23,9 +23,12 @@ from ats38 import hardening as h38
 from ats40 import archive as archive40
 from ats40 import crypto
 from ats40 import protocol as p40
+from ats40 import reservations, trusted_time
 from ats40.timeparse import TimestampError, parse_utc, validate_utc_fields, zulu
 
 ZERO_HASH = "0" * 64
+JOURNAL_VERSION = "ats40-recovery-journal-2.0"
+COMMITMENT_VERSION = reservations.COMMITMENT_VERSION
 
 
 class RecoveryError(ValueError):
@@ -51,6 +54,59 @@ def _strict_parse(value, label):
 def _is_synthetic(payload):
     return (payload.get("synthetic_only") is True or
             payload.get("synthetic_rehearsal") is True)
+
+
+def build_commitment(kind, *, destination_root, artifacts, reservation, receipts,
+                     anchors, payload, publication_time_utc, cutoff_utc,
+                     commitment_store, reservation_registry=None):
+    """Build canonical pre-cutoff commitment evidence for a recovery journal."""
+    if kind not in ("primary", "path"):
+        raise RecoveryError("commitment kind must be primary or path")
+    pub_dt = _strict_parse(publication_time_utc, "publication_time_utc")
+    cut_dt = _strict_parse(cutoff_utc, "cutoff_utc")
+    locked_dt = _strict_parse(payload.get("locked_at_utc"), "locked_at_utc")
+    if not (locked_dt <= pub_dt < cut_dt):
+        raise RecoveryError(
+            "commitment publication time must be at/after locked_at and strictly before cutoff")
+    if kind == "primary":
+        lock_sha = artifacts.get("lock_sha256")
+        shadow_sha = artifacts.get("shadow_sha256")
+        archive_sha = None
+    else:
+        archive_doc = artifacts.get("record", {}).get("archive", {})
+        lock_sha = None
+        shadow_sha = archive_doc.get("path_shadow_sha256")
+        archive_sha = artifacts.get("archive_sha256")
+    receipt_list = receipts if isinstance(receipts, list) else []
+    gen_times = []
+    for rec in receipt_list:
+        if isinstance(rec, dict) and isinstance(rec.get("gen_time_utc"), str):
+            _strict_parse(rec["gen_time_utc"], "receipt.gen_time_utc")
+            gen_times.append(rec["gen_time_utc"])
+    body = dict(
+        version=COMMITMENT_VERSION,
+        kind=kind,
+        season=int(payload["season"]),
+        week=int(payload["week"]),
+        destination_root=reservations.normalize_destination(destination_root),
+        locked_at_utc=zulu(locked_dt),
+        cutoff_utc=zulu(cut_dt),
+        publication_time_utc=zulu(pub_dt),
+        lock_sha256=lock_sha,
+        path_shadow_sha256=shadow_sha,
+        archive_sha256=archive_sha,
+        binding_sha256=artifacts.get("binding_sha256"),
+        bundle_sha256=artifacts.get("bundle_sha256"),
+        reservation_sha256=(reservation or {}).get("reservation_sha256"),
+        receipts_sha256=_canon_sha(receipt_list),
+        anchors_sha256=_canon_sha(anchors),
+        receipt_gen_times_utc=sorted(gen_times),
+        commitment_store_sha256=_canon_sha(commitment_store),
+        reservation_registry_sha256=_canon_sha(reservation_registry or {}),
+        independent_precutoff_receipt_proof=True,
+    )
+    body["commitment_sha256"] = _canon_sha(body)
+    return body
 
 
 def build_primary_artifacts(payload, manifest, path_shadow, receipts, anchors,
@@ -300,6 +356,8 @@ def recover_primary(root, artifacts, cutoff_utc, schedule_games, *,
         root.mkdir(parents=True, exist_ok=True)
     _validate_existing_equals(shadow_path, artifacts["shadow_bytes"], "Path shadow")
     _validate_existing_equals(lock_path, artifacts["lock_bytes"], "lock")
+    _validate_existing_equals(
+        ts_path, artifacts["bundle_text"].encode("utf-8"), "timestamp bundle")
     # Existing manifest prefix must stay byte-identical. New record is append-only.
     manifest_path = root / "archive_manifest.jsonl"
     manifest_prefix = manifest_path.read_bytes() if manifest_path.exists() else b""
@@ -473,6 +531,8 @@ def recover_path(path_archive_root, artifacts, *, anchors, official=False,
     ts_path = root / artifacts["timestamp_rel"]
     expected_record = artifacts["record_text"].encode("utf-8")
     _validate_existing_equals(archive_path, expected_record, "Path archive record")
+    _validate_existing_equals(
+        ts_path, artifacts["bundle_text"].encode("utf-8"), "Path timestamp bundle")
     if ts_path.exists() and not archive_path.exists():
         raise RecoveryError(
             "orphan Path timestamp bundle exists without archive record; refusing overwrite")
@@ -516,10 +576,25 @@ def recover_path(path_archive_root, artifacts, *, anchors, official=False,
 
 
 def write_journal(path, kind, data):
-    """Atomically write a non-frozen recovery journal outside the archive."""
+    """Atomically write a committed recovery journal outside the archive."""
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    doc = dict(version="ats40-recovery-journal-1.0", kind=kind, **data)
+    doc = dict(version=JOURNAL_VERSION, kind=kind, **data)
+    if not isinstance(doc.get("commitment"), dict):
+        raise RecoveryError("recovery journal commitment evidence is required")
+    if not isinstance(doc.get("commitment_store"), dict):
+        raise RecoveryError("recovery journal commitment destination is required")
+    try:
+        commit = reservations._validate_commitment(doc["commitment"])
+    except reservations.CommitmentError as exc:
+        raise RecoveryError("recovery journal commitment invalid: " + str(exc)) from exc
+    if doc.get("publication_time_utc") != commit.get("publication_time_utc") or \
+            doc.get("cutoff_utc") != commit.get("cutoff_utc") or \
+            int(doc["payload"].get("season", -1)) != int(commit.get("season", -2)) or \
+            int(doc["payload"].get("week", -1)) != int(commit.get("week", -2)):
+        raise RecoveryError("recovery journal times or season/week differ from commitment")
+    body = {k: v for k, v in doc.items() if k != "journal_sha256"}
+    doc["journal_sha256"] = _canon_sha(body)
     tmp = path.parent / (".journal-" + uuid.uuid4().hex + ".tmp")
     try:
         with tmp.open("x", encoding="utf-8") as f:
@@ -540,24 +615,203 @@ def load_journal(path):
         doc = json.loads(Path(path).read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
         raise RecoveryError("cannot read recovery journal: " + str(exc)) from exc
-    if not isinstance(doc, dict) or doc.get("version") != "ats40-recovery-journal-1.0":
+    if not isinstance(doc, dict) or doc.get("version") != JOURNAL_VERSION:
         raise RecoveryError("invalid recovery journal version")
     if doc.get("kind") not in ("primary", "path"):
         raise RecoveryError("invalid recovery journal kind")
     try:
         validate_utc_fields(doc, "recovery_journal")
+        validate_utc_fields(doc.get("commitment") or {}, "recovery_commitment")
     except TimestampError as exc:
         raise RecoveryError("recovery journal timestamp rejected: " + str(exc)) from exc
+    body = {k: v for k, v in doc.items() if k != "journal_sha256"}
+    stored = doc.get("journal_sha256")
+    if not isinstance(stored, str) or stored != _canon_sha(body):
+        raise RecoveryError("recovery journal tampered: journal_sha256 mismatch")
+    try:
+        commitment = reservations._validate_commitment(doc.get("commitment"))
+    except reservations.CommitmentError as exc:
+        raise RecoveryError("recovery journal commitment rejected: " + str(exc)) from exc
+    if not isinstance(doc.get("commitment_store"), dict):
+        raise RecoveryError("recovery journal commitment destination missing")
+    if doc["kind"] == "primary":
+        if not isinstance(doc.get("archive_root"), str) or not doc["archive_root"]:
+            raise RecoveryError("primary recovery journal archive_root missing")
+        for key in ("schedule_games",):
+            if key not in doc:
+                raise RecoveryError("primary recovery journal missing " + key)
+    else:
+        if not isinstance(doc.get("path_archive_root"), str) or not doc["path_archive_root"]:
+            raise RecoveryError("Path recovery journal path_archive_root missing")
+    for key in ("payload", "manifest", "path_shadow", "receipts", "anchors",
+                "reservation", "custody", "cutoff_utc", "publication_time_utc",
+                "commitment", "commitment_store", "reservation_registry"):
+        if key not in doc:
+            raise RecoveryError("recovery journal missing " + key)
+    if doc["commitment"].get("kind") != doc["kind"]:
+        raise RecoveryError("recovery journal commitment kind mismatch")
     return doc
 
 
+def _fresh_recovery_time(*, clock, now_utc, label="recovery"):
+    try:
+        if clock is not None:
+            dt = trusted_time.sample_trusted_time(clock, label)
+        elif now_utc is not None:
+            dt = parse_utc(now_utc)
+        else:
+            dt = trusted_time.system_clock()
+        return parse_utc(dt)
+    except (TimestampError, trusted_time.TrustedTimeError) as exc:
+        raise RecoveryError(label + " trusted clock rejected: " + str(exc)) from exc
+
+
+def _verify_commitment_destination(doc, *, kind, season, week, official,
+                                   pinned_remote, commitment):
+    spec = doc.get("commitment_store")
+    if not isinstance(spec, dict):
+        raise RecoveryError("uncommitted recovery journal: commitment destination missing")
+    store_type = spec.get("type")
+    journal_sha = doc.get("journal_sha256")
+    if store_type == "git-ref-remote":
+        remote = reservations.normalize_remote(spec.get("remote"))
+        if pinned_remote is None:
+            raise RecoveryError(
+                "recovery requires a pinned shared remote destination for remote commitment")
+        try:
+            pinned = reservations.normalize_remote(pinned_remote)
+        except reservations.CommitmentError as exc:
+            raise RecoveryError(str(exc)) from exc
+        if pinned != remote:
+            raise RecoveryError(
+                "recovery journal shared remote destination differs from pinned remote")
+        try:
+            store = reservations.commitment_registry_for_spec(spec)
+            record = store.read(kind, season, week)
+        except reservations.CommitmentError as exc:
+            raise RecoveryError("recovery commitment read failed: " + str(exc)) from exc
+        if record is None:
+            raise RecoveryError(
+                "uncommitted recovery journal: shared remote commitment record missing")
+        if (record.get("journal_sha256") != journal_sha or
+                record.get("commitment_sha256") != commitment.get("commitment_sha256") or
+                record.get("commitment") != commitment):
+            raise RecoveryError(
+                "recovery journal commitment tampered: shared remote record mismatch")
+        try:
+            abort = store.read_abort(kind, season, week)
+        except reservations.CommitmentError as exc:
+            raise RecoveryError("recovery abort record rejected: " + str(exc)) from exc
+        if abort is not None:
+            raise RecoveryError(
+                "recovery journal expired or aborted: shared remote abort marker exists")
+        reg_spec = doc.get("reservation_registry") or {}
+        if not isinstance(reg_spec, dict):
+            raise RecoveryError("recovery journal reservation registry spec invalid")
+        remote_reservation_verified = False
+        if reg_spec.get("kind") == "git-ref-remote-atomic":
+            try:
+                reg_remote = reservations.normalize_remote(reg_spec.get("remote"))
+            except reservations.CommitmentError as exc:
+                raise RecoveryError(str(exc)) from exc
+            if reg_remote != remote:
+                raise RecoveryError(
+                    "recovery journal reservation remote differs from pinned shared remote")
+            try:
+                reg = resmod.GitRefReservationRegistry(
+                    pinned_remote,
+                    ref_prefix=reg_spec.get("ref_prefix") or "refs/ats36-reservations")
+                remote_record = reg.read(season, week)
+            except resmod.ReservationError as exc:
+                raise RecoveryError(
+                    "pinned shared remote reservation read failed: " + str(exc)) from exc
+            inline = doc.get("reservation") or {}
+            if (remote_record is None or
+                    remote_record.get("reservation_sha256") !=
+                    inline.get("reservation_sha256")):
+                raise RecoveryError(
+                    "recovery journal reservation missing or differs on pinned shared remote")
+            remote_reservation_verified = True
+        elif official:
+            raise RecoveryError(
+                "official recovery requires a shared remote reservation registry")
+        return {
+            "commitment_store_type": "git-ref-remote",
+            "commitment_store_remote": remote,
+            "commitment_ref": store.ref(kind, season, week),
+            "abort_ref": store.abort_ref(kind, season, week),
+            "commitment_record_sha256": record.get("record_sha256"),
+            "pinned_shared_remote_verified": True,
+            "shared_remote_reservation_verified": remote_reservation_verified,
+            "synthetic_only_exemption": False,
+            "committed_abort_absent": True,
+        }
+    if store_type == "local-file-synthetic":
+        if official:
+            raise RecoveryError(
+                "official recovery journal requires a pinned shared remote commitment")
+        try:
+            store = reservations.commitment_registry_for_spec(spec)
+            record = store.read(kind, season, week)
+        except reservations.CommitmentError as exc:
+            raise RecoveryError("recovery commitment read failed: " + str(exc)) from exc
+        if record is None:
+            raise RecoveryError(
+                "uncommitted recovery journal: local synthetic commitment record missing")
+        if (record.get("journal_sha256") != journal_sha or
+                record.get("commitment_sha256") != commitment.get("commitment_sha256") or
+                record.get("commitment") != commitment):
+            raise RecoveryError(
+                "recovery journal commitment tampered: local commitment record mismatch")
+        try:
+            abort = store.read_abort(kind, season, week)
+        except reservations.CommitmentError as exc:
+            raise RecoveryError("recovery abort record rejected: " + str(exc)) from exc
+        if abort is not None:
+            raise RecoveryError(
+                "recovery journal expired or aborted: local abort marker exists")
+        return {
+            "commitment_store_type": "local-file-synthetic",
+            "commitment_store_root": spec.get("root"),
+            "commitment_record_sha256": record.get("record_sha256"),
+            "pinned_shared_remote_verified": False,
+            "shared_remote_reservation_verified": False,
+            "synthetic_only_exemption": True,
+            "committed_abort_absent": True,
+        }
+    raise RecoveryError("uncommitted recovery journal: unsupported commitment destination")
+
+
 def recover_from_journal(journal_path, *, anchors=None, root_pems=None,
-                         evidence_store=None, fault_hook=None):
-    """Recover an interrupted publication from its saved journal and inputs."""
+                         evidence_store=None, fault_hook=None, clock=None,
+                         now_utc=None, pinned_remote=None, official=None):
+    """Recover an interrupted publication from committed journal evidence."""
     doc = load_journal(journal_path)
-    anchors = anchors if anchors is not None else doc.get("anchors")
+    doc_official = doc.get("official")
+    if not isinstance(doc_official, bool):
+        raise RecoveryError("recovery journal official flag must be boolean")
+    if official is not None and bool(official) != doc_official:
+        raise RecoveryError(
+            "recovery official flag mismatch: journal official=" + str(doc_official))
+    official_flag = doc_official
+    kind = doc["kind"]
+    payload = doc["payload"]
+    if official_flag:
+        if _is_synthetic(payload):
+            raise RecoveryError(
+                "official recovery journal must not contain a synthetic payload")
+    else:
+        if not _is_synthetic(payload):
+            raise RecoveryError(
+                "non-official recovery journal requires an explicit synthetic payload")
+    doc_anchors = doc.get("anchors")
+    if not isinstance(doc_anchors, dict) or not doc_anchors:
+        raise RecoveryError("recovery requires pinned anchors")
+    anchors = doc_anchors if anchors is None else anchors
     if not isinstance(anchors, dict) or not anchors:
         raise RecoveryError("recovery requires pinned anchors")
+    if _canon_sha(anchors) != _canon_sha(doc_anchors):
+        raise RecoveryError("recovery anchors differ from committed journal anchors")
     pub_time = doc.get("publication_time_utc")
     if not isinstance(pub_time, str):
         raise RecoveryError("recovery journal publication_time_utc missing")
@@ -566,24 +820,96 @@ def recover_from_journal(journal_path, *, anchors=None, root_pems=None,
         "human_evidence_review_status": "NOT_PERFORMED",
     }
     evidence_store = evidence_store or doc.get("evidence_store")
-    official = bool(doc.get("official", False))
-    if doc["kind"] == "primary":
-        artifacts = build_primary_artifacts(
-            doc["payload"], doc["manifest"], doc["path_shadow"],
-            doc["receipts"], anchors, doc.get("reservation"),
-            doc.get("custody"), claims, pub_time, doc["cutoff_utc"],
-            doc["schedule_games"])
-        return recover_primary(
+    try:
+        if kind == "primary":
+            artifacts = build_primary_artifacts(
+                payload, doc["manifest"], doc["path_shadow"], doc["receipts"],
+                anchors, doc.get("reservation"), doc.get("custody"), claims,
+                pub_time, doc["cutoff_utc"], doc["schedule_games"])
+            destination = doc["archive_root"]
+            binding_sha = artifacts["binding_sha256"]
+            purpose = p40.PRIMARY_TIMESTAMP_PURPOSE
+        else:
+            artifacts = build_path_artifacts(
+                doc["path_shadow"], payload, doc["manifest"], doc["receipts"],
+                anchors, doc.get("reservation"), doc.get("custody"), claims,
+                pub_time, doc["cutoff_utc"], warning=doc.get("warning"))
+            destination = doc["path_archive_root"]
+            binding_sha = artifacts["binding_sha256"]
+            purpose = p40.PATH_TIMESTAMP_PURPOSE
+    except KeyError as exc:
+        raise RecoveryError("recovery journal missing field: " + str(exc)) from exc
+    commitment = doc["commitment"]
+    expected_commitment = build_commitment(
+        kind, destination_root=destination, artifacts=artifacts,
+        reservation=doc.get("reservation"), receipts=doc["receipts"],
+        anchors=anchors, payload=payload, publication_time_utc=pub_time,
+        cutoff_utc=doc["cutoff_utc"], commitment_store=doc["commitment_store"],
+        reservation_registry=doc.get("reservation_registry"))
+    if commitment != expected_commitment:
+        raise RecoveryError(
+            "recovery journal commitment mismatch or tampered frozen bytes")
+    store_info = _verify_commitment_destination(
+        doc, kind=kind, season=int(payload["season"]), week=int(payload["week"]),
+        official=official_flag, pinned_remote=pinned_remote,
+        commitment=commitment)
+    # Independently verify actual pre-cutoff RFC3161 receipts before any write.
+    try:
+        proof = crypto.verify_receipt_set(
+            doc["receipts"], binding_sha, purpose, anchors,
+            locked_at_utc=payload.get("locked_at_utc"),
+            cutoff_utc=doc["cutoff_utc"], root_pems=root_pems)
+    except crypto.CryptoReceiptError as exc:
+        raise RecoveryError(
+            "pre-cutoff commitment receipts rejected: " + str(exc)) from exc
+    pre_cutoff = {
+        "verified": proof.get("verified") is True,
+        "openssl_rfc3161_verified": proof.get("openssl_rfc3161_verified") is True,
+        "binding_sha256": proof.get("binding_sha256"),
+        "purpose": proof.get("purpose"),
+        "distinct_authorities": proof.get("distinct_authorities"),
+        "distinct_operators": proof.get("distinct_operators"),
+        "receipt_count": proof.get("receipt_count"),
+        "receipt_gen_times_utc": sorted(
+            r.get("gen_time_utc") for r in doc["receipts"]
+            if isinstance(r, dict) and isinstance(r.get("gen_time_utc"), str)),
+        "all_receipts_before_cutoff": True,
+    }
+    if not pre_cutoff["verified"] or not pre_cutoff["openssl_rfc3161_verified"]:
+        raise RecoveryError("pre-cutoff commitment receipts did not verify")
+    # Fresh trusted clock at recovery invocation. It authorizes recovery but is
+    # never used as a new publication time; frozen bytes keep the committed time.
+    fresh_dt = _fresh_recovery_time(
+        clock=clock, now_utc=now_utc, label="recovery")
+    locked_dt = _strict_parse(payload.get("locked_at_utc"), "locked_at_utc")
+    pub_dt = _strict_parse(pub_time, "publication_time_utc")
+    cut_dt = _strict_parse(doc["cutoff_utc"], "cutoff_utc")
+    if fresh_dt < locked_dt:
+        raise RecoveryError("fresh recovery trusted clock predates locked_at_utc")
+    if fresh_dt < pub_dt:
+        raise RecoveryError(
+            "fresh recovery trusted clock predates committed publication time")
+    after_cutoff = fresh_dt >= cut_dt
+    if kind == "primary":
+        result = recover_primary(
             doc["archive_root"], artifacts, doc["cutoff_utc"],
-            doc["schedule_games"], anchors=anchors, official=official,
+            doc["schedule_games"], anchors=anchors, official=official_flag,
             evidence_store=evidence_store, root_pems=root_pems,
             fault_hook=fault_hook)
-    artifacts = build_path_artifacts(
-        doc["path_shadow"], doc["payload"], doc["manifest"],
-        doc["receipts"], anchors, doc.get("reservation"),
-        doc.get("custody"), claims, pub_time, doc["cutoff_utc"],
-        warning=doc.get("warning"))
-    return recover_path(
-        doc["path_archive_root"], artifacts, anchors=anchors,
-        official=official, store_root=evidence_store, root_pems=root_pems,
-        now_utc=pub_time, fault_hook=fault_hook)
+    else:
+        result = recover_path(
+            doc["path_archive_root"], artifacts, anchors=anchors,
+            official=official_flag, store_root=evidence_store,
+            root_pems=root_pems, now_utc=pub_time, fault_hook=fault_hook)
+    result.update({
+        "actual_publication_time_utc": artifacts["publication_time_utc"],
+        "fresh_trusted_time_utc": zulu(fresh_dt),
+        "fresh_clock_after_cutoff": bool(after_cutoff),
+        "new_late_lock_created": False,
+        "journal_sha256": doc["journal_sha256"],
+        "commitment_sha256": commitment["commitment_sha256"],
+        "commitment_verification": dict(
+            store_info, pre_cutoff_evidence=pre_cutoff,
+            committed_publication_time_before_cutoff=True),
+    })
+    return result

@@ -1,5 +1,5 @@
 {
-  "audit_time_utc": "2026-12-23T14:05:33.039Z",
+  "audit_time_utc": "2026-12-23T16:53:28.779Z",
   "audited_commit": "28c007ac5ae9c0fb5e901fb0074e9e961581b441",
   "checks": [
     {
@@ -499,7 +499,7 @@
     },
     {
       "detail": {
-        "out": "/tmp/ats38_receipt___7bjquz/signer.pem: OK"
+        "out": "/tmp/ats38_receipt_g95uycds/signer.pem: OK"
       },
       "name": "receipt.secondary.0.freetsa.signer_chain_and_eku_at_gentime",
       "ok": true
@@ -679,7 +679,7 @@
     },
     {
       "detail": {
-        "out": "/tmp/ats38_receipt_3ngdau16/signer.pem: OK"
+        "out": "/tmp/ats38_receipt_qsk1iwcs/signer.pem: OK"
       },
       "name": "receipt.secondary.1.digicert.signer_chain_and_eku_at_gentime",
       "ok": true
@@ -928,7 +928,7 @@
     },
     {
       "detail": {
-        "out": "/tmp/ats38_receipt_g_4xv6bd/signer.pem: OK"
+        "out": "/tmp/ats38_receipt_tfgx34c9/signer.pem: OK"
       },
       "name": "receipt.path.0.freetsa.signer_chain_and_eku_at_gentime",
       "ok": true
@@ -1108,7 +1108,7 @@
     },
     {
       "detail": {
-        "out": "/tmp/ats38_receipt_50q38k5q/signer.pem: OK"
+        "out": "/tmp/ats38_receipt_jq_hv3fv/signer.pem: OK"
       },
       "name": "receipt.path.1.digicert.signer_chain_and_eku_at_gentime",
       "ok": true

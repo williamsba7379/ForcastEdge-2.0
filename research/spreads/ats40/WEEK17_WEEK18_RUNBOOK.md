@@ -139,22 +139,43 @@ bypass these gates. Both:
 7. verify the archive with actual receipt custody after write.
 
 Pass `clock=` only with a trusted time source for tests; production uses the
-system UTC clock. Pass `recovery_journal="/secure/ats40/week17_recovery.json"`
-outside the archive so an interrupted write can be recovered. The Path is
-never graded and `graded`, `included_in_grading` and
+system UTC clock. Official primary and Path publication require
+`recovery_journal="/secure/ats40/week17_recovery.json"` outside the archive;
+publication fails closed without it before reservation, network or write. The
+journal is written only after the final pre-write trusted deadline check
+passes, with the same publication time as the frozen timestamp bundle; it
+binds a canonical commitment over frozen digests, destination, reservation,
+receipts and anchors. Official commitment evidence is committed to an atomic
+create-only ref on the pinned shared reservation Git remote under
+`refs/ats40-recovery-commitments/...`. A fresh trusted check runs after the
+remote commitment; a cutoff crossing writes an immutable abort ref, removes
+the local journal and leaves no archive files. The Path is never graded and
+`graded`, `included_in_grading` and
 `included_in_locked_ats34_archive_rows` must all be false.
 
 ## 8. Interrupted multi-file recovery gate
 
 If a process is killed or interrupted during the multi-file write, run
-`ats40.recovery.recover_from_journal(journal_path, evidence_store=...)`.
+`ats40.recovery.recover_from_journal(journal_path, evidence_store=...,
+pinned_remote="<pinned-shared-remote>", official=True)`.
 Recovery:
 
-- verifies every existing frozen file matches expected bytes and fails closed
-  on any mismatch,
+- requires journal v2, canonical commitment and a matching commitment record
+  on the pinned shared remote; missing/wrong remote or abort marker fails
+  closed,
+- verifies the embedded reservation on that pinned shared remote,
+- verifies OpenSSL RFC 3161 pre-cutoff receipts from two distinct authorities
+  and operators before any immutable write,
+- samples a fresh trusted clock; naive clocks, clocks before committed
+  publication time, uncommitted, tampered, mismatched or expired journals are
+  rejected before writes,
+- verifies every existing frozen file and timestamp bundle byte-for-byte and
+  fails closed on any mismatch,
 - never overwrites an existing lock, shadow, manifest record, timestamp
   bundle or Path archive record,
 - only appends a missing manifest record and writes missing later files,
+- keeps the committed pre-cutoff publication time in recovered frozen bytes;
+  recovery after cutoff never creates a new late lock time,
 - re-verifies the complete archive with actual receipt custody,
 - is idempotent and reports `already_complete` without rewriting files.
 

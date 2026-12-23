@@ -66,7 +66,7 @@
           }
         },
         "duplicate_reservation_result": {
-          "error": "reservation failed closed: first-lock reservation conflict: existing holder=other-holder digest=ffffffffffff; requested holder=rehearsal-dup-holder digest=7a5fe6c42377",
+          "error": "reservation failed closed: first-lock reservation conflict: existing holder=other-holder digest=ffffffffffff; requested holder=rehearsal-dup-holder digest=4aac9d6658c9",
           "error_type": "OperationalGateError",
           "rejected": true
         },
@@ -144,9 +144,9 @@
           "window_open_utc": "2026-12-29T04:30:00.000Z"
         },
         "path_archive": {
-          "archive_sha256": "335b457c86b7f52d9e39b1f23ab43feaf052ec359c4e0415d36cc01e849ccd90",
-          "binding_sha256": "b834870f9fd157213f1c4b2923fb63a31424187060d024e4b6d49e59dde72ce2",
-          "bundle_sha256": "b1c30f6bb5d7c40cc2df3ca9c5813a9a6d979eaf673a31e5f9f33fc09bd0fb0a",
+          "archive_sha256": "8e1359fb60673ba8c73e8184e3006b68e0a0488e4a2cab08fd68eb158e5a019a",
+          "binding_sha256": "a2cea9925a1b0487ac6119a44f2008f08bc7d579bf86902d7c99d094742c03ee",
+          "bundle_sha256": "7d24bcece0abd0f2a1c1bc64d14cd7fe2607952c2e6edeb7ceb6cdf490a79a4a",
           "graded": false,
           "included_in_grading": false,
           "path_predictions": 32
@@ -158,9 +158,9 @@
         },
         "publication": {
           "archive_verified": true,
-          "binding_sha256": "acf5dedc9f974eeb1a32298b4ec4a8b2b8f3b5061995a2203919aa87af026655",
-          "bundle_sha256": "c6862b675488c2512cf272e5f0332db896345cb69d30ff29a48a503683057d98",
-          "lock_sha256": "7a5fe6c42377b4ab7ab306334dfab47873e9dd99d546d93adddbeca4167e6adf",
+          "binding_sha256": "5b74d5e6ffa334c991607ae158db21fcea1271b846ccf3865d60224439d2c895",
+          "bundle_sha256": "96be1660b05696cc78040cc9fb2b4752e6eaf79aa38b7b89a736f830e71a1e7e",
+          "lock_sha256": "4aac9d6658c9ec85051423d1538e8469e2d8972495a7169257bdc61ce4c3442a",
           "path_shadow_sha256": "4b4d6259d025a682dbb269ebe1d2dc75c54dc52382d15859a9998a257d40e185",
           "receipt_authorities": [
             "reh40_w17_tsa_a",
@@ -172,14 +172,14 @@
           ]
         },
         "synthetic_window": {
-          "cutoff_utc": "2026-12-23T20:05:44.000Z",
-          "locked_at_utc": "2026-12-23T14:00:44.000Z",
+          "cutoff_utc": "2026-12-23T22:53:39.000Z",
+          "locked_at_utc": "2026-12-23T16:48:39.000Z",
           "note": "Synthetic near-current window; official Week 17/18 bounds tested separately.",
-          "now_utc": "2026-12-23T14:05:44.000Z",
-          "window_open_utc": "2026-12-23T12:00:44.000Z"
+          "now_utc": "2026-12-23T16:53:39.000Z",
+          "window_open_utc": "2026-12-23T14:48:39.000Z"
         },
         "valid_grade": {
-          "grade_sha256": "59c742242d72d955a1b8dd990bdf10945c6cc61fb4c2aec259778c4e99da68e2",
+          "grade_sha256": "c6d82b39142893941edb7d2c35b193462dd2269b81def706fe6da9262cce29f3",
           "metrics_rows": 8,
           "operational_gate": {
             "completion_buffer_minutes": 195,
@@ -303,7 +303,7 @@
           }
         },
         "duplicate_reservation_result": {
-          "error": "reservation failed closed: first-lock reservation conflict: existing holder=other-holder digest=ffffffffffff; requested holder=rehearsal-dup-holder digest=ce34d8db5b55",
+          "error": "reservation failed closed: first-lock reservation conflict: existing holder=other-holder digest=ffffffffffff; requested holder=rehearsal-dup-holder digest=11aaf64db8d5",
           "error_type": "OperationalGateError",
           "rejected": true
         },
@@ -381,9 +381,9 @@
           "window_open_utc": "2027-01-05T04:30:00.000Z"
         },
         "path_archive": {
-          "archive_sha256": "0e923456cd7a38dec9845b97ca5777468b61fcaaa54946b54f5a2a79522aa97d",
-          "binding_sha256": "1d07b6933a4e8f2d6f08e3724b864572bdf2291be9f6123ae3c04c1e6051100d",
-          "bundle_sha256": "62161f34d7312fcea8073cf813e49e741c6d0d5ba4040eebfc3377bfdd91d393",
+          "archive_sha256": "3f87e79a656eb9fd1bbfea6028022ddfcd7ee85e29ac5201cd4d565d488991eb",
+          "binding_sha256": "d8916eeb1be550efd823a0f27beee39e2e69020d09135c18ee68f8aa42860d1f",
+          "bundle_sha256": "6d931c61d26bac9d9debb7ac46f1de5e22872b742214fa7ccedf2f56f467faf6",
           "graded": false,
           "included_in_grading": false,
           "path_predictions": 32
@@ -395,9 +395,9 @@
         },
         "publication": {
           "archive_verified": true,
-          "binding_sha256": "8690b3eb23d3010a3ee5335e933d0028352e7a1155a64312bd731bb52bc424c5",
-          "bundle_sha256": "a589b40a41588e7655e14e0cd88af4656ee7028612ea009f20dfec1e05da338f",
-          "lock_sha256": "ce34d8db5b55da5696ceecb4d1a87c3b99e64c1e6a548b4d57421a8ca18761be",
+          "binding_sha256": "9878d73c004de161974f156d16eeb1027eb950b66746c30b58148ab583c61f96",
+          "bundle_sha256": "77cbf20b8203cb9b630062ea78e7725a8e3da019915c2876f90a41be6ba12e29",
+          "lock_sha256": "11aaf64db8d5a824fd7be5f59fb48aa7032587c555ba46a49f55c7c10d8bca6e",
           "path_shadow_sha256": "03d9fa69246ec1c72d961489ab15f09fe68ea349582e9d4ad981b6409d6b36fc",
           "receipt_authorities": [
             "reh40_w18_tsa_a",
@@ -409,14 +409,14 @@
           ]
         },
         "synthetic_window": {
-          "cutoff_utc": "2026-12-23T20:05:46.000Z",
-          "locked_at_utc": "2026-12-23T14:00:46.000Z",
+          "cutoff_utc": "2026-12-23T22:53:42.000Z",
+          "locked_at_utc": "2026-12-23T16:48:42.000Z",
           "note": "Synthetic near-current window; official Week 17/18 bounds tested separately.",
-          "now_utc": "2026-12-23T14:05:46.000Z",
-          "window_open_utc": "2026-12-23T12:00:46.000Z"
+          "now_utc": "2026-12-23T16:53:42.000Z",
+          "window_open_utc": "2026-12-23T14:48:42.000Z"
         },
         "valid_grade": {
-          "grade_sha256": "4b1a3aa7edf1df18ea9b28962d00a938e138b0c924c9ec6371ee7264823fa13d",
+          "grade_sha256": "3cc12196ad9c9f15b63fffaa312120ab0dd0f610356caf92948d4b3bd38c163e",
           "metrics_rows": 8,
           "operational_gate": {
             "completion_buffer_minutes": 195,

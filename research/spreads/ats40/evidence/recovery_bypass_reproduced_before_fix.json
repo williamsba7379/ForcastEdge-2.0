@@ -1,0 +1,75 @@
+{
+  "all_defects_reproduced": true,
+  "base_commit": "fa099ff6753ba98cde0bc8553f4c72d6abd6c746",
+  "bypass_reproduced_path": true,
+  "bypass_reproduced_primary": true,
+  "cases": {
+    "path_deadline_bypass": {
+      "before": {
+        "journal_exists": true,
+        "journal_publication_time_utc": "2026-12-23T16:32:25.000Z",
+        "path_archive_exists": false,
+        "path_timestamp_exists": false
+      },
+      "bundle_published_at_utc": "2026-12-23T16:32:25.000Z",
+      "bundle_written_at_utc": "2026-12-23T16:32:25.000Z",
+      "fresh_time_after_cutoff": "2026-12-23T23:32:28.000Z",
+      "late_path_created_from_saved_time": true,
+      "path_archive_exists_after_recovery": true,
+      "publish_error": "Path pre-write: trusted time crossed the hard cutoff; deadline expired",
+      "recovery_error": null,
+      "recovery_rejected": false,
+      "recovery_status": "recovered",
+      "recovery_used_fresh_clock": false,
+      "rejected_publish": true
+    },
+    "path_journal_bundle_mismatch": {
+      "bundle_published_at_utc": "2026-12-23T16:32:26.000Z",
+      "bundle_written_at_utc": "2026-12-23T16:32:26.000Z",
+      "interrupted": true,
+      "journal_exists": true,
+      "journal_publication_time_utc": "2026-12-23T16:32:25.000Z",
+      "mismatch_accepted_without_error": true,
+      "mismatch_detected_on_load": false,
+      "recovery_error": null,
+      "recovery_rejected": false,
+      "recovery_status": "already_complete",
+      "recovery_verification_true": true
+    },
+    "primary_deadline_bypass": {
+      "before": {
+        "journal_exists": true,
+        "journal_publication_time_utc": "2026-12-23T16:32:25.000Z",
+        "lock_exists": false,
+        "timestamp_exists": false
+      },
+      "bundle_published_at_utc": "2026-12-23T16:32:25.000Z",
+      "fresh_time_after_cutoff": "2026-12-23T23:32:28.000Z",
+      "late_lock_created_from_saved_time": true,
+      "lock_exists_after_recovery": true,
+      "publish_error": "pre-write: trusted time crossed the hard cutoff; deadline expired",
+      "recovery_error": null,
+      "recovery_rejected": false,
+      "recovery_status": "recovered",
+      "recovery_used_fresh_clock": false,
+      "rejected_publish": true
+    },
+    "primary_journal_bundle_mismatch": {
+      "bundle_published_at_utc": "2026-12-23T16:32:26.000Z",
+      "bundle_written_at_utc": null,
+      "interrupted": true,
+      "journal_exists": true,
+      "journal_publication_time_utc": "2026-12-23T16:32:25.000Z",
+      "mismatch_accepted_without_error": true,
+      "mismatch_detected_on_load": false,
+      "recovery_error": null,
+      "recovery_rejected": false,
+      "recovery_status": "already_complete",
+      "recovery_verification_true": true
+    }
+  },
+  "no_bet": "NO BET",
+  "research_only": true,
+  "timestamp_mismatch_reproduced_path": true,
+  "timestamp_mismatch_reproduced_primary": true
+}

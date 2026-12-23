@@ -5,8 +5,10 @@ real Week 17/18 lock, grade, bet or 2027 outcome is created by this package.
 
 ## 1. Scope and isolation
 
-- Branch: `research/forecastedge-spreads-ats-4-0-readiness`.
-- Repair base commit: `0592dfb4b76915f4b246e1b9f7861097c74ec99d` (ATS 4.0).
+- Branch: `research/forecastedge-spreads-ats-4-0-recovery-repair`.
+- Recovery repair base commit: `fa099ff6753ba98cde0bc8553f4c72d6abd6c746`
+  (ATS 4.0 final readiness repair).
+- Prior ATS 4.0 repair base: `0592dfb4b76915f4b246e1b9f7861097c74ec99d` (ATS 4.0).
 - Original ATS 3.9 base: `5623603588e1f9df8193d997f6c4c2d002f5bbf6`.
 - All code remains isolated under `research/spreads/ats40/`. No ATS 4.1
   work is started.
@@ -38,6 +40,46 @@ verifier for Weeks 16-18.
 | ATS40-04 | Path official anchor checks covered only pinned root, not operator/endpoint/authority parity | `authority.py` gives primary and Path publication the identical gate: exact pinned production authority set and exact `authority_id`, `operator`, `endpoint`, `root_der_sha256`; no endpoint override; receipt verification checks operator, endpoint and pinned root metadata. |
 | ATS40-05 | No complete real Week 17-18 execution runbook/gates | `WEEK17_WEEK18_RUNBOOK.md`, `readiness.py` and CLI provide fixed real deadlines, eligible evidence collection boundaries, prior-week completion gate (verified prior lock and verified 128-row no-Path grade), reservation, custody, publication, verification, grading and recovery gates. Week 17 readiness check is non-mutating and creates no premature lock. |
 
+## 3a. Recovery deadline repair
+
+A later audit found a recovery deadline bypass at `fa099ff`: the journal was
+written with the post-network time before the final pre-write deadline check.
+A rejected publication after cutoff left that journal, and recovery after the
+cutoff created a late lock using the saved earlier time. Primary and Path were
+affected. The saved journal publication time could also differ from the actual
+bundle time after an interruption.
+
+The repair enforces:
+
+- **Mandatory official journals:** official primary and Path publication fail
+  closed without `recovery_journal` before reservation, network or write.
+- **Journal after final deadline check:** the final pre-write trusted clock is
+  sampled and checked first; final frozen bytes are built with that time; the
+  journal and commitment are written only after that check. The journal time
+  equals the written bundle `published_at_utc`/`written_at_utc`.
+- **Pre-cutoff commitment evidence:** journal v2 contains a canonical
+  commitment over destination, season/week, locked/cutoff/publication times,
+  frozen lock/shadow/archive/binding/bundle digests, reservation, receipts,
+  anchors and commitment store. Actual OpenSSL RFC 3161 receipts from two
+  distinct authorities and operators must verify before any recovery write.
+- **Pinned shared remote destination:** official commitment evidence is an
+  atomic create-only ref on the shared reservation Git remote under
+  `refs/ats40-recovery-commitments/...`. Recovery requires the matching pinned
+  remote, verifies the embedded reservation on that remote, and rejects
+  missing or wrong remote. A post-commit cutoff crossing writes an immutable
+  abort ref and removes the local journal.
+- **Fresh trusted clock:** recovery samples a fresh timezone-aware trusted
+  clock. Naive clocks and clocks before committed publication time fail closed.
+  Recovery after cutoff is allowed only with verified committed pre-cutoff
+  evidence and never uses the fresh time as a new publication time.
+- **Consistent frozen bytes and rejection:** existing frozen files and
+  timestamp bundle must match expected bytes exactly. Uncommitted, tampered,
+  mismatched, aborted or expired journals fail closed before immutable writes.
+  Recovery never overwrites frozen files and is idempotent (`already_complete`).
+- **Synthetic-only local commitment exemption:** explicitly synthetic
+  non-official tests may use a local commitment record under the local
+  registry root; official recovery always requires the pinned shared remote.
+
 ## 4. Fixed week configuration
 
 Publication freeze rule is unchanged: Wednesday 11:00 America/New_York
@@ -58,13 +100,15 @@ exist.
 
 - `publish_strict`: validate payload -> complete preflight and evidence gates
   -> reject unauthorized grading -> shared remote atomic registry policy ->
-  shared pinned anchor gate -> official prior-week completion gate (Week
-  17/18) -> duplicate check -> binding -> reserve -> trusted time recheck ->
-  TSA receipts -> trusted time recheck and actual crypto gate -> recovery
-  journal -> trusted pre-write time check -> immutable write -> full archive
+  shared pinned anchor gate -> mandatory official recovery journal gate ->
+  official prior-week completion gate (Week 17/18) -> duplicate check ->
+  binding -> reserve -> trusted time recheck -> TSA receipts -> trusted time
+  recheck and actual crypto gate -> trusted pre-write time check -> final
+  artifacts -> journal + commitment (after final check) -> post-commit
+  trusted check/abort for pinned remote -> immutable write -> full archive
   verify.
 - `publish_path_strict`: same gates for separate Path archive plus Path
-  no-grading and separate custody, no Path grading.
+  no-grading, separate custody and no Path grading.
 - `grade_strict`: week-specific deadline, 16/16 verified final scores,
   195-minute completion floor, no Path rows, premature/duplicate rejection.
 - `verify_strict`: generalized archive verification.

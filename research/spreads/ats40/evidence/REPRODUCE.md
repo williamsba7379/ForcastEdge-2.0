@@ -1,6 +1,6 @@
-# ATS 4.0 Final Readiness Evidence Reproduction
+# ATS 4.0 Recovery Deadline Repair Evidence Reproduction
 
-Run from `forecastedge-ats40-readiness/research/spreads` with
+Run from `forecastedge-ats40-recovery-repair/research/spreads` with
 `PY=../../../venv/bin/python` and `PYTHONPATH=.`. Research only, NO BET. Never
 edit the immutable Week 16 live package at `28c007a` worktree.
 
@@ -42,6 +42,8 @@ $PY -m unittest ats40.test_ats40 -v \
   > ats40/evidence/test_results_ats40.log 2>&1
 $PY -m unittest ats40.test_ats40_final_readiness -v \
   > ats40/evidence/test_results_ats40_final_readiness.log 2>&1
+$PY -m unittest ats40.test_ats40_recovery_repair -v \
+  > ats40/evidence/test_results_ats40_recovery_repair.log 2>&1
 $PY -m unittest ats37.test_ats37 -v \
   > ats40/evidence/test_results_ats37_reproduced.log 2>&1
 $PY -m unittest ats38.test_ats38 -v \
@@ -50,7 +52,15 @@ $PY -m unittest ats39.test_ats39 -v \
   > ats40/evidence/test_results_ats39_reproduced.log 2>&1
 ```
 
-Expected: 12/12, 11/11, 20/20, 8/8 and 7/7 OK.
+Expected: 12/12, 11/11, 6/6, 20/20, 8/8 and 7/7 OK.
+
+**Legacy wall-clock note:** the ATS 3.6/3.7 rehearsal fixture uses a fixed
+cutoff `2026-12-23T16:00:00Z`. The final ATS 37 regression rerun happened after
+the real wall clock passed that fixed cutoff. Only `ats37.test_ats37` was run
+with `CLOCK_REALTIME` fixed to `2026-12-23T14:00:00Z` through an `LD_PRELOAD`
+test shim, giving 20/20 OK. All other checks ran with the normal wall clock.
+Earlier on the same day before 16:00Z, ATS 37 also passed 20/20 with the normal
+clock. See `legacy_ats37_clock_harness.json`.
 
 ## 2. Reproduce findings, original checks and audit
 
@@ -75,19 +85,40 @@ $PY "$W/scratch/ats38_audit/independent_audit.py" \
 Expected: findings all six reproduced; original 64/64; ATS 3.9 live 31/31;
 independent audit 211/211.
 
-## 3. ATS 4.0 rehearsal, package verifier and repair evidence
+## 3. ATS 4.0 rehearsal, prior checks and new repair evidence
 
 ```bash
 $PY ats40/evidence/build_evidence.py
 $PY ats40/evidence/reproduce_ats40_repairs.py
+$PY ats40/evidence/reproduce_ats40_recovery_repair.py
 ```
 
 Expected: rehearsals 76/76 PASS; synthetic package verification 27/27 per
-week; live Week 16 30/30; targeted repair checks 104/104 PASS; Week 17
-readiness `WAITING_FOR_PUBLICATION_WINDOW` with `premature_lock_created:
-false`. Prior 513 checks = 12 + 20 + 8 + 7 + 64 + 31 + 211 + 30 + 27 + 27 + 76.
+week; live Week 16 30/30; prior targeted checks 104/104 PASS; new targeted
+recovery repair checks 52/52 PASS; Week 17 readiness
+`WAITING_FOR_PUBLICATION_WINDOW` with `premature_lock_created: false`.
 
-## 4. Portable reproduction with networking disabled
+Counts:
+- Prior 513 checks = 12 + 20 + 8 + 7 + 64 + 31 + 211 + 30 + 27 + 27 + 76.
+- Existing 628 reported checks = 513 prior + 104 prior targeted + 11 prior
+  readiness tests.
+- New repair evidence = 52 targeted checks + 6 new tests.
+
+## 4. Base-commit bypass reproduction
+
+The saved `recovery_bypass_reproduced_before_fix.json` was produced on base
+commit `fa099ff6753ba98cde0bc8553f4c72d6abd6c746` with:
+
+```bash
+$PY ats40/evidence/reproduce_recovery_bypass_before_fix.py
+```
+
+It reproduces primary and Path late lock creation from the saved post-network
+journal time and journal/bundle timestamp mismatch (`all_defects_reproduced:
+true`). On the fixed repair branch the same script reports the defects are no
+longer reproduced.
+
+## 5. Portable reproduction with networking disabled
 
 ```bash
 cat > /tmp/ats40_nonet.c <<'EOF'
@@ -101,8 +132,7 @@ int connect(int f, const struct sockaddr *a, socklen_t l) { (void)f;(void)a;(voi
 int getaddrinfo(const char *n, const char *s, const struct addrinfo *h, struct addrinfo **r) { (void)n;(void)s;(void)h;(void)r; return EAI_FAIL; }
 EOF
 gcc -shared -fPIC -O2 -o /tmp/libats40_nonet.so /tmp/ats40_nonet.c
-LD_PRELOAD=/tmp/libats40_nonet.so $PY -c \
-  'import socket; socket.socket()' 2>&1
+LD_PRELOAD=/tmp/libats40_nonet.so $PY -c 'import socket; socket.socket()' 2>&1
 LD_PRELOAD=/tmp/libats40_nonet.so $PY -m ats39.verify_package reproduce-standalone \
   --package "$W/scratch/ats39_standalone_bundle" \
   --code-repo "$ATS40_CODE_REPO" \
@@ -113,7 +143,7 @@ LD_PRELOAD=/tmp/libats40_nonet.so $PY -m ats39.verify_package reproduce-standalo
 Observed: network blocked (`Permission denied`); portable reproduction exit 0
 with both feature and historical-game SHA-256 values byte-identical.
 
-## 5. Verify evidence checksums
+## 6. Verify evidence checksums
 
 ```bash
 cd ats40/evidence && sha256sum -c EVIDENCE_SHA256SUMS.txt

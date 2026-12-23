@@ -1,0 +1,11 @@
+test_actual_sigkill_primary_and_path_recover_after_cutoff (ats40.test_ats40_recovery_repair.ATS40ActualSigkillRecoveryCommitmentTests.test_actual_sigkill_primary_and_path_recover_after_cutoff) ... ok
+test_committed_precutoff_recovery_after_cutoff_uses_fresh_clock (ats40.test_ats40_recovery_repair.ATS40CommittedRecoveryTests.test_committed_precutoff_recovery_after_cutoff_uses_fresh_clock) ... ok
+test_journal_bundle_consistency_and_tamper_rejection (ats40.test_ats40_recovery_repair.ATS40CommittedRecoveryTests.test_journal_bundle_consistency_and_tamper_rejection) ... ok
+test_official_primary_and_path_require_mandatory_journal (ats40.test_ats40_recovery_repair.ATS40MandatoryOfficialJournalTests.test_official_primary_and_path_require_mandatory_journal) ... ok
+test_pinned_shared_remote_commitment_and_abort (ats40.test_ats40_recovery_repair.ATS40PinnedRemoteCommitmentTests.test_pinned_shared_remote_commitment_and_abort) ... ok
+test_deadline_crossing_creates_no_journal_and_no_late_files (ats40.test_ats40_recovery_repair.ATS40RecoveryDeadlineBypassTests.test_deadline_crossing_creates_no_journal_and_no_late_files) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 11.541s
+
+OK
