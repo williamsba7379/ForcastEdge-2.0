@@ -1,0 +1,65 @@
+[
+  {
+    "bytes": 1736874,
+    "commit": "ed7519c401f556a55f7e7a4c1424dbc405b072b5",
+    "key": "ats32_decisions",
+    "path": "audit/ats32/artifacts/decisions.csv",
+    "sha256": "4646e1fabf190ee1ab7fe4fb5a29ed1dd5e9a8b8b2c29e357022b045f699106b"
+  },
+  {
+    "bytes": 592083,
+    "commit": "ed7519c401f556a55f7e7a4c1424dbc405b072b5",
+    "key": "ats32_features",
+    "path": "audit/ats32/artifacts/features.csv",
+    "sha256": "f83df853a7c1f647e911b8b9d22fd2e81c74caa6ca019f69b82b36ac04b49889"
+  },
+  {
+    "bytes": 18239,
+    "commit": "ed7519c401f556a55f7e7a4c1424dbc405b072b5",
+    "key": "ats32_build_features",
+    "path": "research/spreads/ats32/build_features.py",
+    "sha256": "8e7a9a72a6dc2854c6a384e3f3772790212c941e475e04e2b2d357a35f3e8936"
+  },
+  {
+    "bytes": 1803130,
+    "commit": "939f42496aa2c3bef4476bf1111b139c9a097902",
+    "key": "ats33_decisions",
+    "path": "audit/ats33/artifacts/decisions.csv",
+    "sha256": "fb2b5be2ef74999c3ff41425a810ee703fbec6c505e6d3f0d821fe8ed1efd53e"
+  },
+  {
+    "bytes": 789763,
+    "commit": "939f42496aa2c3bef4476bf1111b139c9a097902",
+    "key": "ats33_features33",
+    "path": "audit/ats33/artifacts/features33.csv",
+    "sha256": "aaeae9cd35d590330c23ec38f66e25d5a961dd2966c3190eb1125e78dff2bec5"
+  },
+  {
+    "bytes": 2452664,
+    "commit": "ecc6e84b416a4f269c619106dd919043816ef82a",
+    "key": "ats31_path_decisions",
+    "path": "research/spreads/ats31/decisions.csv",
+    "sha256": "87b760f3df9ccaab164b2c6bb8d18a9d2f6dda65782acc200026a9095c2f799e"
+  },
+  {
+    "bytes": 110568,
+    "commit": "b2328c04c844a8baa187785776f3c573afba4dd1",
+    "key": "ats31_inputs",
+    "path": "research/spreads/ats3/inputs.csv",
+    "sha256": "eb4b90802cc80072c4ab8fdbdf91d00107b3a787a4703705aa7ded005d97cb37"
+  },
+  {
+    "bytes": 21860,
+    "commit": "b2328c04c844a8baa187785776f3c573afba4dd1",
+    "key": "ats31_scores",
+    "path": "research/spreads/ats3/scores.csv",
+    "sha256": "1a96abcedb1343f49a57bd0e04463d9a5742506eda1f061a44777af969bf626f"
+  },
+  {
+    "bytes": 4321,
+    "commit": "de1c773409682c36078f9a2e9f9317b9b70c09a6",
+    "key": "ats38_document",
+    "path": "research/spreads/ats38_football_validation/FINDINGS_AND_PROSPECTIVE_PROTOCOL.md",
+    "sha256": "ba474d1b3764ef0f704580075d21932e00df6f8e2357a3316eed5a7e418e3f4b"
+  }
+]

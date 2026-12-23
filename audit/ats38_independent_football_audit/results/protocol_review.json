@@ -1,0 +1,133 @@
+{
+  "all_protocol_requirements_present": true,
+  "collector_or_capture_execution_available_in_de1c773_tree": false,
+  "document_commit": "de1c773409682c36078f9a2e9f9317b9b70c09a6",
+  "document_explicitly_names_five_model_set": false,
+  "document_path": "research/spreads/ats38_football_validation/FINDINGS_AND_PROSPECTIVE_PROTOCOL.md",
+  "document_rows_inferred_five_models": [
+    "movement",
+    "market_trenches",
+    "market_disruption",
+    "market_agreement_only",
+    "path"
+  ],
+  "document_sha256": "ba474d1b3764ef0f704580075d21932e00df6f8e2357a3316eed5a7e418e3f4b",
+  "findings": [
+    "Calendar check passes: 2026 Week 17 and Week 18 Wednesday 11:00 America/New_York cutoffs are 2026-12-30T11:00:00-05:00 / 16:00Z and 2027-01-06T11:00:00-05:00 / 16:00Z; Week 16 is 2026-12-23T11:00:00-05:00 / 16:00Z.",
+    "The observation plan contains the required descriptive safeguards: missing not backfilled, grade after finals, exclude pushes/incomplete, retain coverage/missing counts, per-week and combined reporting, Wilson intervals, empty-group undefined, no confirmatory claim, 2027 protocol unchanged, Week16 unchanged, five schedules untouched, no tuning/promotion/betting.",
+    "The document never explicitly names the five models as a set. The five-model set (movement, market_trenches, market_disruption, market_agreement_only, path) is inferred from the reported counts and source archives; the reconstructable set reproduces all reported counts.",
+    "At commit de1c773, only the document exists under research/spreads/ats38_football_validation. ATS32/ATS33 model code/features/decisions are absent from this tree and live at external commits ed7519c/939f424; no collector or capture script exists at de1c773. The written protocol is therefore not operationally executable from this commit alone.",
+    "No actual Week 17/18 prospective capture exists yet (understandably, dates are in the future). Readiness to execute must be demonstrated before the cutoffs; no model, threshold, schedule, Week16 record or 2027 period was changed in this audit."
+  ],
+  "five_scheduled_workflows": {
+    ".github/workflows/forecastedge-draft.yml": {
+      "actual": "61b8f09c0659ab95fcaac72e9ce6ed26f7ada58738b47fff8bfde2e4bc4b8f13",
+      "expected": "61b8f09c0659ab95fcaac72e9ce6ed26f7ada58738b47fff8bfde2e4bc4b8f13",
+      "match": true
+    },
+    ".github/workflows/forecastedge-health.yml": {
+      "actual": "9c4335918613102d45b94b335f88798a5a9a9d0ff7cbe717c51b83ee6051b5ce",
+      "expected": "9c4335918613102d45b94b335f88798a5a9a9d0ff7cbe717c51b83ee6051b5ce",
+      "match": true
+    },
+    ".github/workflows/forecastedge-prospective.yml": {
+      "actual": "3aaeaa93e8363f80f27cb0a0de45af3d1ccf2229bdf84d5c6f49a83cd7f24bda",
+      "expected": "3aaeaa93e8363f80f27cb0a0de45af3d1ccf2229bdf84d5c6f49a83cd7f24bda",
+      "match": true
+    },
+    ".github/workflows/forecastedge-schedule.yml": {
+      "actual": "ceb3d4bc23fcdad7f6c7d1d649645c7e88eb9a77e84732d98f302c25016d3c92",
+      "expected": "ceb3d4bc23fcdad7f6c7d1d649645c7e88eb9a77e84732d98f302c25016d3c92",
+      "match": true
+    },
+    ".github/workflows/forecastedge-scoreboard.yml": {
+      "actual": "2dab1f4906714b110d575b13c3209d596d680348896740cf1b2ad55c4c0e22b4",
+      "expected": "2dab1f4906714b110d575b13c3209d596d680348896740cf1b2ad55c4c0e22b4",
+      "match": true
+    }
+  },
+  "freeze_dates_from_locked_formula": {
+    "16": {
+      "local": "2026-12-23T11:00:00-05:00",
+      "utc": "2026-12-23T16:00:00+00:00"
+    },
+    "17": {
+      "local": "2026-12-30T11:00:00-05:00",
+      "utc": "2026-12-30T16:00:00+00:00"
+    },
+    "18": {
+      "local": "2027-01-06T11:00:00-05:00",
+      "utc": "2027-01-06T16:00:00+00:00"
+    }
+  },
+  "freeze_dates_match_document": true,
+  "model_artifacts_available_in_de1c773_tree": false,
+  "model_terms_present_in_document": {
+    "market_agreement_only": false,
+    "market_disruption": false,
+    "market_trenches": true,
+    "movement": false,
+    "path": true
+  },
+  "no_2027_rows_in_source_archives": {
+    "decisions": true,
+    "features33": true,
+    "inputs": true,
+    "scores": true
+  },
+  "preservation_hashes": {
+    "data/nfl-schedule.json": "cb16f1dd12ca0b1989b8573b2170680179d132eb54368d53c32898bea95f9351",
+    "research/spreads/ats3/models.py": "130bac042d80123181499d20d8d9b95fc3c88ec83e16ed51996014a1e8e34c6d",
+    "research/spreads/ats31/models.py": "7584c0f76041e54065162ac9a4ba95ae7e03b0b2d07ea8bdbd6e4c63c858ca90",
+    "research/spreads/ats31/protocol_2027.md": "9cb2b239d7c9328dd41e8318564f949b9beec783f28067d930fc82d86cd7dc26",
+    "research/spreads/ats38_football_validation/FINDINGS_AND_PROSPECTIVE_PROTOCOL.md": "ba474d1b3764ef0f704580075d21932e00df6f8e2357a3316eed5a7e418e3f4b"
+  },
+  "preservation_hashes_match": {
+    "data/nfl-schedule.json": true,
+    "research/spreads/ats3/models.py": true,
+    "research/spreads/ats31/models.py": true,
+    "research/spreads/ats31/protocol_2027.md": true,
+    "research/spreads/ats38_football_validation/FINDINGS_AND_PROSPECTIVE_PROTOCOL.md": true
+  },
+  "protocol_requirements_present": {
+    "2027_protocol_unchanged_stated": true,
+    "all_five_full_select_decisions_stated": true,
+    "bootstrap_10000_and_seed_3802_stated": true,
+    "capture_timestamp_stated": true,
+    "cutoff_dec30_2026_stated": true,
+    "cutoff_jan6_2027_stated": true,
+    "empty_group_undefined_stated": true,
+    "exclude_pushes_incomplete_stated": true,
+    "five_schedules_untouched_stated": true,
+    "frozen_line_prices_stated": true,
+    "grade_after_finals_stated": true,
+    "holm_seven_comparisons_stated": true,
+    "jan_2027_in_2026_season_stated": true,
+    "lcg_multiplier_increment_stated": true,
+    "mark_missing_never_backfill_stated": true,
+    "max_32_games_no_confirmatory_claim": true,
+    "no_tuning_promotion_betting_stated": true,
+    "non_confirmatory_disclaimer": true,
+    "per_week_combined_stated": true,
+    "percentile_indices_250_9749_stated": true,
+    "pressure_feature_missingness_stated": true,
+    "prior_seed_3801_stated": true,
+    "retain_coverage_missing_stated": true,
+    "source_commit_stated": true,
+    "week16_unchanged_stated": true,
+    "week17_week18_only_stated": true,
+    "whole_week_blocks_18_18_14_stated": true,
+    "wilson_intervals_stated": true
+  },
+  "repository_support_at_de1c773": {
+    "ats31_path_decision_rows": 1504,
+    "ats32_paths": [],
+    "ats33_paths": [],
+    "ats38_tracked_paths": [
+      "research/spreads/ats38_football_validation/FINDINGS_AND_PROSPECTIVE_PROTOCOL.md"
+    ],
+    "collector_or_capture_code_matching_ats38": [],
+    "week16_frozen_artifact_paths_in_de1c773": []
+  },
+  "week16_live_branch_ref_local": "28c007ac5ae9c0fb5e901fb0074e9e961581b441"
+}

@@ -1,0 +1,474 @@
+{
+  "comparator_checks": {
+    "path_small_minus_big_excluding_all_wins": 0.054485249849488264,
+    "path_small_minus_big_non_shared_loss": 0.059694272445820436,
+    "ut_vs_all_wins_mean_abs_pressure_diff": 0.30402946275871073,
+    "ut_vs_all_wins_note": "Comparator excludes shared losses but compares unique Trenches wins with all five winning; outcome composition differs by definition.",
+    "ut_vs_non_shared_loss_mean_abs_pressure_diff": 0.24571891246910849,
+    "ut_vs_unique_other_mean_abs_pressure_diff": 0.12459491961792324
+  },
+  "correlations": {
+    "abs_line": {
+      "abs_market_change": -0.04546170494041848,
+      "abs_ol_sack": 0.10439906982984373,
+      "abs_pressure": 0.0441513854691094,
+      "abs_qb_epa": 0.32092236712807387,
+      "division": 0.08748250777272419,
+      "market_changed": 0.004120254568017506,
+      "shared_loss": 0.05361572168346319,
+      "unique_path_win": -0.13249484980354473,
+      "unique_trenches_win": -0.023528964406041897
+    },
+    "abs_market_change": {
+      "abs_line": -0.04546170494041848,
+      "abs_ol_sack": -0.00783680144726117,
+      "abs_pressure": 0.017431702001137764,
+      "abs_qb_epa": -0.00216730063626538,
+      "division": -0.017918675170004585,
+      "market_changed": 0.697193938805063,
+      "shared_loss": 0.049789582177722065,
+      "unique_path_win": -0.07790348359126698,
+      "unique_trenches_win": -0.06706351133578387
+    },
+    "abs_ol_sack": {
+      "abs_line": 0.10439906982984372,
+      "abs_market_change": -0.007836801447261168,
+      "abs_pressure": 0.1355183984317609,
+      "abs_qb_epa": 0.12067570243031449,
+      "division": 0.0517394109917808,
+      "market_changed": -0.020790849123422286,
+      "shared_loss": -0.00017442236612100006,
+      "unique_path_win": 0.021475815908680775,
+      "unique_trenches_win": -0.06398767123852302
+    },
+    "abs_pressure": {
+      "abs_line": 0.04415138546910939,
+      "abs_market_change": 0.017431702001137764,
+      "abs_ol_sack": 0.13551839843176086,
+      "abs_qb_epa": -0.03320759409539566,
+      "division": -0.04585246185203733,
+      "market_changed": -0.033376528572651165,
+      "shared_loss": -0.03197653481884653,
+      "unique_path_win": -0.05095254017224471,
+      "unique_trenches_win": 0.20349535606149136
+    },
+    "abs_qb_epa": {
+      "abs_line": 0.32092236712807387,
+      "abs_market_change": -0.00216730063626538,
+      "abs_ol_sack": 0.12067570243031449,
+      "abs_pressure": -0.03320759409539566,
+      "division": 0.05133530404753323,
+      "market_changed": -0.0039556562922208665,
+      "shared_loss": -0.022828013876615046,
+      "unique_path_win": -0.04972694868930438,
+      "unique_trenches_win": -0.038442500450565326
+    },
+    "division": {
+      "abs_line": 0.08748250777272419,
+      "abs_market_change": -0.017918675170004585,
+      "abs_ol_sack": 0.051739410991780796,
+      "abs_pressure": -0.04585246185203733,
+      "abs_qb_epa": 0.05133530404753323,
+      "market_changed": -0.052740709708287106,
+      "shared_loss": 0.09152165450508641,
+      "unique_path_win": -0.041804723154371504,
+      "unique_trenches_win": 0.010309785079919063
+    },
+    "market_changed": {
+      "abs_line": 0.004120254568017506,
+      "abs_market_change": 0.697193938805063,
+      "abs_ol_sack": -0.020790849123422286,
+      "abs_pressure": -0.03337652857265117,
+      "abs_qb_epa": -0.0039556562922208665,
+      "division": -0.0527407097082871,
+      "shared_loss": 0.07121475048865746,
+      "unique_path_win": -0.08013234386231625,
+      "unique_trenches_win": -0.05559332773072287
+    },
+    "shared_loss": {
+      "abs_line": 0.05361572168346318,
+      "abs_market_change": 0.04978958217772206,
+      "abs_ol_sack": -0.00017442236612100006,
+      "abs_pressure": -0.03197653481884653,
+      "abs_qb_epa": -0.022828013876615046,
+      "division": 0.09152165450508641,
+      "market_changed": 0.07121475048865747,
+      "unique_path_win": -0.1318401197565544,
+      "unique_trenches_win": -0.19746252939334638
+    },
+    "unique_path_win": {
+      "abs_line": -0.13249484980354473,
+      "abs_market_change": -0.07790348359126698,
+      "abs_ol_sack": 0.021475815908680775,
+      "abs_pressure": -0.05095254017224471,
+      "abs_qb_epa": -0.04972694868930438,
+      "division": -0.041804723154371504,
+      "market_changed": -0.08013234386231627,
+      "shared_loss": -0.1318401197565544,
+      "unique_trenches_win": -0.0617845346274894
+    },
+    "unique_trenches_win": {
+      "abs_line": -0.023528964406041894,
+      "abs_market_change": -0.06706351133578385,
+      "abs_ol_sack": -0.06398767123852302,
+      "abs_pressure": 0.20349535606149136,
+      "abs_qb_epa": -0.03844250045056533,
+      "division": 0.010309785079919063,
+      "market_changed": -0.05559332773072287,
+      "shared_loss": -0.19746252939334638,
+      "unique_path_win": -0.0617845346274894
+    }
+  },
+  "interpretation": {
+    "outcome_definition": "Unique-win and shared-loss groups are defined from the same five models' outcomes. Comparator composition therefore changes the effect (see comparator_checks). These are descriptive associations, not causal effects.",
+    "path_adjusted_vs_unadjusted": "The small-spread unique-Path difference remains positive but attenuates slightly after joint adjustment; it remains exploratory and outcome-defined.",
+    "pressure_adjusted_vs_unadjusted": "The unique-Trenches pressure difference remains positive and statistically distinguishable from zero after joint adjustment for measured covariates; measured confounding does not explain it away in this linear model.",
+    "selection_limitation": "The seven comparisons, cutoffs and strata were selected with knowledge of these historical outcomes; Holm adjustment covers only these seven selected comparisons, not the full prior model/stratum search history."
+  },
+  "leave_one_week_out": {
+    "C1": {
+      "full_sample": 0.08830978405758466,
+      "max": 0.09985038472499286,
+      "max_abs_change": 0.015376771538841372,
+      "min": 0.07293301251874329,
+      "range": 0.026917372206249568,
+      "same_sign_as_full_sample": true
+    },
+    "C2": {
+      "full_sample": 0.10796369492021662,
+      "max": 0.130967206309672,
+      "max_abs_change": 0.02300351138945539,
+      "min": 0.09493127147766323,
+      "range": 0.03603593483200879,
+      "same_sign_as_full_sample": true
+    },
+    "C3": {
+      "full_sample": 0.27705365590401,
+      "max": 0.3015471605484022,
+      "max_abs_change": 0.04258088535836596,
+      "min": 0.23447277054564403,
+      "range": 0.06707439000275817,
+      "same_sign_as_full_sample": true
+    },
+    "C4": {
+      "full_sample": 0.04255949284004771,
+      "max": 0.04827031375703941,
+      "max_abs_change": 0.005710820916991703,
+      "min": 0.03689287811425215,
+      "range": 0.01137743564278726,
+      "same_sign_as_full_sample": true
+    },
+    "C5": {
+      "full_sample": -6.007319952230916e-05,
+      "max": 0.005075951636525328,
+      "max_abs_change": 0.0056077887961152595,
+      "min": -0.005667861995637569,
+      "range": 0.010743813632162896,
+      "same_sign_as_full_sample": false
+    },
+    "C6": {
+      "full_sample": -0.014392221728676935,
+      "max": -0.0021532445558176128,
+      "max_abs_change": 0.012238977172859322,
+      "min": -0.02389517286934678,
+      "range": 0.02174192831352917,
+      "same_sign_as_full_sample": true
+    },
+    "C7": {
+      "full_sample": 0.06635944700460833,
+      "max": 0.08486730660643704,
+      "max_abs_change": 0.018507859601828713,
+      "min": 0.050413901111193926,
+      "range": 0.03445340549524312,
+      "same_sign_as_full_sample": true
+    }
+  },
+  "method": "Exploratory OLS linear-probability/mean-difference models with HC3 robust standard errors; no model predictions or thresholds changed.",
+  "models": {
+    "path_adjusted": {
+      "df_resid": 723,
+      "n": 732,
+      "r_squared": 0.032571001952126144,
+      "terms": [
+        {
+          "ci_high": 0.1143369733438597,
+          "ci_low": 0.025670776654217277,
+          "coef": 0.07000387499903848,
+          "name": "const",
+          "p": 0.002009923625212299,
+          "se_hc3": 0.022581477722356427,
+          "t": 3.1000573062467156
+        },
+        {
+          "ci_high": 0.07369330684305397,
+          "ci_low": 0.007997601905506566,
+          "coef": 0.04084545437428027,
+          "name": "spread_le3",
+          "p": 0.01487529189445692,
+          "se_hc3": 0.016731360460790178,
+          "t": 2.441251234171979
+        },
+        {
+          "ci_high": 0.011065740456390034,
+          "ci_low": -0.04528928066222932,
+          "coef": -0.017111770102919643,
+          "name": "division",
+          "p": 0.2335536333684518,
+          "se_hc3": 0.014352478187233286,
+          "t": -1.1922519497811035
+        },
+        {
+          "ci_high": 0.01597271360453971,
+          "ci_low": -0.06264142861540449,
+          "coef": -0.02333435750543239,
+          "name": "abs_qb_epa",
+          "p": 0.24421337678907254,
+          "se_hc3": 0.02002142380613923,
+          "t": -1.1654694357090283
+        },
+        {
+          "ci_high": 0.1646928272132709,
+          "ci_low": -0.055330559500005164,
+          "coef": 0.05468113385663287,
+          "name": "abs_ol_sack",
+          "p": 0.3294748496266761,
+          "se_hc3": 0.05603548354345562,
+          "t": 0.9758304987986327
+        },
+        {
+          "ci_high": -0.010269244859689889,
+          "ci_low": -0.06355819878438225,
+          "coef": -0.03691372182203607,
+          "name": "market_changed",
+          "p": 0.006686551639029292,
+          "se_hc3": 0.01357161320576512,
+          "t": -2.7199214465053716
+        },
+        {
+          "ci_high": -0.0036371591487763776,
+          "ci_low": -0.060361259664972466,
+          "coef": -0.031999209406874424,
+          "name": "abs_pressure",
+          "p": 0.027069761986317383,
+          "se_hc3": 0.01444647520645057,
+          "t": -2.2150184698746647
+        },
+        {
+          "ci_high": -0.006050953586780199,
+          "ci_low": -0.07117892943485463,
+          "coef": -0.038614941510817416,
+          "name": "season2025",
+          "p": 0.02018407745718974,
+          "se_hc3": 0.016586771403574358,
+          "t": -2.3280565319961006
+        },
+        {
+          "ci_high": 0.03305579528275987,
+          "ci_low": -0.04980002662134568,
+          "coef": -0.008372115669292907,
+          "name": "season2026",
+          "p": 0.6916682468244477,
+          "se_hc3": 0.02110169338879124,
+          "t": -0.39675089174312395
+        }
+      ]
+    },
+    "path_unadjusted": {
+      "df_resid": 730,
+      "n": 732,
+      "r_squared": 0.01109966269831475,
+      "terms": [
+        {
+          "ci_high": 0.03784618995269033,
+          "ci_low": 0.009876152780498339,
+          "coef": 0.023861171366594335,
+          "name": "const",
+          "p": 0.0008507611791069992,
+          "se_hc3": 0.007123514375998973,
+          "t": 3.3496347599141525
+        },
+        {
+          "ci_high": 0.07548413678455074,
+          "ci_low": 0.009634848895544716,
+          "coef": 0.04255949284004772,
+          "name": "spread_le3",
+          "p": 0.011364527349393543,
+          "se_hc3": 0.01677074456636727,
+          "t": 2.537722321845999
+        }
+      ]
+    },
+    "pressure_adjusted": {
+      "df_resid": 722,
+      "n": 732,
+      "r_squared": 0.0903441308820192,
+      "terms": [
+        {
+          "ci_high": 0.4419643065780187,
+          "ci_low": 0.28952992147661244,
+          "coef": 0.3657471140273156,
+          "name": "const",
+          "p": 5.891523307127368e-20,
+          "se_hc3": 0.03882184874896673,
+          "t": 9.421166838095267
+        },
+        {
+          "ci_high": 0.43933532441055806,
+          "ci_low": 0.15137470051556395,
+          "coef": 0.295355012463061,
+          "name": "unique_trenches_win",
+          "p": 6.238422471114443e-05,
+          "se_hc3": 0.0733375463749381,
+          "t": 4.027336978974711
+        },
+        {
+          "ci_high": 0.005994099762483142,
+          "ci_low": -0.1019351478767043,
+          "coef": -0.04797052405711058,
+          "name": "division",
+          "p": 0.08137769846315096,
+          "se_hc3": 0.027487321345842818,
+          "t": -1.7451872975744012
+        },
+        {
+          "ci_high": -0.0013610447232602976,
+          "ci_low": -0.12165596908403428,
+          "coef": -0.061508506903647286,
+          "name": "spread_gt3_le7",
+          "p": 0.045049379324442855,
+          "se_hc3": 0.0306366004999175,
+          "t": -2.0076805487545175
+        },
+        {
+          "ci_high": 0.15140402183606033,
+          "ci_low": -0.011327162233730106,
+          "coef": 0.0700384298011651,
+          "name": "spread_gt7",
+          "p": 0.09147032162198793,
+          "se_hc3": 0.0414442280230603,
+          "t": 1.6899441283402477
+        },
+        {
+          "ci_high": 0.028523090102470228,
+          "ci_low": -0.1560641675138339,
+          "coef": -0.06377053870568183,
+          "name": "abs_qb_epa",
+          "p": 0.17535888037092226,
+          "se_hc3": 0.04701051269632868,
+          "t": -1.3565165544485125
+        },
+        {
+          "ci_high": 0.5542171754850532,
+          "ci_low": 0.1546077321089222,
+          "coef": 0.3544124537969877,
+          "name": "abs_ol_sack",
+          "p": 0.0005268505780045701,
+          "se_hc3": 0.10177216485038205,
+          "t": 3.4824104834363974
+        },
+        {
+          "ci_high": 0.03973505284596828,
+          "ci_low": -0.06932706547933837,
+          "coef": -0.01479600631668504,
+          "name": "market_changed",
+          "p": 0.5944097456848321,
+          "se_hc3": 0.02777583980838918,
+          "t": -0.5326933917661845
+        },
+        {
+          "ci_high": 0.08834303373356717,
+          "ci_low": -0.02632540904756494,
+          "coef": 0.03100881234300111,
+          "name": "season2025",
+          "p": 0.28867572236074873,
+          "se_hc3": 0.029203653355292652,
+          "t": 1.0618127795775012
+        },
+        {
+          "ci_high": 0.1373700393161399,
+          "ci_low": -0.0018768684456669654,
+          "coef": 0.06774658543523646,
+          "name": "season2026",
+          "p": 0.056486512588194954,
+          "se_hc3": 0.03546327417067998,
+          "t": 1.9103308146106655
+        }
+      ]
+    },
+    "pressure_unadjusted": {
+      "df_resid": 730,
+      "n": 732,
+      "r_squared": 0.0414103599385931,
+      "terms": [
+        {
+          "ci_high": 0.4459281000879015,
+          "ci_low": 0.39345402563206655,
+          "coef": 0.41969106285998403,
+          "name": "const",
+          "p": 1.216359286673992e-137,
+          "se_hc3": 0.013364294850670243,
+          "t": 31.403906270366054
+        },
+        {
+          "ci_high": 0.4265000954525264,
+          "ci_low": 0.12760721635549316,
+          "coef": 0.27705365590400977,
+          "name": "unique_trenches_win",
+          "p": 0.0002923840530948766,
+          "se_hc3": 0.07612316379930566,
+          "t": 3.639544680965255
+        }
+      ]
+    }
+  },
+  "outcome_profiles": {
+    "all_wins": {
+      "division_rate": 0.28879310344827586,
+      "mean_abs_pressure": 0.3927152560052834,
+      "median_abs_pressure": 0.3086725637443706,
+      "n": 232,
+      "spread_le3_rate": 0.3146551724137931,
+      "unique_path_win_rate": 0.0
+    },
+    "mixed_2to4_wins": {
+      "division_rate": 0.34831460674157305,
+      "mean_abs_pressure": 0.4486875809649428,
+      "median_abs_pressure": 0.3857481285629404,
+      "n": 178,
+      "spread_le3_rate": 0.42134831460674155,
+      "unique_path_win_rate": 0.0
+    },
+    "shared_losses": {
+      "division_rate": 0.4055299539170507,
+      "mean_abs_pressure": 0.424483384505488,
+      "median_abs_pressure": 0.3430017839466912,
+      "n": 217,
+      "spread_le3_rate": 0.3640552995391705,
+      "unique_path_win_rate": 0.0
+    },
+    "unique_other": {
+      "division_rate": 0.14285714285714285,
+      "mean_abs_pressure": 0.5721497991460709,
+      "median_abs_pressure": 0.4542383933375832,
+      "n": 14,
+      "spread_le3_rate": 0.2857142857142857,
+      "unique_path_win_rate": 0.0
+    },
+    "unique_path": {
+      "division_rate": 0.2413793103448276,
+      "mean_abs_pressure": 0.3480583339816523,
+      "median_abs_pressure": 0.36516041019368034,
+      "n": 29,
+      "spread_le3_rate": 0.6206896551724138,
+      "unique_path_win_rate": 1.0
+    },
+    "unique_trenches": {
+      "division_rate": 0.3548387096774194,
+      "mean_abs_pressure": 0.6967447187639941,
+      "median_abs_pressure": 0.5819596106131004,
+      "n": 62,
+      "spread_le3_rate": 0.3548387096774194,
+      "unique_path_win_rate": 0.0
+    }
+  }
+}

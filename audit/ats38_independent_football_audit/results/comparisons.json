@@ -1,0 +1,213 @@
+[
+  {
+    "ci_high": 0.16697191697191696,
+    "ci_low": 0.012136664966853616,
+    "count_ge_zero": 9900,
+    "count_le_zero": 101,
+    "document_ci_high": 0.166972,
+    "document_ci_low": 0.012137,
+    "document_effect": 0.08831,
+    "document_holm_p": 0.10199,
+    "effect": 0.08830978405758466,
+    "group_detail": {
+      "first_events": 88,
+      "first_n": 248,
+      "second_events": 129,
+      "second_n": 484
+    },
+    "holm_p": 0.10198980101989802,
+    "id": "C1",
+    "matches_document_ci": true,
+    "matches_document_effect": true,
+    "matches_document_holm": true,
+    "name": "Divisional vs nondivisional shared loss rate",
+    "raw_p": 0.020397960203979604,
+    "seed_3801": {
+      "ci_high": 0.16831231961111956,
+      "ci_low": 0.01258656185663487,
+      "effect": 0.08830978405758466,
+      "holm_p": 0.105989401059894,
+      "raw_p": 0.0211978802119788
+    }
+  },
+  {
+    "ci_high": 0.20397824232081913,
+    "ci_low": 0.015386404605454485,
+    "count_ge_zero": 9884,
+    "count_le_zero": 117,
+    "document_ci_high": 0.203978,
+    "document_ci_low": 0.015386,
+    "document_effect": 0.107964,
+    "document_holm_p": 0.10199,
+    "effect": 0.10796369492021662,
+    "group_detail": {
+      "first_events": 53,
+      "first_n": 138,
+      "second_events": 164,
+      "second_n": 594
+    },
+    "holm_p": 0.10198980101989802,
+    "id": "C2",
+    "matches_document_ci": true,
+    "matches_document_effect": true,
+    "matches_document_holm": true,
+    "name": "Spread >7 vs <=7 shared loss rate",
+    "raw_p": 0.0235976402359764,
+    "seed_3801": {
+      "ci_high": 0.20334633678508013,
+      "ci_low": 0.013785466070951269,
+      "effect": 0.10796369492021662,
+      "holm_p": 0.105989401059894,
+      "raw_p": 0.022397760223977603
+    }
+  },
+  {
+    "ci_high": 0.44436236379223193,
+    "ci_low": 0.11811792240635938,
+    "count_ge_zero": 10000,
+    "count_le_zero": 0,
+    "document_ci_high": 0.444362,
+    "document_ci_low": 0.118118,
+    "document_effect": 0.277054,
+    "document_holm_p": 0.0014,
+    "effect": 0.27705365590401,
+    "group_detail": {
+      "first_n": 62,
+      "first_sum": 43.198172563367635,
+      "second_n": 670,
+      "second_sum": 281.1930121161894
+    },
+    "holm_p": 0.0013998600139986002,
+    "id": "C3",
+    "matches_document_ci": true,
+    "matches_document_effect": true,
+    "matches_document_holm": true,
+    "name": "Unique Trenches wins vs other games mean absolute pressure feature",
+    "raw_p": 0.00019998000199980003,
+    "seed_3801": {
+      "ci_high": 0.4398274618022702,
+      "ci_low": 0.11765075981008266,
+      "effect": 0.27705365590401,
+      "holm_p": 0.006999300069993001,
+      "raw_p": 0.000999900009999
+    }
+  },
+  {
+    "ci_high": 0.0731831258990556,
+    "ci_low": 0.011574556830031283,
+    "count_ge_zero": 9975,
+    "count_le_zero": 26,
+    "document_ci_high": 0.073183,
+    "document_ci_low": 0.011575,
+    "document_effect": 0.042559,
+    "document_holm_p": 0.032397,
+    "effect": 0.04255949284004771,
+    "group_detail": {
+      "first_events": 18,
+      "first_n": 271,
+      "second_events": 11,
+      "second_n": 461
+    },
+    "holm_p": 0.0323967603239676,
+    "id": "C4",
+    "matches_document_ci": true,
+    "matches_document_effect": true,
+    "matches_document_holm": true,
+    "name": "Spread <=3 vs >3 unique Path win rate",
+    "raw_p": 0.0053994600539946005,
+    "seed_3801": {
+      "ci_high": 0.07360725391060789,
+      "ci_low": 0.01209347413251969,
+      "effect": 0.04255949284004771,
+      "holm_p": 0.023997600239976002,
+      "raw_p": 0.003999600039996
+    }
+  },
+  {
+    "ci_high": 0.029449724142712214,
+    "ci_low": -0.02852365943711077,
+    "count_ge_zero": 5032,
+    "count_le_zero": 4968,
+    "document_ci_high": 0.02945,
+    "document_ci_low": -0.028524,
+    "document_effect": -6e-05,
+    "document_holm_p": 1.0,
+    "effect": -6.007319952230916e-05,
+    "group_detail": {
+      "first_n": 217,
+      "second_n": 515
+    },
+    "holm_p": 1.0,
+    "id": "C5",
+    "matches_document_ci": true,
+    "matches_document_effect": true,
+    "matches_document_holm": true,
+    "name": "Shared losses vs others mean absolute OL sack feature",
+    "raw_p": 0.9937006299370063,
+    "seed_3801": {
+      "ci_high": 0.0288713970502322,
+      "ci_low": -0.029286631945333735,
+      "effect": -6.007319952230916e-05,
+      "holm_p": 1.0,
+      "raw_p": 0.9967003299670033
+    }
+  },
+  {
+    "ci_high": 0.03374089045698753,
+    "ci_low": -0.06221875875357147,
+    "count_ge_zero": 2827,
+    "count_le_zero": 7173,
+    "document_ci_high": 0.033741,
+    "document_ci_low": -0.062219,
+    "document_effect": -0.014392,
+    "document_holm_p": 1.0,
+    "effect": -0.014392221728676935,
+    "group_detail": {
+      "first_n": 217,
+      "second_n": 515
+    },
+    "holm_p": 1.0,
+    "id": "C6",
+    "matches_document_ci": true,
+    "matches_document_effect": true,
+    "matches_document_holm": true,
+    "name": "Shared losses vs others mean absolute QB EPA feature",
+    "raw_p": 0.5655434456554345,
+    "seed_3801": {
+      "ci_high": 0.03314504933877199,
+      "ci_low": -0.061843029738454625,
+      "effect": -0.014392221728676935,
+      "holm_p": 1.0,
+      "raw_p": 0.5575442455754425
+    }
+  },
+  {
+    "ci_high": 0.15435111784091923,
+    "ci_low": -0.020075046904315164,
+    "count_ge_zero": 9321,
+    "count_le_zero": 680,
+    "document_ci_high": 0.154351,
+    "document_ci_low": -0.020075,
+    "document_effect": 0.066359,
+    "document_holm_p": 0.408559,
+    "effect": 0.06635944700460833,
+    "group_detail": {
+      "first_n": 217,
+      "second_n": 515
+    },
+    "holm_p": 0.40855914408559146,
+    "id": "C7",
+    "matches_document_ci": true,
+    "matches_document_effect": true,
+    "matches_document_holm": true,
+    "name": "Shared losses vs others mean absolute Tuesday-Wednesday spread change",
+    "raw_p": 0.1361863813618638,
+    "seed_3801": {
+      "ci_high": 0.15518674013819644,
+      "ci_low": -0.02254182771102292,
+      "effect": 0.06635944700460833,
+      "holm_p": 0.43615638436156384,
+      "raw_p": 0.14538546145385461
+    }
+  }
+]

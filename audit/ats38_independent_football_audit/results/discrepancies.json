@@ -1,0 +1,10 @@
+{
+  "document_and_protocol_gaps": [
+    "The document does not explicitly list the five model names; the set is inferred from the counts and archives.",
+    "At de1c773 the ATS32/ATS33 model code and features are absent from the tree; no capture/collector script or frozen-model-output schema exists at this commit.",
+    "The observation plan does not lock a concrete capture command, file schema, or exact commit/hash for the five Week 17/18 frozen model output files.",
+    "The pressure feature formula is summarized in the document, while its 16-game rolling window implementation is external in ATS32 build_features.py at ed7519c."
+  ],
+  "numeric_discrepancies": [],
+  "seed_3801_same_decisions": true
+}

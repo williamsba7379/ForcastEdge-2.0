@@ -1,0 +1,11 @@
+STATUS PASS 14 / 14
+COUNTS {'matched_games': 732, 'shared_losses': 217, 'all_wins': 232, 'unique_trenches_wins': 62, 'unique_path_wins': 29}
+C1 effect 0.08831 CI 0.012137 0.166972 raw_p 0.020398 holm 0.10199 match True
+C2 effect 0.107964 CI 0.015386 0.203978 raw_p 0.023598 holm 0.10199 match True
+C3 effect 0.277054 CI 0.118118 0.444362 raw_p 0.0002 holm 0.0014 match True
+C4 effect 0.042559 CI 0.011575 0.073183 raw_p 0.005399 holm 0.032397 match True
+C5 effect -6e-05 CI -0.028524 0.02945 raw_p 0.993701 holm 1.0 match True
+C6 effect -0.014392 CI -0.062219 0.033741 raw_p 0.565543 holm 1.0 match True
+C7 effect 0.066359 CI -0.020075 0.154351 raw_p 0.136186 holm 0.408559 match True
+seed3801_same_decisions True
+discrepancies 0
