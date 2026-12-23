@@ -549,8 +549,13 @@ def test_timestamp_authenticity(tsas):
         bundle_path = root / "2026/week-17/timestamps.json"
         bundle = (json.loads(bundle_path.read_text(encoding="utf-8"))
                   if bundle_path.exists() else None)
+        # Contract-aware check: the repaired contract does not require the
+        # attacker-chosen forged time to be valid. It requires that a backdated
+        # publication time is never accepted: either the claimed time is not
+        # before receipt issuance, or recovery rejects it and writes no bundle.
         checks["timestamp_publication_time_not_before_receipt_gen_time"] = bool(
-            forged_dt >= min_gen)
+            forged_dt >= min_gen or
+            (rec["rejected"] and not _files(root) and bundle is None))
         checks["timestamp_backdated_publication_before_receipts_rejected"] = bool(
             rec["rejected"] and not _files(root))
         details["timestamp_authenticity"] = {

@@ -42,40 +42,56 @@ verifier for Weeks 16-18.
 
 ## 3a. Recovery deadline repair
 
-A later audit found a recovery deadline bypass at `fa099ff`: the journal was
-written with the post-network time before the final pre-write deadline check.
-A rejected publication after cutoff left that journal, and recovery after the
-cutoff created a late lock using the saved earlier time. Primary and Path were
-affected. The saved journal publication time could also differ from the actual
-bundle time after an interruption.
+The independent audit at `83a89b` found F1-F4 commitment defects: late
+journal/commitment acceptance, a SIGKILL gap after remote record but before
+any proof, backdated publication time without receipt chronology, and
+swallowed abort write failures. It also found absence of independent proof of
+commitment existence and durable remote acceptance.
 
 The repair enforces:
 
 - **Mandatory official journals:** official primary and Path publication fail
   closed without `recovery_journal` before reservation, network or write.
 - **Journal after final deadline check:** the final pre-write trusted clock is
-  sampled and checked first; final frozen bytes are built with that time; the
-  journal and commitment are written only after that check. The journal time
-  equals the written bundle `published_at_utc`/`written_at_utc`.
-- **Pre-cutoff commitment evidence:** journal v2 contains a canonical
-  commitment over destination, season/week, locked/cutoff/publication times,
-  frozen lock/shadow/archive/binding/bundle digests, reservation, receipts,
-  anchors and commitment store. Actual OpenSSL RFC 3161 receipts from two
-  distinct authorities and operators must verify before any recovery write.
+  sampled and checked first; final frozen bytes are built with that time. A
+  draft journal may exist before remote acceptance, but it carries no
+  authorization. Recovery requires a verified positive authorization.
+- **Non-circular canonical commitment v3:** the canonical commitment binds a
+  random 64-hex `journal_id`, destination, season/week,
+  locked/cutoff/publication times, frozen lock/shadow/archive/binding/bundle
+  digests, prediction receipt response digests, reservation identity,
+  schedule digest, anchors, store identity, pinned remote/ref and cutoff. No
+  proof field is inside the commitment digest.
+- **Separate pre-cutoff RFC 3161 proofs:** an existence proof set timestamps
+  the exact commitment digest; a separate remote acceptance proof set
+  timestamps an acceptance statement binding commitment digest, live remote
+  record digest and observed remote ref head. Both sets need two distinct
+  authorities and operators verified by OpenSSL before cutoff. Acceptance
+  genTime must be at or after existence genTime. Existence alone is not
+  acceptance and never authorizes recovery.
+- **Chronology and trustworthy authorization:** publication time must be at or
+  after prediction receipt genTime and before cutoff. Existence and acceptance
+  proofs must be before cutoff with acceptance after existence. Self-reported
+  Git commit times and absence of abort markers never authorize recovery.
 - **Pinned shared remote destination:** official commitment evidence is an
   atomic create-only ref on the shared reservation Git remote under
   `refs/ats40-recovery-commitments/...`. Recovery requires the matching pinned
-  remote, verifies the embedded reservation on that remote, and rejects
-  missing or wrong remote. A post-commit cutoff crossing writes an immutable
-  abort ref and removes the local journal.
+  remote, rejects wrong or missing remote, verifies the embedded reservation
+  on that remote, and binds the acceptance statement to the observed remote
+  record and ref head.
+- **Fail-closed abort writes:** a post-commit cutoff crossing or proof failure
+  attempts a durable abort. If the abort write fails, the local journal is
+  kept and a durable `abort-failed-<journal_id>.marker` is written; recovery
+  rejects it before any immutable write. Abort errors are never swallowed.
 - **Fresh trusted clock:** recovery samples a fresh timezone-aware trusted
   clock. Naive clocks and clocks before committed publication time fail closed.
   Recovery after cutoff is allowed only with verified committed pre-cutoff
   evidence and never uses the fresh time as a new publication time.
 - **Consistent frozen bytes and rejection:** existing frozen files and
   timestamp bundle must match expected bytes exactly. Uncommitted, tampered,
-  mismatched, aborted or expired journals fail closed before immutable writes.
-  Recovery never overwrites frozen files and is idempotent (`already_complete`).
+  replayed, mismatched, aborted, marker-failed or expired journals fail closed
+  before immutable writes. Recovery never overwrites frozen files and is
+  idempotent (`already_complete`).
 - **Synthetic-only local commitment exemption:** explicitly synthetic
   non-official tests may use a local commitment record under the local
   registry root; official recovery always requires the pinned shared remote.
@@ -104,9 +120,10 @@ exist.
   official prior-week completion gate (Week 17/18) -> duplicate check ->
   binding -> reserve -> trusted time recheck -> TSA receipts -> trusted time
   recheck and actual crypto gate -> trusted pre-write time check -> final
-  artifacts -> journal + commitment (after final check) -> post-commit
-  trusted check/abort for pinned remote -> immutable write -> full archive
-  verify.
+  artifacts -> draft journal -> durable commitment record -> readback/head ->
+  post-commit trusted check/abort for pinned remote -> separate existence and
+  remote acceptance RFC 3161 proofs -> verify authorization chronology ->
+  final journal with authorization -> immutable write -> full archive verify.
 - `publish_path_strict`: same gates for separate Path archive plus Path
   no-grading, separate custody and no Path grading.
 - `grade_strict`: week-specific deadline, 16/16 verified final scores,

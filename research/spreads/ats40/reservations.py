@@ -19,8 +19,8 @@ from ats36 import reservation
 from ats36.binding import canonical_json_bytes
 from ats40.timeparse import TimestampError, parse_utc, validate_utc_fields
 
-COMMITMENT_VERSION = "ats40-recovery-commitment-1.0"
-COMMITMENT_RECORD_VERSION = "ats40-recovery-commitment-record-1.0"
+COMMITMENT_VERSION = "ats40-recovery-commitment-3.0"
+COMMITMENT_RECORD_VERSION = "ats40-recovery-commitment-record-2.0"
 ABORT_RECORD_VERSION = "ats40-recovery-abort-record-1.0"
 HEX64_RE = re.compile(r"^[0-9a-f]{64}$")
 
@@ -139,21 +139,48 @@ def _validate_commitment(commitment):
     if commitment.get("commitment_sha256") != _canon_sha(body):
         raise CommitmentTampered("recovery commitment digest mismatch")
     _check_hex(commitment.get("commitment_sha256"), "commitment_sha256")
-    for key in ("kind", "season", "week", "publication_time_utc", "cutoff_utc",
-                "destination_root", "binding_sha256", "bundle_sha256",
-                "receipts_sha256", "anchors_sha256",
-                "commitment_store_sha256", "reservation_registry_sha256"):
+    for key in ("journal_id", "kind", "season", "week", "publication_time_utc",
+                "cutoff_utc", "locked_at_utc", "destination_root", "manifest_sha256",
+                "lock_sha256", "path_shadow_sha256", "archive_sha256",
+                "binding_sha256", "bundle_sha256", "receipts_sha256",
+                "prediction_receipt_response_sha256s", "anchors_sha256",
+                "commitment_store_sha256", "pinned_remote_destination",
+                "commitment_ref", "reservation_registry_sha256",
+                "reservation_identity_sha256", "schedule_games_sha256"):
         if key not in commitment:
             raise CommitmentTampered("recovery commitment missing " + key)
-    for key in ("binding_sha256", "bundle_sha256", "receipts_sha256",
+    for key in ("journal_id", "binding_sha256", "bundle_sha256", "receipts_sha256",
                 "anchors_sha256", "commitment_store_sha256",
-                "reservation_registry_sha256"):
+                "reservation_registry_sha256", "manifest_sha256",
+                "reservation_identity_sha256", "schedule_games_sha256"):
         _check_hex(commitment.get(key), key)
+    for key in ("lock_sha256", "path_shadow_sha256", "archive_sha256"):
+        value = commitment.get(key)
+        if value is not None:
+            _check_hex(value, key)
+    receipt_digests = commitment.get("prediction_receipt_response_sha256s")
+    if not isinstance(receipt_digests, list) or not receipt_digests:
+        raise CommitmentTampered(
+            "recovery commitment prediction receipt digests missing")
+    for idx, value in enumerate(receipt_digests):
+        _check_hex(value, f"prediction_receipt_response_sha256s[{idx}]")
+    if not isinstance(commitment.get("receipt_gen_times_utc"), list):
+        raise CommitmentTampered("recovery commitment receipt gen times missing")
+    pinned_remote = commitment.get("pinned_remote_destination")
+    commitment_ref = commitment.get("commitment_ref")
+    if pinned_remote is not None and (not isinstance(pinned_remote, str) or
+                                      not pinned_remote.strip()):
+        raise CommitmentTampered("recovery commitment pinned remote invalid")
+    if commitment_ref is not None and (not isinstance(commitment_ref, str) or
+                                       not commitment_ref.strip()):
+        raise CommitmentTampered("recovery commitment ref invalid")
     try:
         validate_utc_fields(commitment, "recovery_commitment")
         pub = parse_utc(commitment["publication_time_utc"])
         cut = parse_utc(commitment["cutoff_utc"])
         locked = parse_utc(commitment.get("locked_at_utc"))
+        if commitment.get("reservation_reserved_at_utc") is not None:
+            parse_utc(commitment.get("reservation_reserved_at_utc"))
     except TimestampError as exc:
         raise CommitmentTampered("recovery commitment timestamp rejected: " + str(exc)) from exc
     if not (locked <= pub < cut):
@@ -173,6 +200,7 @@ def _record_body(store_type, kind, season, week, journal_sha256, commitment):
         "kind": kind,
         "season": int(season),
         "week": int(week),
+        "journal_id": commitment["journal_id"],
         "journal_sha256": journal_sha256,
         "commitment_sha256": commitment["commitment_sha256"],
         "commitment": commitment,
@@ -192,6 +220,7 @@ def _validate_record(record, *, expected_store_type, kind=None, season=None, wee
     body = {k: v for k, v in record.items() if k != "record_sha256"}
     if record.get("record_sha256") != _canon_sha(body):
         raise CommitmentTampered("recovery commitment record digest mismatch")
+    _check_hex(record.get("journal_id"), "record.journal_id")
     if kind is not None and record.get("kind") != kind:
         raise CommitmentTampered("recovery commitment record kind mismatch")
     if season is not None and int(record.get("season")) != int(season):
@@ -199,7 +228,8 @@ def _validate_record(record, *, expected_store_type, kind=None, season=None, wee
     if week is not None and int(record.get("week")) != int(week):
         raise CommitmentTampered("recovery commitment record week mismatch")
     commitment = _validate_commitment(record.get("commitment"))
-    if (record.get("commitment_sha256") != commitment["commitment_sha256"] or
+    if (record.get("journal_id") != commitment.get("journal_id") or
+            record.get("commitment_sha256") != commitment["commitment_sha256"] or
             record.get("publication_time_utc") != commitment["publication_time_utc"] or
             record.get("cutoff_utc") != commitment["cutoff_utc"] or
             record.get("kind") != commitment.get("kind") or
@@ -217,7 +247,7 @@ def _validate_record(record, *, expected_store_type, kind=None, season=None, wee
 
 def _record_equals(record, journal_sha256, commitment):
     return bool(
-        record.get("journal_sha256") == journal_sha256 and
+        record.get("journal_id") == commitment.get("journal_id") and
         record.get("commitment_sha256") == commitment.get("commitment_sha256") and
         record.get("commitment") == commitment)
 
@@ -284,6 +314,10 @@ class LocalFileCommitmentRegistry:
 
     def abort_path(self, kind, season, week):
         return self._dir(season, week) / (kind + ".abort.json")
+
+    def observed_head(self, kind, season, week):
+        # Local synthetic commitment records have no cross-host remote ref.
+        return None
 
     def read(self, kind, season, week):
         path = self.path(kind, season, week)
@@ -373,6 +407,14 @@ class GitRefCommitmentRegistry:
 
     def abort_ref(self, kind, season, week):
         return self.ref(kind, season, week) + "-abort"
+
+    def observed_head(self, kind, season, week):
+        """Return the exact remote ref object id currently observed."""
+        head = self._remote_head(self.ref(kind, season, week))
+        if head is None:
+            raise CommitmentUnavailable(
+                "pinned remote commitment ref missing after durable record")
+        return head
 
     def _run(self, args, cwd=None):
         env = dict(os.environ)

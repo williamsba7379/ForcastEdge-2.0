@@ -125,11 +125,16 @@ class SyntheticTSA:
 
 def fresh_receipt(synth, binding_sha256, purpose="PROSPECTIVE_PREDICTION_LOCK",
                   not_before_utc=None, cutoff_utc=None, now_utc=None):
-    now = parse_utc(now_utc) if now_utc is not None else datetime.now(timezone.utc)
+    explicit = parse_utc(now_utc) if now_utc is not None else None
+    now = explicit if explicit is not None else datetime.now(timezone.utc)
     nb = parse_utc(not_before_utc) if not_before_utc else now.replace(microsecond=0)
     cut = parse_utc(cutoff_utc) if cutoff_utc else now.replace(microsecond=0) + \
         __import__("datetime").timedelta(minutes=10)
     # Synthetic TSA genTime has second precision. Allow one second before now.
     nb = min(nb, now.replace(microsecond=0))
-    return synth.make_receipt(binding_sha256, nb - __import__("datetime").timedelta(seconds=1),
-                              cut, purpose=purpose, now_utc=now.replace(microsecond=0))
+    # With no explicit test clock, let make_receipt capture the real retrieval
+    # time after signing so a second rollover cannot put genTime after retrieval.
+    return synth.make_receipt(
+        binding_sha256, nb - __import__("datetime").timedelta(seconds=1),
+        cut, purpose=purpose,
+        now_utc=(explicit.replace(microsecond=0) if explicit is not None else None))

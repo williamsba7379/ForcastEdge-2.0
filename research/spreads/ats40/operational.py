@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import copy
 import json
+import os
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -26,7 +27,8 @@ from ats36 import reservation as resmod
 from ats37 import path_archive as pa
 from ats38 import hardening as h38
 from ats40 import archive as archive40
-from ats40 import authority, crypto, readiness, recovery, reservations, runtime, trusted_time
+from ats40 import (authority, commitment_proof, crypto, readiness, recovery,
+                   reservations, runtime, trusted_time)
 from ats40 import protocol as p40
 from ats40.timeparse import TimestampError, parse_utc, validate_utc_fields, zulu
 
@@ -182,21 +184,94 @@ def _reservation_registry_spec(registry):
             "remote": None, "root": None, "ref_prefix": None}
 
 
+def _abort_failure_marker_path(journal_path, journal_id):
+    return Path(journal_path).parent / ("abort-failed-" + journal_id + ".marker")
+
+
+def _write_abort_failure_marker(journal_path, journal_id, reason):
+    path = _abort_failure_marker_path(journal_path, journal_id)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.parent / (".abort-marker-" + journal_id + ".tmp")
+    try:
+        with tmp.open("w", encoding="utf-8") as f:
+            f.write({"reason": str(reason),
+                     "journal_id": journal_id}.__repr__() + "\n")
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp, path)
+    finally:
+        try:
+            tmp.unlink()
+        except FileNotFoundError:
+            pass
+
+
+def _fail_closed_abort(store, store_spec, journal_path, kind, season, week,
+                       journal_sha256, journal_id, reason, label):
+    """Attempt durable abort; if abort itself fails, keep a local tombstone."""
+    aborted_at = zulu(datetime.now(timezone.utc))
+    try:
+        store.abort(kind, season, week, journal_sha256, str(reason), aborted_at)
+    except Exception as abort_exc:
+        _write_abort_failure_marker(journal_path, journal_id,
+                                    str(reason) + "; abort error: " + str(abort_exc))
+        raise OperationalGateError(
+            label + ": recovery aborted fail-closed after " + str(reason) +
+            "; durable abort marker failed: " + str(abort_exc)) from abort_exc
+    try:
+        Path(journal_path).unlink()
+    except FileNotFoundError:
+        pass
+    raise OperationalGateError(label + ": recovery aborted after " + str(reason))
+
+
 def _commit_recovery_journal(journal_path, kind, data, store_spec, *, clock,
-                             locked_at_utc, window_open_utc, cutoff_utc, label):
-    """Write journal after final deadline check, then commit it durably."""
+                             locked_at_utc, window_open_utc, cutoff_utc, label,
+                             anchors, preferred=None, timeout=30, retries=2,
+                             retry_delay=0.0, issuer=None, endpoints=None,
+                             fault_hook=None):
+    """Write draft journal, accept remote record, then obtain both proofs.
+
+    Existence proof and remote acceptance proof are RFC 3161 timestamped
+    separately before cutoff. Recovery refuses a draft journal with no valid
+    proof. Abort write failures are fail-closed and never swallowed.
+    """
+    def hook(stage):
+        if fault_hook is not None:
+            fault_hook(stage)
+
+    hook("commit_before_draft_journal")
     try:
         doc = recovery.write_journal(journal_path, kind, data)
     except recovery.RecoveryError as exc:
         raise OperationalGateError(str(exc)) from exc
+    hook("commit_after_draft_journal")
     store = reservations.commitment_registry_for_spec(store_spec)
     season = doc["commitment"]["season"]
     week = doc["commitment"]["week"]
+    journal_id = doc["commitment"]["journal_id"]
+    hook("commit_before_remote_record")
     try:
         record = store.record(
             kind, season, week, doc["journal_sha256"], doc["commitment"],
             publication_time_utc=doc["publication_time_utc"],
             cutoff_utc=doc["cutoff_utc"])
+        hook("commit_after_remote_record")
+        live_record = store.read(kind, season, week)
+        if live_record is None:
+            raise reservations.CommitmentUnavailable(
+                "durable commitment record missing after record call")
+        if (live_record.get("journal_id") != journal_id or
+                live_record.get("commitment_sha256") !=
+                doc["commitment"]["commitment_sha256"] or
+                live_record.get("commitment") != doc["commitment"]):
+            raise reservations.CommitmentTampered(
+                "durable commitment record readback differs from journal commitment")
+        if store_spec.get("type") == "git-ref-remote":
+            observed_head = store.observed_head(kind, season, week)
+        else:
+            observed_head = None
+        hook("commit_after_readback")
     except reservations.CommitmentError as exc:
         try:
             Path(journal_path).unlink()
@@ -215,21 +290,59 @@ def _commit_recovery_journal(journal_path, kind, data, store_spec, *, clock,
                 window_open_utc=window_open_utc, cutoff_utc=cutoff_utc,
                 label=label + " post-commitment")
         except trusted_time.TrustedTimeError as exc:
-            try:
-                aborted_at = (zulu(parse_utc(raw)) if raw is not None
-                              else zulu(datetime.now(timezone.utc)))
-            except Exception:
-                aborted_at = zulu(datetime.now(timezone.utc))
-            try:
-                store.abort(kind, season, week, doc["journal_sha256"],
-                            str(exc), aborted_at)
-            except Exception:
-                pass
-            try:
-                Path(journal_path).unlink()
-            except FileNotFoundError:
-                pass
-            raise OperationalGateError(str(exc)) from exc
+            _fail_closed_abort(
+                store, store_spec, journal_path, kind, season, week,
+                doc["journal_sha256"], journal_id, str(exc) + " [post-commitment]",
+                label)
+    hook("commit_after_post_commit_clock")
+    # Both proofs are obtained only after remote acceptance is observed and
+    # the post-commit trusted-time check passed. No archive write occurs before
+    # both RFC 3161 proof sets verify pre-cutoff.
+    try:
+        acceptance_statement = commitment_proof.build_acceptance_statement(
+            kind, season, week, doc["commitment"], store_spec, journal_id,
+            live_record, observed_head)
+        existence_receipts, _existence_proof = \
+            commitment_proof.issue_recovery_receipt_set(
+                doc["commitment"]["commitment_sha256"],
+                commitment_proof.COMMITMENT_EXISTENCE_PURPOSE,
+                anchors, locked_at_utc=locked_at_utc, cutoff_utc=cutoff_utc,
+                now_utc=None, preferred=preferred,
+                timeout=timeout, retries=retries, retry_delay=retry_delay,
+                issuer=issuer, endpoints=endpoints)
+        hook("commit_after_existence_proof")
+        acceptance_receipts, _acceptance_proof = \
+            commitment_proof.issue_recovery_receipt_set(
+                acceptance_statement["statement_sha256"],
+                commitment_proof.REMOTE_ACCEPTANCE_PURPOSE,
+                anchors, locked_at_utc=locked_at_utc, cutoff_utc=cutoff_utc,
+                now_utc=None, preferred=preferred,
+                timeout=timeout, retries=retries, retry_delay=retry_delay,
+                issuer=issuer, endpoints=endpoints)
+        hook("commit_after_acceptance_proof")
+        authorization = commitment_proof.build_authorization(
+            doc["commitment"], journal_id, acceptance_statement,
+            existence_receipts, acceptance_receipts)
+        hook("commit_after_authorization_built")
+        commitment_proof.verify_authorization(
+            authorization, commitment=doc["commitment"], journal_id=journal_id,
+            expected_acceptance_statement=acceptance_statement,
+            anchors=anchors, locked_at_utc=locked_at_utc,
+            cutoff_utc=cutoff_utc,
+            prediction_gen_times_utc=[
+                r["gen_time_utc"] for r in data["receipts"]],
+            publication_time_utc=doc["publication_time_utc"])
+        final_data = dict(data)
+        final_data["journal_id"] = journal_id
+        final_data["authorization"] = authorization
+        doc = recovery.write_journal(journal_path, kind, final_data)
+        hook("commit_after_final_journal")
+    except (commitment_proof.CommitmentProofError,
+            recovery.RecoveryError) as exc:
+        _fail_closed_abort(
+            store, store_spec, journal_path, kind, season, week,
+            doc["journal_sha256"], journal_id,
+            "recovery authorization failed closed: " + str(exc), label)
     return doc, record, post_commit_s
 
 
@@ -397,7 +510,8 @@ def publish_strict(archive_root, payload, manifest, path_shadow, cutoff_utc,
             anchors=anchors, payload=payload_doc,
             publication_time_utc=pre_write_s, cutoff_utc=cut_s,
             commitment_store=store_spec,
-            reservation_registry=reservation_registry_spec)
+            reservation_registry=reservation_registry_spec,
+            schedule_games=schedule_games)
         commitment_doc, _record, post_commit_s = _commit_recovery_journal(
             recovery_journal, "primary",
             dict(archive_root=str(archive_root), payload=payload_doc,
@@ -412,7 +526,10 @@ def publish_strict(archive_root, payload, manifest, path_shadow, cutoff_utc,
             store_spec, clock=clock,
             locked_at_utc=payload_doc["locked_at_utc"],
             window_open_utc=open_s, cutoff_utc=cut_s,
-            label="primary publication")
+            label="primary publication", anchors=anchors,
+            preferred=preferred, timeout=timeout, retries=retries,
+            retry_delay=retry_delay, issuer=issuer, endpoints=endpoints,
+            fault_hook=fault_hook)
     written = _write_ats40_lock(
         archive_root, artifacts, cut_s, schedule_games, fault_hook=fault_hook)
     if recovery_journal:
@@ -663,7 +780,10 @@ def publish_path_strict(path_archive_root, path_shadow, payload, manifest,
             store_spec, clock=clock,
             locked_at_utc=payload_doc["locked_at_utc"],
             window_open_utc=open_s, cutoff_utc=cut_s,
-            label="Path publication")
+            label="Path publication", anchors=anchors,
+            preferred=preferred, timeout=timeout, retries=retries,
+            retry_delay=retry_delay, issuer=issuer, endpoints=endpoints,
+            fault_hook=fault_hook)
     try:
         written = recovery.write_new_path(root, artifacts, fault_hook=fault_hook)
     except recovery.RecoveryError as exc:

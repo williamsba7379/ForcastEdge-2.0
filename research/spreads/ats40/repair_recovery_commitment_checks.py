@@ -84,8 +84,10 @@ def _make_remote(path):
 
 
 def _commit_clock(base_dt, cutoff_dt):
-    return [base_dt + timedelta(seconds=6), base_dt + timedelta(seconds=7),
-            base_dt + timedelta(seconds=8), base_dt + timedelta(seconds=9),
+    # Leave enough synthetic clock headroom for the additional independent
+    # RFC3161 recovery proof receipts issued at each publication boundary.
+    return [base_dt + timedelta(seconds=596), base_dt + timedelta(seconds=597),
+            base_dt + timedelta(seconds=598), base_dt + timedelta(seconds=599),
             cutoff_dt]
 
 
@@ -101,8 +103,8 @@ def run_recovery_commitment_checks():
             tsas = [tsa_a, tsa_b]
             preferred = [t.authority_id for t in tsas]
             real_now = datetime.now(timezone.utc).replace(microsecond=0)
-            now_dt = real_now + timedelta(seconds=10)
-            lock_dt = now_dt - timedelta(minutes=5)
+            now_dt = real_now + timedelta(seconds=600)
+            lock_dt = now_dt - timedelta(minutes=20)
             open_dt = lock_dt - timedelta(hours=2)
             cutoff_dt = now_dt + timedelta(hours=6)
             inputs = rehearsals.make_week_inputs(
