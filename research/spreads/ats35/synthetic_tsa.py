@@ -132,9 +132,24 @@ def fresh_receipt(synth, binding_sha256, purpose="PROSPECTIVE_PREDICTION_LOCK",
         __import__("datetime").timedelta(minutes=10)
     # Synthetic TSA genTime has second precision. Allow one second before now.
     nb = min(nb, now.replace(microsecond=0))
-    # With no explicit test clock, let make_receipt capture the real retrieval
-    # time after signing so a second rollover cannot put genTime after retrieval.
-    return synth.make_receipt(
-        binding_sha256, nb - __import__("datetime").timedelta(seconds=1),
-        cut, purpose=purpose,
-        now_utc=(explicit.replace(microsecond=0) if explicit is not None else None))
+    query, _ = tsa.build_query(binding_sha256)
+    reply = synth.sign_query(query)
+    actual_after_sign = datetime.now(timezone.utc)
+    verify_now = (max(explicit, actual_after_sign) if explicit is not None
+                  else actual_after_sign)
+    meta = tsa.verify_reply(
+        synth.authority_id, query, reply, binding_sha256,
+        nb - __import__("datetime").timedelta(seconds=1), cut,
+        synth.anchors(), now_utc=verify_now, enforce_time=True)
+    requested = explicit if explicit is not None else actual_after_sign
+    retrieved = (max(explicit, actual_after_sign) if explicit is not None
+                 else actual_after_sign)
+    gen_dt = parse_utc(meta["gen_time_utc"])
+    if retrieved < gen_dt:
+        retrieved = gen_dt
+    if requested > retrieved:
+        requested = retrieved
+    return tsa.make_receipt(
+        synth.authority_id, query, reply, meta,
+        zulu(requested), zulu(retrieved), binding_sha256, purpose,
+        http_status=200, endpoint=synth.endpoint)
