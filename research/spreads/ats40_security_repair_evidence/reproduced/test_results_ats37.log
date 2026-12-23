@@ -1,0 +1,25 @@
+test_01_protocol_fixed_window_and_no_2027 (ats37.test_ats37.ATS37Tests.test_01_protocol_fixed_window_and_no_2027) ... ok
+test_02_synthetic_full_operational_rehearsal_passes (ats37.test_ats37.ATS37Tests.test_02_synthetic_full_operational_rehearsal_passes) ... ok
+test_03_week16_runbook_commands_exact_and_no_force (ats37.test_ats37.ATS37Tests.test_03_week16_runbook_commands_exact_and_no_force) ... ok
+test_04_official_bounds_cannot_be_changed (ats37.test_ats37.ATS37Tests.test_04_official_bounds_cannot_be_changed) ... ok
+test_05_window_fails_closed_before_open_and_at_cutoff (ats37.test_ats37.ATS37Tests.test_05_window_fails_closed_before_open_and_at_cutoff) ... ok
+test_06_retrospective_and_future_locked_at_rejected (ats37.test_ats37.ATS37Tests.test_06_retrospective_and_future_locked_at_rejected) ... ok
+test_07_evidence_gate_rejects_missing_or_bad_manifest (ats37.test_ats37.ATS37Tests.test_07_evidence_gate_rejects_missing_or_bad_manifest) ... ok
+test_08_week16_ready_gate_fails_closed (ats37.test_ats37.ATS37Tests.test_08_week16_ready_gate_fails_closed) ... ok
+test_09_grade_rejects_2027_missing_lock_digest_and_no_archive (ats37.test_ats37.ATS37Tests.test_09_grade_rejects_2027_missing_lock_digest_and_no_archive) ... ok
+test_10_path_archive_rejects_bad_record_and_purpose (ats37.test_ats37.ATS37Tests.test_10_path_archive_rejects_bad_record_and_purpose) ... ok
+test_11_path_archive_2027_and_grading_flags_forbidden (ats37.test_ats37.ATS37Tests.test_11_path_archive_2027_and_grading_flags_forbidden) ... ok
+test_12_week16_build_feature_validation (ats37.test_ats37.ATS37Tests.test_12_week16_build_feature_validation) ... ok
+test_13_week16_build_official_cutoff_fixed (ats37.test_ats37.ATS37Tests.test_13_week16_build_official_cutoff_fixed) ... ok
+test_14_week16_build_requires_all_feature_blocks (ats37.test_ats37.ATS37Tests.test_14_week16_build_requires_all_feature_blocks) ... ok
+test_15_timestamp_http_date_parser (ats37.test_ats37.ATS37Tests.test_15_timestamp_http_date_parser) ... ok
+test_16_remote_test_ref_namespace_and_askpass_no_secret_print (ats37.test_ats37.ATS37Tests.test_16_remote_test_ref_namespace_and_askpass_no_secret_print) ... ok
+test_17_remote_artifact_version_and_checks_if_present (ats37.test_ats37.ATS37Tests.test_17_remote_artifact_version_and_checks_if_present) ... ok
+test_18_live_timestamp_artifacts_if_present (ats37.test_ats37.ATS37Tests.test_18_live_timestamp_artifacts_if_present) ... ok
+test_19_locked_models_benchmarks_and_original_protocol_unchanged (ats37.test_ats37.ATS37Tests.test_19_locked_models_benchmarks_and_original_protocol_unchanged) ... ok
+test_20_ats37_is_isolated_and_no_real_week16_lock_in_research (ats37.test_ats37.ATS37Tests.test_20_ats37_is_isolated_and_no_real_week16_lock_in_research) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 3.756s
+
+OK

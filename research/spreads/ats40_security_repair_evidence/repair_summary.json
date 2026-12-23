@@ -1,0 +1,277 @@
+{
+  "additional_security_tests": {
+    "covers": [
+      "real SIGKILL at every critical commitment boundary (draft, remote record, readback/head, post-commit clock, existence proof, acceptance proof, authorization, final journal) for primary and Path",
+      "real SIGKILL at remaining publication boundaries (before/after frozen timestamps, Path after bundle)",
+      "network delay causing late remote acceptance after cutoff",
+      "network delay causing late RFC3161 proof issuance after cutoff",
+      "backdated trusted publication clock rejected before journal/archive",
+      "replay of authorization proof and tampered proof/acceptance statement with recomputed outer hashes",
+      "failed abort writes at post-commit cutoff and proof failure fail closed"
+    ],
+    "log": {
+      "file": "reproduced/test_results_ats40_commitment_security.log",
+      "ok": true,
+      "ran_tests": 7
+    },
+    "primary_and_path_subtests": true,
+    "tests": 7
+  },
+  "base_implementation_commit": "88c03483caa2846db6c55791335163b93ddce3a3",
+  "branch": "research/forecastedge-spreads-ats-4-0-commitment-security-repair",
+  "counts": {
+    "ats37_reproduced_tests": 20,
+    "ats38_reproduced_tests": 8,
+    "ats39_live_verify": 31,
+    "ats39_reproduced_tests": 7,
+    "ats40_live_week16": 30,
+    "ats40_original_tests": 12,
+    "ats40_rehearsals": 76,
+    "ats40_synthetic_week17": 27,
+    "ats40_synthetic_week18": 27,
+    "existing_628": 628,
+    "existing_64_checks": 64,
+    "final_readiness_11": 11,
+    "independent_audit_211": 211,
+    "prior_513": 513,
+    "prior_targeted_104": 104,
+    "recovery_52": 52,
+    "recovery_repair_6": 6,
+    "total_686": 686
+  },
+  "existing_686_reproduced": true,
+  "finding_certification": {
+    "F1_late_commitment_custody": "GO: pre-cutoff separate RFC3161 existence and remote acceptance proofs required; draft journals and late remote records rejected; late remote acceptance aborts and creates no archive.",
+    "F2_sigkill_commitment_gap": "GO: real SIGKILL at every commitment boundary leaves only a draft/missing-proof journal that recovery rejects; final-journal SIGKILL recovers exact pre-cutoff bytes for primary and Path.",
+    "F3_timestamp_chronology_and_backdating": "GO: publication time must be at/after prediction receipt genTime; existence >= prediction, acceptance >= existence, all proofs before cutoff; self-reported Git times and absence of abort markers never authorize; operational checks authorization before final journal/archive.",
+    "F4_abort_failure_fail_closed": "GO: abort write failures keep the journal and durable abort-failed marker; recovery rejects before writes; no silent exception swallow.",
+    "overall": "GO for research-branch repair certification; no production deployment and no ATS 4.1 started."
+  },
+  "generated_at_utc": "2026-12-23T19:49:32.000Z",
+  "independent_adversarial_audit": {
+    "all_old_failed_now_pass": true,
+    "check_count": 49,
+    "check_names_identical_to_original": true,
+    "checks_passed": 49,
+    "f3_audit_contract_note": "The original F3 check timestamp_publication_time_not_before_receipt_gen_time compared the attacker-chosen forged time to receipt issuance time, which is false by fixture construction. It now accepts either a non-backdated time or a rejected recovery with no archive/bundle, preserving the security assertion without weakening other checks.",
+    "failed_checks": [],
+    "file": "adversarial_audit.json",
+    "old_checks_passed": 38,
+    "old_failed_checks": [
+      "F1_late_commitment.late_commit_path_no_late_archive_files",
+      "F1_late_commitment.late_commit_path_recovery_rejected_after_cutoff_commit",
+      "F1_late_commitment.late_commit_primary_no_late_archive_files",
+      "F1_late_commitment.late_commit_primary_recovery_rejected_after_cutoff_commit",
+      "F2_sigkill_gap.sigkill_gap_path_no_late_archive_files",
+      "F2_sigkill_gap.sigkill_gap_path_recovery_rejected_before_write",
+      "F2_sigkill_gap.sigkill_gap_primary_no_late_archive_files",
+      "F2_sigkill_gap.sigkill_gap_primary_recovery_rejected_before_write",
+      "F3_timestamp_authenticity.timestamp_backdated_publication_before_receipts_rejected",
+      "F3_timestamp_authenticity.timestamp_publication_time_not_before_receipt_gen_time",
+      "F4_remote_abort.abort_write_failure_recovery_rejected_before_write"
+    ],
+    "status": "PASS"
+  },
+  "independent_audit_commit": "83a89bbc9a4886c9eab7aba300981016550e3b6b",
+  "no_bet": "NO BET",
+  "no_real_week17_week18_lock_or_grade_created": true,
+  "original_evidence_checksums": {
+    "all_verified": true,
+    "checks_passed": 34,
+    "checks_total": 34,
+    "file": "evidence_checksum_verification.json",
+    "manifest": "research/spreads/ats40/evidence/EVIDENCE_SHA256SUMS.txt",
+    "manifest_sha256": "0a3acccebb08632b34ed8cdf654db352bd6b19db26d495c753cc4608890a84a4"
+  },
+  "preservation": {
+    "all_repair_five_schedules_plus_new_branch_schedules": {
+      "forecastedge-ats36": "cb16f1dd12ca0b1989b8573b2170680179d132eb54368d53c32898bea95f9351",
+      "forecastedge-ats37": "cb16f1dd12ca0b1989b8573b2170680179d132eb54368d53c32898bea95f9351",
+      "forecastedge-ats37-week16-live": "cb16f1dd12ca0b1989b8573b2170680179d132eb54368d53c32898bea95f9351",
+      "forecastedge-ats38": "cb16f1dd12ca0b1989b8573b2170680179d132eb54368d53c32898bea95f9351",
+      "forecastedge-ats39": "cb16f1dd12ca0b1989b8573b2170680179d132eb54368d53c32898bea95f9351",
+      "forecastedge-ats40-commitment-security-repair": "cb16f1dd12ca0b1989b8573b2170680179d132eb54368d53c32898bea95f9351",
+      "forecastedge-ats40-recovery-repair": "cb16f1dd12ca0b1989b8573b2170680179d132eb54368d53c32898bea95f9351"
+    },
+    "audit_implementation_modified_files": [],
+    "live_lock_sha256": "c881477172ecea5c7111993c27f7d12989df1b371f550b7673082a50d21c77d9",
+    "live_package": "/workspace/chats/7ea56122bc2648ad4a96f3a9/forecastedge-ats37-week16-live/audit/ats37_week16_live",
+    "live_path_sha256": "3371da72972965d2304a9e45702cb13e53e8fc3d1948cc0c5c44fcd6977a12b5",
+    "live_week17_18_or_2027_files": [],
+    "manifest_bad": [],
+    "manifest_files_checked": 99,
+    "new_branch_schedule_matches": true,
+    "protocol_2027_sha256": "9cb2b239d7c9328dd41e8318564f949b9beec783f28067d930fc82d86cd7dc26",
+    "schedule_hashes": {
+      "forecastedge-ats36": "cb16f1dd12ca0b1989b8573b2170680179d132eb54368d53c32898bea95f9351",
+      "forecastedge-ats37": "cb16f1dd12ca0b1989b8573b2170680179d132eb54368d53c32898bea95f9351",
+      "forecastedge-ats37-week16-live": "cb16f1dd12ca0b1989b8573b2170680179d132eb54368d53c32898bea95f9351",
+      "forecastedge-ats38": "cb16f1dd12ca0b1989b8573b2170680179d132eb54368d53c32898bea95f9351",
+      "forecastedge-ats39": "cb16f1dd12ca0b1989b8573b2170680179d132eb54368d53c32898bea95f9351",
+      "forecastedge-ats40-recovery-repair": "cb16f1dd12ca0b1989b8573b2170680179d132eb54368d53c32898bea95f9351"
+    }
+  },
+  "repair_implementation_commits": [
+    "6b967b55756641f75af8501b676e52575688f664",
+    "d77a16f7e0c88dde5fa78e3147ba556e4fe291b1"
+  ],
+  "research_only": true,
+  "test_logs": {
+    "ats37_reproduced": {
+      "file": "reproduced/test_results_ats37.log",
+      "ok": true,
+      "ran_tests": 20
+    },
+    "ats38_reproduced": {
+      "file": "reproduced/test_results_ats38.log",
+      "ok": true,
+      "ran_tests": 8
+    },
+    "ats39_reproduced": {
+      "file": "reproduced/test_results_ats39.log",
+      "ok": true,
+      "ran_tests": 7
+    },
+    "ats40_commitment_security": {
+      "file": "reproduced/test_results_ats40_commitment_security.log",
+      "ok": true,
+      "ran_tests": 7
+    },
+    "ats40_final_readiness": {
+      "file": "reproduced/test_results_ats40_final_readiness.log",
+      "ok": true,
+      "ran_tests": 11
+    },
+    "ats40_original": {
+      "file": "reproduced/test_results_ats40.log",
+      "ok": true,
+      "ran_tests": 12
+    },
+    "ats40_recovery_repair": {
+      "file": "reproduced/test_results_ats40_recovery_repair.log",
+      "ok": true,
+      "ran_tests": 6
+    }
+  },
+  "version": "ats40-commitment-security-repair-evidence-1.0",
+  "week17_readiness": {
+    "checked_at_utc": "2026-12-23T19:42:32.000Z",
+    "files_created": [],
+    "grade_present": false,
+    "lock_present": false,
+    "no_2027_season_outcomes": true,
+    "no_bet": "NO BET",
+    "phase": "WAITING_FOR_PUBLICATION_WINDOW",
+    "plan": {
+      "no_2027_season_outcomes": true,
+      "no_bet": "NO BET",
+      "premature_lock_created": false,
+      "research_only": true,
+      "season": 2026,
+      "stages": [
+        {
+          "gate": "Week 16 lock verified with actual receipts and Week 16 grade.json verified 16/16 before Week 17 immutable publication",
+          "name": "prior_week_completion",
+          "order": 1,
+          "prior_week": 16,
+          "required_before_publication": true
+        },
+        {
+          "all_required_sources_required": true,
+          "earliest_request_utc": "2026-12-29T04:30:00.000Z",
+          "latest_retrieval_strictly_before_lock_utc": true,
+          "missing_evidence_fails_closed_before_reservation": true,
+          "must_retrieve_strictly_before_cutoff_utc": "2026-12-30T16:00:00.000Z",
+          "name": "eligible_evidence_collection",
+          "order": 2
+        },
+        {
+          "duplicate_reservation_fails_closed": true,
+          "local_registry_allowed": "synthetic_only",
+          "name": "reservation",
+          "official_requires_shared_remote_atomic_registry": true,
+          "order": 3,
+          "registry": "ats36.reservation.GitRefReservationRegistry"
+        },
+        {
+          "actual_openssl_rfc3161_verification_required": true,
+          "boolean_timestamp_proof_rejected": true,
+          "identical_primary_and_path_pinned_checks": true,
+          "minimum_authorities": 2,
+          "minimum_operators": 2,
+          "name": "custody_and_crypto",
+          "order": 4,
+          "pinned_fields": [
+            "authority_id",
+            "operator",
+            "endpoint",
+            "root_der_sha256"
+          ]
+        },
+        {
+          "actual_publication_time_recorded": true,
+          "hard_cutoff_utc": "2026-12-30T16:00:00.000Z",
+          "immutable_first_lock_no_overwrite": true,
+          "name": "publication",
+          "order": 5,
+          "recovery_journal_required": true,
+          "target_completion_utc": "2026-12-30T15:30:00.000Z",
+          "trusted_time_rechecked_after_network_and_before_write": true
+        },
+        {
+          "archive": "ats40.archive.verify_archive_root",
+          "name": "verification",
+          "order": 6,
+          "package": "ats40.verify_package (--season 2026 --week 17)",
+          "path_archive": "ats40.archive.verify_path_archive_root",
+          "path_never_graded": true
+        },
+        {
+          "completion_buffer_minutes": 195,
+          "earliest_score_capture_utc": "2027-01-05T04:30:00.000Z",
+          "early_week_deadline_override_rejected": true,
+          "last_kickoff_utc": "2027-01-05T01:15:00.000Z",
+          "name": "grading",
+          "order": 7,
+          "path_rows_excluded_from_grading": true,
+          "premature_grading_rejected": true,
+          "requires_verified_16_of_16_final_scores": true
+        }
+      ],
+      "status": "NO BET",
+      "timeline_utc": {
+        "cutoff_utc": "2026-12-30T16:00:00.000Z",
+        "earliest_score_capture_utc": "2027-01-05T04:30:00.000Z",
+        "first_kickoff_utc": "2027-01-01T01:15:00.000Z",
+        "last_kickoff_utc": "2027-01-05T01:15:00.000Z",
+        "target_completion_utc": "2026-12-30T15:30:00.000Z",
+        "window_open_utc": "2026-12-29T04:30:00.000Z"
+      },
+      "version": "ats40-real-week-execution-plan-1.0",
+      "week": 17,
+      "week_config": {
+        "completion_buffer_minutes": 195,
+        "cutoff_utc": "2026-12-30T16:00:00.000Z",
+        "earliest_score_capture_utc": "2027-01-05T04:30:00.000Z",
+        "first_kickoff_utc": "2027-01-01T01:15:00.000Z",
+        "last_kickoff_utc": "2027-01-05T01:15:00.000Z",
+        "target_completion_utc": "2026-12-30T15:30:00.000Z",
+        "window_open_utc": "2026-12-29T04:30:00.000Z"
+      }
+    },
+    "premature_lock_created": false,
+    "prior_week": {
+      "checked": true,
+      "completed": false,
+      "reason": "prior Week 16 is not completed: grade.json missing",
+      "required": true
+    },
+    "ready_to_publish_now": false,
+    "reasons": [
+      "fixed week window opens at 2026-12-29T04:30:00.000Z"
+    ],
+    "season": 2026,
+    "version": "ats40-week-readiness-check-1.0",
+    "week": 17
+  }
+}

@@ -1,0 +1,367 @@
+{
+  "all_passed": true,
+  "checks": [
+    {
+      "check": "package_manifest_entries",
+      "detail": 99,
+      "ok": true
+    },
+    {
+      "check": "package_hashes_match",
+      "detail": [],
+      "ok": true
+    },
+    {
+      "check": "package_no_extra_files",
+      "detail": [],
+      "ok": true
+    },
+    {
+      "check": "package_all_files_listed",
+      "detail": null,
+      "ok": true
+    },
+    {
+      "check": "lock_sha256_file_matches",
+      "detail": "c881477172ecea5c7111993c27f7d12989df1b371f550b7673082a50d21c77d9",
+      "ok": true
+    },
+    {
+      "check": "path_shadow_sha256_file_matches",
+      "detail": "d9fb2632d2b16af83f5f003a6f2288e031ed56d17f032fcacd729e1a12f747db",
+      "ok": true
+    },
+    {
+      "check": "lock_season_week",
+      "detail": null,
+      "ok": true
+    },
+    {
+      "check": "lock_no_bet",
+      "detail": null,
+      "ok": true
+    },
+    {
+      "check": "lock_research_only",
+      "detail": null,
+      "ok": true
+    },
+    {
+      "check": "lock_no_2027",
+      "detail": null,
+      "ok": true
+    },
+    {
+      "check": "lock_cutoff",
+      "detail": null,
+      "ok": true
+    },
+    {
+      "check": "lock_inside_window",
+      "detail": "2026-12-23T08:56:10.000Z",
+      "ok": true
+    },
+    {
+      "check": "lock_before_target",
+      "detail": "2026-12-23T08:56:10.000Z",
+      "ok": true
+    },
+    {
+      "check": "lock_16_unique_games",
+      "detail": null,
+      "ok": true
+    },
+    {
+      "check": "lock_128_secondary_predictions",
+      "detail": {
+        "ats32_market_trenches": 32,
+        "ats33_market_agreement_only": 32,
+        "ats33_market_disruption": 32,
+        "movement": 32
+      },
+      "ok": true
+    },
+    {
+      "check": "lock_prediction_games_known",
+      "detail": null,
+      "ok": true
+    },
+    {
+      "check": "binding_lock_digest",
+      "detail": null,
+      "ok": true
+    },
+    {
+      "check": "binding_path_shadow_digest",
+      "detail": null,
+      "ok": true
+    },
+    {
+      "check": "verified_complete_binding",
+      "detail": null,
+      "ok": true
+    },
+    {
+      "check": "verified_lock_digest",
+      "detail": null,
+      "ok": true
+    },
+    {
+      "check": "verified_lock_path",
+      "detail": null,
+      "ok": true
+    },
+    {
+      "check": "verified_independent_timestamp",
+      "detail": null,
+      "ok": true
+    },
+    {
+      "check": "verified_human_review_status",
+      "detail": null,
+      "ok": true
+    },
+    {
+      "check": "path_archive_32_predictions",
+      "detail": null,
+      "ok": true
+    },
+    {
+      "check": "path_archive_16_games",
+      "detail": null,
+      "ok": true
+    },
+    {
+      "check": "path_archive_model",
+      "detail": null,
+      "ok": true
+    },
+    {
+      "check": "path_not_graded",
+      "detail": null,
+      "ok": true
+    },
+    {
+      "check": "path_outside_locked_rows",
+      "detail": null,
+      "ok": true
+    },
+    {
+      "check": "path_no_bet_no_2027",
+      "detail": null,
+      "ok": true
+    },
+    {
+      "check": "path_source_lock_digest",
+      "detail": null,
+      "ok": true
+    },
+    {
+      "check": "path_shadow_digest",
+      "detail": null,
+      "ok": true
+    },
+    {
+      "check": "path_publish_32",
+      "detail": null,
+      "ok": true
+    },
+    {
+      "check": "path_verify_32",
+      "detail": null,
+      "ok": true
+    },
+    {
+      "check": "path_verify_source_lock",
+      "detail": null,
+      "ok": true
+    },
+    {
+      "check": "no_early_grade_artifacts",
+      "detail": null,
+      "ok": true
+    },
+    {
+      "check": "readiness_open_target",
+      "detail": null,
+      "ok": true
+    },
+    {
+      "check": "readiness_week15_complete",
+      "detail": null,
+      "ok": true
+    },
+    {
+      "check": "readiness_week15_stats",
+      "detail": null,
+      "ok": true
+    },
+    {
+      "check": "readiness_16_games",
+      "detail": null,
+      "ok": true
+    },
+    {
+      "check": "readiness_no_extension",
+      "detail": null,
+      "ok": true
+    },
+    {
+      "check": "manifest_8_sources_6_classes",
+      "detail": [
+        "defensive_disruption",
+        "injury",
+        "market",
+        "offensive_line",
+        "qb",
+        "weather"
+      ],
+      "ok": true
+    },
+    {
+      "check": "manifest_no_missing_classes",
+      "detail": null,
+      "ok": true
+    },
+    {
+      "check": "manifest_as_of_lock",
+      "detail": null,
+      "ok": true
+    },
+    {
+      "check": "manifest_evidence_window",
+      "detail": null,
+      "ok": true
+    },
+    {
+      "check": "manifest_digest",
+      "detail": null,
+      "ok": true
+    },
+    {
+      "check": "feature_rows_16",
+      "detail": null,
+      "ok": true
+    },
+    {
+      "check": "feature_rows_digest",
+      "detail": null,
+      "ok": true
+    },
+    {
+      "check": "feature_provenance_human_review",
+      "detail": null,
+      "ok": true
+    },
+    {
+      "check": "feature_provenance_locked_pipeline",
+      "detail": null,
+      "ok": true
+    },
+    {
+      "check": "feature_provenance_development_commit",
+      "detail": null,
+      "ok": true
+    },
+    {
+      "check": "locked_reproduction_passed",
+      "detail": null,
+      "ok": true
+    },
+    {
+      "check": "published_human_review_not_performed",
+      "detail": null,
+      "ok": true
+    },
+    {
+      "check": "published_no_bet",
+      "detail": null,
+      "ok": true
+    },
+    {
+      "check": "publish_times_in_window",
+      "detail": null,
+      "ok": true
+    },
+    {
+      "check": "published_evidence_gates",
+      "detail": null,
+      "ok": true
+    },
+    {
+      "check": "reservation_created_first",
+      "detail": null,
+      "ok": true
+    },
+    {
+      "check": "path_reservation_created_first",
+      "detail": null,
+      "ok": true
+    },
+    {
+      "check": "remote_secondary_readback",
+      "detail": null,
+      "ok": true
+    },
+    {
+      "check": "remote_path_readback",
+      "detail": null,
+      "ok": true
+    },
+    {
+      "check": "timestamps_bundle_digest",
+      "detail": null,
+      "ok": true
+    },
+    {
+      "check": "timestamps_reservations",
+      "detail": null,
+      "ok": true
+    },
+    {
+      "check": "timestamps_distinct_operators",
+      "detail": null,
+      "ok": true
+    },
+    {
+      "check": "raw_receipts_two_operators_openssl",
+      "detail": [
+        {
+          "authority_id": "freetsa",
+          "gen_time_utc": "2026-12-23T08:56:41.364Z",
+          "label": "secondary",
+          "ok": true
+        },
+        {
+          "authority_id": "digicert",
+          "gen_time_utc": "2026-12-23T08:56:41.000Z",
+          "label": "secondary",
+          "ok": true
+        },
+        {
+          "authority_id": "freetsa",
+          "gen_time_utc": "2026-12-23T08:56:57.509Z",
+          "label": "path",
+          "ok": true
+        },
+        {
+          "authority_id": "digicert",
+          "gen_time_utc": "2026-12-23T08:56:57.000Z",
+          "label": "path",
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "check": "openssl_receipt_audit",
+      "detail": null,
+      "ok": true
+    }
+  ],
+  "checks_failed": 0,
+  "checks_total": 64,
+  "lock_sha256": "c881477172ecea5c7111993c27f7d12989df1b371f550b7673082a50d21c77d9",
+  "locked_at_utc": "2026-12-23T08:56:10.000Z",
+  "path_shadow_sha256": "d9fb2632d2b16af83f5f003a6f2288e031ed56d17f032fcacd729e1a12f747db"
+}

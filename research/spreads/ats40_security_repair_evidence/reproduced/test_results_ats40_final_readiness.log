@@ -1,0 +1,16 @@
+test_primary_and_path_identical_pinned_operator_endpoint_root_checks (ats40.test_ats40_final_readiness.ATS40AnchorParityTests.test_primary_and_path_identical_pinned_operator_endpoint_root_checks) ... ok
+test_shared_anchor_validator_rejects_bad_shape (ats40.test_ats40_final_readiness.ATS40AnchorParityTests.test_shared_anchor_validator_rejects_bad_shape) ... ok
+test_actual_publication_time_recorded_primary_and_path (ats40.test_ats40_final_readiness.ATS40DeadlineCrossingTests.test_actual_publication_time_recorded_primary_and_path) ... ok
+test_deadline_crossing_after_network_and_before_write_rejected (ats40.test_ats40_final_readiness.ATS40DeadlineCrossingTests.test_deadline_crossing_after_network_and_before_write_rejected) ... ok
+test_multiworker_remote_reservation_race_exactly_one_winner (ats40.test_ats40_final_readiness.ATS40RemoteReservationTests.test_multiworker_remote_reservation_race_exactly_one_winner) ... ok
+test_official_publication_requires_shared_remote_atomic_registry (ats40.test_ats40_final_readiness.ATS40RemoteReservationTests.test_official_publication_requires_shared_remote_atomic_registry) ... ok
+test_reservation_policy_error_type_and_naive_eligibility (ats40.test_ats40_final_readiness.ATS40RunbookReadinessTests.test_reservation_policy_error_type_and_naive_eligibility) ... ok
+test_week17_readiness_cli_plan_no_lock (ats40.test_ats40_final_readiness.ATS40RunbookReadinessTests.test_week17_readiness_cli_plan_no_lock) ... ok
+test_week17_week18_runbook_and_gates (ats40.test_ats40_final_readiness.ATS40RunbookReadinessTests.test_week17_week18_runbook_and_gates) ... ok
+test_recovery_journal_rejects_naive_timestamp (ats40.test_ats40_final_readiness.ATS40SigkillRecoveryTests.test_recovery_journal_rejects_naive_timestamp) ... ok
+test_sigkill_recovery_matrix_all_stages (ats40.test_ats40_final_readiness.ATS40SigkillRecoveryTests.test_sigkill_recovery_matrix_all_stages) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 26.466s
+
+OK

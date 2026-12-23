@@ -1,0 +1,216 @@
+{
+  "all_verified": true,
+  "checks": [
+    {
+      "actual": "0785d5c4040a46ad1478fb400e4a1168e5754af921b452f0b4db9766f2e884dd",
+      "expected": "0785d5c4040a46ad1478fb400e4a1168e5754af921b452f0b4db9766f2e884dd",
+      "file": "EVIDENCE_REPORT.md",
+      "ok": true
+    },
+    {
+      "actual": "b49e9f2b6db9acdf09ba24e81dbcdfc5d05e7b9f61a307ae7f0fd2c1151694bc",
+      "expected": "b49e9f2b6db9acdf09ba24e81dbcdfc5d05e7b9f61a307ae7f0fd2c1151694bc",
+      "file": "REPRODUCE.md",
+      "ok": true
+    },
+    {
+      "actual": "b3083a00fc66770844e51b0be9d545b77e932d88281f742f2d3f1244dd2d4395",
+      "expected": "b3083a00fc66770844e51b0be9d545b77e932d88281f742f2d3f1244dd2d4395",
+      "file": "ats39_findings_reproduced.json",
+      "ok": true
+    },
+    {
+      "actual": "44ad304d627afc1696524f354d74ae390908bf73ce579546b033de73c9021b1b",
+      "expected": "44ad304d627afc1696524f354d74ae390908bf73ce579546b033de73c9021b1b",
+      "file": "ats39_live_verify_reproduced.json",
+      "ok": true
+    },
+    {
+      "actual": "ca557cb0f479f0fba8af7e5fe9b74bd0cca3611b8cbe9a785895f6867706b225",
+      "expected": "ca557cb0f479f0fba8af7e5fe9b74bd0cca3611b8cbe9a785895f6867706b225",
+      "file": "ats40_evidence_summary.json",
+      "ok": true
+    },
+    {
+      "actual": "6928fbf1a36a36fd65d43ee692931e555ed59c0a2e3e4f02657813df3aadd926",
+      "expected": "6928fbf1a36a36fd65d43ee692931e555ed59c0a2e3e4f02657813df3aadd926",
+      "file": "ats40_live_week16_verify.json",
+      "ok": true
+    },
+    {
+      "actual": "1802c5acc3bc9a7f8795c8c2d58ba830d821330b5a2e31cf78e9e02dfd2e2150",
+      "expected": "1802c5acc3bc9a7f8795c8c2d58ba830d821330b5a2e31cf78e9e02dfd2e2150",
+      "file": "ats40_recovery_repair_checks.json",
+      "ok": true
+    },
+    {
+      "actual": "e66ee6623fcfe35a69fcc6136186b46f99576c6f07d5645dc9ae22638cd46023",
+      "expected": "e66ee6623fcfe35a69fcc6136186b46f99576c6f07d5645dc9ae22638cd46023",
+      "file": "ats40_rehearsals_week17_week18.json",
+      "ok": true
+    },
+    {
+      "actual": "9dd0962aea5b693d507c513e51d0b32755bbc7df1938b55fdb37ce710795f087",
+      "expected": "9dd0962aea5b693d507c513e51d0b32755bbc7df1938b55fdb37ce710795f087",
+      "file": "ats40_repair_checks.json",
+      "ok": true
+    },
+    {
+      "actual": "ad6c910ad35212acc90b7936a43be6f5c606134fa893c65ff6cf10fa0306d152",
+      "expected": "ad6c910ad35212acc90b7936a43be6f5c606134fa893c65ff6cf10fa0306d152",
+      "file": "ats40_synthetic_package_verify_week17.json",
+      "ok": true
+    },
+    {
+      "actual": "4f0c9f6d144f877cd2982cb1e6cafa57f39e88174c027e9469171c61dda1f84e",
+      "expected": "4f0c9f6d144f877cd2982cb1e6cafa57f39e88174c027e9469171c61dda1f84e",
+      "file": "ats40_synthetic_package_verify_week18.json",
+      "ok": true
+    },
+    {
+      "actual": "5933a594a1fcdcc83cb9ebce1a757700d1da153c0ab12e5f61a5e878dc348576",
+      "expected": "5933a594a1fcdcc83cb9ebce1a757700d1da153c0ab12e5f61a5e878dc348576",
+      "file": "build_evidence.py",
+      "ok": true
+    },
+    {
+      "actual": "35db5a789b1fac6a922b2da3c7dff2da4e6c43e9fc74cd7cbaaa12085fdb5b79",
+      "expected": "35db5a789b1fac6a922b2da3c7dff2da4e6c43e9fc74cd7cbaaa12085fdb5b79",
+      "file": "build_evidence_run.log",
+      "ok": true
+    },
+    {
+      "actual": "7eee4cec66a4d8c35112a4a16be743ab54fe8c103f64147dc08a2c0b06133a16",
+      "expected": "7eee4cec66a4d8c35112a4a16be743ab54fe8c103f64147dc08a2c0b06133a16",
+      "file": "existing_64_checks_original.json",
+      "ok": true
+    },
+    {
+      "actual": "a5294ab8e057313da73fb31894261e19cd8e37093497ca8ebf714265503fcf1f",
+      "expected": "a5294ab8e057313da73fb31894261e19cd8e37093497ca8ebf714265503fcf1f",
+      "file": "independent_audit_211_reproduced.json",
+      "ok": true
+    },
+    {
+      "actual": "31ca91819b0f77558f3168d09e82b081a47e975634beeae63cc3d7001ec62341",
+      "expected": "31ca91819b0f77558f3168d09e82b081a47e975634beeae63cc3d7001ec62341",
+      "file": "legacy_ats37_clock_harness.json",
+      "ok": true
+    },
+    {
+      "actual": "6cc20872351aa96b608935bc45593e890c6baf92412cda9653c8a73f34300168",
+      "expected": "6cc20872351aa96b608935bc45593e890c6baf92412cda9653c8a73f34300168",
+      "file": "portable_network_block_probe.json",
+      "ok": true
+    },
+    {
+      "actual": "b2bf64c3653ab9527843d488db2defcf697e703c389dfaf0d9e9558d6fe4d310",
+      "expected": "b2bf64c3653ab9527843d488db2defcf697e703c389dfaf0d9e9558d6fe4d310",
+      "file": "portable_reproduce_offline.json",
+      "ok": true
+    },
+    {
+      "actual": "97e026886296c2792f8f4e8e596b6837ed4ab75c6c489b56cd495feda2402911",
+      "expected": "97e026886296c2792f8f4e8e596b6837ed4ab75c6c489b56cd495feda2402911",
+      "file": "recovery_bypass_reproduced_before_fix.json",
+      "ok": true
+    },
+    {
+      "actual": "10deb1a116124a21957aece44b34178a547e8de2dc9a33dbd1c8f05248f41b00",
+      "expected": "10deb1a116124a21957aece44b34178a547e8de2dc9a33dbd1c8f05248f41b00",
+      "file": "reproduce_ats39_findings.py",
+      "ok": true
+    },
+    {
+      "actual": "b49e00348c774800405e4dd3c64796f5f637004f0b9b04be013ecd8dc443f0c2",
+      "expected": "b49e00348c774800405e4dd3c64796f5f637004f0b9b04be013ecd8dc443f0c2",
+      "file": "reproduce_ats40_recovery_repair.py",
+      "ok": true
+    },
+    {
+      "actual": "465d4c7472ddc93334e75ccc5b9570bd9d3831c03275863fb1da8370ca37b553",
+      "expected": "465d4c7472ddc93334e75ccc5b9570bd9d3831c03275863fb1da8370ca37b553",
+      "file": "reproduce_ats40_recovery_repair_run.log",
+      "ok": true
+    },
+    {
+      "actual": "5b0563b3281eac5bd16e328c6856458742053f61c55a2ab990c2bbdec73dd0b2",
+      "expected": "5b0563b3281eac5bd16e328c6856458742053f61c55a2ab990c2bbdec73dd0b2",
+      "file": "reproduce_ats40_repairs.py",
+      "ok": true
+    },
+    {
+      "actual": "9b2543e66ac409d53414a79b4619f1a68750256320a9e99abaf34890f3d3e737",
+      "expected": "9b2543e66ac409d53414a79b4619f1a68750256320a9e99abaf34890f3d3e737",
+      "file": "reproduce_ats40_repairs_run.log",
+      "ok": true
+    },
+    {
+      "actual": "5f81b21201f7fe55bbbc1fe6b6a8ac262dca3ad978e2a4b1f92ba3b1c3936868",
+      "expected": "5f81b21201f7fe55bbbc1fe6b6a8ac262dca3ad978e2a4b1f92ba3b1c3936868",
+      "file": "reproduce_recovery_bypass_before_fix.py",
+      "ok": true
+    },
+    {
+      "actual": "dea1e28ebb4545152c3597c524c1a6b0cbbc5e066086b48329ce4cc990bf3776",
+      "expected": "dea1e28ebb4545152c3597c524c1a6b0cbbc5e066086b48329ce4cc990bf3776",
+      "file": "test_results_ats37_reproduced.log",
+      "ok": true
+    },
+    {
+      "actual": "725f90458d654d887b42cfd11d1983d0598232a4772806663769464cd7d258d7",
+      "expected": "725f90458d654d887b42cfd11d1983d0598232a4772806663769464cd7d258d7",
+      "file": "test_results_ats38_reproduced.log",
+      "ok": true
+    },
+    {
+      "actual": "4cf711c875c8bf077b639b9380570d542556f325951029350c3932f42354a0fb",
+      "expected": "4cf711c875c8bf077b639b9380570d542556f325951029350c3932f42354a0fb",
+      "file": "test_results_ats39_reproduced.log",
+      "ok": true
+    },
+    {
+      "actual": "eed8f6af45c1691909d8fe3b1778c1e5e9abc7c0be22546220a05dc07ca2e0f2",
+      "expected": "eed8f6af45c1691909d8fe3b1778c1e5e9abc7c0be22546220a05dc07ca2e0f2",
+      "file": "test_results_ats40.log",
+      "ok": true
+    },
+    {
+      "actual": "a08fad71ae3986b876cf24e7df78bea3732147e12c0319174abd7d5acb1e84db",
+      "expected": "a08fad71ae3986b876cf24e7df78bea3732147e12c0319174abd7d5acb1e84db",
+      "file": "test_results_ats40_final_readiness.log",
+      "ok": true
+    },
+    {
+      "actual": "1dd00b4ac859eb098886902bbe397f690c449d552ad81a6bb642145c7df4aded",
+      "expected": "1dd00b4ac859eb098886902bbe397f690c449d552ad81a6bb642145c7df4aded",
+      "file": "test_results_ats40_recovery_repair.log",
+      "ok": true
+    },
+    {
+      "actual": "589b1788a49b01aca0943e10414d83dae140a7465a6d4c2752a6d561751679c3",
+      "expected": "589b1788a49b01aca0943e10414d83dae140a7465a6d4c2752a6d561751679c3",
+      "file": "week17_plan.json",
+      "ok": true
+    },
+    {
+      "actual": "bac313b9fd95d86868d52de2c3c855c464478ee90db8f11bdc0cdecc66e2db97",
+      "expected": "bac313b9fd95d86868d52de2c3c855c464478ee90db8f11bdc0cdecc66e2db97",
+      "file": "week17_readiness_check.json",
+      "ok": true
+    },
+    {
+      "actual": "5cee044836811f42566c2ed66e70de72167902e8f176c29684a73a1a47410a27",
+      "expected": "5cee044836811f42566c2ed66e70de72167902e8f176c29684a73a1a47410a27",
+      "file": "week18_plan.json",
+      "ok": true
+    }
+  ],
+  "checks_passed": 34,
+  "checks_total": 34,
+  "failed": [],
+  "generated_at_utc": "2026-12-23T19:48:24.000Z",
+  "manifest_file": "research/spreads/ats40/evidence/EVIDENCE_SHA256SUMS.txt",
+  "manifest_sha256": "0a3acccebb08632b34ed8cdf654db352bd6b19db26d495c753cc4608890a84a4",
+  "version": "ats40-repair-original-evidence-checksums-1.0"
+}

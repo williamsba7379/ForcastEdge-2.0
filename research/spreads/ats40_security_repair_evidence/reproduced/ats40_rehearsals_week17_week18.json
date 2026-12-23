@@ -1,0 +1,487 @@
+{
+  "checks_passed": 76,
+  "checks_total": 76,
+  "no_2027_outcomes": true,
+  "no_bet": "NO BET",
+  "no_real_lock_created": true,
+  "status": "PASS",
+  "synthetic_only": true,
+  "version": "ats40-operational-rehearsals-1.0",
+  "warning": "SYNTHETIC ATS 4.0 REHEARSAL ONLY. EPHEMERAL TEST TSA KEYS. NOT A REAL 2026 PREDICTION, LOCK, RECEIPT, GRADE OR BET. NO BET.",
+  "weeks": {
+    "week17": {
+      "check_count": 38,
+      "checks": {
+        "actual_path_publication_path_invoked_complete_ats40_gates": true,
+        "actual_publication_path_invoked_complete_ats40_gates": true,
+        "actual_publication_verified": true,
+        "archive_wrong_week_rejected": true,
+        "boolean_timestamp_proof_rejected_publication": true,
+        "boolean_timestamp_proof_rejected_verification": true,
+        "deadline_boundary_accepts_exact_completion": true,
+        "duplicate_archive_lock_rejected_unchanged": true,
+        "duplicate_grade_rejected": true,
+        "duplicate_path_reservation_rejected": true,
+        "duplicate_reservation_conflict_rejected": true,
+        "expired_publication_deadline_rejected": true,
+        "false_timestamp_claim_rejected_before_write": true,
+        "grade_has_no_path_and_no_bet": true,
+        "grade_verify_recomputes": true,
+        "grading_missing_final_score_rejected": true,
+        "grading_old_week_deadline_rejected": true,
+        "grading_premature_rejected": true,
+        "grading_time_before_capture_rejected": true,
+        "grading_week_deadline_and_completion_verified": true,
+        "missing_evidence_rejected": true,
+        "missing_season_week_rejected": true,
+        "missing_timing_rejected": true,
+        "naive_grading_timestamp_rejected": true,
+        "naive_publication_time_rejected": true,
+        "official_before_window_rejected": true,
+        "official_expired_deadline_rejected": true,
+        "official_inside_window_accepted": true,
+        "official_week_config_present": true,
+        "path_archive_verified_separately": true,
+        "path_graded_true_rejected_explicitly": true,
+        "path_shadow_graded_true_publication_rejected": true,
+        "publication_has_two_independent_operators": true,
+        "publication_payload_no_path_and_no_2027": true,
+        "publication_reservation_created": true,
+        "runtime_gate_rejects_graded_true": true,
+        "tampered_receipt_bundle_rejected": true,
+        "week_deadline_rejects_when_completion_floor_met": true
+      },
+      "checks_passed": 38,
+      "details": {
+        "boolean_timestamp_probe": {
+          "publication": {
+            "error": "publication: actual cryptographic timestamp receipts, binding digest, purpose and pinned anchors are required; Boolean timestamp proof is insufficient",
+            "error_type": "RuntimeGateError",
+            "rejected": true
+          },
+          "verification": {
+            "error": "boolean_probe: actual cryptographic timestamp receipts are required; a Boolean independent_timestamp_proof claim is insufficient",
+            "error_type": "RuntimeGateError",
+            "rejected": true
+          }
+        },
+        "duplicate_reservation_result": {
+          "error": "reservation failed closed: first-lock reservation conflict: existing holder=other-holder digest=ffffffffffff; requested holder=rehearsal-dup-holder digest=3b62f5a5efb7",
+          "error_type": "OperationalGateError",
+          "rejected": true
+        },
+        "expired_publication_result": {
+          "error": "publication: publication deadline expired; at/after hard cutoff",
+          "error_type": "OperationalGateError",
+          "rejected": true
+        },
+        "false_timestamp_publish_result": {
+          "error": "independent TSA fallback failed: got 0 authorities and 0 operators; need 2 and 2",
+          "error_type": "TSAError",
+          "rejected": true
+        },
+        "grading_missing_score_result": {
+          "error": "incomplete final scores: missing 1 games: 2026_17_ARI_LA",
+          "error_type": "OperationalGateError",
+          "rejected": true
+        },
+        "grading_old_week_deadline_result": {
+          "error": "final scores captured before all games complete with completion buffer",
+          "error_type": "OperationalGateError",
+          "rejected": true
+        },
+        "grading_premature_result": {
+          "error": "final scores captured before all games complete with completion buffer",
+          "error_type": "OperationalGateError",
+          "rejected": true
+        },
+        "missing_evidence_result": {
+          "error": "evidence: evidence manifest failed: required evidence classes missing: ['weather']",
+          "error_type": "OperationalGateError",
+          "rejected": true
+        },
+        "official_window_probe": {
+          "cutoff_utc": "2026-12-30T16:00:00.000Z",
+          "deadline_extension_allowed": false,
+          "human_review": {
+            "allowed": true,
+            "approval": "USER_APPROVED_OPTION_B_PROSPECTIVE_ONLY",
+            "approved_date_utc": "2026-12-23",
+            "disclosure_required": true,
+            "human_evidence_review_performed": false,
+            "human_evidence_review_status": "NOT_PERFORMED",
+            "note": "Human-review absence is explicitly disclosed and permitted only by the approved prospective ATS 3.9 policy. This is not human review and must not be described as human review.",
+            "policy": "DISCLOSED_ABSENCE_ALLOWED",
+            "prospective_only": true,
+            "retroactive_application": false,
+            "version": "ats39-human-review-policy-1.0"
+          },
+          "label": "publication",
+          "locked_at_utc": "2026-12-29T05:00:00.000Z",
+          "no_2027": true,
+          "no_bet": "NO BET",
+          "now_utc": "2026-12-29T05:30:00.000Z",
+          "official": true,
+          "retrospective_policy_application": false,
+          "season": 2026,
+          "synthetic": false,
+          "timing": {
+            "cutoff_utc": "2026-12-30T16:00:00.000Z",
+            "locked_at_utc": "2026-12-29T05:00:00.000Z",
+            "now_utc": "2026-12-29T05:30:00.000Z",
+            "window_open_utc": "2026-12-29T04:30:00.000Z"
+          },
+          "week": 17,
+          "week_config": {
+            "completion_buffer_minutes": 195,
+            "cutoff_utc": "2026-12-30T16:00:00.000Z",
+            "earliest_score_capture_utc": "2027-01-05T04:30:00.000Z",
+            "first_kickoff_utc": "2027-01-01T01:15:00.000Z",
+            "last_kickoff_utc": "2027-01-05T01:15:00.000Z",
+            "target_completion_utc": "2026-12-30T15:30:00.000Z",
+            "window_open_utc": "2026-12-29T04:30:00.000Z"
+          },
+          "window_open_utc": "2026-12-29T04:30:00.000Z"
+        },
+        "path_archive": {
+          "archive_sha256": "6634b6efd58ab184fca53262cc3529025d6645530141e3575bd5789022e796b7",
+          "binding_sha256": "2e5cc42e27a7bc1dc1b5983d71415e900fe42a1af2d23760705ab1cec9c8d9d2",
+          "bundle_sha256": "796157cdf91e03714d2762079cfe3a5ed0b757672b6a2158121c855294632fbc",
+          "graded": false,
+          "included_in_grading": false,
+          "path_predictions": 32
+        },
+        "path_graded_tamper_result": {
+          "error": "path_archive_record: unauthorized grading claim path_archive_record.archive.graded=True; Path must never be graded or included in grading",
+          "error_type": "ArchiveVerificationError",
+          "rejected": true
+        },
+        "publication": {
+          "archive_verified": true,
+          "binding_sha256": "f85ce6c35e58a2b8ca7dd25499bdae5ec01a68c7e07cedb417df3e6e6672e109",
+          "bundle_sha256": "1ab3a69584c86deeff9d24871e720494311aa0b7f49795621374676bbc895332",
+          "lock_sha256": "3b62f5a5efb76c5e168eaa75442ae93ce4ac5fd99d13c61ea7fec093a225f664",
+          "path_shadow_sha256": "4b4d6259d025a682dbb269ebe1d2dc75c54dc52382d15859a9998a257d40e185",
+          "receipt_authorities": [
+            "reh40_w17_tsa_a",
+            "reh40_w17_tsa_b"
+          ],
+          "receipt_operators": [
+            "Rehearsal W17 Operator A",
+            "Rehearsal W17 Operator B"
+          ]
+        },
+        "synthetic_window": {
+          "cutoff_utc": "2026-12-24T01:42:29.000Z",
+          "locked_at_utc": "2026-12-23T19:37:29.000Z",
+          "note": "Synthetic near-current window; official Week 17/18 bounds tested separately.",
+          "now_utc": "2026-12-23T19:42:29.000Z",
+          "window_open_utc": "2026-12-23T17:37:29.000Z"
+        },
+        "valid_grade": {
+          "grade_sha256": "755e907ef495c7ee84d620fb8a67c818ad4e29869eaa0289278b97feeb504b57",
+          "metrics_rows": 8,
+          "operational_gate": {
+            "completion_buffer_minutes": 195,
+            "completion_floor_utc": "2027-01-05T04:30:00.000Z",
+            "deadline_extension_allowed": false,
+            "earliest_score_capture_utc": "2027-01-05T04:30:00.000Z",
+            "early_grading_allowed": false,
+            "expected_last_kickoff_utc": "2027-01-05T01:15:00.000Z",
+            "final_scores_present": 16,
+            "graded_at_utc": "2027-01-05T04:36:00.000Z",
+            "label": "grading",
+            "last_kickoff_utc": "2027-01-05T01:15:00.000Z",
+            "no_2027": true,
+            "no_bet": "NO BET",
+            "official": false,
+            "scores_retrieved_at_utc": "2027-01-05T04:31:00.000Z",
+            "season": 2026,
+            "total_games": 16,
+            "verified_final_game_completion": true,
+            "week": 17,
+            "week_config": {
+              "completion_buffer_minutes": 195,
+              "cutoff_utc": "2026-12-30T16:00:00.000Z",
+              "earliest_score_capture_utc": "2027-01-05T04:30:00.000Z",
+              "first_kickoff_utc": "2027-01-01T01:15:00.000Z",
+              "last_kickoff_utc": "2027-01-05T01:15:00.000Z",
+              "target_completion_utc": "2026-12-30T15:30:00.000Z",
+              "window_open_utc": "2026-12-29T04:30:00.000Z"
+            },
+            "week_deadline_used": true
+          },
+          "results_rows": 128
+        },
+        "week_config": {
+          "completion_buffer_minutes": 195,
+          "cutoff_utc": "2026-12-30T16:00:00.000Z",
+          "earliest_score_capture_utc": "2027-01-05T04:30:00.000Z",
+          "first_kickoff_utc": "2027-01-01T01:15:00.000Z",
+          "last_kickoff_utc": "2027-01-05T01:15:00.000Z",
+          "target_completion_utc": "2026-12-30T15:30:00.000Z",
+          "window_open_utc": "2026-12-29T04:30:00.000Z"
+        },
+        "week_deadline_vs_completion_probe": {
+          "completion_floor_utc": "2027-01-05T04:15:00.000Z",
+          "result": {
+            "error": "refusing early Week 17 grading: scores captured before week deadline 2027-01-05T04:30:00.000Z",
+            "error_type": "RuntimeGateError",
+            "rejected": true
+          },
+          "scores_retrieved_at_utc": "2027-01-05T04:25:00.000Z",
+          "synthetic_last_kickoff_utc": "2027-01-05T01:00:00.000Z",
+          "week_deadline_utc": "2027-01-05T04:30:00.000Z"
+        }
+      },
+      "failed_checks": [],
+      "no_2027_outcomes": true,
+      "no_bet": "NO BET",
+      "no_real_lock_created": true,
+      "no_real_prediction_or_grade_created": true,
+      "season": 2026,
+      "status": "PASS",
+      "synthetic_only": true,
+      "version": "ats40-week-rehearsal-1.0",
+      "warning": "SYNTHETIC ATS 4.0 REHEARSAL ONLY. EPHEMERAL TEST TSA KEYS. NOT A REAL 2026 PREDICTION, LOCK, RECEIPT, GRADE OR BET. NO BET.",
+      "week": 17
+    },
+    "week18": {
+      "check_count": 38,
+      "checks": {
+        "actual_path_publication_path_invoked_complete_ats40_gates": true,
+        "actual_publication_path_invoked_complete_ats40_gates": true,
+        "actual_publication_verified": true,
+        "archive_wrong_week_rejected": true,
+        "boolean_timestamp_proof_rejected_publication": true,
+        "boolean_timestamp_proof_rejected_verification": true,
+        "deadline_boundary_accepts_exact_completion": true,
+        "duplicate_archive_lock_rejected_unchanged": true,
+        "duplicate_grade_rejected": true,
+        "duplicate_path_reservation_rejected": true,
+        "duplicate_reservation_conflict_rejected": true,
+        "expired_publication_deadline_rejected": true,
+        "false_timestamp_claim_rejected_before_write": true,
+        "grade_has_no_path_and_no_bet": true,
+        "grade_verify_recomputes": true,
+        "grading_missing_final_score_rejected": true,
+        "grading_old_week_deadline_rejected": true,
+        "grading_premature_rejected": true,
+        "grading_time_before_capture_rejected": true,
+        "grading_week_deadline_and_completion_verified": true,
+        "missing_evidence_rejected": true,
+        "missing_season_week_rejected": true,
+        "missing_timing_rejected": true,
+        "naive_grading_timestamp_rejected": true,
+        "naive_publication_time_rejected": true,
+        "official_before_window_rejected": true,
+        "official_expired_deadline_rejected": true,
+        "official_inside_window_accepted": true,
+        "official_week_config_present": true,
+        "path_archive_verified_separately": true,
+        "path_graded_true_rejected_explicitly": true,
+        "path_shadow_graded_true_publication_rejected": true,
+        "publication_has_two_independent_operators": true,
+        "publication_payload_no_path_and_no_2027": true,
+        "publication_reservation_created": true,
+        "runtime_gate_rejects_graded_true": true,
+        "tampered_receipt_bundle_rejected": true,
+        "week_deadline_rejects_when_completion_floor_met": true
+      },
+      "checks_passed": 38,
+      "details": {
+        "boolean_timestamp_probe": {
+          "publication": {
+            "error": "publication: actual cryptographic timestamp receipts, binding digest, purpose and pinned anchors are required; Boolean timestamp proof is insufficient",
+            "error_type": "RuntimeGateError",
+            "rejected": true
+          },
+          "verification": {
+            "error": "boolean_probe: actual cryptographic timestamp receipts are required; a Boolean independent_timestamp_proof claim is insufficient",
+            "error_type": "RuntimeGateError",
+            "rejected": true
+          }
+        },
+        "duplicate_reservation_result": {
+          "error": "reservation failed closed: first-lock reservation conflict: existing holder=other-holder digest=ffffffffffff; requested holder=rehearsal-dup-holder digest=c84c359912c5",
+          "error_type": "OperationalGateError",
+          "rejected": true
+        },
+        "expired_publication_result": {
+          "error": "publication: publication deadline expired; at/after hard cutoff",
+          "error_type": "OperationalGateError",
+          "rejected": true
+        },
+        "false_timestamp_publish_result": {
+          "error": "independent TSA fallback failed: got 0 authorities and 0 operators; need 2 and 2",
+          "error_type": "TSAError",
+          "rejected": true
+        },
+        "grading_missing_score_result": {
+          "error": "incomplete final scores: missing 1 games: 2026_18_ARI_LA",
+          "error_type": "OperationalGateError",
+          "rejected": true
+        },
+        "grading_old_week_deadline_result": {
+          "error": "final scores captured before all games complete with completion buffer",
+          "error_type": "OperationalGateError",
+          "rejected": true
+        },
+        "grading_premature_result": {
+          "error": "final scores captured before all games complete with completion buffer",
+          "error_type": "OperationalGateError",
+          "rejected": true
+        },
+        "missing_evidence_result": {
+          "error": "evidence: evidence manifest failed: required evidence classes missing: ['weather']",
+          "error_type": "OperationalGateError",
+          "rejected": true
+        },
+        "official_window_probe": {
+          "cutoff_utc": "2027-01-06T16:00:00.000Z",
+          "deadline_extension_allowed": false,
+          "human_review": {
+            "allowed": true,
+            "approval": "USER_APPROVED_OPTION_B_PROSPECTIVE_ONLY",
+            "approved_date_utc": "2026-12-23",
+            "disclosure_required": true,
+            "human_evidence_review_performed": false,
+            "human_evidence_review_status": "NOT_PERFORMED",
+            "note": "Human-review absence is explicitly disclosed and permitted only by the approved prospective ATS 3.9 policy. This is not human review and must not be described as human review.",
+            "policy": "DISCLOSED_ABSENCE_ALLOWED",
+            "prospective_only": true,
+            "retroactive_application": false,
+            "version": "ats39-human-review-policy-1.0"
+          },
+          "label": "publication",
+          "locked_at_utc": "2027-01-05T05:00:00.000Z",
+          "no_2027": true,
+          "no_bet": "NO BET",
+          "now_utc": "2027-01-05T05:30:00.000Z",
+          "official": true,
+          "retrospective_policy_application": false,
+          "season": 2026,
+          "synthetic": false,
+          "timing": {
+            "cutoff_utc": "2027-01-06T16:00:00.000Z",
+            "locked_at_utc": "2027-01-05T05:00:00.000Z",
+            "now_utc": "2027-01-05T05:30:00.000Z",
+            "window_open_utc": "2027-01-05T04:30:00.000Z"
+          },
+          "week": 18,
+          "week_config": {
+            "completion_buffer_minutes": 195,
+            "cutoff_utc": "2027-01-06T16:00:00.000Z",
+            "earliest_score_capture_utc": "2027-01-10T21:15:00.000Z",
+            "first_kickoff_utc": "2027-01-10T18:00:00.000Z",
+            "last_kickoff_utc": "2027-01-10T18:00:00.000Z",
+            "target_completion_utc": "2027-01-06T15:30:00.000Z",
+            "window_open_utc": "2027-01-05T04:30:00.000Z"
+          },
+          "window_open_utc": "2027-01-05T04:30:00.000Z"
+        },
+        "path_archive": {
+          "archive_sha256": "e4912b47602c48a6337af085d73bf278e179b6404e176597b21cf2e198d5f47a",
+          "binding_sha256": "558e1de392b0842dca3ae7aa9451965432b3f3f5e25f065629e4510c5f24c830",
+          "bundle_sha256": "b2431f7bd6d706e89e9cf83a2bfe41ca500e5ed2cd8d0716cb0dcfcff055eccf",
+          "graded": false,
+          "included_in_grading": false,
+          "path_predictions": 32
+        },
+        "path_graded_tamper_result": {
+          "error": "path_archive_record: unauthorized grading claim path_archive_record.archive.graded=True; Path must never be graded or included in grading",
+          "error_type": "ArchiveVerificationError",
+          "rejected": true
+        },
+        "publication": {
+          "archive_verified": true,
+          "binding_sha256": "f6ba2081a7bcd7415b014c8b6536933b2c96c2d0081d2f448e7f2e33c5b39860",
+          "bundle_sha256": "1e1e20e3fdf131e47fe4ca95533b86c25b0f615a4bd765754d672e5b62eff9f3",
+          "lock_sha256": "c84c359912c569a0ba3e7bc71f875879fa7f809c9fd3753ee26ee90dd61b8e85",
+          "path_shadow_sha256": "03d9fa69246ec1c72d961489ab15f09fe68ea349582e9d4ad981b6409d6b36fc",
+          "receipt_authorities": [
+            "reh40_w18_tsa_a",
+            "reh40_w18_tsa_b"
+          ],
+          "receipt_operators": [
+            "Rehearsal W18 Operator A",
+            "Rehearsal W18 Operator B"
+          ]
+        },
+        "synthetic_window": {
+          "cutoff_utc": "2026-12-24T01:42:33.000Z",
+          "locked_at_utc": "2026-12-23T19:37:33.000Z",
+          "note": "Synthetic near-current window; official Week 17/18 bounds tested separately.",
+          "now_utc": "2026-12-23T19:42:33.000Z",
+          "window_open_utc": "2026-12-23T17:37:33.000Z"
+        },
+        "valid_grade": {
+          "grade_sha256": "6f1595cb09599cf73f53a6d6560f019a6ac6f585968022a792f4af3e636b44bd",
+          "metrics_rows": 8,
+          "operational_gate": {
+            "completion_buffer_minutes": 195,
+            "completion_floor_utc": "2027-01-10T21:15:00.000Z",
+            "deadline_extension_allowed": false,
+            "earliest_score_capture_utc": "2027-01-10T21:15:00.000Z",
+            "early_grading_allowed": false,
+            "expected_last_kickoff_utc": "2027-01-10T18:00:00.000Z",
+            "final_scores_present": 16,
+            "graded_at_utc": "2027-01-10T21:21:00.000Z",
+            "label": "grading",
+            "last_kickoff_utc": "2027-01-10T18:00:00.000Z",
+            "no_2027": true,
+            "no_bet": "NO BET",
+            "official": false,
+            "scores_retrieved_at_utc": "2027-01-10T21:16:00.000Z",
+            "season": 2026,
+            "total_games": 16,
+            "verified_final_game_completion": true,
+            "week": 18,
+            "week_config": {
+              "completion_buffer_minutes": 195,
+              "cutoff_utc": "2027-01-06T16:00:00.000Z",
+              "earliest_score_capture_utc": "2027-01-10T21:15:00.000Z",
+              "first_kickoff_utc": "2027-01-10T18:00:00.000Z",
+              "last_kickoff_utc": "2027-01-10T18:00:00.000Z",
+              "target_completion_utc": "2027-01-06T15:30:00.000Z",
+              "window_open_utc": "2027-01-05T04:30:00.000Z"
+            },
+            "week_deadline_used": true
+          },
+          "results_rows": 128
+        },
+        "week_config": {
+          "completion_buffer_minutes": 195,
+          "cutoff_utc": "2027-01-06T16:00:00.000Z",
+          "earliest_score_capture_utc": "2027-01-10T21:15:00.000Z",
+          "first_kickoff_utc": "2027-01-10T18:00:00.000Z",
+          "last_kickoff_utc": "2027-01-10T18:00:00.000Z",
+          "target_completion_utc": "2027-01-06T15:30:00.000Z",
+          "window_open_utc": "2027-01-05T04:30:00.000Z"
+        },
+        "week_deadline_vs_completion_probe": {
+          "completion_floor_utc": "2027-01-10T21:00:00.000Z",
+          "result": {
+            "error": "refusing early Week 18 grading: scores captured before week deadline 2027-01-10T21:15:00.000Z",
+            "error_type": "RuntimeGateError",
+            "rejected": true
+          },
+          "scores_retrieved_at_utc": "2027-01-10T21:10:00.000Z",
+          "synthetic_last_kickoff_utc": "2027-01-10T17:45:00.000Z",
+          "week_deadline_utc": "2027-01-10T21:15:00.000Z"
+        }
+      },
+      "failed_checks": [],
+      "no_2027_outcomes": true,
+      "no_bet": "NO BET",
+      "no_real_lock_created": true,
+      "no_real_prediction_or_grade_created": true,
+      "season": 2026,
+      "status": "PASS",
+      "synthetic_only": true,
+      "version": "ats40-week-rehearsal-1.0",
+      "warning": "SYNTHETIC ATS 4.0 REHEARSAL ONLY. EPHEMERAL TEST TSA KEYS. NOT A REAL 2026 PREDICTION, LOCK, RECEIPT, GRADE OR BET. NO BET.",
+      "week": 18
+    }
+  }
+}

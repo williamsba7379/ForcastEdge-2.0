@@ -1,0 +1,927 @@
+{
+  "checks_passed": 104,
+  "checks_total": 104,
+  "failed_checks": {},
+  "generated_at_utc": "2026-12-23T19:45:07.000Z",
+  "no_bet": "NO BET",
+  "no_real_week17_week18_lock_created": true,
+  "repairs": {
+    "ATS40-01": {
+      "check_count": 8,
+      "checks": {
+        "naive_trusted_clock_rejected": true,
+        "path_deadline_crossing_after_network_rejected": true,
+        "path_deadline_crossing_before_write_rejected": true,
+        "path_valid_actual_publication_time_recorded": true,
+        "primary_deadline_crossing_after_network_rejected": true,
+        "primary_deadline_crossing_after_reservation_rejected": true,
+        "primary_deadline_crossing_before_write_rejected": true,
+        "primary_valid_actual_publication_time_recorded": true
+      },
+      "checks_passed": 8,
+      "details": {
+        "naive_clock": {
+          "error": "post-reservation: timezone-naive datetime rejected",
+          "error_type": "OperationalGateError",
+          "rejected": true,
+          "value": null
+        },
+        "path_after_network": {
+          "error": "Path post-network: trusted time crossed the hard cutoff; deadline expired",
+          "error_type": "OperationalGateError",
+          "rejected": true,
+          "value": null
+        },
+        "path_before_write": {
+          "error": "Path pre-write: trusted time crossed the hard cutoff; deadline expired",
+          "error_type": "OperationalGateError",
+          "rejected": true,
+          "value": null
+        },
+        "path_valid": {
+          "actual_publication_time_utc": "2026-12-23T19:45:16.000Z",
+          "bundle_written_at_utc": "2026-12-23T19:45:16.000Z",
+          "clock_calls": 3,
+          "error": null
+        },
+        "primary_after_network": {
+          "error": "post-network: trusted time crossed the hard cutoff; deadline expired",
+          "error_type": "OperationalGateError",
+          "rejected": true,
+          "value": null
+        },
+        "primary_after_reservation": {
+          "error": "post-reservation: trusted time crossed the hard cutoff; deadline expired",
+          "error_type": "OperationalGateError",
+          "rejected": true,
+          "value": null
+        },
+        "primary_before_write": {
+          "error": "pre-write: trusted time crossed the hard cutoff; deadline expired",
+          "error_type": "OperationalGateError",
+          "rejected": true,
+          "value": null
+        },
+        "primary_valid": {
+          "actual_publication_time_utc": "2026-12-23T19:45:16.000Z",
+          "bundle_published_at_utc": "2026-12-23T19:45:16.000Z",
+          "clock_calls": 3,
+          "error": null,
+          "trusted_time_rechecks": {
+            "actual_publication_time_utc": "2026-12-23T19:45:16.000Z",
+            "initial_gate_time_utc": "2026-12-23T19:45:18.000Z",
+            "post_network_recheck_at_utc": "2026-12-23T19:45:15.000Z",
+            "post_reservation_recheck_at_utc": "2026-12-23T19:45:14.000Z",
+            "pre_write_recheck_at_utc": "2026-12-23T19:45:16.000Z",
+            "trusted_clock_rechecks": 4
+          }
+        }
+      },
+      "failed_checks": [],
+      "status": "PASS",
+      "version": "ats40-repair-deadline-checks-1.0"
+    },
+    "ATS40-02": {
+      "check_count": 42,
+      "checks": {
+        "path_path_after_archive_before_bundle.existing_frozen_files_unchanged": true,
+        "path_path_after_archive_before_bundle.keyword_expected_partial_state": true,
+        "path_path_after_archive_before_bundle.keyword_journal_written_before_kill": true,
+        "path_path_after_archive_before_bundle.keyword_sigkill_interrupted_child": true,
+        "path_path_after_archive_before_bundle.recovered_complete_verified": true,
+        "path_path_after_archive_before_bundle.second_recovery_already_complete": true,
+        "path_path_before_archive.existing_frozen_files_unchanged": true,
+        "path_path_before_archive.keyword_expected_partial_state": true,
+        "path_path_before_archive.keyword_journal_written_before_kill": true,
+        "path_path_before_archive.keyword_sigkill_interrupted_child": true,
+        "path_path_before_archive.recovered_complete_verified": true,
+        "path_path_before_archive.second_recovery_already_complete": true,
+        "primary_after_lock_before_manifest.existing_frozen_files_unchanged": true,
+        "primary_after_lock_before_manifest.existing_manifest_prefix_unchanged": true,
+        "primary_after_lock_before_manifest.keyword_expected_partial_state": true,
+        "primary_after_lock_before_manifest.keyword_journal_written_before_kill": true,
+        "primary_after_lock_before_manifest.keyword_sigkill_interrupted_child": true,
+        "primary_after_lock_before_manifest.recovered_complete_verified": true,
+        "primary_after_lock_before_manifest.second_recovery_already_complete": true,
+        "primary_after_manifest.existing_frozen_files_unchanged": true,
+        "primary_after_manifest.existing_manifest_prefix_unchanged": true,
+        "primary_after_manifest.keyword_expected_partial_state": true,
+        "primary_after_manifest.keyword_journal_written_before_kill": true,
+        "primary_after_manifest.keyword_sigkill_interrupted_child": true,
+        "primary_after_manifest.recovered_complete_verified": true,
+        "primary_after_manifest.second_recovery_already_complete": true,
+        "primary_after_shadow.existing_frozen_files_unchanged": true,
+        "primary_after_shadow.existing_manifest_prefix_unchanged": true,
+        "primary_after_shadow.keyword_expected_partial_state": true,
+        "primary_after_shadow.keyword_journal_written_before_kill": true,
+        "primary_after_shadow.keyword_sigkill_interrupted_child": true,
+        "primary_after_shadow.recovered_complete_verified": true,
+        "primary_after_shadow.second_recovery_already_complete": true,
+        "primary_before_shadow.existing_frozen_files_unchanged": true,
+        "primary_before_shadow.existing_manifest_prefix_unchanged": true,
+        "primary_before_shadow.keyword_expected_partial_state": true,
+        "primary_before_shadow.keyword_journal_written_before_kill": true,
+        "primary_before_shadow.keyword_sigkill_interrupted_child": true,
+        "primary_before_shadow.recovered_complete_verified": true,
+        "primary_before_shadow.second_recovery_already_complete": true,
+        "tamper_child_sigkilled": true,
+        "tampered_frozen_shadow_recovery_rejected": true
+      },
+      "checks_passed": 42,
+      "details": {
+        "path_path_after_archive_before_bundle": {
+          "actions": [
+            "write_path_timestamp_bundle"
+          ],
+          "archive_sha256": "aaf42a10af401ce0dcb36e7016d0f6535ae3a5a60cdd077e8996f74bbe2c7147",
+          "bundle_sha256": "6cbc94429bffd99b23b85d92eabf82c2d4d8151fd9443dcaf783151045ceae36",
+          "frozen_after": {
+            "2026/week-17/path_archive.json": "f6093530991a6f833578b58fb14b1b3f3fa3c54e85b9a6fc82a6b8325f2cf931"
+          },
+          "frozen_before": {
+            "2026/week-17/path_archive.json": "f6093530991a6f833578b58fb14b1b3f3fa3c54e85b9a6fc82a6b8325f2cf931"
+          },
+          "journal_exists": true,
+          "killed_by_sigkill": true,
+          "mode": "path",
+          "partial_state_matches_expected": true,
+          "returncode": -9,
+          "second_status": "already_complete",
+          "stage": "path_after_archive_before_bundle",
+          "stderr_tail": ""
+        },
+        "path_path_before_archive": {
+          "actions": [
+            "write_path_archive_record",
+            "write_path_timestamp_bundle"
+          ],
+          "archive_sha256": "72901ee27d6f10ac5181e1d784095f156743a972cc2bb11cc9e0bc5962e8e5a9",
+          "bundle_sha256": "26fbcf36f060042b49f7a8078bbc6a34244c2339233a2007943717d2e286423f",
+          "frozen_after": {
+            "2026/week-17/path_archive.json": "8cde2b6e5c4ff22ee581dc269e0c7eab6708ca004999ed540f867dcadd147928"
+          },
+          "frozen_before": {},
+          "journal_exists": true,
+          "killed_by_sigkill": true,
+          "mode": "path",
+          "partial_state_matches_expected": true,
+          "returncode": -9,
+          "second_status": "already_complete",
+          "stage": "path_before_archive",
+          "stderr_tail": ""
+        },
+        "primary_after_lock_before_manifest": {
+          "actions": [
+            "append_missing_manifest_record",
+            "write_timestamp_bundle"
+          ],
+          "bundle_sha256": "800dec6fde1c32eab264527fda2e7cc187aa56795e973f2a42df26fc29cfc2ed",
+          "frozen_after": {
+            "2026/week-17/lock.json": "be7d8d40ef20f5ce2532fd1af60e49223b7d4dedf2256f9d6b56245df6fe823a",
+            "2026/week-17/path_shadow.json": "4b4d6259d025a682dbb269ebe1d2dc75c54dc52382d15859a9998a257d40e185",
+            "archive_manifest.jsonl": "e3336f7864f0a1b849be2d7ac0c37359acb95d911b1ec32c94c76185858aeb0a"
+          },
+          "frozen_before": {
+            "2026/week-17/lock.json": "be7d8d40ef20f5ce2532fd1af60e49223b7d4dedf2256f9d6b56245df6fe823a",
+            "2026/week-17/path_shadow.json": "4b4d6259d025a682dbb269ebe1d2dc75c54dc52382d15859a9998a257d40e185"
+          },
+          "journal_exists": true,
+          "killed_by_sigkill": true,
+          "lock_sha256": "be7d8d40ef20f5ce2532fd1af60e49223b7d4dedf2256f9d6b56245df6fe823a",
+          "mode": "primary",
+          "partial_state_matches_expected": true,
+          "returncode": -9,
+          "second_status": "already_complete",
+          "stage": "after_lock_before_manifest",
+          "stderr_tail": ""
+        },
+        "primary_after_manifest": {
+          "actions": [
+            "write_timestamp_bundle"
+          ],
+          "bundle_sha256": "af0a99074cdbf803b147bccffb4693b5621959b2a8e3a29fa45af9a6b9d3f92a",
+          "frozen_after": {
+            "2026/week-17/lock.json": "a8d690c90b6d2e6c083bc65172af4ee67f28021e25b2effdd6ea14aea7745750",
+            "2026/week-17/path_shadow.json": "4b4d6259d025a682dbb269ebe1d2dc75c54dc52382d15859a9998a257d40e185",
+            "archive_manifest.jsonl": "0d524ca9a9cd63ddfe9d09ed27c3a8a81dd5afa866fe1f907a37c1ae2fb4a99c"
+          },
+          "frozen_before": {
+            "2026/week-17/lock.json": "a8d690c90b6d2e6c083bc65172af4ee67f28021e25b2effdd6ea14aea7745750",
+            "2026/week-17/path_shadow.json": "4b4d6259d025a682dbb269ebe1d2dc75c54dc52382d15859a9998a257d40e185",
+            "archive_manifest.jsonl": "0d524ca9a9cd63ddfe9d09ed27c3a8a81dd5afa866fe1f907a37c1ae2fb4a99c"
+          },
+          "journal_exists": true,
+          "killed_by_sigkill": true,
+          "lock_sha256": "a8d690c90b6d2e6c083bc65172af4ee67f28021e25b2effdd6ea14aea7745750",
+          "mode": "primary",
+          "partial_state_matches_expected": true,
+          "returncode": -9,
+          "second_status": "already_complete",
+          "stage": "after_manifest",
+          "stderr_tail": ""
+        },
+        "primary_after_shadow": {
+          "actions": [
+            "write_lock",
+            "append_manifest_record",
+            "write_timestamp_bundle"
+          ],
+          "bundle_sha256": "d1394dfbf4d8a3d357f16ac2534fd7fa43e0e66e6fd9b0fcc2393a291413f297",
+          "frozen_after": {
+            "2026/week-17/lock.json": "7ce63fef05cb59bf337a736ffabe89fa3e5aedeb432811e8c6e4f02f321dc174",
+            "2026/week-17/path_shadow.json": "4b4d6259d025a682dbb269ebe1d2dc75c54dc52382d15859a9998a257d40e185",
+            "archive_manifest.jsonl": "36d8772b7910058042ded246ff382053074d8f4555237af906cec38f2f73e187"
+          },
+          "frozen_before": {
+            "2026/week-17/path_shadow.json": "4b4d6259d025a682dbb269ebe1d2dc75c54dc52382d15859a9998a257d40e185"
+          },
+          "journal_exists": true,
+          "killed_by_sigkill": true,
+          "lock_sha256": "7ce63fef05cb59bf337a736ffabe89fa3e5aedeb432811e8c6e4f02f321dc174",
+          "mode": "primary",
+          "partial_state_matches_expected": true,
+          "returncode": -9,
+          "second_status": "already_complete",
+          "stage": "after_shadow",
+          "stderr_tail": ""
+        },
+        "primary_before_shadow": {
+          "actions": [
+            "write_path_shadow",
+            "write_lock",
+            "append_manifest_record",
+            "write_timestamp_bundle"
+          ],
+          "bundle_sha256": "a7cb95a575c3c3774e954e11f42693f6654aa90c2173c5aecad79f57026e8b4e",
+          "frozen_after": {
+            "2026/week-17/lock.json": "da3ccd6c31b70b270c3e781e9e8dbb88e23931b0c62dbf548d21301ccbfd3a38",
+            "2026/week-17/path_shadow.json": "4b4d6259d025a682dbb269ebe1d2dc75c54dc52382d15859a9998a257d40e185",
+            "archive_manifest.jsonl": "69093123d8dd28172b6d7a90c89445f413feb715d1b4302f21fa659cb57dccd8"
+          },
+          "frozen_before": {},
+          "journal_exists": true,
+          "killed_by_sigkill": true,
+          "lock_sha256": "da3ccd6c31b70b270c3e781e9e8dbb88e23931b0c62dbf548d21301ccbfd3a38",
+          "mode": "primary",
+          "partial_state_matches_expected": true,
+          "returncode": -9,
+          "second_status": "already_complete",
+          "stage": "before_shadow",
+          "stderr_tail": ""
+        },
+        "tampered_shadow": {
+          "error": "RecoveryError: existing frozen Path shadow differs from expected bytes; refusing overwrite",
+          "lock_absent": true,
+          "rejected": true,
+          "tampered_bytes_unchanged": true
+        }
+      },
+      "failed_checks": [],
+      "status": "PASS",
+      "version": "ats40-repair-sigkill-recovery-checks-1.0"
+    },
+    "ATS40-03": {
+      "check_count": 15,
+      "checks": {
+        "bare_remote_initialized": true,
+        "git_ref_registry_is_shared_remote": true,
+        "local_registry_not_shared_remote": true,
+        "multiworker_same_holder_race_all_idempotent_one_ref": true,
+        "multiworker_six_process_remote_race_one_winner": true,
+        "official_git_registry_accepted_by_policy": true,
+        "official_local_registry_rejected_by_policy": true,
+        "operational_path_official_git_registry_passes_registry_gate": true,
+        "operational_path_official_local_registry_rejected": true,
+        "operational_primary_official_git_registry_passes_registry_gate": true,
+        "operational_primary_official_local_registry_rejected": true,
+        "remote_different_digest_same_holder_conflict": true,
+        "remote_different_holder_conflict": true,
+        "remote_same_holder_same_digest_retry_idempotent": true,
+        "remote_single_ref_not_overwritten": true
+      },
+      "checks_passed": 15,
+      "details": {
+        "operational_path_git_registry_probe": {
+          "error": "OperationalGateError: official publication must not use a synthetic-marked payload",
+          "error_type": "str"
+        },
+        "operational_primary_git_registry_probe": {
+          "error": "OperationalGateError: official publication must not use a synthetic-marked payload",
+          "error_type": "str"
+        },
+        "policy": {
+          "git_policy": {
+            "local_registry_allowed_for_synthetic_only": true,
+            "official": true,
+            "official_requires_shared_remote_atomic": true,
+            "registry_kind": "git-ref-remote-atomic",
+            "remote": "/tmp/ats40_remote_res_9ls_qi0f/bare.git",
+            "shared_remote_atomic": true,
+            "version": "ats40-reservation-policy-1.0"
+          },
+          "local_error": "probe: official publication requires a shared remote atomic reservation registry (GitRefReservationRegistry); got local-file-not-remote",
+          "local_rejected": true,
+          "retry_error": null
+        },
+        "week17_race": {
+          "conflicts": 5,
+          "created": 1,
+          "refs": [
+            "refs/ats40-test-reservations/2026/week-17"
+          ],
+          "results": [
+            {
+              "holder": "worker-0",
+              "result": {
+                "error": "first-lock reservation conflict: existing holder=worker-5 digest=aaaaaaaaaaaa; requested holder=worker-0 digest=aaaaaaaaaaaa",
+                "error_type": "ReservationConflict",
+                "ok": false
+              },
+              "returncode": 0,
+              "stderr_tail": ""
+            },
+            {
+              "holder": "worker-1",
+              "result": {
+                "error": "first-lock reservation conflict: existing holder=worker-5 digest=aaaaaaaaaaaa; requested holder=worker-1 digest=aaaaaaaaaaaa",
+                "error_type": "ReservationConflict",
+                "ok": false
+              },
+              "returncode": 0,
+              "stderr_tail": ""
+            },
+            {
+              "holder": "worker-2",
+              "result": {
+                "error": "first-lock reservation conflict: existing holder=worker-5 digest=aaaaaaaaaaaa; requested holder=worker-2 digest=aaaaaaaaaaaa",
+                "error_type": "ReservationConflict",
+                "ok": false
+              },
+              "returncode": 0,
+              "stderr_tail": ""
+            },
+            {
+              "holder": "worker-3",
+              "result": {
+                "error": "first-lock reservation conflict: existing holder=worker-5 digest=aaaaaaaaaaaa; requested holder=worker-3 digest=aaaaaaaaaaaa",
+                "error_type": "ReservationConflict",
+                "ok": false
+              },
+              "returncode": 0,
+              "stderr_tail": ""
+            },
+            {
+              "holder": "worker-4",
+              "result": {
+                "error": "first-lock reservation conflict: existing holder=worker-5 digest=aaaaaaaaaaaa; requested holder=worker-4 digest=aaaaaaaaaaaa",
+                "error_type": "ReservationConflict",
+                "ok": false
+              },
+              "returncode": 0,
+              "stderr_tail": ""
+            },
+            {
+              "holder": "worker-5",
+              "result": {
+                "created": true,
+                "holder": "worker-5",
+                "lock_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "ok": true,
+                "reservation_sha256": "25ad4aac2dc17452c61b1e16b694bdb21791043f89a1838ed33f051c36bc4445",
+                "retry": false
+              },
+              "returncode": 0,
+              "stderr_tail": ""
+            }
+          ]
+        },
+        "week18_same_holder_race": {
+          "conflicts": 0,
+          "created": 1,
+          "refs": [
+            "refs/ats40-test-reservations/2026/week-17",
+            "refs/ats40-test-reservations/2026/week-18"
+          ],
+          "results": [
+            {
+              "holder": "same-holder",
+              "result": {
+                "created": false,
+                "holder": "same-holder",
+                "lock_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                "ok": true,
+                "reservation_sha256": "8d30f297e97147a4984ddd67945697c27ec86fb0e708be55cca9cd4a5c9ea108",
+                "retry": true
+              },
+              "returncode": 0,
+              "stderr_tail": ""
+            },
+            {
+              "holder": "same-holder",
+              "result": {
+                "created": false,
+                "holder": "same-holder",
+                "lock_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                "ok": true,
+                "reservation_sha256": "8d30f297e97147a4984ddd67945697c27ec86fb0e708be55cca9cd4a5c9ea108",
+                "retry": true
+              },
+              "returncode": 0,
+              "stderr_tail": ""
+            },
+            {
+              "holder": "same-holder",
+              "result": {
+                "created": false,
+                "holder": "same-holder",
+                "lock_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                "ok": true,
+                "reservation_sha256": "8d30f297e97147a4984ddd67945697c27ec86fb0e708be55cca9cd4a5c9ea108",
+                "retry": true
+              },
+              "returncode": 0,
+              "stderr_tail": ""
+            },
+            {
+              "holder": "same-holder",
+              "result": {
+                "created": true,
+                "holder": "same-holder",
+                "lock_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                "ok": true,
+                "reservation_sha256": "8d30f297e97147a4984ddd67945697c27ec86fb0e708be55cca9cd4a5c9ea108",
+                "retry": false
+              },
+              "returncode": 0,
+              "stderr_tail": ""
+            }
+          ],
+          "retries": 3,
+          "unique_reservation_sha256": [
+            "8d30f297e97147a4984ddd67945697c27ec86fb0e708be55cca9cd4a5c9ea108"
+          ]
+        }
+      },
+      "failed_checks": [],
+      "status": "PASS",
+      "version": "ats40-repair-remote-reservation-checks-1.0"
+    },
+    "ATS40-04": {
+      "check_count": 20,
+      "checks": {
+        "helper_authority_id_field_changed_rejected": true,
+        "helper_endpoint_changed_rejected": true,
+        "helper_endpoint_override_changed_rejected": true,
+        "helper_extra_authority_rejected": true,
+        "helper_missing_authority_rejected": true,
+        "helper_operator_changed_rejected": true,
+        "helper_root_changed_rejected": true,
+        "primary_and_path_authority_id_field_changed_identical_rejection": true,
+        "primary_and_path_endpoint_changed_identical_rejection": true,
+        "primary_and_path_endpoint_override_changed_identical_rejection": true,
+        "primary_and_path_extra_authority_identical_rejection": true,
+        "primary_and_path_missing_authority_identical_rejection": true,
+        "primary_and_path_operator_changed_identical_rejection": true,
+        "primary_and_path_root_changed_identical_rejection": true,
+        "receipt_anchor_operator_mismatch_rejected": true,
+        "receipt_anchor_root_der_sha256_mismatch_rejected": true,
+        "receipt_baseline_crypto_verified": true,
+        "receipt_endpoint_mismatch_rejected": true,
+        "receipt_operator_mismatch_rejected": true,
+        "shared_pinned_anchor_check_accepts_exact_production": true
+      },
+      "checks_passed": 20,
+      "details": {
+        "helper_authority_id_field_changed": {
+          "error": "primary publication: anchor authority_id mismatch for anc40_tsa_a",
+          "expected_fragment": "anchor authority_id mismatch",
+          "rejected": true
+        },
+        "helper_endpoint_changed": {
+          "error": "primary publication: pinned anchor mismatch for anc40_tsa_a: endpoint",
+          "expected_fragment": "pinned anchor mismatch for anc40_tsa_a: endpoint",
+          "rejected": true
+        },
+        "helper_endpoint_override_changed": {
+          "error": "primary publication: endpoint override rejected for pinned authority anc40_tsa_a",
+          "expected_fragment": "endpoint override rejected",
+          "rejected": true
+        },
+        "helper_extra_authority": {
+          "error": "primary publication: pinned authority set mismatch; required exactly anc40_tsa_a,anc40_tsa_b",
+          "expected_fragment": "pinned authority set mismatch",
+          "rejected": true
+        },
+        "helper_missing_authority": {
+          "error": "primary publication: pinned authority set mismatch; required exactly anc40_tsa_a,anc40_tsa_b",
+          "expected_fragment": "pinned authority set mismatch",
+          "rejected": true
+        },
+        "helper_operator_changed": {
+          "error": "primary publication: pinned anchor mismatch for anc40_tsa_a: operator",
+          "expected_fragment": "pinned anchor mismatch for anc40_tsa_a: operator",
+          "rejected": true
+        },
+        "helper_root_changed": {
+          "error": "primary publication: pinned anchor mismatch for anc40_tsa_a: root_der_sha256",
+          "expected_fragment": "pinned anchor mismatch for anc40_tsa_a: root_der_sha256",
+          "rejected": true
+        },
+        "operational_authority_id_field_changed": {
+          "issuer_calls": 0,
+          "no_files": true,
+          "path_error": "Path publication: anchor authority_id mismatch for anc40_tsa_a",
+          "primary_error": "primary publication: anchor authority_id mismatch for anc40_tsa_a",
+          "same_expected_fragment": true
+        },
+        "operational_endpoint_changed": {
+          "issuer_calls": 0,
+          "no_files": true,
+          "path_error": "Path publication: pinned anchor mismatch for anc40_tsa_a: endpoint",
+          "primary_error": "primary publication: pinned anchor mismatch for anc40_tsa_a: endpoint",
+          "same_expected_fragment": true
+        },
+        "operational_endpoint_override_changed": {
+          "issuer_calls": 0,
+          "no_files": true,
+          "path_error": "Path publication: endpoint override rejected for pinned authority anc40_tsa_a",
+          "primary_error": "primary publication: endpoint override rejected for pinned authority anc40_tsa_a",
+          "same_expected_fragment": true
+        },
+        "operational_extra_authority": {
+          "issuer_calls": 0,
+          "no_files": true,
+          "path_error": "Path publication: pinned authority set mismatch; required exactly anc40_tsa_a,anc40_tsa_b",
+          "primary_error": "primary publication: pinned authority set mismatch; required exactly anc40_tsa_a,anc40_tsa_b",
+          "same_expected_fragment": true
+        },
+        "operational_missing_authority": {
+          "issuer_calls": 0,
+          "no_files": true,
+          "path_error": "Path publication: pinned authority set mismatch; required exactly anc40_tsa_a,anc40_tsa_b",
+          "primary_error": "primary publication: pinned authority set mismatch; required exactly anc40_tsa_a,anc40_tsa_b",
+          "same_expected_fragment": true
+        },
+        "operational_operator_changed": {
+          "issuer_calls": 0,
+          "no_files": true,
+          "path_error": "Path publication: pinned anchor mismatch for anc40_tsa_a: operator",
+          "primary_error": "primary publication: pinned anchor mismatch for anc40_tsa_a: operator",
+          "same_expected_fragment": true
+        },
+        "operational_root_changed": {
+          "issuer_calls": 0,
+          "no_files": true,
+          "path_error": "Path publication: pinned anchor mismatch for anc40_tsa_a: root_der_sha256",
+          "primary_error": "primary publication: pinned anchor mismatch for anc40_tsa_a: root_der_sha256",
+          "same_expected_fragment": true
+        },
+        "receipt_anchor_operator": {
+          "error": "cryptographic receipt verification failed: receipt operator mismatch",
+          "rejected": true
+        },
+        "receipt_anchor_root_der_sha256": {
+          "error": "cryptographic receipt verification failed: receipt pinned root mismatch",
+          "rejected": true
+        },
+        "receipt_baseline_error": null,
+        "receipt_endpoint": {
+          "error": "cryptographic receipt verification failed: receipt endpoint mismatch",
+          "rejected": true
+        },
+        "receipt_operator": {
+          "error": "cryptographic receipt verification failed: receipt operator mismatch",
+          "rejected": true
+        }
+      },
+      "failed_checks": [],
+      "status": "PASS",
+      "version": "ats40-repair-anchor-parity-checks-1.0"
+    },
+    "ATS40-05": {
+      "check_count": 19,
+      "checks": {
+        "plan_week17_complete_gate_stages": true,
+        "plan_week17_exact_deadlines": true,
+        "plan_week18_complete_gate_stages": true,
+        "plan_week18_exact_deadlines": true,
+        "prior_week_missing_grade_blocks_week18": true,
+        "prior_week_verified_grade_allows_next_publication": true,
+        "runbook_exists_and_has_all_required_gates": true,
+        "week17_at_cutoff_evidence_rejected": true,
+        "week17_at_cutoff_publication_closed": true,
+        "week17_at_grading_deadline_grading_phase": true,
+        "week17_at_lock_evidence_rejected": true,
+        "week17_at_open_requires_prior_completion_no_lock": true,
+        "week17_before_window_waiting_no_lock_created": true,
+        "week17_eligible_evidence_open_accepted": true,
+        "week17_pre_window_evidence_rejected": true,
+        "week18_at_cutoff_evidence_rejected": true,
+        "week18_at_lock_evidence_rejected": true,
+        "week18_eligible_evidence_open_accepted": true,
+        "week18_pre_window_evidence_rejected": true
+      },
+      "checks_passed": 19,
+      "details": {
+        "plans": {
+          "17": {
+            "no_2027_season_outcomes": true,
+            "no_bet": "NO BET",
+            "premature_lock_created": false,
+            "research_only": true,
+            "season": 2026,
+            "stages": [
+              {
+                "gate": "Week 16 lock verified with actual receipts and Week 16 grade.json verified 16/16 before Week 17 immutable publication",
+                "name": "prior_week_completion",
+                "order": 1,
+                "prior_week": 16,
+                "required_before_publication": true
+              },
+              {
+                "all_required_sources_required": true,
+                "earliest_request_utc": "2026-12-29T04:30:00.000Z",
+                "latest_retrieval_strictly_before_lock_utc": true,
+                "missing_evidence_fails_closed_before_reservation": true,
+                "must_retrieve_strictly_before_cutoff_utc": "2026-12-30T16:00:00.000Z",
+                "name": "eligible_evidence_collection",
+                "order": 2
+              },
+              {
+                "duplicate_reservation_fails_closed": true,
+                "local_registry_allowed": "synthetic_only",
+                "name": "reservation",
+                "official_requires_shared_remote_atomic_registry": true,
+                "order": 3,
+                "registry": "ats36.reservation.GitRefReservationRegistry"
+              },
+              {
+                "actual_openssl_rfc3161_verification_required": true,
+                "boolean_timestamp_proof_rejected": true,
+                "identical_primary_and_path_pinned_checks": true,
+                "minimum_authorities": 2,
+                "minimum_operators": 2,
+                "name": "custody_and_crypto",
+                "order": 4,
+                "pinned_fields": [
+                  "authority_id",
+                  "operator",
+                  "endpoint",
+                  "root_der_sha256"
+                ]
+              },
+              {
+                "actual_publication_time_recorded": true,
+                "hard_cutoff_utc": "2026-12-30T16:00:00.000Z",
+                "immutable_first_lock_no_overwrite": true,
+                "name": "publication",
+                "order": 5,
+                "recovery_journal_required": true,
+                "target_completion_utc": "2026-12-30T15:30:00.000Z",
+                "trusted_time_rechecked_after_network_and_before_write": true
+              },
+              {
+                "archive": "ats40.archive.verify_archive_root",
+                "name": "verification",
+                "order": 6,
+                "package": "ats40.verify_package (--season 2026 --week 17)",
+                "path_archive": "ats40.archive.verify_path_archive_root",
+                "path_never_graded": true
+              },
+              {
+                "completion_buffer_minutes": 195,
+                "earliest_score_capture_utc": "2027-01-05T04:30:00.000Z",
+                "early_week_deadline_override_rejected": true,
+                "last_kickoff_utc": "2027-01-05T01:15:00.000Z",
+                "name": "grading",
+                "order": 7,
+                "path_rows_excluded_from_grading": true,
+                "premature_grading_rejected": true,
+                "requires_verified_16_of_16_final_scores": true
+              }
+            ],
+            "status": "NO BET",
+            "timeline_utc": {
+              "cutoff_utc": "2026-12-30T16:00:00.000Z",
+              "earliest_score_capture_utc": "2027-01-05T04:30:00.000Z",
+              "first_kickoff_utc": "2027-01-01T01:15:00.000Z",
+              "last_kickoff_utc": "2027-01-05T01:15:00.000Z",
+              "target_completion_utc": "2026-12-30T15:30:00.000Z",
+              "window_open_utc": "2026-12-29T04:30:00.000Z"
+            },
+            "version": "ats40-real-week-execution-plan-1.0",
+            "week": 17,
+            "week_config": {
+              "completion_buffer_minutes": 195,
+              "cutoff_utc": "2026-12-30T16:00:00.000Z",
+              "earliest_score_capture_utc": "2027-01-05T04:30:00.000Z",
+              "first_kickoff_utc": "2027-01-01T01:15:00.000Z",
+              "last_kickoff_utc": "2027-01-05T01:15:00.000Z",
+              "target_completion_utc": "2026-12-30T15:30:00.000Z",
+              "window_open_utc": "2026-12-29T04:30:00.000Z"
+            }
+          },
+          "18": {
+            "no_2027_season_outcomes": true,
+            "no_bet": "NO BET",
+            "premature_lock_created": false,
+            "research_only": true,
+            "season": 2026,
+            "stages": [
+              {
+                "gate": "Week 17 lock verified with actual receipts and Week 17 grade.json verified 16/16 before Week 18 immutable publication",
+                "name": "prior_week_completion",
+                "order": 1,
+                "prior_week": 17,
+                "required_before_publication": true
+              },
+              {
+                "all_required_sources_required": true,
+                "earliest_request_utc": "2027-01-05T04:30:00.000Z",
+                "latest_retrieval_strictly_before_lock_utc": true,
+                "missing_evidence_fails_closed_before_reservation": true,
+                "must_retrieve_strictly_before_cutoff_utc": "2027-01-06T16:00:00.000Z",
+                "name": "eligible_evidence_collection",
+                "order": 2
+              },
+              {
+                "duplicate_reservation_fails_closed": true,
+                "local_registry_allowed": "synthetic_only",
+                "name": "reservation",
+                "official_requires_shared_remote_atomic_registry": true,
+                "order": 3,
+                "registry": "ats36.reservation.GitRefReservationRegistry"
+              },
+              {
+                "actual_openssl_rfc3161_verification_required": true,
+                "boolean_timestamp_proof_rejected": true,
+                "identical_primary_and_path_pinned_checks": true,
+                "minimum_authorities": 2,
+                "minimum_operators": 2,
+                "name": "custody_and_crypto",
+                "order": 4,
+                "pinned_fields": [
+                  "authority_id",
+                  "operator",
+                  "endpoint",
+                  "root_der_sha256"
+                ]
+              },
+              {
+                "actual_publication_time_recorded": true,
+                "hard_cutoff_utc": "2027-01-06T16:00:00.000Z",
+                "immutable_first_lock_no_overwrite": true,
+                "name": "publication",
+                "order": 5,
+                "recovery_journal_required": true,
+                "target_completion_utc": "2027-01-06T15:30:00.000Z",
+                "trusted_time_rechecked_after_network_and_before_write": true
+              },
+              {
+                "archive": "ats40.archive.verify_archive_root",
+                "name": "verification",
+                "order": 6,
+                "package": "ats40.verify_package (--season 2026 --week 18)",
+                "path_archive": "ats40.archive.verify_path_archive_root",
+                "path_never_graded": true
+              },
+              {
+                "completion_buffer_minutes": 195,
+                "earliest_score_capture_utc": "2027-01-10T21:15:00.000Z",
+                "early_week_deadline_override_rejected": true,
+                "last_kickoff_utc": "2027-01-10T18:00:00.000Z",
+                "name": "grading",
+                "order": 7,
+                "path_rows_excluded_from_grading": true,
+                "premature_grading_rejected": true,
+                "requires_verified_16_of_16_final_scores": true
+              }
+            ],
+            "status": "NO BET",
+            "timeline_utc": {
+              "cutoff_utc": "2027-01-06T16:00:00.000Z",
+              "earliest_score_capture_utc": "2027-01-10T21:15:00.000Z",
+              "first_kickoff_utc": "2027-01-10T18:00:00.000Z",
+              "last_kickoff_utc": "2027-01-10T18:00:00.000Z",
+              "target_completion_utc": "2027-01-06T15:30:00.000Z",
+              "window_open_utc": "2027-01-05T04:30:00.000Z"
+            },
+            "version": "ats40-real-week-execution-plan-1.0",
+            "week": 18,
+            "week_config": {
+              "completion_buffer_minutes": 195,
+              "cutoff_utc": "2027-01-06T16:00:00.000Z",
+              "earliest_score_capture_utc": "2027-01-10T21:15:00.000Z",
+              "first_kickoff_utc": "2027-01-10T18:00:00.000Z",
+              "last_kickoff_utc": "2027-01-10T18:00:00.000Z",
+              "target_completion_utc": "2027-01-06T15:30:00.000Z",
+              "window_open_utc": "2027-01-05T04:30:00.000Z"
+            }
+          }
+        },
+        "prior_week": {
+          "completed": {
+            "grade_path": "/tmp/ats40_ready_idt6gyv1/package_w17/artifacts/archive/2026/week-17/grade.json",
+            "grade_recomputed_from_store": true,
+            "grade_summary": {
+              "graded_at_utc": "2027-01-05T04:35:00.000Z",
+              "metrics": 8,
+              "no_2027": true,
+              "no_bet": "NO BET",
+              "path_rows": 0,
+              "results": 128,
+              "scores_retrieved_at_utc": "2027-01-05T04:30:00.000Z"
+            },
+            "human_evidence_review_implied": false,
+            "no_2027": true,
+            "no_bet": "NO BET",
+            "prior_week": 17,
+            "prior_week_completed": true,
+            "prior_week_lock_sha256": "ad2e86a967170c061bcaee02410acac0ad8953b0ee77a41924af24fa73c18c03",
+            "prior_week_required": true,
+            "season": 2026,
+            "version": "ats40-prior-week-completion-1.0",
+            "week": 18
+          },
+          "grade_sha256": "7ef91c0419f49fd1649b75e32a06803e79b4018f1dd077c679e543601b6b0603",
+          "missing_grade_error": "ReadinessError: prior Week 17 is not completed: grade.json missing"
+        },
+        "runbook": {
+          "exists": true,
+          "missing_tokens": [],
+          "path": "/workspace/chats/7ea56122bc2648ad4a96f3a9/forecastedge-ats40-commitment-security-repair/research/spreads/ats40/WEEK17_WEEK18_RUNBOOK.md"
+        },
+        "week17_evidence_boundaries": {
+          "at_cutoff": "ReadinessError: locked_at_utc must be strictly before fixed cutoff",
+          "at_lock": "ReadinessError: evidence must be retrieved strictly before lock time",
+          "before": "ReadinessError: evidence request is before the fixed week window opens",
+          "ok": {
+            "cutoff_utc": "2026-12-30T16:00:00.000Z",
+            "eligible": true,
+            "locked_at_utc": "2026-12-29T22:15:00.000Z",
+            "post_cutoff_evidence_rejected": true,
+            "post_lock_evidence_rejected": true,
+            "pre_window_evidence_rejected": true,
+            "requested_at_utc": "2026-12-29T04:30:00.000Z",
+            "retrieved_at_utc": "2026-12-29T04:30:00.000Z",
+            "season": 2026,
+            "version": "ats40-evidence-eligibility-1.0",
+            "week": 17,
+            "window_open_utc": "2026-12-29T04:30:00.000Z"
+          }
+        },
+        "week17_readiness": {
+          "after_cutoff_phase": "AWAITING_FINAL_SCORES",
+          "at_open": {
+            "phase": "PUBLICATION_WINDOW_OPEN",
+            "prior_week": {
+              "checked": false,
+              "completed": false,
+              "reason": "not evaluated without archive root and anchors",
+              "required": true
+            },
+            "ready_to_publish_now": false,
+            "reasons": [
+              "prior-week completion gate not passed"
+            ]
+          },
+          "before_window": {
+            "files_created": [],
+            "phase": "WAITING_FOR_PUBLICATION_WINDOW",
+            "premature_lock_created": false,
+            "ready_to_publish_now": false,
+            "reasons": [
+              "fixed week window opens at 2026-12-29T04:30:00.000Z"
+            ]
+          },
+          "grading_phase": "GRADING_WINDOW_OPEN"
+        },
+        "week18_evidence_boundaries": {
+          "at_cutoff": "ReadinessError: locked_at_utc must be strictly before fixed cutoff",
+          "at_lock": "ReadinessError: evidence must be retrieved strictly before lock time",
+          "before": "ReadinessError: evidence request is before the fixed week window opens",
+          "ok": {
+            "cutoff_utc": "2027-01-06T16:00:00.000Z",
+            "eligible": true,
+            "locked_at_utc": "2027-01-05T22:15:00.000Z",
+            "post_cutoff_evidence_rejected": true,
+            "post_lock_evidence_rejected": true,
+            "pre_window_evidence_rejected": true,
+            "requested_at_utc": "2027-01-05T04:30:00.000Z",
+            "retrieved_at_utc": "2027-01-05T04:30:00.000Z",
+            "season": 2026,
+            "version": "ats40-evidence-eligibility-1.0",
+            "week": 18,
+            "window_open_utc": "2027-01-05T04:30:00.000Z"
+          }
+        }
+      },
+      "failed_checks": [],
+      "status": "PASS",
+      "version": "ats40-repair-week-readiness-checks-1.0"
+    }
+  },
+  "research_only": true,
+  "status": "PASS",
+  "version": "ats40-repair-checks-1.0"
+}
