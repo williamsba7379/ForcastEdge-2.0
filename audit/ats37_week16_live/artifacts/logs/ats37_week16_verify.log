@@ -1,0 +1,40 @@
+{
+  "complete_binding_verified": true,
+  "human_evidence_review_status": "NOT_PERFORMED",
+  "independent_human_evidence_review": false,
+  "independent_timestamp_proof": true,
+  "locks": [
+    "2026/week-16/lock.json"
+  ],
+  "manifest_head_sha256": "00b6463dcc91ca437f989e0aaa94b55f4656210c69e936715670a3660be5a13e",
+  "path_shadows": 1,
+  "records": 1,
+  "timestamp_bundles": 1,
+  "verified_locks": [
+    {
+      "binding_components": {
+        "evidence_manifest_sha256": "68d29948861990b3062ee3d7d0ca1adadb0e48bda761482795d8c090fdd02de2",
+        "feature_snapshot_sha256": "84de56ca57d61be48e40939e7f867aef6c9d4c6af326f6174dda259670cdeb15",
+        "game_ids_sha256": "f6ea9274727e01642aea539e8cc1cdadc1e16a1fb16c33e872c5d4ed2ec2715a",
+        "market_snapshot_sha256": "4d705c9d72f80e8ea9da8d1b5d5e2209bcd8d995b243c542f010c368cb2bf758",
+        "model_versions_sha256": "91991e8a6a8d64a0bc9d9ec13441acd602f0699f78a260ac429ced5ae7edb0bc",
+        "path_shadow_sha256": "d9fb2632d2b16af83f5f003a6f2288e031ed56d17f032fcacd729e1a12f747db",
+        "schedule_sha256": "a4f7f981af603c04dc4eeb565f6f531cc35636c606eb294e7bf6899becfa04ee"
+      },
+      "binding_sha256": "6f6b92d3c4fcba1b789371db113412eb21c7065b375df44ca70d3ccda9301cc3",
+      "bundle_sha256": "0c000fe59929c99e6b8370f8f02999ad28817a8d3d97985de7f8bcc1f275b064",
+      "distinct_authorities": 2,
+      "distinct_operators": 2,
+      "gen_times": [
+        "2026-12-23T08:56:41.364Z",
+        "2026-12-23T08:56:41.000Z"
+      ],
+      "lock_path": "2026/week-16/lock.json",
+      "lock_sha256": "c881477172ecea5c7111993c27f7d12989df1b371f550b7673082a50d21c77d9",
+      "path_shadow_sha256": "d9fb2632d2b16af83f5f003a6f2288e031ed56d17f032fcacd729e1a12f747db",
+      "receipt_count": 2,
+      "season": 2026,
+      "week": 16
+    }
+  ]
+}

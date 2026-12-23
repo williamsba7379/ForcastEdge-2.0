@@ -1,0 +1,199 @@
+{
+  "archive_path": "../../../scratch/ats37_week16_path_archive/2026/week-16/path_archive.json",
+  "archive_sha256": "f1b40577f5d43482ff1181479da73ab1463c3a1f87624aef1402eba707c6abf5",
+  "binding_sha256": "2a573ae1142047f231aebed4a292f55481fdf397cd7eea41ef7b74ad3cccf835",
+  "bundle_sha256": "3d2672757ec1d5a9b89cfdaaaf2cf8d85027b46bac88938c1da74e597849dcd1",
+  "fallback": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "authority_id": "freetsa",
+        "error": null,
+        "gen_time_utc": "2026-12-23T08:56:57.509Z",
+        "operator": "Free TSA",
+        "serial": "0B118C9B",
+        "status": "verified"
+      },
+      {
+        "attempt": 1,
+        "authority_id": "digicert",
+        "error": null,
+        "gen_time_utc": "2026-12-23T08:56:57.000Z",
+        "operator": "DigiCert, Inc.",
+        "serial": "A67E7FC0417690EF755BAFD1C0E5BD9B",
+        "status": "verified"
+      }
+    ],
+    "failed_authorities": [],
+    "used": false,
+    "verified_authorities": [
+      "freetsa",
+      "digicert"
+    ],
+    "verified_operators": [
+      "Free TSA",
+      "DigiCert, Inc."
+    ]
+  },
+  "human_evidence_review_status": "NOT_PERFORMED",
+  "included_in_grading": false,
+  "independent_human_evidence_review": false,
+  "independent_timestamp_proof": true,
+  "no_bet": "NO BET",
+  "operational_gate": {
+    "evidence": {
+      "all_evidence_before_cutoff": true,
+      "all_evidence_before_lock": true,
+      "all_evidence_in_window": true,
+      "captured_classes": [
+        "defensive_disruption",
+        "injury",
+        "market",
+        "offensive_line",
+        "qb",
+        "weather"
+      ],
+      "manifest_sha256": "68d29948861990b3062ee3d7d0ca1adadb0e48bda761482795d8c090fdd02de2",
+      "missing_classes": [],
+      "sources": 16
+    },
+    "window": {
+      "action": "Path archive reservation and publication",
+      "cutoff_utc": "2026-12-23T16:00:00.000Z",
+      "deadline_extension_allowed": false,
+      "now_utc": "2026-12-23T08:56:55.000Z",
+      "retrospective_lock_allowed": false,
+      "window_open_utc": "2026-12-22T04:30:00.000Z"
+    }
+  },
+  "path_predictions": 32,
+  "path_shadow_graded": false,
+  "path_shadow_sha256": "d9fb2632d2b16af83f5f003a6f2288e031ed56d17f032fcacd729e1a12f747db",
+  "reservation": {
+    "holder": "ats37-path-week16",
+    "key": "2026/week-16",
+    "lock_sha256": "2a573ae1142047f231aebed4a292f55481fdf397cd7eea41ef7b74ad3cccf835",
+    "metadata": {
+      "archive_sha256": "f1b40577f5d43482ff1181479da73ab1463c3a1f87624aef1402eba707c6abf5",
+      "path_shadow_sha256": "d9fb2632d2b16af83f5f003a6f2288e031ed56d17f032fcacd729e1a12f747db",
+      "purpose": "PATH_RESEARCH_ARCHIVE_TIMESTAMP_PROOF_NOT_A_LOCK",
+      "separate_research_archive": true,
+      "synthetic_only": false
+    },
+    "no_bet": "NO BET",
+    "note": "Atomic research-only first-lock reservation. The same holder and digest may retry; different digest or holder is rejected.",
+    "research_only": true,
+    "reservation_sha256": "ff521f02e0659ab4ab5bf41048d71a5ee2ab3bc74b798939ab7d85f8d6336a0a",
+    "reserved_at_utc": "2026-12-23T08:56:55.000Z",
+    "season": 2026,
+    "version": "ats36-reservation-1.0",
+    "week": 16
+  },
+  "reservation_outcome": {
+    "created": true,
+    "retry": false
+  },
+  "timestamps_path": "../../../scratch/ats37_week16_path_archive/2026/week-16/timestamps.json",
+  "verification": {
+    "archive_sha256": "f1b40577f5d43482ff1181479da73ab1463c3a1f87624aef1402eba707c6abf5",
+    "binding_sha256": "2a573ae1142047f231aebed4a292f55481fdf397cd7eea41ef7b74ad3cccf835",
+    "game_ids": [
+      "2026_16_ARI_NO",
+      "2026_16_BUF_DEN",
+      "2026_16_CAR_PIT",
+      "2026_16_CIN_IND",
+      "2026_16_CLE_BAL",
+      "2026_16_GB_CHI",
+      "2026_16_HOU_PHI",
+      "2026_16_JAX_DAL",
+      "2026_16_LAC_MIA",
+      "2026_16_LA_SEA",
+      "2026_16_NE_NYJ",
+      "2026_16_NYG_DET",
+      "2026_16_SF_KC",
+      "2026_16_TB_ATL",
+      "2026_16_TEN_LV",
+      "2026_16_WAS_MIN"
+    ],
+    "graded": false,
+    "included_in_grading": false,
+    "no_2027": true,
+    "no_bet": "NO BET",
+    "original_2027_protocol_preserved": true,
+    "path_predictions": 32,
+    "path_shadow_sha256": "d9fb2632d2b16af83f5f003a6f2288e031ed56d17f032fcacd729e1a12f747db",
+    "research_only": true,
+    "season": 2026,
+    "separate_from_locked_ats34_archive": true,
+    "source_lock_sha256": "c881477172ecea5c7111993c27f7d12989df1b371f550b7673082a50d21c77d9",
+    "synthetic_only": false,
+    "timestamp_custody": {
+      "archive_sha256": "f1b40577f5d43482ff1181479da73ab1463c3a1f87624aef1402eba707c6abf5",
+      "binding_sha256": "2a573ae1142047f231aebed4a292f55481fdf397cd7eea41ef7b74ad3cccf835",
+      "bundle_sha256": "3d2672757ec1d5a9b89cfdaaaf2cf8d85027b46bac88938c1da74e597849dcd1",
+      "custody": {
+        "binding_sha256": "2a573ae1142047f231aebed4a292f55481fdf397cd7eea41ef7b74ad3cccf835",
+        "cutoff_utc": "2026-12-23T16:00:00.000Z",
+        "distinct_authorities": 2,
+        "distinct_operators": 2,
+        "human_evidence_review_status": "NOT_PERFORMED",
+        "independent_human_evidence_review": false,
+        "independent_timestamp_proof": true,
+        "not_before_utc": "2026-12-23T08:56:10.000Z",
+        "note": "Independent RFC3161 timestamp proof for the separate Path research archive only. Not human evidence review and not a graded prediction.",
+        "purpose": "PATH_RESEARCH_ARCHIVE_TIMESTAMP_PROOF_NOT_A_LOCK",
+        "receipt_count": 2,
+        "receipts": [
+          {
+            "anchor_root_der_sha256": "a6379e7cecc05faa3cbf076013d745e327bbbaa38c0b9af22469d4701d18aabc",
+            "authority_id": "freetsa",
+            "endpoint": "https://freetsa.org/tsr",
+            "gen_time_utc": "2026-12-23T08:56:57.509Z",
+            "operator": "Free TSA",
+            "response_sha256": "b1519b4041b3fce3d6df14f1f0e5c8cb9866aa407d464b55d5c6a6a4783d56a4",
+            "serial": "0B118C9B",
+            "signer_cert_der_sha256": "32e841a95cc1164101ffde41298ef2fc75c1c4372ef095e88a6bbd47dfb191fc"
+          },
+          {
+            "anchor_root_der_sha256": "552f7bdcf1a7af9e6ce672017f4f12abf77240c78e761ac203d1d9d20ac89988",
+            "authority_id": "digicert",
+            "endpoint": "http://timestamp.digicert.com",
+            "gen_time_utc": "2026-12-23T08:56:57.000Z",
+            "operator": "DigiCert, Inc.",
+            "response_sha256": "2c31257f1ad290f1a717e9792cd2662dbbfdd2ed10de5250ad7462f97078541c",
+            "serial": "A67E7FC0417690EF755BAFD1C0E5BD9B",
+            "signer_cert_der_sha256": "2da09da7f4131f9fe72db6c5e6e9c9656755af043f1ea742cc0d2120e141ebfc"
+          }
+        ],
+        "verified": true,
+        "version": "ats37-path-timestamp-custody-1.0"
+      },
+      "human_evidence_review_status": "NOT_PERFORMED",
+      "independent_human_evidence_review": false,
+      "independent_timestamp_proof": true,
+      "no_bet": "NO BET",
+      "purpose": "PATH_RESEARCH_ARCHIVE_TIMESTAMP_PROOF_NOT_A_LOCK",
+      "reservation": {
+        "holder": "ats37-path-week16",
+        "key": "2026/week-16",
+        "lock_sha256": "2a573ae1142047f231aebed4a292f55481fdf397cd7eea41ef7b74ad3cccf835",
+        "metadata": {
+          "archive_sha256": "f1b40577f5d43482ff1181479da73ab1463c3a1f87624aef1402eba707c6abf5",
+          "path_shadow_sha256": "d9fb2632d2b16af83f5f003a6f2288e031ed56d17f032fcacd729e1a12f747db",
+          "purpose": "PATH_RESEARCH_ARCHIVE_TIMESTAMP_PROOF_NOT_A_LOCK",
+          "separate_research_archive": true,
+          "synthetic_only": false
+        },
+        "no_bet": "NO BET",
+        "note": "Atomic research-only first-lock reservation. The same holder and digest may retry; different digest or holder is rejected.",
+        "research_only": true,
+        "reservation_sha256": "ff521f02e0659ab4ab5bf41048d71a5ee2ab3bc74b798939ab7d85f8d6336a0a",
+        "reserved_at_utc": "2026-12-23T08:56:55.000Z",
+        "season": 2026,
+        "version": "ats36-reservation-1.0",
+        "week": 16
+      }
+    },
+    "week": 16
+  }
+}

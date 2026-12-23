@@ -1,0 +1,60 @@
+{
+  "results": [
+    {
+      "bytes": 3254,
+      "seq": 1,
+      "sha256": "859334abafd78fe37b3258d3d9f24583220b843f8ac9f42935630666adbb0092",
+      "source_id": "nfldata_games_commits",
+      "status": "ok"
+    },
+    {
+      "bytes": 2197771,
+      "seq": 2,
+      "sha256": "2c97b2236e447efc3ba3742e5f535e723a034b87c96409cc6c64883ef3b1b6ca",
+      "source_id": "nfldata_games_raw",
+      "status": "ok"
+    },
+    {
+      "bytes": 2747,
+      "seq": 3,
+      "sha256": "d56c6edf6d31e788339c0f5eb144a869038571ee115342e34e5e2413b7c46f85",
+      "source_id": "open_meteo_forecast",
+      "status": "ok"
+    },
+    {
+      "bytes": 107687,
+      "seq": 4,
+      "sha256": "af4682c091b4768405b6980e2cf360225be397f9a1f65f38131dfd8494d88830",
+      "source_id": "nflverse_injuries_2026",
+      "status": "ok"
+    },
+    {
+      "bytes": 18220175,
+      "seq": 5,
+      "sha256": "4c3a8592e4750916c602cff7af9c1ecc674d35b1da9451f08cff5ad2339fafc0",
+      "source_id": "nflverse_depth_charts_2026",
+      "status": "ok"
+    },
+    {
+      "bytes": 688487,
+      "seq": 6,
+      "sha256": "1613c3c151d4862493c6cbcc47cf9e8fbcbc961c62a4d6ae73fd332bfe42b428",
+      "source_id": "nflverse_weekly_rosters_2026",
+      "status": "ok"
+    },
+    {
+      "bytes": 1006198,
+      "seq": 7,
+      "sha256": "7e5319109e805d0901ffe1f862234de4ecaf79bf1d6cef9e3f1a8f5198565c5b",
+      "source_id": "nflverse_stats_player_week_2026",
+      "status": "ok"
+    },
+    {
+      "bytes": 60729,
+      "seq": 8,
+      "sha256": "089a0538318b43f52be5f9cf57266eba3e7edf722017feebf441afe375a08ccb",
+      "source_id": "nflverse_stats_team_week_2026",
+      "status": "ok"
+    }
+  ]
+}

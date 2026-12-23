@@ -1,0 +1,181 @@
+{
+  "human_evidence_review_status": "NOT_PERFORMED",
+  "independent_human_evidence_review": false,
+  "independent_timestamp_proof": true,
+  "no_bet": "NO BET",
+  "operational_gate": {
+    "evidence": {
+      "all_evidence_before_cutoff": true,
+      "all_evidence_before_lock": true,
+      "all_evidence_in_window": true,
+      "captured_classes": [
+        "defensive_disruption",
+        "injury",
+        "market",
+        "offensive_line",
+        "qb",
+        "weather"
+      ],
+      "manifest_sha256": "68d29948861990b3062ee3d7d0ca1adadb0e48bda761482795d8c090fdd02de2",
+      "missing_classes": [],
+      "sources": 16
+    },
+    "window": {
+      "action": "reservation and lock publication",
+      "cutoff_utc": "2026-12-23T16:00:00.000Z",
+      "deadline_extension_allowed": false,
+      "now_utc": "2026-12-23T08:56:39.000Z",
+      "retrospective_lock_allowed": false,
+      "window_open_utc": "2026-12-22T04:30:00.000Z"
+    }
+  },
+  "verification": {
+    "complete_binding_verified": true,
+    "human_evidence_review_status": "NOT_PERFORMED",
+    "independent_human_evidence_review": false,
+    "independent_timestamp_proof": true,
+    "locks": [
+      "2026/week-16/lock.json"
+    ],
+    "manifest_head_sha256": "00b6463dcc91ca437f989e0aaa94b55f4656210c69e936715670a3660be5a13e",
+    "path_shadows": 1,
+    "records": 1,
+    "timestamp_bundles": 1,
+    "verified_locks": [
+      {
+        "binding_components": {
+          "evidence_manifest_sha256": "68d29948861990b3062ee3d7d0ca1adadb0e48bda761482795d8c090fdd02de2",
+          "feature_snapshot_sha256": "84de56ca57d61be48e40939e7f867aef6c9d4c6af326f6174dda259670cdeb15",
+          "game_ids_sha256": "f6ea9274727e01642aea539e8cc1cdadc1e16a1fb16c33e872c5d4ed2ec2715a",
+          "market_snapshot_sha256": "4d705c9d72f80e8ea9da8d1b5d5e2209bcd8d995b243c542f010c368cb2bf758",
+          "model_versions_sha256": "91991e8a6a8d64a0bc9d9ec13441acd602f0699f78a260ac429ced5ae7edb0bc",
+          "path_shadow_sha256": "d9fb2632d2b16af83f5f003a6f2288e031ed56d17f032fcacd729e1a12f747db",
+          "schedule_sha256": "a4f7f981af603c04dc4eeb565f6f531cc35636c606eb294e7bf6899becfa04ee"
+        },
+        "binding_sha256": "6f6b92d3c4fcba1b789371db113412eb21c7065b375df44ca70d3ccda9301cc3",
+        "bundle_sha256": "0c000fe59929c99e6b8370f8f02999ad28817a8d3d97985de7f8bcc1f275b064",
+        "distinct_authorities": 2,
+        "distinct_operators": 2,
+        "gen_times": [
+          "2026-12-23T08:56:41.364Z",
+          "2026-12-23T08:56:41.000Z"
+        ],
+        "lock_path": "2026/week-16/lock.json",
+        "lock_sha256": "c881477172ecea5c7111993c27f7d12989df1b371f550b7673082a50d21c77d9",
+        "path_shadow_sha256": "d9fb2632d2b16af83f5f003a6f2288e031ed56d17f032fcacd729e1a12f747db",
+        "receipt_count": 2,
+        "season": 2026,
+        "week": 16
+      }
+    ]
+  },
+  "written": {
+    "binding_sha256": "6f6b92d3c4fcba1b789371db113412eb21c7065b375df44ca70d3ccda9301cc3",
+    "bundle_sha256": "0c000fe59929c99e6b8370f8f02999ad28817a8d3d97985de7f8bcc1f275b064",
+    "custody": {
+      "binding_sha256": "6f6b92d3c4fcba1b789371db113412eb21c7065b375df44ca70d3ccda9301cc3",
+      "cutoff_utc": "2026-12-23T16:00:00.000Z",
+      "distinct_authorities": 2,
+      "distinct_operators": 2,
+      "human_evidence_review_status": "NOT_PERFORMED",
+      "independent_human_evidence_review": false,
+      "independent_timestamp_proof": true,
+      "not_before_utc": "2026-12-23T08:56:10.000Z",
+      "note": "Independent RFC3161 timestamp proof only. It does not prove independent human review of evidence quality or source accuracy.",
+      "receipt_count": 2,
+      "receipts": [
+        {
+          "anchor_root_der_sha256": "a6379e7cecc05faa3cbf076013d745e327bbbaa38c0b9af22469d4701d18aabc",
+          "authority_id": "freetsa",
+          "endpoint": "https://freetsa.org/tsr",
+          "gen_time_utc": "2026-12-23T08:56:41.364Z",
+          "operator": "Free TSA",
+          "response_sha256": "22eaaf1aa18f0b3425596c053327344a7dee478b48707979479287958a07ecd7",
+          "serial": "0B118C52",
+          "signer_cert_der_sha256": "32e841a95cc1164101ffde41298ef2fc75c1c4372ef095e88a6bbd47dfb191fc"
+        },
+        {
+          "anchor_root_der_sha256": "552f7bdcf1a7af9e6ce672017f4f12abf77240c78e761ac203d1d9d20ac89988",
+          "authority_id": "digicert",
+          "endpoint": "http://timestamp.digicert.com",
+          "gen_time_utc": "2026-12-23T08:56:41.000Z",
+          "operator": "DigiCert, Inc.",
+          "response_sha256": "c928c3fe534310d623ae539a5d53315d4865a971765344d4abb465f2b5920a7a",
+          "serial": "EB218D4B1705207B6723F378D93CF4C6",
+          "signer_cert_der_sha256": "2da09da7f4131f9fe72db6c5e6e9c9656755af043f1ea742cc0d2120e141ebfc"
+        }
+      ],
+      "verified": true,
+      "version": "ats35-timestamp-custody-1.0"
+    },
+    "fallback": {
+      "attempts": [
+        {
+          "attempt": 1,
+          "authority_id": "freetsa",
+          "error": null,
+          "gen_time_utc": "2026-12-23T08:56:41.364Z",
+          "operator": "Free TSA",
+          "serial": "0B118C52",
+          "status": "verified"
+        },
+        {
+          "attempt": 1,
+          "authority_id": "digicert",
+          "error": null,
+          "gen_time_utc": "2026-12-23T08:56:41.000Z",
+          "operator": "DigiCert, Inc.",
+          "serial": "EB218D4B1705207B6723F378D93CF4C6",
+          "status": "verified"
+        }
+      ],
+      "failed_authorities": [],
+      "preferred_order": [
+        "freetsa",
+        "digicert",
+        "sectigo",
+        "globalsign"
+      ],
+      "retries": 2,
+      "used": false,
+      "verified_authorities": [
+        "freetsa",
+        "digicert"
+      ],
+      "verified_operators": [
+        "Free TSA",
+        "DigiCert, Inc."
+      ]
+    },
+    "human_evidence_review_status": "NOT_PERFORMED",
+    "independent_human_evidence_review": false,
+    "independent_timestamp_proof": true,
+    "lock_path": "../../../scratch/ats37_week16_archive/2026/week-16/lock.json",
+    "lock_sha256": "c881477172ecea5c7111993c27f7d12989df1b371f550b7673082a50d21c77d9",
+    "path_shadow_path": "../../../scratch/ats37_week16_archive/2026/week-16/path_shadow.json",
+    "path_shadow_sha256": "d9fb2632d2b16af83f5f003a6f2288e031ed56d17f032fcacd729e1a12f747db",
+    "reservation": {
+      "holder": "ats37-week16-primary",
+      "key": "2026/week-16",
+      "lock_sha256": "c881477172ecea5c7111993c27f7d12989df1b371f550b7673082a50d21c77d9",
+      "metadata": {
+        "binding_sha256": "6f6b92d3c4fcba1b789371db113412eb21c7065b375df44ca70d3ccda9301cc3",
+        "path_shadow_sha256": "d9fb2632d2b16af83f5f003a6f2288e031ed56d17f032fcacd729e1a12f747db"
+      },
+      "no_bet": "NO BET",
+      "note": "Atomic research-only first-lock reservation. The same holder and digest may retry; different digest or holder is rejected.",
+      "research_only": true,
+      "reservation_sha256": "8b6ad1905e7fe56d6bb4904ef09d8b36bccfd5f1eb1f8fd0d1202ce7a5ace4c8",
+      "reserved_at_utc": "2026-12-23T08:56:39.000Z",
+      "season": 2026,
+      "version": "ats36-reservation-1.0",
+      "week": 16
+    },
+    "reservation_outcome": {
+      "conflict": false,
+      "created": true,
+      "retry": false
+    },
+    "timestamps_path": "../../../scratch/ats37_week16_archive/2026/week-16/timestamps.json"
+  }
+}

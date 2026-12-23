@@ -1,0 +1,69 @@
+{
+  "all_passed": true,
+  "results": [
+    {
+      "authority_id": "freetsa",
+      "gen_time_utc": "2026-12-23T08:56:41.364Z",
+      "label": "secondary",
+      "openssl_cms_output": "CMS Verification successful",
+      "openssl_cms_verify": true,
+      "openssl_ts_output": "Verification: OK\nUsing configuration from /usr/lib/ssl/openssl.cnf",
+      "openssl_ts_verify": true,
+      "operator": "Free TSA",
+      "query_sha256": "7f478e6c1c107d0d6c0f03749886d53288cab81a5c9cdfd8ec340db67370d4df",
+      "request_file": "secondary_0_freetsa/request.tsq",
+      "response_file": "secondary_0_freetsa/response.tsr",
+      "response_sha256": "22eaaf1aa18f0b3425596c053327344a7dee478b48707979479287958a07ecd7",
+      "serial": "0B118C52",
+      "token_sha256": "6e042b857ba341fbb6aeaf4749320bf5e8e882ac29e31f38798dcd1eeb9bbaed"
+    },
+    {
+      "authority_id": "digicert",
+      "gen_time_utc": "2026-12-23T08:56:41.000Z",
+      "label": "secondary",
+      "openssl_cms_output": "CMS Verification successful",
+      "openssl_cms_verify": true,
+      "openssl_ts_output": "Verification: OK\nUsing configuration from /usr/lib/ssl/openssl.cnf",
+      "openssl_ts_verify": true,
+      "operator": "DigiCert, Inc.",
+      "query_sha256": "59f547a4b038edd0fdbf2900d25640e0c6c1a3160b8a45bbd37585466ec0877d",
+      "request_file": "secondary_1_digicert/request.tsq",
+      "response_file": "secondary_1_digicert/response.tsr",
+      "response_sha256": "c928c3fe534310d623ae539a5d53315d4865a971765344d4abb465f2b5920a7a",
+      "serial": "EB218D4B1705207B6723F378D93CF4C6",
+      "token_sha256": "48e7808fca04f5b868708c8554be0d47b5a12a215583d99b46bb7817c86fccf8"
+    },
+    {
+      "authority_id": "freetsa",
+      "gen_time_utc": "2026-12-23T08:56:57.509Z",
+      "label": "path",
+      "openssl_cms_output": "CMS Verification successful",
+      "openssl_cms_verify": true,
+      "openssl_ts_output": "Verification: OK\nUsing configuration from /usr/lib/ssl/openssl.cnf",
+      "openssl_ts_verify": true,
+      "operator": "Free TSA",
+      "query_sha256": "e0264f9c0ee707e72e96ae8479229e29f2060ac3adb1fc24057f67c922b38646",
+      "request_file": "path_0_freetsa/request.tsq",
+      "response_file": "path_0_freetsa/response.tsr",
+      "response_sha256": "b1519b4041b3fce3d6df14f1f0e5c8cb9866aa407d464b55d5c6a6a4783d56a4",
+      "serial": "0B118C9B",
+      "token_sha256": "8537deb7c2f86941fdcdc7cd658f193abe4e806d08206536675def91fe585523"
+    },
+    {
+      "authority_id": "digicert",
+      "gen_time_utc": "2026-12-23T08:56:57.000Z",
+      "label": "path",
+      "openssl_cms_output": "CMS Verification successful",
+      "openssl_cms_verify": true,
+      "openssl_ts_output": "Verification: OK\nUsing configuration from /usr/lib/ssl/openssl.cnf",
+      "openssl_ts_verify": true,
+      "operator": "DigiCert, Inc.",
+      "query_sha256": "27cf86dcc4d1986b528b4d9a3ecb83b47ce9a117163a3ce919909a9176ba1e65",
+      "request_file": "path_1_digicert/request.tsq",
+      "response_file": "path_1_digicert/response.tsr",
+      "response_sha256": "2c31257f1ad290f1a717e9792cd2662dbbfdd2ed10de5250ad7462f97078541c",
+      "serial": "A67E7FC0417690EF755BAFD1C0E5BD9B",
+      "token_sha256": "9279d9ecc38b06c3f28c71d8e07429f1348e2adb4047e26bd464eb70ec19e1a9"
+    }
+  ]
+}

@@ -1,0 +1,492 @@
+{
+  "binding": {
+    "cutoff_utc": "2026-12-23T16:00:00.000Z",
+    "evidence_manifest_components": {
+      "as_of_utc": "2026-12-23T08:56:10.000Z",
+      "captured_classes": [
+        "defensive_disruption",
+        "injury",
+        "market",
+        "offensive_line",
+        "qb",
+        "weather"
+      ],
+      "cutoff_utc": "2026-12-23T16:00:00.000Z",
+      "entries": [
+        {
+          "bytes": 3254,
+          "evidence_classes": [
+            "market"
+          ],
+          "record_sha256": "35a7eb6dd0efe2cde65fde4c955f6356f1d7bedf7e791c0cec42a58a78c908fc",
+          "retrieved_at_utc": "2026-12-23T08:39:58.404Z",
+          "sha256": "859334abafd78fe37b3258d3d9f24583220b843f8ac9f42935630666adbb0092",
+          "source_id": "nfldata_games_commits"
+        },
+        {
+          "bytes": 3254,
+          "evidence_classes": [
+            "market"
+          ],
+          "record_sha256": "c25b491bf38af3446c7e6f88f1d14cacf8acc07c08f10469316931d0eabda7a3",
+          "retrieved_at_utc": "2026-12-23T08:55:38.389Z",
+          "sha256": "4acda1a4f8f44eccdc70e96d935cb79753509b23d2358d18d39875ab540203a9",
+          "source_id": "nfldata_games_commits"
+        },
+        {
+          "bytes": 2197771,
+          "evidence_classes": [
+            "market"
+          ],
+          "record_sha256": "b2bfde34b0caaf69623b445f47e030e1abb79830cd407e39794e6930e4b1e0ec",
+          "retrieved_at_utc": "2026-12-23T08:39:58.432Z",
+          "sha256": "2c97b2236e447efc3ba3742e5f535e723a034b87c96409cc6c64883ef3b1b6ca",
+          "source_id": "nfldata_games_raw"
+        },
+        {
+          "bytes": 2197771,
+          "evidence_classes": [
+            "market"
+          ],
+          "record_sha256": "41345320e91cdf438039e0e5c158b07df7a08c081371b9990607bb94d700b2b5",
+          "retrieved_at_utc": "2026-12-23T08:55:38.415Z",
+          "sha256": "1c39c370bbccc067995f96afff6c0c52c4b9938c02fcf67de0bb5b4be8e696a8",
+          "source_id": "nfldata_games_raw"
+        },
+        {
+          "bytes": 18220175,
+          "evidence_classes": [
+            "qb"
+          ],
+          "record_sha256": "02fc0820a9645504895517506da629fc0b23db93651625359e1007a0187106cb",
+          "retrieved_at_utc": "2026-12-23T08:39:58.991Z",
+          "sha256": "4c3a8592e4750916c602cff7af9c1ecc674d35b1da9451f08cff5ad2339fafc0",
+          "source_id": "nflverse_depth_charts_2026"
+        },
+        {
+          "bytes": 18220175,
+          "evidence_classes": [
+            "qb"
+          ],
+          "record_sha256": "cdc9fd255243565617ee86dca44ffb3365a4365c2be72669b50744555645fee2",
+          "retrieved_at_utc": "2026-12-23T08:55:38.798Z",
+          "sha256": "4c3a8592e4750916c602cff7af9c1ecc674d35b1da9451f08cff5ad2339fafc0",
+          "source_id": "nflverse_depth_charts_2026"
+        },
+        {
+          "bytes": 107687,
+          "evidence_classes": [
+            "injury"
+          ],
+          "record_sha256": "f4dcb8c1ae2f91cc0addbe6696e2962a2a112ee1928dcc9b6e15dd6289f76020",
+          "retrieved_at_utc": "2026-12-23T08:39:58.723Z",
+          "sha256": "af4682c091b4768405b6980e2cf360225be397f9a1f65f38131dfd8494d88830",
+          "source_id": "nflverse_injuries_2026"
+        },
+        {
+          "bytes": 107687,
+          "evidence_classes": [
+            "injury"
+          ],
+          "record_sha256": "e497c3f09aec0046f8a3f849e8d3dc66f6c48e0dba49a48232b511bf45d4356b",
+          "retrieved_at_utc": "2026-12-23T08:55:38.591Z",
+          "sha256": "af4682c091b4768405b6980e2cf360225be397f9a1f65f38131dfd8494d88830",
+          "source_id": "nflverse_injuries_2026"
+        },
+        {
+          "bytes": 1006198,
+          "evidence_classes": [
+            "qb"
+          ],
+          "record_sha256": "27c137d3d973a9eba5be50ef890595dc8233c6025659967e24e80df4e1485d94",
+          "retrieved_at_utc": "2026-12-23T08:39:59.393Z",
+          "sha256": "7e5319109e805d0901ffe1f862234de4ecaf79bf1d6cef9e3f1a8f5198565c5b",
+          "source_id": "nflverse_stats_player_week_2026"
+        },
+        {
+          "bytes": 1006198,
+          "evidence_classes": [
+            "qb"
+          ],
+          "record_sha256": "6aede428b37f46ed1b8e8569b69038de4b8188d7ed13b15b158faac12b2a1888",
+          "retrieved_at_utc": "2026-12-23T08:55:39.330Z",
+          "sha256": "7e5319109e805d0901ffe1f862234de4ecaf79bf1d6cef9e3f1a8f5198565c5b",
+          "source_id": "nflverse_stats_player_week_2026"
+        },
+        {
+          "bytes": 60729,
+          "evidence_classes": [
+            "defensive_disruption",
+            "offensive_line"
+          ],
+          "record_sha256": "ec1103b0b79fe609d860bc0c1a8a56cee3dd6605c8d85001ca7919fd60c0620f",
+          "retrieved_at_utc": "2026-12-23T08:39:59.555Z",
+          "sha256": "089a0538318b43f52be5f9cf57266eba3e7edf722017feebf441afe375a08ccb",
+          "source_id": "nflverse_stats_team_week_2026"
+        },
+        {
+          "bytes": 60729,
+          "evidence_classes": [
+            "defensive_disruption",
+            "offensive_line"
+          ],
+          "record_sha256": "705ba6920a7aaee73658b59b7597942d92c907c190044f9910ce1032ae498691",
+          "retrieved_at_utc": "2026-12-23T08:55:39.678Z",
+          "sha256": "089a0538318b43f52be5f9cf57266eba3e7edf722017feebf441afe375a08ccb",
+          "source_id": "nflverse_stats_team_week_2026"
+        },
+        {
+          "bytes": 688487,
+          "evidence_classes": [
+            "injury",
+            "qb"
+          ],
+          "record_sha256": "1a2d4c7e57805289818f8f53ca0ac99612aa4f86352de32043e6c79fb73c8007",
+          "retrieved_at_utc": "2026-12-23T08:39:59.192Z",
+          "sha256": "1613c3c151d4862493c6cbcc47cf9e8fbcbc961c62a4d6ae73fd332bfe42b428",
+          "source_id": "nflverse_weekly_rosters_2026"
+        },
+        {
+          "bytes": 688487,
+          "evidence_classes": [
+            "injury",
+            "qb"
+          ],
+          "record_sha256": "7c986e2cf80729e8a29dfb71e037c496c7474ef71ead1ce3ea83437e9d256ebb",
+          "retrieved_at_utc": "2026-12-23T08:55:39.073Z",
+          "sha256": "1613c3c151d4862493c6cbcc47cf9e8fbcbc961c62a4d6ae73fd332bfe42b428",
+          "source_id": "nflverse_weekly_rosters_2026"
+        },
+        {
+          "bytes": 2747,
+          "evidence_classes": [
+            "weather"
+          ],
+          "record_sha256": "dcedbc54e1ad5dfaeed3c38c11d2da22dc37f4eede13327cad28b98acf60343f",
+          "retrieved_at_utc": "2026-12-23T08:39:58.449Z",
+          "sha256": "d56c6edf6d31e788339c0f5eb144a869038571ee115342e34e5e2413b7c46f85",
+          "source_id": "open_meteo_forecast"
+        },
+        {
+          "bytes": 2748,
+          "evidence_classes": [
+            "weather"
+          ],
+          "record_sha256": "6a88d19aafe1217276a74ee09ccccd74da79feefeab9b7d93f996458ee99464c",
+          "retrieved_at_utc": "2026-12-23T08:55:38.432Z",
+          "sha256": "c8a7a46deeaa9ee8b9d88c8609e4c810cf2691a2fe0358653169b42c355b7c1a",
+          "source_id": "open_meteo_forecast"
+        }
+      ],
+      "expected_classes": [
+        "defensive_disruption",
+        "injury",
+        "market",
+        "offensive_line",
+        "qb",
+        "weather"
+      ],
+      "manifest_sha256": "68d29948861990b3062ee3d7d0ca1adadb0e48bda761482795d8c090fdd02de2",
+      "missing_classes": [],
+      "records_considered": 16,
+      "store_head_sha256": "705ba6920a7aaee73658b59b7597942d92c907c190044f9910ce1032ae498691"
+    },
+    "evidence_manifest_sha256": "68d29948861990b3062ee3d7d0ca1adadb0e48bda761482795d8c090fdd02de2",
+    "feature_snapshot_sha256": "84de56ca57d61be48e40939e7f867aef6c9d4c6af326f6174dda259670cdeb15",
+    "game_count": 16,
+    "game_ids": [
+      "2026_16_ARI_NO",
+      "2026_16_BUF_DEN",
+      "2026_16_CAR_PIT",
+      "2026_16_CIN_IND",
+      "2026_16_CLE_BAL",
+      "2026_16_GB_CHI",
+      "2026_16_HOU_PHI",
+      "2026_16_JAX_DAL",
+      "2026_16_LAC_MIA",
+      "2026_16_LA_SEA",
+      "2026_16_NE_NYJ",
+      "2026_16_NYG_DET",
+      "2026_16_SF_KC",
+      "2026_16_TB_ATL",
+      "2026_16_TEN_LV",
+      "2026_16_WAS_MIN"
+    ],
+    "game_ids_sha256": "f6ea9274727e01642aea539e8cc1cdadc1e16a1fb16c33e872c5d4ed2ec2715a",
+    "lock_sha256": "c881477172ecea5c7111993c27f7d12989df1b371f550b7673082a50d21c77d9",
+    "locked_at_utc": "2026-12-23T08:56:10.000Z",
+    "market_snapshot": [
+      {
+        "away": "ARI",
+        "away_price": -107,
+        "game_id": "2026_16_ARI_NO",
+        "home": "NO",
+        "home_price": -112,
+        "kickoff_utc": "2026-12-27T18:00:00.000Z",
+        "market_line": 6.0
+      },
+      {
+        "away": "BUF",
+        "away_price": -113,
+        "game_id": "2026_16_BUF_DEN",
+        "home": "DEN",
+        "home_price": -107,
+        "kickoff_utc": "2026-12-25T21:30:00.000Z",
+        "market_line": -3.0
+      },
+      {
+        "away": "CAR",
+        "away_price": -107,
+        "game_id": "2026_16_CAR_PIT",
+        "home": "PIT",
+        "home_price": -112,
+        "kickoff_utc": "2026-12-27T18:00:00.000Z",
+        "market_line": -3.0
+      },
+      {
+        "away": "CIN",
+        "away_price": -106,
+        "game_id": "2026_16_CIN_IND",
+        "home": "IND",
+        "home_price": -113,
+        "kickoff_utc": "2026-12-26T21:30:00.000Z",
+        "market_line": -7.0
+      },
+      {
+        "away": "CLE",
+        "away_price": -116,
+        "game_id": "2026_16_CLE_BAL",
+        "home": "BAL",
+        "home_price": -104,
+        "kickoff_utc": "2026-12-27T18:00:00.000Z",
+        "market_line": 3.0
+      },
+      {
+        "away": "GB",
+        "away_price": -112,
+        "game_id": "2026_16_GB_CHI",
+        "home": "CHI",
+        "home_price": -107,
+        "kickoff_utc": "2026-12-25T18:00:00.000Z",
+        "market_line": 3.5
+      },
+      {
+        "away": "HOU",
+        "away_price": -112,
+        "game_id": "2026_16_HOU_PHI",
+        "home": "PHI",
+        "home_price": -107,
+        "kickoff_utc": "2026-12-25T01:15:00.000Z",
+        "market_line": -7.0
+      },
+      {
+        "away": "JAX",
+        "away_price": -114,
+        "game_id": "2026_16_JAX_DAL",
+        "home": "DAL",
+        "home_price": -105,
+        "kickoff_utc": "2026-12-28T01:20:00.000Z",
+        "market_line": -3.5
+      },
+      {
+        "away": "LAC",
+        "away_price": -105,
+        "game_id": "2026_16_LAC_MIA",
+        "home": "MIA",
+        "home_price": -114,
+        "kickoff_utc": "2026-12-27T18:00:00.000Z",
+        "market_line": -4.5
+      },
+      {
+        "away": "LA",
+        "away_price": -109,
+        "game_id": "2026_16_LA_SEA",
+        "home": "SEA",
+        "home_price": -110,
+        "kickoff_utc": "2026-12-26T01:15:00.000Z",
+        "market_line": 3.5
+      },
+      {
+        "away": "NE",
+        "away_price": -104,
+        "game_id": "2026_16_NE_NYJ",
+        "home": "NYJ",
+        "home_price": -115,
+        "kickoff_utc": "2026-12-27T18:00:00.000Z",
+        "market_line": 1.5
+      },
+      {
+        "away": "NYG",
+        "away_price": -110,
+        "game_id": "2026_16_NYG_DET",
+        "home": "DET",
+        "home_price": -109,
+        "kickoff_utc": "2026-12-29T01:15:00.000Z",
+        "market_line": 5.5
+      },
+      {
+        "away": "SF",
+        "away_price": -118,
+        "game_id": "2026_16_SF_KC",
+        "home": "KC",
+        "home_price": -102,
+        "kickoff_utc": "2026-12-27T21:25:00.000Z",
+        "market_line": -3.0
+      },
+      {
+        "away": "TB",
+        "away_price": -102,
+        "game_id": "2026_16_TB_ATL",
+        "home": "ATL",
+        "home_price": -118,
+        "kickoff_utc": "2026-12-27T18:00:00.000Z",
+        "market_line": -3.0
+      },
+      {
+        "away": "TEN",
+        "away_price": 101,
+        "game_id": "2026_16_TEN_LV",
+        "home": "LV",
+        "home_price": -121,
+        "kickoff_utc": "2026-12-27T21:05:00.000Z",
+        "market_line": 2.5
+      },
+      {
+        "away": "WAS",
+        "away_price": -110,
+        "game_id": "2026_16_WAS_MIN",
+        "home": "MIN",
+        "home_price": -109,
+        "kickoff_utc": "2026-12-27T01:00:00.000Z",
+        "market_line": 7.0
+      }
+    ],
+    "market_snapshot_sha256": "4d705c9d72f80e8ea9da8d1b5d5e2209bcd8d995b243c542f010c368cb2bf758",
+    "model_versions": [
+      {
+        "model": "path",
+        "protocol_file": "ats31/protocol_2027.md",
+        "protocol_sha256": "9cb2b239d7c9328dd41e8318564f949b9beec783f28067d930fc82d86cd7dc26",
+        "required_feature_blocks": [
+          "core",
+          "movement",
+          "path"
+        ],
+        "role": "research_shadow_only_original_2027_protocol_preserved",
+        "source_files": {
+          "ats3/models.py": "130bac042d80123181499d20d8d9b95fc3c88ec83e16ed51996014a1e8e34c6d",
+          "ats31/models.py": "7584c0f76041e54065162ac9a4ba95ae7e03b0b2d07ea8bdbd6e4c63c858ca90"
+        },
+        "spec": [
+          "movement",
+          "path"
+        ],
+        "version": "ats31_path_locked"
+      },
+      {
+        "model": "movement",
+        "protocol_file": null,
+        "protocol_sha256": null,
+        "required_feature_blocks": [
+          "core",
+          "movement"
+        ],
+        "role": "secondary_baseline",
+        "source_files": {
+          "ats3/models.py": "130bac042d80123181499d20d8d9b95fc3c88ec83e16ed51996014a1e8e34c6d",
+          "ats33/models.py": "aabfa5baba67914fa7ebdde24a173c760548b9b23ab6e4fe0e0eed255b149471",
+          "ats34/models.py": "c326db81627cd6c0c83fa1f2e5efc777fe1f929b67957fe961c1664afbe22088"
+        },
+        "spec": [
+          "movement"
+        ],
+        "version": "ats34_fixed_secondary_set"
+      },
+      {
+        "model": "ats33_market_disruption",
+        "protocol_file": null,
+        "protocol_sha256": null,
+        "required_feature_blocks": [
+          "core",
+          "movement",
+          "disruption"
+        ],
+        "role": "secondary_challenger",
+        "source_files": {
+          "ats3/models.py": "130bac042d80123181499d20d8d9b95fc3c88ec83e16ed51996014a1e8e34c6d",
+          "ats33/models.py": "aabfa5baba67914fa7ebdde24a173c760548b9b23ab6e4fe0e0eed255b149471",
+          "ats34/models.py": "c326db81627cd6c0c83fa1f2e5efc777fe1f929b67957fe961c1664afbe22088"
+        },
+        "spec": [
+          "movement",
+          "disruption"
+        ],
+        "version": "ats33_fixed_preregistered"
+      },
+      {
+        "model": "ats33_market_agreement_only",
+        "protocol_file": null,
+        "protocol_sha256": null,
+        "required_feature_blocks": [
+          "core",
+          "movement",
+          "agreement"
+        ],
+        "role": "secondary_challenger",
+        "source_files": {
+          "ats3/models.py": "130bac042d80123181499d20d8d9b95fc3c88ec83e16ed51996014a1e8e34c6d",
+          "ats33/models.py": "aabfa5baba67914fa7ebdde24a173c760548b9b23ab6e4fe0e0eed255b149471",
+          "ats34/models.py": "c326db81627cd6c0c83fa1f2e5efc777fe1f929b67957fe961c1664afbe22088"
+        },
+        "spec": [
+          "movement",
+          "agreement"
+        ],
+        "version": "ats33_fixed_preregistered"
+      },
+      {
+        "model": "ats32_market_trenches",
+        "protocol_file": null,
+        "protocol_sha256": null,
+        "required_feature_blocks": [
+          "core",
+          "movement",
+          "trenches"
+        ],
+        "role": "secondary_challenger",
+        "source_files": {
+          "ats3/models.py": "130bac042d80123181499d20d8d9b95fc3c88ec83e16ed51996014a1e8e34c6d",
+          "ats32/models.py": "01902ed813d322169f6fed00102db46a665556a184e3983b8435cd917eb5506b",
+          "ats34/models.py": "c326db81627cd6c0c83fa1f2e5efc777fe1f929b67957fe961c1664afbe22088"
+        },
+        "spec": [
+          "movement",
+          "trenches"
+        ],
+        "version": "ats32_fixed_locked"
+      }
+    ],
+    "model_versions_sha256": "91991e8a6a8d64a0bc9d9ec13441acd602f0699f78a260ac429ced5ae7edb0bc",
+    "no_2027": true,
+    "no_bet": "NO BET",
+    "path_shadow_sha256": "d9fb2632d2b16af83f5f003a6f2288e031ed56d17f032fcacd729e1a12f747db",
+    "payload_models": [
+      "movement",
+      "ats33_market_disruption",
+      "ats33_market_agreement_only",
+      "ats32_market_trenches"
+    ],
+    "primary_2027_protocol_preserved": true,
+    "purpose": "PROSPECTIVE_PREDICTION_LOCK",
+    "research_only": true,
+    "schedule_sha256": "a4f7f981af603c04dc4eeb565f6f531cc35636c606eb294e7bf6899becfa04ee",
+    "season": 2026,
+    "status": "NO BET",
+    "version": "ats36-tsa-binding-1.0",
+    "week": 16
+  },
+  "binding_sha256": "6f6b92d3c4fcba1b789371db113412eb21c7065b375df44ca70d3ccda9301cc3",
+  "independent_timestamp_proof_note": "Binding digest is the RFC 3161 query digest. Independent timestamp proof only; independent human evidence review is NOT_PERFORMED.",
+  "lock_sha256": "c881477172ecea5c7111993c27f7d12989df1b371f550b7673082a50d21c77d9",
+  "path_shadow_sha256": "d9fb2632d2b16af83f5f003a6f2288e031ed56d17f032fcacd729e1a12f747db"
+}
