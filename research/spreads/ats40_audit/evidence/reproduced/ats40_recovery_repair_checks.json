@@ -1,0 +1,269 @@
+{
+  "check_count": 52,
+  "checks": {
+    "official_path_requires_mandatory_recovery_journal": true,
+    "official_primary_requires_mandatory_recovery_journal": true,
+    "path_actual_sigkill_bundle_keeps_committed_precutoff_time": true,
+    "path_actual_sigkill_child_killed": true,
+    "path_actual_sigkill_committed_journal_exists": true,
+    "path_actual_sigkill_recovered_after_cutoff": true,
+    "path_committed_journal_written_before_crash": true,
+    "path_complete_consistent_recovery_already_complete": true,
+    "path_complete_recovery_bundle_bytes_unchanged": true,
+    "path_cutoff_before_final_check_rejected": true,
+    "path_journal_publication_time_matches_frozen_bundle": true,
+    "path_no_journal_created_at_cutoff_rejection": true,
+    "path_no_late_immutable_files_created": true,
+    "path_post_cutoff_recovery_of_rejected_publish_rejected": true,
+    "path_recovered_bundle_keeps_committed_precutoff_time": true,
+    "path_recovery_after_cutoff_completed": true,
+    "path_recovery_after_cutoff_used_fresh_clock": true,
+    "path_recovery_commitment_verification_reported": true,
+    "path_tampered_frozen_bundle_rejected_without_rewrite": true,
+    "path_tampered_journal_rejected_before_write": true,
+    "path_uncommitted_journal_rejected_before_write": true,
+    "primary_actual_sigkill_bundle_keeps_committed_precutoff_time": true,
+    "primary_actual_sigkill_child_killed": true,
+    "primary_actual_sigkill_committed_journal_exists": true,
+    "primary_actual_sigkill_recovered_after_cutoff": true,
+    "primary_committed_journal_written_before_crash": true,
+    "primary_complete_consistent_recovery_already_complete": true,
+    "primary_complete_recovery_bundle_bytes_unchanged": true,
+    "primary_cutoff_before_final_check_rejected": true,
+    "primary_journal_publication_time_matches_frozen_bundle": true,
+    "primary_no_journal_created_at_cutoff_rejection": true,
+    "primary_no_late_immutable_files_created": true,
+    "primary_post_cutoff_recovery_of_rejected_publish_rejected": true,
+    "primary_recovered_bundle_keeps_committed_precutoff_time": true,
+    "primary_recovery_after_cutoff_completed": true,
+    "primary_recovery_after_cutoff_used_fresh_clock": true,
+    "primary_recovery_commitment_verification_reported": true,
+    "primary_tampered_frozen_bundle_rejected_without_rewrite": true,
+    "primary_tampered_journal_rejected_before_write": true,
+    "primary_uncommitted_journal_rejected_before_write": true,
+    "recovery_before_pub_trusted_clock_rejected_before_write": true,
+    "recovery_naive_trusted_clock_rejected_before_write": true,
+    "remote_aborted_journal_rejected": true,
+    "remote_commitment_evidence_verified_precutoff": true,
+    "remote_pinned_commitment_recovery_after_cutoff_completed": true,
+    "remote_post_commit_abort_ref_written": true,
+    "remote_post_commit_cutoff_rejected": true,
+    "remote_post_commit_local_journal_removed": true,
+    "remote_recovered_bundle_keeps_committed_precutoff_time": true,
+    "remote_recovery_rejects_wrong_pinned_remote": true,
+    "remote_recovery_requires_pinned_shared_remote": true,
+    "remote_uncommitted_journal_rejected_before_write": true
+  },
+  "checks_passed": 52,
+  "details": {
+    "bypass_path": {
+      "archive_files": false,
+      "clock_calls": 3,
+      "journal_exists": false,
+      "publish_error": "Path pre-write: trusted time crossed the hard cutoff; deadline expired",
+      "recovery_error": "cannot read recovery journal: [Errno 2] No such file or directory: '/tmp/ats40_rec_commit_9h8qanqv/bypass_path_journal.json'"
+    },
+    "bypass_primary": {
+      "archive_files": false,
+      "clock_calls": 3,
+      "journal_exists": false,
+      "publish_error": "pre-write: trusted time crossed the hard cutoff; deadline expired",
+      "recovery_error": "cannot read recovery journal: [Errno 2] No such file or directory: '/tmp/ats40_rec_commit_9h8qanqv/bypass_primary_journal.json'"
+    },
+    "committed_path": {
+      "actual_publication_time_utc": "2026-12-23T18:04:13.000Z",
+      "bundle_published_at_utc": "2026-12-23T18:04:13.000Z",
+      "bundle_written_at_utc": "2026-12-23T18:04:13.000Z",
+      "commitment_verification": {
+        "commitment_record_sha256": "46b9210dcd51e05dd3ea45aab5fb165319682832ca572a4339663915681051b6",
+        "commitment_store_root": "/tmp/ats40_rec_commit_9h8qanqv/committed_path_reg/recovery-commitments",
+        "commitment_store_type": "local-file-synthetic",
+        "committed_abort_absent": true,
+        "committed_publication_time_before_cutoff": true,
+        "pinned_shared_remote_verified": false,
+        "pre_cutoff_evidence": {
+          "all_receipts_before_cutoff": true,
+          "binding_sha256": "e9f1c9017f6d2b5e16445f8858967313862a46dc7e878da57eb275a5566f1f0e",
+          "distinct_authorities": 2,
+          "distinct_operators": 2,
+          "openssl_rfc3161_verified": true,
+          "purpose": "PATH_RESEARCH_ARCHIVE_TIMESTAMP_PROOF_NOT_A_LOCK",
+          "receipt_count": 2,
+          "receipt_gen_times_utc": [
+            "2026-12-23T18:04:07.000Z",
+            "2026-12-23T18:04:07.000Z"
+          ],
+          "verified": true
+        },
+        "shared_remote_reservation_verified": false,
+        "synthetic_only_exemption": true
+      },
+      "fresh_clock_after_cutoff": true,
+      "fresh_trusted_time_utc": "2026-12-24T01:04:15.000Z",
+      "interrupted": "simulated crash after committed journal",
+      "lock_exists": false,
+      "new_late_lock_created": false,
+      "recovery_error": null,
+      "status": "recovered"
+    },
+    "committed_primary": {
+      "actual_publication_time_utc": "2026-12-23T18:04:13.000Z",
+      "bundle_published_at_utc": "2026-12-23T18:04:13.000Z",
+      "bundle_written_at_utc": null,
+      "commitment_verification": {
+        "commitment_record_sha256": "73972024556ef7367faba24416d1ebcb5daafe9aa14b933efcbd9573918b529c",
+        "commitment_store_root": "/tmp/ats40_rec_commit_9h8qanqv/committed_primary_reg/recovery-commitments",
+        "commitment_store_type": "local-file-synthetic",
+        "committed_abort_absent": true,
+        "committed_publication_time_before_cutoff": true,
+        "pinned_shared_remote_verified": false,
+        "pre_cutoff_evidence": {
+          "all_receipts_before_cutoff": true,
+          "binding_sha256": "36a619c8003893df1be4cbc0c5d06a9849ab148d331f062f03ecb92ca6de7b83",
+          "distinct_authorities": 2,
+          "distinct_operators": 2,
+          "openssl_rfc3161_verified": true,
+          "purpose": "PROSPECTIVE_PREDICTION_LOCK",
+          "receipt_count": 2,
+          "receipt_gen_times_utc": [
+            "2026-12-23T18:04:06.000Z",
+            "2026-12-23T18:04:06.000Z"
+          ],
+          "verified": true
+        },
+        "shared_remote_reservation_verified": false,
+        "synthetic_only_exemption": true
+      },
+      "fresh_clock_after_cutoff": true,
+      "fresh_trusted_time_utc": "2026-12-24T01:04:15.000Z",
+      "interrupted": "simulated crash after committed journal",
+      "lock_exists": true,
+      "new_late_lock_created": false,
+      "recovery_error": null,
+      "status": "recovered"
+    },
+    "consistent_path": {
+      "bundle_published_at_utc": "2026-12-23T18:04:13.000Z",
+      "bundle_written_at_utc": "2026-12-23T18:04:13.000Z",
+      "journal_publication_time_utc": "2026-12-23T18:04:13.000Z",
+      "recovery_status": "already_complete",
+      "tamper_error": "existing frozen Path timestamp bundle differs from expected bytes; refusing overwrite"
+    },
+    "consistent_primary": {
+      "bundle_published_at_utc": "2026-12-23T18:04:13.000Z",
+      "bundle_written_at_utc": null,
+      "journal_publication_time_utc": "2026-12-23T18:04:13.000Z",
+      "recovery_status": "already_complete",
+      "tamper_error": "existing frozen timestamp bundle differs from expected bytes; refusing overwrite"
+    },
+    "fresh_before_pub": {
+      "error": "fresh recovery trusted clock predates committed publication time",
+      "lock_exists": false
+    },
+    "fresh_naive": {
+      "error": "recovery trusted clock rejected: recovery: timezone-naive datetime rejected",
+      "lock_exists": false
+    },
+    "official_nojournal_path": {
+      "archive_files": false,
+      "error": "official Path publication requires a mandatory recovery journal",
+      "issuer_calls": 0,
+      "remote_exists": false
+    },
+    "official_nojournal_primary": {
+      "archive_files": false,
+      "error": "official primary publication requires a mandatory recovery journal",
+      "issuer_calls": 0,
+      "remote_exists": false
+    },
+    "remote_cases": {
+      "abort_error": "recovery journal expired or aborted: shared remote abort marker exists",
+      "commitment_verification": {
+        "abort_ref": "refs/ats40-recovery-commitments/2026/week-17/primary-abort",
+        "commitment_record_sha256": "668e56eb58bf5a7a92224ab8c9bc289e904a82d9ca9771cc3b7d94775a363570",
+        "commitment_ref": "refs/ats40-recovery-commitments/2026/week-17/primary",
+        "commitment_store_remote": "/tmp/ats40_rec_commit_9h8qanqv/remote_committed/registry.git",
+        "commitment_store_type": "git-ref-remote",
+        "committed_abort_absent": true,
+        "committed_publication_time_before_cutoff": true,
+        "pinned_shared_remote_verified": true,
+        "pre_cutoff_evidence": {
+          "all_receipts_before_cutoff": true,
+          "binding_sha256": "36a619c8003893df1be4cbc0c5d06a9849ab148d331f062f03ecb92ca6de7b83",
+          "distinct_authorities": 2,
+          "distinct_operators": 2,
+          "openssl_rfc3161_verified": true,
+          "purpose": "PROSPECTIVE_PREDICTION_LOCK",
+          "receipt_count": 2,
+          "receipt_gen_times_utc": [
+            "2026-12-23T18:04:11.000Z",
+            "2026-12-23T18:04:11.000Z"
+          ],
+          "verified": true
+        },
+        "shared_remote_reservation_verified": true,
+        "synthetic_only_exemption": false
+      },
+      "committed_bundle_published_at_utc": "2026-12-23T18:04:13.000Z",
+      "committed_recovery_error": null,
+      "committed_recovery_status": "recovered",
+      "refs_committed": [
+        "refs/ats40-recovery-commitments/2026/week-17/primary",
+        "refs/ats40-test-reservations/2026/week-17"
+      ],
+      "refs_unsent": [
+        "refs/ats40-recovery-commitments/2026/week-17/primary",
+        "refs/ats40-test-reservations/2026/week-17"
+      ],
+      "uncommitted_error": "uncommitted recovery journal: shared remote commitment record missing"
+    },
+    "remote_late_abort": {
+      "archive_files": false,
+      "error": "primary publication post-commitment: trusted time crossed the hard cutoff; deadline expired",
+      "journal_exists": false,
+      "refs": [
+        "refs/ats40-recovery-commitments/2026/week-17/primary",
+        "refs/ats40-recovery-commitments/2026/week-17/primary-abort",
+        "refs/ats40-test-reservations/2026/week-17"
+      ]
+    },
+    "sigkill_path": {
+      "bundle_published_at_utc": "2026-12-23T18:04:17.523Z",
+      "fresh_clock_after_cutoff": true,
+      "fresh_trusted_time_utc": "2026-12-24T01:04:27.000Z",
+      "journal_exists": true,
+      "journal_publication_time_utc": "2026-12-23T18:04:17.523Z",
+      "new_late_lock_created": false,
+      "recovery_error": null,
+      "returncode": -9,
+      "status": "recovered"
+    },
+    "sigkill_primary": {
+      "bundle_published_at_utc": "2026-12-23T18:04:15.495Z",
+      "fresh_clock_after_cutoff": true,
+      "fresh_trusted_time_utc": "2026-12-24T01:04:24.000Z",
+      "journal_exists": true,
+      "journal_publication_time_utc": "2026-12-23T18:04:15.495Z",
+      "new_late_lock_created": false,
+      "recovery_error": null,
+      "returncode": -9,
+      "status": "recovered"
+    },
+    "tamper_path": {
+      "tamper_error": "recovery journal tampered: journal_sha256 mismatch",
+      "uncommitted_error": "uncommitted recovery journal: local synthetic commitment record missing"
+    },
+    "tamper_primary": {
+      "tamper_error": "recovery journal tampered: journal_sha256 mismatch",
+      "uncommitted_error": "uncommitted recovery journal: local synthetic commitment record missing"
+    }
+  },
+  "failed_checks": [],
+  "generated_at_utc": "2026-12-23T18:04:17.000Z",
+  "no_bet": "NO BET",
+  "no_real_week17_week18_lock_created": true,
+  "repair_base_commit": "fa099ff6753ba98cde0bc8553f4c72d6abd6c746",
+  "research_only": true,
+  "status": "PASS",
+  "version": "ats40-recovery-commitment-checks-1.0"
+}

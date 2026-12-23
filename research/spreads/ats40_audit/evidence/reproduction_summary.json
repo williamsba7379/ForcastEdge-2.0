@@ -1,0 +1,119 @@
+{
+  "version": "ats40-certification-audit-reproduction-1.0",
+  "generated_at_utc": "2026-12-23T18:23:47.699Z",
+  "audited_commit": "88c03483caa2846db6c55791335163b93ddce3a3",
+  "fresh_checkout": true,
+  "test_logs": {
+    "ats40_original": {
+      "file": "evidence/reproduced/test_results_ats40.log",
+      "ran_tests": 12,
+      "ok": true
+    },
+    "ats40_final_readiness": {
+      "file": "evidence/reproduced/test_results_ats40_final_readiness.log",
+      "ran_tests": 11,
+      "ok": true
+    },
+    "ats40_recovery_repair": {
+      "file": "evidence/reproduced/test_results_ats40_recovery_repair.log",
+      "ran_tests": 6,
+      "ok": true
+    },
+    "ats37_reproduced": {
+      "file": "evidence/reproduced/test_results_ats37.log",
+      "ran_tests": 20,
+      "ok": true
+    },
+    "ats38_reproduced": {
+      "file": "evidence/reproduced/test_results_ats38.log",
+      "ran_tests": 8,
+      "ok": true
+    },
+    "ats39_reproduced": {
+      "file": "evidence/reproduced/test_results_ats39.log",
+      "ran_tests": 7,
+      "ok": true
+    }
+  },
+  "evidence_results": {
+    "existing_64_checks_original": {
+      "file": "evidence/reproduced/existing_64_checks_original.json",
+      "passed": 64,
+      "total": 64,
+      "all_passed": true
+    },
+    "ats39_live_verify_reproduced": {
+      "file": "evidence/reproduced/ats39_live_verify_reproduced.json",
+      "passed": 31,
+      "total": 31,
+      "all_passed": true
+    },
+    "independent_audit_211_reproduced": {
+      "file": "evidence/reproduced/independent_audit_211_reproduced.json",
+      "passed": 211,
+      "total": 211,
+      "all_passed": true
+    },
+    "ats40_live_week16_verify": {
+      "file": "evidence/reproduced/ats40_live_week16_verify.json",
+      "passed": 30,
+      "total": 30,
+      "all_passed": true
+    },
+    "ats40_synthetic_week17": {
+      "file": "evidence/reproduced/ats40_synthetic_package_verify_week17.json",
+      "passed": 27,
+      "total": 27,
+      "all_passed": true
+    },
+    "ats40_synthetic_week18": {
+      "file": "evidence/reproduced/ats40_synthetic_package_verify_week18.json",
+      "passed": 27,
+      "total": 27,
+      "all_passed": true
+    },
+    "ats40_operational_rehearsals": {
+      "file": "evidence/reproduced/ats40_rehearsals_week17_week18.json",
+      "passed": 76,
+      "total": 76,
+      "all_passed": true
+    }
+  },
+  "prior_targeted_104": {
+    "file": "evidence/reproduced/ats40_repair_checks.json",
+    "passed": 104,
+    "total": 104,
+    "status": "PASS"
+  },
+  "new_recovery_52": {
+    "file": "evidence/reproduced/ats40_recovery_repair_checks.json",
+    "passed": 52,
+    "total": 52,
+    "status": "PASS"
+  },
+  "final_readiness_11": {
+    "log": "evidence/reproduced/test_results_ats40_final_readiness.log",
+    "ran_tests": 11,
+    "ok": true
+  },
+  "new_recovery_tests_6": {
+    "log": "evidence/reproduced/test_results_ats40_recovery_repair.log",
+    "ran_tests": 6,
+    "ok": true
+  },
+  "prior_513_checks": 513,
+  "existing_628_checks": 628,
+  "reported_total_686_checks": 686,
+  "portable_offline": {
+    "all_passed": true,
+    "network_blocked": true,
+    "feature_rows_16_sha256": "5d177de4199e57d34d3fe15339706e5c907508c48960466d557612f9ee2a077c",
+    "historical_games_29_sha256": "607aef94fd2d9fedc9f8605f1100d5565282a5c418d2b9de15ad87bd07d6475f"
+  },
+  "week17_readiness": {
+    "phase": "WAITING_FOR_PUBLICATION_WINDOW",
+    "premature_lock_created": false,
+    "files_created": []
+  },
+  "all_686_reproduced": true
+}

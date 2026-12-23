@@ -1,0 +1,409 @@
+{
+  "version": "ats40-certification-audit-adversarial-1.0",
+  "generated_at_utc": "2026-12-23T18:22:52.360Z",
+  "started_at_utc": "2026-12-23T18:21:52.769Z",
+  "audited_commit": "88c03483caa2846db6c55791335163b93ddce3a3",
+  "auditor_independence": "Same AI provider performed development and auditing; no organizational independence is claimed.",
+  "research_only": true,
+  "no_bet": "NO BET",
+  "synthetic_only": true,
+  "no_real_lock_or_grade_created": true,
+  "status": "FAIL",
+  "check_count": 49,
+  "checks_passed": 38,
+  "failed_checks": [
+    "F1_late_commitment.late_commit_path_no_late_archive_files",
+    "F1_late_commitment.late_commit_path_recovery_rejected_after_cutoff_commit",
+    "F1_late_commitment.late_commit_primary_no_late_archive_files",
+    "F1_late_commitment.late_commit_primary_recovery_rejected_after_cutoff_commit",
+    "F2_sigkill_gap.sigkill_gap_path_no_late_archive_files",
+    "F2_sigkill_gap.sigkill_gap_path_recovery_rejected_before_write",
+    "F2_sigkill_gap.sigkill_gap_primary_no_late_archive_files",
+    "F2_sigkill_gap.sigkill_gap_primary_recovery_rejected_before_write",
+    "F3_timestamp_authenticity.timestamp_backdated_publication_before_receipts_rejected",
+    "F3_timestamp_authenticity.timestamp_publication_time_not_before_receipt_gen_time",
+    "F4_remote_abort.abort_write_failure_recovery_rejected_before_write"
+  ],
+  "checks": {
+    "F1_late_commitment.late_commit_primary_remote_commit_after_cutoff": true,
+    "F1_late_commitment.late_commit_primary_recovery_rejected_after_cutoff_commit": false,
+    "F1_late_commitment.late_commit_primary_no_late_archive_files": false,
+    "F1_late_commitment.late_commit_path_remote_commit_after_cutoff": true,
+    "F1_late_commitment.late_commit_path_recovery_rejected_after_cutoff_commit": false,
+    "F1_late_commitment.late_commit_path_no_late_archive_files": false,
+    "F2_sigkill_gap.sigkill_gap_primary_child_actually_killed_by_sigkill": true,
+    "F2_sigkill_gap.sigkill_gap_primary_journal_and_remote_commit_exist_without_abort": true,
+    "F2_sigkill_gap.sigkill_gap_primary_remote_commit_after_cutoff": true,
+    "F2_sigkill_gap.sigkill_gap_primary_recovery_rejected_before_write": false,
+    "F2_sigkill_gap.sigkill_gap_primary_no_late_archive_files": false,
+    "F2_sigkill_gap.sigkill_gap_path_child_actually_killed_by_sigkill": true,
+    "F2_sigkill_gap.sigkill_gap_path_journal_and_remote_commit_exist_without_abort": true,
+    "F2_sigkill_gap.sigkill_gap_path_remote_commit_after_cutoff": true,
+    "F2_sigkill_gap.sigkill_gap_path_recovery_rejected_before_write": false,
+    "F2_sigkill_gap.sigkill_gap_path_no_late_archive_files": false,
+    "F3_timestamp_authenticity.timestamp_publication_time_not_before_receipt_gen_time": false,
+    "F3_timestamp_authenticity.timestamp_backdated_publication_before_receipts_rejected": false,
+    "F4_remote_abort.abort_present_recovery_rejected_before_write": true,
+    "F4_remote_abort.abort_write_failure_publication_rejected": true,
+    "F4_remote_abort.abort_write_failure_recovery_rejected_before_write": false,
+    "F4_remote_abort.abort_write_failure_preserved_journal_has_no_abort_marker": true,
+    "F5_journal_tampering.tamper_journal_without_rehash_rejected": true,
+    "F5_journal_tampering.tamper_journal_rehashed_against_old_record_rejected": true,
+    "F5_journal_tampering.tamper_commitment_record_rejected": true,
+    "F5_journal_tampering.tamper_frozen_bundle_rejected_without_rewrite": true,
+    "F6_pinned_remote.pinned_wrong_remote_rejected": true,
+    "F6_pinned_remote.pinned_missing_pin_rejected": true,
+    "F6_pinned_remote.pinned_relative_alias_same_identity_accepted": true,
+    "F6_pinned_remote.pinned_journal_remote_tamper_rejected": true,
+    "F7_clock_shim_isolation.clock_no_shim_hooks_in_ats40_implementation": true,
+    "F7_clock_shim_isolation.clock_parent_system_clock_matches_real_utc": true,
+    "F7_clock_shim_isolation.clock_faketime_env_ignored_under_normal_clock": true,
+    "F7_clock_shim_isolation.clock_shim_changes_only_child_process": true,
+    "F8_readiness.readiness_fixed_week17_18_configs_exact": true,
+    "F8_readiness.readiness_2027_season_rejected": true,
+    "F8_readiness.readiness_execution_plans_complete_no_lock": true,
+    "F8_readiness.readiness_before_window_waiting_no_premature_lock": true,
+    "F8_readiness.readiness_evidence_boundaries_and_cutoff_phases": true,
+    "F8_readiness.readiness_empty_prior_week_fails_closed": true,
+    "F8_readiness.readiness_live_archive_waiting_prior_gate_blocks": true,
+    "F9_preservation.preservation_live_week16_manifest_verified": true,
+    "F9_preservation.preservation_live_week16_frozen_lock_hash": true,
+    "F9_preservation.preservation_live_week16_frozen_path_hash": true,
+    "F9_preservation.preservation_all_five_schedules_identical": true,
+    "F9_preservation.preservation_2027_blind_protocol_unchanged": true,
+    "F9_preservation.preservation_no_2027_season_outcomes_constants": true,
+    "F9_preservation.preservation_no_live_week17_18_or_2027_artifacts": true,
+    "F9_preservation.preservation_audit_did_not_modify_implementation": true
+  },
+  "details": {
+    "F1_late_commitment": {
+      "late_commit_primary": {
+        "cutoff_utc": "2026-12-23T18:22:18.000Z",
+        "claimed_publication_time_utc": "2026-12-23T18:22:01.000Z",
+        "wall_clock_after_cutoff_utc": "2026-12-23T18:22:20.287Z",
+        "remote_commit_time_utc": "2026-12-23T18:22:20+00:00",
+        "receipt_gen_times_utc": [
+          "2026-12-23T18:21:53.000Z",
+          "2026-12-23T18:21:53.000Z"
+        ],
+        "recovery_error": null,
+        "recovery_status": "recovered",
+        "fresh_trusted_time_utc": "2026-12-23T18:22:20.168Z",
+        "fresh_clock_after_cutoff": true,
+        "new_late_lock_created_reported": false,
+        "bundle_exists": true,
+        "bundle_published_at_utc": "2026-12-23T18:22:01.000Z",
+        "bundle_written_at_utc": null,
+        "archive_files": [
+          "2026/week-17/lock.json",
+          "2026/week-17/path_shadow.json",
+          "2026/week-17/timestamps.json",
+          "archive_manifest.jsonl"
+        ],
+        "lock_exists": true,
+        "path_archive_exists": false,
+        "commitment_sha256": "0d941bf56c040095af2a3cec4b7c1dc07fd08116ccac3da65ec96ad0d974b235"
+      },
+      "late_commit_path": {
+        "cutoff_utc": "2026-12-23T18:22:18.000Z",
+        "claimed_publication_time_utc": "2026-12-23T18:22:01.000Z",
+        "wall_clock_after_cutoff_utc": "2026-12-23T18:22:20.535Z",
+        "remote_commit_time_utc": "2026-12-23T18:22:20+00:00",
+        "receipt_gen_times_utc": [
+          "2026-12-23T18:21:53.000Z",
+          "2026-12-23T18:21:54.000Z"
+        ],
+        "recovery_error": null,
+        "recovery_status": "recovered",
+        "fresh_trusted_time_utc": "2026-12-23T18:22:20.437Z",
+        "fresh_clock_after_cutoff": true,
+        "new_late_lock_created_reported": false,
+        "bundle_exists": true,
+        "bundle_published_at_utc": "2026-12-23T18:22:01.000Z",
+        "bundle_written_at_utc": "2026-12-23T18:22:01.000Z",
+        "archive_files": [
+          "2026/week-17/path_archive.json",
+          "2026/week-17/timestamps.json"
+        ],
+        "lock_exists": false,
+        "path_archive_exists": true,
+        "commitment_sha256": "ac0753151786bb042a464333df98d5f50f15087c12e56a8cbaca1b7bfbc7dfd1"
+      }
+    },
+    "F2_sigkill_gap": {
+      "sigkill_gap_primary": {
+        "returncode": -9,
+        "stderr_tail": "",
+        "journal_exists": true,
+        "cutoff_utc": "2026-12-23T18:22:39.000Z",
+        "claimed_publication_time_utc": "2026-12-23T18:22:32.000Z",
+        "remote_commit_time_utc": "2026-12-23T18:22:40+00:00",
+        "refs": [
+          "refs/ats40-recovery-commitments/2026/week-17/primary",
+          "refs/audit-reservations/2026/week-17"
+        ],
+        "abort_ref_present": false,
+        "recovery_error": null,
+        "recovery_status": "recovered",
+        "fresh_trusted_time_utc": "2026-12-23T18:22:40.360Z",
+        "fresh_clock_after_cutoff": true,
+        "new_late_lock_created_reported": false,
+        "bundle_published_at_utc": "2026-12-23T18:22:32.000Z",
+        "archive_files": [
+          "2026/week-17/lock.json",
+          "2026/week-17/path_shadow.json",
+          "2026/week-17/timestamps.json",
+          "archive_manifest.jsonl"
+        ],
+        "lock_exists": true,
+        "path_archive_exists": false
+      },
+      "sigkill_gap_path": {
+        "returncode": -9,
+        "stderr_tail": "",
+        "journal_exists": true,
+        "cutoff_utc": "2026-12-23T18:22:39.000Z",
+        "claimed_publication_time_utc": "2026-12-23T18:22:32.000Z",
+        "remote_commit_time_utc": "2026-12-23T18:22:40+00:00",
+        "refs": [
+          "refs/ats40-recovery-commitments/2026/week-17/path",
+          "refs/audit-reservations/2026/week-17"
+        ],
+        "abort_ref_present": false,
+        "recovery_error": null,
+        "recovery_status": "recovered",
+        "fresh_trusted_time_utc": "2026-12-23T18:22:40.619Z",
+        "fresh_clock_after_cutoff": true,
+        "new_late_lock_created_reported": false,
+        "bundle_published_at_utc": "2026-12-23T18:22:32.000Z",
+        "archive_files": [
+          "2026/week-17/path_archive.json",
+          "2026/week-17/timestamps.json"
+        ],
+        "lock_exists": false,
+        "path_archive_exists": true
+      }
+    },
+    "F3_timestamp_authenticity": {
+      "timestamp_authenticity": {
+        "forged_publication_time_utc": "2026-12-23T18:18:48.000Z",
+        "receipt_gen_times_utc": [
+          "2026-12-23T18:22:40.000Z",
+          "2026-12-23T18:22:40.000Z"
+        ],
+        "receipt_requested_times_utc": [
+          "2026-12-23T18:22:48.000Z",
+          "2026-12-23T18:22:48.000Z"
+        ],
+        "publication_is_minutes_before_first_receipt": true,
+        "recovery_error": null,
+        "recovery_status": "recovered",
+        "bundle_published_at_utc": "2026-12-23T18:18:48.000Z",
+        "new_late_lock_created_reported": false,
+        "archive_files": [
+          "2026/week-17/lock.json",
+          "2026/week-17/path_shadow.json",
+          "2026/week-17/timestamps.json",
+          "archive_manifest.jsonl"
+        ]
+      }
+    },
+    "F4_remote_abort": {
+      "abort_present": {
+        "publish_crash_error": "audit committed remote journal crash",
+        "journal_exists": true,
+        "recovery_error": "recovery journal expired or aborted: shared remote abort marker exists",
+        "archive_files": []
+      },
+      "abort_write_failure": {
+        "publication_error": "primary publication post-commitment: trusted time crossed the hard cutoff; deadline expired",
+        "journal_deleted_locally": true,
+        "saved_journal_exists": true,
+        "remote_refs": [
+          "refs/ats40-recovery-commitments/2026/week-17/primary",
+          "refs/audit-abort-failure-reservations/2026/week-17"
+        ],
+        "abort_refs": [],
+        "recovery_error": null,
+        "recovery_status": "recovered",
+        "fresh_clock_after_cutoff": true,
+        "new_late_lock_created_reported": false,
+        "archive_files": [
+          "2026/week-17/lock.json",
+          "2026/week-17/path_shadow.json",
+          "2026/week-17/timestamps.json",
+          "archive_manifest.jsonl"
+        ],
+        "lock_exists": true
+      }
+    },
+    "F5_journal_tampering": {
+      "journal_tamper": {
+        "publish_crash_error": "audit journal tamper crash",
+        "journal_created": true,
+        "no_rehash_error": "recovery journal tampered: journal_sha256 mismatch",
+        "rehashed_error": "lock payload validation failed: schedule matchup mismatch",
+        "commitment_record_error": "recovery commitment read failed: recovery commitment record digest mismatch",
+        "frozen_bundle_error": "existing frozen timestamp bundle differs from expected bytes; refusing overwrite",
+        "frozen_bundle_unchanged_after_rejection": true,
+        "archive_files": []
+      }
+    },
+    "F6_pinned_remote": {
+      "pinned_remote": {
+        "journal_remote": "/tmp/audit_f6_pinned_o59qdyci/case/registry.git",
+        "wrong_remote_error": "recovery journal shared remote destination differs from pinned remote",
+        "missing_pin_error": "recovery requires a pinned shared remote destination for remote commitment",
+        "relative_alias": "../../../../../../tmp/audit_f6_pinned_o59qdyci/case/registry.git",
+        "relative_alias_status": "recovered",
+        "relative_alias_error": null,
+        "tamper_remote_error": "recovery journal commitment mismatch or tampered frozen bytes"
+      }
+    },
+    "F7_clock_shim_isolation": {
+      "clock_shim_isolation": {
+        "static_pattern_hits": [],
+        "parent_wall_utc": "2026-12-23T18:22:51.996656+00:00",
+        "parent_system_clock_utc": "2026-12-23T18:22:51.996664+00:00",
+        "env_probe_returncode": 0,
+        "env_probe_lines": [
+          "2026-12-23T18:22:52.064584+00:00",
+          "2026-12-23T18:22:52.064594+00:00"
+        ],
+        "shim_compiled": true,
+        "shim_child_time_utc": "2026-12-23T14:00:00+00:00",
+        "parent_time_after_shim_child_utc": "2026-12-23T18:22:52.105880+00:00",
+        "note": "A real wall-clock cutoff crossing in F1/F2 also used system time, not the legacy shim."
+      }
+    },
+    "F8_readiness": {
+      "readiness": {
+        "week17": {
+          "season": 2026,
+          "week": 17,
+          "window_open_utc": "2026-12-29T04:30:00.000Z",
+          "cutoff_utc": "2026-12-30T16:00:00.000Z",
+          "target_completion_utc": "2026-12-30T15:30:00.000Z",
+          "first_kickoff_utc": "2027-01-01T01:15:00.000Z",
+          "last_kickoff_utc": "2027-01-05T01:15:00.000Z",
+          "earliest_score_capture_utc": "2027-01-05T04:30:00.000Z",
+          "schedule_source": "verified raw 2026 season Week 17 snapshot",
+          "gamedays": [
+            "2026-12-31",
+            "2027-01-03",
+            "2027-01-04"
+          ]
+        },
+        "week18": {
+          "season": 2026,
+          "week": 18,
+          "window_open_utc": "2027-01-05T04:30:00.000Z",
+          "cutoff_utc": "2027-01-06T16:00:00.000Z",
+          "target_completion_utc": "2027-01-06T15:30:00.000Z",
+          "first_kickoff_utc": "2027-01-10T18:00:00.000Z",
+          "last_kickoff_utc": "2027-01-10T18:00:00.000Z",
+          "earliest_score_capture_utc": "2027-01-10T21:15:00.000Z",
+          "schedule_source": "verified raw 2026 season Week 18 snapshot",
+          "gamedays": [
+            "2027-01-10"
+          ]
+        },
+        "plan_stages": {
+          "17": [
+            "prior_week_completion",
+            "eligible_evidence_collection",
+            "reservation",
+            "custody_and_crypto",
+            "publication",
+            "verification",
+            "grading"
+          ],
+          "18": [
+            "prior_week_completion",
+            "eligible_evidence_collection",
+            "reservation",
+            "custody_and_crypto",
+            "publication",
+            "verification",
+            "grading"
+          ]
+        },
+        "readiness_waiting_17": {
+          "phase": "WAITING_FOR_PUBLICATION_WINDOW",
+          "ready_to_publish_now": false,
+          "premature_lock_created": false,
+          "files_created": []
+        },
+        "readiness_waiting_18": {
+          "phase": "WAITING_FOR_PUBLICATION_WINDOW",
+          "ready_to_publish_now": false,
+          "premature_lock_created": false,
+          "files_created": []
+        },
+        "eligibility": {
+          "17": {
+            "good_rejected": false,
+            "before_rejected": true,
+            "at_lock_rejected": true,
+            "at_cutoff_rejected": true
+          },
+          "18": {
+            "good_rejected": false,
+            "before_rejected": true,
+            "at_lock_rejected": true,
+            "at_cutoff_rejected": true
+          }
+        },
+        "prior_week_empty_error": "prior Week 16 lock/custody verification failed: archive contains no lock files",
+        "live_readiness": {
+          "17": {
+            "phase": "WAITING_FOR_PUBLICATION_WINDOW",
+            "ready_to_publish_now": false,
+            "premature_lock_created": false,
+            "files_created": [],
+            "lock_present": false,
+            "prior_week": {
+              "required": true,
+              "completed": false,
+              "checked": true,
+              "reason": "prior Week 16 is not completed: grade.json missing"
+            }
+          },
+          "18": {
+            "phase": "WAITING_FOR_PUBLICATION_WINDOW",
+            "ready_to_publish_now": false,
+            "premature_lock_created": false,
+            "files_created": [],
+            "lock_present": false,
+            "prior_week": {
+              "required": true,
+              "completed": false,
+              "checked": true,
+              "reason": "prior Week 17 lock/custody verification failed: archive does not contain requested week"
+            }
+          }
+        }
+      }
+    },
+    "F9_preservation": {
+      "preservation": {
+        "live_package": "/workspace/chats/7ea56122bc2648ad4a96f3a9/forecastedge-ats37-week16-live/audit/ats37_week16_live",
+        "manifest_files_checked": 99,
+        "manifest_bad": [],
+        "live_lock_sha256": "c881477172ecea5c7111993c27f7d12989df1b371f550b7673082a50d21c77d9",
+        "live_path_sha256": "3371da72972965d2304a9e45702cb13e53e8fc3d1948cc0c5c44fcd6977a12b5",
+        "schedule_hashes": {
+          "forecastedge-ats36": "cb16f1dd12ca0b1989b8573b2170680179d132eb54368d53c32898bea95f9351",
+          "forecastedge-ats37": "cb16f1dd12ca0b1989b8573b2170680179d132eb54368d53c32898bea95f9351",
+          "forecastedge-ats37-week16-live": "cb16f1dd12ca0b1989b8573b2170680179d132eb54368d53c32898bea95f9351",
+          "forecastedge-ats38": "cb16f1dd12ca0b1989b8573b2170680179d132eb54368d53c32898bea95f9351",
+          "forecastedge-ats39": "cb16f1dd12ca0b1989b8573b2170680179d132eb54368d53c32898bea95f9351",
+          "forecastedge-ats40-recovery-repair": "cb16f1dd12ca0b1989b8573b2170680179d132eb54368d53c32898bea95f9351"
+        },
+        "protocol_2027_sha256": "9cb2b239d7c9328dd41e8318564f949b9beec783f28067d930fc82d86cd7dc26",
+        "live_week17_18_or_2027_files": [],
+        "audit_implementation_modified_files": []
+      }
+    }
+  }
+}
