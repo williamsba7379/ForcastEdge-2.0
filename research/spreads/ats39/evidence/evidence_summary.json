@@ -1,0 +1,97 @@
+{
+  "checks": {
+    "ats39_live_passed": 31,
+    "ats39_live_total": 31,
+    "ats39_standalone_passed": 35,
+    "ats39_standalone_total": 35,
+    "existing_verifier_original": 64,
+    "existing_verifier_original_passed": true,
+    "existing_verifier_standalone": 64,
+    "existing_verifier_standalone_passed": true,
+    "independent_audit_passed": 211,
+    "independent_audit_total": 211,
+    "portable_16_rows_sha256": "5d177de4199e57d34d3fe15339706e5c907508c48960466d557612f9ee2a077c",
+    "portable_29_games_sha256": "607aef94fd2d9fedc9f8605f1100d5565282a5c418d2b9de15ad87bd07d6475f"
+  },
+  "earliest_score_capture_utc": "2026-12-29T04:30:00.000Z",
+  "no_2027": true,
+  "no_bet": "NO BET",
+  "no_early_grading": true,
+  "original_week16_preserved": true,
+  "production_schedule": {
+    "dev_sha256": "cb16f1dd12ca0b1989b8573b2170680179d132eb54368d53c32898bea95f9351",
+    "live_sha256": "cb16f1dd12ca0b1989b8573b2170680179d132eb54368d53c32898bea95f9351",
+    "unchanged": true
+  },
+  "research_only": true,
+  "source_package": {
+    "archive_manifest_sha256": "529483bf4ed3c3f8d5ff19b189c864fed094684fce91caf1be0e59b2714ea6ae",
+    "commit": "28c007ac5ae9c0fb5e901fb0074e9e961581b441",
+    "file_count": 100,
+    "lock_sha256": "c881477172ecea5c7111993c27f7d12989df1b371f550b7673082a50d21c77d9",
+    "manifest_sha256": "e9d53cba454629a7c09ebfdf11b9dbf12e7dd037934518bb3a83c27360ccef2a",
+    "path_shadow_sha256": "d9fb2632d2b16af83f5f003a6f2288e031ed56d17f032fcacd729e1a12f747db",
+    "source_unchanged_after_build": true
+  },
+  "standalone_bundle": {
+    "archive_manifest_sha256": "529483bf4ed3c3f8d5ff19b189c864fed094684fce91caf1be0e59b2714ea6ae",
+    "contains_absolute_workspace_in_feature_provenance": false,
+    "feature_provenance_sha256": "6d9e91ec7fd73ee564feef2f4fb72e0c9c200b57e2a99885462b60ecf834b61f",
+    "file_count": 104,
+    "lock_sha256": "c881477172ecea5c7111993c27f7d12989df1b371f550b7673082a50d21c77d9",
+    "manifest_sha256": "54dd95a2d9cf2b2c1ece7e729ff719d381b500804e2823e142e68aa9ebc11142",
+    "nfldata_early_commit_metadata": "6f9ff65cbbaf5989934c172d58d3b6d5ebe29cc2",
+    "nfldata_early_commit_metadata_sha256": "16797c671fe8c263264ddf96950dd8f96a667d074b2de441de8c28017eb39129",
+    "nfldata_monday_commit_metadata": "1b080b44d5725665756d4207b87be7b4c2340f90",
+    "nfldata_monday_commit_metadata_sha256": "bb36993e4f55cabe1e808c8b3d9456e12864cba78d719f4710aa06d352b25696",
+    "portable_builder_sha256": "896a2e698feea50003ecfca6c6b4a19e44c8e35e5b802ca77361f698c4952fb8",
+    "portable_validator_sha256": "489be717993b62ff55d94abe5423921e7bcea88aa87602fc4c3820d171c338ba",
+    "version": "ats39-standalone-evidence-1.0"
+  },
+  "version": "ats39-evidence-summary-1.0",
+  "weeks17_18": {
+    "calendar_2027_events_in_season_2026": {
+      "week17": true,
+      "week18": true
+    },
+    "capture_record_sha256": "41345320e91cdf438039e0e5c158b07df7a08c081371b9990607bb94d700b2b5",
+    "no_2027_season_rows": true,
+    "production_schedule_modified": false,
+    "raw_snapshot_sha256": "1c39c370bbccc067995f96afff6c0c52c4b9938c02fcf67de0bb5b4be8e696a8",
+    "weeks": {
+      "week16": {
+        "first_kickoff_utc": "2026-12-25T01:15:00.000Z",
+        "gamedays": [
+          "2026-12-24",
+          "2026-12-25",
+          "2026-12-26",
+          "2026-12-27",
+          "2026-12-28"
+        ],
+        "games": 16,
+        "last_kickoff_utc": "2026-12-29T01:15:00.000Z",
+        "teams": 32
+      },
+      "week17": {
+        "first_kickoff_utc": "2027-01-01T01:15:00.000Z",
+        "gamedays": [
+          "2026-12-31",
+          "2027-01-03",
+          "2027-01-04"
+        ],
+        "games": 16,
+        "last_kickoff_utc": "2027-01-05T01:15:00.000Z",
+        "teams": 32
+      },
+      "week18": {
+        "first_kickoff_utc": "2027-01-10T18:00:00.000Z",
+        "gamedays": [
+          "2027-01-10"
+        ],
+        "games": 16,
+        "last_kickoff_utc": "2027-01-10T18:00:00.000Z",
+        "teams": 32
+      }
+    }
+  }
+}

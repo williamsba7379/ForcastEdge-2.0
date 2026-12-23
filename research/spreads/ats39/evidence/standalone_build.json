@@ -1,0 +1,51 @@
+{
+  "archive_manifest_unchanged": true,
+  "bundle": {
+    "file_count": 104,
+    "manifest_sha256": "54dd95a2d9cf2b2c1ece7e729ff719d381b500804e2823e142e68aa9ebc11142"
+  },
+  "feature_provenance_paths_portable": true,
+  "lock_unchanged": true,
+  "market_paths": {
+    "early": "artifacts/provenance/nfldata_games_early_6f9ff65cbbaf5989934c172d58d3b6d5ebe29cc2.csv",
+    "late": "artifacts/store/snapshots/1c39c370bbccc067995f96afff6c0c52c4b9938c02fcf67de0bb5b4be8e696a8.bin",
+    "monday": "artifacts/provenance/nfldata_games_monday_1b080b44d5725665756d4207b87be7b4c2340f90.csv"
+  },
+  "nfldata_commit_metadata": {
+    "early": {
+      "bytes": 11581,
+      "commit_sha": "6f9ff65cbbaf5989934c172d58d3b6d5ebe29cc2",
+      "commit_time_utc": "2026-12-22T14:45:19Z",
+      "path": "artifacts/provenance/nfldata_early_commit.json",
+      "sha256": "16797c671fe8c263264ddf96950dd8f96a667d074b2de441de8c28017eb39129"
+    },
+    "monday": {
+      "bytes": 13683,
+      "commit_sha": "1b080b44d5725665756d4207b87be7b4c2340f90",
+      "commit_time_utc": "2026-12-21T15:45:19Z",
+      "path": "artifacts/provenance/nfldata_monday_commit.json",
+      "sha256": "bb36993e4f55cabe1e808c8b3d9456e12864cba78d719f4710aa06d352b25696"
+    }
+  },
+  "no_2027": true,
+  "no_bet": "NO BET",
+  "portable_scripts": {
+    "artifacts/provenance/build_week16_features_portable.py": {
+      "bytes": 16413,
+      "sha256": "896a2e698feea50003ecfca6c6b4a19e44c8e35e5b802ca77361f698c4952fb8"
+    },
+    "artifacts/provenance/validate_locked_features_portable.py": {
+      "bytes": 6586,
+      "sha256": "489be717993b62ff55d94abe5423921e7bcea88aa87602fc4c3820d171c338ba"
+    }
+  },
+  "retroactive_policy_application": false,
+  "schedule_coverage_path_portable": true,
+  "source_package": {
+    "file_count": 99,
+    "manifest_sha256": "e9d53cba454629a7c09ebfdf11b9dbf12e7dd037934518bb3a83c27360ccef2a",
+    "unchanged_after_build": true
+  },
+  "status": "BUILT_DERIVED_STANDALONE_BUNDLE",
+  "version": "ats39-standalone-evidence-1.0"
+}

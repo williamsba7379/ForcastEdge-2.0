@@ -1,0 +1,45 @@
+{
+  "calendar_2027_events_in_season_2026": {
+    "week17": true,
+    "week18": true
+  },
+  "capture_record_sha256": "41345320e91cdf438039e0e5c158b07df7a08c081371b9990607bb94d700b2b5",
+  "no_2027_season_rows": true,
+  "production_schedule_modified": false,
+  "raw_snapshot_sha256": "1c39c370bbccc067995f96afff6c0c52c4b9938c02fcf67de0bb5b4be8e696a8",
+  "weeks": {
+    "week16": {
+      "first_kickoff_utc": "2026-12-25T01:15:00.000Z",
+      "gamedays": [
+        "2026-12-24",
+        "2026-12-25",
+        "2026-12-26",
+        "2026-12-27",
+        "2026-12-28"
+      ],
+      "games": 16,
+      "last_kickoff_utc": "2026-12-29T01:15:00.000Z",
+      "teams": 32
+    },
+    "week17": {
+      "first_kickoff_utc": "2027-01-01T01:15:00.000Z",
+      "gamedays": [
+        "2026-12-31",
+        "2027-01-03",
+        "2027-01-04"
+      ],
+      "games": 16,
+      "last_kickoff_utc": "2027-01-05T01:15:00.000Z",
+      "teams": 32
+    },
+    "week18": {
+      "first_kickoff_utc": "2027-01-10T18:00:00.000Z",
+      "gamedays": [
+        "2027-01-10"
+      ],
+      "games": 16,
+      "last_kickoff_utc": "2027-01-10T18:00:00.000Z",
+      "teams": 32
+    }
+  }
+}

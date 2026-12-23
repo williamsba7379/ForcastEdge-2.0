@@ -1,0 +1,701 @@
+{
+  "development_commit": "56172bc365918d6ad22f077d93dd3721d8e86c8e",
+  "feature_rows_sha256": "5d177de4199e57d34d3fe15339706e5c907508c48960466d557612f9ee2a077c",
+  "flags": {
+    "derived_from_locked_pipeline": true,
+    "human_evidence_review_status": "NOT_PERFORMED",
+    "in_window_evidence_for_late_quote": true,
+    "independent_human_evidence_review": false,
+    "monday_snapshot_pre_window_only_for_path": true,
+    "no_fabricated_feature_values": true
+  },
+  "games": [
+    {
+      "away": "ARI",
+      "early_quote": {
+        "away_price": -106,
+        "home_price": -113,
+        "line": 6.0
+      },
+      "game_id": "2026_16_ARI_NO",
+      "home": "NO",
+      "late_quote": {
+        "away_price": -107,
+        "home_price": -112,
+        "line": 6.0
+      },
+      "monday_qb": {
+        "away": "00-0039577",
+        "home": "00-0039376"
+      },
+      "monday_quote": {
+        "away_price": -109,
+        "home_price": -110,
+        "line": 6.0
+      },
+      "prior_qb_games_used": {
+        "away": 5,
+        "home": 16
+      },
+      "prior_team_games_used": {
+        "away": 16,
+        "home": 16
+      },
+      "rest_days": {
+        "away": 7,
+        "home": 7,
+        "rest_diff": 0.0
+      }
+    },
+    {
+      "away": "BUF",
+      "early_quote": {
+        "away_price": -112,
+        "home_price": -107,
+        "line": -3.0
+      },
+      "game_id": "2026_16_BUF_DEN",
+      "home": "DEN",
+      "late_quote": {
+        "away_price": -113,
+        "home_price": -107,
+        "line": -3.0
+      },
+      "monday_qb": {
+        "away": "00-0034857",
+        "home": "00-0039732"
+      },
+      "monday_quote": {
+        "away_price": -114,
+        "home_price": -105,
+        "line": -3.0
+      },
+      "prior_qb_games_used": {
+        "away": 16,
+        "home": 16
+      },
+      "prior_team_games_used": {
+        "away": 16,
+        "home": 16
+      },
+      "rest_days": {
+        "away": 6,
+        "home": 5,
+        "rest_diff": -0.14285714285714285
+      }
+    },
+    {
+      "away": "CAR",
+      "early_quote": {
+        "away_price": -108,
+        "home_price": -111,
+        "line": -3.0
+      },
+      "game_id": "2026_16_CAR_PIT",
+      "home": "PIT",
+      "late_quote": {
+        "away_price": -107,
+        "home_price": -112,
+        "line": -3.0
+      },
+      "monday_qb": {
+        "away": "00-0039150",
+        "home": "00-0034771"
+      },
+      "monday_quote": {
+        "away_price": -114,
+        "home_price": -105,
+        "line": -1.5
+      },
+      "prior_qb_games_used": {
+        "away": 16,
+        "home": 16
+      },
+      "prior_team_games_used": {
+        "away": 16,
+        "home": 16
+      },
+      "rest_days": {
+        "away": 7,
+        "home": 7,
+        "rest_diff": 0.0
+      }
+    },
+    {
+      "away": "CIN",
+      "early_quote": {
+        "away_price": -111,
+        "home_price": -108,
+        "line": -7.0
+      },
+      "game_id": "2026_16_CIN_IND",
+      "home": "IND",
+      "late_quote": {
+        "away_price": -106,
+        "home_price": -113,
+        "line": -7.0
+      },
+      "monday_qb": {
+        "away": "00-0036442",
+        "home": "00-0039164"
+      },
+      "monday_quote": {
+        "away_price": -104,
+        "home_price": -115,
+        "line": -7.5
+      },
+      "prior_qb_games_used": {
+        "away": 16,
+        "home": 16
+      },
+      "prior_team_games_used": {
+        "away": 16,
+        "home": 16
+      },
+      "rest_days": {
+        "away": 6,
+        "home": 6,
+        "rest_diff": 0.0
+      }
+    },
+    {
+      "away": "CLE",
+      "early_quote": {
+        "away_price": -115,
+        "home_price": -104,
+        "line": 3.0
+      },
+      "game_id": "2026_16_CLE_BAL",
+      "home": "BAL",
+      "late_quote": {
+        "away_price": -116,
+        "home_price": -104,
+        "line": 3.0
+      },
+      "monday_qb": {
+        "away": "00-0040668",
+        "home": "00-0033119"
+      },
+      "monday_quote": {
+        "away_price": -108,
+        "home_price": -112,
+        "line": 2.5
+      },
+      "prior_qb_games_used": {
+        "away": 15,
+        "home": 16
+      },
+      "prior_team_games_used": {
+        "away": 16,
+        "home": 16
+      },
+      "rest_days": {
+        "away": 7,
+        "home": 7,
+        "rest_diff": 0.0
+      }
+    },
+    {
+      "away": "GB",
+      "early_quote": {
+        "away_price": -112,
+        "home_price": -107,
+        "line": 3.5
+      },
+      "game_id": "2026_16_GB_CHI",
+      "home": "CHI",
+      "late_quote": {
+        "away_price": -112,
+        "home_price": -107,
+        "line": 3.5
+      },
+      "monday_qb": {
+        "away": "00-0036264",
+        "home": "00-0039918"
+      },
+      "monday_quote": {
+        "away_price": -111,
+        "home_price": -108,
+        "line": 3.5
+      },
+      "prior_qb_games_used": {
+        "away": 16,
+        "home": 16
+      },
+      "prior_team_games_used": {
+        "away": 16,
+        "home": 16
+      },
+      "rest_days": {
+        "away": 5,
+        "home": 6,
+        "rest_diff": 0.14285714285714285
+      }
+    },
+    {
+      "away": "HOU",
+      "early_quote": {
+        "away_price": -111,
+        "home_price": -108,
+        "line": -7.0
+      },
+      "game_id": "2026_16_HOU_PHI",
+      "home": "PHI",
+      "late_quote": {
+        "away_price": -112,
+        "home_price": -107,
+        "line": -7.0
+      },
+      "monday_qb": {
+        "away": "00-0039163",
+        "home": "00-0039398"
+      },
+      "monday_quote": {
+        "away_price": -107,
+        "home_price": -112,
+        "line": -7.0
+      },
+      "prior_qb_games_used": {
+        "away": 16,
+        "home": 11
+      },
+      "prior_team_games_used": {
+        "away": 16,
+        "home": 16
+      },
+      "rest_days": {
+        "away": 4,
+        "home": 5,
+        "rest_diff": 0.14285714285714285
+      }
+    },
+    {
+      "away": "JAX",
+      "early_quote": {
+        "away_price": -114,
+        "home_price": -105,
+        "line": -3.5
+      },
+      "game_id": "2026_16_JAX_DAL",
+      "home": "DAL",
+      "late_quote": {
+        "away_price": -114,
+        "home_price": -105,
+        "line": -3.5
+      },
+      "monday_qb": {
+        "away": "00-0036971",
+        "home": "00-0033077"
+      },
+      "monday_quote": {
+        "away_price": -115,
+        "home_price": -104,
+        "line": -3.5
+      },
+      "prior_qb_games_used": {
+        "away": 16,
+        "home": 16
+      },
+      "prior_team_games_used": {
+        "away": 16,
+        "home": 16
+      },
+      "rest_days": {
+        "away": 7,
+        "home": 7,
+        "rest_diff": 0.0
+      }
+    },
+    {
+      "away": "LAC",
+      "early_quote": {
+        "away_price": -105,
+        "home_price": -114,
+        "line": -4.5
+      },
+      "game_id": "2026_16_LAC_MIA",
+      "home": "MIA",
+      "late_quote": {
+        "away_price": -105,
+        "home_price": -114,
+        "line": -4.5
+      },
+      "monday_qb": {
+        "away": "00-0036355",
+        "home": "00-0040014"
+      },
+      "monday_quote": {
+        "away_price": -105,
+        "home_price": -114,
+        "line": -4.5
+      },
+      "prior_qb_games_used": {
+        "away": 16,
+        "home": 5
+      },
+      "prior_team_games_used": {
+        "away": 16,
+        "home": 16
+      },
+      "rest_days": {
+        "away": 10,
+        "home": 7,
+        "rest_diff": -0.42857142857142855
+      }
+    },
+    {
+      "away": "LA",
+      "early_quote": {
+        "away_price": -109,
+        "home_price": -110,
+        "line": 3.5
+      },
+      "game_id": "2026_16_LA_SEA",
+      "home": "SEA",
+      "late_quote": {
+        "away_price": -109,
+        "home_price": -110,
+        "line": 3.5
+      },
+      "monday_qb": {
+        "away": "00-0026498",
+        "home": "00-0034869"
+      },
+      "monday_quote": {
+        "away_price": -109,
+        "home_price": -110,
+        "line": 3.5
+      },
+      "prior_qb_games_used": {
+        "away": 16,
+        "home": 16
+      },
+      "prior_team_games_used": {
+        "away": 16,
+        "home": 16
+      },
+      "rest_days": {
+        "away": 5,
+        "home": 6,
+        "rest_diff": 0.14285714285714285
+      }
+    },
+    {
+      "away": "NE",
+      "early_quote": {
+        "away_price": -111,
+        "home_price": -108,
+        "line": 1.5
+      },
+      "game_id": "2026_16_NE_NYJ",
+      "home": "NYJ",
+      "late_quote": {
+        "away_price": -104,
+        "home_price": -115,
+        "line": 1.5
+      },
+      "monday_qb": {
+        "away": "00-0038476",
+        "home": "00-0030565"
+      },
+      "monday_quote": {
+        "away_price": -110,
+        "home_price": -110,
+        "line": 3.0
+      },
+      "prior_qb_games_used": {
+        "away": 16,
+        "home": 16
+      },
+      "prior_team_games_used": {
+        "away": 16,
+        "home": 16
+      },
+      "rest_days": {
+        "away": 6,
+        "home": 7,
+        "rest_diff": 0.14285714285714285
+      }
+    },
+    {
+      "away": "NYG",
+      "early_quote": {
+        "away_price": -110,
+        "home_price": -109,
+        "line": 6.0
+      },
+      "game_id": "2026_16_NYG_DET",
+      "home": "DET",
+      "late_quote": {
+        "away_price": -110,
+        "home_price": -109,
+        "line": 5.5
+      },
+      "monday_qb": {
+        "away": "00-0039923",
+        "home": "00-0033106"
+      },
+      "monday_quote": {
+        "away_price": -107,
+        "home_price": -112,
+        "line": 6.0
+      },
+      "prior_qb_games_used": {
+        "away": 16,
+        "home": 16
+      },
+      "prior_team_games_used": {
+        "away": 16,
+        "home": 16
+      },
+      "rest_days": {
+        "away": 8,
+        "home": 8,
+        "rest_diff": 0.0
+      }
+    },
+    {
+      "away": "SF",
+      "early_quote": {
+        "away_price": -114,
+        "home_price": -105,
+        "line": -3.0
+      },
+      "game_id": "2026_16_SF_KC",
+      "home": "KC",
+      "late_quote": {
+        "away_price": -118,
+        "home_price": -102,
+        "line": -3.0
+      },
+      "monday_qb": {
+        "away": "00-0037834",
+        "home": "00-0033873"
+      },
+      "monday_quote": {
+        "away_price": -101,
+        "home_price": -119,
+        "line": -3.0
+      },
+      "prior_qb_games_used": {
+        "away": 16,
+        "home": 16
+      },
+      "prior_team_games_used": {
+        "away": 16,
+        "home": 16
+      },
+      "rest_days": {
+        "away": 10,
+        "home": 6,
+        "rest_diff": -0.5714285714285714
+      }
+    },
+    {
+      "away": "TB",
+      "early_quote": {
+        "away_price": -105,
+        "home_price": -114,
+        "line": -3.0
+      },
+      "game_id": "2026_16_TB_ATL",
+      "home": "ATL",
+      "late_quote": {
+        "away_price": -102,
+        "home_price": -118,
+        "line": -3.0
+      },
+      "monday_qb": {
+        "away": "00-0034855",
+        "home": "00-0027973"
+      },
+      "monday_quote": {
+        "away_price": -108,
+        "home_price": -111,
+        "line": -3.0
+      },
+      "prior_qb_games_used": {
+        "away": 16,
+        "home": 16
+      },
+      "prior_team_games_used": {
+        "away": 16,
+        "home": 16
+      },
+      "rest_days": {
+        "away": 7,
+        "home": 7,
+        "rest_diff": 0.0
+      }
+    },
+    {
+      "away": "TEN",
+      "early_quote": {
+        "away_price": 101,
+        "home_price": -121,
+        "line": 2.5
+      },
+      "game_id": "2026_16_TEN_LV",
+      "home": "LV",
+      "late_quote": {
+        "away_price": 101,
+        "home_price": -121,
+        "line": 2.5
+      },
+      "monday_qb": {
+        "away": "00-0040676",
+        "home": "00-0041562"
+      },
+      "monday_quote": {
+        "away_price": -101,
+        "home_price": -118,
+        "line": 2.5
+      },
+      "prior_qb_games_used": {
+        "away": 16,
+        "home": 6
+      },
+      "prior_team_games_used": {
+        "away": 16,
+        "home": 16
+      },
+      "rest_days": {
+        "away": 7,
+        "home": 7,
+        "rest_diff": 0.0
+      }
+    },
+    {
+      "away": "WAS",
+      "early_quote": {
+        "away_price": -111,
+        "home_price": -108,
+        "line": 7.0
+      },
+      "game_id": "2026_16_WAS_MIN",
+      "home": "MIN",
+      "late_quote": {
+        "away_price": -110,
+        "home_price": -109,
+        "line": 7.0
+      },
+      "monday_qb": {
+        "away": "00-0039910",
+        "home": "00-0029604"
+      },
+      "monday_quote": {
+        "away_price": -110,
+        "home_price": -110,
+        "line": 6.5
+      },
+      "prior_qb_games_used": {
+        "away": 16,
+        "home": 16
+      },
+      "prior_team_games_used": {
+        "away": 16,
+        "home": 16
+      },
+      "rest_days": {
+        "away": 6,
+        "home": 6,
+        "rest_diff": 0.0
+      }
+    }
+  ],
+  "generated_at_utc": "2026-12-23T11:05:24.317Z",
+  "locked_pipeline_code_sha256": {
+    "ats3/models.py": "130bac042d80123181499d20d8d9b95fc3c88ec83e16ed51996014a1e8e34c6d",
+    "ats31/models.py": "7584c0f76041e54065162ac9a4ba95ae7e03b0b2d07ea8bdbd6e4c63c858ca90",
+    "ats32/build_features.py": "8e7a9a72a6dc2854c6a384e3f3772790212c941e475e04e2b2d357a35f3e8936",
+    "ats33/build_features.py": "d3d62587db921c7434c7da0e9b522549f55663aaa2ab280e32a8af61b3aa206c",
+    "ats33/models.py": "aabfa5baba67914fa7ebdde24a173c760548b9b23ab6e4fe0e0eed255b149471",
+    "ats34/models.py": "c326db81627cd6c0c83fa1f2e5efc777fe1f929b67957fe961c1664afbe22088",
+    "ats37/week16_build.py": "2092d16bdc7f0b68d1cb1d1ac78743c18d9a1f09fde5c683d60f5da04b3a4430"
+  },
+  "market_snapshots": {
+    "early": {
+      "bytes": 2196561,
+      "commit_sha": "6f9ff65cbbaf5989934c172d58d3b6d5ebe29cc2",
+      "commit_time_utc": "2026-12-22T14:45:19Z",
+      "cutoff_utc": "2026-12-22T14:59:59.000Z",
+      "note": "Public nfldata commit snapshot inside the window; used for early quote.",
+      "path": "artifacts/provenance/nfldata_games_early_6f9ff65cbbaf5989934c172d58d3b6d5ebe29cc2.csv",
+      "sha256": "458d98a4a3cd255a61eb726a932590179460db35349d0f9838897e4955fe0ee5"
+    },
+    "late": {
+      "bytes": 2197771,
+      "note": "Live in-window collector capture; used as late/current lock quote.",
+      "path": "artifacts/store/snapshots/1c39c370bbccc067995f96afff6c0c52c4b9938c02fcf67de0bb5b4be8e696a8.bin",
+      "purpose": "late_in_window_consensus",
+      "record_sha256": "41345320e91cdf438039e0e5c158b07df7a08c081371b9990607bb94d700b2b5",
+      "retrieved_at_utc": "2026-12-23T08:55:38.415Z",
+      "seq": 10,
+      "sha256": "1c39c370bbccc067995f96afff6c0c52c4b9938c02fcf67de0bb5b4be8e696a8",
+      "source_id": "nfldata_games_raw"
+    },
+    "monday": {
+      "bytes": 2196565,
+      "commit_sha": "1b080b44d5725665756d4207b87be7b4c2340f90",
+      "commit_time_utc": "2026-12-21T15:45:19Z",
+      "cutoff_utc": "2026-12-21T16:00:00.000Z",
+      "note": "Public nfldata commit snapshot before the window; used only for Path lead/prev features.",
+      "path": "artifacts/provenance/nfldata_games_monday_1b080b44d5725665756d4207b87be7b4c2340f90.csv",
+      "sha256": "8517af86f523e5248c7e684a9151a45244256fee89b60d39401daaef025a10af"
+    }
+  },
+  "raw_stats": [
+    {
+      "bytes": 1241009,
+      "file": "stats_player_week_2022.csv.gz",
+      "sha256": "301d317fd7f186ff86abb31fb603180aa3332fade9ba7ce2999e267723927140"
+    },
+    {
+      "bytes": 1168901,
+      "file": "stats_player_week_2023.csv.gz",
+      "sha256": "2d29133e90f92c8b66723c9ba66e7976e331885933040e74530a76b1c4fd115c"
+    },
+    {
+      "bytes": 1176388,
+      "file": "stats_player_week_2024.csv.gz",
+      "sha256": "6c3e4ff2648bd388d404ba34ffbb6d9714b677782f230585ba4975868131f7f5"
+    },
+    {
+      "bytes": 1262001,
+      "file": "stats_player_week_2025.csv.gz",
+      "sha256": "f1d4ae78726f8164b13ad60d1ee8c264753d92d266dc1f2f45a6086c0a21816a"
+    },
+    {
+      "bytes": 1006198,
+      "file": "stats_player_week_2026.csv.gz",
+      "sha256": "7e5319109e805d0901ffe1f862234de4ecaf79bf1d6cef9e3f1a8f5198565c5b"
+    },
+    {
+      "bytes": 76557,
+      "file": "stats_team_week_2022.csv.gz",
+      "sha256": "93a2c7c5489e49b1e29c6fd47134b7bb08f36d87d124688a32e5f0d950ea716d"
+    },
+    {
+      "bytes": 62155,
+      "file": "stats_team_week_2023.csv.gz",
+      "sha256": "21de2fbd591f96e0a955c5dcc92eda92ae0b721c202e58d893d4391e65c410a2"
+    },
+    {
+      "bytes": 61600,
+      "file": "stats_team_week_2024.csv.gz",
+      "sha256": "362969b31b4b327664ef8d3189d8133d646e67e677bd79281098f80402bfeffb"
+    },
+    {
+      "bytes": 76538,
+      "file": "stats_team_week_2025.csv.gz",
+      "sha256": "ba9146b80301433caed848df7d03d53efd47607493c96971108eb29ade6af947"
+    },
+    {
+      "bytes": 60729,
+      "file": "stats_team_week_2026.csv.gz",
+      "sha256": "089a0538318b43f52be5f9cf57266eba3e7edf722017feebf441afe375a08ccb"
+    }
+  ],
+  "version": "ats37-week16-feature-provenance-1.0",
+  "warning": "Reviewed reconstruction from the locked ATS 3.1-3.4 feature pipeline. Research only. NO BET. Independent human evidence review is NOT_PERFORMED; this file records deterministic derivation and historical reproduction checks."
+}
