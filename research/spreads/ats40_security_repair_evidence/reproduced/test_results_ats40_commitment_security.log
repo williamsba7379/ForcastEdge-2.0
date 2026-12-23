@@ -7,6 +7,7 @@ test_real_sigkill_at_remaining_publication_boundaries (ats40.test_ats40_commitme
 test_replay_and_tampered_authorization_rejected_primary_and_path (ats40.test_ats40_commitment_security.ATS40CommitmentSecurityTests.test_replay_and_tampered_authorization_rejected_primary_and_path) ... ok
 
 ----------------------------------------------------------------------
-Ran 7 tests in 89.136s
+Ran 7 tests in 82.767s
 
 OK
+SECURITY_SUBTESTS 7 35 / 35 tests_ok True

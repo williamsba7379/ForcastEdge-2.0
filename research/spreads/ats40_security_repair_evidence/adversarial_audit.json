@@ -1,17 +1,19 @@
 {
   "version": "ats40-certification-audit-adversarial-1.0",
-  "generated_at_utc": "2026-12-23T19:48:24.725Z",
-  "started_at_utc": "2026-12-23T19:47:28.154Z",
+  "generated_at_utc": "2026-12-23T20:12:43.138Z",
+  "started_at_utc": "2026-12-23T20:11:48.369Z",
   "audited_commit": "88c03483caa2846db6c55791335163b93ddce3a3",
   "auditor_independence": "Same AI provider performed development and auditing; no organizational independence is claimed.",
   "research_only": true,
   "no_bet": "NO BET",
   "synthetic_only": true,
   "no_real_lock_or_grade_created": true,
-  "status": "PASS",
+  "status": "FAIL",
   "check_count": 49,
-  "checks_passed": 49,
-  "failed_checks": [],
+  "checks_passed": 48,
+  "failed_checks": [
+    "F3_timestamp_authenticity.timestamp_publication_time_not_before_receipt_gen_time"
+  ],
   "checks": {
     "F1_late_commitment.late_commit_primary_remote_commit_after_cutoff": true,
     "F1_late_commitment.late_commit_primary_recovery_rejected_after_cutoff_commit": true,
@@ -29,7 +31,7 @@
     "F2_sigkill_gap.sigkill_gap_path_remote_commit_after_cutoff": true,
     "F2_sigkill_gap.sigkill_gap_path_recovery_rejected_before_write": true,
     "F2_sigkill_gap.sigkill_gap_path_no_late_archive_files": true,
-    "F3_timestamp_authenticity.timestamp_publication_time_not_before_receipt_gen_time": true,
+    "F3_timestamp_authenticity.timestamp_publication_time_not_before_receipt_gen_time": false,
     "F3_timestamp_authenticity.timestamp_backdated_publication_before_receipts_rejected": true,
     "F4_remote_abort.abort_present_recovery_rejected_before_write": true,
     "F4_remote_abort.abort_write_failure_publication_rejected": true,
@@ -66,13 +68,13 @@
   "details": {
     "F1_late_commitment": {
       "late_commit_primary": {
-        "cutoff_utc": "2026-12-23T19:47:54.000Z",
-        "claimed_publication_time_utc": "2026-12-23T19:47:37.000Z",
-        "wall_clock_after_cutoff_utc": "2026-12-23T19:47:56.186Z",
-        "remote_commit_time_utc": "2026-12-23T19:47:56+00:00",
+        "cutoff_utc": "2026-12-23T20:12:14.000Z",
+        "claimed_publication_time_utc": "2026-12-23T20:11:57.000Z",
+        "wall_clock_after_cutoff_utc": "2026-12-23T20:12:16.220Z",
+        "remote_commit_time_utc": "2026-12-23T20:12:16+00:00",
         "receipt_gen_times_utc": [
-          "2026-12-23T19:47:29.000Z",
-          "2026-12-23T19:47:29.000Z"
+          "2026-12-23T20:11:49.000Z",
+          "2026-12-23T20:11:49.000Z"
         ],
         "recovery_error": "recovery journal commitment mismatch or tampered frozen bytes",
         "recovery_status": null,
@@ -85,16 +87,16 @@
         "archive_files": [],
         "lock_exists": false,
         "path_archive_exists": false,
-        "commitment_sha256": "4aa950a771f9d65abca06d9d5a3b69789299fc3a8e36599185b1de858805f899"
+        "commitment_sha256": "db12ae44afed3524fee90bb26e4228204305b989b0c26591157e0ef43288f98a"
       },
       "late_commit_path": {
-        "cutoff_utc": "2026-12-23T19:47:54.000Z",
-        "claimed_publication_time_utc": "2026-12-23T19:47:37.000Z",
-        "wall_clock_after_cutoff_utc": "2026-12-23T19:47:56.358Z",
-        "remote_commit_time_utc": "2026-12-23T19:47:56+00:00",
+        "cutoff_utc": "2026-12-23T20:12:14.000Z",
+        "claimed_publication_time_utc": "2026-12-23T20:11:57.000Z",
+        "wall_clock_after_cutoff_utc": "2026-12-23T20:12:16.364Z",
+        "remote_commit_time_utc": "2026-12-23T20:12:16+00:00",
         "receipt_gen_times_utc": [
-          "2026-12-23T19:47:29.000Z",
-          "2026-12-23T19:47:29.000Z"
+          "2026-12-23T20:11:49.000Z",
+          "2026-12-23T20:11:49.000Z"
         ],
         "recovery_error": "recovery journal missing independently verifiable commitment and remote acceptance authorization evidence",
         "recovery_status": null,
@@ -107,7 +109,7 @@
         "archive_files": [],
         "lock_exists": false,
         "path_archive_exists": false,
-        "commitment_sha256": "48ac365026a1d3d4c5bb40f09b479bb448458c6d87b29f60516a0aa805e98622"
+        "commitment_sha256": "9af2c3bc0aaa5a480c05a9eab92028752c7f9c642110da5954f0e722ddf319cd"
       }
     },
     "F2_sigkill_gap": {
@@ -115,9 +117,9 @@
         "returncode": -9,
         "stderr_tail": "",
         "journal_exists": true,
-        "cutoff_utc": "2026-12-23T19:48:15.000Z",
-        "claimed_publication_time_utc": "2026-12-23T19:48:08.000Z",
-        "remote_commit_time_utc": "2026-12-23T19:48:16+00:00",
+        "cutoff_utc": "2026-12-23T20:12:35.000Z",
+        "claimed_publication_time_utc": "2026-12-23T20:12:28.000Z",
+        "remote_commit_time_utc": "2026-12-23T20:12:36+00:00",
         "refs": [
           "refs/ats40-recovery-commitments/2026/week-17/primary",
           "refs/audit-reservations/2026/week-17"
@@ -137,9 +139,9 @@
         "returncode": -9,
         "stderr_tail": "",
         "journal_exists": true,
-        "cutoff_utc": "2026-12-23T19:48:15.000Z",
-        "claimed_publication_time_utc": "2026-12-23T19:48:08.000Z",
-        "remote_commit_time_utc": "2026-12-23T19:48:16+00:00",
+        "cutoff_utc": "2026-12-23T20:12:35.000Z",
+        "claimed_publication_time_utc": "2026-12-23T20:12:28.000Z",
+        "remote_commit_time_utc": "2026-12-23T20:12:36+00:00",
         "refs": [
           "refs/ats40-recovery-commitments/2026/week-17/path",
           "refs/audit-reservations/2026/week-17"
@@ -158,14 +160,14 @@
     },
     "F3_timestamp_authenticity": {
       "timestamp_authenticity": {
-        "forged_publication_time_utc": "2026-12-23T19:44:24.000Z",
+        "forged_publication_time_utc": "2026-12-23T20:08:44.000Z",
         "receipt_gen_times_utc": [
-          "2026-12-23T19:48:16.000Z",
-          "2026-12-23T19:48:16.000Z"
+          "2026-12-23T20:12:36.000Z",
+          "2026-12-23T20:12:36.000Z"
         ],
         "receipt_requested_times_utc": [
-          "2026-12-23T19:48:24.000Z",
-          "2026-12-23T19:48:24.000Z"
+          "2026-12-23T20:12:44.000Z",
+          "2026-12-23T20:12:44.000Z"
         ],
         "publication_is_minutes_before_first_receipt": true,
         "recovery_error": "recovery journal commitment mismatch or tampered frozen bytes",
@@ -213,10 +215,10 @@
     },
     "F6_pinned_remote": {
       "pinned_remote": {
-        "journal_remote": "/tmp/audit_f6_pinned_068s97ag/case/registry.git",
+        "journal_remote": "/tmp/audit_f6_pinned_aslpv3r3/case/registry.git",
         "wrong_remote_error": "recovery journal shared remote destination differs from pinned remote",
         "missing_pin_error": "recovery requires a pinned shared remote destination for remote commitment",
-        "relative_alias": "../../../../../../tmp/audit_f6_pinned_068s97ag/case/registry.git",
+        "relative_alias": "../../../../../../tmp/audit_f6_pinned_aslpv3r3/case/registry.git",
         "relative_alias_status": "recovered",
         "relative_alias_error": null,
         "tamper_remote_error": "recovery journal commitment mismatch or tampered frozen bytes"
@@ -225,16 +227,16 @@
     "F7_clock_shim_isolation": {
       "clock_shim_isolation": {
         "static_pattern_hits": [],
-        "parent_wall_utc": "2026-12-23T19:48:24.413910+00:00",
-        "parent_system_clock_utc": "2026-12-23T19:48:24.413912+00:00",
+        "parent_wall_utc": "2026-12-23T20:12:42.835932+00:00",
+        "parent_system_clock_utc": "2026-12-23T20:12:42.835934+00:00",
         "env_probe_returncode": 0,
         "env_probe_lines": [
-          "2026-12-23T19:48:24.455612+00:00",
-          "2026-12-23T19:48:24.455620+00:00"
+          "2026-12-23T20:12:42.877145+00:00",
+          "2026-12-23T20:12:42.877151+00:00"
         ],
         "shim_compiled": true,
         "shim_child_time_utc": "2026-12-23T14:00:00+00:00",
-        "parent_time_after_shim_child_utc": "2026-12-23T19:48:24.495884+00:00",
+        "parent_time_after_shim_child_utc": "2026-12-23T20:12:42.913963+00:00",
         "note": "A real wall-clock cutoff crossing in F1/F2 also used system time, not the legacy shim."
       }
     },

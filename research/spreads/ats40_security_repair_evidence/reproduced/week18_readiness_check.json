@@ -1,0 +1,120 @@
+{
+  "checked_at_utc": "2026-12-23T20:08:48.000Z",
+  "files_created": [],
+  "grade_present": false,
+  "lock_present": false,
+  "no_2027_season_outcomes": true,
+  "no_bet": "NO BET",
+  "phase": "WAITING_FOR_PUBLICATION_WINDOW",
+  "plan": {
+    "no_2027_season_outcomes": true,
+    "no_bet": "NO BET",
+    "premature_lock_created": false,
+    "research_only": true,
+    "season": 2026,
+    "stages": [
+      {
+        "gate": "Week 17 lock verified with actual receipts and Week 17 grade.json verified 16/16 before Week 18 immutable publication",
+        "name": "prior_week_completion",
+        "order": 1,
+        "prior_week": 17,
+        "required_before_publication": true
+      },
+      {
+        "all_required_sources_required": true,
+        "earliest_request_utc": "2027-01-05T04:30:00.000Z",
+        "latest_retrieval_strictly_before_lock_utc": true,
+        "missing_evidence_fails_closed_before_reservation": true,
+        "must_retrieve_strictly_before_cutoff_utc": "2027-01-06T16:00:00.000Z",
+        "name": "eligible_evidence_collection",
+        "order": 2
+      },
+      {
+        "duplicate_reservation_fails_closed": true,
+        "local_registry_allowed": "synthetic_only",
+        "name": "reservation",
+        "official_requires_shared_remote_atomic_registry": true,
+        "order": 3,
+        "registry": "ats36.reservation.GitRefReservationRegistry"
+      },
+      {
+        "actual_openssl_rfc3161_verification_required": true,
+        "boolean_timestamp_proof_rejected": true,
+        "identical_primary_and_path_pinned_checks": true,
+        "minimum_authorities": 2,
+        "minimum_operators": 2,
+        "name": "custody_and_crypto",
+        "order": 4,
+        "pinned_fields": [
+          "authority_id",
+          "operator",
+          "endpoint",
+          "root_der_sha256"
+        ]
+      },
+      {
+        "actual_publication_time_recorded": true,
+        "hard_cutoff_utc": "2027-01-06T16:00:00.000Z",
+        "immutable_first_lock_no_overwrite": true,
+        "name": "publication",
+        "order": 5,
+        "recovery_journal_required": true,
+        "target_completion_utc": "2027-01-06T15:30:00.000Z",
+        "trusted_time_rechecked_after_network_and_before_write": true
+      },
+      {
+        "archive": "ats40.archive.verify_archive_root",
+        "name": "verification",
+        "order": 6,
+        "package": "ats40.verify_package (--season 2026 --week 18)",
+        "path_archive": "ats40.archive.verify_path_archive_root",
+        "path_never_graded": true
+      },
+      {
+        "completion_buffer_minutes": 195,
+        "earliest_score_capture_utc": "2027-01-10T21:15:00.000Z",
+        "early_week_deadline_override_rejected": true,
+        "last_kickoff_utc": "2027-01-10T18:00:00.000Z",
+        "name": "grading",
+        "order": 7,
+        "path_rows_excluded_from_grading": true,
+        "premature_grading_rejected": true,
+        "requires_verified_16_of_16_final_scores": true
+      }
+    ],
+    "status": "NO BET",
+    "timeline_utc": {
+      "cutoff_utc": "2027-01-06T16:00:00.000Z",
+      "earliest_score_capture_utc": "2027-01-10T21:15:00.000Z",
+      "first_kickoff_utc": "2027-01-10T18:00:00.000Z",
+      "last_kickoff_utc": "2027-01-10T18:00:00.000Z",
+      "target_completion_utc": "2027-01-06T15:30:00.000Z",
+      "window_open_utc": "2027-01-05T04:30:00.000Z"
+    },
+    "version": "ats40-real-week-execution-plan-1.0",
+    "week": 18,
+    "week_config": {
+      "completion_buffer_minutes": 195,
+      "cutoff_utc": "2027-01-06T16:00:00.000Z",
+      "earliest_score_capture_utc": "2027-01-10T21:15:00.000Z",
+      "first_kickoff_utc": "2027-01-10T18:00:00.000Z",
+      "last_kickoff_utc": "2027-01-10T18:00:00.000Z",
+      "target_completion_utc": "2027-01-06T15:30:00.000Z",
+      "window_open_utc": "2027-01-05T04:30:00.000Z"
+    }
+  },
+  "premature_lock_created": false,
+  "prior_week": {
+    "checked": true,
+    "completed": false,
+    "reason": "prior Week 17 lock/custody verification failed: archive does not contain requested week",
+    "required": true
+  },
+  "ready_to_publish_now": false,
+  "reasons": [
+    "fixed week window opens at 2027-01-05T04:30:00.000Z"
+  ],
+  "season": 2026,
+  "version": "ats40-week-readiness-check-1.0",
+  "week": 18
+}

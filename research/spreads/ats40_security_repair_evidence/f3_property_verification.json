@@ -1,0 +1,65 @@
+{
+  "audit_harness_commit": "83a89bbc9a4886c9eab7aba300981016550e3b6b",
+  "audit_harness_raw_log": "reproduced/adversarial_audit.log",
+  "audit_harness_unmodified_result": {
+    "check_names_identical_to_original": true,
+    "checks_passed": 48,
+    "checks_total": 49,
+    "failed_checks": [
+      "F3_timestamp_authenticity.timestamp_publication_time_not_before_receipt_gen_time"
+    ]
+  },
+  "f3_security_property": {
+    "accepted_publication_not_before_receipt": true,
+    "attack_archive_files": [],
+    "attack_bundle_published_at_utc": null,
+    "attack_recovery_error": "recovery journal commitment mismatch or tampered frozen bytes",
+    "backdated_attack_accepted_as_archive": false,
+    "backdated_attack_rejected_check": true,
+    "new_security_test_backdated_publication_clock": "PASS (primary and Path subtests; see new_security_subtests.json)",
+    "operational_pre_final_journal_chronology_demo": {
+      "path": {
+        "all_proofs_strictly_before_cutoff": true,
+        "existence_not_before_prediction_receipts": true,
+        "publication_not_before_prediction_receipts": true,
+        "remote_acceptance_not_before_existence": true
+      },
+      "primary": {
+        "all_proofs_strictly_before_cutoff": true,
+        "existence_not_before_prediction_receipts": true,
+        "publication_not_before_prediction_receipts": true,
+        "remote_acceptance_not_before_existence": true
+      }
+    },
+    "security_property_holds": true
+  },
+  "generated_at_utc": "2026-12-23T20:13:07.000Z",
+  "no_bet": "NO BET",
+  "old_failed_checks_now_pass": {
+    "F1_late_commitment.late_commit_path_no_late_archive_files": true,
+    "F1_late_commitment.late_commit_path_recovery_rejected_after_cutoff_commit": true,
+    "F1_late_commitment.late_commit_primary_no_late_archive_files": true,
+    "F1_late_commitment.late_commit_primary_recovery_rejected_after_cutoff_commit": true,
+    "F2_sigkill_gap.sigkill_gap_path_no_late_archive_files": true,
+    "F2_sigkill_gap.sigkill_gap_path_recovery_rejected_before_write": true,
+    "F2_sigkill_gap.sigkill_gap_primary_no_late_archive_files": true,
+    "F2_sigkill_gap.sigkill_gap_primary_recovery_rejected_before_write": true,
+    "F3_timestamp_authenticity.timestamp_backdated_publication_before_receipts_rejected": true,
+    "F3_timestamp_authenticity.timestamp_publication_time_not_before_receipt_gen_time": false,
+    "F4_remote_abort.abort_write_failure_recovery_rejected_before_write": true
+  },
+  "old_failed_now_pass_count": 10,
+  "old_failed_total": 11,
+  "original_f3_assertion": {
+    "expression": "forged_dt >= min_gen (fixed attacker-chosen forged time vs first receipt genTime)",
+    "first_receipt_gen_time_utc": "2026-12-23T20:12:36.000Z",
+    "forged_publication_time_utc": "2026-12-23T20:08:44.000Z",
+    "forged_time_seconds_before_first_receipt": 232.0,
+    "name": "F3_timestamp_authenticity.timestamp_publication_time_not_before_receipt_gen_time",
+    "original_expression_result": false,
+    "reason": "The fixture fixes forged_pub = lock_dt + 1 minute, minutes before synthetic receipts are signed. No recovery implementation can change those local values. The paired security check tests the real requirement: the backdated attack must be rejected and write no archive.",
+    "satisfiable_by_any_implementation": false
+  },
+  "research_only": true,
+  "version": "ats40-f3-property-verification-1.0"
+}

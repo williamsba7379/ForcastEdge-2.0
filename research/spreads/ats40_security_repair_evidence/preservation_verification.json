@@ -1,0 +1,101 @@
+{
+  "all_preserved": true,
+  "all_schedules_match": true,
+  "changed_files_since_implementation_base": [
+    "research/spreads/ats40_audit/adversarial_audit.py",
+    "research/spreads/ats40_security_repair_evidence/SECURITY_REPAIR_REPORT.md",
+    "research/spreads/ats40_security_repair_evidence/SECURITY_REPAIR_SHA256SUMS.txt",
+    "research/spreads/ats40_security_repair_evidence/adversarial_audit.json",
+    "research/spreads/ats40_security_repair_evidence/adversarial_audit_stderr.log",
+    "research/spreads/ats40_security_repair_evidence/build_repair_summary.py",
+    "research/spreads/ats40_security_repair_evidence/checksum_verification_stdout.txt",
+    "research/spreads/ats40_security_repair_evidence/commitment_authorization_demo.json",
+    "research/spreads/ats40_security_repair_evidence/demonstrate_commitment_authorization.py",
+    "research/spreads/ats40_security_repair_evidence/evidence_checksum_verification.json",
+    "research/spreads/ats40_security_repair_evidence/f3_property_verification.json",
+    "research/spreads/ats40_security_repair_evidence/new_security_subtests.json",
+    "research/spreads/ats40_security_repair_evidence/preservation_verification.json",
+    "research/spreads/ats40_security_repair_evidence/repair_summary.json",
+    "research/spreads/ats40_security_repair_evidence/reproduced/adversarial_audit.log",
+    "research/spreads/ats40_security_repair_evidence/reproduced/ats39_live_verify_reproduced.json",
+    "research/spreads/ats40_security_repair_evidence/reproduced/ats39_live_verify_stderr.log",
+    "research/spreads/ats40_security_repair_evidence/reproduced/ats39_live_verify_stdout.log",
+    "research/spreads/ats40_security_repair_evidence/reproduced/ats40_live_week16_verify.json",
+    "research/spreads/ats40_security_repair_evidence/reproduced/ats40_recovery_repair_checks.json",
+    "research/spreads/ats40_security_repair_evidence/reproduced/ats40_rehearsals_week17_week18.json",
+    "research/spreads/ats40_security_repair_evidence/reproduced/ats40_repair_checks.json",
+    "research/spreads/ats40_security_repair_evidence/reproduced/ats40_synthetic_package_verify_week17.json",
+    "research/spreads/ats40_security_repair_evidence/reproduced/ats40_synthetic_package_verify_week18.json",
+    "research/spreads/ats40_security_repair_evidence/reproduced/existing_64_checks_original.json",
+    "research/spreads/ats40_security_repair_evidence/reproduced/existing_64_stderr.log",
+    "research/spreads/ats40_security_repair_evidence/reproduced/independent_audit_211_reproduced.json",
+    "research/spreads/ats40_security_repair_evidence/reproduced/independent_audit_stderr.log",
+    "research/spreads/ats40_security_repair_evidence/reproduced/independent_audit_stdout.log",
+    "research/spreads/ats40_security_repair_evidence/reproduced/test_results_ats37.log",
+    "research/spreads/ats40_security_repair_evidence/reproduced/test_results_ats38.log",
+    "research/spreads/ats40_security_repair_evidence/reproduced/test_results_ats39.log",
+    "research/spreads/ats40_security_repair_evidence/reproduced/test_results_ats40.log",
+    "research/spreads/ats40_security_repair_evidence/reproduced/test_results_ats40_commitment_security.log",
+    "research/spreads/ats40_security_repair_evidence/reproduced/test_results_ats40_final_readiness.log",
+    "research/spreads/ats40_security_repair_evidence/reproduced/test_results_ats40_recovery_repair.log",
+    "research/spreads/ats40_security_repair_evidence/reproduced/week17_plan.json",
+    "research/spreads/ats40_security_repair_evidence/reproduced/week17_readiness_check.json",
+    "research/spreads/ats40_security_repair_evidence/reproduced/week18_plan.json",
+    "research/spreads/ats40_security_repair_evidence/reproduced/week18_readiness_check.json",
+    "research/spreads/ats40_security_repair_evidence/run_security_subtest_evidence.py"
+  ],
+  "generated_at_utc": "2026-12-23T20:13:41.000Z",
+  "live_week16": {
+    "expected_lock_sha256": "c881477172ecea5c7111993c27f7d12989df1b371f550b7673082a50d21c77d9",
+    "expected_path_sha256": "3371da72972965d2304a9e45702cb13e53e8fc3d1948cc0c5c44fcd6977a12b5",
+    "lock_sha256": "c881477172ecea5c7111993c27f7d12989df1b371f550b7673082a50d21c77d9",
+    "manifest": "/workspace/chats/7ea56122bc2648ad4a96f3a9/forecastedge-ats37-week16-live/audit/ats37_week16_live/results/package_sha256.txt",
+    "manifest_bad": [],
+    "manifest_files_checked": 99,
+    "path_sha256": "3371da72972965d2304a9e45702cb13e53e8fc3d1948cc0c5c44fcd6977a12b5",
+    "week17_18_or_2027_artifacts": []
+  },
+  "no_bet": "NO BET",
+  "protocol_2027": {
+    "expected_sha256": "9cb2b239d7c9328dd41e8318564f949b9beec783f28067d930fc82d86cd7dc26",
+    "matches_expected": true,
+    "no_2027": true,
+    "no_2027_season_outcomes": true,
+    "original_2027_protocol_preserved": true,
+    "sha256": "9cb2b239d7c9328dd41e8318564f949b9beec783f28067d930fc82d86cd7dc26",
+    "week_config_2027_rejected": true
+  },
+  "research_only": true,
+  "schedule_expected": "cb16f1dd12ca0b1989b8573b2170680179d132eb54368d53c32898bea95f9351",
+  "schedules": {
+    "forecastedge-ats36": "cb16f1dd12ca0b1989b8573b2170680179d132eb54368d53c32898bea95f9351",
+    "forecastedge-ats37": "cb16f1dd12ca0b1989b8573b2170680179d132eb54368d53c32898bea95f9351",
+    "forecastedge-ats37-week16-live": "cb16f1dd12ca0b1989b8573b2170680179d132eb54368d53c32898bea95f9351",
+    "forecastedge-ats38": "cb16f1dd12ca0b1989b8573b2170680179d132eb54368d53c32898bea95f9351",
+    "forecastedge-ats39": "cb16f1dd12ca0b1989b8573b2170680179d132eb54368d53c32898bea95f9351",
+    "forecastedge-ats40-commitment-security-repair": "cb16f1dd12ca0b1989b8573b2170680179d132eb54368d53c32898bea95f9351",
+    "forecastedge-ats40-recovery-repair": "cb16f1dd12ca0b1989b8573b2170680179d132eb54368d53c32898bea95f9351"
+  },
+  "unexpected_changed_files": [],
+  "version": "ats40-repair-preservation-verification-1.0",
+  "week17_week18_readiness": {
+    "17": {
+      "blocking_reasons": [
+        "fixed week window opens at 2026-12-29T04:30:00.000Z"
+      ],
+      "files_created": [],
+      "phase": "WAITING_FOR_PUBLICATION_WINDOW",
+      "premature_lock_created": false,
+      "ready_to_publish_now": false
+    },
+    "18": {
+      "blocking_reasons": [
+        "fixed week window opens at 2027-01-05T04:30:00.000Z"
+      ],
+      "files_created": [],
+      "phase": "WAITING_FOR_PUBLICATION_WINDOW",
+      "premature_lock_created": false,
+      "ready_to_publish_now": false
+    }
+  }
+}

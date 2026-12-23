@@ -1,0 +1,386 @@
+{
+  "generated_at_utc": "2026-12-23T20:08:10.886Z",
+  "no_bet": "NO BET",
+  "no_real_lock_or_grade_created": true,
+  "research_only": true,
+  "results": {
+    "late_acceptance": {
+      "path": {
+        "archive_files": [],
+        "error": "Path publication: recovery aborted after Path publication post-commitment: trusted time crossed the hard cutoff; deadline expired [post-commitment]",
+        "journal_removed": true,
+        "mode": "path",
+        "no_final_authorization_proof_created": true,
+        "no_late_archive_created": true,
+        "rejected": true,
+        "remote_abort_ref_present": true,
+        "remote_commitment_record_present": true,
+        "remote_refs": [
+          "refs/ats40-recovery-commitments/2026/week-17/path",
+          "refs/ats40-recovery-commitments/2026/week-17/path-abort",
+          "refs/demo-late-reservations/2026/week-17"
+        ],
+        "trusted_post_commit_time_at_cutoff": "2026-12-24T02:08:20.000Z"
+      },
+      "primary": {
+        "archive_files": [],
+        "error": "primary publication: recovery aborted after primary publication post-commitment: trusted time crossed the hard cutoff; deadline expired [post-commitment]",
+        "journal_removed": true,
+        "mode": "primary",
+        "no_final_authorization_proof_created": true,
+        "no_late_archive_created": true,
+        "rejected": true,
+        "remote_abort_ref_present": true,
+        "remote_commitment_record_present": true,
+        "remote_refs": [
+          "refs/ats40-recovery-commitments/2026/week-17/primary",
+          "refs/ats40-recovery-commitments/2026/week-17/primary-abort",
+          "refs/demo-late-reservations/2026/week-17"
+        ],
+        "trusted_post_commit_time_at_cutoff": "2026-12-24T02:08:19.000Z"
+      }
+    },
+    "positive": {
+      "path": {
+        "authorized_recovery": {
+          "archive_files": [
+            "2026/week-17/path_archive.json",
+            "2026/week-17/timestamps.json"
+          ],
+          "commitment_verification_flags": {
+            "absence_of_abort_marker_used_as_authorization": false,
+            "commitment_existence_precutoff": true,
+            "commitment_store_type": "git-ref-remote",
+            "pinned_shared_remote_verified": true,
+            "remote_acceptance_precutoff": true,
+            "self_reported_git_commit_time_used": false,
+            "separate_existence_and_acceptance_proofs": true
+          },
+          "status": "recovered",
+          "verification_verified": true
+        },
+        "chronology": {
+          "all_proofs_strictly_before_cutoff": true,
+          "cutoff_utc": "2026-12-24T02:08:17.000Z",
+          "existence_not_before_prediction_receipts": true,
+          "existence_receipt_count": 2,
+          "prediction_receipt_count": 2,
+          "publication_not_before_prediction_receipts": true,
+          "publication_time_utc": "2026-12-23T20:08:08.143Z",
+          "remote_acceptance_not_before_existence": true,
+          "remote_acceptance_receipt_count": 2
+        },
+        "commitment_fields_bound": {
+          "archive_sha256": "0df66402dade9ee2730a4a3d721f4aa0377ed3b32ad5a1a25caec0c7ed3f0b55",
+          "binding_sha256": "07f1f56477b80eb60cd4431907e594b98bc5244db2a8b33c831a8da1ecc41333",
+          "bundle_sha256": "680200790d74485f8c89a89e444e974e11719dc29d35ab4b5437dc0f38a43c05",
+          "commitment_ref": "refs/ats40-recovery-commitments/2026/week-17/path",
+          "commitment_store_sha256": "c41c454ac170630a88fb54a663bc10005cd5a16bdf8dec224114a0a964cc6c05",
+          "cutoff_utc": "2026-12-24T02:08:17.000Z",
+          "journal_id": "1023f48967db6d3c0ed2f4c9dbc582a848cd570ed5f3109c7c217abc79121910",
+          "lock_sha256": null,
+          "manifest_sha256": "50d029ecfbaddcaeb5cd1cd056a56a4aacc1e9a3a97d785b87c06d25e3eae6cb",
+          "path_shadow_sha256": "4b4d6259d025a682dbb269ebe1d2dc75c54dc52382d15859a9998a257d40e185",
+          "pinned_remote_destination": "/tmp/ats40_auth_demo_mw0cil6l/positive_path/registry.git",
+          "prediction_receipt_response_sha256s_count": 2,
+          "reservation_identity_sha256": "8ac85fff82a0166aa4edee8118f16c605482aac80623df4a0f43a844068c6223",
+          "schedule_games_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        "commitment_sha256": "2af1d4b12eb29580c9309770d4b4c3ca7c9da7d4e9d37ba29097f9c768facc31",
+        "commitment_version": "ats40-recovery-commitment-3.0",
+        "existence_alone_rejected": {
+          "archive_files": [],
+          "error": "recovery authorization rejected: recovery remote acceptance proof missing",
+          "rejected": true
+        },
+        "existence_proof": {
+          "distinct_authorities": 2,
+          "distinct_operators": 2,
+          "purpose": "ATS40_RECOVERY_COMMITMENT",
+          "receipts": [
+            {
+              "anchor_root_der_sha256": "6685dbc43420759d0db2da26f27ad38442f649788eecdb24c3b2f3ad0c57fe6c",
+              "authority_id": "demo40_tsa_a",
+              "endpoint": "https://synthetic.invalid/tsr",
+              "gen_time_utc": "2026-12-23T20:08:08.000Z",
+              "openssl_signer_verify": "OK",
+              "openssl_ts_verify": "OK",
+              "operator": "Demo Operator A",
+              "purpose": "ATS40_RECOVERY_COMMITMENT",
+              "response_sha256": "55ec23bf019c6a92c4db7f7c05fe90a9f657e1335f74c564020dfe0cbc32cc67",
+              "serial": "06",
+              "signer_cert_der_sha256": "ccacbefd428c6861ab522c075b96dc7b224e551dac14f06f3c1ad4510c7b1c64"
+            },
+            {
+              "anchor_root_der_sha256": "5a1a2231f4c1436fb82da1c3fbd4a9e9ff4d1e8c62e3234014d197cf5b8af9d0",
+              "authority_id": "demo40_tsa_b",
+              "endpoint": "https://synthetic.invalid/tsr",
+              "gen_time_utc": "2026-12-23T20:08:08.000Z",
+              "openssl_signer_verify": "OK",
+              "openssl_ts_verify": "OK",
+              "operator": "Demo Operator B",
+              "purpose": "ATS40_RECOVERY_COMMITMENT",
+              "response_sha256": "cf954eaf01cce411b91cd34498c3b33e92134c13f0ea3c94b78d81b73c2f198d",
+              "serial": "06",
+              "signer_cert_der_sha256": "8d2864617b9bfc8929903e292d08ad3e40c93d11b8d0b17476a346ec075df9e1"
+            }
+          ]
+        },
+        "journal_id": "1023f48967db6d3c0ed2f4c9dbc582a848cd570ed5f3109c7c217abc79121910",
+        "mode": "path",
+        "proof_checks": {
+          "absence_of_abort_marker_used_as_authorization": false,
+          "acceptance_binding_equals_statement_sha256": true,
+          "acceptance_purpose_correct": true,
+          "distinct_purposes": true,
+          "existence_binding_equals_commitment_sha256": true,
+          "existence_purpose_correct": true,
+          "self_reported_git_commit_time_used": false,
+          "separate_existence_and_acceptance_proofs": true,
+          "verified_acceptance_set_by_openssl": true,
+          "verified_existence_set_by_openssl": true,
+          "verified_independently_by_commitment_proof": true
+        },
+        "remote_acceptance_proof": {
+          "distinct_authorities": 2,
+          "distinct_operators": 2,
+          "purpose": "ATS40_RECOVERY_REMOTE_ACCEPTANCE",
+          "receipts": [
+            {
+              "anchor_root_der_sha256": "6685dbc43420759d0db2da26f27ad38442f649788eecdb24c3b2f3ad0c57fe6c",
+              "authority_id": "demo40_tsa_a",
+              "endpoint": "https://synthetic.invalid/tsr",
+              "gen_time_utc": "2026-12-23T20:08:08.000Z",
+              "openssl_signer_verify": "OK",
+              "openssl_ts_verify": "OK",
+              "operator": "Demo Operator A",
+              "purpose": "ATS40_RECOVERY_REMOTE_ACCEPTANCE",
+              "response_sha256": "aea84fc60452b8f99d3baebe5322d6480540c082b2e19cb79fdfe64e32de8594",
+              "serial": "07",
+              "signer_cert_der_sha256": "ccacbefd428c6861ab522c075b96dc7b224e551dac14f06f3c1ad4510c7b1c64"
+            },
+            {
+              "anchor_root_der_sha256": "5a1a2231f4c1436fb82da1c3fbd4a9e9ff4d1e8c62e3234014d197cf5b8af9d0",
+              "authority_id": "demo40_tsa_b",
+              "endpoint": "https://synthetic.invalid/tsr",
+              "gen_time_utc": "2026-12-23T20:08:08.000Z",
+              "openssl_signer_verify": "OK",
+              "openssl_ts_verify": "OK",
+              "operator": "Demo Operator B",
+              "purpose": "ATS40_RECOVERY_REMOTE_ACCEPTANCE",
+              "response_sha256": "5be2829fd090ef52f9423bba2def11e8c153b1a2592c2fd599622a19f2d0a8b5",
+              "serial": "07",
+              "signer_cert_der_sha256": "8d2864617b9bfc8929903e292d08ad3e40c93d11b8d0b17476a346ec075df9e1"
+            }
+          ],
+          "statement": {
+            "acceptance_scope": "durable_pinned_remote_acceptance",
+            "commitment_sha256": "2af1d4b12eb29580c9309770d4b4c3ca7c9da7d4e9d37ba29097f9c768facc31",
+            "commitment_store_sha256": "c41c454ac170630a88fb54a663bc10005cd5a16bdf8dec224114a0a964cc6c05",
+            "journal_id": "1023f48967db6d3c0ed2f4c9dbc582a848cd570ed5f3109c7c217abc79121910",
+            "kind": "path",
+            "local_store_root": null,
+            "pinned_remote_destination": "/tmp/ats40_auth_demo_mw0cil6l/positive_path/registry.git",
+            "remote_head_oid": "a79c777bb91aafcdcd6b76a0c871198f65b26f0b",
+            "remote_record_sha256": "122bbdbbbbf7ce877156374ce578b755e944b50e11edcb58131d11b406d69e07",
+            "remote_ref": "refs/ats40-recovery-commitments/2026/week-17/path",
+            "season": 2026,
+            "statement_sha256": "42c10d1597d7fee9ef410cd35720c47ff56051f6106f867c7f2592d02bee21d2",
+            "store_type": "git-ref-remote",
+            "version": "ats40-recovery-remote-acceptance-1.0",
+            "week": 17
+          }
+        },
+        "remote_checks": {
+          "abort_ref_absent": true,
+          "commitment_ref": "refs/ats40-recovery-commitments/2026/week-17/path",
+          "durable_remote_record_present": true,
+          "observed_remote_head_oid": "a79c777bb91aafcdcd6b76a0c871198f65b26f0b",
+          "pinned_remote_destination": "/tmp/ats40_auth_demo_mw0cil6l/positive_path/registry.git",
+          "remote_head_matches_statement": true,
+          "remote_record_commitment_matches": true,
+          "remote_record_journal_id_matches": true,
+          "statement_acceptance_scope": "durable_pinned_remote_acceptance",
+          "statement_local_store_root": null,
+          "statement_pinned_remote": "/tmp/ats40_auth_demo_mw0cil6l/positive_path/registry.git",
+          "statement_remote_head_oid": "a79c777bb91aafcdcd6b76a0c871198f65b26f0b",
+          "statement_remote_record_sha256": "122bbdbbbbf7ce877156374ce578b755e944b50e11edcb58131d11b406d69e07",
+          "statement_remote_ref": "refs/ats40-recovery-commitments/2026/week-17/path",
+          "store_type": "git-ref-remote"
+        }
+      },
+      "primary": {
+        "authorized_recovery": {
+          "archive_files": [
+            "2026/week-17/lock.json",
+            "2026/week-17/path_shadow.json",
+            "2026/week-17/timestamps.json",
+            "archive_manifest.jsonl"
+          ],
+          "commitment_verification_flags": {
+            "absence_of_abort_marker_used_as_authorization": false,
+            "commitment_existence_precutoff": true,
+            "commitment_store_type": "git-ref-remote",
+            "pinned_shared_remote_verified": true,
+            "remote_acceptance_precutoff": true,
+            "self_reported_git_commit_time_used": false,
+            "separate_existence_and_acceptance_proofs": true
+          },
+          "status": "recovered",
+          "verification_verified": true
+        },
+        "chronology": {
+          "all_proofs_strictly_before_cutoff": true,
+          "cutoff_utc": "2026-12-24T02:08:15.000Z",
+          "existence_not_before_prediction_receipts": true,
+          "existence_receipt_count": 2,
+          "prediction_receipt_count": 2,
+          "publication_not_before_prediction_receipts": true,
+          "publication_time_utc": "2026-12-23T20:08:06.023Z",
+          "remote_acceptance_not_before_existence": true,
+          "remote_acceptance_receipt_count": 2
+        },
+        "commitment_fields_bound": {
+          "archive_sha256": null,
+          "binding_sha256": "15d67cad7ec95754745186a5e7bf7c401d2d7c64a3833049a31831c604b2293b",
+          "bundle_sha256": "ee71fa257734d3290c01c8a2278172a730263138189837b5e72b90e83c75f5c7",
+          "commitment_ref": "refs/ats40-recovery-commitments/2026/week-17/primary",
+          "commitment_store_sha256": "e77482eeb5cdb3434b37bac009cf98d01dfc145e5e6908d154bcc92a1e1aed75",
+          "cutoff_utc": "2026-12-24T02:08:15.000Z",
+          "journal_id": "04e3e9d2c3d9c66c7de8fbb99aad79d0660a45133cc46366daa386f5f7f2e499",
+          "lock_sha256": "386774ec89a43e58f459fa6cfdc51c8e84889eee45df7606ea4d6438f29da9f6",
+          "manifest_sha256": "6d931b82620dae1af5a814e5a13940292e38f66600b63b18948b8b006ee9b2e0",
+          "path_shadow_sha256": "4b4d6259d025a682dbb269ebe1d2dc75c54dc52382d15859a9998a257d40e185",
+          "pinned_remote_destination": "/tmp/ats40_auth_demo_mw0cil6l/positive_primary/registry.git",
+          "prediction_receipt_response_sha256s_count": 2,
+          "reservation_identity_sha256": "bbcc58596522475fca4073b6fb5c71ba7fd07867fa769cd0675c0ae974037379",
+          "schedule_games_sha256": "a79b7c2e4b5cc01804697c9e3b08dceceb9b2d05109e4bea9c7d38d62563baa0"
+        },
+        "commitment_sha256": "e12ace67e4df06bf42e1f2a17e4d245ac781a51897dd347ad028b11291312db9",
+        "commitment_version": "ats40-recovery-commitment-3.0",
+        "existence_alone_rejected": {
+          "archive_files": [],
+          "error": "recovery authorization rejected: recovery remote acceptance proof missing",
+          "rejected": true
+        },
+        "existence_proof": {
+          "distinct_authorities": 2,
+          "distinct_operators": 2,
+          "purpose": "ATS40_RECOVERY_COMMITMENT",
+          "receipts": [
+            {
+              "anchor_root_der_sha256": "6685dbc43420759d0db2da26f27ad38442f649788eecdb24c3b2f3ad0c57fe6c",
+              "authority_id": "demo40_tsa_a",
+              "endpoint": "https://synthetic.invalid/tsr",
+              "gen_time_utc": "2026-12-23T20:08:06.000Z",
+              "openssl_signer_verify": "OK",
+              "openssl_ts_verify": "OK",
+              "operator": "Demo Operator A",
+              "purpose": "ATS40_RECOVERY_COMMITMENT",
+              "response_sha256": "7b97d2af67433b9001955b45c3a2011235bdabb26d2617e602d8fdde1cbec96e",
+              "serial": "03",
+              "signer_cert_der_sha256": "ccacbefd428c6861ab522c075b96dc7b224e551dac14f06f3c1ad4510c7b1c64"
+            },
+            {
+              "anchor_root_der_sha256": "5a1a2231f4c1436fb82da1c3fbd4a9e9ff4d1e8c62e3234014d197cf5b8af9d0",
+              "authority_id": "demo40_tsa_b",
+              "endpoint": "https://synthetic.invalid/tsr",
+              "gen_time_utc": "2026-12-23T20:08:06.000Z",
+              "openssl_signer_verify": "OK",
+              "openssl_ts_verify": "OK",
+              "operator": "Demo Operator B",
+              "purpose": "ATS40_RECOVERY_COMMITMENT",
+              "response_sha256": "cf69507851ac32ac712f00dd45e43a80137a28285e184c5492b6ee21c0fb91f2",
+              "serial": "03",
+              "signer_cert_der_sha256": "8d2864617b9bfc8929903e292d08ad3e40c93d11b8d0b17476a346ec075df9e1"
+            }
+          ]
+        },
+        "journal_id": "04e3e9d2c3d9c66c7de8fbb99aad79d0660a45133cc46366daa386f5f7f2e499",
+        "mode": "primary",
+        "proof_checks": {
+          "absence_of_abort_marker_used_as_authorization": false,
+          "acceptance_binding_equals_statement_sha256": true,
+          "acceptance_purpose_correct": true,
+          "distinct_purposes": true,
+          "existence_binding_equals_commitment_sha256": true,
+          "existence_purpose_correct": true,
+          "self_reported_git_commit_time_used": false,
+          "separate_existence_and_acceptance_proofs": true,
+          "verified_acceptance_set_by_openssl": true,
+          "verified_existence_set_by_openssl": true,
+          "verified_independently_by_commitment_proof": true
+        },
+        "remote_acceptance_proof": {
+          "distinct_authorities": 2,
+          "distinct_operators": 2,
+          "purpose": "ATS40_RECOVERY_REMOTE_ACCEPTANCE",
+          "receipts": [
+            {
+              "anchor_root_der_sha256": "6685dbc43420759d0db2da26f27ad38442f649788eecdb24c3b2f3ad0c57fe6c",
+              "authority_id": "demo40_tsa_a",
+              "endpoint": "https://synthetic.invalid/tsr",
+              "gen_time_utc": "2026-12-23T20:08:06.000Z",
+              "openssl_signer_verify": "OK",
+              "openssl_ts_verify": "OK",
+              "operator": "Demo Operator A",
+              "purpose": "ATS40_RECOVERY_REMOTE_ACCEPTANCE",
+              "response_sha256": "e205deda3e9fd63dabbfff1ae7b78cfac78d989e5b4a21a249140f668bc0ad68",
+              "serial": "04",
+              "signer_cert_der_sha256": "ccacbefd428c6861ab522c075b96dc7b224e551dac14f06f3c1ad4510c7b1c64"
+            },
+            {
+              "anchor_root_der_sha256": "5a1a2231f4c1436fb82da1c3fbd4a9e9ff4d1e8c62e3234014d197cf5b8af9d0",
+              "authority_id": "demo40_tsa_b",
+              "endpoint": "https://synthetic.invalid/tsr",
+              "gen_time_utc": "2026-12-23T20:08:06.000Z",
+              "openssl_signer_verify": "OK",
+              "openssl_ts_verify": "OK",
+              "operator": "Demo Operator B",
+              "purpose": "ATS40_RECOVERY_REMOTE_ACCEPTANCE",
+              "response_sha256": "ec9ef85f5727c83734fd4a7e4faf9253d93d1bab10d19407f2c3f275263782f6",
+              "serial": "04",
+              "signer_cert_der_sha256": "8d2864617b9bfc8929903e292d08ad3e40c93d11b8d0b17476a346ec075df9e1"
+            }
+          ],
+          "statement": {
+            "acceptance_scope": "durable_pinned_remote_acceptance",
+            "commitment_sha256": "e12ace67e4df06bf42e1f2a17e4d245ac781a51897dd347ad028b11291312db9",
+            "commitment_store_sha256": "e77482eeb5cdb3434b37bac009cf98d01dfc145e5e6908d154bcc92a1e1aed75",
+            "journal_id": "04e3e9d2c3d9c66c7de8fbb99aad79d0660a45133cc46366daa386f5f7f2e499",
+            "kind": "primary",
+            "local_store_root": null,
+            "pinned_remote_destination": "/tmp/ats40_auth_demo_mw0cil6l/positive_primary/registry.git",
+            "remote_head_oid": "33b1c9607c4d5f13494f05e4937e491c6ee7c9f2",
+            "remote_record_sha256": "33a9369cd46073d1154b933f569447e8d7984197586c1153f15ab3ee878c2241",
+            "remote_ref": "refs/ats40-recovery-commitments/2026/week-17/primary",
+            "season": 2026,
+            "statement_sha256": "d9706419b368d748cf95cb7c1b75608159c62017a6a6f18109c8475dae81d559",
+            "store_type": "git-ref-remote",
+            "version": "ats40-recovery-remote-acceptance-1.0",
+            "week": 17
+          }
+        },
+        "remote_checks": {
+          "abort_ref_absent": true,
+          "commitment_ref": "refs/ats40-recovery-commitments/2026/week-17/primary",
+          "durable_remote_record_present": true,
+          "observed_remote_head_oid": "33b1c9607c4d5f13494f05e4937e491c6ee7c9f2",
+          "pinned_remote_destination": "/tmp/ats40_auth_demo_mw0cil6l/positive_primary/registry.git",
+          "remote_head_matches_statement": true,
+          "remote_record_commitment_matches": true,
+          "remote_record_journal_id_matches": true,
+          "statement_acceptance_scope": "durable_pinned_remote_acceptance",
+          "statement_local_store_root": null,
+          "statement_pinned_remote": "/tmp/ats40_auth_demo_mw0cil6l/positive_primary/registry.git",
+          "statement_remote_head_oid": "33b1c9607c4d5f13494f05e4937e491c6ee7c9f2",
+          "statement_remote_record_sha256": "33a9369cd46073d1154b933f569447e8d7984197586c1153f15ab3ee878c2241",
+          "statement_remote_ref": "refs/ats40-recovery-commitments/2026/week-17/primary",
+          "store_type": "git-ref-remote"
+        }
+      }
+    }
+  },
+  "synthetic_only": true,
+  "version": "ats40-commitment-authorization-demo-1.0"
+}
