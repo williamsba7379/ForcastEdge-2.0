@@ -1,0 +1,392 @@
+{
+  "base_commit": "b2328c04c844a8baa187785776f3c573afba4dd1",
+  "branch": "research/forecastedge-ats31-historical-replay-20261223",
+  "changes_vs_base_commit": [
+    "research/spreads/ats31/decisions.csv",
+    "research/spreads/ats31_replay_evidence/SHA256SUMS.txt",
+    "research/spreads/ats31_replay_evidence/VERIFICATION_REPORT.md",
+    "research/spreads/ats31_replay_evidence/logs/locked_metrics_paired_before.sha256",
+    "research/spreads/ats31_replay_evidence/logs/report.exit_code.txt",
+    "research/spreads/ats31_replay_evidence/logs/report.stderr.log",
+    "research/spreads/ats31_replay_evidence/logs/report.stdout.log",
+    "research/spreads/ats31_replay_evidence/logs/report_finished_utc.txt",
+    "research/spreads/ats31_replay_evidence/logs/report_started_utc.txt",
+    "research/spreads/ats31_replay_evidence/logs/verify.stderr.log",
+    "research/spreads/ats31_replay_evidence/logs/verify.stdout.log",
+    "research/spreads/ats31_replay_evidence/verification_results.json",
+    "research/spreads/ats31_replay_evidence/verify_replay.py"
+  ],
+  "checkout_head": "789c873eda734b5d2a5aa4b8376eab5289e00af6",
+  "checks": [
+    {
+      "detail": "789c873eda734b5d2a5aa4b8376eab5289e00af6 parent=b2328c04c844a8baa187785776f3c573afba4dd1",
+      "name": "base_commit_verified",
+      "pass": true
+    },
+    {
+      "detail": "research/forecastedge-ats31-historical-replay-20261223",
+      "name": "new_research_branch",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "name": "base_is_ancestor_of_head",
+      "pass": true
+    },
+    {
+      "detail": "eb4b90802cc80072c4ab8fdbdf91d00107b3a787a4703705aa7ded005d97cb37",
+      "name": "frozen_hash_research/spreads/ats3/inputs.csv",
+      "pass": true
+    },
+    {
+      "detail": "1a96abcedb1343f49a57bd0e04463d9a5742506eda1f061a44777af969bf626f",
+      "name": "frozen_hash_research/spreads/ats3/scores.csv",
+      "pass": true
+    },
+    {
+      "detail": "f29dcae83d43444da729f6e80c1607c490399e3c01a51aef34ba682b122c6339",
+      "name": "frozen_hash_research/spreads/ats3/sources.csv",
+      "pass": true
+    },
+    {
+      "detail": "3fdce2b02e5d404f997a846cd0c8a2e14785984e80da8eacbe2b8dc3a436236b",
+      "name": "frozen_hash_research/spreads/ats31/manifest.csv",
+      "pass": true
+    },
+    {
+      "detail": "3cd6b93de0bb7230e8fccdce313f7e580491775790ea7540bb64c85c8e4d4499",
+      "name": "frozen_hash_research/spreads/ats31/monday.csv",
+      "pass": true
+    },
+    {
+      "detail": "9046ff50350bdcc8c983159c758dd456a751bc970789cd9702868d8f6ef21a39",
+      "name": "frozen_hash_research/spreads/ats31/pregame.csv",
+      "pass": true
+    },
+    {
+      "detail": "aed01e47a9f7a627b154f2ce460daf603a887d3f69b245f86ccc2869987efc5d",
+      "name": "frozen_hash_research/spreads/ats31/metrics.csv",
+      "pass": true
+    },
+    {
+      "detail": "41619720cd5a8dd0df7db3172f86198a916c2b906cfae6549db908bb38d0899a",
+      "name": "frozen_hash_research/spreads/ats31/paired.csv",
+      "pass": true
+    },
+    {
+      "detail": "9cb2b239d7c9328dd41e8318564f949b9beec783f28067d930fc82d86cd7dc26",
+      "name": "frozen_hash_research/spreads/ats31/protocol_2027.md",
+      "pass": true
+    },
+    {
+      "detail": "cb16f1dd12ca0b1989b8573b2170680179d132eb54368d53c32898bea95f9351",
+      "name": "frozen_hash_data/nfl-schedule.json",
+      "pass": true
+    },
+    {
+      "detail": "7584c0f76041e54065162ac9a4ba95ae7e03b0b2d07ea8bdbd6e4c63c858ca90",
+      "name": "frozen_hash_research/spreads/ats31/models.py",
+      "pass": true
+    },
+    {
+      "detail": "3aaeaa93e8363f80f27cb0a0de45af3d1ccf2229bdf84d5c6f49a83cd7f24bda",
+      "name": "scheduled_workflow_.github/workflows/forecastedge-prospective.yml",
+      "pass": true
+    },
+    {
+      "detail": "9c4335918613102d45b94b335f88798a5a9a9d0ff7cbe717c51b83ee6051b5ce",
+      "name": "scheduled_workflow_.github/workflows/forecastedge-health.yml",
+      "pass": true
+    },
+    {
+      "detail": "ceb3d4bc23fcdad7f6c7d1d649645c7e88eb9a77e84732d98f302c25016d3c92",
+      "name": "scheduled_workflow_.github/workflows/forecastedge-schedule.yml",
+      "pass": true
+    },
+    {
+      "detail": "61b8f09c0659ab95fcaac72e9ce6ed26f7ada58738b47fff8bfde2e4bc4b8f13",
+      "name": "scheduled_workflow_.github/workflows/forecastedge-draft.yml",
+      "pass": true
+    },
+    {
+      "detail": "2dab1f4906714b110d575b13c3209d596d680348896740cf1b2ad55c4c0e22b4",
+      "name": "scheduled_workflow_.github/workflows/forecastedge-scoreboard.yml",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "name": "no_existing_tracked_file_changed",
+      "pass": true
+    },
+    {
+      "detail": "research/spreads/ats31/decisions.csv,research/spreads/ats31_replay_evidence/SHA256SUMS.txt,research/spreads/ats31_replay_evidence/VERIFICATION_REPORT.md,research/spreads/ats31_replay_evidence/logs/locked_metrics_paired_before.sha256,research/spreads/ats31_replay_evidence/logs/report.exit_code.txt,research/spreads/ats31_replay_evidence/logs/report.stderr.log,research/spreads/ats31_replay_evidence/logs/report.stdout.log,research/spreads/ats31_replay_evidence/logs/report_finished_utc.txt,research/spreads/ats31_replay_evidence/logs/report_started_utc.txt,research/spreads/ats31_replay_evidence/logs/verify.stderr.log,research/spreads/ats31_replay_evidence/logs/verify.stdout.log,research/spreads/ats31_replay_evidence/verification_results.json,research/spreads/ats31_replay_evidence/verify_replay.py",
+      "name": "only_new_replay_artifacts_in_diff",
+      "pass": true
+    },
+    {
+      "detail": "['game', 'model', 'mode', 'p', 'side', 'status', 'season', 'kick', 'sample', 'reason', 'result', 'units', 'price', 'handicap', 'confidence', 'proxy']",
+      "name": "decisions_header",
+      "pass": true
+    },
+    {
+      "detail": "18048",
+      "name": "decisions_18048_rows",
+      "pass": true
+    },
+    {
+      "detail": "18048",
+      "name": "decisions_unique_keys_18048",
+      "pass": true
+    },
+    {
+      "detail": "752",
+      "name": "games_752",
+      "pass": true
+    },
+    {
+      "detail": "['2024', '2025', '2026']",
+      "name": "seasons_2024_2026",
+      "pass": true
+    },
+    {
+      "detail": "2026_14_TEN_DET",
+      "name": "max_week_2026_14",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "name": "no_2027_decision_rows",
+      "pass": true
+    },
+    {
+      "detail": "Counter({'NO BET': 18048})",
+      "name": "all_status_no_bet",
+      "pass": true
+    },
+    {
+      "detail": "[(('blocking', 'full'), 752), (('blocking', 'select'), 752), (('combined', 'full'), 752), (('combined', 'select'), 752), (('continuity', 'full'), 752), (('continuity', 'select'), 752), (('interaction', 'full'), 752), (('interaction', 'select'), 752), (('lineonly', 'full'), 752), (('lineonly', 'select'), 752), (('movement', 'full'), 752), (('movement', 'select'), 752), (('path', 'full'), 752), (('path', 'select'), 752), (('priceonly', 'full'), 752), (('priceonly', 'select'), 752), (('qbnews', 'full'), 752), (('qbnews', 'select'), 752), (('reversal', 'full'), 752), (('reversal', 'select'), 752), (('rush', 'full'), 752), (('rush', 'select'), 752), (('trenches', 'full'), 752), (('trenches', 'select'), 752)]",
+      "name": "24_model_mode_groups",
+      "pass": true
+    },
+    {
+      "detail": "blocking,combined,continuity,interaction,lineonly,movement,path,priceonly,qbnews,reversal,rush,trenches",
+      "name": "12_models",
+      "pass": true
+    },
+    {
+      "detail": "1024",
+      "name": "inputs_1024_no_2027",
+      "pass": true
+    },
+    {
+      "detail": "1024",
+      "name": "scores_1024_no_2027",
+      "pass": true
+    },
+    {
+      "detail": "68",
+      "name": "sources_68_weeks_136_snapshots",
+      "pass": true
+    },
+    {
+      "detail": "[]",
+      "name": "all_selected_decisions_regrade_from_scores_and_quotes",
+      "pass": true
+    },
+    {
+      "detail": "{\"games\": 752, \"picks\": 748, \"passes\": 4, \"W\": 372, \"L\": 360, \"push\": 16, \"record\": \"372-360-16\", \"coverage\": 99.47, \"units_exact\": -21.89488186928435, \"units\": -21.895, \"roi\": -2.93, \"avg_price\": -105.22, \"brier\": 0.248298, \"p_none\": 4, \"expected_games\": 752, \"expected_picks\": 748, \"expected_passes\": 4, \"expected_W\": 372, \"expected_L\": 360, \"expected_push\": 16, \"expected_record\": \"372-360-16\", \"expected_units\": -21.895, \"expected_roi\": -2.93, \"expected_avg_price\": -105.22, \"expected_brier\": 0.248298, \"matches_expected\": true}",
+      "name": "path_full_372_360_16_and_simulated_returns",
+      "pass": true
+    },
+    {
+      "detail": "{\"games\": 752, \"picks\": 169, \"passes\": 583, \"W\": 104, \"L\": 63, \"push\": 2, \"record\": \"104-63-2\", \"coverage\": 22.47, \"units_exact\": 30.992772440971724, \"units\": 30.993, \"roi\": 18.34, \"avg_price\": -106.81, \"brier\": 0.239482, \"p_none\": 4, \"expected_games\": 752, \"expected_picks\": 169, \"expected_passes\": 583, \"expected_W\": 104, \"expected_L\": 63, \"expected_push\": 2, \"expected_record\": \"104-63-2\", \"expected_units\": 30.993, \"expected_roi\": 18.34, \"expected_avg_price\": -106.81, \"expected_brier\": 0.239482, \"matches_expected\": true}",
+      "name": "path_select_104_63_2_and_simulated_returns",
+      "pass": true
+    },
+    {
+      "detail": "{}",
+      "name": "metrics_path_full_matches_independent_summary",
+      "pass": true
+    },
+    {
+      "detail": "{}",
+      "name": "metrics_path_select_matches_independent_summary",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "name": "five_scheduled_workflows_unchanged",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "name": "protocol_2027_preserved",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "name": "locked_metrics_byte_identical",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "name": "locked_paired_byte_identical",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "name": "report_exit_code_zero",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "name": "report_stdout_empty",
+      "pass": true
+    },
+    {
+      "detail": "",
+      "name": "report_stderr_empty",
+      "pass": true
+    }
+  ],
+  "checks_passed": 46,
+  "checks_total": 46,
+  "command": "cd research/spreads && ../../../venv/bin/python -m ats31.report",
+  "decision_columns": [
+    "game",
+    "model",
+    "mode",
+    "p",
+    "side",
+    "status",
+    "season",
+    "kick",
+    "sample",
+    "reason",
+    "result",
+    "units",
+    "price",
+    "handicap",
+    "confidence",
+    "proxy"
+  ],
+  "decisions_file": "research/spreads/ats31/decisions.csv",
+  "decisions_rows": 18048,
+  "decisions_sha256": "87b760f3df9ccaab164b2c6bb8d18a9d2f6dda65782acc200026a9095c2f799e",
+  "generated_at_utc": "2026-12-23T22:15:47.000Z",
+  "input_and_preservation_hashes": {
+    "data/nfl-schedule.json": "cb16f1dd12ca0b1989b8573b2170680179d132eb54368d53c32898bea95f9351",
+    "research/spreads/ats3/inputs.csv": "eb4b90802cc80072c4ab8fdbdf91d00107b3a787a4703705aa7ded005d97cb37",
+    "research/spreads/ats3/scores.csv": "1a96abcedb1343f49a57bd0e04463d9a5742506eda1f061a44777af969bf626f",
+    "research/spreads/ats3/sources.csv": "f29dcae83d43444da729f6e80c1607c490399e3c01a51aef34ba682b122c6339",
+    "research/spreads/ats31/manifest.csv": "3fdce2b02e5d404f997a846cd0c8a2e14785984e80da8eacbe2b8dc3a436236b",
+    "research/spreads/ats31/metrics.csv": "aed01e47a9f7a627b154f2ce460daf603a887d3f69b245f86ccc2869987efc5d",
+    "research/spreads/ats31/models.py": "7584c0f76041e54065162ac9a4ba95ae7e03b0b2d07ea8bdbd6e4c63c858ca90",
+    "research/spreads/ats31/monday.csv": "3cd6b93de0bb7230e8fccdce313f7e580491775790ea7540bb64c85c8e4d4499",
+    "research/spreads/ats31/paired.csv": "41619720cd5a8dd0df7db3172f86198a916c2b906cfae6549db908bb38d0899a",
+    "research/spreads/ats31/pregame.csv": "9046ff50350bdcc8c983159c758dd456a751bc970789cd9702868d8f6ef21a39",
+    "research/spreads/ats31/protocol_2027.md": "9cb2b239d7c9328dd41e8318564f949b9beec783f28067d930fc82d86cd7dc26"
+  },
+  "metrics_path_rows_match": {
+    "full": true,
+    "select": true
+  },
+  "modified_existing_tracked_files": [],
+  "path_full": {
+    "L": 360,
+    "W": 372,
+    "avg_price": -105.22,
+    "brier": 0.248298,
+    "coverage": 99.47,
+    "expected_L": 360,
+    "expected_W": 372,
+    "expected_avg_price": -105.22,
+    "expected_brier": 0.248298,
+    "expected_games": 752,
+    "expected_passes": 4,
+    "expected_picks": 748,
+    "expected_push": 16,
+    "expected_record": "372-360-16",
+    "expected_roi": -2.93,
+    "expected_units": -21.895,
+    "games": 752,
+    "matches_expected": true,
+    "p_none": 4,
+    "passes": 4,
+    "picks": 748,
+    "push": 16,
+    "record": "372-360-16",
+    "roi": -2.93,
+    "units": -21.895,
+    "units_exact": -21.89488186928435
+  },
+  "path_select": {
+    "L": 63,
+    "W": 104,
+    "avg_price": -106.81,
+    "brier": 0.239482,
+    "coverage": 22.47,
+    "expected_L": 63,
+    "expected_W": 104,
+    "expected_avg_price": -106.81,
+    "expected_brier": 0.239482,
+    "expected_games": 752,
+    "expected_passes": 583,
+    "expected_picks": 169,
+    "expected_push": 2,
+    "expected_record": "104-63-2",
+    "expected_roi": 18.34,
+    "expected_units": 30.993,
+    "games": 752,
+    "matches_expected": true,
+    "p_none": 4,
+    "passes": 583,
+    "picks": 169,
+    "push": 2,
+    "record": "104-63-2",
+    "roi": 18.34,
+    "units": 30.993,
+    "units_exact": 30.992772440971724
+  },
+  "preservation": {
+    "2027_protocol_sha256": "9cb2b239d7c9328dd41e8318564f949b9beec783f28067d930fc82d86cd7dc26",
+    "all_existing_tracked_files_preserved": true,
+    "five_scheduled_forecastedge_workflows_preserved": true,
+    "nfl_schedule_data_sha256": "cb16f1dd12ca0b1989b8573b2170680179d132eb54368d53c32898bea95f9351",
+    "no_2027_decision_rows": true,
+    "no_bet": true,
+    "no_threshold_model_or_frozen_prediction_changed": true
+  },
+  "python": "Python 3.12.3; NumPy 2.5.5; SciPy 1.18.1 (project virtual environment)",
+  "record_layout": "18,048 rows = 752 games x 12 models x 2 modes; all status NO BET",
+  "report_logs": {
+    "report.exit_code.txt": {
+      "bytes": 2,
+      "text": "0"
+    },
+    "report.stderr.log": {
+      "bytes": 0,
+      "text": ""
+    },
+    "report.stdout.log": {
+      "bytes": 0,
+      "text": ""
+    },
+    "report_finished_utc.txt": {
+      "bytes": 25,
+      "text": "2026-12-23T22:11:02.289Z"
+    },
+    "report_started_utc.txt": {
+      "bytes": 25,
+      "text": "2026-12-23T22:11:01.480Z"
+    }
+  },
+  "scheduled_workflow_hashes": {
+    ".github/workflows/forecastedge-draft.yml": "61b8f09c0659ab95fcaac72e9ce6ed26f7ada58738b47fff8bfde2e4bc4b8f13",
+    ".github/workflows/forecastedge-health.yml": "9c4335918613102d45b94b335f88798a5a9a9d0ff7cbe717c51b83ee6051b5ce",
+    ".github/workflows/forecastedge-prospective.yml": "3aaeaa93e8363f80f27cb0a0de45af3d1ccf2229bdf84d5c6f49a83cd7f24bda",
+    ".github/workflows/forecastedge-schedule.yml": "ceb3d4bc23fcdad7f6c7d1d649645c7e88eb9a77e84732d98f302c25016d3c92",
+    ".github/workflows/forecastedge-scoreboard.yml": "2dab1f4906714b110d575b13c3209d596d680348896740cf1b2ad55c4c0e22b4"
+  },
+  "verification_status": "PASS"
+}
