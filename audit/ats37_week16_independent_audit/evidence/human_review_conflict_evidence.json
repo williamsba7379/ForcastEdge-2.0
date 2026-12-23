@@ -1,0 +1,41 @@
+{
+  "assessment": "Runbook says stop when human review is absent; protocol and operational code require NOT_PERFORMED/false for this live publication. Policy ambiguity is unresolved and requires user approval of prospective clarification.",
+  "confirmed": true,
+  "excerpts": [
+    {
+      "file": "forecastedge-ats37/research/spreads/ats37/WEEK16_RUNBOOK.md",
+      "line": 137,
+      "text": "  pre-window evidence, stale/future timestamps or human review absent: stop. Do"
+    },
+    {
+      "file": "forecastedge-ats37/research/spreads/ats37/PROTOCOL.md",
+      "line": 54,
+      "text": "   evidence review. Human evidence review status is `NOT_PERFORMED`."
+    },
+    {
+      "file": "forecastedge-ats37/research/spreads/ats37/operational.py",
+      "line": 183,
+      "text": "            published.get(\"independent_human_evidence_review\") is False and"
+    },
+    {
+      "file": "forecastedge-ats37/research/spreads/ats37/operational.py",
+      "line": 184,
+      "text": "            published.get(\"human_evidence_review_status\") == \"NOT_PERFORMED\"):"
+    },
+    {
+      "file": "forecastedge-ats37/research/spreads/ats37/operational.py",
+      "line": 199,
+      "text": "    if summary.get(\"independent_human_evidence_review\") is not False:"
+    },
+    {
+      "file": "forecastedge-ats37/research/spreads/ats37/operational.py",
+      "line": 200,
+      "text": "        raise OperationalGateError(\"archive must not claim independent human evidence review\")"
+    }
+  ],
+  "live_bundle_claim": {
+    "human_evidence_review_status": "NOT_PERFORMED",
+    "independent_human_evidence_review": false,
+    "independent_timestamp_proof": true
+  }
+}

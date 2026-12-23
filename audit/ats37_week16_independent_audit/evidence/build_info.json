@@ -1,0 +1,20 @@
+{
+  "ats38_commit": "fc4982b591bc6367c92e7c4949e34b43c9540104",
+  "audit_branch_base": "research/forecastedge-spreads-ats-3-7-week16-independent-audit",
+  "audited_live_commit": "28c007ac5ae9c0fb5e901fb0074e9e961581b441",
+  "dev_branch": "research/forecastedge-spreads-ats-3-7",
+  "dev_commit": "56172bc365918d6ad22f077d93dd3721d8e86c8e",
+  "earliest_score_capture_utc": "2026-12-29T04:30:00.000Z",
+  "existing_live_evidence_unchanged": true,
+  "live_branch": "research/forecastedge-spreads-ats-3-7-week16-live",
+  "no_bet": "NO BET",
+  "no_grading_performed": true,
+  "no_new_week16_lock_created": true,
+  "no_paid_services": true,
+  "no_production_deployment": true,
+  "no_retrospective_certification": true,
+  "original_2027_protocol_preserved": true,
+  "schedules_preserved": [
+    "production data/nfl-schedule.json weeks 15-16 unchanged; all existing schedule snapshots/archives untouched"
+  ]
+}

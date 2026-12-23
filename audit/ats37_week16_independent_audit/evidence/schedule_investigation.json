@@ -1,0 +1,81 @@
+{
+  "calendar_2027_but_season_2026": true,
+  "isolated_only": true,
+  "late_capture_record_sha256": "41345320e91cdf438039e0e5c158b07df7a08c081371b9990607bb94d700b2b5",
+  "late_capture_retrieved_at_utc": "2026-12-23T08:55:38.415Z",
+  "late_snapshot_sha256": "1c39c370bbccc067995f96afff6c0c52c4b9938c02fcf67de0bb5b4be8e696a8",
+  "production_schedule_modified": false,
+  "production_schedule_sha256": "cb16f1dd12ca0b1989b8573b2170680179d132eb54368d53c32898bea95f9351",
+  "production_schedule_weeks_present": [
+    15,
+    16
+  ],
+  "weeks": {
+    "week16": {
+      "coverage_games_match": true,
+      "coverage_kickoffs_match": true,
+      "coverage_market_fields_populated_count": 0,
+      "coverage_metadata_match": true,
+      "coverage_source_record_matches": true,
+      "espn_ids_valid": true,
+      "first_kickoff_utc_matches_coverage": true,
+      "game_ids_valid": true,
+      "gamedays": [
+        "2026-12-24",
+        "2026-12-25",
+        "2026-12-26",
+        "2026-12-27",
+        "2026-12-28"
+      ],
+      "games": 16,
+      "kickoff_first_utc": "2026-12-25T01:15:00.000Z",
+      "kickoff_last_utc": "2026-12-29T01:15:00.000Z",
+      "last_kickoff_utc_matches_coverage": true,
+      "teams": 32,
+      "unique_espn_ids": 16,
+      "unique_game_ids": 16
+    },
+    "week17": {
+      "coverage_games_match": true,
+      "coverage_kickoffs_match": true,
+      "coverage_market_fields_populated_count": 16,
+      "coverage_metadata_match": true,
+      "coverage_source_record_matches": true,
+      "espn_ids_valid": true,
+      "first_kickoff_utc_matches_coverage": true,
+      "game_ids_valid": true,
+      "gamedays": [
+        "2026-12-31",
+        "2027-01-03",
+        "2027-01-04"
+      ],
+      "games": 16,
+      "kickoff_first_utc": "2027-01-01T01:15:00.000Z",
+      "kickoff_last_utc": "2027-01-05T01:15:00.000Z",
+      "last_kickoff_utc_matches_coverage": true,
+      "teams": 32,
+      "unique_espn_ids": 16,
+      "unique_game_ids": 16
+    },
+    "week18": {
+      "coverage_games_match": true,
+      "coverage_kickoffs_match": true,
+      "coverage_market_fields_populated_count": 0,
+      "coverage_metadata_match": true,
+      "coverage_source_record_matches": true,
+      "espn_ids_valid": true,
+      "first_kickoff_utc_matches_coverage": true,
+      "game_ids_valid": true,
+      "gamedays": [
+        "2027-01-10"
+      ],
+      "games": 16,
+      "kickoff_first_utc": "2027-01-10T18:00:00.000Z",
+      "kickoff_last_utc": "2027-01-10T18:00:00.000Z",
+      "last_kickoff_utc_matches_coverage": true,
+      "teams": 32,
+      "unique_espn_ids": 16,
+      "unique_game_ids": 16
+    }
+  }
+}

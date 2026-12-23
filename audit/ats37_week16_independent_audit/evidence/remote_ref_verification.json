@@ -1,0 +1,28 @@
+{
+  "expected_reservation_ref_commits_from_package_logs": {
+    "refs/ats37-path-archive-reservations/2026/week-16": "9733a6f9cf42d4b91471b1764e5d5d71ec5f2310",
+    "refs/ats37-reservations/2026/week-16": "fd1884e75276a830dfe93934c7ccd769dcff0f5d"
+  },
+  "notes": "Remote reservation refs are create-only, unchanged, and contain reservation.json matching bundle reservations and canonical reservation_sha256. No force push was used.",
+  "observed_ref_commits": {
+    "audit": "779781895536046dd4216cc318888cae88144534",
+    "dev": "56172bc365918d6ad22f077d93dd3721d8e86c8e",
+    "live_evidence": "28c007ac5ae9c0fb5e901fb0074e9e961581b441",
+    "path_reservation": "9733a6f9cf42d4b91471b1764e5d5d71ec5f2310",
+    "primary_reservation": "fd1884e75276a830dfe93934c7ccd769dcff0f5d"
+  },
+  "remote": "https://github.com/williamsba7379/ForcastEdge-2.0.git",
+  "reservations": {
+    "reservation_path": {
+      "commit": "9733a6f9cf42d4b91471b1764e5d5d71ec5f2310",
+      "reservation_file_sha256": "710249fa463c87b92bdd341ab17252db151a513b6f8c304af613bb964e962158",
+      "reservation_sha256": "ff521f02e0659ab4ab5bf41048d71a5ee2ab3bc74b798939ab7d85f8d6336a0a"
+    },
+    "reservation_primary": {
+      "commit": "fd1884e75276a830dfe93934c7ccd769dcff0f5d",
+      "reservation_file_sha256": "0cad0d687026690302f4c229e6230db6219639f3ac94a725d9a336e48173cb47",
+      "reservation_sha256": "8b6ad1905e7fe56d6bb4904ef09d8b36bccfd5f1eb1f8fd0d1202ce7a5ace4c8"
+    }
+  },
+  "verified_at_utc": "2026-12-23T10:03:42.000Z"
+}

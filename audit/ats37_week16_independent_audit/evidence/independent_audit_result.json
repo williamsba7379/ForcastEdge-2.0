@@ -1,0 +1,1776 @@
+{
+  "audit_time_utc": "2026-12-23T09:47:05.077Z",
+  "audited_commit": "28c007ac5ae9c0fb5e901fb0074e9e961581b441",
+  "checks": [
+    {
+      "detail": "28c007ac5ae9c0fb5e901fb0074e9e961581b441",
+      "name": "repo.live_head_is_28c007a",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "repo.live_worktree_clean",
+      "ok": true
+    },
+    {
+      "detail": "56172bc365918d6ad22f077d93dd3721d8e86c8e",
+      "name": "repo.dev_head_is_56172bc",
+      "ok": true
+    },
+    {
+      "detail": {
+        "mismatched": []
+      },
+      "name": "package.file_hash_manifest",
+      "ok": true
+    },
+    {
+      "detail": {
+        "extra_in_manifest": [],
+        "missing_from_manifest": []
+      },
+      "name": "package.file_hash_manifest_covers_files",
+      "ok": true
+    },
+    {
+      "detail": {
+        "independent": "a6379e7cecc05faa3cbf076013d745e327bbbaa38c0b9af22469d4701d18aabc",
+        "pinned": "a6379e7cecc05faa3cbf076013d745e327bbbaa38c0b9af22469d4701d18aabc"
+      },
+      "name": "root.freetsa.independent_der_matches_pinned",
+      "ok": true
+    },
+    {
+      "detail": {
+        "package_der": "a6379e7cecc05faa3cbf076013d745e327bbbaa38c0b9af22469d4701d18aabc"
+      },
+      "name": "root.freetsa.package_ca_file_matches_pinned_der",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "root.freetsa.package_ca_file_sha",
+      "ok": true
+    },
+    {
+      "detail": {
+        "independent": "552f7bdcf1a7af9e6ce672017f4f12abf77240c78e761ac203d1d9d20ac89988",
+        "pinned": "552f7bdcf1a7af9e6ce672017f4f12abf77240c78e761ac203d1d9d20ac89988"
+      },
+      "name": "root.digicert.independent_der_matches_pinned",
+      "ok": true
+    },
+    {
+      "detail": {
+        "package_der": "552f7bdcf1a7af9e6ce672017f4f12abf77240c78e761ac203d1d9d20ac89988"
+      },
+      "name": "root.digicert.package_ca_file_matches_pinned_der",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "root.digicert.package_ca_file_sha",
+      "ok": true
+    },
+    {
+      "detail": {
+        "independent": "e793c9b02fd8aa13e21c31228accb08119643b749c898964b1746d46c3d4cbd2",
+        "pinned": "e793c9b02fd8aa13e21c31228accb08119643b749c898964b1746d46c3d4cbd2"
+      },
+      "name": "root.sectigo.independent_der_matches_pinned",
+      "ok": true
+    },
+    {
+      "detail": {
+        "package_der": "e793c9b02fd8aa13e21c31228accb08119643b749c898964b1746d46c3d4cbd2"
+      },
+      "name": "root.sectigo.package_ca_file_matches_pinned_der",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "root.sectigo.package_ca_file_sha",
+      "ok": true
+    },
+    {
+      "detail": {
+        "independent": "2cabeafe37d06ca22aba7391c0033d25982952c453647349763a3ab5ad6ccf69",
+        "pinned": "2cabeafe37d06ca22aba7391c0033d25982952c453647349763a3ab5ad6ccf69"
+      },
+      "name": "root.globalsign.independent_der_matches_pinned",
+      "ok": true
+    },
+    {
+      "detail": {
+        "package_der": "2cabeafe37d06ca22aba7391c0033d25982952c453647349763a3ab5ad6ccf69"
+      },
+      "name": "root.globalsign.package_ca_file_matches_pinned_der",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "root.globalsign.package_ca_file_sha",
+      "ok": true
+    },
+    {
+      "detail": [
+        "digicert",
+        "freetsa",
+        "globalsign",
+        "sectigo"
+      ],
+      "name": "roots.four_authorities_pinned",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "lock.raw_is_canonical_newline",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "path_shadow.raw_is_canonical_newline",
+      "ok": true
+    },
+    {
+      "detail": "c881477172ecea5c7111993c27f7d12989df1b371f550b7673082a50d21c77d9",
+      "name": "lock.raw_sha",
+      "ok": true
+    },
+    {
+      "detail": "d9fb2632d2b16af83f5f003a6f2288e031ed56d17f032fcacd729e1a12f747db",
+      "name": "path_shadow.raw_sha",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "published.lock_and_shadow_sha",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "lock.game_count_unique",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "lock.identity_and_flags",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "lock.models_secondary_only",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "lock.predictions_128_unique",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "schedule.work_game_count_and_ids",
+      "ok": true
+    },
+    {
+      "detail": {
+        "computed": "a4f7f981af603c04dc4eeb565f6f531cc35636c606eb294e7bf6899becfa04ee",
+        "lock": "a4f7f981af603c04dc4eeb565f6f531cc35636c606eb294e7bf6899becfa04ee"
+      },
+      "name": "schedule.work_sha_matches_lock",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "schedule.coverage_week16_ids_match_lock",
+      "ok": true
+    },
+    {
+      "detail": {
+        "computed": "84de56ca57d61be48e40939e7f867aef6c9d4c6af326f6174dda259670cdeb15",
+        "lock": "84de56ca57d61be48e40939e7f867aef6c9d4c6af326f6174dda259670cdeb15"
+      },
+      "name": "feature_snapshot.sha_matches_lock",
+      "ok": true
+    },
+    {
+      "detail": {
+        "reviewed": 16,
+        "snapshot": 16
+      },
+      "name": "feature_snapshot.rows_equal_reviewed_evidence_rows",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "feature_snapshot.evidence_manifest_link",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "reviewed_rows.sha_matches_provenance",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "feature_provenance.basic",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "feature_provenance.locked_pipeline_code_hashes",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "dev.worktree_model_sources_match_dev_commit",
+      "ok": true
+    },
+    {
+      "detail": {
+        "computed": "68d29948861990b3062ee3d7d0ca1adadb0e48bda761482795d8c090fdd02de2",
+        "stored": "68d29948861990b3062ee3d7d0ca1adadb0e48bda761482795d8c090fdd02de2"
+      },
+      "name": "evidence_manifest.self_digest",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "evidence_manifest.entry_source_class_counts",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "evidence_manifest.times_in_window_before_lock",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "evidence_manifest.manifest_sha_matches_lock",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "evidence_manifest.missing_classes_empty",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "feature_provenance.three_market_snapshots",
+      "ok": true
+    },
+    {
+      "detail": {
+        "computed": "8517af86f523e5248c7e684a9151a45244256fee89b60d39401daaef025a10af",
+        "provenance": "8517af86f523e5248c7e684a9151a45244256fee89b60d39401daaef025a10af"
+      },
+      "name": "market_snapshot.monday.raw_sha_matches_provenance",
+      "ok": true
+    },
+    {
+      "detail": {
+        "count": 16
+      },
+      "name": "market_snapshot.monday.all_16_games",
+      "ok": true
+    },
+    {
+      "detail": {
+        "computed": "458d98a4a3cd255a61eb726a932590179460db35349d0f9838897e4955fe0ee5",
+        "provenance": "458d98a4a3cd255a61eb726a932590179460db35349d0f9838897e4955fe0ee5"
+      },
+      "name": "market_snapshot.early.raw_sha_matches_provenance",
+      "ok": true
+    },
+    {
+      "detail": {
+        "count": 16
+      },
+      "name": "market_snapshot.early.all_16_games",
+      "ok": true
+    },
+    {
+      "detail": {
+        "computed": "1c39c370bbccc067995f96afff6c0c52c4b9938c02fcf67de0bb5b4be8e696a8",
+        "provenance": "1c39c370bbccc067995f96afff6c0c52c4b9938c02fcf67de0bb5b4be8e696a8"
+      },
+      "name": "market_snapshot.late.raw_sha_matches_provenance",
+      "ok": true
+    },
+    {
+      "detail": {
+        "count": 16
+      },
+      "name": "market_snapshot.late.all_16_games",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "market_snapshot.late_raw_csv_exactly_matches_lock_market_fields",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "feature_provenance.raw_stats_packaged_and_hashed",
+      "ok": true
+    },
+    {
+      "detail": "6f6b92d3c4fcba1b789371db113412eb21c7065b375df44ca70d3ccda9301cc3",
+      "name": "binding.independent_sha",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "binding.timestamps_binding_equals_independent",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "binding.work_binding_equals_independent",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "binding.all_stored_and_published_digests",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "archive_manifest.hash_chain_valid",
+      "ok": true
+    },
+    {
+      "detail": 1,
+      "name": "archive_manifest.one_lock_record",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "archive_manifest.lock_record_fields",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "receipts.secondary_count_and_distinct",
+      "ok": true
+    },
+    {
+      "detail": {
+        "independent": "a6379e7cecc05faa3cbf076013d745e327bbbaa38c0b9af22469d4701d18aabc",
+        "receipt": "a6379e7cecc05faa3cbf076013d745e327bbbaa38c0b9af22469d4701d18aabc"
+      },
+      "name": "receipt.secondary.0.freetsa.anchor_root_matches_independent",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "receipt.secondary.0.freetsa.anchor_fields",
+      "ok": true
+    },
+    {
+      "detail": {
+        "expected": "PROSPECTIVE_PREDICTION_LOCK",
+        "got": "PROSPECTIVE_PREDICTION_LOCK"
+      },
+      "name": "receipt.secondary.0.freetsa.purpose",
+      "ok": true
+    },
+    {
+      "detail": {
+        "expected": "6f6b92d3c4fcba1b789371db113412eb21c7065b375df44ca70d3ccda9301cc3",
+        "got": "6f6b92d3c4fcba1b789371db113412eb21c7065b375df44ca70d3ccda9301cc3"
+      },
+      "name": "receipt.secondary.0.freetsa.binding_sha256",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "receipt.secondary.0.freetsa.query_sha256",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "receipt.secondary.0.freetsa.response_sha256",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "receipt.secondary.0.freetsa.receipt_sha256",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "receipt.secondary.0.freetsa.message_imprint_field",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "receipt.secondary.0.freetsa.recorded_openssl_flags",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "receipt.secondary.0.freetsa.scheme_version",
+      "ok": true
+    },
+    {
+      "detail": "/workspace/chats/7ea56122bc2648ad4a96f3a9/forecastedge-ats37-week16-live/audit/ats37_week16_live/artifacts/receipts/secondary_0_freetsa",
+      "name": "receipt.secondary.0.freetsa.raw_dir_exists",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "receipt.secondary.0.freetsa.raw_request_matches",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "receipt.secondary.0.freetsa.raw_response_matches",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "receipt.secondary.0.freetsa.raw_token_matches",
+      "ok": true
+    },
+    {
+      "detail": {
+        "out": "Verification: OK\nUsing configuration from /usr/lib/ssl/openssl.cnf",
+        "rc": 0
+      },
+      "name": "receipt.secondary.0.freetsa.openssl_ts_verify",
+      "ok": true
+    },
+    {
+      "detail": {
+        "err": "CMS Verification successful",
+        "rc": 0
+      },
+      "name": "receipt.secondary.0.freetsa.openssl_cms_verify",
+      "ok": true
+    },
+    {
+      "detail": {
+        "independent": "32e841a95cc1164101ffde41298ef2fc75c1c4372ef095e88a6bbd47dfb191fc",
+        "receipt": "32e841a95cc1164101ffde41298ef2fc75c1c4372ef095e88a6bbd47dfb191fc"
+      },
+      "name": "receipt.secondary.0.freetsa.signer_cert_sha256",
+      "ok": true
+    },
+    {
+      "detail": {
+        "expected": "6f6b92d3c4fcba1b789371db113412eb21c7065b375df44ca70d3ccda9301cc3",
+        "query": "6f6b92d3c4fcba1b789371db113412eb21c7065b375df44ca70d3ccda9301cc3"
+      },
+      "name": "receipt.secondary.0.freetsa.query_message_imprint_is_binding",
+      "ok": true
+    },
+    {
+      "detail": {
+        "query": "6f6b92d3c4fcba1b789371db113412eb21c7065b375df44ca70d3ccda9301cc3",
+        "reply": "6f6b92d3c4fcba1b789371db113412eb21c7065b375df44ca70d3ccda9301cc3"
+      },
+      "name": "receipt.secondary.0.freetsa.reply_message_imprint_matches_query",
+      "ok": true
+    },
+    {
+      "detail": {
+        "query": "E5A30695762451F2",
+        "reply": "E5A30695762451F2"
+      },
+      "name": "receipt.secondary.0.freetsa.nonce_matches",
+      "ok": true
+    },
+    {
+      "detail": {
+        "openssl": "2026-12-23T08:56:41.364Z",
+        "receipt": "2026-12-23T08:56:41.364Z"
+      },
+      "name": "receipt.secondary.0.freetsa.reply_gen_time_matches_receipt",
+      "ok": true
+    },
+    {
+      "detail": {
+        "openssl": "0B118C52",
+        "receipt": "0B118C52"
+      },
+      "name": "receipt.secondary.0.freetsa.reply_serial_matches_receipt",
+      "ok": true
+    },
+    {
+      "detail": {
+        "out": "/tmp/ats38_receipt_wt_h7zbv/signer.pem: OK"
+      },
+      "name": "receipt.secondary.0.freetsa.signer_chain_and_eku_at_gentime",
+      "ok": true
+    },
+    {
+      "detail": {
+        "requested": "2026-12-23T08:56:41.228Z",
+        "retrieved": "2026-12-23T08:56:41.366Z"
+      },
+      "name": "receipt.secondary.0.freetsa.request_retrieved_order",
+      "ok": true
+    },
+    {
+      "detail": {
+        "gen_time": "2026-12-23T08:56:41.364Z",
+        "retrieved": "2026-12-23T08:56:41.366Z"
+      },
+      "name": "receipt.secondary.0.freetsa.gen_time_after_lock_before_cutoff_and_near_retrieval",
+      "ok": true
+    },
+    {
+      "detail": {
+        "receipt": [
+          "Free TSA",
+          "https://freetsa.org/tsr"
+        ],
+        "root": [
+          "Free TSA",
+          "https://freetsa.org/tsr"
+        ]
+      },
+      "name": "receipt.secondary.0.freetsa.operator_endpoint_match_root",
+      "ok": true
+    },
+    {
+      "detail": {
+        "independent": "552f7bdcf1a7af9e6ce672017f4f12abf77240c78e761ac203d1d9d20ac89988",
+        "receipt": "552f7bdcf1a7af9e6ce672017f4f12abf77240c78e761ac203d1d9d20ac89988"
+      },
+      "name": "receipt.secondary.1.digicert.anchor_root_matches_independent",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "receipt.secondary.1.digicert.anchor_fields",
+      "ok": true
+    },
+    {
+      "detail": {
+        "expected": "PROSPECTIVE_PREDICTION_LOCK",
+        "got": "PROSPECTIVE_PREDICTION_LOCK"
+      },
+      "name": "receipt.secondary.1.digicert.purpose",
+      "ok": true
+    },
+    {
+      "detail": {
+        "expected": "6f6b92d3c4fcba1b789371db113412eb21c7065b375df44ca70d3ccda9301cc3",
+        "got": "6f6b92d3c4fcba1b789371db113412eb21c7065b375df44ca70d3ccda9301cc3"
+      },
+      "name": "receipt.secondary.1.digicert.binding_sha256",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "receipt.secondary.1.digicert.query_sha256",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "receipt.secondary.1.digicert.response_sha256",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "receipt.secondary.1.digicert.receipt_sha256",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "receipt.secondary.1.digicert.message_imprint_field",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "receipt.secondary.1.digicert.recorded_openssl_flags",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "receipt.secondary.1.digicert.scheme_version",
+      "ok": true
+    },
+    {
+      "detail": "/workspace/chats/7ea56122bc2648ad4a96f3a9/forecastedge-ats37-week16-live/audit/ats37_week16_live/artifacts/receipts/secondary_1_digicert",
+      "name": "receipt.secondary.1.digicert.raw_dir_exists",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "receipt.secondary.1.digicert.raw_request_matches",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "receipt.secondary.1.digicert.raw_response_matches",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "receipt.secondary.1.digicert.raw_token_matches",
+      "ok": true
+    },
+    {
+      "detail": {
+        "out": "Verification: OK\nUsing configuration from /usr/lib/ssl/openssl.cnf",
+        "rc": 0
+      },
+      "name": "receipt.secondary.1.digicert.openssl_ts_verify",
+      "ok": true
+    },
+    {
+      "detail": {
+        "err": "CMS Verification successful",
+        "rc": 0
+      },
+      "name": "receipt.secondary.1.digicert.openssl_cms_verify",
+      "ok": true
+    },
+    {
+      "detail": {
+        "independent": "2da09da7f4131f9fe72db6c5e6e9c9656755af043f1ea742cc0d2120e141ebfc",
+        "receipt": "2da09da7f4131f9fe72db6c5e6e9c9656755af043f1ea742cc0d2120e141ebfc"
+      },
+      "name": "receipt.secondary.1.digicert.signer_cert_sha256",
+      "ok": true
+    },
+    {
+      "detail": {
+        "expected": "6f6b92d3c4fcba1b789371db113412eb21c7065b375df44ca70d3ccda9301cc3",
+        "query": "6f6b92d3c4fcba1b789371db113412eb21c7065b375df44ca70d3ccda9301cc3"
+      },
+      "name": "receipt.secondary.1.digicert.query_message_imprint_is_binding",
+      "ok": true
+    },
+    {
+      "detail": {
+        "query": "6f6b92d3c4fcba1b789371db113412eb21c7065b375df44ca70d3ccda9301cc3",
+        "reply": "6f6b92d3c4fcba1b789371db113412eb21c7065b375df44ca70d3ccda9301cc3"
+      },
+      "name": "receipt.secondary.1.digicert.reply_message_imprint_matches_query",
+      "ok": true
+    },
+    {
+      "detail": {
+        "query": "75168CD86B1F2FBC",
+        "reply": "75168CD86B1F2FBC"
+      },
+      "name": "receipt.secondary.1.digicert.nonce_matches",
+      "ok": true
+    },
+    {
+      "detail": {
+        "openssl": "2026-12-23T08:56:41.000Z",
+        "receipt": "2026-12-23T08:56:41.000Z"
+      },
+      "name": "receipt.secondary.1.digicert.reply_gen_time_matches_receipt",
+      "ok": true
+    },
+    {
+      "detail": {
+        "openssl": "EB218D4B1705207B6723F378D93CF4C6",
+        "receipt": "EB218D4B1705207B6723F378D93CF4C6"
+      },
+      "name": "receipt.secondary.1.digicert.reply_serial_matches_receipt",
+      "ok": true
+    },
+    {
+      "detail": {
+        "out": "/tmp/ats38_receipt_if3wu0eo/signer.pem: OK"
+      },
+      "name": "receipt.secondary.1.digicert.signer_chain_and_eku_at_gentime",
+      "ok": true
+    },
+    {
+      "detail": {
+        "requested": "2026-12-23T08:56:41.516Z",
+        "retrieved": "2026-12-23T08:56:41.567Z"
+      },
+      "name": "receipt.secondary.1.digicert.request_retrieved_order",
+      "ok": true
+    },
+    {
+      "detail": {
+        "gen_time": "2026-12-23T08:56:41.000Z",
+        "retrieved": "2026-12-23T08:56:41.567Z"
+      },
+      "name": "receipt.secondary.1.digicert.gen_time_after_lock_before_cutoff_and_near_retrieval",
+      "ok": true
+    },
+    {
+      "detail": {
+        "receipt": [
+          "DigiCert, Inc.",
+          "http://timestamp.digicert.com"
+        ],
+        "root": [
+          "DigiCert, Inc.",
+          "http://timestamp.digicert.com"
+        ]
+      },
+      "name": "receipt.secondary.1.digicert.operator_endpoint_match_root",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "receipts.path_count_and_distinct",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "timestamps.raw_is_canonical_newline",
+      "ok": true
+    },
+    {
+      "detail": {
+        "computed": "0c000fe59929c99e6b8370f8f02999ad28817a8d3d97985de7f8bcc1f275b064",
+        "stored": "0c000fe59929c99e6b8370f8f02999ad28817a8d3d97985de7f8bcc1f275b064"
+      },
+      "name": "timestamps.bundle_digest",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "timestamps.bundle_sha_matches_published_and_verified",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "timestamps.top_fields",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "timestamps.custody_cross_checks",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "timestamps.fallback_records_verified",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "path_shadow.identity_and_counts",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "path_archive.record_container_links",
+      "ok": true
+    },
+    {
+      "detail": {
+        "computed_sha": "f1b40577f5d43482ff1181479da73ab1463c3a1f87624aef1402eba707c6abf5",
+        "record_sha": "f1b40577f5d43482ff1181479da73ab1463c3a1f87624aef1402eba707c6abf5"
+      },
+      "name": "path_archive.independent_archive_equals_record",
+      "ok": true
+    },
+    {
+      "detail": {
+        "computed_sha": "2a573ae1142047f231aebed4a292f55481fdf397cd7eea41ef7b74ad3cccf835",
+        "record_sha": "2a573ae1142047f231aebed4a292f55481fdf397cd7eea41ef7b74ad3cccf835"
+      },
+      "name": "path_archive.independent_binding_equals_record",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "path_archive.published_and_verified_links",
+      "ok": true
+    },
+    {
+      "detail": {
+        "independent": "a6379e7cecc05faa3cbf076013d745e327bbbaa38c0b9af22469d4701d18aabc",
+        "receipt": "a6379e7cecc05faa3cbf076013d745e327bbbaa38c0b9af22469d4701d18aabc"
+      },
+      "name": "receipt.path.0.freetsa.anchor_root_matches_independent",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "receipt.path.0.freetsa.anchor_fields",
+      "ok": true
+    },
+    {
+      "detail": {
+        "expected": "PATH_RESEARCH_ARCHIVE_TIMESTAMP_PROOF_NOT_A_LOCK",
+        "got": "PATH_RESEARCH_ARCHIVE_TIMESTAMP_PROOF_NOT_A_LOCK"
+      },
+      "name": "receipt.path.0.freetsa.purpose",
+      "ok": true
+    },
+    {
+      "detail": {
+        "expected": "2a573ae1142047f231aebed4a292f55481fdf397cd7eea41ef7b74ad3cccf835",
+        "got": "2a573ae1142047f231aebed4a292f55481fdf397cd7eea41ef7b74ad3cccf835"
+      },
+      "name": "receipt.path.0.freetsa.binding_sha256",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "receipt.path.0.freetsa.query_sha256",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "receipt.path.0.freetsa.response_sha256",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "receipt.path.0.freetsa.receipt_sha256",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "receipt.path.0.freetsa.message_imprint_field",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "receipt.path.0.freetsa.recorded_openssl_flags",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "receipt.path.0.freetsa.scheme_version",
+      "ok": true
+    },
+    {
+      "detail": "/workspace/chats/7ea56122bc2648ad4a96f3a9/forecastedge-ats37-week16-live/audit/ats37_week16_live/artifacts/receipts/path_0_freetsa",
+      "name": "receipt.path.0.freetsa.raw_dir_exists",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "receipt.path.0.freetsa.raw_request_matches",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "receipt.path.0.freetsa.raw_response_matches",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "receipt.path.0.freetsa.raw_token_matches",
+      "ok": true
+    },
+    {
+      "detail": {
+        "out": "Verification: OK\nUsing configuration from /usr/lib/ssl/openssl.cnf",
+        "rc": 0
+      },
+      "name": "receipt.path.0.freetsa.openssl_ts_verify",
+      "ok": true
+    },
+    {
+      "detail": {
+        "err": "CMS Verification successful",
+        "rc": 0
+      },
+      "name": "receipt.path.0.freetsa.openssl_cms_verify",
+      "ok": true
+    },
+    {
+      "detail": {
+        "independent": "32e841a95cc1164101ffde41298ef2fc75c1c4372ef095e88a6bbd47dfb191fc",
+        "receipt": "32e841a95cc1164101ffde41298ef2fc75c1c4372ef095e88a6bbd47dfb191fc"
+      },
+      "name": "receipt.path.0.freetsa.signer_cert_sha256",
+      "ok": true
+    },
+    {
+      "detail": {
+        "expected": "2a573ae1142047f231aebed4a292f55481fdf397cd7eea41ef7b74ad3cccf835",
+        "query": "2a573ae1142047f231aebed4a292f55481fdf397cd7eea41ef7b74ad3cccf835"
+      },
+      "name": "receipt.path.0.freetsa.query_message_imprint_is_binding",
+      "ok": true
+    },
+    {
+      "detail": {
+        "query": "2a573ae1142047f231aebed4a292f55481fdf397cd7eea41ef7b74ad3cccf835",
+        "reply": "2a573ae1142047f231aebed4a292f55481fdf397cd7eea41ef7b74ad3cccf835"
+      },
+      "name": "receipt.path.0.freetsa.reply_message_imprint_matches_query",
+      "ok": true
+    },
+    {
+      "detail": {
+        "query": "6935723FCE7386B2",
+        "reply": "6935723FCE7386B2"
+      },
+      "name": "receipt.path.0.freetsa.nonce_matches",
+      "ok": true
+    },
+    {
+      "detail": {
+        "openssl": "2026-12-23T08:56:57.509Z",
+        "receipt": "2026-12-23T08:56:57.509Z"
+      },
+      "name": "receipt.path.0.freetsa.reply_gen_time_matches_receipt",
+      "ok": true
+    },
+    {
+      "detail": {
+        "openssl": "0B118C9B",
+        "receipt": "0B118C9B"
+      },
+      "name": "receipt.path.0.freetsa.reply_serial_matches_receipt",
+      "ok": true
+    },
+    {
+      "detail": {
+        "out": "/tmp/ats38_receipt_d5j2fasr/signer.pem: OK"
+      },
+      "name": "receipt.path.0.freetsa.signer_chain_and_eku_at_gentime",
+      "ok": true
+    },
+    {
+      "detail": {
+        "requested": "2026-12-23T08:56:57.360Z",
+        "retrieved": "2026-12-23T08:56:57.509Z"
+      },
+      "name": "receipt.path.0.freetsa.request_retrieved_order",
+      "ok": true
+    },
+    {
+      "detail": {
+        "gen_time": "2026-12-23T08:56:57.509Z",
+        "retrieved": "2026-12-23T08:56:57.509Z"
+      },
+      "name": "receipt.path.0.freetsa.gen_time_after_lock_before_cutoff_and_near_retrieval",
+      "ok": true
+    },
+    {
+      "detail": {
+        "receipt": [
+          "Free TSA",
+          "https://freetsa.org/tsr"
+        ],
+        "root": [
+          "Free TSA",
+          "https://freetsa.org/tsr"
+        ]
+      },
+      "name": "receipt.path.0.freetsa.operator_endpoint_match_root",
+      "ok": true
+    },
+    {
+      "detail": {
+        "independent": "552f7bdcf1a7af9e6ce672017f4f12abf77240c78e761ac203d1d9d20ac89988",
+        "receipt": "552f7bdcf1a7af9e6ce672017f4f12abf77240c78e761ac203d1d9d20ac89988"
+      },
+      "name": "receipt.path.1.digicert.anchor_root_matches_independent",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "receipt.path.1.digicert.anchor_fields",
+      "ok": true
+    },
+    {
+      "detail": {
+        "expected": "PATH_RESEARCH_ARCHIVE_TIMESTAMP_PROOF_NOT_A_LOCK",
+        "got": "PATH_RESEARCH_ARCHIVE_TIMESTAMP_PROOF_NOT_A_LOCK"
+      },
+      "name": "receipt.path.1.digicert.purpose",
+      "ok": true
+    },
+    {
+      "detail": {
+        "expected": "2a573ae1142047f231aebed4a292f55481fdf397cd7eea41ef7b74ad3cccf835",
+        "got": "2a573ae1142047f231aebed4a292f55481fdf397cd7eea41ef7b74ad3cccf835"
+      },
+      "name": "receipt.path.1.digicert.binding_sha256",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "receipt.path.1.digicert.query_sha256",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "receipt.path.1.digicert.response_sha256",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "receipt.path.1.digicert.receipt_sha256",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "receipt.path.1.digicert.message_imprint_field",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "receipt.path.1.digicert.recorded_openssl_flags",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "receipt.path.1.digicert.scheme_version",
+      "ok": true
+    },
+    {
+      "detail": "/workspace/chats/7ea56122bc2648ad4a96f3a9/forecastedge-ats37-week16-live/audit/ats37_week16_live/artifacts/receipts/path_1_digicert",
+      "name": "receipt.path.1.digicert.raw_dir_exists",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "receipt.path.1.digicert.raw_request_matches",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "receipt.path.1.digicert.raw_response_matches",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "receipt.path.1.digicert.raw_token_matches",
+      "ok": true
+    },
+    {
+      "detail": {
+        "out": "Verification: OK\nUsing configuration from /usr/lib/ssl/openssl.cnf",
+        "rc": 0
+      },
+      "name": "receipt.path.1.digicert.openssl_ts_verify",
+      "ok": true
+    },
+    {
+      "detail": {
+        "err": "CMS Verification successful",
+        "rc": 0
+      },
+      "name": "receipt.path.1.digicert.openssl_cms_verify",
+      "ok": true
+    },
+    {
+      "detail": {
+        "independent": "2da09da7f4131f9fe72db6c5e6e9c9656755af043f1ea742cc0d2120e141ebfc",
+        "receipt": "2da09da7f4131f9fe72db6c5e6e9c9656755af043f1ea742cc0d2120e141ebfc"
+      },
+      "name": "receipt.path.1.digicert.signer_cert_sha256",
+      "ok": true
+    },
+    {
+      "detail": {
+        "expected": "2a573ae1142047f231aebed4a292f55481fdf397cd7eea41ef7b74ad3cccf835",
+        "query": "2a573ae1142047f231aebed4a292f55481fdf397cd7eea41ef7b74ad3cccf835"
+      },
+      "name": "receipt.path.1.digicert.query_message_imprint_is_binding",
+      "ok": true
+    },
+    {
+      "detail": {
+        "query": "2a573ae1142047f231aebed4a292f55481fdf397cd7eea41ef7b74ad3cccf835",
+        "reply": "2a573ae1142047f231aebed4a292f55481fdf397cd7eea41ef7b74ad3cccf835"
+      },
+      "name": "receipt.path.1.digicert.reply_message_imprint_matches_query",
+      "ok": true
+    },
+    {
+      "detail": {
+        "query": "DE8B16175D8F309B",
+        "reply": "DE8B16175D8F309B"
+      },
+      "name": "receipt.path.1.digicert.nonce_matches",
+      "ok": true
+    },
+    {
+      "detail": {
+        "openssl": "2026-12-23T08:56:57.000Z",
+        "receipt": "2026-12-23T08:56:57.000Z"
+      },
+      "name": "receipt.path.1.digicert.reply_gen_time_matches_receipt",
+      "ok": true
+    },
+    {
+      "detail": {
+        "openssl": "A67E7FC0417690EF755BAFD1C0E5BD9B",
+        "receipt": "A67E7FC0417690EF755BAFD1C0E5BD9B"
+      },
+      "name": "receipt.path.1.digicert.reply_serial_matches_receipt",
+      "ok": true
+    },
+    {
+      "detail": {
+        "out": "/tmp/ats38_receipt_kp8lkzpn/signer.pem: OK"
+      },
+      "name": "receipt.path.1.digicert.signer_chain_and_eku_at_gentime",
+      "ok": true
+    },
+    {
+      "detail": {
+        "requested": "2026-12-23T08:56:57.735Z",
+        "retrieved": "2026-12-23T08:56:57.785Z"
+      },
+      "name": "receipt.path.1.digicert.request_retrieved_order",
+      "ok": true
+    },
+    {
+      "detail": {
+        "gen_time": "2026-12-23T08:56:57.000Z",
+        "retrieved": "2026-12-23T08:56:57.785Z"
+      },
+      "name": "receipt.path.1.digicert.gen_time_after_lock_before_cutoff_and_near_retrieval",
+      "ok": true
+    },
+    {
+      "detail": {
+        "receipt": [
+          "DigiCert, Inc.",
+          "http://timestamp.digicert.com"
+        ],
+        "root": [
+          "DigiCert, Inc.",
+          "http://timestamp.digicert.com"
+        ]
+      },
+      "name": "receipt.path.1.digicert.operator_endpoint_match_root",
+      "ok": true
+    },
+    {
+      "detail": {
+        "custody_equal": true
+      },
+      "name": "path_timestamps.identity_digest_and_custody",
+      "ok": true
+    },
+    {
+      "detail": {
+        "computed": "3d2672757ec1d5a9b89cfdaaaf2cf8d85027b46bac88938c1da74e597849dcd1",
+        "stored": "3d2672757ec1d5a9b89cfdaaaf2cf8d85027b46bac88938c1da74e597849dcd1"
+      },
+      "name": "path_timestamps.bundle_digest",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "path_timestamps.raw_is_pretty_json",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "path_timestamps.published_and_verified_links",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "path_archive.no_bet_and_not_graded_fields",
+      "ok": true
+    },
+    {
+      "detail": {
+        "expected": "fd1884e75276a830dfe93934c7ccd769dcff0f5d",
+        "observed": "fd1884e75276a830dfe93934c7ccd769dcff0f5d"
+      },
+      "name": "remote.primary_ref_sha",
+      "ok": true
+    },
+    {
+      "detail": {
+        "expected": "9733a6f9cf42d4b91471b1764e5d5d71ec5f2310",
+        "observed": "9733a6f9cf42d4b91471b1764e5d5d71ec5f2310"
+      },
+      "name": "remote.path_ref_sha",
+      "ok": true
+    },
+    {
+      "detail": {
+        "expected": "28c007ac5ae9c0fb5e901fb0074e9e961581b441",
+        "observed": "28c007ac5ae9c0fb5e901fb0074e9e961581b441"
+      },
+      "name": "remote.live_evidence_sha",
+      "ok": true
+    },
+    {
+      "detail": {
+        "fetched": "fd1884e75276a830dfe93934c7ccd769dcff0f5d"
+      },
+      "name": "remote.primary_ref_fetched_commit_matches",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "remote.primary_reservation_sha256",
+      "ok": true
+    },
+    {
+      "detail": {
+        "fetched": "9733a6f9cf42d4b91471b1764e5d5d71ec5f2310"
+      },
+      "name": "remote.path_ref_fetched_commit_matches",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "remote.path_reservation_sha256",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "remote.primary_reservation_matches_bundle",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "remote.primary_reservation_fields",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "remote.path_reservation_matches_bundle",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "remote.path_reservation_fields",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "schedule.production_file_unmodified",
+      "ok": true
+    },
+    {
+      "detail": [
+        15,
+        16
+      ],
+      "name": "schedule.production_weeks_only_15_16",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "schedule.coverage_snapshot_weeks_missing_17_18",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "schedule.readiness_coverage_fields",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "schedule.late_nfldata_capture_link",
+      "ok": true
+    },
+    {
+      "detail": {
+        "capture_record_sha": "41345320e91cdf438039e0e5c158b07df7a08c081371b9990607bb94d700b2b5",
+        "computed": "1c39c370bbccc067995f96afff6c0c52c4b9938c02fcf67de0bb5b4be8e696a8"
+      },
+      "name": "schedule.late_snapshot_sha_matches_bound_capture",
+      "ok": true
+    },
+    {
+      "detail": 0,
+      "name": "schedule.raw_has_no_2027_season_rows",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "schedule.week16.independent_raw_coverage",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "schedule.week17.independent_raw_coverage",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "schedule.week18.independent_raw_coverage",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "schedule.cross_week_48_unique",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "schedule.week16_verified_against_production_schedule",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "schedule.production_week16_ids_match_coverage",
+      "ok": true
+    },
+    {
+      "detail": {
+        "package_sha": "5d177de4199e57d34d3fe15339706e5c907508c48960466d557612f9ee2a077c",
+        "regenerated_sha": "5d177de4199e57d34d3fe15339706e5c907508c48960466d557612f9ee2a077c"
+      },
+      "name": "reproduction.feature_rows_byte_match",
+      "ok": true
+    },
+    {
+      "detail": {
+        "development_commit": true,
+        "feature_rows_sha256": true,
+        "flags": true,
+        "games": true,
+        "locked_pipeline_code_sha256": true,
+        "market_snapshot_hashes_and_commit_meta": true,
+        "raw_stats": true,
+        "version": true
+      },
+      "name": "reproduction.feature_provenance_matches_package",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "reproduction.feature_rows_hash",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "reproduction.locked_week14_file_equal",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "reproduction.29_historical_games_passed",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "reproduction.monday_remote_raw_csv_matches_package",
+      "ok": true
+    },
+    {
+      "detail": null,
+      "name": "reproduction.early_remote_raw_csv_matches_package",
+      "ok": true
+    }
+  ],
+  "details": {
+    "archive_manifest": {
+      "head": "00b6463dcc91ca437f989e0aaa94b55f4656210c69e936715670a3660be5a13e",
+      "record_sha256": "00b6463dcc91ca437f989e0aaa94b55f4656210c69e936715670a3660be5a13e"
+    },
+    "binding": {
+      "binding_sha256": "6f6b92d3c4fcba1b789371db113412eb21c7065b375df44ca70d3ccda9301cc3",
+      "evidence_manifest_sha256": "68d29948861990b3062ee3d7d0ca1adadb0e48bda761482795d8c090fdd02de2",
+      "feature_snapshot_sha256": "84de56ca57d61be48e40939e7f867aef6c9d4c6af326f6174dda259670cdeb15",
+      "game_ids_sha256": "f6ea9274727e01642aea539e8cc1cdadc1e16a1fb16c33e872c5d4ed2ec2715a",
+      "lock_sha256": "c881477172ecea5c7111993c27f7d12989df1b371f550b7673082a50d21c77d9",
+      "market_snapshot_rows": 16,
+      "market_snapshot_sha256": "4d705c9d72f80e8ea9da8d1b5d5e2209bcd8d995b243c542f010c368cb2bf758",
+      "model_versions": [
+        {
+          "model": "path",
+          "protocol_file": "ats31/protocol_2027.md",
+          "protocol_sha256": "9cb2b239d7c9328dd41e8318564f949b9beec783f28067d930fc82d86cd7dc26",
+          "required_feature_blocks": [
+            "core",
+            "movement",
+            "path"
+          ],
+          "role": "research_shadow_only_original_2027_protocol_preserved",
+          "source_files": {
+            "ats3/models.py": "130bac042d80123181499d20d8d9b95fc3c88ec83e16ed51996014a1e8e34c6d",
+            "ats31/models.py": "7584c0f76041e54065162ac9a4ba95ae7e03b0b2d07ea8bdbd6e4c63c858ca90"
+          },
+          "spec": [
+            "movement",
+            "path"
+          ],
+          "version": "ats31_path_locked"
+        },
+        {
+          "model": "movement",
+          "protocol_file": null,
+          "protocol_sha256": null,
+          "required_feature_blocks": [
+            "core",
+            "movement"
+          ],
+          "role": "secondary_baseline",
+          "source_files": {
+            "ats3/models.py": "130bac042d80123181499d20d8d9b95fc3c88ec83e16ed51996014a1e8e34c6d",
+            "ats33/models.py": "aabfa5baba67914fa7ebdde24a173c760548b9b23ab6e4fe0e0eed255b149471",
+            "ats34/models.py": "c326db81627cd6c0c83fa1f2e5efc777fe1f929b67957fe961c1664afbe22088"
+          },
+          "spec": [
+            "movement"
+          ],
+          "version": "ats34_fixed_secondary_set"
+        },
+        {
+          "model": "ats33_market_disruption",
+          "protocol_file": null,
+          "protocol_sha256": null,
+          "required_feature_blocks": [
+            "core",
+            "movement",
+            "disruption"
+          ],
+          "role": "secondary_challenger",
+          "source_files": {
+            "ats3/models.py": "130bac042d80123181499d20d8d9b95fc3c88ec83e16ed51996014a1e8e34c6d",
+            "ats33/models.py": "aabfa5baba67914fa7ebdde24a173c760548b9b23ab6e4fe0e0eed255b149471",
+            "ats34/models.py": "c326db81627cd6c0c83fa1f2e5efc777fe1f929b67957fe961c1664afbe22088"
+          },
+          "spec": [
+            "movement",
+            "disruption"
+          ],
+          "version": "ats33_fixed_preregistered"
+        },
+        {
+          "model": "ats33_market_agreement_only",
+          "protocol_file": null,
+          "protocol_sha256": null,
+          "required_feature_blocks": [
+            "core",
+            "movement",
+            "agreement"
+          ],
+          "role": "secondary_challenger",
+          "source_files": {
+            "ats3/models.py": "130bac042d80123181499d20d8d9b95fc3c88ec83e16ed51996014a1e8e34c6d",
+            "ats33/models.py": "aabfa5baba67914fa7ebdde24a173c760548b9b23ab6e4fe0e0eed255b149471",
+            "ats34/models.py": "c326db81627cd6c0c83fa1f2e5efc777fe1f929b67957fe961c1664afbe22088"
+          },
+          "spec": [
+            "movement",
+            "agreement"
+          ],
+          "version": "ats33_fixed_preregistered"
+        },
+        {
+          "model": "ats32_market_trenches",
+          "protocol_file": null,
+          "protocol_sha256": null,
+          "required_feature_blocks": [
+            "core",
+            "movement",
+            "trenches"
+          ],
+          "role": "secondary_challenger",
+          "source_files": {
+            "ats3/models.py": "130bac042d80123181499d20d8d9b95fc3c88ec83e16ed51996014a1e8e34c6d",
+            "ats32/models.py": "01902ed813d322169f6fed00102db46a665556a184e3983b8435cd917eb5506b",
+            "ats34/models.py": "c326db81627cd6c0c83fa1f2e5efc777fe1f929b67957fe961c1664afbe22088"
+          },
+          "spec": [
+            "movement",
+            "trenches"
+          ],
+          "version": "ats32_fixed_locked"
+        }
+      ],
+      "model_versions_sha256": "91991e8a6a8d64a0bc9d9ec13441acd602f0699f78a260ac429ced5ae7edb0bc",
+      "path_shadow_sha256": "d9fb2632d2b16af83f5f003a6f2288e031ed56d17f032fcacd729e1a12f747db",
+      "schedule_sha256": "a4f7f981af603c04dc4eeb565f6f531cc35636c606eb294e7bf6899becfa04ee"
+    },
+    "feature_provenance": {
+      "absolute_workspace_paths_present": true,
+      "development_commit": "56172bc365918d6ad22f077d93dd3721d8e86c8e",
+      "feature_rows_sha256": "5d177de4199e57d34d3fe15339706e5c907508c48960466d557612f9ee2a077c",
+      "market_snapshots": {
+        "early": "458d98a4a3cd255a61eb726a932590179460db35349d0f9838897e4955fe0ee5",
+        "late": "1c39c370bbccc067995f96afff6c0c52c4b9938c02fcf67de0bb5b4be8e696a8",
+        "monday": "8517af86f523e5248c7e684a9151a45244256fee89b60d39401daaef025a10af"
+      },
+      "raw_stats_files": 10
+    },
+    "manifest": {
+      "digest": "68d29948861990b3062ee3d7d0ca1adadb0e48bda761482795d8c090fdd02de2",
+      "entries": 16
+    },
+    "packaging": {
+      "absolute_workspace_paths_in_provenance": 3,
+      "absolute_workspace_paths_sample": [
+        "/workspace/chats/7ea56122bc2648ad4a96f3a9/scratch/ats37_week16_provenance/nfldata_games_early_6f9ff65cbbaf5989934c172d58d3b6d5ebe29cc2.csv",
+        "/workspace/chats/7ea56122bc2648ad4a96f3a9/scratch/ats37_week16_store/snapshots/1c39c370bbccc067995f96afff6c0c52c4b9938c02fcf67de0bb5b4be8e696a8.bin"
+      ],
+      "note": "build_week16_features.py needs nfldata_monday_commit.json and nfldata_early_commit.json, which are not in the committed package. Provenance also stores original workspace absolute paths for market snapshot files. Independent reproduction used fresh GitHub commit API metadata wrapped as meta files, the packaged raw CSVs, packaged raw_stats, and isolated copies of the packaged builder/validator.",
+      "omitted_commit_metadata": [
+        "nfldata_monday_commit.json",
+        "nfldata_early_commit.json"
+      ],
+      "workspace_metadata_verified_against_fresh_api": {
+        "early_commit": "6f9ff65cbbaf5989934c172d58d3b6d5ebe29cc2",
+        "early_commit_time_utc": "2026-12-22T14:45:19Z",
+        "monday_commit": "1b080b44d5725665756d4207b87be7b4c2340f90",
+        "monday_commit_time_utc": "2026-12-21T15:45:19Z"
+      }
+    },
+    "path_archive": {
+      "path_archive_sha256": "f1b40577f5d43482ff1181479da73ab1463c3a1f87624aef1402eba707c6abf5",
+      "path_binding_sha256": "2a573ae1142047f231aebed4a292f55481fdf397cd7eea41ef7b74ad3cccf835",
+      "path_timestamps_bundle_sha256": "3d2672757ec1d5a9b89cfdaaaf2cf8d85027b46bac88938c1da74e597849dcd1",
+      "receipt_authorities": [
+        "freetsa",
+        "digicert"
+      ],
+      "source_lock_sha256": "c881477172ecea5c7111993c27f7d12989df1b371f550b7673082a50d21c77d9"
+    },
+    "remote_refs": {
+      "audit": "779781895536046dd4216cc318888cae88144534",
+      "dev": "56172bc365918d6ad22f077d93dd3721d8e86c8e",
+      "live_evidence": "28c007ac5ae9c0fb5e901fb0074e9e961581b441",
+      "path_reservation": "9733a6f9cf42d4b91471b1764e5d5d71ec5f2310",
+      "primary_reservation": "fd1884e75276a830dfe93934c7ccd769dcff0f5d"
+    },
+    "reservation_path": {
+      "commit": "9733a6f9cf42d4b91471b1764e5d5d71ec5f2310",
+      "reservation_file_sha256": "710249fa463c87b92bdd341ab17252db151a513b6f8c304af613bb964e962158",
+      "reservation_sha256": "ff521f02e0659ab4ab5bf41048d71a5ee2ab3bc74b798939ab7d85f8d6336a0a"
+    },
+    "reservation_primary": {
+      "commit": "fd1884e75276a830dfe93934c7ccd769dcff0f5d",
+      "reservation_file_sha256": "0cad0d687026690302f4c229e6230db6219639f3ac94a725d9a336e48173cb47",
+      "reservation_sha256": "8b6ad1905e7fe56d6bb4904ef09d8b36bccfd5f1eb1f8fd0d1202ce7a5ace4c8"
+    },
+    "roots": {
+      "digicert": {
+        "cert_source": "http://cacerts.digicert.com/DigiCertTrustedRootG4.crt",
+        "der_sha256": "552f7bdcf1a7af9e6ce672017f4f12abf77240c78e761ac203d1d9d20ac89988",
+        "endpoint": "http://timestamp.digicert.com",
+        "operator": "DigiCert, Inc."
+      },
+      "freetsa": {
+        "cert_source": "https://freetsa.org/files/cacert.pem",
+        "der_sha256": "a6379e7cecc05faa3cbf076013d745e327bbbaa38c0b9af22469d4701d18aabc",
+        "endpoint": "https://freetsa.org/tsr",
+        "operator": "Free TSA"
+      },
+      "globalsign": {
+        "cert_source": "https://secure.globalsign.com/cacert/root-r6.crt",
+        "der_sha256": "2cabeafe37d06ca22aba7391c0033d25982952c453647349763a3ab5ad6ccf69",
+        "endpoint": "http://timestamp.globalsign.com/tsa/r6advanced1",
+        "operator": "GlobalSign nv-sa"
+      },
+      "sectigo": {
+        "cert_source": "http://crt.sectigo.com/USERTrustRSACertificationAuthority.crt",
+        "der_sha256": "e793c9b02fd8aa13e21c31228accb08119643b749c898964b1746d46c3d4cbd2",
+        "endpoint": "https://timestamp.sectigo.com",
+        "operator": "Sectigo Limited"
+      }
+    },
+    "schedule_investigation": {
+      "calendar_2027_but_season_2026": true,
+      "isolated_only": true,
+      "late_capture_record_sha256": "41345320e91cdf438039e0e5c158b07df7a08c081371b9990607bb94d700b2b5",
+      "late_capture_retrieved_at_utc": "2026-12-23T08:55:38.415Z",
+      "late_snapshot_sha256": "1c39c370bbccc067995f96afff6c0c52c4b9938c02fcf67de0bb5b4be8e696a8",
+      "production_schedule_modified": false,
+      "production_schedule_sha256": "cb16f1dd12ca0b1989b8573b2170680179d132eb54368d53c32898bea95f9351",
+      "production_schedule_weeks_present": [
+        15,
+        16
+      ],
+      "weeks": {
+        "week16": {
+          "coverage_games_match": true,
+          "coverage_kickoffs_match": true,
+          "coverage_market_fields_populated_count": 0,
+          "coverage_metadata_match": true,
+          "coverage_source_record_matches": true,
+          "espn_ids_valid": true,
+          "first_kickoff_utc_matches_coverage": true,
+          "game_ids_valid": true,
+          "gamedays": [
+            "2026-12-24",
+            "2026-12-25",
+            "2026-12-26",
+            "2026-12-27",
+            "2026-12-28"
+          ],
+          "games": 16,
+          "kickoff_first_utc": "2026-12-25T01:15:00.000Z",
+          "kickoff_last_utc": "2026-12-29T01:15:00.000Z",
+          "last_kickoff_utc_matches_coverage": true,
+          "teams": 32,
+          "unique_espn_ids": 16,
+          "unique_game_ids": 16
+        },
+        "week17": {
+          "coverage_games_match": true,
+          "coverage_kickoffs_match": true,
+          "coverage_market_fields_populated_count": 16,
+          "coverage_metadata_match": true,
+          "coverage_source_record_matches": true,
+          "espn_ids_valid": true,
+          "first_kickoff_utc_matches_coverage": true,
+          "game_ids_valid": true,
+          "gamedays": [
+            "2026-12-31",
+            "2027-01-03",
+            "2027-01-04"
+          ],
+          "games": 16,
+          "kickoff_first_utc": "2027-01-01T01:15:00.000Z",
+          "kickoff_last_utc": "2027-01-05T01:15:00.000Z",
+          "last_kickoff_utc_matches_coverage": true,
+          "teams": 32,
+          "unique_espn_ids": 16,
+          "unique_game_ids": 16
+        },
+        "week18": {
+          "coverage_games_match": true,
+          "coverage_kickoffs_match": true,
+          "coverage_market_fields_populated_count": 0,
+          "coverage_metadata_match": true,
+          "coverage_source_record_matches": true,
+          "espn_ids_valid": true,
+          "first_kickoff_utc_matches_coverage": true,
+          "game_ids_valid": true,
+          "gamedays": [
+            "2027-01-10"
+          ],
+          "games": 16,
+          "kickoff_first_utc": "2027-01-10T18:00:00.000Z",
+          "kickoff_last_utc": "2027-01-10T18:00:00.000Z",
+          "last_kickoff_utc_matches_coverage": true,
+          "teams": 32,
+          "unique_espn_ids": 16,
+          "unique_game_ids": 16
+        }
+      }
+    }
+  },
+  "dev_commit": "56172bc365918d6ad22f077d93dd3721d8e86c8e",
+  "findings": {
+    "human_review_conflict": {
+      "PROTOCOL": "ats37/PROTOCOL.md:54 human evidence review status NOT_PERFORMED",
+      "WEEK16_RUNBOOK": "ats37/WEEK16_RUNBOOK.md:137 'human review absent: stop'",
+      "evidence": "Live bundles explicitly record independent_human_evidence_review=false and human_evidence_review_status=NOT_PERFORMED while also carrying independent timestamp proof; the runbook stop instruction is not enforced by the timestamp operator.",
+      "operational": "ats37/operational.py:182-185 requires independent_human_evidence_review False and status NOT_PERFORMED; lines 199-200 reject other claims",
+      "status": "CONFIRMED CONFLICT, POLICY CHOICE REQUIRES USER APPROVAL"
+    },
+    "packaging_gap": {
+      "detail": {
+        "absolute_workspace_paths_in_provenance": 3,
+        "absolute_workspace_paths_sample": [
+          "/workspace/chats/7ea56122bc2648ad4a96f3a9/scratch/ats37_week16_provenance/nfldata_games_early_6f9ff65cbbaf5989934c172d58d3b6d5ebe29cc2.csv",
+          "/workspace/chats/7ea56122bc2648ad4a96f3a9/scratch/ats37_week16_store/snapshots/1c39c370bbccc067995f96afff6c0c52c4b9938c02fcf67de0bb5b4be8e696a8.bin"
+        ],
+        "note": "build_week16_features.py needs nfldata_monday_commit.json and nfldata_early_commit.json, which are not in the committed package. Provenance also stores original workspace absolute paths for market snapshot files. Independent reproduction used fresh GitHub commit API metadata wrapped as meta files, the packaged raw CSVs, packaged raw_stats, and isolated copies of the packaged builder/validator.",
+        "omitted_commit_metadata": [
+          "nfldata_monday_commit.json",
+          "nfldata_early_commit.json"
+        ],
+        "workspace_metadata_verified_against_fresh_api": {
+          "early_commit": "6f9ff65cbbaf5989934c172d58d3b6d5ebe29cc2",
+          "early_commit_time_utc": "2026-12-22T14:45:19Z",
+          "monday_commit": "1b080b44d5725665756d4207b87be7b4c2340f90",
+          "monday_commit_time_utc": "2026-12-21T15:45:19Z"
+        }
+      },
+      "status": "CONFIRMED NON-ARCHIVE PACKAGING GAP"
+    },
+    "weeks_17_18": {
+      "detail": {
+        "calendar_2027_but_season_2026": true,
+        "isolated_only": true,
+        "late_capture_record_sha256": "41345320e91cdf438039e0e5c158b07df7a08c081371b9990607bb94d700b2b5",
+        "late_capture_retrieved_at_utc": "2026-12-23T08:55:38.415Z",
+        "late_snapshot_sha256": "1c39c370bbccc067995f96afff6c0c52c4b9938c02fcf67de0bb5b4be8e696a8",
+        "production_schedule_modified": false,
+        "production_schedule_sha256": "cb16f1dd12ca0b1989b8573b2170680179d132eb54368d53c32898bea95f9351",
+        "production_schedule_weeks_present": [
+          15,
+          16
+        ],
+        "weeks": {
+          "week16": {
+            "coverage_games_match": true,
+            "coverage_kickoffs_match": true,
+            "coverage_market_fields_populated_count": 0,
+            "coverage_metadata_match": true,
+            "coverage_source_record_matches": true,
+            "espn_ids_valid": true,
+            "first_kickoff_utc_matches_coverage": true,
+            "game_ids_valid": true,
+            "gamedays": [
+              "2026-12-24",
+              "2026-12-25",
+              "2026-12-26",
+              "2026-12-27",
+              "2026-12-28"
+            ],
+            "games": 16,
+            "kickoff_first_utc": "2026-12-25T01:15:00.000Z",
+            "kickoff_last_utc": "2026-12-29T01:15:00.000Z",
+            "last_kickoff_utc_matches_coverage": true,
+            "teams": 32,
+            "unique_espn_ids": 16,
+            "unique_game_ids": 16
+          },
+          "week17": {
+            "coverage_games_match": true,
+            "coverage_kickoffs_match": true,
+            "coverage_market_fields_populated_count": 16,
+            "coverage_metadata_match": true,
+            "coverage_source_record_matches": true,
+            "espn_ids_valid": true,
+            "first_kickoff_utc_matches_coverage": true,
+            "game_ids_valid": true,
+            "gamedays": [
+              "2026-12-31",
+              "2027-01-03",
+              "2027-01-04"
+            ],
+            "games": 16,
+            "kickoff_first_utc": "2027-01-01T01:15:00.000Z",
+            "kickoff_last_utc": "2027-01-05T01:15:00.000Z",
+            "last_kickoff_utc_matches_coverage": true,
+            "teams": 32,
+            "unique_espn_ids": 16,
+            "unique_game_ids": 16
+          },
+          "week18": {
+            "coverage_games_match": true,
+            "coverage_kickoffs_match": true,
+            "coverage_market_fields_populated_count": 0,
+            "coverage_metadata_match": true,
+            "coverage_source_record_matches": true,
+            "espn_ids_valid": true,
+            "first_kickoff_utc_matches_coverage": true,
+            "game_ids_valid": true,
+            "gamedays": [
+              "2027-01-10"
+            ],
+            "games": 16,
+            "kickoff_first_utc": "2027-01-10T18:00:00.000Z",
+            "kickoff_last_utc": "2027-01-10T18:00:00.000Z",
+            "last_kickoff_utc_matches_coverage": true,
+            "teams": 32,
+            "unique_espn_ids": 16,
+            "unique_game_ids": 16
+          }
+        }
+      },
+      "status": "ISOLATED COVERAGE PREPARED; PRODUCTION SCHEDULE UNCHANGED"
+    }
+  },
+  "package_root": "/workspace/chats/7ea56122bc2648ad4a96f3a9/forecastedge-ats37-week16-live/audit/ats37_week16_live",
+  "summary": {
+    "all_passed": true,
+    "failed": 0,
+    "failed_checks": [],
+    "passed": 211,
+    "total": 211
+  },
+  "version": "ats38-independent-audit-1.0"
+}

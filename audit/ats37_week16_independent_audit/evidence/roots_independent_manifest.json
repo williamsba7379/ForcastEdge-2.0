@@ -1,0 +1,31 @@
+{
+  "anchor_package": "artifacts/anchors/anchors.json",
+  "match_all_pinned_der_sha256": true,
+  "retrieved_independently_not_from_package": true,
+  "roots": {
+    "digicert": {
+      "cert_source": "http://cacerts.digicert.com/DigiCertTrustedRootG4.crt",
+      "der_sha256": "552f7bdcf1a7af9e6ce672017f4f12abf77240c78e761ac203d1d9d20ac89988",
+      "endpoint": "http://timestamp.digicert.com",
+      "operator": "DigiCert, Inc."
+    },
+    "freetsa": {
+      "cert_source": "https://freetsa.org/files/cacert.pem",
+      "der_sha256": "a6379e7cecc05faa3cbf076013d745e327bbbaa38c0b9af22469d4701d18aabc",
+      "endpoint": "https://freetsa.org/tsr",
+      "operator": "Free TSA"
+    },
+    "globalsign": {
+      "cert_source": "https://secure.globalsign.com/cacert/root-r6.crt",
+      "der_sha256": "2cabeafe37d06ca22aba7391c0033d25982952c453647349763a3ab5ad6ccf69",
+      "endpoint": "http://timestamp.globalsign.com/tsa/r6advanced1",
+      "operator": "GlobalSign nv-sa"
+    },
+    "sectigo": {
+      "cert_source": "http://crt.sectigo.com/USERTrustRSACertificationAuthority.crt",
+      "der_sha256": "e793c9b02fd8aa13e21c31228accb08119643b749c898964b1746d46c3d4cbd2",
+      "endpoint": "https://timestamp.sectigo.com",
+      "operator": "Sectigo Limited"
+    }
+  }
+}

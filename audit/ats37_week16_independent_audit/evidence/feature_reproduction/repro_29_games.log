@@ -1,0 +1,19 @@
+{
+  "all_passed": true,
+  "checks": {
+    "agreement": true,
+    "disruption": true,
+    "qb_pass_epa_diff": true,
+    "rest_diff": true,
+    "trenches": true
+  },
+  "game_count": 29,
+  "weeks": [
+    "2026_13",
+    "2026_14"
+  ],
+  "weeks_game_counts": {
+    "2026_13": 14,
+    "2026_14": 15
+  }
+}
