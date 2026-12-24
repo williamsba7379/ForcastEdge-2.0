@@ -1,0 +1,27 @@
+{
+  "all_exact": true,
+  "core_rows_checked": 128,
+  "core_rows_expected": 128,
+  "feature_doc_sha256": "957376c864abd3b5efc530c8a1c6f21f090358464f3bedb5e315ed96830a7535",
+  "lock_sha256": "c881477172ecea5c7111993c27f7d12989df1b371f550b7673082a50d21c77d9",
+  "max_abs_diff": 0.0,
+  "mismatches": [],
+  "no_retraining_or_threshold_change": true,
+  "path_rows_checked": 32,
+  "path_rows_expected": 32,
+  "path_shadow_sha256": "d9fb2632d2b16af83f5f003a6f2288e031ed56d17f032fcacd729e1a12f747db",
+  "training_policy": {
+    "coefficients_or_algorithms_changed": false,
+    "frozen_historical_rows_through": "2026 Week 14",
+    "locked_historical_train_rows": 1024,
+    "new_outcomes_used": false,
+    "new_training_rows_added": false,
+    "note": "The pinned ATS 3.4 fit_predict and ATS 3.1/3.0 Path fit are executed unchanged on the frozen historical rows to reproduce the locked predictions, exactly as in the Week 16 builder.",
+    "path_test_rows": 16,
+    "path_train_rows": 1017,
+    "retrained_from_scratch": false,
+    "test_rows": 16,
+    "thresholds_changed": false
+  },
+  "version": "ats391-week16-prediction-reproduction-1.1"
+}

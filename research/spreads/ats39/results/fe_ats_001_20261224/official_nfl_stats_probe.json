@@ -1,0 +1,65 @@
+{
+  "compatible_with_frozen_pipeline": false,
+  "completeness": "Not verifiable without authorized API access; public HTML is not a per-week dataset and does not expose weekly defensive-pressure fields such as def_qb_hits and def_sacks.",
+  "endpoints": [
+    {
+      "error": "HTTP Error 401: Unauthorized",
+      "error_body": "\n<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Strict//EN\"\n \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd\">\n<html>\n  <head>\n    <title>401 Unauthorized</title>\n  </head>\n  <body>\n    <h1>Error 401 Unauthorized</h1>\n    <p>Unauthorized</p>\n    <h3>Error 5411",
+      "http_status": 401,
+      "key": "api_player_stats",
+      "probed_at_utc": "2026-12-24T11:14:43.298Z",
+      "requires_auth": true,
+      "url": "https://api.nfl.com/v1/editorial/content/stats/player"
+    },
+    {
+      "error": "HTTP Error 401: Unauthorized",
+      "error_body": "\n<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Strict//EN\"\n \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd\">\n<html>\n  <head>\n    <title>401 Unauthorized</title>\n  </head>\n  <body>\n    <h1>Error 401 Unauthorized</h1>\n    <p>Unauthorized</p>\n    <h3>Error 5411",
+      "http_status": 401,
+      "key": "api_team_stats",
+      "probed_at_utc": "2026-12-24T11:14:43.332Z",
+      "requires_auth": true,
+      "url": "https://api.nfl.com/v1/editorial/stats/team"
+    },
+    {
+      "bytes": 275834,
+      "contains_api_nfl_endpoint": false,
+      "contains_qb_hits": false,
+      "contains_weekly_stats": false,
+      "content_type": "text/html",
+      "http_status": 200,
+      "key": "public_player_stats",
+      "machine_readable_weekly_dataset": false,
+      "probed_at_utc": "2026-12-24T11:14:43.345Z",
+      "title": "NFL 2026 Player Stats | passing Stats | NFL.com",
+      "url": "https://www.nfl.com/stats/player-stats/"
+    },
+    {
+      "bytes": 252749,
+      "contains_api_nfl_endpoint": false,
+      "contains_qb_hits": false,
+      "contains_weekly_stats": false,
+      "content_type": "text/html",
+      "http_status": 200,
+      "key": "public_team_stats",
+      "machine_readable_weekly_dataset": false,
+      "probed_at_utc": "2026-12-24T11:14:43.377Z",
+      "title": "NFL 2026 REG - offense passing stats",
+      "url": "https://www.nfl.com/stats/team-stats/"
+    }
+  ],
+  "fields_compatible": false,
+  "machine_readable_weekly_endpoint_available_without_auth": false,
+  "no_new_credentials": true,
+  "official_api_requires_auth": true,
+  "probed_at_utc": "2026-12-24T11:14:43.402Z",
+  "public_pages_contain_qb_hits": false,
+  "public_pages_contain_weekly_stats": false,
+  "public_pages_reachable": true,
+  "publication_timing": "The public pages are current-season 2026 aggregate HTML tables. No documented weekly team/player file or publication timestamp is exposed; the official API returns HTTP 401 without authorization, so Week 16/17 publication timing and per-week completeness cannot be verified without credentials.",
+  "reason": "Official NFL API requires credentials (HTTP 401) and public NFL stats pages are aggregate HTML without weekly defensive-pressure fields or documented machine-readable publication timing. No new credentials or paid access are permitted; official NFL statistics cannot be used as a verified substitute.",
+  "required_team_fields_exposed_as_weekly_data": false,
+  "research_only": true,
+  "status": "NO BET",
+  "used_in_capture": false,
+  "version": "ats391-fe-ats-001-probe-1.0"
+}

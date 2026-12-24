@@ -1,0 +1,380 @@
+{
+  "actual_execution": {
+    "free_alternatives": {
+      "compatible": [
+        "explicit_missing_no_substitution"
+      ],
+      "official_nfl_api_requires_auth": true,
+      "official_nfl_compatible": false,
+      "pbp_compatible": false,
+      "pbp_def_qb_hits_exact": 24,
+      "pbp_def_sacks_exact": 32,
+      "pbp_games_2026": 224,
+      "pbp_max_week_2026": 15,
+      "pbp_sha256": "299b4366c50f2f30e588ee34bbbea66e95376fe4eae440b52ae0eaf25191048c",
+      "pbp_teams_checked": 32
+    },
+    "free_nflverse_collection": {
+      "all_pinned_hashes_match": true,
+      "all_requested_ok": true,
+      "fetched_at_utc_range": [
+        "2026-12-24T11:14:05Z",
+        "2026-12-24T11:14:06Z",
+        "2026-12-24T11:14:07Z",
+        "2026-12-24T11:14:08Z",
+        "2026-12-24T11:14:09Z"
+      ],
+      "files": 10,
+      "max_available_team_week": {
+        "2022": 22,
+        "2023": 22,
+        "2024": 22,
+        "2025": 22,
+        "2026": 15
+      }
+    },
+    "nflverse_compatibility": {
+      "compatible_with_original_football_features": true,
+      "historical_pressure_all_exact": null,
+      "week16_feature_blocks_all_exact": null
+    },
+    "player_stat_515": {
+      "by_action_status": {
+        "action_row": 513,
+        "no_action_row": 2
+      },
+      "by_field": {
+        "missing_passing_epa": 132,
+        "missing_rushing_epa": 383
+      },
+      "by_season": {
+        "2022": {
+          "action_rows": 95,
+          "fields": {
+            "missing_passing_epa": 16,
+            "missing_rushing_epa": 80
+          },
+          "no_action_rows": 1,
+          "players": 45,
+          "rows": 96,
+          "teams": 26
+        },
+        "2023": {
+          "action_rows": 106,
+          "fields": {
+            "missing_passing_epa": 27,
+            "missing_rushing_epa": 80
+          },
+          "no_action_rows": 1,
+          "players": 55,
+          "rows": 107,
+          "teams": 30
+        },
+        "2024": {
+          "action_rows": 117,
+          "fields": {
+            "missing_passing_epa": 34,
+            "missing_rushing_epa": 83
+          },
+          "no_action_rows": 0,
+          "players": 51,
+          "rows": 117,
+          "teams": 31
+        },
+        "2025": {
+          "action_rows": 117,
+          "fields": {
+            "missing_passing_epa": 34,
+            "missing_rushing_epa": 83
+          },
+          "no_action_rows": 0,
+          "players": 50,
+          "rows": 117,
+          "teams": 27
+        },
+        "2026": {
+          "action_rows": 78,
+          "fields": {
+            "missing_passing_epa": 21,
+            "missing_rushing_epa": 57
+          },
+          "no_action_rows": 0,
+          "players": 50,
+          "rows": 78,
+          "teams": 27
+        }
+      },
+      "live_week17_monday_qbs_affected": 16,
+      "required_quarterback_inputs_affected": true,
+      "season_2026_rows": 78,
+      "season_2026_teams": 27,
+      "total_flagged_rows": 515
+    },
+    "prior_week_completeness": {
+      "all_target_weeks_complete": false,
+      "status": "NO BET"
+    },
+    "separate_2026_staging": {
+      "fresh_player_2026": {
+        "matches_pinned": true,
+        "max_qb_week": 15,
+        "max_week": 15,
+        "sha256": "7e5319109e805d0901ffe1f862234de4ecaf79bf1d6cef9e3f1a8f5198565c5b"
+      },
+      "fresh_team_2026": {
+        "matches_pinned": true,
+        "max_reg_week": 15,
+        "max_week": 15,
+        "sha256": "089a0538318b43f52be5f9cf57266eba3e7edf722017feebf441afe375a08ccb"
+      },
+      "manifest_unchanged": true,
+      "pin_verification_after": {
+        "all_ok": true,
+        "checked": 36,
+        "failures": []
+      },
+      "separate_staging_without_pin_invalidation": true
+    },
+    "tests": {
+      "existing_30": {
+        "exit_code": 0,
+        "exit_code_file": "ats39/results/fe_ats_001_20261224/raw_evidence/test_ats39_exit_code.txt",
+        "passed": true,
+        "stderr_log": "ats39/results/fe_ats_001_20261224/raw_evidence/test_ats39_stderr.log",
+        "stdout_log": "ats39/results/fe_ats_001_20261224/raw_evidence/test_ats39_stdout.log",
+        "tests_run": 30
+      },
+      "fe_ats_001": {
+        "exit_code": 0,
+        "exit_code_file": "ats39/results/fe_ats_001_20261224/raw_evidence/test_fe_ats_001_exit_code.txt",
+        "passed": true,
+        "stderr_log": "ats39/results/fe_ats_001_20261224/raw_evidence/test_fe_ats_001_stderr.log",
+        "stdout_log": "ats39/results/fe_ats_001_20261224/raw_evidence/test_fe_ats_001_stdout.log",
+        "tests_run": 2
+      },
+      "timing_14": {
+        "exit_code": 0,
+        "exit_code_file": "ats39/results/fe_ats_001_20261224/raw_evidence/test_ats39_timing_exit_code.txt",
+        "passed": true,
+        "stderr_log": "ats39/results/fe_ats_001_20261224/raw_evidence/test_ats39_timing_stderr.log",
+        "stdout_log": "ats39/results/fe_ats_001_20261224/raw_evidence/test_ats39_timing_stdout.log",
+        "tests_run": 14
+      }
+    },
+    "verification": {
+      "check_count": 34,
+      "checks_passed": 34,
+      "failed": [],
+      "present": true,
+      "status": "PASS"
+    }
+  },
+  "assignment": "FE-ATS-001",
+  "base_commit": "471b2c24beb0f70c5d74e20f70464fbb1a9231f9",
+  "branch": "research/ats391-football-data-readiness-20261224",
+  "exact_commit_sha": "Final isolated-branch commit SHA is reported in the delivery; a file cannot contain its own Git object hash.",
+  "fresh_probe": {
+    "availability_now_utc": "2026-12-24T11:14:36.720Z",
+    "live_nfldata_bytes": 2197768,
+    "live_nfldata_commit": {
+      "commit_time_utc": "2026-12-24T11:05:19Z",
+      "message": "Automated data update",
+      "sha": "7bd40d6cd74b835ef4624a336a4ca4de13032835"
+    },
+    "live_nfldata_retrieved_at_utc": "2026-12-24T11:14:38.512Z",
+    "live_nfldata_sha256": "7417cfa1e641ab01d0dc3316f7d7ccfc6ae15cd62ac4d66e7d7a4a388980031d",
+    "live_nfldata_url": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
+    "overall_go_no_go": "NO-GO"
+  },
+  "generated_at_utc": "2026-12-24T11:19:46.403Z",
+  "overall_decision": "NO-GO for real 2026 Week 17 and Week 18 capture",
+  "preservation": {
+    "blind_2027_untouched": true,
+    "no_autonomous_activation": true,
+    "no_bet": true,
+    "no_model_or_threshold_change": true,
+    "no_new_credentials": true,
+    "no_paid_service": true,
+    "no_production_deployment": true,
+    "no_retraining": true,
+    "schedules_unchanged": true,
+    "week16_predictions_unchanged": true
+  },
+  "recommendations_distinct_from_execution": {
+    "actual": [
+      "Fresh free-source probes ran on the recorded UTC timestamp.",
+      "Offline timing/manual-command and 515-row analyses ran.",
+      "No real market snapshot, feature row, prediction or capture was produced."
+    ],
+    "recommended_before_cutoff": [
+      "Re-run nflverse collect to a separate staging directory and verify 2026 Week 16/17 rows.",
+      "Re-run completeness, alternatives, availability and certify; require GO for the target week.",
+      "Collect the three documented market roles inside their windows with the exact runbook commands.",
+      "If any blocker remains at cutoff, keep NO-GO, NO BET and do not capture."
+    ]
+  },
+  "research_only": true,
+  "separate_week_recommendations": {
+    "17": {
+      "blockers": [
+        "nflverse team stats max week 2026=15, Week 17 requires completed Week 16 team stats",
+        "nflverse team prior-week completeness failed for Week 17: 0/32 teams have Week 16; all have >=16 prior games=True",
+        "nflverse player QB stats max week 2026=15, Week 17 requires completed Week 16 player stats",
+        "nflverse QB prior-week completeness failed for Week 17: 0/32 teams have a valid Week 16 QB row",
+        "prospective pressure missing for 16/16 games",
+        "no documented pre-cutoff monday/early/late three-role market snapshots for Week 17; fixed cutoff 2026-12-30T16:00:00.000Z has not arrived or snapshots are not collected"
+      ],
+      "decision": "NO-GO",
+      "live_monday_qbs_affected_teams": [
+        "BUF",
+        "CAR",
+        "CLE",
+        "DAL",
+        "DET",
+        "GB",
+        "KC",
+        "LA",
+        "MIN",
+        "NE",
+        "NO",
+        "NYG",
+        "NYJ",
+        "SEA",
+        "SF",
+        "TB"
+      ],
+      "live_monday_qbs_checked": 32,
+      "live_monday_qbs_with_2026_invalid_required_rows": 16,
+      "live_nfldata": {
+        "games": 16,
+        "games_with_away_qb_id": 16,
+        "games_with_both_qb_ids": 16,
+        "games_with_home_qb_id": 16,
+        "games_with_valid_market_quote": 16
+      },
+      "manual_commands_prepared_offline_only": true,
+      "nflverse_qb_max_week_2026": 15,
+      "nflverse_team_max_week_2026": 15,
+      "pressure": {
+        "games": 16,
+        "missing": 16,
+        "missing_reasons": [
+          "latest_prior_week_missing:home=2026_W15,expected>=2026_W16"
+        ],
+        "no_missing_to_zero": true,
+        "ok": 0
+      },
+      "qb_prior_week_complete": 0,
+      "real_market_snapshots_collected": false,
+      "real_prediction_generated": false,
+      "recommendation": "NO-GO now. Lift all blockers with a fresh probe before the fixed cutoff; otherwise keep NO BET and do not capture.",
+      "required_prior_week": 16,
+      "team_prior_week_complete": 0,
+      "teams_required": 32,
+      "timing_enforced_and_tested": true,
+      "timing_windows": {
+        "early_cutoff_local": "Tuesday 14:59:59 UTC",
+        "early_cutoff_utc": "2026-12-29T14:59:59.000Z",
+        "early_window_hours": 40,
+        "early_window_start_utc": "2026-12-29T00:00:00.000Z",
+        "freeze_utc": "2026-12-30T16:00:00.000Z",
+        "late_cutoff_local": "Wednesday 14:59:59 UTC",
+        "late_cutoff_utc": "2026-12-30T14:59:59.000Z",
+        "monday_cutoff_local": "Monday 11:00 America/New_York",
+        "monday_cutoff_utc": "2026-12-28T16:00:00.000Z",
+        "monday_plan_start_utc": "2026-12-28T02:59:59.000Z",
+        "monday_to_early_max_hours": 36,
+        "monday_to_early_strictly_less_than_max": true,
+        "original_sources": [
+          "research/spreads/ats31/protocol_2027.md",
+          "research/spreads/ats31/build_data.py",
+          "research/spreads/ats31/models.py",
+          "audit/ats31/independent_audit.py"
+        ],
+        "rules": {
+          "early": "freeze - 40h <= early <= Tuesday 14:59:59Z cutoff",
+          "late": "early < late <= Wednesday 14:59:59Z cutoff",
+          "monday": "monday document/rows <= Monday 11:00 ET cutoff",
+          "monday_to_early": "0 < early document timestamp - monday document timestamp < 36h"
+        },
+        "season": 2026,
+        "version": "ats391-market-timing-1.0",
+        "week": 17
+      }
+    },
+    "18": {
+      "blockers": [
+        "nflverse team stats max week 2026=15, Week 18 requires completed Week 17 team stats",
+        "nflverse team prior-week completeness failed for Week 18: 0/32 teams have Week 17; all have >=16 prior games=True",
+        "nflverse player QB stats max week 2026=15, Week 18 requires completed Week 17 player stats",
+        "nflverse QB prior-week completeness failed for Week 18: 0/32 teams have a valid Week 17 QB row",
+        "prospective pressure missing for 16/16 games",
+        "nfldata live Week 18 valid market quotes for 0/16 games",
+        "nfldata live Week 18 both QB IDs for 0/16 games",
+        "no documented pre-cutoff monday/early/late three-role market snapshots for Week 18; fixed cutoff 2027-01-06T16:00:00.000Z has not arrived or snapshots are not collected"
+      ],
+      "decision": "NO-GO",
+      "live_monday_qbs_affected_teams": [],
+      "live_monday_qbs_checked": 0,
+      "live_monday_qbs_with_2026_invalid_required_rows": 0,
+      "live_nfldata": {
+        "games": 16,
+        "games_with_away_qb_id": 0,
+        "games_with_both_qb_ids": 0,
+        "games_with_home_qb_id": 0,
+        "games_with_valid_market_quote": 0
+      },
+      "manual_commands_prepared_offline_only": true,
+      "nflverse_qb_max_week_2026": 15,
+      "nflverse_team_max_week_2026": 15,
+      "pressure": {
+        "games": 16,
+        "missing": 16,
+        "missing_reasons": [
+          "latest_prior_week_missing:home=2026_W15,expected>=2026_W17"
+        ],
+        "no_missing_to_zero": true,
+        "ok": 0
+      },
+      "qb_prior_week_complete": 0,
+      "real_market_snapshots_collected": false,
+      "real_prediction_generated": false,
+      "recommendation": "NO-GO now. Lift all blockers with a fresh probe before the fixed cutoff; otherwise keep NO BET and do not capture.",
+      "required_prior_week": 17,
+      "team_prior_week_complete": 0,
+      "teams_required": 32,
+      "timing_enforced_and_tested": true,
+      "timing_windows": {
+        "early_cutoff_local": "Tuesday 14:59:59 UTC",
+        "early_cutoff_utc": "2027-01-05T14:59:59.000Z",
+        "early_window_hours": 40,
+        "early_window_start_utc": "2027-01-05T00:00:00.000Z",
+        "freeze_utc": "2027-01-06T16:00:00.000Z",
+        "late_cutoff_local": "Wednesday 14:59:59 UTC",
+        "late_cutoff_utc": "2027-01-06T14:59:59.000Z",
+        "monday_cutoff_local": "Monday 11:00 America/New_York",
+        "monday_cutoff_utc": "2027-01-04T16:00:00.000Z",
+        "monday_plan_start_utc": "2027-01-04T02:59:59.000Z",
+        "monday_to_early_max_hours": 36,
+        "monday_to_early_strictly_less_than_max": true,
+        "original_sources": [
+          "research/spreads/ats31/protocol_2027.md",
+          "research/spreads/ats31/build_data.py",
+          "research/spreads/ats31/models.py",
+          "audit/ats31/independent_audit.py"
+        ],
+        "rules": {
+          "early": "freeze - 40h <= early <= Tuesday 14:59:59Z cutoff",
+          "late": "early < late <= Wednesday 14:59:59Z cutoff",
+          "monday": "monday document/rows <= Monday 11:00 ET cutoff",
+          "monday_to_early": "0 < early document timestamp - monday document timestamp < 36h"
+        },
+        "season": 2026,
+        "version": "ats391-market-timing-1.0",
+        "week": 18
+      }
+    }
+  },
+  "status": "NO BET",
+  "version": "ats391-fe-ats-001-certification-1.0"
+}

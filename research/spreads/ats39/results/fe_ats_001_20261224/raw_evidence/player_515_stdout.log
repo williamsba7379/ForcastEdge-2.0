@@ -1,0 +1,68 @@
+{
+  "by_field": {
+    "missing_passing_epa": 132,
+    "missing_rushing_epa": 383
+  },
+  "by_season": {
+    "2022": {
+      "action_rows": 95,
+      "fields": {
+        "missing_passing_epa": 16,
+        "missing_rushing_epa": 80
+      },
+      "no_action_rows": 1,
+      "players": 45,
+      "rows": 96,
+      "teams": 26
+    },
+    "2023": {
+      "action_rows": 106,
+      "fields": {
+        "missing_passing_epa": 27,
+        "missing_rushing_epa": 80
+      },
+      "no_action_rows": 1,
+      "players": 55,
+      "rows": 107,
+      "teams": 30
+    },
+    "2024": {
+      "action_rows": 117,
+      "fields": {
+        "missing_passing_epa": 34,
+        "missing_rushing_epa": 83
+      },
+      "no_action_rows": 0,
+      "players": 51,
+      "rows": 117,
+      "teams": 31
+    },
+    "2025": {
+      "action_rows": 117,
+      "fields": {
+        "missing_passing_epa": 34,
+        "missing_rushing_epa": 83
+      },
+      "no_action_rows": 0,
+      "players": 50,
+      "rows": 117,
+      "teams": 27
+    },
+    "2026": {
+      "action_rows": 78,
+      "fields": {
+        "missing_passing_epa": 21,
+        "missing_rushing_epa": 57
+      },
+      "no_action_rows": 0,
+      "players": 50,
+      "rows": 78,
+      "teams": 27
+    }
+  },
+  "no_bet": "NO BET",
+  "out": "ats39/results/fe_ats_001_20261224/player_stat_515_analysis.json",
+  "required_quarterback_inputs_affected": true,
+  "status": "ANALYZED",
+  "total_flagged_rows": 515
+}

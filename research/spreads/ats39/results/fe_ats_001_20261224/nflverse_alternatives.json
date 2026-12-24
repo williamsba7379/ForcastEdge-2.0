@@ -1,0 +1,203 @@
+{
+  "all_alternatives_verified": true,
+  "alternatives": [
+    {
+      "compatible_with_frozen_pipeline": false,
+      "free_public_source": true,
+      "name": "release_tag_swap",
+      "provides_required_week_16_or_17": false,
+      "reason": "player_stats release currently offers no 2026 weekly stats assets; live 2026 assets for stats_team and stats_player both stop at Week 15",
+      "used_in_capture": false
+    },
+    {
+      "bytes": 15653502,
+      "columns_total": 372,
+      "compatible_with_frozen_pipeline": false,
+      "free_public_source": true,
+      "games_2026": 224,
+      "http_status": 200,
+      "key_event_columns_missing": [],
+      "key_event_columns_present": [
+        "game_id",
+        "season",
+        "week",
+        "season_type",
+        "posteam",
+        "defteam",
+        "pass_attempt",
+        "rush_attempt",
+        "complete_pass",
+        "sack",
+        "qb_hit",
+        "passer_player_id",
+        "yards_gained",
+        "epa",
+        "passing_yards",
+        "rushing_yards",
+        "interception",
+        "fumble_lost"
+      ],
+      "max_week_2026": 15,
+      "modifies_feature_definition": true,
+      "name": "pbp_event_derivation",
+      "reason": "PBP 2026 has required event columns but stops at Week 15 and does not reproduce canonical def_qb_hits exactly on every Week 15 team; using it would change the frozen feature definition and is rejected.",
+      "required_week_16_available": false,
+      "required_week_17_available": false,
+      "sha256": "299b4366c50f2f30e588ee34bbbea66e95376fe4eae440b52ae0eaf25191048c",
+      "url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
+      "used_in_capture": false,
+      "week15_team_field_comparison": {
+        "all_pressure_fields_exact": false,
+        "def_qb_hits_exact_matches": 24,
+        "def_qb_hits_max_abs_diff": 1.0,
+        "def_qb_hits_mismatches": [
+          {
+            "canonical_def_qb_hits": 9.0,
+            "pbp_qb_hit": 8.0,
+            "team": "BAL"
+          },
+          {
+            "canonical_def_qb_hits": 8.0,
+            "pbp_qb_hit": 7.0,
+            "team": "BUF"
+          },
+          {
+            "canonical_def_qb_hits": 13.0,
+            "pbp_qb_hit": 12.0,
+            "team": "DET"
+          },
+          {
+            "canonical_def_qb_hits": 6.0,
+            "pbp_qb_hit": 5.0,
+            "team": "GB"
+          },
+          {
+            "canonical_def_qb_hits": 12.0,
+            "pbp_qb_hit": 11.0,
+            "team": "KC"
+          },
+          {
+            "canonical_def_qb_hits": 7.0,
+            "pbp_qb_hit": 6.0,
+            "team": "MIN"
+          },
+          {
+            "canonical_def_qb_hits": 11.0,
+            "pbp_qb_hit": 10.0,
+            "team": "NYJ"
+          },
+          {
+            "canonical_def_qb_hits": 9.0,
+            "pbp_qb_hit": 8.0,
+            "team": "SF"
+          }
+        ],
+        "def_sacks_exact_matches": 32,
+        "def_sacks_max_abs_diff": 0.0,
+        "teams_checked": 32,
+        "week": 15
+      },
+      "weeks_2026_available": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "backfill_used": false,
+      "behavior": [
+        "missing or invalid required prior stats mark pressure missing with null values and explicit reason",
+        "missing feature blocks produce p=null and side=MISSING with explicit reason",
+        "incomplete five-model full rows are excluded from matched grading and counted",
+        "no substitutions, zero-fill, or backfill are used"
+      ],
+      "compatible_with_frozen_pipeline": true,
+      "compatible_with_original_features": true,
+      "evidence": [
+        "rehearsal/artifacts/week18_capture/frozen_output.json",
+        "results/availability_probe.json",
+        "FOOTBALL_DATA_QUALITY.md"
+      ],
+      "free_public_source": true,
+      "modifies_feature_definition": false,
+      "name": "explicit_missing_no_substitution",
+      "provides_data_substitute": false,
+      "used_in_capture": true,
+      "zero_fill_used": false
+    },
+    {
+      "compatible_with_frozen_pipeline": false,
+      "name": "zero_fill_or_backfill",
+      "reason": "Prohibited: silently converting missing values to zero or backfilling changes feature values and violates ATS 3.9.1.",
+      "used_in_capture": false
+    }
+  ],
+  "auth_used": false,
+  "compatible_missing_data_alternatives": [
+    "explicit_missing_no_substitution"
+  ],
+  "free_public_source": true,
+  "no_2027": true,
+  "no_paid_services": true,
+  "paid_service_used": false,
+  "release_metadata": {
+    "pbp": {
+      "asset_count": 137,
+      "published_at": "2022-01-28T02:12:09Z",
+      "requested_2026_assets": {
+        "play_by_play_2026.csv.gz": {
+          "browser_download_url": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz",
+          "size": 15653502,
+          "updated_at": "2026-12-24T10:01:33Z"
+        }
+      },
+      "updated_at": "2026-12-24T10:03:06Z"
+    },
+    "player_stats": {
+      "asset_count": 1458,
+      "published_at": "2022-01-28T02:12:36Z",
+      "requested_2026_assets": {},
+      "updated_at": "2026-12-16T09:07:20Z"
+    },
+    "stats_player": {
+      "asset_count": 446,
+      "published_at": "2025-07-31T18:47:44Z",
+      "requested_2026_assets": {
+        "stats_player_week_2026.csv.gz": {
+          "browser_download_url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv.gz",
+          "size": 1006198,
+          "updated_at": "2026-12-24T10:02:31Z"
+        }
+      },
+      "updated_at": "2026-12-24T10:03:12Z"
+    },
+    "stats_team": {
+      "asset_count": 446,
+      "published_at": "2025-07-31T18:48:46Z",
+      "requested_2026_assets": {
+        "stats_team_week_2026.csv.gz": {
+          "browser_download_url": "https://github.com/nflverse/nflverse-data/releases/download/stats_team/stats_team_week_2026.csv.gz",
+          "size": 60729,
+          "updated_at": "2026-12-24T10:02:34Z"
+        }
+      },
+      "updated_at": "2026-12-24T10:03:15Z"
+    }
+  },
+  "release_metadata_errors": {},
+  "research_only": true,
+  "status": "NO BET",
+  "version": "ats391-nflverse-alternatives-1.0"
+}

@@ -1,0 +1,398 @@
+{
+  "checks": {
+    "all_five_existing_schedules_unchanged": true,
+    "availability_go_no_go_evidence_present": true,
+    "capture_manifest_and_schema_hashes_current": true,
+    "cutoffs_fixed": true,
+    "exact_commands_documented": true,
+    "existing_protected_files_unchanged": true,
+    "historical_grading_640_rows_match_archive": true,
+    "historical_grading_matched_62": true,
+    "historical_grading_pressure_62_exact": true,
+    "model_runner_no_retrain_or_threshold_change": true,
+    "models_exact": true,
+    "nflverse_compatible_with_original_features": true,
+    "nflverse_free_collection_evidence_present": true,
+    "no_2027_in_rehearsal_outputs": true,
+    "no_upstream_model_import_or_fit_call": true,
+    "path_separate_config": true,
+    "pin_manifest_all_hashes_match": true,
+    "pressure_732_historical_exact": true,
+    "pressure_reversal_observation_only_preserved": true,
+    "pressure_week16_16_rows_exact": true,
+    "production_schedule_still_weeks15_16": true,
+    "rehearsal_bundles_hash_and_schema_ok": true,
+    "rehearsal_complete_prediction_to_capture_to_grading": true,
+    "rehearsal_no_2027": true,
+    "rehearsal_no_bet": true,
+    "rehearsal_pass": true,
+    "rehearsal_path_separate": true,
+    "rehearsal_synthetic_only": true,
+    "required_docs_present": true,
+    "status_no_bet_everywhere": true,
+    "team_stats_strict_quality_zero_invalid": true,
+    "week16_features_all_six_blocks_exact": true,
+    "week16_predictions_128_plus_32_exact": true,
+    "week16_reference_preserved_shape": true
+  },
+  "details": {
+    "availability_probe": {
+      "no_bet": "NO BET",
+      "overall_go_no_go": "NO-GO",
+      "present": true,
+      "probed_at_utc": "2026-12-24T09:02:52.032Z",
+      "weeks": {
+        "17": "NO-GO",
+        "18": "NO-GO"
+      }
+    },
+    "bundle_week17_no_2027_scan": [],
+    "bundle_week17_verification": {
+      "all_ok": true,
+      "bundle": "/workspace/chats/7ea56122bc2648ad4a96f3a9/forecastedge-ats38-independent-audit/research/spreads/ats39/rehearsal/artifacts/week17_capture",
+      "failures": []
+    },
+    "bundle_week18_no_2027_scan": [],
+    "bundle_week18_verification": {
+      "all_ok": true,
+      "bundle": "/workspace/chats/7ea56122bc2648ad4a96f3a9/forecastedge-ats38-independent-audit/research/spreads/ats39/rehearsal/artifacts/week18_capture",
+      "failures": []
+    },
+    "docs_missing": [],
+    "historical_grading": {
+      "archived_pass_rows_with_missing_p": 10,
+      "archived_result_matches": 640,
+      "archived_units_matches": 640,
+      "matched_counts": {
+        "all_wins": 18,
+        "excluded_incomplete_full": 1,
+        "excluded_market_missing": 0,
+        "excluded_push": 1,
+        "matched_games": 62,
+        "matched_pressure_missing": 0,
+        "shared_losses": 17,
+        "unique_path_wins": 2,
+        "unique_trenches_wins": 7
+      },
+      "no_2027": true,
+      "no_confirmatory_claims": true,
+      "path_separate": true,
+      "prediction_rows_checked": 640,
+      "pressure_check_vs_audit": {
+        "all_exact": true,
+        "games_checked": 62,
+        "matched_exact": 62,
+        "max_abs_diff": 0.0
+      },
+      "status": "NO BET"
+    },
+    "nflverse_collection": {
+      "all_pinned_hashes_match": true,
+      "all_requested_ok": true,
+      "max_available_team_week": {
+        "2022": 22,
+        "2023": 22,
+        "2024": 22,
+        "2025": 22,
+        "2026": 15
+      },
+      "present": true
+    },
+    "nflverse_compatibility": {
+      "compatible_with_original_football_features": true,
+      "historical_pressure_exact": true,
+      "team_quality_ok": true,
+      "week16_all_six_feature_blocks_exact": true,
+      "week16_pressure_exact": true
+    },
+    "pin_verification": {
+      "all_models": [
+        "movement",
+        "market_trenches",
+        "market_disruption",
+        "market_agreement_only",
+        "path"
+      ],
+      "all_ok": true,
+      "checked": 36,
+      "failures": [],
+      "manifest_path": "pinned/manifest.json",
+      "manifest_sha256": "6bba89ef2475d2b93b710cc1e3b127d2d3d6f8ba76ca6dabc266b580bd87884e",
+      "models": [
+        "movement",
+        "market_trenches",
+        "market_disruption",
+        "market_agreement_only"
+      ],
+      "modes": [
+        "full",
+        "select"
+      ],
+      "path_model": "path",
+      "source_commit": "56172bc365918d6ad22f077d93dd3721d8e86c8e",
+      "thresholds": {
+        "full_away_max": 0.5,
+        "full_home_min": 0.5,
+        "select_away_max": 0.45,
+        "select_home_min": 0.55
+      },
+      "version": "ats391-pin-verification-1.1"
+    },
+    "preservation_failures": [],
+    "pressure_historical_verification": {
+      "all_exact": true,
+      "matched_csv": "/workspace/chats/7ea56122bc2648ad4a96f3a9/forecastedge-ats38-independent-audit/audit/ats38_independent_football_audit/results/matched_games.csv",
+      "matched_exact": 732,
+      "max_abs_diff": 0.0,
+      "mismatches": [],
+      "rows_checked": 732,
+      "strict_no_missing_to_zero": true,
+      "version": "ats391-pressure-verification-1.1",
+      "window": 16
+    },
+    "pressure_reversal_observation": {
+      "all_diff": 0.2770536559040099,
+      "late_diff": -0.14535358167139284,
+      "present": true,
+      "research_observation_only": true,
+      "used_for_model_training": false,
+      "used_for_threshold_change": false
+    },
+    "pressure_week16_verification": {
+      "all_exact": true,
+      "matched_exact": 16,
+      "max_abs_diff": 0.0,
+      "mismatches": [],
+      "rows_checked": 16,
+      "strict_no_missing_to_zero": true,
+      "version": "ats391-week16-pressure-verification-1.1",
+      "window": 16
+    },
+    "rehearsal": {
+      "check_count": 23,
+      "checks": {
+        "all_no_2027": true,
+        "all_no_bet": true,
+        "all_path_separate": true,
+        "all_synthetic_flags_true": true,
+        "bundle_hashes_week17_ok": true,
+        "bundle_hashes_week18_ok": true,
+        "capture_week17_ok": true,
+        "capture_week18_ok": true,
+        "features_week17_ok": true,
+        "features_week18_ok": true,
+        "grade_ok": true,
+        "model_runner_training_policy_no_retrain": true,
+        "model_runner_week17_ok": true,
+        "model_runner_week18_ok": true,
+        "path_not_in_locked_predictions": true,
+        "pin_manifest_ok": true,
+        "report_has_primary_observations": true,
+        "week17_all_feature_blocks_present": true,
+        "week17_all_pressure_ok": true,
+        "week18_missing_prediction_recorded": true,
+        "week18_missing_predictions_have_reasons": true,
+        "week18_missing_pressure_blocks_recorded": true,
+        "week18_missing_pressure_recorded": true
+      },
+      "checks_passed": 23,
+      "grade_matched_counts": {
+        "all_wins": 12,
+        "excluded_incomplete_full": 2,
+        "excluded_market_missing": 0,
+        "excluded_push": 0,
+        "matched_games": 30,
+        "matched_pressure_missing": 0,
+        "shared_losses": 8,
+        "unique_path_wins": 0,
+        "unique_trenches_wins": 3
+      },
+      "status": "PASS",
+      "week17_missing": {
+        "captured_games": 16,
+        "core_prediction_rows": 128,
+        "games_missing_any_prediction": 0,
+        "games_missing_market": 0,
+        "games_missing_pressure": 0,
+        "missing_prediction_rows": 0,
+        "path_prediction_rows": 32
+      },
+      "week18_missing": {
+        "captured_games": 16,
+        "core_prediction_rows": 128,
+        "games_missing_any_prediction": 2,
+        "games_missing_market": 0,
+        "games_missing_pressure": 2,
+        "missing_prediction_rows": 12,
+        "path_prediction_rows": 32
+      }
+    },
+    "team_stats_quality": {
+      "compatible_with_original_football_features": true,
+      "compatible_with_original_pressure": true,
+      "duplicate_keys": [],
+      "files": [
+        {
+          "columns": 138,
+          "file": "stats_team_week_2022.csv.gz",
+          "max_week": 22,
+          "min_week": 1,
+          "required_columns_missing": [],
+          "rows": 568,
+          "season_types": [
+            "POST",
+            "REG"
+          ],
+          "year": 2022
+        },
+        {
+          "columns": 102,
+          "file": "stats_team_week_2023.csv.gz",
+          "max_week": 22,
+          "min_week": 1,
+          "required_columns_missing": [],
+          "rows": 570,
+          "season_types": [
+            "POST",
+            "REG"
+          ],
+          "year": 2023
+        },
+        {
+          "columns": 102,
+          "file": "stats_team_week_2024.csv.gz",
+          "max_week": 22,
+          "min_week": 1,
+          "required_columns_missing": [],
+          "rows": 570,
+          "season_types": [
+            "POST",
+            "REG"
+          ],
+          "year": 2024
+        },
+        {
+          "columns": 138,
+          "file": "stats_team_week_2025.csv.gz",
+          "max_week": 22,
+          "min_week": 1,
+          "required_columns_missing": [],
+          "rows": 570,
+          "season_types": [
+            "POST",
+            "REG"
+          ],
+          "year": 2025
+        },
+        {
+          "columns": 138,
+          "file": "stats_team_week_2026.csv.gz",
+          "max_week": 15,
+          "min_week": 1,
+          "required_columns_missing": [],
+          "rows": 448,
+          "season_types": [
+            "REG"
+          ],
+          "year": 2026
+        }
+      ],
+      "invalid_row_count": 0,
+      "invalid_rows": [],
+      "max_week_by_year": {
+        "2022": 22,
+        "2023": 22,
+        "2024": 22,
+        "2025": 22,
+        "2026": 15
+      },
+      "missing_columns": [],
+      "ok": true,
+      "pressure_required_fields": [
+        "attempts",
+        "sacks_suffered",
+        "def_sacks",
+        "def_qb_hits"
+      ],
+      "raw_dir": "/workspace/chats/7ea56122bc2648ad4a96f3a9/forecastedge-ats38-independent-audit/research/spreads/ats39/data/raw_stats",
+      "required_fields": [
+        "attempts",
+        "sacks_suffered",
+        "sack_yards_lost",
+        "passing_epa",
+        "carries",
+        "rushing_yards",
+        "rushing_epa",
+        "passing_interceptions",
+        "rushing_fumbles_lost",
+        "receiving_fumbles_lost",
+        "def_tackles_for_loss",
+        "def_interceptions",
+        "def_fumbles_forced",
+        "def_sacks",
+        "def_qb_hits"
+      ],
+      "rows_loaded": 2622,
+      "strict_no_missing_to_zero": true,
+      "valid_rate_rows": 2622,
+      "version": "ats391-team-stats-quality-1.0"
+    },
+    "totals": {
+      "checks": 34,
+      "failed": [],
+      "passed": 34
+    },
+    "training_import_findings": [],
+    "week16_feature_verification": {
+      "all_exact": true,
+      "block_exact_rows": {
+        "agreement": 16,
+        "core": 16,
+        "disruption": 16,
+        "movement": 16,
+        "path": 16,
+        "trenches": 16
+      },
+      "blocks_checked": 96,
+      "max_abs_diff": 0.0,
+      "mismatches": [],
+      "rows_checked": 16,
+      "version": "ats391-week16-feature-verification-1.1"
+    },
+    "week16_prediction_reproduction": {
+      "all_exact": true,
+      "core_rows_checked": 128,
+      "core_rows_expected": 128,
+      "feature_doc_sha256": "957376c864abd3b5efc530c8a1c6f21f090358464f3bedb5e315ed96830a7535",
+      "lock_sha256": "c881477172ecea5c7111993c27f7d12989df1b371f550b7673082a50d21c77d9",
+      "max_abs_diff": 0.0,
+      "mismatches": [],
+      "no_retraining_or_threshold_change": true,
+      "path_rows_checked": 32,
+      "path_rows_expected": 32,
+      "path_shadow_sha256": "d9fb2632d2b16af83f5f003a6f2288e031ed56d17f032fcacd729e1a12f747db",
+      "training_policy": {
+        "coefficients_or_algorithms_changed": false,
+        "frozen_historical_rows_through": "2026 Week 14",
+        "locked_historical_train_rows": 1024,
+        "new_outcomes_used": false,
+        "new_training_rows_added": false,
+        "note": "The pinned ATS 3.4 fit_predict and ATS 3.1/3.0 Path fit are executed unchanged on the frozen historical rows to reproduce the locked predictions, exactly as in the Week 16 builder.",
+        "path_test_rows": 16,
+        "path_train_rows": 1017,
+        "retrained_from_scratch": false,
+        "test_rows": 16,
+        "thresholds_changed": false
+      },
+      "version": "ats391-week16-prediction-reproduction-1.1"
+    }
+  },
+  "locked_implementation_executed_unchanged": true,
+  "no_2027_outcomes": true,
+  "no_bet": "NO BET",
+  "no_new_model_training_performed": true,
+  "no_retraining_or_threshold_change": true,
+  "research_only": true,
+  "status": "PASS",
+  "version": "ats391-verification-1.1"
+}
