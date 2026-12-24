@@ -33,7 +33,7 @@ Archived ATS 3.2/3.3 names map to canonical names for validation only:
 - `ats33_market_disruption` → `market_disruption`
 - `ats33_market_agreement_only` → `market_agreement_only`
 
-`pinned/manifest.json` records exact SHA-256 hashes and byte sizes for 24 entries: pinned upstream source snapshots, Week 16 component snapshots, Week 16 reference copies, audited raw stats, historical fixture and schedule reference. Every pinned upstream hash matches `data/week16_reference/week16_feature_provenance.json` at `28c007a`. Capture verifies all 24 hashes before writing anything.
+`pinned/manifest.json` records exact SHA-256 hashes and byte sizes for 36 entries: pinned upstream source snapshots (10), frozen historical data (6), team stats (5), player stats (5), and Week 16 reference/component entries. Every pinned upstream hash matches `data/week16_reference/week16_feature_provenance.json` at `28c007a`. Capture verifies all 36 hashes before writing anything.
 
 ATS 3.9 does not import, re-run or fit any upstream model. Frozen model outputs are external inputs. No algorithm, feature definition or threshold was changed.
 
@@ -81,7 +81,8 @@ A capture succeeds only if all of these hold:
 7. Clock overrides (`--captured-at` / `--now`) are used only with `--synthetic`.
 8. Source commit is 40 lowercase hex characters and matches the frozen input file's `source_commit`.
 9. Frozen input schema is valid: exact four locked models + separate `path`, exact 16 games × 2 modes for each model, no duplicates, no 2027 IDs, `p` in `[0,1]`, supplied sides match locked rules.
-10. Market timestamps are before the cutoff and capture time; missing lines/prices remain marked missing.
+10. Market timestamps and role windows are valid: every document and row is at/before its role window/cutoff and before capture time; Monday <= Monday 11:00 ET cutoff, early inside `freeze - 40h <= early` and <= Tuesday 14:59:59 UTC, late after early and <= Wednesday 14:59:59 UTC, and Monday-to-early strictly `<36h`. Missing lines/prices remain marked missing.
+11. All three role snapshots are supplied (`--monday`, `--early`, `--market` for late); real capture rejects missing roles. The full sequence is validated and its timing checks are recorded in the frozen output and manifest.
 
 The capture records the exact command, timestamps, cutoff, and input/source hashes, making each bundle independently verifiable with `ats39.capture.verify_bundle`.
 
@@ -155,7 +156,9 @@ Grading rules (prospective and historical):
 - **Strict prospective pressure**: Required team-stat fields are validated with no zero default. Invalid prior rows or incomplete/stale 16-game windows make pressure missing with explicit reasons (`invalid_required_stats`, `prior_window_incomplete`, `latest_prior_week_missing`, `raw_stats_unavailable`); values are null, never zero or backfilled. Historical formula outputs remain exact (732/732 and 16/16).
 - **Market timestamps**: Every market snapshot requires documented document-level and per-game `captured_at_utc`, strictly before fixed cutoff, capture time and kickoff. No timestamp means rejection.
 - **Frozen model connection**: Original formulas rebuild the six feature blocks; the pinned ATS 3.1-3.4 implementations are executed unchanged in an isolated temporary package assembled from hash-verified snapshots. Frozen historical rows end at 2026 Week 14. No new outcomes, no coefficients/algorithms/thresholds changes, no retraining. Missing blocks yield `p=null`, `side=MISSING`, explicit `missing_reason`.
+- **Original market snapshot timing**: Enforced in `market.py` and used by `features.py`, `capture.py` and the manual collection CLI. Role windows: Monday document/rows <= Monday 11:00 America/New_York cutoff (Week 17 `2026-12-28T16:00:00.000Z`; Week 18 `2027-01-04T16:00:00.000Z`); early inside the original 40-hour pre-freeze window `freeze - 40h <= early` and <= Tuesday 14:59:59 UTC (Week 17 `2026-12-29T00:00:00.000Z..14:59:59.000Z`; Week 18 `2027-01-05T00:00:00.000Z..14:59:59.000Z`); late strictly after early and <= Wednesday 14:59:59 UTC (Week 17 `2026-12-30T14:59:59.000Z`; Week 18 `2027-01-06T14:59:59.000Z`); Monday-to-early strictly `0 < early_ts - monday_ts < 36h` (exact 36h rejected). Real collection uses system UTC only and is immutable. Exact manual commands and fail-closed rules for Dec 28/29/30 and Jan 4/5/6 are in `MANUAL_MARKET_COLLECTION.md`; no premature real snapshots or predictions are generated.
 - **Free collection**: nflverse public release assets only; mixed release tags per pinned hashes documented in `NFLVERSE_COLLECTION.md`; no account, auth, paid service or security work.
+- **Prior-week completeness and alternatives**: Per-team/per-QB completeness is recorded in `results/nflverse_prior_week_completeness.json`; free alternatives are verified in `results/nflverse_alternatives.json`. Only explicit missing/no-substitution is compatible; release-tag swap and PBP derivation are rejected; zero-fill/backfill is prohibited.
 - **Availability and GO/NO-GO**: Live probe reports explicit blockers and NO-GO when required prior stats or documented pre-cutoff market snapshots are unavailable.
 - **Pressure reversal observation**: Historical late-season reversal (Weeks 17-18 matched sample 62 games: 7 unique Trenches wins vs 55 others; mean abs pressure diff -0.1453535817; overall 732-game diff +0.2770536559) is stored as research observation only with training/threshold/feature-selection/betting use flags false.
 - **Preserved protections**: Week 16 frozen lock/Path, 2027 blind validation, five existing schedules, production schedule Weeks 15-16, all other ForecastEdge projects, and NO BET status are unchanged.

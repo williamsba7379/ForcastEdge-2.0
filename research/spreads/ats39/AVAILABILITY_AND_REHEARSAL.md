@@ -14,12 +14,14 @@ python -m ats39.availability probe \
   --live-snapshot-dir ats39/results/raw_evidence/live_nfldata_snapshot
 ```
 
-Probe time: `2026-12-24T03:45:49.789Z`. Live free sources checked:
+Probe time: `2026-12-24T09:02:52.032Z`. Live free sources checked:
 
-- nflverse pinned raw stats in `ats39/data/raw_stats`: 2026 team/player max available week = 15.
-- nfldata live `data/games.csv` raw GitHub copy: saved as raw evidence `results/raw_evidence/live_nfldata_snapshot/nfldata_games_live.csv` with SHA-256 `e2713d4030e914945a079fbe3e13b6dcfaca4eaacbbd831e2ff27228373eaffb`, 2,197,768 bytes (see meta JSON), GitHub commit `36187aa34d665e9b407cb875c3b1b81ffe360ffc` at `2026-12-24T03:45:19Z`.
+- nflverse pinned raw stats in `ats39/data/raw_stats`: 2026 team/player max available week = 15. Live collection downloaded 10/10 files with 10/10 pinned hashes matching.
+- nfldata live `data/games.csv` raw GitHub copy: saved as raw evidence `results/raw_evidence/live_nfldata_snapshot/nfldata_games_live.csv` with SHA-256 `d19f2efb19c6885f24e3f69d597a17ca88354f7e808f58f2ce76d1738bf1c4c0`, 2,197,768 bytes (see meta JSON), GitHub commit `a28113fa2972d373a7168b77b62b88bf7d956b8c` at `2026-12-24T08:45:18Z` (retrieved `2026-12-24T09:02:53.691Z`).
 - Week 17 live nfldata: 16 games, 16/16 valid market quotes, 16/16 both QB IDs.
 - Week 18 live nfldata: 16 games, 0/16 valid market quotes, 0/16 both QB IDs.
+- Prior-week completeness (`results/nflverse_prior_week_completeness.json`): Week 17 needs Week 16 and Week 18 needs Week 17; 0/32 teams have valid required prior-week team or QB rows in both weeks; 78 invalid 2026 QB action rows across 27 teams are recorded as warnings.
+- Free alternatives (`results/nflverse_alternatives.json`): only explicit missing/no substitution is compatible; release-tag swap and PBP derivation are rejected (PBP stops at Week 15 and matches `def_qb_hits` only 24/32 Week 15 teams).
 
 Availability findings (`results/availability_probe.json`):
 
@@ -28,7 +30,7 @@ Availability findings (`results/availability_probe.json`):
 | 17 | 2026-12-30T16:00:00.000Z | 16 | 15 | No | No | 0/16, 16 missing (`latest_prior_week_missing:...W15,expected>=W16`) | 16/16 | 16/16 | No | **NO-GO** |
 | 18 | 2027-01-06T16:00:00.000Z | 17 | 15 | No | No | 0/16, 16 missing (`latest_prior_week_missing:...W15,expected>=W17`) | 0/16 | 0/16 | No | **NO-GO** |
 
-Overall: **NO-GO**; `real_capture_allowed_now=false`. Missing pressure is explicit and null; no zero fill. Required future actions before a real capture: collect completed Week 16 stats (for Week 17) and Week 17 stats (for Week 18), collect documented pre-cutoff Monday/early/late three-role market snapshots with timestamps and Monday QB IDs, verify all hashes/quality, then run real capture only inside the fixed pre-cutoff window with no clock override.
+Overall: **NO-GO**; `real_capture_allowed_now=false`. Missing pressure is explicit and null; no zero fill. The required three-role timing relationships are enforced (`Monday-to-early <36h`, 40-hour early window, Monday/early/late cutoffs) and exact manual commands for Dec 28/29/30 and Jan 4/5/6 are prepared and tested offline in `MANUAL_MARKET_COLLECTION.md`; no real snapshot was collected. Required future actions before a real capture: collect completed Week 16 stats (for Week 17) and Week 17 stats (for Week 18), run the manual Monday/early/late commands in their windows, verify all hashes/quality, re-probe to GO and re-certify, then run real capture only inside the fixed pre-cutoff window with `--monday`, `--early` and `--market` (late), no clock override and no synthetic/offline flags.
 
 ## 2. Complete synthetic rehearsal chain
 
@@ -37,10 +39,10 @@ Command: `python -m ats39.rehearsal` (NumPy required for locked-model execution)
 Chain per week:
 
 1. Generate synthetic team and player stats: copy pinned 2022-2025 and 2026 Week 1-15 real frozen references; append synthetic 2026 Week 16 rows for all Week 16/17 teams and synthetic Week 17 rows for all teams except ARI; append synthetic QB rows (weeks 1-16 all teams, week 17 all except ARI) for synthetic Monday QB IDs.
-2. Build three documented market snapshots per week (monday/early/late) with timestamps before fixed cutoff and kickoff.
+2. Build three documented market snapshots per week (monday/early/late) with timestamps before fixed cutoff and kickoff; synthetic early uses `14:45:00Z` (inside the original 40-hour/Tuesday window) and late uses `17:55:00Z`, giving a 23.0h Monday-to-early interval.
 3. `python -m ats39.features`: rebuild core, movement, path, trenches, disruption, agreement using original formulas.
 4. `python -m ats39.model_runner predict`: execute pinned ATS 3.1-3.4 code unchanged in a temporary package on frozen historical rows through 2026 Week 14; map four canonical models + separate Path; missing blocks give `p=null`, `side=MISSING`, `missing_reason`.
-5. `python -m ats39.capture freeze --synthetic`: validate documented market timestamps, strict pressure, schema, immutable bundle hashes.
+5. `python -m ats39.capture freeze --synthetic --monday ... --early ... --market ...`: validate all three role snapshots and the full timing sequence, strict pressure, schema, immutable bundle hashes.
 6. `python -m ats39.grade --synthetic`: descriptive grading after synthetic finals.
 
 Observed results (`rehearsal/artifacts/rehearsal_summary.json`):

@@ -15,6 +15,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from .features import load_qb_rows_checked
+from .nflverse import check_prior_week_completeness
 from .pressure import (build_pressure_for_games, load_team_rows_checked,
                        validate_team_stats)
 from .protocol import SEASON, STATUS_NO_BET, WEEKS, cutoff_utc, parse_utc, zulu
@@ -50,6 +51,14 @@ def probe_availability(raw_stats_dir, schedule_path, now_utc=None,
     sdoc = json.loads(Path(schedule_path).read_text(encoding="utf-8"))
     schedule_games = [g for g in sdoc.get("games", [])
                       if int(g.get("season", 0)) == SEASON and int(g.get("week", 0)) in WEEKS]
+    try:
+        prior_completeness = check_prior_week_completeness(
+            raw, schedule_path, target_weeks=WEEKS)
+    except Exception as exc:
+        prior_completeness = {
+            "version": "ats391-prior-week-completeness-1.0",
+            "error": str(exc), "target_weeks": {},
+        }
     team_quality = validate_team_stats(raw)
     team_max = team_quality.get("max_week_by_year", {})
     max_team_week_2026 = team_max.get("2026")
@@ -143,19 +152,39 @@ def probe_availability(raw_stats_dir, schedule_path, now_utc=None,
         cutoff = cutoff_utc(SEASON, week)
         first_kick = min((g["kickoff_utc"] for g in games), default=None)
         team_prior_week = week - 1
+        cw = (prior_completeness.get("target_weeks") or {}).get(str(week), {})
+        team_c = cw.get("team", {})
+        qb_c = cw.get("qb", {})
         team_prior_available = bool(
-            max_team_week_2026 is not None and max_team_week_2026 >= team_prior_week)
-        qb_prior_available = bool(qb_2026_weeks and max(qb_2026_weeks) >= team_prior_week)
+            team_c.get("all_have_required_prior_week")
+            and max_team_week_2026 is not None
+            and max_team_week_2026 >= team_prior_week)
+        qb_prior_available = bool(
+            qb_c.get("all_have_required_prior_week")
+            and qb_2026_weeks and max(qb_2026_weeks) >= team_prior_week)
         live_week = (live or {}).get("weeks", {}).get(str(week), {})
         blockers = []
         if not team_prior_available:
             blockers.append(
                 f"nflverse team stats max week 2026={max_team_week_2026}, "
                 f"Week {week} requires completed Week {team_prior_week} team stats")
+            if team_c:
+                blockers.append(
+                    f"nflverse team prior-week completeness failed for Week {week}: "
+                    f"{team_c.get('teams_with_required_prior_week', 0)}/"
+                    f"{team_c.get('teams_required', 0)} teams have Week {team_prior_week}; "
+                    f"all have >=16 prior games={team_c.get('all_have_at_least_16_prior_games')}")
+            if prior_completeness.get("error"):
+                blockers.append("prior-week completeness error: " + prior_completeness["error"])
         if not qb_prior_available:
             blockers.append(
                 f"nflverse player QB stats max week 2026={max(qb_2026_weeks) if qb_2026_weeks else None}, "
                 f"Week {week} requires completed Week {team_prior_week} player stats")
+            if qb_c:
+                blockers.append(
+                    f"nflverse QB prior-week completeness failed for Week {week}: "
+                    f"{qb_c.get('teams_with_required_prior_week', 0)}/"
+                    f"{qb_c.get('teams_required', 0)} teams have a valid Week {team_prior_week} QB row")
         if pressure_ok < len(games):
             blockers.append(
                 f"prospective pressure missing for {pressure_missing}/{len(games)} games")
@@ -185,6 +214,7 @@ def probe_availability(raw_stats_dir, schedule_path, now_utc=None,
             "nflverse_team_stats_prior_week_available": team_prior_available,
             "nflverse_qb_stats_max_week_2026": max(qb_2026_weeks) if qb_2026_weeks else None,
             "nflverse_qb_stats_prior_week_available": qb_prior_available,
+            "prior_week_completeness": cw,
             "strict_pressure_status": {
                 "games": len(games),
                 "ok": pressure_ok,
@@ -200,7 +230,7 @@ def probe_availability(raw_stats_dir, schedule_path, now_utc=None,
     overall_go = all(v["go_no_go"] == "GO" for v in weeks_out.values())
     raw_snapshot_present = live is not None and not live.get("error")
     report = {
-        "version": "ats391-availability-probe-1.1",
+        "version": "ats391-availability-probe-1.2",
         "status": STATUS_NO_BET,
         "research_only": True,
         "season": SEASON,
@@ -219,6 +249,31 @@ def probe_availability(raw_stats_dir, schedule_path, now_utc=None,
             "note": "prospective strict QB loader fails closed on blank/invalid required player stats",
         },
         "schedule_games": len(schedule_games),
+        "prior_week_completeness": prior_completeness,
+        "missing_data_alternatives": {
+            "explicit_missing_no_substitution": {
+                "compatible_with_frozen_pipeline": True,
+                "used": True,
+                "zero_fill_used": False,
+                "backfill_used": False,
+                "note": "Missing pressure/blocks/predictions are explicit null/MISSING with reasons; no substitution.",
+            },
+            "release_tag_swap": {
+                "compatible_with_frozen_pipeline": False,
+                "used": False,
+                "note": "See results/nflverse_alternatives.json: no free release tag supplies Week 16/17 2026 stats.",
+            },
+            "pbp_event_derivation": {
+                "compatible_with_frozen_pipeline": False,
+                "used": False,
+                "note": "See results/nflverse_alternatives.json: PBP stops at Week 15 and does not reproduce canonical def_qb_hits exactly.",
+            },
+            "zero_fill_or_backfill": {
+                "compatible_with_frozen_pipeline": False,
+                "used": False,
+                "note": "Prohibited by ATS 3.9.1.",
+            },
+        },
         "live_nfldata": live,
         "weeks": weeks_out,
         "overall_go_no_go": "GO" if overall_go else "NO-GO",

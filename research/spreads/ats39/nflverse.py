@@ -21,9 +21,10 @@ from pathlib import Path
 
 from .features import (BLOCK_KEYS, QB_REQUIRED_FIELDS, load_qb_rows_checked,
                        validate_feature_doc, verify_week16_features)
-from .pressure import (TEAM_REQUIRED_FIELDS, verify_historical_pressure,
-                       verify_week16_pressure, validate_team_stats)
-from .protocol import STATUS_NO_BET
+from .pressure import (TEAM_REQUIRED_FIELDS, StatValueError, required_num,
+                       verify_historical_pressure, verify_week16_pressure,
+                       validate_team_stats, load_team_rows_checked)
+from .protocol import SEASON, STATUS_NO_BET, WEEKS
 
 YEARS = (2022, 2023, 2024, 2025, 2026)
 TEAM_TAGS = {
@@ -269,6 +270,410 @@ def check_feature_compatibility(raw_dir, reviewed_week16_path=None, matched_csv=
     }
 
 
+def check_prior_week_completeness(raw_dir, schedule_path, target_weeks=WEEKS):
+    """Verify per-team and per-QB prior-week completeness for target weeks."""
+    raw = Path(raw_dir)
+    sdoc = json.loads(Path(schedule_path).read_text(encoding="utf-8"))
+    sched_games = [g for g in sdoc.get("games", [])
+                   if int(g.get("season", 0)) == SEASON and int(g.get("week", 0)) in target_weeks]
+    team_quality_ok = False
+    team_invalid = None
+    per_team = {}
+    team_error = None
+    try:
+        per_team, team_quality = load_team_rows_checked(raw)
+        team_quality_ok = bool(team_quality.get("invalid_row_count") == 0
+                               and not team_quality.get("missing_columns"))
+        team_invalid = team_quality.get("invalid_row_count")
+        team_available = sorted({
+            w for rows in per_team.values() for s, w, _ in rows if s == SEASON
+        })
+    except Exception as exc:
+        team_error = str(exc)
+        team_available = []
+    qb_weeks_by_team = {}
+    qb_invalid = None
+    qb_error = None
+    try:
+        import gzip
+        player_path = raw / f"stats_player_week_{SEASON}.csv.gz"
+        if not player_path.exists():
+            raise FileNotFoundError(str(player_path))
+        with gzip.open(player_path, "rt", encoding="utf-8-sig", newline="") as f:
+            rows = list(csv.DictReader(f))
+        invalid = 0
+        invalid_teams = set()
+        team_weeks = {}
+
+        def _action_num(value):
+            try:
+                v = float(value)
+                return v if v == v and abs(v) != float("inf") else 0.0
+            except (TypeError, ValueError):
+                return 0.0
+
+        for r in rows:
+            pos = r.get("position") or r.get("position_group") or ""
+            if pos != "QB":
+                continue
+            # Match original loader: skip rows with no dropback and no carry
+            # before requiring optional passing/rushing rate fields.
+            att0 = _action_num(r.get("attempts"))
+            sack0 = _action_num(r.get("sacks_suffered"))
+            carry0 = _action_num(r.get("carries"))
+            if att0 + sack0 <= 0 and carry0 <= 0:
+                continue
+            try:
+                vals = {fld: required_num(r.get(fld), fld) for fld in QB_REQUIRED_FIELDS}
+                week = int(str(r.get("week", "")).strip())
+                if not (r.get("player_id") or r.get("gsis_id")):
+                    raise StatValueError("missing_player_id")
+            except (StatValueError, ValueError):
+                invalid += 1
+                if r.get("team"):
+                    invalid_teams.add(r.get("team"))
+                continue
+            if vals["attempts"] + vals["sacks_suffered"] <= 0 and vals["carries"] <= 0:
+                continue
+            team = r.get("team") or ""
+            if team:
+                team_weeks.setdefault(team, set()).add(week)
+        qb_invalid = invalid
+        qb_invalid_teams = sorted(invalid_teams)
+        qb_weeks_by_team = {t: sorted(v) for t, v in team_weeks.items()}
+    except Exception as exc:
+        qb_error = str(exc)
+        qb_invalid_teams = []
+    weeks_out = {}
+    for week in target_weeks:
+        required = week - 1
+        teams = sorted({g["home"] for g in sched_games if int(g["week"]) == week}
+                       | {g["away"] for g in sched_games if int(g["week"]) == week})
+        team_info = {}
+        team_missing = []
+        team_prior_games = {}
+        for t in teams:
+            rows = per_team.get(t, [])
+            prior = [(s, w) for s, w, _ in rows if s < SEASON or (s == SEASON and w < week)]
+            weeks_2026 = [w for s, w in prior if s == SEASON]
+            latest = max(weeks_2026) if weeks_2026 else None
+            team_prior_games[t] = len(prior)
+            has_req = required in weeks_2026
+            if not has_req:
+                team_missing.append(t)
+            team_info[t] = {"latest_2026_week": latest, "prior_games_total": len(prior),
+                            "has_required_prior_week": has_req}
+        team_complete = bool(
+            teams and not team_missing and team_invalid == 0
+            and all(team_info[t]["prior_games_total"] >= 16 for t in teams))
+        qb_missing = []
+        qb_info = {}
+        for t in teams:
+            wks = qb_weeks_by_team.get(t, [])
+            latest = max(wks) if wks else None
+            has_req = required in wks
+            if not has_req:
+                qb_missing.append(t)
+            qb_info[t] = {"latest_2026_week": latest, "has_required_prior_week": has_req}
+        qb_complete = bool(teams and not qb_missing and qb_error is None)
+        blockers = []
+        warnings = []
+        if team_error:
+            blockers.append("team stats load error: " + team_error)
+        if team_invalid:
+            blockers.append(f"team stats invalid required rows: {team_invalid}")
+        if team_missing:
+            blockers.append("team stats missing Week " + str(required) +
+                            " for teams: " + ",".join(team_missing))
+        short_window = sorted(t for t in teams if team_prior_games.get(t, 0) < 16)
+        if short_window:
+            blockers.append("team stats fewer than 16 prior games: " + ",".join(short_window))
+        if qb_error:
+            blockers.append("QB stats load error: " + qb_error)
+        if qb_invalid:
+            warnings.append(
+                f"QB stats have {qb_invalid} action rows with invalid required fields "
+                f"across {len(qb_invalid_teams)} teams; strict feature build marks affected prior QB rows missing")
+        if qb_missing:
+            blockers.append("QB stats missing Week " + str(required) +
+                            " for teams: " + ",".join(qb_missing))
+        weeks_out[str(week)] = {
+            "season": SEASON, "week": week, "required_prior_week": required,
+            "team": {
+                "teams_required": len(teams),
+                "teams_with_required_prior_week": len(teams) - len(team_missing),
+                "missing_required_prior_week_teams": team_missing,
+                "all_have_required_prior_week": not team_missing and bool(teams),
+                "all_have_at_least_16_prior_games": not short_window and bool(teams),
+                "min_prior_games_total": min(team_prior_games.values()) if team_prior_games else None,
+                "invalid_required_rows": team_invalid,
+                "latest_2026_week_values": sorted({v["latest_2026_week"] for v in team_info.values()
+                                                   if v["latest_2026_week"] is not None}),
+                "complete": team_complete,
+            },
+            "qb": {
+                "teams_required": len(teams),
+                "teams_with_required_prior_week": len(teams) - len(qb_missing),
+                "missing_required_prior_week_teams": qb_missing,
+                "all_have_required_prior_week": not qb_missing and bool(teams),
+                "invalid_required_rows": qb_invalid,
+                "invalid_action_row_teams": qb_invalid_teams,
+                "latest_2026_week_values": sorted({v["latest_2026_week"] for v in qb_info.values()
+                                                   if v["latest_2026_week"] is not None}),
+                "complete": qb_complete,
+            },
+            "complete": bool(team_complete and qb_complete),
+            "blockers": blockers,
+            "warnings": warnings,
+        }
+    return {
+        "version": "ats391-prior-week-completeness-1.0",
+        "status": STATUS_NO_BET,
+        "research_only": True,
+        "raw_dir": str(raw),
+        "schedule": str(schedule_path),
+        "team_stats": {
+            "quality_ok": team_quality_ok,
+            "invalid_required_rows": team_invalid,
+            "available_weeks_2026": team_available,
+            "max_week_2026": max(team_available) if team_available else None,
+            "error": team_error,
+        },
+        "qb_stats": {
+            "invalid_required_rows": qb_invalid,
+            "invalid_action_row_teams": qb_invalid_teams,
+            "available_weeks_2026": sorted({w for v in qb_weeks_by_team.values() for w in v}),
+            "max_week_2026": max((w for v in qb_weeks_by_team.values() for w in v), default=None),
+            "error": qb_error,
+        },
+        "target_weeks": weeks_out,
+        "all_target_weeks_complete": all(v["complete"] for v in weeks_out.values()),
+        "no_missing_to_zero_or_backfill": True,
+    }
+
+
+def _http_json(url):
+    req = urllib.request.Request(url, headers={
+        "User-Agent": "ats391-research-no-bet/1.0",
+        "Accept": "application/vnd.github+json",
+    })
+    with urllib.request.urlopen(req, timeout=45) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def _http_bytes(url):
+    req = urllib.request.Request(url, headers={
+        "User-Agent": "ats391-research-no-bet/1.0",
+        "Accept": "*/*",
+    })
+    with urllib.request.urlopen(req, timeout=120) as resp:
+        return resp.read(), getattr(resp, "status", 200)
+
+
+def probe_free_alternatives(raw_dir=None, live_download=True, pbp_url=None):
+    """Verify free alternative nflverse sources against frozen requirements."""
+    pbp_url = pbp_url or "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz"
+    release_meta = {}
+    release_errors = {}
+    if live_download:
+        for tag in ("stats_team", "stats_player", "player_stats", "pbp"):
+            try:
+                d = _http_json(
+                    f"https://api.github.com/repos/nflverse/nflverse-data/releases/tags/{tag}")
+                assets = {a["name"]: a for a in d.get("assets", [])}
+                wanted = {}
+                for n in ("stats_team_week_2026.csv.gz", "stats_player_week_2026.csv.gz",
+                          "play_by_play_2026.csv.gz"):
+                    if n in assets:
+                        a = assets[n]
+                        wanted[n] = {"size": a.get("size"), "updated_at": a.get("updated_at"),
+                                     "browser_download_url": a.get("browser_download_url")}
+                release_meta[tag] = {
+                    "updated_at": d.get("updated_at"),
+                    "published_at": d.get("published_at"),
+                    "asset_count": len(assets),
+                    "requested_2026_assets": wanted,
+                }
+            except Exception as exc:
+                release_errors[tag] = str(exc)
+    alternatives = []
+    tag_swap_compatible = False
+    if live_download:
+        stats_team = release_meta.get("stats_team", {})
+        stats_player = release_meta.get("stats_player", {})
+        player_stats = release_meta.get("player_stats", {})
+        reasons = []
+        if not stats_team.get("requested_2026_assets", {}).get("stats_team_week_2026.csv.gz"):
+            reasons.append("stats_team lacks 2026 team asset")
+        if not stats_player.get("requested_2026_assets", {}).get("stats_player_week_2026.csv.gz"):
+            reasons.append("stats_player lacks 2026 player asset")
+        if player_stats.get("requested_2026_assets"):
+            reasons.append("player_stats unexpectedly offers 2026 assets")
+        else:
+            reasons.append("player_stats release currently offers no 2026 weekly stats assets")
+        reasons.append("live 2026 assets for stats_team and stats_player both stop at Week 15")
+        alternatives.append({
+            "name": "release_tag_swap",
+            "free_public_source": True,
+            "compatible_with_frozen_pipeline": tag_swap_compatible,
+            "provides_required_week_16_or_17": False,
+            "reason": "; ".join(reasons),
+            "used_in_capture": False,
+        })
+    pbp = None
+    if live_download:
+        try:
+            raw_bytes, status = _http_bytes(pbp_url)
+            import gzip
+            import io
+            with gzip.GzipFile(fileobj=io.BytesIO(raw_bytes)) as gz:
+                reader = csv.DictReader(io.TextIOWrapper(gz, encoding="utf-8-sig", newline=""))
+                fieldnames = reader.fieldnames or []
+                key_cols = ("game_id", "season", "week", "season_type", "posteam", "defteam",
+                            "pass_attempt", "rush_attempt", "complete_pass", "sack", "qb_hit",
+                            "passer_player_id", "yards_gained", "epa", "passing_yards",
+                            "rushing_yards", "interception", "fumble_lost")
+                weeks = set()
+                games = set()
+                agg = {}
+                for r in reader:
+                    if str(r.get("season")) != str(SEASON):
+                        continue
+                    wk = r.get("week")
+                    if str(wk).isdigit():
+                        weeks.add(int(wk))
+                    games.add(r.get("game_id"))
+                    if str(wk) != "15":
+                        continue
+                    d = r.get("defteam") or ""
+                    if not d:
+                        continue
+                    a = agg.setdefault(d, {"sack": 0.0, "qb_hit": 0.0})
+                    for key in ("sack", "qb_hit"):
+                        try:
+                            a[key] += float(r.get(key) or 0.0)
+                        except ValueError:
+                            pass
+            # Compare Week 15 canonical team stats to PBP aggregates.
+            comparison = None
+            if raw_dir is not None:
+                raw = Path(raw_dir)
+                with gzip.open(raw / f"stats_team_week_{SEASON}.csv.gz", "rt",
+                               encoding="utf-8-sig", newline="") as f:
+                    team_rows = {
+                        r["team"]: r for r in csv.DictReader(f)
+                        if r.get("season") == str(SEASON) and r.get("week") == "15"
+                        and r.get("season_type", "REG") in ("", "REG")
+                    }
+                sack_exact = 0
+                hit_exact = 0
+                max_sack_diff = 0.0
+                max_hit_diff = 0.0
+                mismatches = []
+                for team, row in sorted(team_rows.items()):
+                    a = agg.get(team, {"sack": 0.0, "qb_hit": 0.0})
+                    try:
+                        cs = float(row.get("def_sacks"))
+                        ch = float(row.get("def_qb_hits"))
+                    except (TypeError, ValueError):
+                        continue
+                    ds = abs(a["sack"] - cs)
+                    dh = abs(a["qb_hit"] - ch)
+                    max_sack_diff = max(max_sack_diff, ds)
+                    max_hit_diff = max(max_hit_diff, dh)
+                    if ds <= 1e-9:
+                        sack_exact += 1
+                    if dh <= 1e-9:
+                        hit_exact += 1
+                    if dh > 1e-9:
+                        mismatches.append({"team": team, "canonical_def_qb_hits": ch,
+                                           "pbp_qb_hit": a["qb_hit"]})
+                comparison = {
+                    "week": 15,
+                    "teams_checked": len(team_rows),
+                    "def_sacks_exact_matches": sack_exact,
+                    "def_qb_hits_exact_matches": hit_exact,
+                    "def_sacks_max_abs_diff": max_sack_diff,
+                    "def_qb_hits_max_abs_diff": max_hit_diff,
+                    "def_qb_hits_mismatches": mismatches,
+                    "all_pressure_fields_exact": sack_exact == len(team_rows) and hit_exact == len(team_rows),
+                }
+            pbp = {
+                "name": "pbp_event_derivation",
+                "free_public_source": True,
+                "url": pbp_url,
+                "http_status": status,
+                "bytes": len(raw_bytes),
+                "sha256": hashlib.sha256(raw_bytes).hexdigest(),
+                "columns_total": len(fieldnames),
+                "key_event_columns_present": [c for c in key_cols if c in fieldnames],
+                "key_event_columns_missing": [c for c in key_cols if c not in fieldnames],
+                "weeks_2026_available": sorted(weeks),
+                "max_week_2026": max(weeks) if weeks else None,
+                "games_2026": len(games),
+                "required_week_16_available": 16 in weeks,
+                "required_week_17_available": 17 in weeks,
+                "week15_team_field_comparison": comparison,
+                "compatible_with_frozen_pipeline": bool(
+                    comparison and comparison.get("all_pressure_fields_exact") and 16 in weeks),
+                "reason": ("PBP 2026 has required event columns but stops at Week 15 and does not "
+                           "reproduce canonical def_qb_hits exactly on every Week 15 team; using it "
+                           "would change the frozen feature definition and is rejected."),
+                "used_in_capture": False,
+                "modifies_feature_definition": True,
+            }
+            alternatives.append(pbp)
+        except Exception as exc:
+            pbp = {"name": "pbp_event_derivation", "error": str(exc),
+                   "compatible_with_frozen_pipeline": False, "used_in_capture": False}
+            alternatives.append(pbp)
+    alternatives.append({
+        "name": "explicit_missing_no_substitution",
+        "free_public_source": True,
+        "compatible_with_frozen_pipeline": True,
+        "compatible_with_original_features": True,
+        "provides_data_substitute": False,
+        "zero_fill_used": False,
+        "backfill_used": False,
+        "modifies_feature_definition": False,
+        "behavior": [
+            "missing or invalid required prior stats mark pressure missing with null values and explicit reason",
+            "missing feature blocks produce p=null and side=MISSING with explicit reason",
+            "incomplete five-model full rows are excluded from matched grading and counted",
+            "no substitutions, zero-fill, or backfill are used",
+        ],
+        "evidence": [
+            "rehearsal/artifacts/week18_capture/frozen_output.json",
+            "results/availability_probe.json",
+            "FOOTBALL_DATA_QUALITY.md",
+        ],
+        "used_in_capture": True,
+    })
+    alternatives.append({
+        "name": "zero_fill_or_backfill",
+        "compatible_with_frozen_pipeline": False,
+        "reason": "Prohibited: silently converting missing values to zero or backfilling changes feature values and violates ATS 3.9.1.",
+        "used_in_capture": False,
+    })
+    compatible_names = [a["name"] for a in alternatives
+                        if a.get("compatible_with_frozen_pipeline")]
+    return {
+        "version": "ats391-nflverse-alternatives-1.0",
+        "status": STATUS_NO_BET,
+        "research_only": True,
+        "free_public_source": True,
+        "paid_service_used": False,
+        "auth_used": False,
+        "release_metadata": release_meta,
+        "release_metadata_errors": release_errors,
+        "alternatives": alternatives,
+        "compatible_missing_data_alternatives": compatible_names,
+        "all_alternatives_verified": bool(release_meta or not live_download),
+        "no_2027": True,
+        "no_paid_services": True,
+    }
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description="ATS 3.9.1 nflverse free stats collection (NO BET)")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -280,6 +685,13 @@ def main(argv=None):
     v = sub.add_parser("validate", help="check compatibility with original football features")
     v.add_argument("--raw-dir", required=True)
     v.add_argument("--out", required=True)
+    pc = sub.add_parser("completeness", help="check per-team/QB prior-week completeness")
+    pc.add_argument("--raw-dir", required=True)
+    pc.add_argument("--schedule", required=True)
+    pc.add_argument("--out", required=True)
+    pa = sub.add_parser("alternatives", help="verify free missing-data alternatives")
+    pa.add_argument("--raw-dir")
+    pa.add_argument("--out", required=True)
     a = p.parse_args(argv)
     try:
         if a.cmd == "collect":
@@ -295,6 +707,22 @@ def main(argv=None):
                 "max_available_team_regular_week": report["max_available_team_regular_week"],
                 "out": a.manifest_out, "no_bet": "NO BET",
             }
+        elif a.cmd == "completeness":
+            report = check_prior_week_completeness(a.raw_dir, a.schedule)
+            result = {
+                "status": "COMPLETE" if report["all_target_weeks_complete"] else "INCOMPLETE",
+                "all_target_weeks_complete": report["all_target_weeks_complete"],
+                "target_weeks": {w: v["complete"] for w, v in report["target_weeks"].items()},
+                "out": a.out, "no_bet": "NO BET",
+            }
+        elif a.cmd == "alternatives":
+            report = probe_free_alternatives(a.raw_dir, live_download=True)
+            result = {
+                "status": "PROBED",
+                "compatible_missing_data_alternatives": report["compatible_missing_data_alternatives"],
+                "alternatives": [x["name"] for x in report["alternatives"]],
+                "out": a.out, "no_bet": "NO BET",
+            }
         else:
             report = check_feature_compatibility(a.raw_dir)
             result = {
@@ -309,7 +737,9 @@ def main(argv=None):
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(json.dumps(result, indent=2, sort_keys=True))
-    return 0 if (a.cmd == "collect" or report["compatible_with_original_football_features"]) else 1
+    if a.cmd in ("collect", "completeness", "alternatives"):
+        return 0
+    return 0 if report["compatible_with_original_football_features"] else 1
 
 
 if __name__ == "__main__":

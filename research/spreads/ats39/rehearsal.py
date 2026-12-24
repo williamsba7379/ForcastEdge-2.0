@@ -50,12 +50,12 @@ CAPTURE_CLOCK = {
 MARKET_CLOCK = {
     17: {
         "monday": "2026-12-28T15:45:00.000Z",
-        "early": "2026-12-29T15:00:00.000Z",
+        "early": "2026-12-29T14:45:00.000Z",
         "late": "2026-12-29T17:55:00.000Z",
     },
     18: {
         "monday": "2027-01-04T15:45:00.000Z",
-        "early": "2027-01-05T15:00:00.000Z",
+        "early": "2027-01-05T14:45:00.000Z",
         "late": "2027-01-05T17:55:00.000Z",
     },
 }
@@ -401,6 +401,8 @@ def run_rehearsal():
             py, "-m", "ats39.capture", "freeze",
             "--season", "2026", "--week", str(week),
             "--schedule", "ats39/data/schedule_2026_weeks17_18.json",
+            "--monday", market_base + "_monday_synthetic.json",
+            "--early", market_base + "_early_synthetic.json",
             "--market", market_base + "_late_synthetic.json",
             "--frozen-output", f"ats39/rehearsal/inputs/week{week}_frozen_outputs_synthetic.json",
             "--raw-stats-dir", "ats39/rehearsal/inputs/raw_stats_synthetic",

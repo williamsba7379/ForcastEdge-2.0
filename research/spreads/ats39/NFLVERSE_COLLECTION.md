@@ -53,3 +53,39 @@ Compatibility verified (`results/nflverse_compatibility.json`):
 - No missing-to-zero conversion in prospective pressure (`strict_no_missing_to_zero=true`).
 
 Limitation: raw historical files were retrieved after the seasons. Prior-game separation proves event-time order, not archived pregame publication; this matches the original audited ATS 3.2/3.3 limitation. The live 2026 files remain frozen snapshots and do not yet contain Week 16+ stats.
+
+## 5. Prior-week completeness
+
+```bash
+python -m ats39.nflverse completeness \
+  --raw-dir ats39/data/raw_stats \
+  --schedule ats39/data/schedule_2026_weeks17_18.json \
+  --out ats39/results/nflverse_prior_week_completeness.json
+```
+
+Result (`results/nflverse_prior_week_completeness.json`): `all_target_weeks_complete=false`.
+
+- 2026 team stats and QB stats max week = 15; no invalid required team rows (`quality_ok=true`).
+- Week 17 requires completed Week 16: **0/32** schedule teams have a valid Week 16 team row and **0/32** have a valid Week 16 QB row; all 32 teams do have at least 16 total prior games (min 81).
+- Week 18 requires completed Week 17: **0/32** schedule teams have a valid Week 17 team row and **0/32** have a valid Week 17 QB row.
+- Warning: 78 2026 QB action rows have invalid required fields across 27 teams (for example missing optional rate fields on low-action rows). Strict feature handling marks affected prior QB rows missing; they are never zero-filled. Missing Week 16/17 rows are blockers, not warnings.
+- `no_missing_to_zero_or_backfill=true`.
+
+## 6. Compatible missing-data alternatives
+
+```bash
+python -m ats39.nflverse alternatives \
+  --raw-dir ats39/data/raw_stats \
+  --out ats39/results/nflverse_alternatives.json
+```
+
+Live result (`results/nflverse_alternatives.json`):
+
+| Alternative | Free | Compatible with frozen pipeline | Finding |
+|---|---|---|---|
+| Release-tag swap (`stats_team`/`stats_player`/`player_stats`/`pbp` releases) | Yes | **No** | `player_stats` offers no 2026 weekly stats assets; live 2026 assets for `stats_team` and `stats_player` stop at Week 15; no Week 16/17 data. |
+| PBP event derivation (`play_by_play_2026.csv.gz`) | Yes | **No** | 372 columns, 15,653,502 bytes, SHA-256 `299b4366c50f2f30e588ee34bbbea66e95376fe4eae440b52ae0eaf25191048c`, 224 games, weeks 1-15 only. Week 15 comparison: `def_sacks` exact 32/32, `def_qb_hits` exact only 24/32 (BAL, BUF, DET, GB, KC, MIN, NYJ, SF differ by 1, max abs diff 1.0). Using it changes the frozen feature definition. |
+| Explicit missing / no substitution | Yes | **Yes** | Missing prior stats pressure/feature blocks become explicit null/MISSING with reasons; incomplete five-model rows excluded and counted; no zero-fill, backfill or substitution. |
+| Zero-fill or backfill | n/a | **No** | Prohibited by ATS 3.9.1. |
+
+`compatible_missing_data_alternatives=["explicit_missing_no_substitution"]`; `paid_service_used=false`, `auth_used=false`, no 2027 data. Release metadata and PBP comparison details are saved in `results/nflverse_alternatives.json`.

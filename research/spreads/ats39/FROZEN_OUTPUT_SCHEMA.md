@@ -10,7 +10,9 @@ Run from `research/spreads`. Real evidence invocation (strictly before fixed cut
 python -m ats39.capture freeze \
   --season 2026 --week 17 \
   --schedule ats39/data/schedule_2026_weeks17_18.json \
-  --market <verified_week17_market_json> \
+  --monday <verified_week17_monday_market_json> \
+  --early <verified_week17_early_market_json> \
+  --market <verified_week17_late_market_json> \
   --frozen-output <verified_week17_frozen_model_outputs_json> \
   --raw-stats-dir <audited_raw_stats_dir_through_week16> \
   --source-commit <40_char_source_commit> \
@@ -19,7 +21,9 @@ python -m ats39.capture freeze \
 python -m ats39.capture freeze \
   --season 2026 --week 18 \
   --schedule ats39/data/schedule_2026_weeks17_18.json \
-  --market <verified_week18_market_json> \
+  --monday <verified_week18_monday_market_json> \
+  --early <verified_week18_early_market_json> \
+  --market <verified_week18_late_market_json> \
   --frozen-output <verified_week18_frozen_model_outputs_json> \
   --raw-stats-dir <audited_raw_stats_dir_through_week17> \
   --source-commit <40_char_source_commit> \
@@ -33,7 +37,9 @@ Input requirements for each real week:
 | Argument | Required content |
 |---|---|
 | `--schedule` | Isolated 32-game 2026 Weeks 17/18 schedule reference in this package; capture filters the requested week and validates 16 games, `2026_<week>_<HOME>_<AWAY>`, kickoffs, no 2027 IDs |
-| `--market` | Verified frozen market document with `version="ats39-market-1.0"`, `synthetic_only=false`, `season=2026`, `week=17|18`, 16 games, `market_as_of_utc` before cutoff/capture, each line/price either complete valid values or explicitly null/missing |
+| `--monday` | Verified Monday role market document: `version="ats391-market-snapshot-1.1"`, `role="monday"`, `synthetic_only=false`, `season=2026`, `week=17|18`, 16 games, document and per-game `captured_at_utc` <= Monday 11:00 ET cutoff (`2026-12-28T16:00:00.000Z` or `2027-01-04T16:00:00.000Z`) and before capture; required for real capture |
+| `--early` | Verified early role market document: `role="early"`, 16 games, document and per-game `captured_at_utc` inside original 40-hour pre-freeze window and <= Tuesday 14:59:59 UTC, and Monday-to-early strictly `<36h`; required for real capture |
+| `--market` | Verified late role market document: `role="late"`, `synthetic_only=false`, `season=2026`, `week=17|18`, 16 games, document and per-game `captured_at_utc` strictly after early and <= Wednesday 14:59:59 UTC, before capture; each line/price either complete valid values or explicitly null/missing |
 | `--frozen-output` | Verified frozen model outputs document matching `frozen_model_outputs_input.schema.json`: `version="ats391-frozen-model-outputs-input-1.1"`, `season=2026`, `week`, `source_commit` matching `--source-commit`, `models` exactly the four canonical locked models, 128 `predictions` with supplied `p`/`side`, and 32 `path_predictions` with `model="path"` |
 | `--raw-stats-dir` | Directory of audited `stats_team_week_YYYY.csv.gz` files containing actual completed prior weeks. Missing prior windows are marked missing, never backfilled |
 | `--source-commit` | 40-character lowercase hex commit of the external process that produced frozen outputs; must equal input `source_commit` |
@@ -153,7 +159,8 @@ Captured `frozen_output.json` fields added in 3.9.1:
 
 - top-level `market`: `{"document_timestamp_utc": ..., "source": ..., "role": "monday|early|late"}`;
 - per game: `market_captured_at_utc` (ISO UTC).
-- `capture_manifest.json` records `market_document_timestamp_utc`, `market_role`, `market_timestamp_required=true`.
+- `capture_manifest.json` records `market_document_timestamp_utc`, `market_role`, `market_timestamp_required=true`, `market_sequence_validated=true` for three-role captures, `market_timing` (role windows, document timestamps, Monday-to-early interval and all timing checks), and input hashes/roles for copied `sources/market_monday.json` and `sources/market_early.json` in addition to `sources/market.json` (late).
+- Real capture requires `--monday` and `--early`; missing roles fail closed. Synthetic-only backward-compatible tests may omit them, but rehearsal supplies and validates all three roles.
 - Schema hashes now include `market_snapshot_schema_sha256` and `feature_rows_schema_sha256`.
 
 ### Frozen model output input bridge

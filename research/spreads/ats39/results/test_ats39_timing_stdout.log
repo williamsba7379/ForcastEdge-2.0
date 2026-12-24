@@ -1,0 +1,19 @@
+test_availability_still_no_go_with_prior_completeness (ats39.test_ats39_timing.FreeDataCompletenessTests.test_availability_still_no_go_with_prior_completeness) ... ok
+test_offline_free_alternatives_keep_only_explicit_missing_compatible (ats39.test_ats39_timing.FreeDataCompletenessTests.test_offline_free_alternatives_keep_only_explicit_missing_compatible) ... ok
+test_prior_week_completeness_marks_week16_and_17_missing (ats39.test_ats39_timing.FreeDataCompletenessTests.test_prior_week_completeness_marks_week16_and_17_missing) ... ok
+test_capture_requires_sequence_for_real_and_rejects_bad_sequence (ats39.test_ats39_timing.MarketTimingRegressionTests.test_capture_requires_sequence_for_real_and_rejects_bad_sequence) ... ok
+test_early_after_tuesday_cutoff_rejected (ats39.test_ats39_timing.MarketTimingRegressionTests.test_early_after_tuesday_cutoff_rejected) ... ok
+test_feature_builder_rejects_invalid_sequence_and_accepts_valid (ats39.test_ats39_timing.MarketTimingRegressionTests.test_feature_builder_rejects_invalid_sequence_and_accepts_valid) ... ok
+test_late_must_be_after_early_and_within_wednesday_cutoff (ats39.test_ats39_timing.MarketTimingRegressionTests.test_late_must_be_after_early_and_within_wednesday_cutoff) ... ok
+test_manual_collection_commands_execute_offline_in_test_mode (ats39.test_ats39_timing.MarketTimingRegressionTests.test_manual_collection_commands_execute_offline_in_test_mode) ... ok
+test_manual_collection_plan_dates_and_exact_commands (ats39.test_ats39_timing.MarketTimingRegressionTests.test_manual_collection_plan_dates_and_exact_commands) ... ok
+test_monday_after_monday_cutoff_rejected (ats39.test_ats39_timing.MarketTimingRegressionTests.test_monday_after_monday_cutoff_rejected) ... ok
+test_monday_to_early_36_hours_exactly_rejected_and_one_second_less_passes (ats39.test_ats39_timing.MarketTimingRegressionTests.test_monday_to_early_36_hours_exactly_rejected_and_one_second_less_passes) ... ok
+test_original_40_hour_early_window_start_enforced (ats39.test_ats39_timing.MarketTimingRegressionTests.test_original_40_hour_early_window_start_enforced) ... ok
+test_original_windows_exact_for_weeks_17_and_18 (ats39.test_ats39_timing.MarketTimingRegressionTests.test_original_windows_exact_for_weeks_17_and_18) ... ok
+test_valid_sequence_passes_and_records_interval (ats39.test_ats39_timing.MarketTimingRegressionTests.test_valid_sequence_passes_and_records_interval) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 5.947s
+
+OK

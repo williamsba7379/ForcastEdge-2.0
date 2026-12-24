@@ -26,7 +26,7 @@ from collections import defaultdict
 from datetime import date
 from pathlib import Path
 
-from .market import MarketError, normalize_market_values, validate_market_doc
+from .market import MarketError, normalize_market_values, validate_market_roles
 from .pressure import (
     WINDOW,
     StatValueError,
@@ -393,18 +393,15 @@ def build_features(
         if (not isinstance(source_commit, str) or len(source_commit) != 40
                 or any(c not in "0123456789abcdef" for c in source_commit)):
             raise FeatureError("source_commit must be 40-char lowercase hex")
-    normalized_markets = {}
-    for role in ("monday", "early", "late"):
-        if role not in markets:
-            raise FeatureError("missing market document role: " + role)
-        try:
-            normalized = validate_market_doc(
-                markets[role], season, week, schedule, cutoff_ts,
-                captured_at=None, require_synthetic=bool(synthetic_only),
-                require_role=role, allow_historical_week16=allow_historical_week16)
-        except (MarketError, ValueError) as exc:
-            raise FeatureError(f"{role} market invalid: {exc}") from exc
-        normalized_markets[role] = normalized
+    try:
+        market_validation = validate_market_roles(
+            markets, ("monday", "early", "late"), season, week, schedule,
+            cutoff_ts, captured_at=None, require_synthetic=bool(synthetic_only),
+            allow_historical_week16=allow_historical_week16)
+    except (MarketError, ValueError) as exc:
+        raise FeatureError("market timing sequence invalid: " + str(exc)) from exc
+    normalized_markets = market_validation["roles"]
+    market_timing = market_validation["timing"]
     try:
         per_team, team_quality = load_team_rows_checked(raw_stats_dir)
         team_error = None
@@ -599,6 +596,7 @@ def build_features(
         "week": week,
         "cutoff_utc": zulu(cutoff_ts),
         "no_2027": True,
+        "market_timing": market_timing,
         "market_documents": {
             role: {
                 "role": role,

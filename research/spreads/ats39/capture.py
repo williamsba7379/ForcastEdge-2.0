@@ -25,7 +25,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-from .market import MarketError, validate_market_doc
+from .market import MarketError, validate_market_doc, validate_market_roles
 from .pins import load_manifest, sha256_file, verify_pin_manifest
 from .pressure import build_pressure_for_games
 from .protocol import (
@@ -104,7 +104,7 @@ def _load_market(path, schedule_games, captured_at, cutoff, synthetic_only):
         normalized = validate_market_doc(
             doc, SEASON, int(schedule_games[0].get("week", 0)),
             schedule_games, cutoff, captured_at=captured_at,
-            require_synthetic=bool(synthetic_only))
+            require_synthetic=bool(synthetic_only), require_role="late")
     except (MarketError, ProtocolError) as exc:
         raise CaptureError("market snapshot invalid: " + str(exc)) from exc
     return normalized["games"], doc, normalized
@@ -202,6 +202,8 @@ def freeze(
     now_utc=None,
     synthetic_only=False,
     command=None,
+    monday_path=None,
+    early_path=None,
 ):
     """Validate and capture one week. Returns (frozen_doc, manifest_doc)."""
     validate_scope(season, week)
@@ -209,6 +211,12 @@ def freeze(
     clock_overridden = captured_at_utc is not None or now_utc is not None
     if clock_overridden and not synthetic_only:
         raise CaptureError("clock overrides are allowed only for synthetic rehearsal")
+    if not synthetic_only and (not monday_path or not early_path):
+        raise CaptureError(
+            "real capture requires --monday and --early market snapshots to "
+            "enforce the original Monday/early/late timing sequence")
+    if bool(monday_path) != bool(early_path):
+        raise CaptureError("--monday and --early must be supplied together")
     now = parse_utc(now_utc) if now_utc is not None else datetime.now(timezone.utc)
     captured = parse_utc(captured_at_utc) if captured_at_utc is not None else now
     if captured > now:
@@ -237,6 +245,21 @@ def freeze(
 
     market_by_id, market_doc, market_info = _load_market(
         market_path, schedule_games, captured, cutoff, synthetic_only)
+    market_timing = None
+    market_sequence_validated = False
+    if monday_path and early_path:
+        monday_doc = _read_json(monday_path)
+        early_doc = _read_json(early_path)
+        try:
+            seq = validate_market_roles(
+                {"monday": monday_doc, "early": early_doc, "late": market_doc},
+                ("monday", "early", "late"), season, week, schedule_games,
+                cutoff, captured_at=captured,
+                require_synthetic=bool(synthetic_only))
+        except (MarketError, ProtocolError) as exc:
+            raise CaptureError("market timing sequence invalid: " + str(exc)) from exc
+        market_timing = seq["timing"]
+        market_sequence_validated = True
     input_doc = _read_json(frozen_output_path)
     try:
         validate_frozen_input(input_doc, season, week)
@@ -274,6 +297,11 @@ def freeze(
     input_sources = []
     input_sources.append(_copy_hashed(schedule_path, sources_dir / "schedule.json", "schedule", out))
     input_sources.append(_copy_hashed(market_path, sources_dir / "market.json", "market", out))
+    if market_sequence_validated:
+        input_sources.append(_copy_hashed(
+            monday_path, sources_dir / "market_monday.json", "market_monday", out))
+        input_sources.append(_copy_hashed(
+            early_path, sources_dir / "market_early.json", "market_early", out))
     input_sources.append(_copy_hashed(
         frozen_output_path, sources_dir / "frozen_model_outputs.json", "frozen_model_outputs", out))
     raw_dir = Path(raw_stats_dir)
@@ -326,6 +354,8 @@ def freeze(
             "clock_overridden": bool(clock_overridden),
             "input_sources": input_sources,
             "schema_hashes": schema_hashes(),
+            "market_sequence_validated": bool(market_sequence_validated),
+            "market_timing": market_timing,
         },
     }
     try:
@@ -356,6 +386,8 @@ def freeze(
         "market_document_timestamp_utc": market_info["document_timestamp_utc"],
         "market_role": market_info["role"],
         "market_timestamp_required": True,
+        "market_sequence_validated": bool(market_sequence_validated),
+        "market_timing": market_timing,
         "model_pins": {
             m["name"]: {
                 "family": m["family"],
@@ -423,7 +455,9 @@ def main(argv=None):
     f.add_argument("--season", type=int, required=True)
     f.add_argument("--week", type=int, required=True)
     f.add_argument("--schedule", required=True)
-    f.add_argument("--market", required=True)
+    f.add_argument("--market", required=True, help="late market snapshot")
+    f.add_argument("--monday", help="Monday market snapshot (required for real capture)")
+    f.add_argument("--early", help="early market snapshot (required for real capture)")
     f.add_argument("--frozen-output", required=True)
     f.add_argument("--raw-stats-dir", required=True)
     f.add_argument("--source-commit", required=True)
@@ -439,7 +473,8 @@ def main(argv=None):
                 a.season, a.week, a.schedule, a.market, a.frozen_output,
                 a.raw_stats_dir, a.source_commit, a.out_dir,
                 captured_at_utc=a.captured_at, now_utc=a.now,
-                synthetic_only=a.synthetic, command=command)
+                synthetic_only=a.synthetic, command=command,
+                monday_path=a.monday, early_path=a.early)
         except (CaptureError, SchemaError, ProtocolError, ValueError, OSError) as exc:
             print(json.dumps({"status": "FAIL", "error": str(exc)}, indent=2, sort_keys=True))
             return 2

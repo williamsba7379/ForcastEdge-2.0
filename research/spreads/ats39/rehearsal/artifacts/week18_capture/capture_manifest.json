@@ -12,6 +12,10 @@
     "18",
     "--schedule",
     "ats39/data/schedule_2026_weeks17_18.json",
+    "--monday",
+    "ats39/rehearsal/inputs/week18_market_monday_synthetic.json",
+    "--early",
+    "ats39/rehearsal/inputs/week18_market_early_synthetic.json",
     "--market",
     "ats39/rehearsal/inputs/week18_market_late_synthetic.json",
     "--frozen-output",
@@ -29,21 +33,33 @@
     "ats39/rehearsal/artifacts/week18_capture"
   ],
   "cutoff_utc": "2027-01-06T16:00:00.000Z",
-  "frozen_output_bytes": 49144,
-  "frozen_output_sha256": "b4169b8927ef52acbd8fe359dd25f241f1b7da6bb257e1685058497ace7cce73",
+  "frozen_output_bytes": 51957,
+  "frozen_output_sha256": "a91d937f9973ec197a943b55ade3974ba679f2882153b37a55ef6dbcea3f134a",
   "implementation_manifest_sha256": "6bba89ef2475d2b93b710cc1e3b127d2d3d6f8ba76ca6dabc266b580bd87884e",
   "input_sources": [
     {
       "bytes": 36470,
       "filename": "sources/frozen_model_outputs.json",
       "role": "frozen_model_outputs",
-      "sha256": "19fe6e02560de5f9dfd3394b36841306ea1da0dfe52c0660c152b065d0e340cb"
+      "sha256": "d712c9d2b489dd895649ddf0359cedc923183e863ed4384bfe87312d5f8cd3d5"
     },
     {
       "bytes": 6729,
       "filename": "sources/market.json",
       "role": "market",
       "sha256": "67c9a84e8bd562e7364734c34d31b279900448fe5d5fbafc334aebd0144eb3c0"
+    },
+    {
+      "bytes": 6730,
+      "filename": "sources/market_early.json",
+      "role": "market_early",
+      "sha256": "7fe043e840d78ef24474301372188617cb9c12070aacec9ecc6640cb2ba00271"
+    },
+    {
+      "bytes": 6730,
+      "filename": "sources/market_monday.json",
+      "role": "market_monday",
+      "sha256": "22d8e78b5899a4069b95f1b5b13a2b49eeba43573d6392259d99b85d027edec7"
     },
     {
       "bytes": 76557,
@@ -73,7 +89,7 @@
       "bytes": 60534,
       "filename": "sources/raw_stats/stats_team_week_2026.csv.gz",
       "role": "raw_stats",
-      "sha256": "2fe46fc8f8a9479d2957f82a2af44b53bfad73bef67fdb736c68ed0d36fdf69c"
+      "sha256": "6ffa74e8fe89f2a4113f70d031965cf99a91b264b1052f23231913fb4be36bf4"
     },
     {
       "bytes": 13372,
@@ -84,7 +100,60 @@
   ],
   "market_document_timestamp_utc": "2027-01-05T17:55:00.000Z",
   "market_role": "late",
+  "market_sequence_validated": true,
   "market_timestamp_required": true,
+  "market_timing": {
+    "all_checks_pass": true,
+    "checks": {
+      "early_at_or_before_early_cutoff": true,
+      "early_inside_original_40_hour_pre_freeze_window": true,
+      "late_at_or_before_late_cutoff": true,
+      "late_strictly_after_early": true,
+      "monday_at_or_before_monday_cutoff": true,
+      "monday_strictly_before_early": true,
+      "monday_strictly_before_early_strictly_before_late": true,
+      "monday_to_early_strictly_less_than_36_hours": true
+    },
+    "monday_to_early_hours": 23.0,
+    "monday_to_early_seconds": 82800.0,
+    "role_document_timestamps_utc": {
+      "early": "2027-01-05T14:45:00.000Z",
+      "late": "2027-01-05T17:55:00.000Z",
+      "monday": "2027-01-04T15:45:00.000Z"
+    },
+    "season": 2026,
+    "version": "ats391-market-timing-1.0",
+    "week": 18,
+    "windows": {
+      "early_cutoff_local": "Tuesday 14:59:59 UTC",
+      "early_cutoff_utc": "2027-01-05T14:59:59.000Z",
+      "early_window_hours": 40,
+      "early_window_start_utc": "2027-01-05T00:00:00.000Z",
+      "freeze_utc": "2027-01-06T16:00:00.000Z",
+      "late_cutoff_local": "Wednesday 14:59:59 UTC",
+      "late_cutoff_utc": "2027-01-06T14:59:59.000Z",
+      "monday_cutoff_local": "Monday 11:00 America/New_York",
+      "monday_cutoff_utc": "2027-01-04T16:00:00.000Z",
+      "monday_plan_start_utc": "2027-01-04T02:59:59.000Z",
+      "monday_to_early_max_hours": 36,
+      "monday_to_early_strictly_less_than_max": true,
+      "original_sources": [
+        "research/spreads/ats31/protocol_2027.md",
+        "research/spreads/ats31/build_data.py",
+        "research/spreads/ats31/models.py",
+        "audit/ats31/independent_audit.py"
+      ],
+      "rules": {
+        "early": "freeze - 40h <= early <= Tuesday 14:59:59Z cutoff",
+        "late": "early < late <= Wednesday 14:59:59Z cutoff",
+        "monday": "monday document/rows <= Monday 11:00 ET cutoff",
+        "monday_to_early": "0 < early document timestamp - monday document timestamp < 36h"
+      },
+      "season": 2026,
+      "version": "ats391-market-timing-1.0",
+      "week": 18
+    }
+  },
   "missing_counts": {
     "captured_games": 16,
     "core_prediction_rows": 128,

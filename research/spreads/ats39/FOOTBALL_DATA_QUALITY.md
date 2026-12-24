@@ -28,9 +28,22 @@ Rules implemented in `market.py` and enforced by `capture.py`, `schema.py` and `
 - Validation rejects: missing/invalid timestamps; document timestamp at/after fixed cutoff; row timestamp at/after cutoff; row timestamp after document timestamp; document or row after capture time; row at/after kickoff; wrong synthetic flag; unknown/duplicate/missing schedule games.
 - The captured frozen output records each game's `market_captured_at_utc` and top-level `market` provenance (`document_timestamp_utc`, `source`, `role`). The schema re-validates ordering: row <= document <= captured < cutoff, and row < kickoff.
 
+### Original Monday/early/late timing relationships (enforced)
+
+Rules come from the original ATS 3.1 implementations (`research/spreads/ats31/protocol_2027.md`, `build_data.py`, `models.py`, `audit/ats31/independent_audit.py`) and are implemented by `validate_market_roles` / `validate_market_sequence` in `market.py`:
+
+- **Monday**: document timestamp and every row `<= Monday 11:00 America/New_York` cutoff. Week 17 `2026-12-28T16:00:00.000Z`; Week 18 `2027-01-04T16:00:00.000Z`. Safe planning start `cutoff - 36h - 1s` (Week 17 `2026-12-28T02:59:59.000Z`; Week 18 `2027-01-04T02:59:59.000Z`) guarantees `<36h` to any early snapshot at/before Tuesday cutoff.
+- **Early**: inside the original 40-hour pre-freeze window: `freeze - 40h <= early` and `early <= Tuesday 14:59:59 UTC` (Week 17 `2026-12-29T00:00:00.000Z..14:59:59.000Z`; Week 18 `2027-01-05T00:00:00.000Z..14:59:59.000Z`).
+- **Monday-to-early interval**: strictly `0 < early_document_ts - monday_document_ts < 36h`. Exactly 36h is rejected; 35h59m59s is accepted.
+- **Late**: strictly `early < late <= Wednesday 14:59:59 UTC` (Week 17 max `2026-12-30T14:59:59.000Z`; Week 18 max `2027-01-06T14:59:59.000Z`).
+- Role document/row checks apply to every individual document; cross-role sequence checks apply when all three are supplied. The feature builder always validates the full three-role sequence. Real capture requires `--monday`, `--early` and `--market` (late); synthetic capture without them remains allowed only with `synthetic_only=true` for backward-compatible tests. The manual collection CLI requires `--monday` for early and both `--monday`/`--early` for late.
+- Real collection uses the system UTC clock and refuses clock overrides; `--captured-at` and `--offline-csv` are allowed only with `--synthetic`. Existing outputs are immutable. Exact real commands for Dec 28/29/30 and Jan 4/5/6 are in `MANUAL_MARKET_COLLECTION.md`; they generate no predictions.
+
+Availability and completeness evidence: `results/nflverse_prior_week_completeness.json` (0/32 teams have the required prior week for both Week 17/18; 78 invalid 2026 QB action rows flagged as warnings) and `results/nflverse_alternatives.json` (only explicit missing/no substitution is compatible; PBP `def_qb_hits` matches only 24/32 Week 15 teams and stops at Week 15; release-tag swap provides no 2026 Week 16/17 stats).
+
 ## 3. Tests executed
 
-`python -m unittest -v ats39.test_ats39` executed 30 tests including new `FootballDataQualityTests`:
+`python -m unittest -v ats39.test_ats39` executed the 30 existing tests including `FootballDataQualityTests`. `python -m unittest -v ats39.test_ats39_timing` executed 14 new tests covering the original 36h/40h/window rules, exact boundary rejection, feature/capture enforcement, manual plan dates/no test flags, offline execution of the Dec 28/29/30 collect CLI commands and wrong-day fail-closed behavior, prior-week completeness and alternatives. Existing tests include:
 
 - `required_num` rejects missing/blank/non-finite/bool values.
 - Corrupted prior team row marks affected prospective pressure missing with explicit `invalid_required_stats` reason and null values (no zero fill).

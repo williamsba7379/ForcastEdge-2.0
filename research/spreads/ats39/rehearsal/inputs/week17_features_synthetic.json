@@ -8,10 +8,10 @@
   "feature_inputs_sha256": "a3724bdc5baba52b789fc364296e291f299dd11db1ef590f1073bd4415a362dc",
   "market_documents": {
     "early": {
-      "document_timestamp_utc": "2026-12-29T15:00:00.000Z",
+      "document_timestamp_utc": "2026-12-29T14:45:00.000Z",
       "role": "early",
       "source": "SYNTHETIC rehearsal market snapshot; NOT real market data",
-      "source_sha256": "c2d9bd0b170e06861050aa1a307bf7b5b5645b50b263f9dd35162823d8a98bf3"
+      "source_sha256": "4d0748c7450f986152272b24a7f8350373c5cd45789e3685b0b2e868634fbb76"
     },
     "late": {
       "document_timestamp_utc": "2026-12-29T17:55:00.000Z",
@@ -24,6 +24,58 @@
       "role": "monday",
       "source": "SYNTHETIC rehearsal market snapshot; NOT real market data",
       "source_sha256": "cd897a9b2353178c023f617d100e1a8ba4cce085b369a7eca86355257ea2e4a0"
+    }
+  },
+  "market_timing": {
+    "all_checks_pass": true,
+    "checks": {
+      "early_at_or_before_early_cutoff": true,
+      "early_inside_original_40_hour_pre_freeze_window": true,
+      "late_at_or_before_late_cutoff": true,
+      "late_strictly_after_early": true,
+      "monday_at_or_before_monday_cutoff": true,
+      "monday_strictly_before_early": true,
+      "monday_strictly_before_early_strictly_before_late": true,
+      "monday_to_early_strictly_less_than_36_hours": true
+    },
+    "monday_to_early_hours": 23.0,
+    "monday_to_early_seconds": 82800.0,
+    "role_document_timestamps_utc": {
+      "early": "2026-12-29T14:45:00.000Z",
+      "late": "2026-12-29T17:55:00.000Z",
+      "monday": "2026-12-28T15:45:00.000Z"
+    },
+    "season": 2026,
+    "version": "ats391-market-timing-1.0",
+    "week": 17,
+    "windows": {
+      "early_cutoff_local": "Tuesday 14:59:59 UTC",
+      "early_cutoff_utc": "2026-12-29T14:59:59.000Z",
+      "early_window_hours": 40,
+      "early_window_start_utc": "2026-12-29T00:00:00.000Z",
+      "freeze_utc": "2026-12-30T16:00:00.000Z",
+      "late_cutoff_local": "Wednesday 14:59:59 UTC",
+      "late_cutoff_utc": "2026-12-30T14:59:59.000Z",
+      "monday_cutoff_local": "Monday 11:00 America/New_York",
+      "monday_cutoff_utc": "2026-12-28T16:00:00.000Z",
+      "monday_plan_start_utc": "2026-12-28T02:59:59.000Z",
+      "monday_to_early_max_hours": 36,
+      "monday_to_early_strictly_less_than_max": true,
+      "original_sources": [
+        "research/spreads/ats31/protocol_2027.md",
+        "research/spreads/ats31/build_data.py",
+        "research/spreads/ats31/models.py",
+        "audit/ats31/independent_audit.py"
+      ],
+      "rules": {
+        "early": "freeze - 40h <= early <= Tuesday 14:59:59Z cutoff",
+        "late": "early < late <= Wednesday 14:59:59Z cutoff",
+        "monday": "monday document/rows <= Monday 11:00 ET cutoff",
+        "monday_to_early": "0 < early document timestamp - monday document timestamp < 36h"
+      },
+      "season": 2026,
+      "version": "ats391-market-timing-1.0",
+      "week": 17
     }
   },
   "no_2027": true,
@@ -79,7 +131,7 @@
       "provenance": {
         "gameday": "2026-12-31",
         "market_captured_at_utc": {
-          "early": "2026-12-29T15:00:00.000Z",
+          "early": "2026-12-29T14:45:00.000Z",
           "late": "2026-12-29T17:55:00.000Z",
           "monday": "2026-12-28T15:45:00.000Z"
         },
@@ -153,7 +205,7 @@
       "provenance": {
         "gameday": "2027-01-03",
         "market_captured_at_utc": {
-          "early": "2026-12-29T15:00:00.000Z",
+          "early": "2026-12-29T14:45:00.000Z",
           "late": "2026-12-29T17:55:00.000Z",
           "monday": "2026-12-28T15:45:00.000Z"
         },
@@ -227,7 +279,7 @@
       "provenance": {
         "gameday": "2027-01-03",
         "market_captured_at_utc": {
-          "early": "2026-12-29T15:00:00.000Z",
+          "early": "2026-12-29T14:45:00.000Z",
           "late": "2026-12-29T17:55:00.000Z",
           "monday": "2026-12-28T15:45:00.000Z"
         },
@@ -301,7 +353,7 @@
       "provenance": {
         "gameday": "2027-01-03",
         "market_captured_at_utc": {
-          "early": "2026-12-29T15:00:00.000Z",
+          "early": "2026-12-29T14:45:00.000Z",
           "late": "2026-12-29T17:55:00.000Z",
           "monday": "2026-12-28T15:45:00.000Z"
         },
@@ -375,7 +427,7 @@
       "provenance": {
         "gameday": "2027-01-04",
         "market_captured_at_utc": {
-          "early": "2026-12-29T15:00:00.000Z",
+          "early": "2026-12-29T14:45:00.000Z",
           "late": "2026-12-29T17:55:00.000Z",
           "monday": "2026-12-28T15:45:00.000Z"
         },
@@ -449,7 +501,7 @@
       "provenance": {
         "gameday": "2027-01-03",
         "market_captured_at_utc": {
-          "early": "2026-12-29T15:00:00.000Z",
+          "early": "2026-12-29T14:45:00.000Z",
           "late": "2026-12-29T17:55:00.000Z",
           "monday": "2026-12-28T15:45:00.000Z"
         },
@@ -523,7 +575,7 @@
       "provenance": {
         "gameday": "2027-01-03",
         "market_captured_at_utc": {
-          "early": "2026-12-29T15:00:00.000Z",
+          "early": "2026-12-29T14:45:00.000Z",
           "late": "2026-12-29T17:55:00.000Z",
           "monday": "2026-12-28T15:45:00.000Z"
         },
@@ -597,7 +649,7 @@
       "provenance": {
         "gameday": "2027-01-03",
         "market_captured_at_utc": {
-          "early": "2026-12-29T15:00:00.000Z",
+          "early": "2026-12-29T14:45:00.000Z",
           "late": "2026-12-29T17:55:00.000Z",
           "monday": "2026-12-28T15:45:00.000Z"
         },
@@ -671,7 +723,7 @@
       "provenance": {
         "gameday": "2027-01-03",
         "market_captured_at_utc": {
-          "early": "2026-12-29T15:00:00.000Z",
+          "early": "2026-12-29T14:45:00.000Z",
           "late": "2026-12-29T17:55:00.000Z",
           "monday": "2026-12-28T15:45:00.000Z"
         },
@@ -745,7 +797,7 @@
       "provenance": {
         "gameday": "2027-01-03",
         "market_captured_at_utc": {
-          "early": "2026-12-29T15:00:00.000Z",
+          "early": "2026-12-29T14:45:00.000Z",
           "late": "2026-12-29T17:55:00.000Z",
           "monday": "2026-12-28T15:45:00.000Z"
         },
@@ -819,7 +871,7 @@
       "provenance": {
         "gameday": "2027-01-03",
         "market_captured_at_utc": {
-          "early": "2026-12-29T15:00:00.000Z",
+          "early": "2026-12-29T14:45:00.000Z",
           "late": "2026-12-29T17:55:00.000Z",
           "monday": "2026-12-28T15:45:00.000Z"
         },
@@ -893,7 +945,7 @@
       "provenance": {
         "gameday": "2027-01-03",
         "market_captured_at_utc": {
-          "early": "2026-12-29T15:00:00.000Z",
+          "early": "2026-12-29T14:45:00.000Z",
           "late": "2026-12-29T17:55:00.000Z",
           "monday": "2026-12-28T15:45:00.000Z"
         },
@@ -967,7 +1019,7 @@
       "provenance": {
         "gameday": "2027-01-03",
         "market_captured_at_utc": {
-          "early": "2026-12-29T15:00:00.000Z",
+          "early": "2026-12-29T14:45:00.000Z",
           "late": "2026-12-29T17:55:00.000Z",
           "monday": "2026-12-28T15:45:00.000Z"
         },
@@ -1041,7 +1093,7 @@
       "provenance": {
         "gameday": "2027-01-03",
         "market_captured_at_utc": {
-          "early": "2026-12-29T15:00:00.000Z",
+          "early": "2026-12-29T14:45:00.000Z",
           "late": "2026-12-29T17:55:00.000Z",
           "monday": "2026-12-28T15:45:00.000Z"
         },
@@ -1115,7 +1167,7 @@
       "provenance": {
         "gameday": "2027-01-03",
         "market_captured_at_utc": {
-          "early": "2026-12-29T15:00:00.000Z",
+          "early": "2026-12-29T14:45:00.000Z",
           "late": "2026-12-29T17:55:00.000Z",
           "monday": "2026-12-28T15:45:00.000Z"
         },
@@ -1189,7 +1241,7 @@
       "provenance": {
         "gameday": "2027-01-03",
         "market_captured_at_utc": {
-          "early": "2026-12-29T15:00:00.000Z",
+          "early": "2026-12-29T14:45:00.000Z",
           "late": "2026-12-29T17:55:00.000Z",
           "monday": "2026-12-28T15:45:00.000Z"
         },

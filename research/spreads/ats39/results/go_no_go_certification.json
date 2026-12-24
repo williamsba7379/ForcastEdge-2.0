@@ -1,0 +1,410 @@
+{
+  "base_commit": "471b2c24beb0f70c5d74e20f70464fbb1a9231f9",
+  "blockers": [
+    "Week 17: nflverse team stats max week 2026=15, Week 17 requires completed Week 16 team stats",
+    "Week 17: nflverse team prior-week completeness failed for Week 17: 0/32 teams have Week 16; all have >=16 prior games=True",
+    "Week 17: nflverse player QB stats max week 2026=15, Week 17 requires completed Week 16 player stats",
+    "Week 17: nflverse QB prior-week completeness failed for Week 17: 0/32 teams have a valid Week 16 QB row",
+    "Week 17: prospective pressure missing for 16/16 games",
+    "Week 17: no documented pre-cutoff monday/early/late three-role market snapshots for Week 17; fixed cutoff 2026-12-30T16:00:00.000Z has not arrived or snapshots are not collected",
+    "Week 18: nflverse team stats max week 2026=15, Week 18 requires completed Week 17 team stats",
+    "Week 18: nflverse team prior-week completeness failed for Week 18: 0/32 teams have Week 17; all have >=16 prior games=True",
+    "Week 18: nflverse player QB stats max week 2026=15, Week 18 requires completed Week 17 player stats",
+    "Week 18: nflverse QB prior-week completeness failed for Week 18: 0/32 teams have a valid Week 17 QB row",
+    "Week 18: prospective pressure missing for 16/16 games",
+    "Week 18: nfldata live Week 18 valid market quotes for 0/16 games",
+    "Week 18: nfldata live Week 18 both QB IDs for 0/16 games",
+    "Week 18: no documented pre-cutoff monday/early/late three-role market snapshots for Week 18; fixed cutoff 2027-01-06T16:00:00.000Z has not arrived or snapshots are not collected",
+    "No real pre-cutoff Monday/early/late market snapshots were collected; only the exact manual commands and synthetic offline tests exist.",
+    "Real capture is prohibited until completed prior-week stats and all three documented pre-cutoff role snapshots exist and a fresh probe returns GO."
+  ],
+  "branch": "research/ats391-football-data-readiness-20261224",
+  "decision": "NO-GO for real 2026 Week 17 and Week 18 capture",
+  "exact_commit_sha": "Final branch commit SHA is reported in the delivery; a file cannot contain its own Git object hash.",
+  "executed_checks": {
+    "existing_regression_tests_30": {
+      "exit_code": 0,
+      "exit_code_file": "results/raw_evidence/test_ats39_exit_code.txt",
+      "passed": true,
+      "stderr_log": "results/raw_evidence/test_ats39_stderr.log",
+      "stdout_log": "results/raw_evidence/test_ats39_stdout.log",
+      "tests_run": 30
+    },
+    "historical_grading_640": {
+      "archived_result_matches": 640,
+      "archived_units_matches": 640,
+      "matched_games": 62,
+      "rows_checked": 640
+    },
+    "new_timing_and_data_tests": {
+      "exit_code": 0,
+      "exit_code_file": "results/raw_evidence/test_ats39_timing_exit_code.txt",
+      "passed": true,
+      "stderr_log": "results/raw_evidence/test_ats39_timing_stderr.log",
+      "stdout_log": "results/raw_evidence/test_ats39_timing_stdout.log",
+      "tests_run": 14
+    },
+    "pressure_checks_748": {
+      "historical_all_exact": true,
+      "historical_rows": 732,
+      "total": 748,
+      "week16_all_exact": true,
+      "week16_rows": 16
+    },
+    "rehearsal_checks_23": {
+      "check_count": 23,
+      "checks_passed": 23,
+      "exit_code": 0,
+      "status": "PASS",
+      "synthetic_only": true
+    },
+    "source_pins": {
+      "all_ok": true,
+      "checked": 36
+    },
+    "verification_checks_34": {
+      "checks": 34,
+      "exit_code": 0,
+      "failed": [],
+      "passed": 34,
+      "status": "PASS"
+    },
+    "week16_feature_blocks_96": {
+      "all_exact": true,
+      "blocks_checked": 96,
+      "rows_checked": 16
+    },
+    "week16_predictions_160": {
+      "all_exact": true,
+      "core_rows_checked": 128,
+      "core_rows_expected": 128,
+      "path_rows_checked": 32,
+      "path_rows_expected": 32
+    }
+  },
+  "forbidden_actions": [
+    "No premature real predictions or capture while status is NO-GO.",
+    "No fabricated or backfilled market snapshots or missing stats; no zero-fill.",
+    "No model retraining, threshold or algorithm change, no 2027 blind-validation use.",
+    "No betting, paid service, advanced cybersecurity, autonomous activation or production deployment."
+  ],
+  "free_nflverse": {
+    "all_pinned_hashes_match": true,
+    "all_requested_ok": true,
+    "auth_used": false,
+    "collection_status": "PASS",
+    "compatibility_evidence": "results/nflverse_compatibility.json",
+    "compatibility_status": "COMPATIBLE",
+    "evidence": "results/nflverse_collection.json",
+    "files_ok": 10,
+    "files_requested": 10,
+    "free_public_source": true,
+    "max_available_team_week": {
+      "2022": 22,
+      "2023": 22,
+      "2024": 22,
+      "2025": 22,
+      "2026": 15
+    },
+    "paid_service_used": false
+  },
+  "generated_at_utc": "2026-12-24T09:13:55.303Z",
+  "live_market_probe": {
+    "documented_pre_cutoff_three_role_snapshots": {
+      "17": false,
+      "18": false
+    },
+    "evidence": "results/availability_probe.json",
+    "live_nfldata_snapshot": {
+      "bytes": 2197768,
+      "github_commit": {
+        "commit_time_utc": "2026-12-24T08:45:18Z",
+        "message": "Automated data update",
+        "sha": "a28113fa2972d373a7168b77b62b88bf7d956b8c"
+      },
+      "http_status": 200,
+      "raw_snapshot_saved": "ats39/results/raw_evidence/live_nfldata_snapshot/nfldata_games_live.csv",
+      "sha256": "d19f2efb19c6885f24e3f69d597a17ca88354f7e808f58f2ce76d1738bf1c4c0",
+      "url": "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv",
+      "weeks": {
+        "17": {
+          "games": 16,
+          "games_with_away_qb_id": 16,
+          "games_with_both_qb_ids": 16,
+          "games_with_home_qb_id": 16,
+          "games_with_valid_market_quote": 16
+        },
+        "18": {
+          "games": 16,
+          "games_with_away_qb_id": 0,
+          "games_with_both_qb_ids": 0,
+          "games_with_home_qb_id": 0,
+          "games_with_valid_market_quote": 0
+        }
+      }
+    },
+    "overall_go_no_go": "NO-GO",
+    "probe_time_utc": "2026-12-24T09:02:52.032Z",
+    "real_capture_allowed_now": false,
+    "week_17": {
+      "games": 16,
+      "games_with_away_qb_id": 16,
+      "games_with_both_qb_ids": 16,
+      "games_with_home_qb_id": 16,
+      "games_with_valid_market_quote": 16
+    },
+    "week_18": {
+      "games": 16,
+      "games_with_away_qb_id": 0,
+      "games_with_both_qb_ids": 0,
+      "games_with_home_qb_id": 0,
+      "games_with_valid_market_quote": 0
+    }
+  },
+  "manual_collection": {
+    "exact_offline_command_test": {
+      "exit_code": 0,
+      "exit_code_file": "results/raw_evidence/test_ats39_timing_exit_code.txt",
+      "passed": true,
+      "stderr_log": "results/raw_evidence/test_ats39_timing_stderr.log",
+      "stdout_log": "results/raw_evidence/test_ats39_timing_stdout.log",
+      "tests_run": 14
+    },
+    "note": "Exact manual commands for Dec 28, 29 and 30 (Week 17) and Jan 4, 5 and 6 (Week 18) were executed through the same CLI with --synthetic --offline-csv against the committed free nfldata snapshot; no real snapshot was created.",
+    "plans": {
+      "17": {
+        "commands_contain_test_overrides": false,
+        "dates_utc": {
+          "early": "2026-12-29",
+          "late": "2026-12-30",
+          "monday": "2026-12-28"
+        },
+        "evidence": "results/market_timing_plan_week17.json",
+        "ready": true,
+        "weekdays": {
+          "early": "Tuesday",
+          "late": "Wednesday",
+          "monday": "Monday"
+        },
+        "windows": {
+          "early_cutoff_local": "Tuesday 14:59:59 UTC",
+          "early_cutoff_utc": "2026-12-29T14:59:59.000Z",
+          "early_window_hours": 40,
+          "early_window_start_utc": "2026-12-29T00:00:00.000Z",
+          "freeze_utc": "2026-12-30T16:00:00.000Z",
+          "late_cutoff_local": "Wednesday 14:59:59 UTC",
+          "late_cutoff_utc": "2026-12-30T14:59:59.000Z",
+          "monday_cutoff_local": "Monday 11:00 America/New_York",
+          "monday_cutoff_utc": "2026-12-28T16:00:00.000Z",
+          "monday_plan_start_utc": "2026-12-28T02:59:59.000Z",
+          "monday_to_early_max_hours": 36,
+          "monday_to_early_strictly_less_than_max": true,
+          "original_sources": [
+            "research/spreads/ats31/protocol_2027.md",
+            "research/spreads/ats31/build_data.py",
+            "research/spreads/ats31/models.py",
+            "audit/ats31/independent_audit.py"
+          ],
+          "rules": {
+            "early": "freeze - 40h <= early <= Tuesday 14:59:59Z cutoff",
+            "late": "early < late <= Wednesday 14:59:59Z cutoff",
+            "monday": "monday document/rows <= Monday 11:00 ET cutoff",
+            "monday_to_early": "0 < early document timestamp - monday document timestamp < 36h"
+          },
+          "season": 2026,
+          "version": "ats391-market-timing-1.0",
+          "week": 17
+        }
+      },
+      "18": {
+        "commands_contain_test_overrides": false,
+        "dates_utc": {
+          "early": "2027-01-05",
+          "late": "2027-01-06",
+          "monday": "2027-01-04"
+        },
+        "evidence": "results/market_timing_plan_week18.json",
+        "ready": true,
+        "weekdays": {
+          "early": "Tuesday",
+          "late": "Wednesday",
+          "monday": "Monday"
+        },
+        "windows": {
+          "early_cutoff_local": "Tuesday 14:59:59 UTC",
+          "early_cutoff_utc": "2027-01-05T14:59:59.000Z",
+          "early_window_hours": 40,
+          "early_window_start_utc": "2027-01-05T00:00:00.000Z",
+          "freeze_utc": "2027-01-06T16:00:00.000Z",
+          "late_cutoff_local": "Wednesday 14:59:59 UTC",
+          "late_cutoff_utc": "2027-01-06T14:59:59.000Z",
+          "monday_cutoff_local": "Monday 11:00 America/New_York",
+          "monday_cutoff_utc": "2027-01-04T16:00:00.000Z",
+          "monday_plan_start_utc": "2027-01-04T02:59:59.000Z",
+          "monday_to_early_max_hours": 36,
+          "monday_to_early_strictly_less_than_max": true,
+          "original_sources": [
+            "research/spreads/ats31/protocol_2027.md",
+            "research/spreads/ats31/build_data.py",
+            "research/spreads/ats31/models.py",
+            "audit/ats31/independent_audit.py"
+          ],
+          "rules": {
+            "early": "freeze - 40h <= early <= Tuesday 14:59:59Z cutoff",
+            "late": "early < late <= Wednesday 14:59:59Z cutoff",
+            "monday": "monday document/rows <= Monday 11:00 ET cutoff",
+            "monday_to_early": "0 < early document timestamp - monday document timestamp < 36h"
+          },
+          "season": 2026,
+          "version": "ats391-market-timing-1.0",
+          "week": 18
+        }
+      }
+    },
+    "runbook": "MANUAL_MARKET_COLLECTION.md",
+    "status": "TESTED IN SYNTHETIC OFFLINE MODE ONLY; READY FOR MANUAL USE"
+  },
+  "missing_data_alternatives": {
+    "auth_used": false,
+    "compatible": [
+      "explicit_missing_no_substitution"
+    ],
+    "decision": "Only explicit missing/no-substitution is compatible; PBP and release-tag swap are rejected; zero-fill/backfill is prohibited.",
+    "evidence": "results/nflverse_alternatives.json",
+    "paid_service_used": false,
+    "pbp_2026_max_week": 15,
+    "pbp_event_derivation_compatible": false,
+    "pbp_week15_def_qb_hits_exact_matches": 24,
+    "pbp_week15_def_sacks_exact_matches": 32,
+    "pbp_week15_teams_checked": 32,
+    "release_tag_swap_compatible": false,
+    "zero_fill_or_backfill_compatible": false
+  },
+  "no_advanced_cybersecurity": true,
+  "no_autonomous_activation": true,
+  "no_bet": "NO BET",
+  "no_missing_snapshots_fabricated": true,
+  "no_paid_services": true,
+  "no_premature_real_predictions_generated": true,
+  "no_production_deployment": true,
+  "no_real_capture_performed": true,
+  "preservation": {
+    "five_schedules_production_schedule_other_projects_unchanged": true,
+    "models_thresholds_week16_predictions_2027_blind_validation_unchanged": true
+  },
+  "prior_week_completeness": {
+    "all_target_weeks_complete": false,
+    "evidence": "results/nflverse_prior_week_completeness.json",
+    "no_missing_to_zero_or_backfill": true,
+    "qb_invalid_action_rows_warning": 78,
+    "qb_stats_max_week_2026": 15,
+    "status": "INCOMPLETE",
+    "target_weeks": {
+      "17": {
+        "blockers": [
+          "team stats missing Week 16 for teams: ARI,ATL,BAL,BUF,CAR,CHI,CIN,CLE,DAL,DEN,DET,GB,HOU,IND,JAX,KC,LA,LAC,LV,MIA,MIN,NE,NO,NYG,NYJ,PHI,PIT,SEA,SF,TB,TEN,WAS",
+          "QB stats missing Week 16 for teams: ARI,ATL,BAL,BUF,CAR,CHI,CIN,CLE,DAL,DEN,DET,GB,HOU,IND,JAX,KC,LA,LAC,LV,MIA,MIN,NE,NO,NYG,NYJ,PHI,PIT,SEA,SF,TB,TEN,WAS"
+        ],
+        "complete": false,
+        "qb_teams_required": 32,
+        "qb_teams_with_required_prior_week": 0,
+        "required_prior_week": 16,
+        "team_teams_required": 32,
+        "team_teams_with_required_prior_week": 0,
+        "warnings": [
+          "QB stats have 78 action rows with invalid required fields across 27 teams; strict feature build marks affected prior QB rows missing"
+        ]
+      },
+      "18": {
+        "blockers": [
+          "team stats missing Week 17 for teams: ARI,ATL,BAL,BUF,CAR,CHI,CIN,CLE,DAL,DEN,DET,GB,HOU,IND,JAX,KC,LA,LAC,LV,MIA,MIN,NE,NO,NYG,NYJ,PHI,PIT,SEA,SF,TB,TEN,WAS",
+          "QB stats missing Week 17 for teams: ARI,ATL,BAL,BUF,CAR,CHI,CIN,CLE,DAL,DEN,DET,GB,HOU,IND,JAX,KC,LA,LAC,LV,MIA,MIN,NE,NO,NYG,NYJ,PHI,PIT,SEA,SF,TB,TEN,WAS"
+        ],
+        "complete": false,
+        "qb_teams_required": 32,
+        "qb_teams_with_required_prior_week": 0,
+        "required_prior_week": 17,
+        "team_teams_required": 32,
+        "team_teams_with_required_prior_week": 0,
+        "warnings": [
+          "QB stats have 78 action rows with invalid required fields across 27 teams; strict feature build marks affected prior QB rows missing"
+        ]
+      }
+    },
+    "team_stats_max_week_2026": 15
+  },
+  "required_before_real_capture": [
+    "Completed nflverse team and QB stats for Week 16 (Week 17) and Week 17 (Week 18), with strict quality checked.",
+    "Manual collection of Monday, early and late role snapshots using the exact commands in MANUAL_MARKET_COLLECTION.md, each at or before its window/cutoff and immutable.",
+    "Fresh python3 -m ats39.nflverse collect, completeness and validate plus python3 -m ats39.availability probe returning GO; verify all 36 pins and 34 checks.",
+    "Real capture only inside the fixed pre-cutoff window with --monday and --early, without --synthetic, --captured-at, --now or --offline-csv; keep NO BET."
+  ],
+  "research_only": true,
+  "status": "NO-GO",
+  "timing_enforcement": {
+    "negative_cases_tested": [
+      "Monday-to-early exactly 36 hours rejected; 35h59m59s accepted",
+      "early before freeze-40h rejected; exact 40h boundary accepted",
+      "early after Tuesday 14:59:59Z rejected",
+      "late <= early rejected; late after Wednesday 14:59:59Z rejected",
+      "Monday after Monday 16:00Z cutoff rejected",
+      "feature builder and capture reject invalid full sequence; real capture requires --monday and --early"
+    ],
+    "original_rules": {
+      "early": "inside original 40-hour pre-freeze window freeze-40h <= early and <= Tuesday 14:59:59Z",
+      "late": "strictly after early and <= Wednesday 14:59:59Z",
+      "monday": "Monday 11:00 ET cutoff (Monday 16:00Z Weeks 17/18); document/rows <= cutoff",
+      "monday_to_early": "0 < early document timestamp - monday document timestamp < 36 hours (strict)"
+    },
+    "original_sources": [
+      "research/spreads/ats31/protocol_2027.md",
+      "research/spreads/ats31/build_data.py",
+      "research/spreads/ats31/models.py",
+      "audit/ats31/independent_audit.py"
+    ],
+    "status": "PASS",
+    "synthetic_sequence_validation": {
+      "17": {
+        "all_checks_pass": true,
+        "checks": {
+          "early_at_or_before_early_cutoff": true,
+          "early_inside_original_40_hour_pre_freeze_window": true,
+          "late_at_or_before_late_cutoff": true,
+          "late_strictly_after_early": true,
+          "monday_at_or_before_monday_cutoff": true,
+          "monday_strictly_before_early": true,
+          "monday_strictly_before_early_strictly_before_late": true,
+          "monday_to_early_strictly_less_than_36_hours": true
+        },
+        "evidence": "results/market_sequence_validation_week17.json",
+        "monday_to_early_hours": 23.0,
+        "role_document_timestamps_utc": {
+          "early": "2026-12-29T14:45:00.000Z",
+          "late": "2026-12-29T17:55:00.000Z",
+          "monday": "2026-12-28T15:45:00.000Z"
+        }
+      },
+      "18": {
+        "all_checks_pass": true,
+        "checks": {
+          "early_at_or_before_early_cutoff": true,
+          "early_inside_original_40_hour_pre_freeze_window": true,
+          "late_at_or_before_late_cutoff": true,
+          "late_strictly_after_early": true,
+          "monday_at_or_before_monday_cutoff": true,
+          "monday_strictly_before_early": true,
+          "monday_strictly_before_early_strictly_before_late": true,
+          "monday_to_early_strictly_less_than_36_hours": true
+        },
+        "evidence": "results/market_sequence_validation_week18.json",
+        "monday_to_early_hours": 23.0,
+        "role_document_timestamps_utc": {
+          "early": "2027-01-05T14:45:00.000Z",
+          "late": "2027-01-05T17:55:00.000Z",
+          "monday": "2027-01-04T15:45:00.000Z"
+        }
+      }
+    }
+  },
+  "version": "ats391-go-no-go-certification-1.0"
+}

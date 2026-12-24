@@ -1,0 +1,24 @@
+{
+  "checks": "23/23",
+  "no_bet": "NO BET",
+  "status": "PASS",
+  "synthetic_only": true,
+  "week17_missing": {
+    "captured_games": 16,
+    "core_prediction_rows": 128,
+    "games_missing_any_prediction": 0,
+    "games_missing_market": 0,
+    "games_missing_pressure": 0,
+    "missing_prediction_rows": 0,
+    "path_prediction_rows": 32
+  },
+  "week18_missing": {
+    "captured_games": 16,
+    "core_prediction_rows": 128,
+    "games_missing_any_prediction": 2,
+    "games_missing_market": 0,
+    "games_missing_pressure": 2,
+    "missing_prediction_rows": 12,
+    "path_prediction_rows": 32
+  }
+}

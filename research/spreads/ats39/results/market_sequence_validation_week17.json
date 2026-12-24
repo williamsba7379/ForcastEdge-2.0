@@ -1,0 +1,63 @@
+{
+  "no_bet": "NO BET",
+  "research_only": true,
+  "roles": [
+    "early",
+    "late",
+    "monday"
+  ],
+  "status": "VALID",
+  "timing": {
+    "all_checks_pass": true,
+    "checks": {
+      "early_at_or_before_early_cutoff": true,
+      "early_inside_original_40_hour_pre_freeze_window": true,
+      "late_at_or_before_late_cutoff": true,
+      "late_strictly_after_early": true,
+      "monday_at_or_before_monday_cutoff": true,
+      "monday_strictly_before_early": true,
+      "monday_strictly_before_early_strictly_before_late": true,
+      "monday_to_early_strictly_less_than_36_hours": true
+    },
+    "monday_to_early_hours": 23.0,
+    "monday_to_early_seconds": 82800.0,
+    "role_document_timestamps_utc": {
+      "early": "2026-12-29T14:45:00.000Z",
+      "late": "2026-12-29T17:55:00.000Z",
+      "monday": "2026-12-28T15:45:00.000Z"
+    },
+    "season": 2026,
+    "version": "ats391-market-timing-1.0",
+    "week": 17,
+    "windows": {
+      "early_cutoff_local": "Tuesday 14:59:59 UTC",
+      "early_cutoff_utc": "2026-12-29T14:59:59.000Z",
+      "early_window_hours": 40,
+      "early_window_start_utc": "2026-12-29T00:00:00.000Z",
+      "freeze_utc": "2026-12-30T16:00:00.000Z",
+      "late_cutoff_local": "Wednesday 14:59:59 UTC",
+      "late_cutoff_utc": "2026-12-30T14:59:59.000Z",
+      "monday_cutoff_local": "Monday 11:00 America/New_York",
+      "monday_cutoff_utc": "2026-12-28T16:00:00.000Z",
+      "monday_plan_start_utc": "2026-12-28T02:59:59.000Z",
+      "monday_to_early_max_hours": 36,
+      "monday_to_early_strictly_less_than_max": true,
+      "original_sources": [
+        "research/spreads/ats31/protocol_2027.md",
+        "research/spreads/ats31/build_data.py",
+        "research/spreads/ats31/models.py",
+        "audit/ats31/independent_audit.py"
+      ],
+      "rules": {
+        "early": "freeze - 40h <= early <= Tuesday 14:59:59Z cutoff",
+        "late": "early < late <= Wednesday 14:59:59Z cutoff",
+        "monday": "monday document/rows <= Monday 11:00 ET cutoff",
+        "monday_to_early": "0 < early document timestamp - monday document timestamp < 36h"
+      },
+      "season": 2026,
+      "version": "ats391-market-timing-1.0",
+      "week": 17
+    }
+  },
+  "version": "ats391-market-sequence-validation-1.0"
+}

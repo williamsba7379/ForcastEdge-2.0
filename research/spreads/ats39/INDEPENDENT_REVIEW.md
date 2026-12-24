@@ -14,18 +14,21 @@ Prepared for independent ChatGPT review before **Wednesday December 30, 2026 at 
 | Capture and frozen-output schema | `capture.py`, `schema.py`, `schemas/*.json`, `FROZEN_OUTPUT_SCHEMA.md` | Is there an exact capture command, input/output schema, immutable bundle, fixed cutoff and fail-closed validation? |
 | Pressure feature and missing handling | `pressure.py`, `PROTOCOL.md` sections 6-7 | Is the 16-game rolling formula exact vs the original? Are missing windows/weeks capped and never zero-filled or backfilled? |
 | Historical grading | `historical.py`, `results/historical_grading.json`, `data/historical_week17_18_fixture.json` | Do all 640 archived rows reproduce sides/results/units? Is pressure exact against the audit CSV? Are pushes/incomplete/missing handled correctly? |
-| Weeks 17-18 rehearsal | `rehearsal.py`, `rehearsal/inputs/`, `rehearsal/artifacts/` | Do both weeks capture before cutoffs and grade with 15/15 checks, synthetic flags true, missing prediction and pressure recorded, no 2027, NO BET? |
-| Tests and verification | `test_ats39.py`, `results/test_ats39_stdout.log`, `results/verification.json` | Do all tests pass from a clean checkout? Does verification pass with raw logs? |
+| Weeks 17-18 rehearsal | `rehearsal.py`, `rehearsal/inputs/`, `rehearsal/artifacts/` | Do both weeks capture before cutoffs and grade with 23/23 checks, synthetic flags true, three-role timing sequence validated, missing prediction and pressure recorded, no 2027, NO BET? |
+| Timing and manual collection | `market.py`, `MANUAL_MARKET_COLLECTION.md`, `test_ats39_timing.py`, `results/market_timing_plan_week*.json` | Are Monday-to-early `<36h`, the original 40-hour early window and role cutoffs enforced and tested? Do the Dec 28/29/30 commands execute offline without creating real snapshots? |
+| Tests and verification | `test_ats39.py`, `test_ats39_timing.py`, `results/test_ats39*_stdout.log`, `results/verification.json` | Do all 30 existing + 14 new tests pass from a clean checkout? Does 34/34 verification pass with raw logs? |
 | Preservation | `data/preservation_manifest.json`, `verify.py` | Are Week 16 frozen records, 2027 period, production schedule, five schedules and all other ForecastEdge projects unchanged? |
 | Limitations | `EVIDENCE.md`, `INDEPENDENT_REVIEW.md` | Are claims descriptive only, with no confirmatory/promotional/betting claim and clear disclosure that rehearsal is synthetic? |
 
 ## 2. How to verify from a clean checkout
 
-Checkout the branch/SHA stated in the final report and run from `research/spreads` with Python 3.12 standard library only. No paid service, network or model training is needed:
+Checkout the branch/SHA stated in the final report and run from `research/spreads`. Use Python 3.12 with NumPy pinned at `numpy==2.3.5` (`PYTHONPATH=/tmp/np:.` or install `requirements-ats39.txt`) only for locked-model execution/rehearsal; data-quality, market, collection, completeness, timing tests and certification use the standard library. No paid service or model training is needed:
 
 ```bash
 cd research/spreads
+export PYTHONPATH=/tmp/np:.
 python3 -m unittest -v ats39.test_ats39
+python3 -m unittest -v ats39.test_ats39_timing
 python3 -m ats39.rehearsal
 python3 -m ats39.historical \
   --fixture ats39/data/historical_week17_18_fixture.json \
@@ -33,6 +36,7 @@ python3 -m ats39.historical \
   --matched-csv ../../audit/ats38_independent_football_audit/results/matched_games.csv \
   --out ats39/results/historical_grading.json
 python3 -m ats39.verify --out ats39/results/verification.json
+python3 -m ats39.certify --out ats39/results/go_no_go_certification.json
 ```
 
 Check branch isolation from repository root:
@@ -56,6 +60,8 @@ Expected: only new paths under `research/spreads/ats39/`; no modified tracked fi
 8. **Preservation:** existing protected file hashes match `data/preservation_manifest.json` (production schedule `cb16f1dd...`, 2027 protocol `9cb2b239...`, ATS 3.1/3.0 models, all five workflows); production `data/nfl-schedule.json` still only Weeks 15-16; Week 16 reference copies unchanged (`week16_lock.json` `c8814771...`, `week16_path_shadow.json` `d9fb2632...`); no 2027 game IDs or season rows in any output.
 9. **No model training:** AST scan finds no import of upstream model/feature packages and no `.fit`/`.fit_predict` call in ATS 3.9 source. Upstream files are read-only snapshots.
 10. **Exact evidence:** capture bundles verify via `verify_bundle`; `SHA256SUMS.txt` covers every file; manifests tie schema hashes, implementation manifest hash and input hashes.
+11. **Original timing:** Week 17 windows are Monday cutoff `2026-12-28T16:00:00.000Z`, early `2026-12-29T00:00:00.000Z..14:59:59.000Z`, late max `2026-12-30T14:59:59.000Z`, Monday-to-early strictly `<36h`; Week 18 analogous Jan 4/5/6. Exactly 36h is rejected and 35h59m59s passes; early before `freeze-40h` is rejected; early/late after cutoffs and late <= early are rejected; feature builder and capture reject invalid sequences; real capture requires `--monday` and `--early`; manual commands for Dec 28/29/30 execute offline in synthetic mode only.
+12. **Prior completeness and alternatives:** nflverse 2026 stops at Week 15; 0/32 teams have required Week 16/17 team or QB rows; 78 invalid 2026 QB action rows are warnings only; only explicit missing/no-substitution is compatible; PBP stops at Week 15 and matches `def_qb_hits` 24/32; release-tag swap provides no Week 16/17; zero-fill is rejected.
 
 ## 4. Known limitations and honest boundaries
 
@@ -89,5 +95,6 @@ Please state clearly whether:
 - `model_runner.py` intentionally contains the only bridge to pinned upstream football implementations. It executes the unmodified pinned `ats34.models.fit_predict`, `ats31.models.build` and `ats3.models.fit` in an isolated temporary package, and verifies all 36 pinned hashes before execution. This is deterministic reproduction on frozen historical rows through 2026 Week 14, not retraining, new-outcome use, or an algorithm/threshold change. `verify._check_training_calls()` still confirms that no ATS 3.9 observation-layer module imports upstream code or calls `.fit`/`.fit_predict` directly.
 - NumPy is required only for this locked-model execution and rehearsal (`requirements-ats39.txt`, pinned `numpy==2.3.5`). Data-quality, market, collection and availability modules use the standard library.
 - Independent human review of raw evidence is NOT_PERFORMED in this research branch; evidence is deterministic and machine-verifiable.
-- Live availability is time-sensitive. The saved `results/availability_probe.json` is evidence for the recorded probe time only; future capture requires re-probing and lifting all blockers in `GO_NO_GO.md`.
+- Live availability is time-sensitive. The saved `results/availability_probe.json` is evidence for the recorded probe time `2026-12-24T09:02:52.032Z` only; future capture requires re-probing, re-certifying and lifting all blockers in `GO_NO_GO.md`.
+- No real market snapshots or predictions were created in this work. `MANUAL_MARKET_COLLECTION.md` contains exact ready-to-run commands for Dec 28/29/30 and Jan 4/5/6; timing tests execute them only offline in synthetic test mode. `results/go_no_go_certification.json` is **NO-GO**.
 - No confirmatory or betting claim is made; NO BET is maintained throughout.
