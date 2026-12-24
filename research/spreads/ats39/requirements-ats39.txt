@@ -1,0 +1,5 @@
+# ATS 3.9.1 research-only dependency (NO BET)
+# Python >= 3.11 standard library covers pressure/features/market/nflverse/availability.
+# NumPy is required only to execute the pinned existing frozen model implementations
+# in ats39.model_runner (isolated subprocess) and for the synthetic rehearsal chain.
+numpy==2.3.5

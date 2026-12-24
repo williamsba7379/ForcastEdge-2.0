@@ -147,6 +147,48 @@
       ]
     }
   ],
+  "raw_player_stats_entries": [
+    {
+      "bytes": 1241009,
+      "id": "raw_player_stats_2022",
+      "sha256": "301d317fd7f186ff86abb31fb603180aa3332fade9ba7ce2999e267723927140",
+      "snapshot_path": "data/raw_stats/stats_player_week_2022.csv.gz",
+      "source_commit": "28c007ac5ae9c0fb5e901fb0074e9e961581b441",
+      "source_path": "audit/ats37_week16_live/artifacts/provenance/raw_stats/stats_player_week_2022.csv.gz"
+    },
+    {
+      "bytes": 1168901,
+      "id": "raw_player_stats_2023",
+      "sha256": "2d29133e90f92c8b66723c9ba66e7976e331885933040e74530a76b1c4fd115c",
+      "snapshot_path": "data/raw_stats/stats_player_week_2023.csv.gz",
+      "source_commit": "28c007ac5ae9c0fb5e901fb0074e9e961581b441",
+      "source_path": "audit/ats37_week16_live/artifacts/provenance/raw_stats/stats_player_week_2023.csv.gz"
+    },
+    {
+      "bytes": 1176388,
+      "id": "raw_player_stats_2024",
+      "sha256": "6c3e4ff2648bd388d404ba34ffbb6d9714b677782f230585ba4975868131f7f5",
+      "snapshot_path": "data/raw_stats/stats_player_week_2024.csv.gz",
+      "source_commit": "28c007ac5ae9c0fb5e901fb0074e9e961581b441",
+      "source_path": "audit/ats37_week16_live/artifacts/provenance/raw_stats/stats_player_week_2024.csv.gz"
+    },
+    {
+      "bytes": 1262001,
+      "id": "raw_player_stats_2025",
+      "sha256": "f1d4ae78726f8164b13ad60d1ee8c264753d92d266dc1f2f45a6086c0a21816a",
+      "snapshot_path": "data/raw_stats/stats_player_week_2025.csv.gz",
+      "source_commit": "28c007ac5ae9c0fb5e901fb0074e9e961581b441",
+      "source_path": "audit/ats37_week16_live/artifacts/provenance/raw_stats/stats_player_week_2025.csv.gz"
+    },
+    {
+      "bytes": 1006198,
+      "id": "raw_player_stats_2026",
+      "sha256": "7e5319109e805d0901ffe1f862234de4ecaf79bf1d6cef9e3f1a8f5198565c5b",
+      "snapshot_path": "data/raw_stats/stats_player_week_2026.csv.gz",
+      "source_commit": "28c007ac5ae9c0fb5e901fb0074e9e961581b441",
+      "source_path": "audit/ats37_week16_live/artifacts/provenance/raw_stats/stats_player_week_2026.csv.gz"
+    }
+  ],
   "raw_team_stats_entries": [
     {
       "bytes": 76557,
@@ -200,6 +242,62 @@
     "select_away_max": 0.45,
     "select_home_min": 0.55
   },
+  "upstream_data_entries": [
+    {
+      "bytes": 110568,
+      "id": "ats3_inputs",
+      "note": "Frozen historical training rows through 2026 Week 14. No new outcomes are added; used unchanged to reproduce locked model predictions.",
+      "sha256": "eb4b90802cc80072c4ab8fdbdf91d00107b3a787a4703705aa7ded005d97cb37",
+      "snapshot_path": "pinned/upstream_data/ats3/inputs.csv",
+      "source_commit": "56172bc365918d6ad22f077d93dd3721d8e86c8e",
+      "source_path": "research/spreads/ats3/inputs.csv"
+    },
+    {
+      "bytes": 21860,
+      "id": "ats3_scores",
+      "note": "Frozen historical training rows through 2026 Week 14. No new outcomes are added; used unchanged to reproduce locked model predictions.",
+      "sha256": "1a96abcedb1343f49a57bd0e04463d9a5742506eda1f061a44777af969bf626f",
+      "snapshot_path": "pinned/upstream_data/ats3/scores.csv",
+      "source_commit": "56172bc365918d6ad22f077d93dd3721d8e86c8e",
+      "source_path": "research/spreads/ats3/scores.csv"
+    },
+    {
+      "bytes": 10947,
+      "id": "ats3_sources",
+      "note": "Frozen historical training rows through 2026 Week 14. No new outcomes are added; used unchanged to reproduce locked model predictions.",
+      "sha256": "f29dcae83d43444da729f6e80c1607c490399e3c01a51aef34ba682b122c6339",
+      "snapshot_path": "pinned/upstream_data/ats3/sources.csv",
+      "source_commit": "56172bc365918d6ad22f077d93dd3721d8e86c8e",
+      "source_path": "research/spreads/ats3/sources.csv"
+    },
+    {
+      "bytes": 63739,
+      "id": "ats31_monday",
+      "note": "Frozen historical training rows through 2026 Week 14. No new outcomes are added; used unchanged to reproduce locked model predictions.",
+      "sha256": "3cd6b93de0bb7230e8fccdce313f7e580491775790ea7540bb64c85c8e4d4499",
+      "snapshot_path": "pinned/upstream_data/ats31/monday.csv",
+      "source_commit": "56172bc365918d6ad22f077d93dd3721d8e86c8e",
+      "source_path": "research/spreads/ats31/monday.csv"
+    },
+    {
+      "bytes": 14768,
+      "id": "ats31_manifest",
+      "note": "Frozen historical training rows through 2026 Week 14. No new outcomes are added; used unchanged to reproduce locked model predictions.",
+      "sha256": "3fdce2b02e5d404f997a846cd0c8a2e14785984e80da8eacbe2b8dc3a436236b",
+      "snapshot_path": "pinned/upstream_data/ats31/manifest.csv",
+      "source_commit": "56172bc365918d6ad22f077d93dd3721d8e86c8e",
+      "source_path": "research/spreads/ats31/manifest.csv"
+    },
+    {
+      "bytes": 789763,
+      "id": "ats33_features33",
+      "note": "Frozen historical training rows through 2026 Week 14. No new outcomes are added; used unchanged to reproduce locked model predictions.",
+      "sha256": "aaeae9cd35d590330c23ec38f66e25d5a961dd2966c3190eb1125e78dff2bec5",
+      "snapshot_path": "pinned/upstream_data/ats33/features33.csv",
+      "source_commit": "56172bc365918d6ad22f077d93dd3721d8e86c8e",
+      "source_path": "research/spreads/ats33/features33.csv"
+    }
+  ],
   "upstream_entries": [
     {
       "bytes": 3672,
@@ -353,10 +451,28 @@
       "snapshot_path": "pinned/upstream/ats37_week16_build.py",
       "source_commit": "56172bc365918d6ad22f077d93dd3721d8e86c8e",
       "source_path": "research/spreads/ats37/week16_build.py"
+    },
+    {
+      "bytes": 3705,
+      "id": "spread_sigmoid",
+      "model_roles": [
+        "movement",
+        "market_trenches",
+        "market_disruption",
+        "market_agreement_only",
+        "path"
+      ],
+      "pinned_parts": [
+        "sigmoid"
+      ],
+      "sha256": "ed0ba5d226a9f707e857762077c74c54fcc7c486ecdf59962cdbd42f43ef4693",
+      "snapshot_path": "pinned/upstream/spread.py",
+      "source_commit": "56172bc365918d6ad22f077d93dd3721d8e86c8e",
+      "source_path": "research/spreads/spread.py"
     }
   ],
-  "version": "ats39-implementation-pins-1.0",
-  "warning": "Pinned read-only source snapshots. ATS 3.9 does not import, train or modify these implementations. Exact hashes are verified by ats39.pins and tests. Research only. NO BET.",
+  "version": "ats391-implementation-pins-1.1",
+  "warning": "Pinned read-only source and frozen historical-data snapshots. ATS 3.9.1 validates every hash and executes the locked implementations unchanged in an isolated temporary package; no new training rows, algorithms or thresholds are changed. Research only. NO BET.",
   "week16_component_commit": "28c007ac5ae9c0fb5e901fb0074e9e961581b441",
   "week16_component_entries": [
     {

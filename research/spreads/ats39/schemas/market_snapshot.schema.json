@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://forecastedge.local/ats39/market_snapshot.schema.json",
+  "title": "ATS 3.9.1 Documented Pre-Cutoff Market Snapshot",
+  "description": "Research only NO BET. Every snapshot requires a document captured_at_utc and per-game captured_at_utc, strictly before cutoff, capture time and kickoff. Canonical validator: ats39.market.validate_market_doc.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "version",
+    "status",
+    "synthetic_only",
+    "season",
+    "week",
+    "role",
+    "captured_at_utc",
+    "source",
+    "games"
+  ],
+  "properties": {
+    "version": {
+      "const": "ats391-market-snapshot-1.1"
+    },
+    "status": {
+      "const": "NO BET"
+    },
+    "synthetic_only": {
+      "type": "boolean"
+    },
+    "season": {
+      "const": 2026
+    },
+    "week": {
+      "enum": [
+        17,
+        18
+      ]
+    },
+    "role": {
+      "enum": [
+        "monday",
+        "early",
+        "late"
+      ]
+    },
+    "captured_at_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "cutoff_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_commit": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "games": {
+      "type": "array",
+      "minItems": 16,
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": [
+          "game_id",
+          "home",
+          "away",
+          "kickoff_utc",
+          "captured_at_utc",
+          "market_status",
+          "market_line",
+          "home_price",
+          "away_price"
+        ],
+        "properties": {
+          "game_id": {
+            "type": "string",
+            "pattern": "^2026_(17|18)_[A-Z]{2,3}_[A-Z]{2,3}$"
+          },
+          "home": {
+            "type": "string"
+          },
+          "away": {
+            "type": "string"
+          },
+          "kickoff_utc": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "gameday": {
+            "type": "string"
+          },
+          "captured_at_utc": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "market_status": {
+            "enum": [
+              "ok",
+              "missing"
+            ]
+          },
+          "market_line": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "home_price": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "away_price": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "home_qb_id": {
+            "type": "string"
+          },
+          "away_qb_id": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

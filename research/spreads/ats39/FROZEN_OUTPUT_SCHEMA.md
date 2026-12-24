@@ -34,7 +34,7 @@ Input requirements for each real week:
 |---|---|
 | `--schedule` | Isolated 32-game 2026 Weeks 17/18 schedule reference in this package; capture filters the requested week and validates 16 games, `2026_<week>_<HOME>_<AWAY>`, kickoffs, no 2027 IDs |
 | `--market` | Verified frozen market document with `version="ats39-market-1.0"`, `synthetic_only=false`, `season=2026`, `week=17|18`, 16 games, `market_as_of_utc` before cutoff/capture, each line/price either complete valid values or explicitly null/missing |
-| `--frozen-output` | Verified frozen model outputs document matching `frozen_model_outputs_input.schema.json`: `version="ats39-frozen-model-outputs-input-1.0"`, `season=2026`, `week`, `source_commit` matching `--source-commit`, `models` exactly the four canonical locked models, 128 `predictions` with supplied `p`/`side`, and 32 `path_predictions` with `model="path"` |
+| `--frozen-output` | Verified frozen model outputs document matching `frozen_model_outputs_input.schema.json`: `version="ats391-frozen-model-outputs-input-1.1"`, `season=2026`, `week`, `source_commit` matching `--source-commit`, `models` exactly the four canonical locked models, 128 `predictions` with supplied `p`/`side`, and 32 `path_predictions` with `model="path"` |
 | `--raw-stats-dir` | Directory of audited `stats_team_week_YYYY.csv.gz` files containing actual completed prior weeks. Missing prior windows are marked missing, never backfilled |
 | `--source-commit` | 40-character lowercase hex commit of the external process that produced frozen outputs; must equal input `source_commit` |
 
@@ -46,7 +46,7 @@ Top-level required fields:
 
 | Field | Constraint |
 |---|---|
-| `version` | `"ats39-frozen-model-outputs-input-1.0"` |
+| `version` | `"ats391-frozen-model-outputs-input-1.1"` |
 | `season` | `2026` |
 | `week` | `17` or `18`, must equal CLI `--week` |
 | `synthetic_only` | boolean; must be false for real evidence and true when CLI `--synthetic` |
@@ -68,7 +68,7 @@ Required top-level fields and exact values:
 
 | Field | Value |
 |---|---|
-| `version` | `"ats39-frozen-output-1.0"` |
+| `version` | `"ats391-frozen-output-1.1"` |
 | `season` | `2026` |
 | `week` | `17` or `18` |
 | `status` | `"NO BET"` |
@@ -124,7 +124,7 @@ Missing summary object:
 Files written to `<out-dir>`:
 
 1. `frozen_output.json` — schema above.
-2. `capture_manifest.json` — `version="ats39-capture-manifest-1.0"`, `status="NO BET"`, `research_only=true`, `synthetic_only`, `season`, `week`, `cutoff_utc`, `captured_at_utc`, `now_utc`, `source_commit`, `command` array, `implementation_manifest_sha256`, `schema_hashes` (input/output schema file SHA-256), `input_sources` (role, filename, sha256, bytes), `frozen_output_sha256`, `missing_counts`, `verification_command`.
+2. `capture_manifest.json` — `version="ats391-capture-manifest-1.1"`, `status="NO BET"`, `research_only=true`, `synthetic_only`, `season`, `week`, `cutoff_utc`, `captured_at_utc`, `now_utc`, `source_commit`, `command` array, `implementation_manifest_sha256`, `schema_hashes` (input/output schema file SHA-256), `input_sources` (role, filename, sha256, bytes), `frozen_output_sha256`, `missing_counts`, `verification_command`.
 3. `sources/metadata.json` — input source index.
 4. `sources/schedule.json`, `sources/market.json`, `sources/frozen_model_outputs.json`, `sources/raw_stats/*.csv.gz` — byte-identical copied inputs (or `sources/raw_stats_missing.txt` sentinel if none were supplied).
 5. `SHA256SUMS.txt` — sorted `"<sha256>  <relative path>"` lines covering all other bundle files.
@@ -136,3 +136,30 @@ Files written to `<out-dir>`:
 `python -m ats39.grade --bundles <week17>/frozen_output.json <week18>/frozen_output.json --finals <final_scores_json> --graded-at <ISO_UTC_after_all_finals> --out-dir <dir>`
 
 Writes `grade.json` (version `ats39-grade-1.0`) and `report.json` (version `ats39-report-1.0`). Finals document requirements: version `ats39-final-scores-1.0`, `season=2026`, `no_2027=true`, `weeks` keyed by `"17"`/`"18"` with `captured_at_utc` after the last kickoff of that week and exact final scores (integers, non-negative) for every game in the captured bundle; grading time must be at or after each finals capture time. Missing/extra games, early finals, 2027 IDs or non-final statuses fail closed. Grading uses frozen bundle lines/prices and computes descriptive metrics, missing/push/incomplete counts, Wilson 95% intervals and primary observations with `no_confirmatory_claim=true` and `no_confirmatory_claims=true`. Empty groups return null/undefined, never a claim.
+
+
+## ATS 3.9.1 additions
+
+### Documented market timestamps (required)
+
+Every market snapshot (`schemas/market_snapshot.schema.json`, canonical `ats39.market.validate_market_doc`) must include:
+
+- top-level `version="ats391-market-snapshot-1.1"`, `status="NO BET"`, `synthetic_only`, `season=2026`, `week` in 17/18, `role` in `monday|early|late`, `captured_at_utc`, `source`, and 16 `games`;
+- per-game `captured_at_utc`, `game_id`, `home`, `away`, `kickoff_utc`, `market_status`, and quote fields.
+
+Ordering enforced: `row.captured_at_utc <= document.captured_at_utc <= capture.captured_at_utc`, both row and document strictly before fixed cutoff, and row strictly before kickoff. Missing document or row timestamp is rejected.
+
+Captured `frozen_output.json` fields added in 3.9.1:
+
+- top-level `market`: `{"document_timestamp_utc": ..., "source": ..., "role": "monday|early|late"}`;
+- per game: `market_captured_at_utc` (ISO UTC).
+- `capture_manifest.json` records `market_document_timestamp_utc`, `market_role`, `market_timestamp_required=true`.
+- Schema hashes now include `market_snapshot_schema_sha256` and `feature_rows_schema_sha256`.
+
+### Frozen model output input bridge
+
+`ats39.model_runner predict` emits `version="ats391-frozen-model-outputs-input-1.1"` with `status="NO BET"`, `research_only=true`, `synthetic_only`, `runner_version`, `feature_version`, `feature_doc_sha256`, `upstream_implementation` pin/commit record, `training_policy` (frozen historical rows through 2026 Week 14; no new outcomes/rows; no algorithm/threshold change; no retraining), 128 canonical prediction rows, and 32 separate Path rows. Rows with missing blocks have `p=null`, `side="MISSING"`, `missing_reason="feature_blocks_missing:..."`.
+
+### Feature rows
+
+`ats39.features` emits `version="ats391-feature-rows-1.1"` (`schemas/feature_rows.schema.json`, canonical `ats39.features.validate_feature_doc`): 16 rows, `q` (late quote or null), `x` for present blocks only, `blocks_present`, and `missing_blocks` with explicit reasons. Blocks are core(4), movement(3), path(2), trenches(11), disruption(4), agreement(5); no missing values are zero-filled.

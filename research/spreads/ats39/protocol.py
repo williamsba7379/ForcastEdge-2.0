@@ -1,4 +1,4 @@
-"""Fixed constants, scope checks and UTC time helpers for ATS 3.9.
+"""Fixed constants, scope checks and UTC time helpers for ATS 3.9.1.
 
 Research only. NO BET. Season 2026 Weeks 17-18 only. January 2027 calendar
 kickoffs in 2026 Week 18 are allowed. Season 2027 and later are rejected.
@@ -6,6 +6,7 @@ kickoffs in 2026 Week 18 are allowed. Season 2027 and later are rejected.
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
+ATS_VERSION = "3.9.1"
 BASE_AUDIT_COMMIT = "dba4db99c1c19fc6b2156dbd0914697096928c11"
 WEEK16_COMPONENT_COMMIT = "28c007ac5ae9c0fb5e901fb0074e9e961581b441"
 PIN_SOURCE_COMMIT = "56172bc365918d6ad22f077d93dd3721d8e86c8e"
@@ -35,11 +36,17 @@ CUTOFFS_UTC = {
     18: "2027-01-06T16:00:00.000Z",
 }
 
-FROZEN_OUTPUT_VERSION = "ats39-frozen-output-1.0"
-FROZEN_INPUT_VERSION = "ats39-frozen-model-outputs-input-1.0"
-CAPTURE_MANIFEST_VERSION = "ats39-capture-manifest-1.0"
-GRADE_VERSION = "ats39-grade-1.0"
-REPORT_VERSION = "ats39-report-1.0"
+FROZEN_OUTPUT_VERSION = "ats391-frozen-output-1.1"
+FROZEN_INPUT_VERSION = "ats391-frozen-model-outputs-input-1.1"
+MARKET_VERSION = "ats391-market-snapshot-1.1"
+FEATURE_VERSION = "ats391-feature-rows-1.1"
+MODEL_RUNNER_VERSION = "ats391-model-runner-1.1"
+CAPTURE_MANIFEST_VERSION = "ats391-capture-manifest-1.1"
+GRADE_VERSION = "ats391-grade-1.1"
+REPORT_VERSION = "ats391-report-1.1"
+OBSERVATION_VERSION = "ats391-pressure-reversal-observation-1.0"
+MARKET_ROLES = ("monday", "early", "late")
+REQUIRED_MARKET_TIMESTAMP_FIELD = "captured_at_utc"
 
 
 class ProtocolError(ValueError):

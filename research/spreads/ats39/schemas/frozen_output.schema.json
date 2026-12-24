@@ -1,120 +1,424 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://forecastedge.local/ats39/frozen_output.schema.json",
-  "title": "ATS 3.9 Frozen Football Observation Output",
+  "title": "ATS 3.9.1 Frozen Football Observation Output",
   "description": "Research only, NO BET. One week of 2026 Weeks 17-18. Four locked models in predictions (128 rows) and separate Path research (32 rows). Missing values are marked, never backfilled. Canonical validator is ats39.schema.validate_frozen_output.",
   "type": "object",
   "additionalProperties": false,
   "required": [
-    "version", "season", "week", "status", "research_only", "synthetic_only",
-    "primary_validation_untouched", "original_2027_protocol_preserved", "no_2027",
-    "path_separate", "captured_at_utc", "now_utc", "cutoff_utc", "source_commit",
-    "implementation_manifest_sha256", "models", "path_model", "games",
-    "predictions", "path_predictions", "missing", "capture"
+    "version",
+    "season",
+    "week",
+    "status",
+    "research_only",
+    "synthetic_only",
+    "primary_validation_untouched",
+    "original_2027_protocol_preserved",
+    "no_2027",
+    "path_separate",
+    "captured_at_utc",
+    "now_utc",
+    "cutoff_utc",
+    "source_commit",
+    "implementation_manifest_sha256",
+    "models",
+    "path_model",
+    "market",
+    "games",
+    "predictions",
+    "path_predictions",
+    "missing",
+    "capture"
   ],
   "properties": {
-    "version": {"const": "ats39-frozen-output-1.0"},
-    "season": {"const": 2026},
-    "week": {"enum": [17, 18]},
-    "status": {"const": "NO BET"},
-    "research_only": {"const": true},
-    "synthetic_only": {"type": "boolean"},
-    "primary_validation_untouched": {"const": true},
-    "original_2027_protocol_preserved": {"const": true},
-    "no_2027": {"const": true},
-    "path_separate": {"const": true},
-    "captured_at_utc": {"type": "string", "format": "date-time"},
-    "now_utc": {"type": "string", "format": "date-time"},
-    "cutoff_utc": {"type": "string", "format": "date-time"},
-    "source_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
-    "implementation_manifest_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
-    "models": {"const": ["movement", "market_trenches", "market_disruption", "market_agreement_only"]},
-    "path_model": {"const": "path"},
+    "version": {
+      "const": "ats391-frozen-output-1.1"
+    },
+    "season": {
+      "const": 2026
+    },
+    "week": {
+      "enum": [
+        17,
+        18
+      ]
+    },
+    "status": {
+      "const": "NO BET"
+    },
+    "research_only": {
+      "const": true
+    },
+    "synthetic_only": {
+      "type": "boolean"
+    },
+    "primary_validation_untouched": {
+      "const": true
+    },
+    "original_2027_protocol_preserved": {
+      "const": true
+    },
+    "no_2027": {
+      "const": true
+    },
+    "path_separate": {
+      "const": true
+    },
+    "captured_at_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "now_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "cutoff_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source_commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "implementation_manifest_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "models": {
+      "const": [
+        "movement",
+        "market_trenches",
+        "market_disruption",
+        "market_agreement_only"
+      ]
+    },
+    "path_model": {
+      "const": "path"
+    },
     "games": {
-      "type": "array", "minItems": 16, "maxItems": 16,
+      "type": "array",
+      "minItems": 16,
+      "maxItems": 16,
       "items": {
-        "type": "object", "additionalProperties": false,
-        "required": ["game_id", "home", "away", "kickoff_utc", "market_status", "market_line", "home_price", "away_price", "pressure"],
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "game_id",
+          "home",
+          "away",
+          "kickoff_utc",
+          "market_status",
+          "market_line",
+          "home_price",
+          "away_price",
+          "pressure",
+          "market_captured_at_utc"
+        ],
         "properties": {
-          "game_id": {"type": "string", "pattern": "^2026_(17|18)_[A-Z]{2,3}_[A-Z]{2,3}$"},
-          "home": {"type": "string"}, "away": {"type": "string"},
-          "kickoff_utc": {"type": "string", "format": "date-time"},
-          "market_status": {"enum": ["ok", "missing"]},
-          "market_line": {"type": ["number", "null"]},
-          "home_price": {"type": ["integer", "null"]},
-          "away_price": {"type": ["integer", "null"]},
+          "game_id": {
+            "type": "string",
+            "pattern": "^2026_(17|18)_[A-Z]{2,3}_[A-Z]{2,3}$"
+          },
+          "home": {
+            "type": "string"
+          },
+          "away": {
+            "type": "string"
+          },
+          "kickoff_utc": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "market_status": {
+            "enum": [
+              "ok",
+              "missing"
+            ]
+          },
+          "market_line": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "home_price": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "away_price": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
           "pressure": {
-            "type": "object", "additionalProperties": false,
-            "required": ["status", "missing_reason", "signed_pressure", "abs_pressure", "games_used_home", "games_used_away", "window_complete", "window"],
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "status",
+              "missing_reason",
+              "signed_pressure",
+              "abs_pressure",
+              "games_used_home",
+              "games_used_away",
+              "window_complete",
+              "window"
+            ],
             "properties": {
-              "status": {"enum": ["ok", "missing"]},
-              "missing_reason": {"type": ["string", "null"]},
-              "signed_pressure": {"type": ["number", "null"]},
-              "abs_pressure": {"type": ["number", "null"]},
-              "games_used_home": {"type": "integer", "minimum": 0, "maximum": 16},
-              "games_used_away": {"type": "integer", "minimum": 0, "maximum": 16},
-              "window_complete": {"type": "boolean"},
-              "window": {"const": 16}
+              "status": {
+                "enum": [
+                  "ok",
+                  "missing"
+                ]
+              },
+              "missing_reason": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "signed_pressure": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "abs_pressure": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "games_used_home": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 16
+              },
+              "games_used_away": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 16
+              },
+              "window_complete": {
+                "type": "boolean"
+              },
+              "window": {
+                "const": 16
+              }
             }
+          },
+          "market_captured_at_utc": {
+            "type": "string",
+            "format": "date-time"
           }
         }
       }
     },
     "predictions": {
-      "type": "array", "minItems": 128, "maxItems": 128,
-      "items": {"$ref": "#/$defs/prediction"}
+      "type": "array",
+      "minItems": 128,
+      "maxItems": 128,
+      "items": {
+        "$ref": "#/$defs/prediction"
+      }
     },
     "path_predictions": {
-      "type": "array", "minItems": 32, "maxItems": 32,
-      "items": {"$ref": "#/$defs/prediction"}
+      "type": "array",
+      "minItems": 32,
+      "maxItems": 32,
+      "items": {
+        "$ref": "#/$defs/prediction"
+      }
     },
     "missing": {
       "type": "object",
-      "required": ["games_missing_pressure", "games_missing_market", "games_missing_any_prediction", "missing_core_rows", "missing_path_rows", "missing_prediction_rows", "counts"],
+      "required": [
+        "games_missing_pressure",
+        "games_missing_market",
+        "games_missing_any_prediction",
+        "missing_core_rows",
+        "missing_path_rows",
+        "missing_prediction_rows",
+        "counts"
+      ],
       "properties": {
-        "games_missing_pressure": {"type": "array", "items": {"type": "string"}},
-        "games_missing_market": {"type": "array", "items": {"type": "string"}},
-        "games_missing_any_prediction": {"type": "array", "items": {"type": "string"}},
-        "missing_core_rows": {"type": "integer", "minimum": 0},
-        "missing_path_rows": {"type": "integer", "minimum": 0},
-        "missing_prediction_rows": {"type": "integer", "minimum": 0},
-        "counts": {"type": "object"}
+        "games_missing_pressure": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "games_missing_market": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "games_missing_any_prediction": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "missing_core_rows": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "missing_path_rows": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "missing_prediction_rows": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "counts": {
+          "type": "object"
+        }
       }
     },
     "capture": {
       "type": "object",
-      "required": ["command", "captured_at_utc", "cutoff_utc", "input_sources"],
+      "required": [
+        "command",
+        "captured_at_utc",
+        "cutoff_utc",
+        "input_sources"
+      ],
       "properties": {
-        "command": {"type": "array", "minItems": 1, "items": {"type": "string"}},
-        "captured_at_utc": {"type": "string", "format": "date-time"},
-        "cutoff_utc": {"type": "string", "format": "date-time"},
+        "command": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "captured_at_utc": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "cutoff_utc": {
+          "type": "string",
+          "format": "date-time"
+        },
         "input_sources": {
-          "type": "array", "minItems": 1,
+          "type": "array",
+          "minItems": 1,
           "items": {
             "type": "object",
-            "required": ["role", "filename", "sha256", "bytes"],
+            "required": [
+              "role",
+              "filename",
+              "sha256",
+              "bytes"
+            ],
             "properties": {
-              "role": {"type": "string"}, "filename": {"type": "string"},
-              "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
-              "bytes": {"type": "integer", "minimum": 0}
+              "role": {
+                "type": "string"
+              },
+              "filename": {
+                "type": "string"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 0
+              }
             }
           }
+        }
+      }
+    },
+    "market": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "document_timestamp_utc",
+        "source",
+        "role"
+      ],
+      "properties": {
+        "document_timestamp_utc": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "enum": [
+            "monday",
+            "early",
+            "late"
+          ]
         }
       }
     }
   },
   "$defs": {
     "prediction": {
-      "type": "object", "additionalProperties": false,
-      "required": ["game_id", "model", "mode", "p", "side", "status", "missing_reason"],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "game_id",
+        "model",
+        "mode",
+        "p",
+        "side",
+        "status",
+        "missing_reason"
+      ],
       "properties": {
-        "game_id": {"type": "string", "pattern": "^2026_(17|18)_[A-Z]{2,3}_[A-Z]{2,3}$"},
-        "model": {"enum": ["movement", "market_trenches", "market_disruption", "market_agreement_only", "path"]},
-        "mode": {"enum": ["full", "select"]},
-        "p": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
-        "side": {"enum": ["HOME", "AWAY", "PASS", "MISSING"]},
-        "status": {"const": "NO BET"},
-        "missing_reason": {"type": ["string", "null"]}
+        "game_id": {
+          "type": "string",
+          "pattern": "^2026_(17|18)_[A-Z]{2,3}_[A-Z]{2,3}$"
+        },
+        "model": {
+          "enum": [
+            "movement",
+            "market_trenches",
+            "market_disruption",
+            "market_agreement_only",
+            "path"
+          ]
+        },
+        "mode": {
+          "enum": [
+            "full",
+            "select"
+          ]
+        },
+        "p": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "side": {
+          "enum": [
+            "HOME",
+            "AWAY",
+            "PASS",
+            "MISSING"
+          ]
+        },
+        "status": {
+          "const": "NO BET"
+        },
+        "missing_reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
       }
     }
   }

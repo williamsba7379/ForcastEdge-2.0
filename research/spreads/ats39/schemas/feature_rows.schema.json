@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://forecastedge.local/ats39/feature_rows.schema.json",
+  "title": "ATS 3.9.1 Original Football Feature Rows",
+  "description": "Research only NO BET. Six original feature blocks; missing blocks carry explicit reasons and are never zero-filled. Canonical validator: ats39.features.validate_feature_doc.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "version",
+    "status",
+    "research_only",
+    "synthetic_only",
+    "season",
+    "week",
+    "cutoff_utc",
+    "market_documents",
+    "rows"
+  ],
+  "properties": {
+    "version": {
+      "const": "ats391-feature-rows-1.1"
+    },
+    "status": {
+      "const": "NO BET"
+    },
+    "research_only": {
+      "const": true
+    },
+    "synthetic_only": {
+      "type": "boolean"
+    },
+    "season": {
+      "const": 2026
+    },
+    "week": {
+      "enum": [
+        16,
+        17,
+        18
+      ]
+    },
+    "cutoff_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "market_documents": {
+      "type": "object"
+    },
+    "rows": {
+      "type": "array",
+      "minItems": 16,
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": [
+          "game",
+          "season",
+          "week",
+          "q",
+          "x",
+          "blocks_present",
+          "missing_blocks"
+        ],
+        "properties": {
+          "game": {
+            "type": "string",
+            "pattern": "^2026_(16|17|18)_[A-Z]{2,3}_[A-Z]{2,3}$"
+          },
+          "season": {
+            "const": 2026
+          },
+          "week": {
+            "enum": [
+              16,
+              17,
+              18
+            ]
+          },
+          "q": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "x": {
+            "type": "object"
+          },
+          "blocks_present": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "missing_blocks": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  }
+}

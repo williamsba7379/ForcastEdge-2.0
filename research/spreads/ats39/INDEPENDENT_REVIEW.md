@@ -82,3 +82,12 @@ Please state clearly whether:
 7. any blocking issue remains before the Week 17 cutoff.
 
 **Maintain NO BET. Do not activate, promote, train models or modify algorithms/thresholds.**
+
+
+## ATS 3.9.1 review notes
+
+- `model_runner.py` intentionally contains the only bridge to pinned upstream football implementations. It executes the unmodified pinned `ats34.models.fit_predict`, `ats31.models.build` and `ats3.models.fit` in an isolated temporary package, and verifies all 36 pinned hashes before execution. This is deterministic reproduction on frozen historical rows through 2026 Week 14, not retraining, new-outcome use, or an algorithm/threshold change. `verify._check_training_calls()` still confirms that no ATS 3.9 observation-layer module imports upstream code or calls `.fit`/`.fit_predict` directly.
+- NumPy is required only for this locked-model execution and rehearsal (`requirements-ats39.txt`, pinned `numpy==2.3.5`). Data-quality, market, collection and availability modules use the standard library.
+- Independent human review of raw evidence is NOT_PERFORMED in this research branch; evidence is deterministic and machine-verifiable.
+- Live availability is time-sensitive. The saved `results/availability_probe.json` is evidence for the recorded probe time only; future capture requires re-probing and lifting all blockers in `GO_NO_GO.md`.
+- No confirmatory or betting claim is made; NO BET is maintained throughout.

@@ -14,6 +14,7 @@ from .protocol import (
     CUTOFFS_UTC,
     FROZEN_INPUT_VERSION,
     FROZEN_OUTPUT_VERSION,
+    MARKET_ROLES,
     MODELS,
     MODES,
     PATH_MODEL,
@@ -29,6 +30,8 @@ from .protocol import (
 PACKAGE = Path(__file__).resolve().parent
 OUTPUT_SCHEMA_PATH = PACKAGE / "schemas" / "frozen_output.schema.json"
 INPUT_SCHEMA_PATH = PACKAGE / "schemas" / "frozen_model_outputs_input.schema.json"
+MARKET_SCHEMA_PATH = PACKAGE / "schemas" / "market_snapshot.schema.json"
+FEATURE_SCHEMA_PATH = PACKAGE / "schemas" / "feature_rows.schema.json"
 GAME_ID_RE = re.compile(r"^2026_(17|18)_([A-Z]{2,3})_([A-Z]{2,3})$")
 HEX40_RE = re.compile(r"^[0-9a-f]{40}$")
 HEX64_RE = re.compile(r"^[0-9a-f]{64}$")
@@ -94,6 +97,8 @@ def _validate_game(game, season, week):
         _require(game.get("market_line") is None, gid + " missing market line must be null")
         _require(game.get("home_price") is None and game.get("away_price") is None,
                  gid + " missing market prices must be null")
+    _require_timestamp(game.get("market_captured_at_utc"), gid + " market_captured_at_utc")
+    _require(game["market_captured_at_utc"] != "", gid + " market_captured_at_utc required")
     pressure = game.get("pressure")
     _require(isinstance(pressure, dict), gid + " pressure must be an object")
     status = pressure.get("status")
@@ -236,6 +241,27 @@ def validate_frozen_output(doc, require_missing_summary=True):
         games_by_id[gid] = g
     first_kickoff = min(parse_utc(g["kickoff_utc"]) for g in games)
     _require(captured < first_kickoff, "capture time must be before the first kickoff")
+    market = doc.get("market")
+    _require(isinstance(market, dict), "market provenance block required")
+    _require(isinstance(market.get("source"), str) and market["source"].strip(),
+             "market.source documentation required")
+    _require(market.get("role") in MARKET_ROLES, "market.role must be monday, early or late")
+    market_doc_ts = _require_timestamp(
+        market.get("document_timestamp_utc"), "market.document_timestamp_utc")
+    _require(market_doc_ts <= captured,
+             "market document timestamp must not be after capture time")
+    _require(market_doc_ts < cutoff,
+             "market document timestamp must be before cutoff")
+    for g in games:
+        row_ts = parse_utc(g["market_captured_at_utc"])
+        _require(row_ts <= market_doc_ts,
+                 "market row timestamp is after market document timestamp: " + g["game_id"])
+        _require(row_ts <= captured,
+                 "market row timestamp is after capture time: " + g["game_id"])
+        _require(row_ts < cutoff,
+                 "market row timestamp must be before cutoff: " + g["game_id"])
+        _require(row_ts < parse_utc(g["kickoff_utc"]),
+                 "market row timestamp must be before kickoff: " + g["game_id"])
     predictions = doc.get("predictions")
     path_predictions = doc.get("path_predictions")
     _validate_prediction_rows(predictions, games_by_id, MODELS, "predictions")
@@ -315,6 +341,8 @@ def schema_hashes():
     return {
         "frozen_output_schema_sha256": sha256_file(OUTPUT_SCHEMA_PATH),
         "frozen_input_schema_sha256": sha256_file(INPUT_SCHEMA_PATH),
+        "market_snapshot_schema_sha256": sha256_file(MARKET_SCHEMA_PATH),
+        "feature_rows_schema_sha256": sha256_file(FEATURE_SCHEMA_PATH),
     }
 
 

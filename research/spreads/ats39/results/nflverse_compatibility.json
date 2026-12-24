@@ -1,0 +1,191 @@
+{
+  "compatible_with_original_football_features": true,
+  "historical_pressure": {
+    "all_exact": true,
+    "matched_csv": "/workspace/chats/7ea56122bc2648ad4a96f3a9/forecastedge-ats38-independent-audit/audit/ats38_independent_football_audit/results/matched_games.csv",
+    "matched_exact": 732,
+    "max_abs_diff": 0.0,
+    "mismatches": [],
+    "rows_checked": 732,
+    "strict_no_missing_to_zero": true,
+    "version": "ats391-pressure-verification-1.1",
+    "window": 16
+  },
+  "no_missing_to_zero_in_prospective_pressure": true,
+  "qb_columns": {
+    "2022": {
+      "max_qb_week": 22,
+      "max_week": 22,
+      "present": true,
+      "required_columns_missing": []
+    },
+    "2023": {
+      "max_qb_week": 22,
+      "max_week": 22,
+      "present": true,
+      "required_columns_missing": []
+    },
+    "2024": {
+      "max_qb_week": 22,
+      "max_week": 22,
+      "present": true,
+      "required_columns_missing": []
+    },
+    "2025": {
+      "max_qb_week": 22,
+      "max_week": 22,
+      "present": true,
+      "required_columns_missing": []
+    },
+    "2026": {
+      "max_qb_week": 15,
+      "max_week": 15,
+      "present": true,
+      "required_columns_missing": []
+    }
+  },
+  "qb_strict_static_check": {
+    "invalid_qb_rows_total": 515,
+    "note": "historical player files contain blank optional stats on some QB rows; prospective Weeks 17-18 fail closed on invalid required QB rows"
+  },
+  "raw_dir": "ats39/data/raw_stats",
+  "research_only": true,
+  "status": "NO BET",
+  "team_quality": {
+    "compatible_with_original_football_features": true,
+    "compatible_with_original_pressure": true,
+    "duplicate_keys": [],
+    "files": [
+      {
+        "columns": 138,
+        "file": "stats_team_week_2022.csv.gz",
+        "max_week": 22,
+        "min_week": 1,
+        "required_columns_missing": [],
+        "rows": 568,
+        "season_types": [
+          "POST",
+          "REG"
+        ],
+        "year": 2022
+      },
+      {
+        "columns": 102,
+        "file": "stats_team_week_2023.csv.gz",
+        "max_week": 22,
+        "min_week": 1,
+        "required_columns_missing": [],
+        "rows": 570,
+        "season_types": [
+          "POST",
+          "REG"
+        ],
+        "year": 2023
+      },
+      {
+        "columns": 102,
+        "file": "stats_team_week_2024.csv.gz",
+        "max_week": 22,
+        "min_week": 1,
+        "required_columns_missing": [],
+        "rows": 570,
+        "season_types": [
+          "POST",
+          "REG"
+        ],
+        "year": 2024
+      },
+      {
+        "columns": 138,
+        "file": "stats_team_week_2025.csv.gz",
+        "max_week": 22,
+        "min_week": 1,
+        "required_columns_missing": [],
+        "rows": 570,
+        "season_types": [
+          "POST",
+          "REG"
+        ],
+        "year": 2025
+      },
+      {
+        "columns": 138,
+        "file": "stats_team_week_2026.csv.gz",
+        "max_week": 15,
+        "min_week": 1,
+        "required_columns_missing": [],
+        "rows": 448,
+        "season_types": [
+          "REG"
+        ],
+        "year": 2026
+      }
+    ],
+    "invalid_row_count": 0,
+    "invalid_rows": [],
+    "max_week_by_year": {
+      "2022": 22,
+      "2023": 22,
+      "2024": 22,
+      "2025": 22,
+      "2026": 15
+    },
+    "missing_columns": [],
+    "ok": true,
+    "pressure_required_fields": [
+      "attempts",
+      "sacks_suffered",
+      "def_sacks",
+      "def_qb_hits"
+    ],
+    "raw_dir": "ats39/data/raw_stats",
+    "required_fields": [
+      "attempts",
+      "sacks_suffered",
+      "sack_yards_lost",
+      "passing_epa",
+      "carries",
+      "rushing_yards",
+      "rushing_epa",
+      "passing_interceptions",
+      "rushing_fumbles_lost",
+      "receiving_fumbles_lost",
+      "def_tackles_for_loss",
+      "def_interceptions",
+      "def_fumbles_forced",
+      "def_sacks",
+      "def_qb_hits"
+    ],
+    "rows_loaded": 2622,
+    "strict_no_missing_to_zero": true,
+    "valid_rate_rows": 2622,
+    "version": "ats391-team-stats-quality-1.0"
+  },
+  "version": "ats391-nflverse-compatibility-1.1",
+  "week16_all_six_feature_blocks": {
+    "all_exact": true,
+    "block_exact_rows": {
+      "agreement": 16,
+      "core": 16,
+      "disruption": 16,
+      "movement": 16,
+      "path": 16,
+      "trenches": 16
+    },
+    "blocks_checked": 96,
+    "max_abs_diff": 0.0,
+    "mismatches": [],
+    "rows_checked": 16,
+    "version": "ats391-week16-feature-verification-1.1"
+  },
+  "week16_pressure": {
+    "all_exact": true,
+    "matched_exact": 16,
+    "max_abs_diff": 0.0,
+    "mismatches": [],
+    "rows_checked": 16,
+    "strict_no_missing_to_zero": true,
+    "version": "ats391-week16-pressure-verification-1.1",
+    "window": 16
+  }
+}

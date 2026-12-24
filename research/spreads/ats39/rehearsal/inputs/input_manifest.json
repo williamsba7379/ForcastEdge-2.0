@@ -1,48 +1,132 @@
 {
   "deliberate_missing": {
-    "week18_prediction": {
-      "game_id": "2026_18_ATL_CAR",
-      "model": "market_disruption",
-      "modes": [
-        "full",
-        "select"
-      ]
-    },
-    "week18_pressure": "ARI Week 17 synthetic raw-stat row is omitted, so affected Week 18 games must mark pressure missing without backfill."
+    "week18_pressure_and_feature_blocks": "ARI Week 17 synthetic team and QB rows are omitted, so affected Week 18 games must mark pressure, trenches, disruption and agreement missing without backfill."
   },
   "files": {
     "finals_week17_18_synthetic.json": {
       "bytes": 5025,
       "sha256": "e21b721d002f63745882db230a32e2077fd8d08aa8ed42bdb49563a8695440c2"
     },
-    "week17_frozen_outputs_synthetic.json": {
-      "bytes": 27162,
-      "sha256": "e3e728115e46c2feda543ee083b22b594a9f5d584131faf46aa6df1ab782266b"
+    "input_manifest.json": {
+      "bytes": 2925,
+      "sha256": "a7b60dafc83832ba79dc316d3b4ac580f1fb166ad667e630289d6f67824dfc14"
     },
-    "week17_market_synthetic.json": {
-      "bytes": 3709,
-      "sha256": "9ab97ffb20a39edfe489436c5aefe707378973a25d01b109ddab0c7d9bc8e094"
+    "schedule_history_synthetic.json": {
+      "bytes": 41058,
+      "sha256": "e4eb9347b41d3377632463385275d384f34e791033cdb75ba7a503f67679380c"
+    },
+    "week17_features_synthetic.json": {
+      "bytes": 30186,
+      "sha256": "b6817fdf0f441c73c7f1ebae37b187567bafd4b01ec42fe74457e7fe2a1f2f42"
+    },
+    "week17_frozen_outputs_synthetic.json": {
+      "bytes": 35486,
+      "sha256": "e4507af5b78027587e93a59a90138110fb32473c8aeb2e6befad10abfba4a358"
+    },
+    "week17_market_early_synthetic.json": {
+      "bytes": 6730,
+      "sha256": "17c24ec801f037793763ce892dc5424e9b1ac9d28a556ed5f874470e3433f00c"
+    },
+    "week17_market_late_synthetic.json": {
+      "bytes": 6729,
+      "sha256": "66dc5eecbc372ba080bdd4b40c603c3d9eb253265f0f55d1e2b8c24accef132b"
+    },
+    "week17_market_monday_synthetic.json": {
+      "bytes": 6730,
+      "sha256": "fef4134fb253590cdc51cb49baaeb323da2180c0096f57a0654d83d9e9633484"
+    },
+    "week18_features_synthetic.json": {
+      "bytes": 28913,
+      "sha256": "f99b43003779f2d9430e1e66773b6ee44a5a4dba31e610c006e4df31194b11dd"
     },
     "week18_frozen_outputs_synthetic.json": {
-      "bytes": 26818,
-      "sha256": "78bddd5b346cd55144c95d11295732aa37e1df1e76c04a9b83abfe75dffaea4c"
+      "bytes": 36470,
+      "sha256": "19fe6e02560de5f9dfd3394b36841306ea1da0dfe52c0660c152b065d0e340cb"
     },
-    "week18_market_synthetic.json": {
-      "bytes": 3709,
-      "sha256": "c17315b9ee62c3c8c499e89ee1dcb3fdf62b71a8467f14262ae0b9d637a5fe10"
+    "week18_market_early_synthetic.json": {
+      "bytes": 6730,
+      "sha256": "8c8b79209b94ab44588581f00175318d48303450e5843a7433b422944b27ea95"
+    },
+    "week18_market_late_synthetic.json": {
+      "bytes": 6729,
+      "sha256": "67c9a84e8bd562e7364734c34d31b279900448fe5d5fbafc334aebd0144eb3c0"
+    },
+    "week18_market_monday_synthetic.json": {
+      "bytes": 6730,
+      "sha256": "22d8e78b5899a4069b95f1b5b13a2b49eeba43573d6392259d99b85d027edec7"
     }
   },
-  "raw_stats_base_2026_rows": 448,
+  "market_paths": {
+    "17": {
+      "early": "week17_market_early_synthetic.json",
+      "late": "week17_market_late_synthetic.json",
+      "monday": "week17_market_monday_synthetic.json"
+    },
+    "18": {
+      "early": "week18_market_early_synthetic.json",
+      "late": "week18_market_late_synthetic.json",
+      "monday": "week18_market_monday_synthetic.json"
+    }
+  },
+  "raw_stats_files": {
+    "stats_player_week_2022.csv.gz": {
+      "bytes": 1241009,
+      "sha256": "301d317fd7f186ff86abb31fb603180aa3332fade9ba7ce2999e267723927140"
+    },
+    "stats_player_week_2023.csv.gz": {
+      "bytes": 1168901,
+      "sha256": "2d29133e90f92c8b66723c9ba66e7976e331885933040e74530a76b1c4fd115c"
+    },
+    "stats_player_week_2024.csv.gz": {
+      "bytes": 1176388,
+      "sha256": "6c3e4ff2648bd388d404ba34ffbb6d9714b677782f230585ba4975868131f7f5"
+    },
+    "stats_player_week_2025.csv.gz": {
+      "bytes": 1262001,
+      "sha256": "f1d4ae78726f8164b13ad60d1ee8c264753d92d266dc1f2f45a6086c0a21816a"
+    },
+    "stats_player_week_2026.csv.gz": {
+      "bytes": 956656,
+      "sha256": "2ba5ec3d7aa95cf544acb6509ab8da014e238f025b6302fbe1e927397486e558"
+    },
+    "stats_team_week_2022.csv.gz": {
+      "bytes": 76557,
+      "sha256": "93a2c7c5489e49b1e29c6fd47134b7bb08f36d87d124688a32e5f0d950ea716d"
+    },
+    "stats_team_week_2023.csv.gz": {
+      "bytes": 62155,
+      "sha256": "21de2fbd591f96e0a955c5dcc92eda92ae0b721c202e58d893d4391e65c410a2"
+    },
+    "stats_team_week_2024.csv.gz": {
+      "bytes": 61600,
+      "sha256": "362969b31b4b327664ef8d3189d8133d646e67e677bd79281098f80402bfeffb"
+    },
+    "stats_team_week_2025.csv.gz": {
+      "bytes": 76538,
+      "sha256": "ba9146b80301433caed848df7d03d53efd47607493c96971108eb29ade6af947"
+    },
+    "stats_team_week_2026.csv.gz": {
+      "bytes": 60534,
+      "sha256": "2fe46fc8f8a9479d2957f82a2af44b53bfad73bef67fdb736c68ed0d36fdf69c"
+    }
+  },
+  "raw_stats_summary": {
+    "deliberate_missing": "ARI Week 17 team and QB rows omitted",
+    "player_base_2026_rows": 15504,
+    "player_synthetic_extra_rows": 543,
+    "team_base_2026_rows": 448,
+    "team_synthetic_extra_rows": 63
+  },
   "raw_stats_synthetic_dir": "rehearsal/inputs/raw_stats_synthetic",
-  "raw_stats_synthetic_extra_rows": 63,
+  "schedule_history_games": 256,
   "schedule_reference": {
-    "note": "Real 2026 Weeks 17-18 teams/kickoffs from 28c007a raw nfldata snapshot; market lines and scores are synthetic.",
+    "note": "Real 2026 Weeks 17-18 teams/kickoffs from frozen schedule reference; market lines and scores are synthetic.",
     "path": "data/schedule_2026_weeks17_18.json",
     "sha256": "c36bbaf662b5dea5754f70bd6cd33dbbbfd72ae4bb2419fb2af6243399dd99fa"
   },
   "source_commit_is_git_commit": false,
   "synthetic_only": true,
   "synthetic_source_commit": "6ef94b606c5ab3216d59e4c0b959c577d7807208",
-  "version": "ats39-rehearsal-inputs-1.0",
-  "warning": "All market lines, frozen outputs, final scores and Week 16-17 raw-stat extension rows are synthetic rehearsal data, not real observations or predictions."
+  "version": "ats391-rehearsal-inputs-1.1",
+  "warning": "All market lines, raw team/player extension rows and final scores are synthetic rehearsal data, not real observations or predictions. Real schedule teams/kickoffs and historical 2022-2025/2026 Week 1-15 stats are frozen references."
 }

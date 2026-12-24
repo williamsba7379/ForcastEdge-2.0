@@ -13,7 +13,7 @@
     "--schedule",
     "ats39/data/schedule_2026_weeks17_18.json",
     "--market",
-    "ats39/rehearsal/inputs/week17_market_synthetic.json",
+    "ats39/rehearsal/inputs/week17_market_late_synthetic.json",
     "--frozen-output",
     "ats39/rehearsal/inputs/week17_frozen_outputs_synthetic.json",
     "--raw-stats-dir",
@@ -29,21 +29,21 @@
     "ats39/rehearsal/artifacts/week17_capture"
   ],
   "cutoff_utc": "2026-12-30T16:00:00.000Z",
-  "frozen_output_bytes": 44347,
-  "frozen_output_sha256": "7991c108ae61a6332b6ed7a38a6a965da3c68d32485b864c2e3956426f74bddd",
-  "implementation_manifest_sha256": "aea2e17b13671bfd479c5e59dc1168cb91da56c2f7f616f6aa68ec04600ecdce",
+  "frozen_output_bytes": 47975,
+  "frozen_output_sha256": "35122c839d842b3d2ff35693a0f130e920f6eea58854754b7dfb7f6df9a7ef20",
+  "implementation_manifest_sha256": "6bba89ef2475d2b93b710cc1e3b127d2d3d6f8ba76ca6dabc266b580bd87884e",
   "input_sources": [
     {
-      "bytes": 27162,
+      "bytes": 35486,
       "filename": "sources/frozen_model_outputs.json",
       "role": "frozen_model_outputs",
-      "sha256": "e3e728115e46c2feda543ee083b22b594a9f5d584131faf46aa6df1ab782266b"
+      "sha256": "e4507af5b78027587e93a59a90138110fb32473c8aeb2e6befad10abfba4a358"
     },
     {
-      "bytes": 3709,
+      "bytes": 6729,
       "filename": "sources/market.json",
       "role": "market",
-      "sha256": "9ab97ffb20a39edfe489436c5aefe707378973a25d01b109ddab0c7d9bc8e094"
+      "sha256": "66dc5eecbc372ba080bdd4b40c603c3d9eb253265f0f55d1e2b8c24accef132b"
     },
     {
       "bytes": 76557,
@@ -73,7 +73,7 @@
       "bytes": 60534,
       "filename": "sources/raw_stats/stats_team_week_2026.csv.gz",
       "role": "raw_stats",
-      "sha256": "86959367506ef2d878c95c316ec23d4da529f244cd1f2401ecd5a02450d05a5e"
+      "sha256": "2fe46fc8f8a9479d2957f82a2af44b53bfad73bef67fdb736c68ed0d36fdf69c"
     },
     {
       "bytes": 13372,
@@ -82,6 +82,9 @@
       "sha256": "c36bbaf662b5dea5754f70bd6cd33dbbbfd72ae4bb2419fb2af6243399dd99fa"
     }
   ],
+  "market_document_timestamp_utc": "2026-12-29T17:55:00.000Z",
+  "market_role": "late",
+  "market_timestamp_required": true,
   "missing_counts": {
     "captured_games": 16,
     "core_prediction_rows": 128,
@@ -140,13 +143,15 @@
   "primary_validation_untouched": true,
   "research_only": true,
   "schema_hashes": {
-    "frozen_input_schema_sha256": "3c2416cc75dadb665272833c8366e926ab8f4af7a8ef35768d620f1e4f4f4465",
-    "frozen_output_schema_sha256": "aade84ea83537227c40b7f73799188fd4a7db43b962d8bb6d245778d85238b87"
+    "feature_rows_schema_sha256": "faa6251614ba806773bdaf59ac6617ad6c794e9e36f84d182bd48ad3d6f1ddc0",
+    "frozen_input_schema_sha256": "0f02de5a08b3aee7856e4d2a76ab218828b5cd5e1d70856d4ebb668611da22d3",
+    "frozen_output_schema_sha256": "86bcfb8bb71c58a30c31c9f9ad54c3345878780ef4d0dcfc8c76406833d49bc4",
+    "market_snapshot_schema_sha256": "deca6ee5e0abc298cb46fe251db501565f38a56723f5fcc90c0af0762cf32ccb"
   },
   "season": 2026,
   "source_commit": "6ef94b606c5ab3216d59e4c0b959c577d7807208",
   "status": "NO BET",
   "synthetic_only": true,
-  "version": "ats39-capture-manifest-1.0",
+  "version": "ats391-capture-manifest-1.1",
   "week": 17
 }

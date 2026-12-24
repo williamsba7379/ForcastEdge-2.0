@@ -1,154 +1,239 @@
 {
   "captured_at_utc": "2027-01-05T17:55:00.000Z",
+  "cutoff_utc": "2027-01-06T16:00:00.000Z",
   "games": [
     {
       "away": "ATL",
       "away_price": -110,
+      "away_qb_id": "00-SYN-ATL",
+      "captured_at_utc": "2027-01-05T17:55:00.000Z",
       "game_id": "2026_18_ATL_CAR",
+      "gameday": "2027-01-10",
       "home": "CAR",
       "home_price": -110,
+      "home_qb_id": "00-SYN-CAR",
       "kickoff_utc": "2027-01-10T18:00:00.000Z",
-      "market_line": 2.5
+      "market_line": 2.5,
+      "market_status": "ok"
     },
     {
       "away": "CHI",
       "away_price": -115,
+      "away_qb_id": "00-SYN-CHI",
+      "captured_at_utc": "2027-01-05T17:55:00.000Z",
       "game_id": "2026_18_CHI_MIN",
+      "gameday": "2027-01-10",
       "home": "MIN",
       "home_price": -105,
+      "home_qb_id": "00-SYN-MIN",
       "kickoff_utc": "2027-01-10T18:00:00.000Z",
-      "market_line": -6.5
+      "market_line": -6.5,
+      "market_status": "ok"
     },
     {
       "away": "CLE",
       "away_price": -108,
+      "away_qb_id": "00-SYN-CLE",
+      "captured_at_utc": "2027-01-05T17:55:00.000Z",
       "game_id": "2026_18_CLE_CIN",
+      "gameday": "2027-01-10",
       "home": "CIN",
       "home_price": -112,
+      "home_qb_id": "00-SYN-CIN",
       "kickoff_utc": "2027-01-10T18:00:00.000Z",
-      "market_line": 1.5
+      "market_line": 1.5,
+      "market_status": "ok"
     },
     {
       "away": "DAL",
       "away_price": -112,
+      "away_qb_id": "00-SYN-DAL",
+      "captured_at_utc": "2027-01-05T17:55:00.000Z",
       "game_id": "2026_18_DAL_WAS",
+      "gameday": "2027-01-10",
       "home": "WAS",
       "home_price": -108,
+      "home_qb_id": "00-SYN-WAS",
       "kickoff_utc": "2027-01-10T18:00:00.000Z",
-      "market_line": 8.5
+      "market_line": 8.5,
+      "market_status": "ok"
     },
     {
       "away": "DET",
       "away_price": -105,
+      "away_qb_id": "00-SYN-DET",
+      "captured_at_utc": "2027-01-05T17:55:00.000Z",
       "game_id": "2026_18_DET_GB",
+      "gameday": "2027-01-10",
       "home": "GB",
       "home_price": -115,
+      "home_qb_id": "00-SYN-GB",
       "kickoff_utc": "2027-01-10T18:00:00.000Z",
-      "market_line": -2.5
+      "market_line": -2.5,
+      "market_status": "ok"
     },
     {
       "away": "JAX",
       "away_price": -110,
+      "away_qb_id": "00-SYN-JAX",
+      "captured_at_utc": "2027-01-05T17:55:00.000Z",
       "game_id": "2026_18_JAX_IND",
+      "gameday": "2027-01-10",
       "home": "IND",
       "home_price": -110,
+      "home_qb_id": "00-SYN-IND",
       "kickoff_utc": "2027-01-10T18:00:00.000Z",
-      "market_line": 6.5
+      "market_line": 6.5,
+      "market_status": "ok"
     },
     {
       "away": "LAC",
       "away_price": -114,
+      "away_qb_id": "00-SYN-LAC",
+      "captured_at_utc": "2027-01-05T17:55:00.000Z",
       "game_id": "2026_18_LAC_DEN",
+      "gameday": "2027-01-10",
       "home": "DEN",
       "home_price": -106,
+      "home_qb_id": "00-SYN-DEN",
       "kickoff_utc": "2027-01-10T18:00:00.000Z",
-      "market_line": -1.5
+      "market_line": -1.5,
+      "market_status": "ok"
     },
     {
       "away": "LV",
       "away_price": -106,
+      "away_qb_id": "00-SYN-LV",
+      "captured_at_utc": "2027-01-05T17:55:00.000Z",
       "game_id": "2026_18_LV_KC",
+      "gameday": "2027-01-10",
       "home": "KC",
       "home_price": -114,
+      "home_qb_id": "00-SYN-KC",
       "kickoff_utc": "2027-01-10T18:00:00.000Z",
-      "market_line": -8.5
+      "market_line": -8.5,
+      "market_status": "ok"
     },
     {
       "away": "MIA",
       "away_price": -110,
+      "away_qb_id": "00-SYN-MIA",
+      "captured_at_utc": "2027-01-05T17:55:00.000Z",
       "game_id": "2026_18_MIA_NE",
+      "gameday": "2027-01-10",
       "home": "NE",
       "home_price": -110,
+      "home_qb_id": "00-SYN-NE",
       "kickoff_utc": "2027-01-10T18:00:00.000Z",
-      "market_line": 2.5
+      "market_line": 2.5,
+      "market_status": "ok"
     },
     {
       "away": "NYJ",
       "away_price": -115,
+      "away_qb_id": "00-SYN-NYJ",
+      "captured_at_utc": "2027-01-05T17:55:00.000Z",
       "game_id": "2026_18_NYJ_BUF",
+      "gameday": "2027-01-10",
       "home": "BUF",
       "home_price": -105,
+      "home_qb_id": "00-SYN-BUF",
       "kickoff_utc": "2027-01-10T18:00:00.000Z",
-      "market_line": -6.5
+      "market_line": -6.5,
+      "market_status": "ok"
     },
     {
       "away": "PHI",
       "away_price": -108,
+      "away_qb_id": "00-SYN-PHI",
+      "captured_at_utc": "2027-01-05T17:55:00.000Z",
       "game_id": "2026_18_PHI_NYG",
+      "gameday": "2027-01-10",
       "home": "NYG",
       "home_price": -112,
+      "home_qb_id": "00-SYN-NYG",
       "kickoff_utc": "2027-01-10T18:00:00.000Z",
-      "market_line": 1.5
+      "market_line": 1.5,
+      "market_status": "ok"
     },
     {
       "away": "PIT",
       "away_price": -112,
+      "away_qb_id": "00-SYN-PIT",
+      "captured_at_utc": "2027-01-05T17:55:00.000Z",
       "game_id": "2026_18_PIT_BAL",
+      "gameday": "2027-01-10",
       "home": "BAL",
       "home_price": -108,
+      "home_qb_id": "00-SYN-BAL",
       "kickoff_utc": "2027-01-10T18:00:00.000Z",
-      "market_line": 8.5
+      "market_line": 8.5,
+      "market_status": "ok"
     },
     {
       "away": "SEA",
       "away_price": -105,
+      "away_qb_id": "00-SYN-SEA",
+      "captured_at_utc": "2027-01-05T17:55:00.000Z",
       "game_id": "2026_18_SEA_LA",
+      "gameday": "2027-01-10",
       "home": "LA",
       "home_price": -115,
+      "home_qb_id": "00-SYN-LA",
       "kickoff_utc": "2027-01-10T18:00:00.000Z",
-      "market_line": -2.5
+      "market_line": -2.5,
+      "market_status": "ok"
     },
     {
       "away": "SF",
       "away_price": -110,
+      "away_qb_id": "00-SYN-SF",
+      "captured_at_utc": "2027-01-05T17:55:00.000Z",
       "game_id": "2026_18_SF_ARI",
+      "gameday": "2027-01-10",
       "home": "ARI",
       "home_price": -110,
+      "home_qb_id": "00-SYN-ARI",
       "kickoff_utc": "2027-01-10T18:00:00.000Z",
-      "market_line": 6.5
+      "market_line": 6.5,
+      "market_status": "ok"
     },
     {
       "away": "TB",
       "away_price": -114,
+      "away_qb_id": "00-SYN-TB",
+      "captured_at_utc": "2027-01-05T17:55:00.000Z",
       "game_id": "2026_18_TB_NO",
+      "gameday": "2027-01-10",
       "home": "NO",
       "home_price": -106,
+      "home_qb_id": "00-SYN-NO",
       "kickoff_utc": "2027-01-10T18:00:00.000Z",
-      "market_line": -1.5
+      "market_line": -1.5,
+      "market_status": "ok"
     },
     {
       "away": "TEN",
       "away_price": -106,
+      "away_qb_id": "00-SYN-TEN",
+      "captured_at_utc": "2027-01-05T17:55:00.000Z",
       "game_id": "2026_18_TEN_HOU",
+      "gameday": "2027-01-10",
       "home": "HOU",
       "home_price": -114,
+      "home_qb_id": "00-SYN-HOU",
       "kickoff_utc": "2027-01-10T18:00:00.000Z",
-      "market_line": -8.5
+      "market_line": -8.5,
+      "market_status": "ok"
     }
   ],
+  "research_only": true,
+  "role": "late",
   "season": 2026,
+  "source": "SYNTHETIC rehearsal market snapshot; NOT real market data",
+  "source_commit": null,
+  "status": "NO BET",
   "synthetic_only": true,
-  "version": "ats39-rehearsal-market-1.0",
-  "warning": "SYNTHETIC rehearsal market snapshot. NOT real market data.",
+  "version": "ats391-market-snapshot-1.1",
   "week": 18
 }

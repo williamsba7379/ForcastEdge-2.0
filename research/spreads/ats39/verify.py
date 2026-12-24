@@ -7,10 +7,14 @@ import json
 from pathlib import Path
 
 from .capture import verify_bundle
+from .features import build_features, validate_feature_doc, verify_week16_features
 from .historical import DEFAULT_FIXTURE, DEFAULT_RAW, grade_historical_fixture
+from .model_runner import verify_week16_predictions
+from .nflverse import check_feature_compatibility
 from .pins import load_manifest, sha256_file, verify_pin_manifest
-from .pressure import verify_historical_pressure, verify_week16_pressure
-from .protocol import CUTOFFS_UTC, MODELS, PATH_MODEL, STATUS_NO_BET
+from .pressure import (validate_team_stats, verify_historical_pressure,
+                       verify_week16_pressure)
+from .protocol import CUTOFFS_UTC, MODELS, PATH_MODEL, STATUS_NO_BET, parse_utc
 from .schema import schema_hashes, validate_frozen_output
 
 PACKAGE = Path(__file__).resolve().parent
@@ -24,6 +28,10 @@ REQUIRED_DOCS = (
     "FROZEN_OUTPUT_SCHEMA.md",
     "INDEPENDENT_REVIEW.md",
     "EVIDENCE.md",
+    "FOOTBALL_DATA_QUALITY.md",
+    "NFLVERSE_COLLECTION.md",
+    "AVAILABILITY_AND_REHEARSAL.md",
+    "GO_NO_GO.md",
 )
 
 TRAINING_MODULE_PREFIXES = ("ats2", "ats3", "ats31", "ats32", "ats33", "ats34", "ats36", "ats37", "ats38")
@@ -104,9 +112,110 @@ def run_verification():
         "no_confirmatory_claims": hist["no_confirmatory_claims"],
         "path_separate": hist["path_separate"],
     }
+    # ATS 3.9.1: exact Week 16 six-block features and frozen prediction reproduction.
+    fixture16 = json.loads((PACKAGE / "data" / "week16_reference" / "week16_feature_inputs.json").read_text(encoding="utf-8"))
+    feature16 = build_features(
+        2026, 16, fixture16["schedule"], fixture16["markets"],
+        PACKAGE / "data" / "raw_stats", fixture16["schedule_history"]["games"],
+        parse_utc(fixture16["reference_cutoff_utc"]), synthetic_only=False,
+        allow_historical_week16=True)
+    validate_feature_doc(feature16, 2026, 16)
+    feat16_check = verify_week16_features(
+        feature16, PACKAGE / "data" / "week16_reference" / "week16_reviewed_feature_rows.json")
+    checks["week16_features_all_six_blocks_exact"] = bool(
+        feat16_check["all_exact"] and feat16_check["rows_checked"] == 16
+        and feat16_check["blocks_checked"] == 96 and feat16_check["max_abs_diff"] == 0.0)
+    details["week16_feature_verification"] = feat16_check
+    pred16 = verify_week16_predictions(
+        PACKAGE / "data" / "week16_reference" / "week16_feature_rows_391.json",
+        PACKAGE / "data" / "week16_reference" / "week16_lock.json",
+        PACKAGE / "data" / "week16_reference" / "week16_path_shadow.json")
+    checks["week16_predictions_128_plus_32_exact"] = bool(
+        pred16["all_exact"] and pred16["core_rows_checked"] == 128
+        and pred16["path_rows_checked"] == 32 and pred16["max_abs_diff"] == 0.0)
+    checks["model_runner_no_retrain_or_threshold_change"] = bool(
+        pred16["no_retraining_or_threshold_change"]
+        and pred16["training_policy"]["new_outcomes_used"] is False
+        and pred16["training_policy"]["frozen_historical_rows_through"] == "2026 Week 14")
+    details["week16_prediction_reproduction"] = pred16
+    # Strict team/player data quality and nflverse compatibility.
+    team_quality = validate_team_stats(PACKAGE / "data" / "raw_stats")
+    checks["team_stats_strict_quality_zero_invalid"] = bool(
+        team_quality.get("ok") and team_quality.get("invalid_row_count") == 0
+        and team_quality.get("strict_no_missing_to_zero") is True)
+    details["team_stats_quality"] = team_quality
+    compat = check_feature_compatibility(PACKAGE / "data" / "raw_stats")
+    checks["nflverse_compatible_with_original_features"] = bool(
+        compat["compatible_with_original_football_features"])
+    details["nflverse_compatibility"] = {
+        "compatible_with_original_football_features": compat["compatible_with_original_football_features"],
+        "team_quality_ok": compat["team_quality"].get("ok"),
+        "week16_pressure_exact": (compat.get("week16_pressure") or {}).get("all_exact"),
+        "historical_pressure_exact": (compat.get("historical_pressure") or {}).get("all_exact"),
+        "week16_all_six_feature_blocks_exact": (compat.get("week16_all_six_feature_blocks") or {}).get("all_exact"),
+    }
+    # Research-only late-season pressure reversal observation.
+    obs_path = PACKAGE / "results" / "pressure_reversal_observation.json"
+    obs = json.loads(obs_path.read_text(encoding="utf-8")) if obs_path.is_file() else None
+    obs_late = (obs or {}).get("windows", {}).get("weeks_17_18_late_season", {})
+    obs_all = (obs or {}).get("windows", {}).get("all_matched_games", {})
+    checks["pressure_reversal_observation_only_preserved"] = bool(
+        obs is not None and obs.get("research_observation_only") is True
+        and obs.get("used_for_model_training") is False
+        and obs.get("used_for_threshold_change") is False
+        and obs.get("used_for_feature_selection") is False
+        and obs_late.get("games") == 62 and obs_late.get("unique_trenches_win_games") == 7
+        and obs_late.get("other_games") == 55
+        and abs(obs_late.get("mean_abs_pressure_difference_unique_minus_other", 0) + 0.14535358167139284) <= 1e-12
+        and abs(obs_all.get("mean_abs_pressure_difference_unique_minus_other", 0) - 0.2770536559040099) <= 1e-12)
+    details["pressure_reversal_observation"] = {
+        "present": obs is not None,
+        "research_observation_only": (obs or {}).get("research_observation_only"),
+        "late_diff": obs_late.get("mean_abs_pressure_difference_unique_minus_other"),
+        "all_diff": obs_all.get("mean_abs_pressure_difference_unique_minus_other"),
+        "used_for_model_training": (obs or {}).get("used_for_model_training"),
+        "used_for_threshold_change": (obs or {}).get("used_for_threshold_change"),
+    }
+    # Published evidence for free collection and live availability probe.
+    coll_path = PACKAGE / "results" / "nflverse_collection.json"
+    coll = json.loads(coll_path.read_text(encoding="utf-8")) if coll_path.is_file() else None
+    checks["nflverse_free_collection_evidence_present"] = bool(
+        coll is not None and coll.get("free_public_source") is True
+        and coll.get("paid_service_used") is False and coll.get("auth_used") is False
+        and coll.get("all_requested_ok") is True and coll.get("all_pinned_hashes_match") is True
+        and coll.get("max_available_team_week", {}).get("2026") is not None)
+    details["nflverse_collection"] = {
+        "present": coll is not None,
+        "all_requested_ok": (coll or {}).get("all_requested_ok"),
+        "all_pinned_hashes_match": (coll or {}).get("all_pinned_hashes_match"),
+        "max_available_team_week": (coll or {}).get("max_available_team_week"),
+    }
+    avail_path = PACKAGE / "results" / "availability_probe.json"
+    avail = json.loads(avail_path.read_text(encoding="utf-8")) if avail_path.is_file() else None
+    checks["availability_go_no_go_evidence_present"] = bool(
+        avail is not None and avail.get("overall_go_no_go") in ("GO", "NO-GO")
+        and set(avail.get("weeks", {})) == {"17", "18"}
+        and avail.get("no_bet") == "NO BET"
+        and all("go_no_go" in avail["weeks"][w] for w in ("17", "18"))
+        and avail.get("no_missing_to_zero_pressure", True) is not False)
+    details["availability_probe"] = {
+        "present": avail is not None,
+        "overall_go_no_go": (avail or {}).get("overall_go_no_go"),
+        "weeks": {w: (avail.get("weeks", {}).get(w) or {}).get("go_no_go")
+                  for w in ("17", "18")} if avail else None,
+        "no_bet": (avail or {}).get("no_bet"),
+        "probed_at_utc": (avail or {}).get("now_utc"),
+    }
     rehearsal_path = PACKAGE / "rehearsal" / "artifacts" / "rehearsal_summary.json"
     rehearsal = json.loads(rehearsal_path.read_text(encoding="utf-8"))
     checks["rehearsal_pass"] = rehearsal.get("status") == "PASS" and rehearsal.get("checks_passed") == rehearsal.get("check_count")
+    run_cmds = [" ".join(r.get("command", [])) for r in rehearsal.get("runs", [])]
+    checks["rehearsal_complete_prediction_to_capture_to_grading"] = bool(
+        any("ats39.features" in c for c in run_cmds)
+        and any("ats39.model_runner predict" in c for c in run_cmds)
+        and any("ats39.capture freeze" in c for c in run_cmds)
+        and any("ats39.grade" in c for c in run_cmds)
+        and all(r.get("returncode") == 0 for r in rehearsal.get("runs", [])))
     checks["rehearsal_synthetic_only"] = rehearsal.get("synthetic_only") is True
     checks["rehearsal_no_bet"] = rehearsal.get("no_bet") == STATUS_NO_BET
     checks["rehearsal_no_2027"] = rehearsal.get("no_2027") is True
@@ -171,7 +280,10 @@ def run_verification():
     command_ok = True
     if (PACKAGE / "README.md").is_file():
         text = (PACKAGE / "README.md").read_text(encoding="utf-8")
-        command_ok = "python -m ats39.capture freeze" in text and "python -m ats39.grade" in text
+        command_ok = all(x in text for x in (
+            "python -m ats39.capture freeze", "python -m ats39.grade",
+            "python -m ats39.features", "python -m ats39.model_runner predict",
+            "python -m ats39.nflverse collect", "python -m ats39.availability probe"))
     checks["exact_commands_documented"] = command_ok
     checks["cutoffs_fixed"] = CUTOFFS_UTC == {
         17: "2026-12-30T16:00:00.000Z", 18: "2027-01-06T16:00:00.000Z"}
@@ -187,11 +299,13 @@ def run_verification():
         "failed": [k for k, v in checks.items() if not v],
     }
     summary = {
-        "version": "ats39-verification-1.0",
+        "version": "ats391-verification-1.1",
         "status": "PASS" if all(checks.values()) else "FAIL",
         "research_only": True,
         "no_bet": "NO BET",
-        "no_model_training_performed": True,
+        "no_new_model_training_performed": True,
+        "locked_implementation_executed_unchanged": True,
+        "no_retraining_or_threshold_change": True,
         "no_2027_outcomes": True,
         "checks": checks,
         "details": details,
@@ -217,6 +331,14 @@ def main(argv=None):
     if "pin_verification" in det:
         (out.parent / "pin_verification.json").write_text(
             json.dumps(det["pin_verification"], indent=2, sort_keys=True) + "\n")
+    for key, filename in (
+        ("week16_feature_verification", "week16_feature_verification.json"),
+        ("week16_prediction_reproduction", "week16_prediction_reproduction.json"),
+        ("nflverse_compatibility", "nflverse_compatibility.json"),
+    ):
+        if key in det:
+            (out.parent / filename).write_text(
+                json.dumps(det[key], indent=2, sort_keys=True) + "\n")
     print(json.dumps({
         "status": summary["status"],
         "checks": f'{det["totals"]["passed"]}/{det["totals"]["checks"]}',

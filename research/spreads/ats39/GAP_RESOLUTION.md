@@ -60,3 +60,15 @@ Source: `audit/ats38_independent_football_audit/results/discrepancies.json` and 
 - No existing tracked file at `dba4db9` is modified; all implementation files are new under `research/spreads/ats39/` on the new isolated branch.
 - Week 16 frozen predictions at `28c007a`, 2027 blind-validation period, production schedule and all five scheduled workflows are preserved (see `data/preservation_manifest.json` and `verify.py`).
 - No model training, algorithm/threshold changes, paid services, advanced cybersecurity work, autonomous activation or production deployment. All outputs remain **NO BET**.
+
+
+## ATS 3.9.1 gap resolutions
+
+| Gap | Resolution |
+|---|---|
+| Missing defensive-pressure stats silently zero-filled | Strict `required_num` + checked rate loader; invalid rows recorded; prospective pressure and affected feature blocks marked missing with explicit reasons and null values; tests cover corrupted prior row. |
+| Market timestamps optional/undocumented | Document-level and per-game `captured_at_utc` required by `market.py`, `capture.py`, `schema.py`, `features.py`; pre-cutoff/capture/kickoff ordering enforced; negative tests cover missing/post-cutoff timestamps. |
+| Frozen models not connected to capture | `features.py` rebuilds original six blocks; `model_runner.py` runs pinned implementations unchanged in isolated subprocess on frozen rows through 2026 Week 14; Week 16 reproduces 96/96 feature values and 128+32 predictions with max diff 0.0. |
+| No free team-stats collection/compatibility proof | `nflverse.py` collects 10 public release assets with pinned hash verification; compatibility proves 732/732 historical pressure, 16/16 Week 16 pressure and 96/96 Week 16 feature blocks exact. |
+| Week 17/18 availability/rehearsal incomplete | `availability.py` live probe documents NO-GO blockers; `rehearsal.py` runs synthetic features -> model runner -> capture -> grading with 23/23 checks and explicit missing handling. |
+| Pressure reversal risk of being used | `observations.py` records it as research observation only with all use flags false; verified by test and `verify.py`. |

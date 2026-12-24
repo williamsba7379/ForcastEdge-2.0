@@ -1,10 +1,12 @@
 """Research-only prospective capture and immutable freeze for 2026 Weeks 17-18.
 
 This module does not train models, fit coefficients or generate probabilities.
-It accepts existing frozen model outputs, a contemporaneous market snapshot,
-the isolated schedule reference, and raw team-week archives for the original
-16-game defensive-pressure feature. It validates timing, scope, model list,
-side thresholds and missingness, then writes an immutable bundle.
+It accepts existing frozen model outputs, a documented pre-cutoff market
+snapshot (document-level and per-game captured_at_utc required), the isolated
+schedule reference, and raw team-week archives for the original 16-game
+defensive-pressure feature. It validates timing, scope, market timestamps,
+model list, side thresholds, strict pressure validity and missingness, then
+writes an immutable bundle.
 
 Exact command (from research/spreads):
   python -m ats39.capture freeze --season 2026 --week 17 \
@@ -23,11 +25,14 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+from .market import MarketError, validate_market_doc
 from .pins import load_manifest, sha256_file, verify_pin_manifest
 from .pressure import build_pressure_for_games
 from .protocol import (
+    CAPTURE_MANIFEST_VERSION,
     FROZEN_INPUT_VERSION,
     FROZEN_OUTPUT_VERSION,
+    MARKET_ROLES,
     MODELS,
     MODES,
     PATH_MODEL,
@@ -93,68 +98,16 @@ def _load_schedule(path, season, week):
     return selected, doc
 
 
-def _load_market(path, schedule_games, captured_at, cutoff):
+def _load_market(path, schedule_games, captured_at, cutoff, synthetic_only):
     doc = _read_json(path)
-    rows = doc.get("games") if isinstance(doc, dict) else None
-    if not isinstance(rows, list):
-        raise CaptureError("market file must contain a games list")
-    if isinstance(doc, dict) and doc.get("captured_at_utc") is not None:
-        mt = parse_utc(doc["captured_at_utc"])
-        if mt > captured_at:
-            raise CaptureError("market snapshot captured_at_utc is after capture time")
-        if mt >= cutoff:
-            raise CaptureError("market snapshot captured_at_utc is at/after cutoff")
-    schedule_ids = {g["game_id"] for g in schedule_games}
-    by_id = {}
-    for row in rows:
-        if not isinstance(row, dict):
-            raise CaptureError("market row must be an object")
-        gid = str(row.get("game_id", ""))
-        if gid not in schedule_ids:
-            raise CaptureError("market file has unknown game_id: " + gid)
-        if gid in by_id:
-            raise CaptureError("duplicate market game_id: " + gid)
-        by_id[gid] = row
-    out = {}
-    for g in schedule_games:
-        gid = g["game_id"]
-        row = by_id.get(gid)
-        line = row.get("market_line") if row else None
-        hp = row.get("home_price") if row else None
-        ap = row.get("away_price") if row else None
-        valid = True
-        try:
-            if line is None or isinstance(line, bool):
-                valid = False
-            else:
-                line = float(line)
-                if not (line == line and abs(line) != float("inf")):
-                    valid = False
-                elif not (2.0 * line).is_integer():
-                    valid = False
-            if isinstance(hp, bool) or isinstance(ap, bool):
-                valid = False
-            else:
-                hp = int(hp) if hp is not None and float(hp).is_integer() else hp
-                ap = int(ap) if ap is not None and float(ap).is_integer() else ap
-                if not isinstance(hp, int) or not isinstance(ap, int):
-                    valid = False
-                elif abs(hp) < 100 or abs(ap) < 100:
-                    valid = False
-        except (TypeError, ValueError):
-            valid = False
-        if not valid:
-            out[gid] = {
-                "market_status": "missing", "market_line": None,
-                "home_price": None, "away_price": None,
-            }
-        else:
-            out[gid] = {
-                "market_status": "ok", "market_line": float(line),
-                "home_price": int(hp), "away_price": int(ap),
-            }
-    return out, doc
-
+    try:
+        normalized = validate_market_doc(
+            doc, SEASON, int(schedule_games[0].get("week", 0)),
+            schedule_games, cutoff, captured_at=captured_at,
+            require_synthetic=bool(synthetic_only))
+    except (MarketError, ProtocolError) as exc:
+        raise CaptureError("market snapshot invalid: " + str(exc)) from exc
+    return normalized["games"], doc, normalized
 
 def _index_input_rows(doc):
     out = {}
@@ -282,7 +235,8 @@ def freeze(
     if captured >= first_kickoff:
         raise CaptureError("capture must occur before the first kickoff")
 
-    market_by_id, market_doc = _load_market(market_path, schedule_games, captured, cutoff)
+    market_by_id, market_doc, market_info = _load_market(
+        market_path, schedule_games, captured, cutoff, synthetic_only)
     input_doc = _read_json(frozen_output_path)
     try:
         validate_frozen_input(input_doc, season, week)
@@ -311,6 +265,7 @@ def freeze(
             "market_line": mkt["market_line"],
             "home_price": mkt["home_price"],
             "away_price": mkt["away_price"],
+            "market_captured_at_utc": mkt["captured_at_utc"],
             "pressure": pressure_by_game[gid],
         })
     missing = summarize_missing(games, predictions, path_predictions)
@@ -348,6 +303,11 @@ def freeze(
         "original_2027_protocol_preserved": True,
         "no_2027": True,
         "path_separate": True,
+        "market": {
+            "document_timestamp_utc": market_info["document_timestamp_utc"],
+            "source": market_info["source"],
+            "role": market_info["role"],
+        },
         "captured_at_utc": zulu(captured),
         "now_utc": zulu(now),
         "cutoff_utc": zulu(cutoff),
@@ -375,7 +335,7 @@ def freeze(
     doc_text = json.dumps(doc, indent=2, sort_keys=True) + "\n"
     (out / "frozen_output.json").write_text(doc_text, encoding="utf-8")
     manifest = {
-        "version": "ats39-capture-manifest-1.0",
+        "version": CAPTURE_MANIFEST_VERSION,
         "status": STATUS_NO_BET,
         "research_only": True,
         "synthetic_only": bool(synthetic_only),
@@ -393,6 +353,9 @@ def freeze(
         "command": cmd,
         "input_sources": input_sources,
         "missing_counts": missing["counts"],
+        "market_document_timestamp_utc": market_info["document_timestamp_utc"],
+        "market_role": market_info["role"],
+        "market_timestamp_required": True,
         "model_pins": {
             m["name"]: {
                 "family": m["family"],

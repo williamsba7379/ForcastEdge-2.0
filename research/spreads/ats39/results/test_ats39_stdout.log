@@ -1,3 +1,12 @@
+test_availability_probe_marks_missing_stats_and_no_go (ats39.test_ats39.FootballDataQualityTests.test_availability_probe_marks_missing_stats_and_no_go) ... ok
+test_capture_rejects_missing_market_timestamps (ats39.test_ats39.FootballDataQualityTests.test_capture_rejects_missing_market_timestamps) ... ok
+test_documented_market_timestamps_required_and_pre_cutoff (ats39.test_ats39.FootballDataQualityTests.test_documented_market_timestamps_required_and_pre_cutoff) ... ok
+test_invalid_prior_team_row_marks_pressure_missing_with_reason (ats39.test_ats39.FootballDataQualityTests.test_invalid_prior_team_row_marks_pressure_missing_with_reason) ... ok
+test_nflverse_free_collection_compatibility (ats39.test_ats39.FootballDataQualityTests.test_nflverse_free_collection_compatibility) ... ok
+test_pressure_reversal_is_research_observation_only (ats39.test_ats39.FootballDataQualityTests.test_pressure_reversal_is_research_observation_only) ... ok
+test_rehearsal_features_chain_missing_pressure_no_zero_fill (ats39.test_ats39.FootballDataQualityTests.test_rehearsal_features_chain_missing_pressure_no_zero_fill) ... ok
+test_required_numeric_never_converts_missing_to_zero (ats39.test_ats39.FootballDataQualityTests.test_required_numeric_never_converts_missing_to_zero) ... ok
+test_week16_features_exact_and_prediction_reproduction_exact (ats39.test_ats39.FootballDataQualityTests.test_week16_features_exact_and_prediction_reproduction_exact) ... ok
 test_grade_fails_closed_on_early_incomplete_or_2027_finals (ats39.test_ats39.GradingTests.test_grade_fails_closed_on_early_incomplete_or_2027_finals) ... ok
 test_grade_rehearsal_and_missing_exclusion (ats39.test_ats39.GradingTests.test_grade_rehearsal_and_missing_exclusion) ... ok
 test_pick_outcome_units_push_brier_and_missing (ats39.test_ats39.GradingTests.test_pick_outcome_units_push_brier_and_missing) ... ok
@@ -21,6 +30,6 @@ test_schema_negative_cases (ats39.test_ats39.SchemaAndCaptureTests.test_schema_n
 test_week16_reference_preserved_and_alias_consistent (ats39.test_ats39.SchemaAndCaptureTests.test_week16_reference_preserved_and_alias_consistent) ... ok
 
 ----------------------------------------------------------------------
-Ran 21 tests in 0.589s
+Ran 30 tests in 10.870s
 
 OK

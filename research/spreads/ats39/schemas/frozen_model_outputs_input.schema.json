@@ -1,35 +1,156 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://forecastedge.local/ats39/frozen_model_outputs_input.schema.json",
-  "title": "ATS 3.9 Existing Frozen Model Outputs Input",
+  "title": "ATS 3.9.1 Existing Frozen Model Outputs Input",
   "description": "Input file supplied to ats39.capture freeze. It must contain predictions from existing frozen model implementations, not models trained by ATS 3.9. Missing rows are allowed and are marked MISSING in the captured output; they are never backfilled. Canonical validator: ats39.schema.validate_frozen_input.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["version", "season", "week", "source_commit", "models", "path_model", "path_research_only", "no_2027", "predictions", "path_predictions"],
+  "required": [
+    "version",
+    "season",
+    "week",
+    "source_commit",
+    "models",
+    "path_model",
+    "path_research_only",
+    "no_2027",
+    "predictions",
+    "path_predictions"
+  ],
   "properties": {
-    "version": {"const": "ats39-frozen-model-outputs-input-1.0"},
-    "season": {"const": 2026},
-    "week": {"enum": [17, 18]},
-    "source_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
-    "models": {"const": ["movement", "market_trenches", "market_disruption", "market_agreement_only"]},
-    "path_model": {"const": "path"},
-    "path_research_only": {"const": true},
-    "no_2027": {"const": true},
-    "predictions": {"type": "array", "items": {"$ref": "#/$defs/input_row"}},
-    "path_predictions": {"type": "array", "items": {"$ref": "#/$defs/input_row"}}
+    "version": {
+      "const": "ats391-frozen-model-outputs-input-1.1"
+    },
+    "season": {
+      "const": 2026
+    },
+    "week": {
+      "enum": [
+        17,
+        18
+      ]
+    },
+    "source_commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "models": {
+      "const": [
+        "movement",
+        "market_trenches",
+        "market_disruption",
+        "market_agreement_only"
+      ]
+    },
+    "path_model": {
+      "const": "path"
+    },
+    "path_research_only": {
+      "const": true
+    },
+    "no_2027": {
+      "const": true
+    },
+    "predictions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/input_row"
+      }
+    },
+    "path_predictions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/input_row"
+      }
+    },
+    "status": {
+      "const": "NO BET"
+    },
+    "research_only": {
+      "const": true
+    },
+    "synthetic_only": {
+      "type": "boolean"
+    },
+    "runner_version": {
+      "type": "string"
+    },
+    "feature_version": {
+      "type": "string"
+    },
+    "feature_doc_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "upstream_implementation": {
+      "type": "object"
+    },
+    "training_policy": {
+      "type": "object"
+    },
+    "command": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
   },
   "$defs": {
     "input_row": {
-      "type": "object", "additionalProperties": false,
-      "required": ["game_id", "model", "mode", "p", "side"],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "game_id",
+        "model",
+        "mode",
+        "p",
+        "side"
+      ],
       "properties": {
-        "game_id": {"type": "string", "pattern": "^2026_(17|18)_[A-Z]{2,3}_[A-Z]{2,3}$"},
-        "model": {"enum": ["movement", "market_trenches", "market_disruption", "market_agreement_only", "path"]},
-        "mode": {"enum": ["full", "select"]},
-        "p": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
-        "side": {"enum": ["HOME", "AWAY", "PASS", "MISSING"]},
-        "status": {"const": "NO BET"},
-        "missing_reason": {"type": ["string", "null"]}
+        "game_id": {
+          "type": "string",
+          "pattern": "^2026_(17|18)_[A-Z]{2,3}_[A-Z]{2,3}$"
+        },
+        "model": {
+          "enum": [
+            "movement",
+            "market_trenches",
+            "market_disruption",
+            "market_agreement_only",
+            "path"
+          ]
+        },
+        "mode": {
+          "enum": [
+            "full",
+            "select"
+          ]
+        },
+        "p": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "side": {
+          "enum": [
+            "HOME",
+            "AWAY",
+            "PASS",
+            "MISSING"
+          ]
+        },
+        "status": {
+          "const": "NO BET"
+        },
+        "missing_reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
       }
     }
   }

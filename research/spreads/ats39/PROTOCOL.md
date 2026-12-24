@@ -148,3 +148,14 @@ Grading rules (prospective and historical):
 - Production `data/nfl-schedule.json` remains Weeks 15-16 only. The isolated Weeks 17/18 schedule is a new file under `research/spreads/ats39/data/`.
 - All five existing scheduled ForecastEdge workflows remain byte-identical to audited hashes.
 - No model training, algorithm or threshold modification, paid service, advanced cybersecurity work, autonomous activation or production deployment.
+
+
+## ATS 3.9.1 addendum (preserves all ATS 3.9 rules)
+
+- **Strict prospective pressure**: Required team-stat fields are validated with no zero default. Invalid prior rows or incomplete/stale 16-game windows make pressure missing with explicit reasons (`invalid_required_stats`, `prior_window_incomplete`, `latest_prior_week_missing`, `raw_stats_unavailable`); values are null, never zero or backfilled. Historical formula outputs remain exact (732/732 and 16/16).
+- **Market timestamps**: Every market snapshot requires documented document-level and per-game `captured_at_utc`, strictly before fixed cutoff, capture time and kickoff. No timestamp means rejection.
+- **Frozen model connection**: Original formulas rebuild the six feature blocks; the pinned ATS 3.1-3.4 implementations are executed unchanged in an isolated temporary package assembled from hash-verified snapshots. Frozen historical rows end at 2026 Week 14. No new outcomes, no coefficients/algorithms/thresholds changes, no retraining. Missing blocks yield `p=null`, `side=MISSING`, explicit `missing_reason`.
+- **Free collection**: nflverse public release assets only; mixed release tags per pinned hashes documented in `NFLVERSE_COLLECTION.md`; no account, auth, paid service or security work.
+- **Availability and GO/NO-GO**: Live probe reports explicit blockers and NO-GO when required prior stats or documented pre-cutoff market snapshots are unavailable.
+- **Pressure reversal observation**: Historical late-season reversal (Weeks 17-18 matched sample 62 games: 7 unique Trenches wins vs 55 others; mean abs pressure diff -0.1453535817; overall 732-game diff +0.2770536559) is stored as research observation only with training/threshold/feature-selection/betting use flags false.
+- **Preserved protections**: Week 16 frozen lock/Path, 2027 blind validation, five existing schedules, production schedule Weeks 15-16, all other ForecastEdge projects, and NO BET status are unchanged.

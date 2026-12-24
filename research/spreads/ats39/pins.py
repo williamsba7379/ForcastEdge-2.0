@@ -82,6 +82,8 @@ def verify_pin_manifest():
         "week16_component_entries",
         "week16_reference_entries",
         "raw_team_stats_entries",
+        "raw_player_stats_entries",
+        "upstream_data_entries",
     ):
         entries.extend(manifest.get(section, []))
     for entry in entries:
@@ -113,7 +115,7 @@ def verify_pin_manifest():
     if not path.is_file() or sha256_file(path) != sched["sha256"]:
         failures.append({"id": "schedule_reference", "error": "hash_mismatch_or_missing"})
     return {
-        "version": "ats39-pin-verification-1.0",
+        "version": "ats391-pin-verification-1.1",
         "manifest_path": "pinned/manifest.json",
         "manifest_sha256": sha256_file(MANIFEST_PATH),
         "source_commit": manifest.get("source_commit", PIN_SOURCE_COMMIT),

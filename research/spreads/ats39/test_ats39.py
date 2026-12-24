@@ -12,7 +12,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from .availability import probe_availability
 from .capture import CaptureError, freeze, verify_bundle
+from .features import build_features, validate_feature_doc, verify_week16_features
 from .grading import GradeError, _describe_matched, grade_bundles, pick_outcome, wilson_interval
 from .historical import grade_historical_fixture
 from .pins import (
@@ -24,9 +26,17 @@ from .pins import (
     sha256_file,
     verify_pin_manifest,
 )
+from .market import MarketError, validate_market_doc
+from .model_runner import verify_week16_predictions
+from .nflverse import check_feature_compatibility
+from .observations import build_pressure_reversal_observation
 from .pressure import (
+    StatValueError,
     build_pressure_for_games,
     compute_pressure,
+    load_team_rows_checked,
+    required_num,
+    validate_team_stats,
     verify_historical_pressure,
     verify_week16_pressure,
 )
@@ -89,9 +99,11 @@ class PinTests(unittest.TestCase):
     def test_pin_manifest_and_provenance_hashes(self):
         pin = verify_pin_manifest()
         self.assertTrue(pin["all_ok"], pin["failures"])
-        self.assertEqual(pin["checked"], 24)
+        self.assertEqual(pin["checked"], 36)
         self.assertEqual(pin["all_models"], list(MODELS) + [PATH_MODEL])
         manifest = load_manifest()
+        self.assertEqual(len(manifest["raw_player_stats_entries"]), 5)
+        self.assertEqual(len(manifest["upstream_data_entries"]), 6)
         self.assertEqual(manifest["source_commit"], "56172bc365918d6ad22f077d93dd3721d8e86c8e")
         self.assertEqual(manifest["week16_component_commit"],
                          "28c007ac5ae9c0fb5e901fb0074e9e961581b441")
@@ -217,7 +229,7 @@ class SchemaAndCaptureTests(unittest.TestCase):
             self.assertFalse(any(r["game_id"].startswith("2027_") for r in doc["predictions"]))
         self.assertEqual(self.bundle17["missing"]["counts"]["games_missing_pressure"], 0)
         self.assertEqual(self.bundle18["missing"]["counts"]["games_missing_pressure"], 2)
-        self.assertEqual(self.bundle18["missing"]["counts"]["missing_prediction_rows"], 2)
+        self.assertEqual(self.bundle18["missing"]["counts"]["missing_prediction_rows"], 12)
 
     def test_week16_reference_preserved_and_alias_consistent(self):
         lock = json.loads((DATA / "week16_reference" / "week16_lock.json").read_text())
@@ -312,7 +324,7 @@ class SchemaAndCaptureTests(unittest.TestCase):
         return freeze(
             2026, week,
             DATA / "schedule_2026_weeks17_18.json",
-            market or (INPUTS / f"week{week}_market_synthetic.json"),
+            market or (INPUTS / f"week{week}_market_late_synthetic.json"),
             frozen_output or (INPUTS / f"week{week}_frozen_outputs_synthetic.json"),
             raw_stats or (INPUTS / "raw_stats_synthetic"),
             source_commit or rehearsal.SYNTHETIC_SOURCE_COMMIT,
@@ -373,7 +385,7 @@ class SchemaAndCaptureTests(unittest.TestCase):
     def test_capture_missing_market_and_base_pressure_are_marked_not_backfilled(self):
         with tempfile.TemporaryDirectory() as td:
             td = Path(td)
-            market = json.loads((INPUTS / "week17_market_synthetic.json").read_text())
+            market = json.loads((INPUTS / "week17_market_late_synthetic.json").read_text())
             first = market["games"][0]
             first["market_line"] = None
             first["home_price"] = None
@@ -442,9 +454,10 @@ class GradingTests(unittest.TestCase):
         self.assertTrue(doc["no_2027"])
         self.assertEqual(doc["weeks"], [17, 18])
         self.assertEqual(len(doc["records"]), 320)
-        self.assertEqual(doc["combined"]["matched"]["counts"]["matched_games"], 31)
-        self.assertEqual(doc["combined"]["matched"]["counts"]["excluded_incomplete_full"], 1)
-        self.assertEqual(doc["combined"]["matched"]["counts"]["unique_path_wins"], 6)
+        self.assertEqual(doc["combined"]["matched"]["counts"]["matched_games"], 30)
+        self.assertEqual(doc["combined"]["matched"]["counts"]["excluded_incomplete_full"], 2)
+        self.assertEqual(doc["combined"]["matched"]["counts"]["unique_path_wins"], 0)
+        self.assertEqual(doc["combined"]["matched"]["counts"]["unique_trenches_wins"], 3)
         self.assertEqual(doc["combined"]["matched"]["primary_observations"]["no_confirmatory_claim"], True)
         self.assertFalse(doc["combined"]["matched"]["primary_observations"]["pressure_unique_trenches_vs_others"]["difference_defined"] is False)
         self.assertFalse(doc["combined"]["matched"]["primary_observations"]["path_unique_win_rate_spread_le3_vs_gt3"]["difference_defined"] is False)
@@ -454,8 +467,8 @@ class GradingTests(unittest.TestCase):
         self.assertNotIn("records", report)
         # Missing prediction game excluded; pressure missing games counted.
         obs = doc["combined"]["matched"]["primary_observations"]
-        self.assertEqual(obs["pressure_unique_trenches_vs_others"]["matched_pressure_missing"], 2)
-        self.assertEqual(len(obs["pressure_unique_trenches_vs_others"]["matched_pressure_missing_games"]), 2)
+        self.assertEqual(obs["pressure_unique_trenches_vs_others"]["matched_pressure_missing"], 0)
+        self.assertEqual(len(obs["pressure_unique_trenches_vs_others"]["matched_pressure_missing_games"]), 0)
 
     def test_grade_fails_closed_on_early_incomplete_or_2027_finals(self):
         finals = json.loads((INPUTS / "finals_week17_18_synthetic.json").read_text())
@@ -520,20 +533,34 @@ class RehearsalAndPreservationTests(unittest.TestCase):
         summary = json.loads((ARTIFACTS / "rehearsal_summary.json").read_text())
         self.assertEqual(summary["status"], "PASS")
         self.assertEqual(summary["checks_passed"], summary["check_count"])
-        self.assertEqual(summary["check_count"], 15)
+        self.assertEqual(summary["check_count"], 23)
         self.assertTrue(summary["synthetic_only"])
         self.assertEqual(summary["no_bet"], "NO BET")
         self.assertTrue(summary["no_2027"])
         self.assertTrue(summary["path_separate"])
         self.assertEqual(summary["week17_capture"]["missing_counts"]["games_missing_pressure"], 0)
         self.assertEqual(summary["week18_capture"]["missing_counts"]["games_missing_pressure"], 2)
-        self.assertEqual(summary["week18_capture"]["missing_counts"]["missing_prediction_rows"], 2)
+        self.assertEqual(summary["week18_capture"]["missing_counts"]["missing_prediction_rows"], 12)
         self.assertIn("2026_18_LV_KC", summary["week18_capture"]["missing_games_pressure"])
         self.assertIn("2026_18_SF_ARI", summary["week18_capture"]["missing_games_pressure"])
+        self.assertEqual(summary["features_summary"]["week17"]["missing_blocks"], 0)
+        self.assertGreater(summary["features_summary"]["week18"]["missing_blocks"], 0)
+        self.assertEqual(summary["report"]["combined"]["matched"]["counts"]["matched_games"], 30)
+        self.assertEqual(summary["report"]["combined"]["matched"]["counts"]["excluded_incomplete_full"], 2)
         self.assertTrue(all(r["returncode"] == 0 for r in summary["runs"]))
         cmds = [" ".join(r["command"]) for r in summary["runs"]]
+        self.assertTrue(any("ats39.features" in c for c in cmds))
+        self.assertTrue(any("ats39.model_runner predict" in c for c in cmds))
         self.assertTrue(any("ats39.capture freeze" in c for c in cmds))
         self.assertTrue(any("ats39.grade" in c for c in cmds))
+        self.assertTrue(summary["no_new_model_training_performed"])
+        self.assertTrue(summary["no_retraining_or_threshold_change"])
+        self.assertTrue(summary["locked_implementation_executed_unchanged"])
+        self.assertEqual(len(summary["week18_capture"]["missing_predictions"]), 12)
+        self.assertTrue(all(
+            m["p"] is None and m["side"] == "MISSING"
+            and m["missing_reason"].startswith("feature_blocks_missing:")
+            for m in summary["week18_capture"]["missing_predictions"]))
         # Captured manifest records exact capture command and synthetic marker.
         b17 = json.loads((ARTIFACTS / "week17_capture" / "frozen_output.json").read_text())
         self.assertIn("python -m ats39.capture freeze", " ".join(b17["capture"]["command"]))
@@ -562,6 +589,235 @@ class RehearsalAndPreservationTests(unittest.TestCase):
         # Production schedule is not changed by isolated reference.
         self.assertNotIn("week17_18", json.dumps(prod))
 
+
+
+class FootballDataQualityTests(unittest.TestCase):
+    def test_required_numeric_never_converts_missing_to_zero(self):
+        for bad in (None, "", "  ", "nan", "inf", "foo", True):
+            with self.assertRaises(StatValueError):
+                required_num(bad, "def_qb_hits")
+        self.assertEqual(required_num("12", "def_qb_hits"), 12.0)
+
+    def test_invalid_prior_team_row_marks_pressure_missing_with_reason(self):
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            raw = td / "raw"
+            shutil.copytree(DATA / "raw_stats", raw)
+            # Corrupt one required field in a prior Week 15 row for a Week 17 team.
+            sched = json.loads((DATA / "schedule_2026_weeks17_18.json").read_text())
+            game = next(g for g in sched["games"] if g["week"] == 17)
+            target_team = game["home"]
+            path = raw / "stats_team_week_2026.csv.gz"
+            with __import__("gzip").open(path, "rt", encoding="utf-8-sig", newline="") as f:
+                rows = list(__import__("csv").DictReader(f))
+                fields = list(rows[0].keys())
+            changed = False
+            for r in rows:
+                if r["season"] == "2026" and r["week"] == "15" and r["team"] == target_team:
+                    r["def_qb_hits"] = ""
+                    changed = True
+                    break
+            self.assertTrue(changed)
+            with __import__("gzip").open(path, "wt", encoding="utf-8", newline="") as f:
+                w = __import__("csv").DictWriter(f, fieldnames=fields, lineterminator="\n")
+                w.writeheader()
+                w.writerows(rows)
+            quality = validate_team_stats(raw)
+            self.assertFalse(quality["ok"])
+            self.assertGreater(quality["invalid_row_count"], 0)
+            self.assertTrue(any("missing_def_qb_hits" in r["fields"]
+                                for r in quality["invalid_rows"]))
+            games17 = [g for g in sched["games"] if g["week"] == 17]
+            pressure = build_pressure_for_games(raw, games17, prospective=True)
+            affected = [g["game_id"] for g in games17 if g["home"] == target_team or g["away"] == target_team]
+            self.assertTrue(affected)
+            for gid in affected:
+                val = pressure[gid]
+                self.assertEqual(val["status"], "missing")
+                self.assertIsNone(val["signed_pressure"])
+                self.assertIsNone(val["abs_pressure"])
+                self.assertIn("invalid_required_stats", val["missing_reason"])
+            for g in games17:
+                if g["game_id"] not in affected:
+                    self.assertIn(pressure[g["game_id"]]["status"], ("ok", "missing"))
+            self.assertFalse(any(
+                gid not in affected and pressure[gid]["status"] == "ok"
+                for gid in pressure))
+
+    def test_documented_market_timestamps_required_and_pre_cutoff(self):
+        market = json.loads((INPUTS / "week17_market_late_synthetic.json").read_text())
+        # valid synthetic snapshot passes
+        validate_market_doc(
+            market, 2026, 17,
+            [g for g in json.loads((DATA / "schedule_2026_weeks17_18.json").read_text())["games"]
+             if g["week"] == 17],
+            parse_utc("2026-12-30T16:00:00.000Z"),
+            captured_at=parse_utc("2026-12-29T18:00:00.000Z"),
+            require_synthetic=True, require_role="late")
+        for mutate in (
+            lambda d: d.pop("captured_at_utc"),
+            lambda d: d["games"][0].pop("captured_at_utc"),
+            lambda d: d.__setitem__("captured_at_utc", "2026-12-30T16:00:00.000Z"),
+            lambda d: d["games"][0].__setitem__("captured_at_utc", "2026-12-30T16:00:00.000Z"),
+            lambda d: d["games"][0].__setitem__("captured_at_utc", "2026-12-29T17:56:00.000Z"),
+            lambda d: d.__setitem__("synthetic_only", False),
+        ):
+            bad = copy.deepcopy(market)
+            mutate(bad)
+            with self.assertRaises(MarketError):
+                validate_market_doc(
+                    bad, 2026, 17,
+                    [g for g in json.loads((DATA / "schedule_2026_weeks17_18.json").read_text())["games"]
+                     if g["week"] == 17],
+                    parse_utc("2026-12-30T16:00:00.000Z"),
+                    captured_at=parse_utc("2026-12-29T18:00:00.000Z"),
+                    require_synthetic=True, require_role="late")
+        # timestamp at/after kickoff is rejected even if before cutoff
+        sched17 = [g for g in json.loads((DATA / "schedule_2026_weeks17_18.json").read_text())["games"]
+                   if g["week"] == 17]
+        bad = copy.deepcopy(market)
+        latest_kick = max(g["kickoff_utc"] for g in sched17)
+        bad["captured_at_utc"] = latest_kick
+        bad["games"][0]["captured_at_utc"] = market["games"][0]["captured_at_utc"]
+        with self.assertRaises(MarketError):
+            validate_market_doc(
+                bad, 2026, 17, sched17, parse_utc("2026-12-30T16:00:00.000Z"))
+
+    def test_capture_rejects_missing_market_timestamps(self):
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            base = json.loads((INPUTS / "week17_market_late_synthetic.json").read_text())
+            for idx, mutate in enumerate((
+                lambda d: d.pop("captured_at_utc"),
+                lambda d: d["games"][0].pop("captured_at_utc"),
+                lambda d: d["games"][0].__setitem__("captured_at_utc", "2026-12-30T16:00:00.000Z"),
+            )):
+                bad = copy.deepcopy(base)
+                mutate(bad)
+                path = td / f"market_bad_{idx}.json"
+                path.write_text(json.dumps(bad))
+                with self.assertRaises(CaptureError):
+                    freeze(
+                        2026, 17,
+                        DATA / "schedule_2026_weeks17_18.json", path,
+                        INPUTS / "week17_frozen_outputs_synthetic.json",
+                        INPUTS / "raw_stats_synthetic", rehearsal.SYNTHETIC_SOURCE_COMMIT,
+                        td / f"out_{idx}", captured_at_utc=rehearsal.CAPTURE_CLOCK[17],
+                        now_utc=rehearsal.CAPTURE_CLOCK[17], synthetic_only=True,
+                        command=["python", "-m", "ats39.capture", "freeze", "--test"])
+
+    def test_week16_features_exact_and_prediction_reproduction_exact(self):
+        fixture = json.loads((DATA / "week16_reference" / "week16_feature_inputs.json").read_text())
+        doc = build_features(
+            2026, 16, fixture["schedule"], fixture["markets"], DATA / "raw_stats",
+            fixture["schedule_history"]["games"], parse_utc(fixture["reference_cutoff_utc"]),
+            synthetic_only=False, allow_historical_week16=True)
+        validate_feature_doc(doc, 2026, 16)
+        rep = verify_week16_features(
+            doc, DATA / "week16_reference" / "week16_reviewed_feature_rows.json")
+        self.assertTrue(rep["all_exact"], rep["mismatches"][:3])
+        self.assertEqual(rep["rows_checked"], 16)
+        self.assertEqual(rep["blocks_checked"], 96)
+        self.assertEqual(rep["max_abs_diff"], 0.0)
+        self.assertEqual(rep["block_exact_rows"], {
+            "core": 16, "movement": 16, "path": 16,
+            "trenches": 16, "disruption": 16, "agreement": 16})
+        pred = verify_week16_predictions(
+            DATA / "week16_reference" / "week16_feature_rows_391.json",
+            DATA / "week16_reference" / "week16_lock.json",
+            DATA / "week16_reference" / "week16_path_shadow.json")
+        self.assertTrue(pred["all_exact"], pred["mismatches"][:3])
+        self.assertEqual(pred["core_rows_checked"], 128)
+        self.assertEqual(pred["path_rows_checked"], 32)
+        self.assertEqual(pred["max_abs_diff"], 0.0)
+        self.assertFalse(pred["training_policy"]["new_outcomes_used"])
+        self.assertEqual(pred["training_policy"]["frozen_historical_rows_through"], "2026 Week 14")
+        self.assertFalse(pred["training_policy"]["thresholds_changed"])
+
+    def test_rehearsal_features_chain_missing_pressure_no_zero_fill(self):
+        f17 = json.loads((INPUTS / "week17_features_synthetic.json").read_text())
+        f18 = json.loads((INPUTS / "week18_features_synthetic.json").read_text())
+        validate_feature_doc(f17, 2026, 17)
+        validate_feature_doc(f18, 2026, 18)
+        self.assertTrue(all(not r["missing_blocks"] for r in f17["rows"]))
+        self.assertTrue(all(len(r["x"]) == 6 for r in f17["rows"]))
+        affected = [r for r in f18["rows"] if r["missing_blocks"]]
+        games = {r["game"] for r in affected}
+        self.assertEqual(games, {"2026_18_LV_KC", "2026_18_SF_ARI"})
+        for r in affected:
+            for block in ("trenches", "disruption", "agreement"):
+                self.assertNotIn(block, r["x"])
+                self.assertIn(block, r["missing_blocks"])
+            self.assertTrue(r["missing_blocks"]["trenches"])
+            self.assertTrue(any(x in r["missing_blocks"]["trenches"]
+                                for x in ("latest_prior_week_missing", "invalid_required_stats")))
+        frozen = json.loads((INPUTS / "week18_frozen_outputs_synthetic.json").read_text())
+        missing = [r for r in frozen["predictions"] if r["p"] is None]
+        self.assertEqual(len(missing), 12)
+        for r in missing:
+            self.assertEqual(r["side"], "MISSING")
+            self.assertTrue(r["missing_reason"].startswith("feature_blocks_missing:"))
+        path_missing = [r for r in frozen["path_predictions"] if r["p"] is None]
+        self.assertEqual(path_missing, [])
+
+    def test_nflverse_free_collection_compatibility(self):
+        quality = validate_team_stats(DATA / "raw_stats")
+        self.assertTrue(quality["ok"])
+        self.assertEqual(quality["invalid_row_count"], 0)
+        self.assertTrue(quality["strict_no_missing_to_zero"])
+        comp = check_feature_compatibility(DATA / "raw_stats")
+        self.assertTrue(comp["compatible_with_original_football_features"])
+        self.assertTrue(comp["week16_pressure"]["all_exact"])
+        self.assertTrue(comp["historical_pressure"]["all_exact"])
+        self.assertTrue(comp["week16_all_six_feature_blocks"]["all_exact"])
+        self.assertTrue(comp["no_missing_to_zero_in_prospective_pressure"])
+        coll = json.loads((REPO / "research" / "spreads" / "ats39" / "results" /
+                           "nflverse_collection.json").read_text())
+        self.assertTrue(coll["free_public_source"])
+        self.assertFalse(coll["paid_service_used"])
+        self.assertFalse(coll["auth_used"])
+        self.assertTrue(coll["all_pinned_hashes_match"])
+        self.assertEqual(coll["max_available_team_week"]["2026"], 15)
+
+    def test_pressure_reversal_is_research_observation_only(self):
+        obs = build_pressure_reversal_observation(
+            REPO / "audit" / "ats38_independent_football_audit" / "results" / "matched_games.csv")
+        self.assertTrue(obs["research_observation_only"])
+        self.assertFalse(obs["used_for_model_training"])
+        self.assertFalse(obs["used_for_threshold_change"])
+        self.assertFalse(obs["used_for_feature_selection"])
+        late = obs["windows"]["weeks_17_18_late_season"]
+        allg = obs["windows"]["all_matched_games"]
+        self.assertEqual(late["games"], 62)
+        self.assertEqual(late["unique_trenches_win_games"], 7)
+        self.assertEqual(late["other_games"], 55)
+        self.assertAlmostEqual(
+            late["mean_abs_pressure_difference_unique_minus_other"],
+            -0.14535358167139284, places=12)
+        self.assertAlmostEqual(
+            allg["mean_abs_pressure_difference_unique_minus_other"],
+            0.2770536559040099, places=12)
+        self.assertEqual(allg["games"], 732)
+
+    def test_availability_probe_marks_missing_stats_and_no_go(self):
+        rep = probe_availability(
+            DATA / "raw_stats", DATA / "schedule_2026_weeks17_18.json",
+            now_utc="2026-12-24T00:00:00.000Z", live_download=False)
+        self.assertEqual(rep["overall_go_no_go"], "NO-GO")
+        self.assertFalse(rep["real_capture_allowed_now"])
+        self.assertTrue(rep["no_missing_to_zero_pressure"])
+        for w in ("17", "18"):
+            r = rep["weeks"][w]
+            self.assertEqual(r["go_no_go"], "NO-GO")
+            self.assertEqual(r["strict_pressure_status"]["ok"], 0)
+            self.assertEqual(r["strict_pressure_status"]["missing"], 16)
+            self.assertFalse(r["nflverse_team_stats_prior_week_available"])
+            self.assertTrue(any("prospective pressure missing" in b for b in r["blockers"]))
+            self.assertTrue(all(
+                x["signed_pressure"] is None for x in build_pressure_for_games(
+                    DATA / "raw_stats",
+                    [g for g in json.loads((DATA / "schedule_2026_weeks17_18.json").read_text())["games"]
+                     if g["week"] == int(w)], prospective=True).values()))
 
 if __name__ == "__main__":
     unittest.main()
