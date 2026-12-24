@@ -1,0 +1,22 @@
+{
+  "base_audit_commit": "dba4db99c1c19fc6b2156dbd0914697096928c11",
+  "no_2027_outcomes": true,
+  "no_model_training": true,
+  "production_schedule_note": "data/nfl-schedule.json remains Weeks 15-16 only; isolated Weeks 17-18 reference is new under ats39/data/ and does not edit production schedule.",
+  "protected_files_sha256": {
+    ".github/workflows/forecastedge-draft.yml": "61b8f09c0659ab95fcaac72e9ce6ed26f7ada58738b47fff8bfde2e4bc4b8f13",
+    ".github/workflows/forecastedge-health.yml": "9c4335918613102d45b94b335f88798a5a9a9d0ff7cbe717c51b83ee6051b5ce",
+    ".github/workflows/forecastedge-prospective.yml": "3aaeaa93e8363f80f27cb0a0de45af3d1ccf2229bdf84d5c6f49a83cd7f24bda",
+    ".github/workflows/forecastedge-schedule.yml": "ceb3d4bc23fcdad7f6c7d1d649645c7e88eb9a77e84732d98f302c25016d3c92",
+    ".github/workflows/forecastedge-scoreboard.yml": "2dab1f4906714b110d575b13c3209d596d680348896740cf1b2ad55c4c0e22b4",
+    "data/nfl-schedule.json": "cb16f1dd12ca0b1989b8573b2170680179d132eb54368d53c32898bea95f9351",
+    "research/spreads/ats3/models.py": "130bac042d80123181499d20d8d9b95fc3c88ec83e16ed51996014a1e8e34c6d",
+    "research/spreads/ats31/models.py": "7584c0f76041e54065162ac9a4ba95ae7e03b0b2d07ea8bdbd6e4c63c858ca90",
+    "research/spreads/ats31/protocol_2027.md": "9cb2b239d7c9328dd41e8318564f949b9beec783f28067d930fc82d86cd7dc26"
+  },
+  "status": "NO BET",
+  "version": "ats39-preservation-manifest-1.0",
+  "warning": "Protected existing files must remain byte-identical. Week 16 frozen records at 28c007a are read-only references copied under data/week16_reference and are not modified. ATS 3.9 adds only new files under research/spreads/ats39/.",
+  "week16_component_commit": "28c007ac5ae9c0fb5e901fb0074e9e961581b441",
+  "week16_reference_note": "Originals at commit 28c007a are untouched. Reference copies in this package match pinned manifest hashes."
+}

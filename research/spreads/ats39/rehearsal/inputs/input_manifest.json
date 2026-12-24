@@ -1,0 +1,48 @@
+{
+  "deliberate_missing": {
+    "week18_prediction": {
+      "game_id": "2026_18_ATL_CAR",
+      "model": "market_disruption",
+      "modes": [
+        "full",
+        "select"
+      ]
+    },
+    "week18_pressure": "ARI Week 17 synthetic raw-stat row is omitted, so affected Week 18 games must mark pressure missing without backfill."
+  },
+  "files": {
+    "finals_week17_18_synthetic.json": {
+      "bytes": 5025,
+      "sha256": "e21b721d002f63745882db230a32e2077fd8d08aa8ed42bdb49563a8695440c2"
+    },
+    "week17_frozen_outputs_synthetic.json": {
+      "bytes": 27162,
+      "sha256": "e3e728115e46c2feda543ee083b22b594a9f5d584131faf46aa6df1ab782266b"
+    },
+    "week17_market_synthetic.json": {
+      "bytes": 3709,
+      "sha256": "9ab97ffb20a39edfe489436c5aefe707378973a25d01b109ddab0c7d9bc8e094"
+    },
+    "week18_frozen_outputs_synthetic.json": {
+      "bytes": 26818,
+      "sha256": "78bddd5b346cd55144c95d11295732aa37e1df1e76c04a9b83abfe75dffaea4c"
+    },
+    "week18_market_synthetic.json": {
+      "bytes": 3709,
+      "sha256": "c17315b9ee62c3c8c499e89ee1dcb3fdf62b71a8467f14262ae0b9d637a5fe10"
+    }
+  },
+  "raw_stats_base_2026_rows": 448,
+  "raw_stats_synthetic_dir": "rehearsal/inputs/raw_stats_synthetic",
+  "raw_stats_synthetic_extra_rows": 63,
+  "schedule_reference": {
+    "note": "Real 2026 Weeks 17-18 teams/kickoffs from 28c007a raw nfldata snapshot; market lines and scores are synthetic.",
+    "path": "data/schedule_2026_weeks17_18.json",
+    "sha256": "c36bbaf662b5dea5754f70bd6cd33dbbbfd72ae4bb2419fb2af6243399dd99fa"
+  },
+  "source_commit_is_git_commit": false,
+  "synthetic_only": true,
+  "synthetic_source_commit": "6ef94b606c5ab3216d59e4c0b959c577d7807208",
+  "version": "ats39-rehearsal-inputs-1.0",
+  "warning": "All market lines, frozen outputs, final scores and Week 16-17 raw-stat extension rows are synthetic rehearsal data, not real observations or predictions."
+}

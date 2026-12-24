@@ -1,0 +1,187 @@
+{
+  "checks": {
+    "all_five_existing_schedules_unchanged": true,
+    "capture_manifest_and_schema_hashes_current": true,
+    "cutoffs_fixed": true,
+    "exact_commands_documented": true,
+    "existing_protected_files_unchanged": true,
+    "historical_grading_640_rows_match_archive": true,
+    "historical_grading_matched_62": true,
+    "historical_grading_pressure_62_exact": true,
+    "models_exact": true,
+    "no_2027_in_rehearsal_outputs": true,
+    "no_upstream_model_import_or_fit_call": true,
+    "path_separate_config": true,
+    "pin_manifest_all_hashes_match": true,
+    "pressure_732_historical_exact": true,
+    "pressure_week16_16_rows_exact": true,
+    "production_schedule_still_weeks15_16": true,
+    "rehearsal_bundles_hash_and_schema_ok": true,
+    "rehearsal_no_2027": true,
+    "rehearsal_no_bet": true,
+    "rehearsal_pass": true,
+    "rehearsal_path_separate": true,
+    "rehearsal_synthetic_only": true,
+    "required_docs_present": true,
+    "status_no_bet_everywhere": true,
+    "week16_reference_preserved_shape": true
+  },
+  "details": {
+    "bundle_week17_no_2027_scan": [],
+    "bundle_week17_verification": {
+      "all_ok": true,
+      "bundle": "/workspace/chats/7ea56122bc2648ad4a96f3a9/forecastedge-ats38-independent-audit/research/spreads/ats39/rehearsal/artifacts/week17_capture",
+      "failures": []
+    },
+    "bundle_week18_no_2027_scan": [],
+    "bundle_week18_verification": {
+      "all_ok": true,
+      "bundle": "/workspace/chats/7ea56122bc2648ad4a96f3a9/forecastedge-ats38-independent-audit/research/spreads/ats39/rehearsal/artifacts/week18_capture",
+      "failures": []
+    },
+    "docs_missing": [],
+    "historical_grading": {
+      "archived_pass_rows_with_missing_p": 10,
+      "archived_result_matches": 640,
+      "archived_units_matches": 640,
+      "matched_counts": {
+        "all_wins": 18,
+        "excluded_incomplete_full": 1,
+        "excluded_market_missing": 0,
+        "excluded_push": 1,
+        "matched_games": 62,
+        "matched_pressure_missing": 0,
+        "shared_losses": 17,
+        "unique_path_wins": 2,
+        "unique_trenches_wins": 7
+      },
+      "no_2027": true,
+      "no_confirmatory_claims": true,
+      "path_separate": true,
+      "prediction_rows_checked": 640,
+      "pressure_check_vs_audit": {
+        "all_exact": true,
+        "games_checked": 62,
+        "matched_exact": 62,
+        "max_abs_diff": 0.0
+      },
+      "status": "NO BET"
+    },
+    "pin_verification": {
+      "all_models": [
+        "movement",
+        "market_trenches",
+        "market_disruption",
+        "market_agreement_only",
+        "path"
+      ],
+      "all_ok": true,
+      "checked": 24,
+      "failures": [],
+      "manifest_path": "pinned/manifest.json",
+      "manifest_sha256": "aea2e17b13671bfd479c5e59dc1168cb91da56c2f7f616f6aa68ec04600ecdce",
+      "models": [
+        "movement",
+        "market_trenches",
+        "market_disruption",
+        "market_agreement_only"
+      ],
+      "modes": [
+        "full",
+        "select"
+      ],
+      "path_model": "path",
+      "source_commit": "56172bc365918d6ad22f077d93dd3721d8e86c8e",
+      "thresholds": {
+        "full_away_max": 0.5,
+        "full_home_min": 0.5,
+        "select_away_max": 0.45,
+        "select_home_min": 0.55
+      },
+      "version": "ats39-pin-verification-1.0"
+    },
+    "preservation_failures": [],
+    "pressure_historical_verification": {
+      "all_exact": true,
+      "matched_csv": "/workspace/chats/7ea56122bc2648ad4a96f3a9/forecastedge-ats38-independent-audit/audit/ats38_independent_football_audit/results/matched_games.csv",
+      "matched_exact": 732,
+      "max_abs_diff": 0.0,
+      "mismatches": [],
+      "rows_checked": 732,
+      "version": "ats39-pressure-verification-1.0",
+      "window": 16
+    },
+    "pressure_week16_verification": {
+      "all_exact": true,
+      "matched_exact": 16,
+      "max_abs_diff": 0.0,
+      "mismatches": [],
+      "rows_checked": 16,
+      "version": "ats39-week16-pressure-verification-1.0",
+      "window": 16
+    },
+    "rehearsal": {
+      "check_count": 15,
+      "checks": {
+        "all_no_2027": true,
+        "all_no_bet": true,
+        "all_path_separate": true,
+        "all_synthetic_flags_true": true,
+        "bundle_hashes_week17_ok": true,
+        "bundle_hashes_week18_ok": true,
+        "capture_week17_ok": true,
+        "capture_week18_ok": true,
+        "grade_ok": true,
+        "path_not_in_locked_predictions": true,
+        "pin_manifest_ok": true,
+        "report_has_primary_observations": true,
+        "week17_all_pressure_ok": true,
+        "week18_missing_prediction_recorded": true,
+        "week18_missing_pressure_recorded": true
+      },
+      "checks_passed": 15,
+      "grade_matched_counts": {
+        "all_wins": 4,
+        "excluded_incomplete_full": 1,
+        "excluded_market_missing": 0,
+        "excluded_push": 0,
+        "matched_games": 31,
+        "matched_pressure_missing": 2,
+        "shared_losses": 4,
+        "unique_path_wins": 6,
+        "unique_trenches_wins": 5
+      },
+      "status": "PASS",
+      "week17_missing": {
+        "captured_games": 16,
+        "core_prediction_rows": 128,
+        "games_missing_any_prediction": 0,
+        "games_missing_market": 0,
+        "games_missing_pressure": 0,
+        "missing_prediction_rows": 0,
+        "path_prediction_rows": 32
+      },
+      "week18_missing": {
+        "captured_games": 16,
+        "core_prediction_rows": 128,
+        "games_missing_any_prediction": 1,
+        "games_missing_market": 0,
+        "games_missing_pressure": 2,
+        "missing_prediction_rows": 2,
+        "path_prediction_rows": 32
+      }
+    },
+    "totals": {
+      "checks": 25,
+      "failed": [],
+      "passed": 25
+    },
+    "training_import_findings": []
+  },
+  "no_2027_outcomes": true,
+  "no_bet": "NO BET",
+  "no_model_training_performed": true,
+  "research_only": true,
+  "status": "PASS",
+  "version": "ats39-verification-1.0"
+}

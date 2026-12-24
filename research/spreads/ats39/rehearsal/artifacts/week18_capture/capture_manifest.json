@@ -1,0 +1,152 @@
+{
+  "captured_at_utc": "2027-01-05T18:00:00.000Z",
+  "clock_overridden": true,
+  "command": [
+    "python",
+    "-m",
+    "ats39.capture",
+    "freeze",
+    "--season",
+    "2026",
+    "--week",
+    "18",
+    "--schedule",
+    "ats39/data/schedule_2026_weeks17_18.json",
+    "--market",
+    "ats39/rehearsal/inputs/week18_market_synthetic.json",
+    "--frozen-output",
+    "ats39/rehearsal/inputs/week18_frozen_outputs_synthetic.json",
+    "--raw-stats-dir",
+    "ats39/rehearsal/inputs/raw_stats_synthetic",
+    "--source-commit",
+    "6ef94b606c5ab3216d59e4c0b959c577d7807208",
+    "--captured-at",
+    "2027-01-05T18:00:00.000Z",
+    "--now",
+    "2027-01-05T18:00:00.000Z",
+    "--synthetic",
+    "--out-dir",
+    "ats39/rehearsal/artifacts/week18_capture"
+  ],
+  "cutoff_utc": "2027-01-06T16:00:00.000Z",
+  "frozen_output_bytes": 44552,
+  "frozen_output_sha256": "a7c7a51cecb66ff5a7530acd77b7c32656d032fc4ede8eba8ae782152f580392",
+  "implementation_manifest_sha256": "aea2e17b13671bfd479c5e59dc1168cb91da56c2f7f616f6aa68ec04600ecdce",
+  "input_sources": [
+    {
+      "bytes": 26818,
+      "filename": "sources/frozen_model_outputs.json",
+      "role": "frozen_model_outputs",
+      "sha256": "78bddd5b346cd55144c95d11295732aa37e1df1e76c04a9b83abfe75dffaea4c"
+    },
+    {
+      "bytes": 3709,
+      "filename": "sources/market.json",
+      "role": "market",
+      "sha256": "c17315b9ee62c3c8c499e89ee1dcb3fdf62b71a8467f14262ae0b9d637a5fe10"
+    },
+    {
+      "bytes": 76557,
+      "filename": "sources/raw_stats/stats_team_week_2022.csv.gz",
+      "role": "raw_stats",
+      "sha256": "93a2c7c5489e49b1e29c6fd47134b7bb08f36d87d124688a32e5f0d950ea716d"
+    },
+    {
+      "bytes": 62155,
+      "filename": "sources/raw_stats/stats_team_week_2023.csv.gz",
+      "role": "raw_stats",
+      "sha256": "21de2fbd591f96e0a955c5dcc92eda92ae0b721c202e58d893d4391e65c410a2"
+    },
+    {
+      "bytes": 61600,
+      "filename": "sources/raw_stats/stats_team_week_2024.csv.gz",
+      "role": "raw_stats",
+      "sha256": "362969b31b4b327664ef8d3189d8133d646e67e677bd79281098f80402bfeffb"
+    },
+    {
+      "bytes": 76538,
+      "filename": "sources/raw_stats/stats_team_week_2025.csv.gz",
+      "role": "raw_stats",
+      "sha256": "ba9146b80301433caed848df7d03d53efd47607493c96971108eb29ade6af947"
+    },
+    {
+      "bytes": 60534,
+      "filename": "sources/raw_stats/stats_team_week_2026.csv.gz",
+      "role": "raw_stats",
+      "sha256": "86959367506ef2d878c95c316ec23d4da529f244cd1f2401ecd5a02450d05a5e"
+    },
+    {
+      "bytes": 13372,
+      "filename": "sources/schedule.json",
+      "role": "schedule",
+      "sha256": "c36bbaf662b5dea5754f70bd6cd33dbbbfd72ae4bb2419fb2af6243399dd99fa"
+    }
+  ],
+  "missing_counts": {
+    "captured_games": 16,
+    "core_prediction_rows": 128,
+    "games_missing_any_prediction": 1,
+    "games_missing_market": 0,
+    "games_missing_pressure": 2,
+    "missing_prediction_rows": 2,
+    "path_prediction_rows": 32
+  },
+  "model_pins": {
+    "market_agreement_only": {
+      "family": "ATS 3.3 T2 market_agreement_only",
+      "feature_blocks": [
+        "movement",
+        "agreement"
+      ],
+      "path_separate": false
+    },
+    "market_disruption": {
+      "family": "ATS 3.3 T1 market_disruption",
+      "feature_blocks": [
+        "movement",
+        "disruption"
+      ],
+      "path_separate": false
+    },
+    "market_trenches": {
+      "family": "ATS 3.2 market_trenches",
+      "feature_blocks": [
+        "movement",
+        "trenches"
+      ],
+      "path_separate": false
+    },
+    "movement": {
+      "family": "ATS 3.1/3.2/3.3 locked Movement baseline",
+      "feature_blocks": [
+        "movement"
+      ],
+      "path_separate": false
+    },
+    "path": {
+      "family": "ATS 3.1 locked Path model, separate research only",
+      "feature_blocks": [
+        "movement",
+        "path"
+      ],
+      "path_separate": true
+    }
+  },
+  "no_2027": true,
+  "no_model_training_performed": true,
+  "now_utc": "2027-01-05T18:00:00.000Z",
+  "original_2027_protocol_preserved": true,
+  "path_separate": true,
+  "primary_validation_untouched": true,
+  "research_only": true,
+  "schema_hashes": {
+    "frozen_input_schema_sha256": "3c2416cc75dadb665272833c8366e926ab8f4af7a8ef35768d620f1e4f4f4465",
+    "frozen_output_schema_sha256": "aade84ea83537227c40b7f73799188fd4a7db43b962d8bb6d245778d85238b87"
+  },
+  "season": 2026,
+  "source_commit": "6ef94b606c5ab3216d59e4c0b959c577d7807208",
+  "status": "NO BET",
+  "synthetic_only": true,
+  "version": "ats39-capture-manifest-1.0",
+  "week": 18
+}

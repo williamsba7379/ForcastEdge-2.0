@@ -1,0 +1,429 @@
+{
+  "base_audit_commit": "dba4db99c1c19fc6b2156dbd0914697096928c11",
+  "historical_fixture": {
+    "sha256": "a321689921e480af38196706e40b1f62f13719cf879580403c36fc18fecba7a8",
+    "snapshot_path": "data/historical_week17_18_fixture.json"
+  },
+  "models": [
+    {
+      "aliases": [
+        "movement"
+      ],
+      "family": "ATS 3.1/3.2/3.3 locked Movement baseline",
+      "feature_blocks": [
+        "movement"
+      ],
+      "implementation_files": [
+        "ats3/models.py",
+        "ats31/models.py",
+        "ats2/quotes.py",
+        "ats34/models.py"
+      ],
+      "modes": [
+        "full",
+        "select"
+      ],
+      "name": "movement",
+      "path_separate": false,
+      "upstream_snapshot_ids": [
+        "ats3_models",
+        "ats31_models",
+        "ats2_quotes",
+        "ats34_models"
+      ]
+    },
+    {
+      "aliases": [
+        "market_trenches",
+        "ats32_market_trenches"
+      ],
+      "family": "ATS 3.2 market_trenches",
+      "feature_blocks": [
+        "movement",
+        "trenches"
+      ],
+      "implementation_files": [
+        "ats32/models.py",
+        "ats32/build_features.py",
+        "ats3/models.py",
+        "ats2/quotes.py"
+      ],
+      "modes": [
+        "full",
+        "select"
+      ],
+      "name": "market_trenches",
+      "path_separate": false,
+      "upstream_snapshot_ids": [
+        "ats32_models",
+        "ats32_build_features",
+        "ats3_models",
+        "ats34_models",
+        "ats2_quotes"
+      ]
+    },
+    {
+      "aliases": [
+        "market_disruption",
+        "ats33_market_disruption"
+      ],
+      "family": "ATS 3.3 T1 market_disruption",
+      "feature_blocks": [
+        "movement",
+        "disruption"
+      ],
+      "implementation_files": [
+        "ats33/models.py",
+        "ats33/build_features.py",
+        "ats3/models.py",
+        "ats2/quotes.py"
+      ],
+      "modes": [
+        "full",
+        "select"
+      ],
+      "name": "market_disruption",
+      "path_separate": false,
+      "upstream_snapshot_ids": [
+        "ats33_models",
+        "ats33_build_features",
+        "ats3_models",
+        "ats34_models",
+        "ats2_quotes"
+      ]
+    },
+    {
+      "aliases": [
+        "market_agreement_only",
+        "ats33_market_agreement_only"
+      ],
+      "family": "ATS 3.3 T2 market_agreement_only",
+      "feature_blocks": [
+        "movement",
+        "agreement"
+      ],
+      "implementation_files": [
+        "ats33/models.py",
+        "ats3/models.py",
+        "ats2/quotes.py"
+      ],
+      "modes": [
+        "full",
+        "select"
+      ],
+      "name": "market_agreement_only",
+      "path_separate": false,
+      "upstream_snapshot_ids": [
+        "ats33_models",
+        "ats3_models",
+        "ats34_models",
+        "ats2_quotes"
+      ]
+    },
+    {
+      "aliases": [
+        "path"
+      ],
+      "family": "ATS 3.1 locked Path model, separate research only",
+      "feature_blocks": [
+        "movement",
+        "path"
+      ],
+      "implementation_files": [
+        "ats31/models.py",
+        "ats3/models.py",
+        "ats2/quotes.py"
+      ],
+      "modes": [
+        "full",
+        "select"
+      ],
+      "name": "path",
+      "path_separate": true,
+      "upstream_snapshot_ids": [
+        "ats31_models",
+        "ats3_models",
+        "ats2_quotes"
+      ]
+    }
+  ],
+  "raw_team_stats_entries": [
+    {
+      "bytes": 76557,
+      "sha256": "93a2c7c5489e49b1e29c6fd47134b7bb08f36d87d124688a32e5f0d950ea716d",
+      "snapshot_path": "data/raw_stats/stats_team_week_2022.csv.gz",
+      "source_commit": "28c007ac5ae9c0fb5e901fb0074e9e961581b441",
+      "source_path": "audit/ats37_week16_live/artifacts/provenance/raw_stats/stats_team_week_2022.csv.gz"
+    },
+    {
+      "bytes": 62155,
+      "sha256": "21de2fbd591f96e0a955c5dcc92eda92ae0b721c202e58d893d4391e65c410a2",
+      "snapshot_path": "data/raw_stats/stats_team_week_2023.csv.gz",
+      "source_commit": "28c007ac5ae9c0fb5e901fb0074e9e961581b441",
+      "source_path": "audit/ats37_week16_live/artifacts/provenance/raw_stats/stats_team_week_2023.csv.gz"
+    },
+    {
+      "bytes": 61600,
+      "sha256": "362969b31b4b327664ef8d3189d8133d646e67e677bd79281098f80402bfeffb",
+      "snapshot_path": "data/raw_stats/stats_team_week_2024.csv.gz",
+      "source_commit": "28c007ac5ae9c0fb5e901fb0074e9e961581b441",
+      "source_path": "audit/ats37_week16_live/artifacts/provenance/raw_stats/stats_team_week_2024.csv.gz"
+    },
+    {
+      "bytes": 76538,
+      "sha256": "ba9146b80301433caed848df7d03d53efd47607493c96971108eb29ade6af947",
+      "snapshot_path": "data/raw_stats/stats_team_week_2025.csv.gz",
+      "source_commit": "28c007ac5ae9c0fb5e901fb0074e9e961581b441",
+      "source_path": "audit/ats37_week16_live/artifacts/provenance/raw_stats/stats_team_week_2025.csv.gz"
+    },
+    {
+      "bytes": 60729,
+      "sha256": "089a0538318b43f52be5f9cf57266eba3e7edf722017feebf441afe375a08ccb",
+      "snapshot_path": "data/raw_stats/stats_team_week_2026.csv.gz",
+      "source_commit": "28c007ac5ae9c0fb5e901fb0074e9e961581b441",
+      "source_path": "audit/ats37_week16_live/artifacts/provenance/raw_stats/stats_team_week_2026.csv.gz"
+    }
+  ],
+  "schedule_reference": {
+    "sha256": "c36bbaf662b5dea5754f70bd6cd33dbbbfd72ae4bb2419fb2af6243399dd99fa",
+    "snapshot_path": "data/schedule_2026_weeks17_18.json",
+    "source_commit": "28c007ac5ae9c0fb5e901fb0074e9e961581b441",
+    "source_path": "audit/ats37_week16_live/artifacts/store/snapshots/2c97b2236e447efc3ba3742e5f535e723a034b87c96409cc6c64883ef3b1b6ca.bin"
+  },
+  "source_commit": "56172bc365918d6ad22f077d93dd3721d8e86c8e",
+  "thresholds": {
+    "breakeven": "negative American price: -a/(100-a); positive price: 100/(100+a)",
+    "full_away_max": 0.5,
+    "full_home_min": 0.5,
+    "note": "Strict inequalities exactly as locked ATS 2/3.3/3.7 code. No threshold changes.",
+    "price_rule": "p > breakeven(home) for HOME; (1-p) > breakeven(away) for AWAY",
+    "select_away_max": 0.45,
+    "select_home_min": 0.55
+  },
+  "upstream_entries": [
+    {
+      "bytes": 3672,
+      "id": "ats2_quotes",
+      "model_roles": [
+        "movement",
+        "market_trenches",
+        "market_disruption",
+        "market_agreement_only",
+        "path"
+      ],
+      "pinned_parts": [
+        "price_filter",
+        "select_rule"
+      ],
+      "sha256": "20631c911fa3eca5277740be73c79059ad1090fd825808503e836c5ba522c0c0",
+      "snapshot_path": "pinned/upstream/ats2_quotes.py",
+      "source_commit": "56172bc365918d6ad22f077d93dd3721d8e86c8e",
+      "source_path": "research/spreads/ats2/quotes.py"
+    },
+    {
+      "bytes": 7719,
+      "id": "ats3_models",
+      "model_roles": [
+        "movement",
+        "market_trenches",
+        "market_disruption",
+        "market_agreement_only",
+        "path"
+      ],
+      "pinned_parts": [
+        "fit",
+        "model_core"
+      ],
+      "sha256": "130bac042d80123181499d20d8d9b95fc3c88ec83e16ed51996014a1e8e34c6d",
+      "snapshot_path": "pinned/upstream/ats3_models.py",
+      "source_commit": "56172bc365918d6ad22f077d93dd3721d8e86c8e",
+      "source_path": "research/spreads/ats3/models.py"
+    },
+    {
+      "bytes": 4298,
+      "id": "ats31_models",
+      "model_roles": [
+        "movement",
+        "path"
+      ],
+      "pinned_parts": [
+        "path_spec",
+        "movement_spec",
+        "build_base"
+      ],
+      "sha256": "7584c0f76041e54065162ac9a4ba95ae7e03b0b2d07ea8bdbd6e4c63c858ca90",
+      "snapshot_path": "pinned/upstream/ats31_models.py",
+      "source_commit": "56172bc365918d6ad22f077d93dd3721d8e86c8e",
+      "source_path": "research/spreads/ats31/models.py"
+    },
+    {
+      "also_matches_commit": "ed7519c401f556a55f7e7a4c1424dbc405b072b5",
+      "bytes": 4889,
+      "id": "ats32_models",
+      "model_roles": [
+        "market_trenches"
+      ],
+      "pinned_parts": [
+        "market_trenches_spec"
+      ],
+      "sha256": "01902ed813d322169f6fed00102db46a665556a184e3983b8435cd917eb5506b",
+      "snapshot_path": "pinned/upstream/ats32_models.py",
+      "source_commit": "56172bc365918d6ad22f077d93dd3721d8e86c8e",
+      "source_path": "research/spreads/ats32/models.py"
+    },
+    {
+      "bytes": 18239,
+      "id": "ats32_build_features",
+      "model_roles": [
+        "market_trenches"
+      ],
+      "pinned_parts": [
+        "trenches_features",
+        "pressure_16_game_window"
+      ],
+      "sha256": "8e7a9a72a6dc2854c6a384e3f3772790212c941e475e04e2b2d357a35f3e8936",
+      "snapshot_path": "pinned/upstream/ats32_build_features.py",
+      "source_commit": "56172bc365918d6ad22f077d93dd3721d8e86c8e",
+      "source_path": "research/spreads/ats32/build_features.py"
+    },
+    {
+      "bytes": 18332,
+      "id": "ats33_models",
+      "model_roles": [
+        "market_disruption",
+        "market_agreement_only"
+      ],
+      "pinned_parts": [
+        "market_disruption_spec",
+        "market_agreement_only_spec"
+      ],
+      "sha256": "aabfa5baba67914fa7ebdde24a173c760548b9b23ab6e4fe0e0eed255b149471",
+      "snapshot_path": "pinned/upstream/ats33_models.py",
+      "source_commit": "56172bc365918d6ad22f077d93dd3721d8e86c8e",
+      "source_path": "research/spreads/ats33/models.py"
+    },
+    {
+      "bytes": 12298,
+      "id": "ats33_build_features",
+      "model_roles": [
+        "market_disruption",
+        "market_agreement_only"
+      ],
+      "pinned_parts": [
+        "disruption_features"
+      ],
+      "sha256": "d3d62587db921c7434c7da0e9b522549f55663aaa2ab280e32a8af61b3aa206c",
+      "snapshot_path": "pinned/upstream/ats33_build_features.py",
+      "source_commit": "56172bc365918d6ad22f077d93dd3721d8e86c8e",
+      "source_path": "research/spreads/ats33/build_features.py"
+    },
+    {
+      "bytes": 1948,
+      "id": "ats34_models",
+      "model_roles": [
+        "movement",
+        "market_trenches",
+        "market_disruption",
+        "market_agreement_only"
+      ],
+      "pinned_parts": [
+        "ats34_secondary_model_map",
+        "choose_side"
+      ],
+      "sha256": "c326db81627cd6c0c83fa1f2e5efc777fe1f929b67957fe961c1664afbe22088",
+      "snapshot_path": "pinned/upstream/ats34_models.py",
+      "source_commit": "56172bc365918d6ad22f077d93dd3721d8e86c8e",
+      "source_path": "research/spreads/ats34/models.py"
+    },
+    {
+      "bytes": 14758,
+      "id": "ats37_week16_build",
+      "model_roles": [
+        "movement",
+        "market_trenches",
+        "market_disruption",
+        "market_agreement_only",
+        "path"
+      ],
+      "pinned_parts": [
+        "week16_payload",
+        "week16_path_shadow"
+      ],
+      "sha256": "2092d16bdc7f0b68d1cb1d1ac78743c18d9a1f09fde5c683d60f5da04b3a4430",
+      "snapshot_path": "pinned/upstream/ats37_week16_build.py",
+      "source_commit": "56172bc365918d6ad22f077d93dd3721d8e86c8e",
+      "source_path": "research/spreads/ats37/week16_build.py"
+    }
+  ],
+  "version": "ats39-implementation-pins-1.0",
+  "warning": "Pinned read-only source snapshots. ATS 3.9 does not import, train or modify these implementations. Exact hashes are verified by ats39.pins and tests. Research only. NO BET.",
+  "week16_component_commit": "28c007ac5ae9c0fb5e901fb0074e9e961581b441",
+  "week16_component_entries": [
+    {
+      "bytes": 14758,
+      "id": "ats37_week16_build_28c007a",
+      "sha256": "2092d16bdc7f0b68d1cb1d1ac78743c18d9a1f09fde5c683d60f5da04b3a4430",
+      "snapshot_path": "pinned/upstream/week16_build_28c007a.py",
+      "source_commit": "28c007ac5ae9c0fb5e901fb0074e9e961581b441",
+      "source_path": "audit/ats37/artifacts/dev_ats37/week16_build.py"
+    },
+    {
+      "bytes": 16773,
+      "id": "ats37_week16_ops_28c007a",
+      "sha256": "0ecb246b0f89b641edc4bbd94d498411416f2d2432a986911711b9ef22d2f849",
+      "snapshot_path": "pinned/upstream/week16_ops_28c007a.py",
+      "source_commit": "28c007ac5ae9c0fb5e901fb0074e9e961581b441",
+      "source_path": "audit/ats37/artifacts/dev_ats37/week16_ops.py"
+    },
+    {
+      "bytes": 6425,
+      "id": "ats37_commands_week16",
+      "sha256": "9a7650b4bc185a1d204f2341a8aad41012317b7b00edd08bf6352457bd066176",
+      "snapshot_path": "pinned/upstream/commands_week16.json",
+      "source_commit": "28c007ac5ae9c0fb5e901fb0074e9e961581b441",
+      "source_path": "audit/ats37/artifacts/dev_ats37/commands_week16.json"
+    },
+    {
+      "bytes": 14246,
+      "id": "ats37_build_week16_features",
+      "sha256": "864a9dffec25642332d1bba11d3f0058a52d9d844ef78282e2452ee07737a6fc",
+      "snapshot_path": "pinned/upstream/build_week16_features.py",
+      "source_commit": "28c007ac5ae9c0fb5e901fb0074e9e961581b441",
+      "source_path": "audit/ats37_week16_live/artifacts/provenance/build_week16_features.py"
+    }
+  ],
+  "week16_reference_entries": [
+    {
+      "bytes": 17432,
+      "id": "week16_lock",
+      "sha256": "c881477172ecea5c7111993c27f7d12989df1b371f550b7673082a50d21c77d9",
+      "snapshot_path": "data/week16_reference/week16_lock.json",
+      "source_commit": "28c007ac5ae9c0fb5e901fb0074e9e961581b441",
+      "source_path": "audit/ats37_week16_live/artifacts/archive/2026/week-16/lock.json"
+    },
+    {
+      "bytes": 3462,
+      "id": "week16_path_shadow",
+      "sha256": "d9fb2632d2b16af83f5f003a6f2288e031ed56d17f032fcacd729e1a12f747db",
+      "snapshot_path": "data/week16_reference/week16_path_shadow.json",
+      "source_commit": "28c007ac5ae9c0fb5e901fb0074e9e961581b441",
+      "source_path": "audit/ats37_week16_live/artifacts/archive/2026/week-16/path_shadow.json"
+    },
+    {
+      "bytes": 17375,
+      "id": "week16_reviewed_feature_rows",
+      "sha256": "5d177de4199e57d34d3fe15339706e5c907508c48960466d557612f9ee2a077c",
+      "snapshot_path": "data/week16_reference/week16_reviewed_feature_rows.json",
+      "source_commit": "28c007ac5ae9c0fb5e901fb0074e9e961581b441",
+      "source_path": "audit/ats37_week16_live/artifacts/work/reviewed_feature_rows.json"
+    },
+    {
+      "bytes": 17150,
+      "id": "week16_feature_provenance",
+      "sha256": "e38773f56cbbfccbc1dc4255b503c253dff12e311e1c169ed0ac977e1db1515e",
+      "snapshot_path": "data/week16_reference/week16_feature_provenance.json",
+      "source_commit": "28c007ac5ae9c0fb5e901fb0074e9e961581b441",
+      "source_path": "audit/ats37_week16_live/artifacts/work/feature_provenance.json"
+    }
+  ]
+}

@@ -1,0 +1,1898 @@
+{
+  "capture": {
+    "captured_at_utc": "2027-01-05T18:00:00.000Z",
+    "clock_overridden": true,
+    "command": [
+      "python",
+      "-m",
+      "ats39.capture",
+      "freeze",
+      "--season",
+      "2026",
+      "--week",
+      "18",
+      "--schedule",
+      "ats39/data/schedule_2026_weeks17_18.json",
+      "--market",
+      "ats39/rehearsal/inputs/week18_market_synthetic.json",
+      "--frozen-output",
+      "ats39/rehearsal/inputs/week18_frozen_outputs_synthetic.json",
+      "--raw-stats-dir",
+      "ats39/rehearsal/inputs/raw_stats_synthetic",
+      "--source-commit",
+      "6ef94b606c5ab3216d59e4c0b959c577d7807208",
+      "--captured-at",
+      "2027-01-05T18:00:00.000Z",
+      "--now",
+      "2027-01-05T18:00:00.000Z",
+      "--synthetic",
+      "--out-dir",
+      "ats39/rehearsal/artifacts/week18_capture"
+    ],
+    "cutoff_utc": "2027-01-06T16:00:00.000Z",
+    "input_sources": [
+      {
+        "bytes": 26818,
+        "filename": "sources/frozen_model_outputs.json",
+        "role": "frozen_model_outputs",
+        "sha256": "78bddd5b346cd55144c95d11295732aa37e1df1e76c04a9b83abfe75dffaea4c"
+      },
+      {
+        "bytes": 3709,
+        "filename": "sources/market.json",
+        "role": "market",
+        "sha256": "c17315b9ee62c3c8c499e89ee1dcb3fdf62b71a8467f14262ae0b9d637a5fe10"
+      },
+      {
+        "bytes": 76557,
+        "filename": "sources/raw_stats/stats_team_week_2022.csv.gz",
+        "role": "raw_stats",
+        "sha256": "93a2c7c5489e49b1e29c6fd47134b7bb08f36d87d124688a32e5f0d950ea716d"
+      },
+      {
+        "bytes": 62155,
+        "filename": "sources/raw_stats/stats_team_week_2023.csv.gz",
+        "role": "raw_stats",
+        "sha256": "21de2fbd591f96e0a955c5dcc92eda92ae0b721c202e58d893d4391e65c410a2"
+      },
+      {
+        "bytes": 61600,
+        "filename": "sources/raw_stats/stats_team_week_2024.csv.gz",
+        "role": "raw_stats",
+        "sha256": "362969b31b4b327664ef8d3189d8133d646e67e677bd79281098f80402bfeffb"
+      },
+      {
+        "bytes": 76538,
+        "filename": "sources/raw_stats/stats_team_week_2025.csv.gz",
+        "role": "raw_stats",
+        "sha256": "ba9146b80301433caed848df7d03d53efd47607493c96971108eb29ade6af947"
+      },
+      {
+        "bytes": 60534,
+        "filename": "sources/raw_stats/stats_team_week_2026.csv.gz",
+        "role": "raw_stats",
+        "sha256": "86959367506ef2d878c95c316ec23d4da529f244cd1f2401ecd5a02450d05a5e"
+      },
+      {
+        "bytes": 13372,
+        "filename": "sources/schedule.json",
+        "role": "schedule",
+        "sha256": "c36bbaf662b5dea5754f70bd6cd33dbbbfd72ae4bb2419fb2af6243399dd99fa"
+      }
+    ],
+    "schema_hashes": {
+      "frozen_input_schema_sha256": "3c2416cc75dadb665272833c8366e926ab8f4af7a8ef35768d620f1e4f4f4465",
+      "frozen_output_schema_sha256": "aade84ea83537227c40b7f73799188fd4a7db43b962d8bb6d245778d85238b87"
+    }
+  },
+  "captured_at_utc": "2027-01-05T18:00:00.000Z",
+  "cutoff_utc": "2027-01-06T16:00:00.000Z",
+  "games": [
+    {
+      "away": "ATL",
+      "away_price": -110,
+      "game_id": "2026_18_ATL_CAR",
+      "home": "CAR",
+      "home_price": -110,
+      "kickoff_utc": "2027-01-10T18:00:00.000Z",
+      "market_line": 2.5,
+      "market_status": "ok",
+      "pressure": {
+        "abs_pressure": 0.9347750407445538,
+        "games_used_away": 16,
+        "games_used_home": 16,
+        "missing_reason": null,
+        "signed_pressure": -0.9347750407445538,
+        "status": "ok",
+        "window": 16,
+        "window_complete": true
+      }
+    },
+    {
+      "away": "CHI",
+      "away_price": -115,
+      "game_id": "2026_18_CHI_MIN",
+      "home": "MIN",
+      "home_price": -105,
+      "kickoff_utc": "2027-01-10T18:00:00.000Z",
+      "market_line": -6.5,
+      "market_status": "ok",
+      "pressure": {
+        "abs_pressure": 0.7492668600699576,
+        "games_used_away": 16,
+        "games_used_home": 16,
+        "missing_reason": null,
+        "signed_pressure": 0.7492668600699576,
+        "status": "ok",
+        "window": 16,
+        "window_complete": true
+      }
+    },
+    {
+      "away": "CLE",
+      "away_price": -108,
+      "game_id": "2026_18_CLE_CIN",
+      "home": "CIN",
+      "home_price": -112,
+      "kickoff_utc": "2027-01-10T18:00:00.000Z",
+      "market_line": 1.5,
+      "market_status": "ok",
+      "pressure": {
+        "abs_pressure": 0.5232201906106257,
+        "games_used_away": 16,
+        "games_used_home": 16,
+        "missing_reason": null,
+        "signed_pressure": -0.5232201906106257,
+        "status": "ok",
+        "window": 16,
+        "window_complete": true
+      }
+    },
+    {
+      "away": "DAL",
+      "away_price": -112,
+      "game_id": "2026_18_DAL_WAS",
+      "home": "WAS",
+      "home_price": -108,
+      "kickoff_utc": "2027-01-10T18:00:00.000Z",
+      "market_line": 8.5,
+      "market_status": "ok",
+      "pressure": {
+        "abs_pressure": 0.03232941194762584,
+        "games_used_away": 16,
+        "games_used_home": 16,
+        "missing_reason": null,
+        "signed_pressure": 0.03232941194762584,
+        "status": "ok",
+        "window": 16,
+        "window_complete": true
+      }
+    },
+    {
+      "away": "DET",
+      "away_price": -105,
+      "game_id": "2026_18_DET_GB",
+      "home": "GB",
+      "home_price": -115,
+      "kickoff_utc": "2027-01-10T18:00:00.000Z",
+      "market_line": -2.5,
+      "market_status": "ok",
+      "pressure": {
+        "abs_pressure": 0.21048502121499169,
+        "games_used_away": 16,
+        "games_used_home": 16,
+        "missing_reason": null,
+        "signed_pressure": -0.21048502121499169,
+        "status": "ok",
+        "window": 16,
+        "window_complete": true
+      }
+    },
+    {
+      "away": "JAX",
+      "away_price": -110,
+      "game_id": "2026_18_JAX_IND",
+      "home": "IND",
+      "home_price": -110,
+      "kickoff_utc": "2027-01-10T18:00:00.000Z",
+      "market_line": 6.5,
+      "market_status": "ok",
+      "pressure": {
+        "abs_pressure": 0.20929558324156133,
+        "games_used_away": 16,
+        "games_used_home": 16,
+        "missing_reason": null,
+        "signed_pressure": 0.20929558324156133,
+        "status": "ok",
+        "window": 16,
+        "window_complete": true
+      }
+    },
+    {
+      "away": "LAC",
+      "away_price": -114,
+      "game_id": "2026_18_LAC_DEN",
+      "home": "DEN",
+      "home_price": -106,
+      "kickoff_utc": "2027-01-10T18:00:00.000Z",
+      "market_line": -1.5,
+      "market_status": "ok",
+      "pressure": {
+        "abs_pressure": 0.5635361856485682,
+        "games_used_away": 16,
+        "games_used_home": 16,
+        "missing_reason": null,
+        "signed_pressure": 0.5635361856485682,
+        "status": "ok",
+        "window": 16,
+        "window_complete": true
+      }
+    },
+    {
+      "away": "LV",
+      "away_price": -106,
+      "game_id": "2026_18_LV_KC",
+      "home": "KC",
+      "home_price": -114,
+      "kickoff_utc": "2027-01-10T18:00:00.000Z",
+      "market_line": -8.5,
+      "market_status": "ok",
+      "pressure": {
+        "abs_pressure": null,
+        "games_used_away": 16,
+        "games_used_home": 16,
+        "missing_reason": "latest_prior_week_missing:away=2026_W16,expected>=2026_W17",
+        "signed_pressure": null,
+        "status": "missing",
+        "window": 16,
+        "window_complete": false
+      }
+    },
+    {
+      "away": "MIA",
+      "away_price": -110,
+      "game_id": "2026_18_MIA_NE",
+      "home": "NE",
+      "home_price": -110,
+      "kickoff_utc": "2027-01-10T18:00:00.000Z",
+      "market_line": 2.5,
+      "market_status": "ok",
+      "pressure": {
+        "abs_pressure": 0.03565090806277871,
+        "games_used_away": 16,
+        "games_used_home": 16,
+        "missing_reason": null,
+        "signed_pressure": 0.03565090806277871,
+        "status": "ok",
+        "window": 16,
+        "window_complete": true
+      }
+    },
+    {
+      "away": "NYJ",
+      "away_price": -115,
+      "game_id": "2026_18_NYJ_BUF",
+      "home": "BUF",
+      "home_price": -105,
+      "kickoff_utc": "2027-01-10T18:00:00.000Z",
+      "market_line": -6.5,
+      "market_status": "ok",
+      "pressure": {
+        "abs_pressure": 0.07936172632679317,
+        "games_used_away": 16,
+        "games_used_home": 16,
+        "missing_reason": null,
+        "signed_pressure": 0.07936172632679317,
+        "status": "ok",
+        "window": 16,
+        "window_complete": true
+      }
+    },
+    {
+      "away": "PHI",
+      "away_price": -108,
+      "game_id": "2026_18_PHI_NYG",
+      "home": "NYG",
+      "home_price": -112,
+      "kickoff_utc": "2027-01-10T18:00:00.000Z",
+      "market_line": 1.5,
+      "market_status": "ok",
+      "pressure": {
+        "abs_pressure": 0.007205270699567612,
+        "games_used_away": 16,
+        "games_used_home": 16,
+        "missing_reason": null,
+        "signed_pressure": -0.007205270699567612,
+        "status": "ok",
+        "window": 16,
+        "window_complete": true
+      }
+    },
+    {
+      "away": "PIT",
+      "away_price": -112,
+      "game_id": "2026_18_PIT_BAL",
+      "home": "BAL",
+      "home_price": -108,
+      "kickoff_utc": "2027-01-10T18:00:00.000Z",
+      "market_line": 8.5,
+      "market_status": "ok",
+      "pressure": {
+        "abs_pressure": 0.6937418459076636,
+        "games_used_away": 16,
+        "games_used_home": 16,
+        "missing_reason": null,
+        "signed_pressure": 0.6937418459076636,
+        "status": "ok",
+        "window": 16,
+        "window_complete": true
+      }
+    },
+    {
+      "away": "SEA",
+      "away_price": -105,
+      "game_id": "2026_18_SEA_LA",
+      "home": "LA",
+      "home_price": -115,
+      "kickoff_utc": "2027-01-10T18:00:00.000Z",
+      "market_line": -2.5,
+      "market_status": "ok",
+      "pressure": {
+        "abs_pressure": 0.8894776731672003,
+        "games_used_away": 16,
+        "games_used_home": 16,
+        "missing_reason": null,
+        "signed_pressure": -0.8894776731672003,
+        "status": "ok",
+        "window": 16,
+        "window_complete": true
+      }
+    },
+    {
+      "away": "SF",
+      "away_price": -110,
+      "game_id": "2026_18_SF_ARI",
+      "home": "ARI",
+      "home_price": -110,
+      "kickoff_utc": "2027-01-10T18:00:00.000Z",
+      "market_line": 6.5,
+      "market_status": "ok",
+      "pressure": {
+        "abs_pressure": null,
+        "games_used_away": 16,
+        "games_used_home": 16,
+        "missing_reason": "latest_prior_week_missing:home=2026_W16,expected>=2026_W17",
+        "signed_pressure": null,
+        "status": "missing",
+        "window": 16,
+        "window_complete": false
+      }
+    },
+    {
+      "away": "TB",
+      "away_price": -114,
+      "game_id": "2026_18_TB_NO",
+      "home": "NO",
+      "home_price": -106,
+      "kickoff_utc": "2027-01-10T18:00:00.000Z",
+      "market_line": -1.5,
+      "market_status": "ok",
+      "pressure": {
+        "abs_pressure": 0.30589167106710197,
+        "games_used_away": 16,
+        "games_used_home": 16,
+        "missing_reason": null,
+        "signed_pressure": 0.30589167106710197,
+        "status": "ok",
+        "window": 16,
+        "window_complete": true
+      }
+    },
+    {
+      "away": "TEN",
+      "away_price": -106,
+      "game_id": "2026_18_TEN_HOU",
+      "home": "HOU",
+      "home_price": -114,
+      "kickoff_utc": "2027-01-10T18:00:00.000Z",
+      "market_line": -8.5,
+      "market_status": "ok",
+      "pressure": {
+        "abs_pressure": 0.6894670955706383,
+        "games_used_away": 16,
+        "games_used_home": 16,
+        "missing_reason": null,
+        "signed_pressure": 0.6894670955706383,
+        "status": "ok",
+        "window": 16,
+        "window_complete": true
+      }
+    }
+  ],
+  "implementation_manifest_sha256": "aea2e17b13671bfd479c5e59dc1168cb91da56c2f7f616f6aa68ec04600ecdce",
+  "missing": {
+    "counts": {
+      "captured_games": 16,
+      "core_prediction_rows": 128,
+      "games_missing_any_prediction": 1,
+      "games_missing_market": 0,
+      "games_missing_pressure": 2,
+      "missing_prediction_rows": 2,
+      "path_prediction_rows": 32
+    },
+    "games_missing_any_prediction": [
+      "2026_18_ATL_CAR"
+    ],
+    "games_missing_market": [],
+    "games_missing_pressure": [
+      "2026_18_LV_KC",
+      "2026_18_SF_ARI"
+    ],
+    "missing_core_rows": 2,
+    "missing_path_rows": 0,
+    "missing_prediction_rows": 2
+  },
+  "models": [
+    "movement",
+    "market_trenches",
+    "market_disruption",
+    "market_agreement_only"
+  ],
+  "no_2027": true,
+  "now_utc": "2027-01-05T18:00:00.000Z",
+  "original_2027_protocol_preserved": true,
+  "path_model": "path",
+  "path_predictions": [
+    {
+      "game_id": "2026_18_ATL_CAR",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "path",
+      "p": 0.48,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_ATL_CAR",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "path",
+      "p": 0.48,
+      "side": "PASS",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_CHI_MIN",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "path",
+      "p": 0.59,
+      "side": "HOME",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_CHI_MIN",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "path",
+      "p": 0.59,
+      "side": "HOME",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_CLE_CIN",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "path",
+      "p": 0.59,
+      "side": "HOME",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_CLE_CIN",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "path",
+      "p": 0.59,
+      "side": "HOME",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_DAL_WAS",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "path",
+      "p": 0.41,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_DAL_WAS",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "path",
+      "p": 0.41,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_DET_GB",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "path",
+      "p": 0.48,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_DET_GB",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "path",
+      "p": 0.48,
+      "side": "PASS",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_JAX_IND",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "path",
+      "p": 0.59,
+      "side": "HOME",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_JAX_IND",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "path",
+      "p": 0.59,
+      "side": "HOME",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_LAC_DEN",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "path",
+      "p": 0.59,
+      "side": "HOME",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_LAC_DEN",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "path",
+      "p": 0.59,
+      "side": "HOME",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_LV_KC",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "path",
+      "p": 0.41,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_LV_KC",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "path",
+      "p": 0.41,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_MIA_NE",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "path",
+      "p": 0.52,
+      "side": "HOME",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_MIA_NE",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "path",
+      "p": 0.52,
+      "side": "PASS",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_NYJ_BUF",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "path",
+      "p": 0.59,
+      "side": "HOME",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_NYJ_BUF",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "path",
+      "p": 0.59,
+      "side": "HOME",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_PHI_NYG",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "path",
+      "p": 0.41,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_PHI_NYG",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "path",
+      "p": 0.41,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_PIT_BAL",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "path",
+      "p": 0.41,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_PIT_BAL",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "path",
+      "p": 0.41,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_SEA_LA",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "path",
+      "p": 0.52,
+      "side": "HOME",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_SEA_LA",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "path",
+      "p": 0.52,
+      "side": "PASS",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_SF_ARI",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "path",
+      "p": 0.59,
+      "side": "HOME",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_SF_ARI",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "path",
+      "p": 0.59,
+      "side": "HOME",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_TB_NO",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "path",
+      "p": 0.41,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_TB_NO",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "path",
+      "p": 0.41,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_TEN_HOU",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "path",
+      "p": 0.59,
+      "side": "HOME",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_TEN_HOU",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "path",
+      "p": 0.59,
+      "side": "HOME",
+      "status": "NO BET"
+    }
+  ],
+  "path_separate": true,
+  "predictions": [
+    {
+      "game_id": "2026_18_ATL_CAR",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "movement",
+      "p": 0.48,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_ATL_CAR",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "movement",
+      "p": 0.48,
+      "side": "PASS",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_ATL_CAR",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "market_trenches",
+      "p": 0.52,
+      "side": "HOME",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_ATL_CAR",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "market_trenches",
+      "p": 0.52,
+      "side": "PASS",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_ATL_CAR",
+      "missing_reason": "not_present_in_frozen_output",
+      "mode": "full",
+      "model": "market_disruption",
+      "p": null,
+      "side": "MISSING",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_ATL_CAR",
+      "missing_reason": "not_present_in_frozen_output",
+      "mode": "select",
+      "model": "market_disruption",
+      "p": null,
+      "side": "MISSING",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_ATL_CAR",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "market_agreement_only",
+      "p": 0.48,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_ATL_CAR",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "market_agreement_only",
+      "p": 0.48,
+      "side": "PASS",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_CHI_MIN",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "movement",
+      "p": 0.42,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_CHI_MIN",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "movement",
+      "p": 0.42,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_CHI_MIN",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "market_trenches",
+      "p": 0.41,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_CHI_MIN",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "market_trenches",
+      "p": 0.41,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_CHI_MIN",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "market_disruption",
+      "p": 0.4,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_CHI_MIN",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "market_disruption",
+      "p": 0.4,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_CHI_MIN",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "market_agreement_only",
+      "p": 0.42,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_CHI_MIN",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "market_agreement_only",
+      "p": 0.42,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_CLE_CIN",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "movement",
+      "p": 0.58,
+      "side": "HOME",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_CLE_CIN",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "movement",
+      "p": 0.58,
+      "side": "HOME",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_CLE_CIN",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "market_trenches",
+      "p": 0.59,
+      "side": "HOME",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_CLE_CIN",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "market_trenches",
+      "p": 0.59,
+      "side": "HOME",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_CLE_CIN",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "market_disruption",
+      "p": 0.6,
+      "side": "HOME",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_CLE_CIN",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "market_disruption",
+      "p": 0.6,
+      "side": "HOME",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_CLE_CIN",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "market_agreement_only",
+      "p": 0.58,
+      "side": "HOME",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_CLE_CIN",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "market_agreement_only",
+      "p": 0.58,
+      "side": "HOME",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_DAL_WAS",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "movement",
+      "p": 0.42,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_DAL_WAS",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "movement",
+      "p": 0.42,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_DAL_WAS",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "market_trenches",
+      "p": 0.41,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_DAL_WAS",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "market_trenches",
+      "p": 0.41,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_DAL_WAS",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "market_disruption",
+      "p": 0.4,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_DAL_WAS",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "market_disruption",
+      "p": 0.4,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_DAL_WAS",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "market_agreement_only",
+      "p": 0.42,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_DAL_WAS",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "market_agreement_only",
+      "p": 0.42,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_DET_GB",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "movement",
+      "p": 0.52,
+      "side": "HOME",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_DET_GB",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "movement",
+      "p": 0.52,
+      "side": "PASS",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_DET_GB",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "market_trenches",
+      "p": 0.52,
+      "side": "HOME",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_DET_GB",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "market_trenches",
+      "p": 0.52,
+      "side": "PASS",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_DET_GB",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "market_disruption",
+      "p": 0.52,
+      "side": "HOME",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_DET_GB",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "market_disruption",
+      "p": 0.52,
+      "side": "PASS",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_DET_GB",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "market_agreement_only",
+      "p": 0.48,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_DET_GB",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "market_agreement_only",
+      "p": 0.48,
+      "side": "PASS",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_JAX_IND",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "movement",
+      "p": 0.42,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_JAX_IND",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "movement",
+      "p": 0.42,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_JAX_IND",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "market_trenches",
+      "p": 0.41,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_JAX_IND",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "market_trenches",
+      "p": 0.41,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_JAX_IND",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "market_disruption",
+      "p": 0.4,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_JAX_IND",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "market_disruption",
+      "p": 0.4,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_JAX_IND",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "market_agreement_only",
+      "p": 0.58,
+      "side": "HOME",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_JAX_IND",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "market_agreement_only",
+      "p": 0.58,
+      "side": "HOME",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_LAC_DEN",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "movement",
+      "p": 0.58,
+      "side": "HOME",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_LAC_DEN",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "movement",
+      "p": 0.58,
+      "side": "HOME",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_LAC_DEN",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "market_trenches",
+      "p": 0.59,
+      "side": "HOME",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_LAC_DEN",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "market_trenches",
+      "p": 0.59,
+      "side": "HOME",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_LAC_DEN",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "market_disruption",
+      "p": 0.4,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_LAC_DEN",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "market_disruption",
+      "p": 0.4,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_LAC_DEN",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "market_agreement_only",
+      "p": 0.42,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_LAC_DEN",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "market_agreement_only",
+      "p": 0.42,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_LV_KC",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "movement",
+      "p": 0.42,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_LV_KC",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "movement",
+      "p": 0.42,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_LV_KC",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "market_trenches",
+      "p": 0.59,
+      "side": "HOME",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_LV_KC",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "market_trenches",
+      "p": 0.59,
+      "side": "HOME",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_LV_KC",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "market_disruption",
+      "p": 0.4,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_LV_KC",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "market_disruption",
+      "p": 0.4,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_LV_KC",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "market_agreement_only",
+      "p": 0.42,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_LV_KC",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "market_agreement_only",
+      "p": 0.42,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_MIA_NE",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "movement",
+      "p": 0.48,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_MIA_NE",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "movement",
+      "p": 0.48,
+      "side": "PASS",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_MIA_NE",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "market_trenches",
+      "p": 0.48,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_MIA_NE",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "market_trenches",
+      "p": 0.48,
+      "side": "PASS",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_MIA_NE",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "market_disruption",
+      "p": 0.48,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_MIA_NE",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "market_disruption",
+      "p": 0.48,
+      "side": "PASS",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_MIA_NE",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "market_agreement_only",
+      "p": 0.48,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_MIA_NE",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "market_agreement_only",
+      "p": 0.48,
+      "side": "PASS",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_NYJ_BUF",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "movement",
+      "p": 0.58,
+      "side": "HOME",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_NYJ_BUF",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "movement",
+      "p": 0.58,
+      "side": "HOME",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_NYJ_BUF",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "market_trenches",
+      "p": 0.59,
+      "side": "HOME",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_NYJ_BUF",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "market_trenches",
+      "p": 0.59,
+      "side": "HOME",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_NYJ_BUF",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "market_disruption",
+      "p": 0.6,
+      "side": "HOME",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_NYJ_BUF",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "market_disruption",
+      "p": 0.6,
+      "side": "HOME",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_NYJ_BUF",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "market_agreement_only",
+      "p": 0.58,
+      "side": "HOME",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_NYJ_BUF",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "market_agreement_only",
+      "p": 0.58,
+      "side": "HOME",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_PHI_NYG",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "movement",
+      "p": 0.42,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_PHI_NYG",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "movement",
+      "p": 0.42,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_PHI_NYG",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "market_trenches",
+      "p": 0.41,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_PHI_NYG",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "market_trenches",
+      "p": 0.41,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_PHI_NYG",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "market_disruption",
+      "p": 0.4,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_PHI_NYG",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "market_disruption",
+      "p": 0.4,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_PHI_NYG",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "market_agreement_only",
+      "p": 0.42,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_PHI_NYG",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "market_agreement_only",
+      "p": 0.42,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_PIT_BAL",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "movement",
+      "p": 0.58,
+      "side": "HOME",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_PIT_BAL",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "movement",
+      "p": 0.58,
+      "side": "HOME",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_PIT_BAL",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "market_trenches",
+      "p": 0.59,
+      "side": "HOME",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_PIT_BAL",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "market_trenches",
+      "p": 0.59,
+      "side": "HOME",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_PIT_BAL",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "market_disruption",
+      "p": 0.6,
+      "side": "HOME",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_PIT_BAL",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "market_disruption",
+      "p": 0.6,
+      "side": "HOME",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_PIT_BAL",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "market_agreement_only",
+      "p": 0.42,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_PIT_BAL",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "market_agreement_only",
+      "p": 0.42,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_SEA_LA",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "movement",
+      "p": 0.48,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_SEA_LA",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "movement",
+      "p": 0.48,
+      "side": "PASS",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_SEA_LA",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "market_trenches",
+      "p": 0.48,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_SEA_LA",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "market_trenches",
+      "p": 0.48,
+      "side": "PASS",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_SEA_LA",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "market_disruption",
+      "p": 0.48,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_SEA_LA",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "market_disruption",
+      "p": 0.48,
+      "side": "PASS",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_SEA_LA",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "market_agreement_only",
+      "p": 0.52,
+      "side": "HOME",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_SEA_LA",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "market_agreement_only",
+      "p": 0.52,
+      "side": "PASS",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_SF_ARI",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "movement",
+      "p": 0.58,
+      "side": "HOME",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_SF_ARI",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "movement",
+      "p": 0.58,
+      "side": "HOME",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_SF_ARI",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "market_trenches",
+      "p": 0.59,
+      "side": "HOME",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_SF_ARI",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "market_trenches",
+      "p": 0.59,
+      "side": "HOME",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_SF_ARI",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "market_disruption",
+      "p": 0.4,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_SF_ARI",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "market_disruption",
+      "p": 0.4,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_SF_ARI",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "market_agreement_only",
+      "p": 0.42,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_SF_ARI",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "market_agreement_only",
+      "p": 0.42,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_TB_NO",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "movement",
+      "p": 0.42,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_TB_NO",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "movement",
+      "p": 0.42,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_TB_NO",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "market_trenches",
+      "p": 0.59,
+      "side": "HOME",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_TB_NO",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "market_trenches",
+      "p": 0.59,
+      "side": "HOME",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_TB_NO",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "market_disruption",
+      "p": 0.4,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_TB_NO",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "market_disruption",
+      "p": 0.4,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_TB_NO",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "market_agreement_only",
+      "p": 0.42,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_TB_NO",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "market_agreement_only",
+      "p": 0.42,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_TEN_HOU",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "movement",
+      "p": 0.42,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_TEN_HOU",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "movement",
+      "p": 0.42,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_TEN_HOU",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "market_trenches",
+      "p": 0.41,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_TEN_HOU",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "market_trenches",
+      "p": 0.41,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_TEN_HOU",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "market_disruption",
+      "p": 0.4,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_TEN_HOU",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "market_disruption",
+      "p": 0.4,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_TEN_HOU",
+      "missing_reason": null,
+      "mode": "full",
+      "model": "market_agreement_only",
+      "p": 0.42,
+      "side": "AWAY",
+      "status": "NO BET"
+    },
+    {
+      "game_id": "2026_18_TEN_HOU",
+      "missing_reason": null,
+      "mode": "select",
+      "model": "market_agreement_only",
+      "p": 0.42,
+      "side": "AWAY",
+      "status": "NO BET"
+    }
+  ],
+  "primary_validation_untouched": true,
+  "research_only": true,
+  "season": 2026,
+  "source_commit": "6ef94b606c5ab3216d59e4c0b959c577d7807208",
+  "status": "NO BET",
+  "synthetic_only": true,
+  "version": "ats39-frozen-output-1.0",
+  "week": 18
+}
