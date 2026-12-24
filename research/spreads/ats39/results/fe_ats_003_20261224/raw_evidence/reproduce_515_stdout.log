@@ -1,0 +1,29 @@
+{
+  "by_field": {
+    "missing_passing_epa": 132,
+    "missing_rushing_epa": 383
+  },
+  "invalid_rows_after_fix": 0,
+  "no_bet": "NO BET",
+  "out": "ats39/results/fe_ats_003_20261224/player_515_zero_denominator.json",
+  "status": "REPRODUCED",
+  "total_flagged_rows": 515,
+  "zero_denominator_finding": {
+    "all_missing_passing_epa_have_explicit_zero_attempts": true,
+    "all_missing_rushing_epa_have_explicit_zero_carries": true,
+    "both_missing_rows": 1,
+    "finding": "All 515 ATS 3.9.1 flagged rows are QB rows with an explicit numeric zero denominator. The 515 rows are 131 passing-only, 383 rushing-only and 1 row missing both with attempts=0 and carries=0. Field-level counts are 132 missing passing_epa rows with attempts=0 and 384 missing rushing_epa rows with carries=0. The FE-ATS-001 first-error counts (132 passing, 383 rushing) sum to 515 because that loader stopped at the first missing field. No flagged row has missing/invalid denominator or missing EPA with a positive denominator.",
+    "flagged_rows_with_missing_attempts": 0,
+    "flagged_rows_with_missing_carries": 0,
+    "missing_epa_with_missing_invalid_or_negative_denominator_rows": 0,
+    "missing_epa_with_positive_denominator_rows": 0,
+    "missing_passing_epa_rows": 132,
+    "missing_rushing_epa_rows": 384,
+    "passing_denominator_classification": {
+      "explicit_numeric_zero": 132
+    },
+    "rushing_denominator_classification": {
+      "explicit_numeric_zero": 384
+    }
+  }
+}

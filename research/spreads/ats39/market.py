@@ -745,7 +745,7 @@ def collection_plan(season, week):
             "shell_command": " ".join(cmd),
         }
     return {
-        "version": "ats391-manual-market-plan-1.0",
+        "version": "ats392-manual-market-plan-1.0",
         "status": STATUS_NO_BET,
         "research_only": True,
         "season": season,
@@ -758,11 +758,36 @@ def collection_plan(season, week):
             "no_clock_override_for_real_collection": True,
             "immutable_no_overwrite": True,
             "requires_previous_role_snapshot": True,
+            "market_only_collection_does_not_require_prediction_go": True,
             "does_not_generate_predictions": True,
             "does_not_authorize_capture": True,
             "no_autonomous_activation": True,
             "no_paid_services": True,
             "no_bet": STATUS_NO_BET,
+        },
+        "gate_clarification": {
+            "market_only_collection": {
+                "allowed_without_prediction_go": True,
+                "requires": [
+                    "current system UTC inside the original role display window",
+                    "no --captured-at, --offline-csv or backdating for real collection",
+                    "16 scheduled games with documented free source and source commit",
+                    "new immutable output path",
+                ],
+                "does_not_generate_predictions": True,
+                "does_not_authorize_capture": True,
+                "does_not_change_football_data_readiness_go_no_go": True,
+                "no_bet": STATUS_NO_BET,
+            },
+            "prediction_authorization": {
+                "requires_prediction_readiness_go": True,
+                "requires_all_three_market_roles": True,
+                "requires_completed_prior_week_team_stats": True,
+                "requires_valid_prior_week_qb_stats_and_denominator_aware_history": True,
+                "requires_strict_16_game_pressure_and_frozen_outputs": True,
+                "no_backdating": True,
+                "no_bet": STATUS_NO_BET,
+            },
         },
         "post_collection": {
             "feature_command": (
@@ -776,9 +801,12 @@ def collection_plan(season, week):
                 "--source-commit <40_char_commit> "
                 f"--out <out/week{week}_features.json>"
             ),
-            "note": "Do not run features or capture unless GO/NO-GO allows it. "
-                    "Features require all three role snapshots and a complete "
-                    "prior-week stats window; missing data is marked missing.",
+            "note": "Market-only collection is allowed inside the role window even "
+                    "when football-data readiness is NO-GO; it creates no prediction "
+                    "and does not authorize capture. Do not run features, predictions "
+                    "or capture unless the separate prediction gate is GO. Features "
+                    "require all three role snapshots and a complete prior-week "
+                    "stats window; missing data stays missing.",
         },
     }
 

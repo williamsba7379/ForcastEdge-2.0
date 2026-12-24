@@ -1,0 +1,176 @@
+{
+  "commands": {
+    "early": [
+      "python3",
+      "-m",
+      "ats39.market",
+      "collect",
+      "--season",
+      "2026",
+      "--week",
+      "17",
+      "--role",
+      "early",
+      "--schedule",
+      "ats39/data/schedule_2026_weeks17_18.json",
+      "--out",
+      "ats39/manual_markets/2026_week17/early_market.json",
+      "--raw-evidence-dir",
+      "ats39/results/raw_evidence/manual_markets/2026_week17",
+      "--source",
+      "nfldata games.csv raw GitHub copy (early 2026 Week 17)",
+      "--monday",
+      "ats39/manual_markets/2026_week17/monday_market.json"
+    ],
+    "late": [
+      "python3",
+      "-m",
+      "ats39.market",
+      "collect",
+      "--season",
+      "2026",
+      "--week",
+      "17",
+      "--role",
+      "late",
+      "--schedule",
+      "ats39/data/schedule_2026_weeks17_18.json",
+      "--out",
+      "ats39/manual_markets/2026_week17/late_market.json",
+      "--raw-evidence-dir",
+      "ats39/results/raw_evidence/manual_markets/2026_week17",
+      "--source",
+      "nfldata games.csv raw GitHub copy (late 2026 Week 17)",
+      "--monday",
+      "ats39/manual_markets/2026_week17/monday_market.json",
+      "--early",
+      "ats39/manual_markets/2026_week17/early_market.json"
+    ],
+    "monday": [
+      "python3",
+      "-m",
+      "ats39.market",
+      "collect",
+      "--season",
+      "2026",
+      "--week",
+      "17",
+      "--role",
+      "monday",
+      "--schedule",
+      "ats39/data/schedule_2026_weeks17_18.json",
+      "--out",
+      "ats39/manual_markets/2026_week17/monday_market.json",
+      "--raw-evidence-dir",
+      "ats39/results/raw_evidence/manual_markets/2026_week17",
+      "--source",
+      "nfldata games.csv raw GitHub copy (monday 2026 Week 17)"
+    ]
+  },
+  "gate_clarification": {
+    "market_only_collection": {
+      "allowed_without_prediction_go": true,
+      "does_not_authorize_capture": true,
+      "does_not_change_football_data_readiness_go_no_go": true,
+      "does_not_generate_predictions": true,
+      "no_bet": "NO BET",
+      "requires": [
+        "current system UTC inside the original role display window",
+        "no --captured-at, --offline-csv or backdating for real collection",
+        "16 scheduled games with documented free source and source commit",
+        "new immutable output path"
+      ]
+    },
+    "prediction_authorization": {
+      "no_backdating": true,
+      "no_bet": "NO BET",
+      "requires_all_three_market_roles": true,
+      "requires_completed_prior_week_team_stats": true,
+      "requires_prediction_readiness_go": true,
+      "requires_strict_16_game_pressure_and_frozen_outputs": true,
+      "requires_valid_prior_week_qb_stats_and_denominator_aware_history": true
+    }
+  },
+  "post_collection": {
+    "feature_command": "python3 -m ats39.features --season 2026 --week 17 --schedule ats39/data/schedule_2026_weeks17_18.json --monday ats39/manual_markets/2026_week17/monday_market.json --early ats39/manual_markets/2026_week17/early_market.json --late ats39/manual_markets/2026_week17/late_market.json --schedule-history <verified_schedule_history.json> --raw-stats-dir <audited_raw_stats_through_prior_week> --source-commit <40_char_commit> --out <out/week17_features.json>",
+    "note": "Market-only collection is allowed inside the role window even when football-data readiness is NO-GO; it creates no prediction and does not authorize capture. Do not run features, predictions or capture unless the separate prediction gate is GO. Features require all three role snapshots and a complete prior-week stats window; missing data stays missing."
+  },
+  "preconditions": {
+    "collect_uses_current_system_utc": true,
+    "does_not_authorize_capture": true,
+    "does_not_generate_predictions": true,
+    "immutable_no_overwrite": true,
+    "market_only_collection_does_not_require_prediction_go": true,
+    "no_autonomous_activation": true,
+    "no_bet": "NO BET",
+    "no_clock_override_for_real_collection": true,
+    "no_paid_services": true,
+    "requires_previous_role_snapshot": true
+  },
+  "research_only": true,
+  "roles": {
+    "early": {
+      "date_et": "Tuesday",
+      "date_utc": "2026-12-29",
+      "shell_command": "python3 -m ats39.market collect --season 2026 --week 17 --role early --schedule ats39/data/schedule_2026_weeks17_18.json --out ats39/manual_markets/2026_week17/early_market.json --raw-evidence-dir ats39/results/raw_evidence/manual_markets/2026_week17 --source nfldata games.csv raw GitHub copy (early 2026 Week 17) --monday ats39/manual_markets/2026_week17/monday_market.json",
+      "window": {
+        "earliest_utc": "2026-12-29T00:00:00.000Z",
+        "latest_utc": "2026-12-29T14:59:59.000Z",
+        "rule": "inside original 40-hour pre-freeze window and <= Tuesday 14:59:59Z cutoff"
+      }
+    },
+    "late": {
+      "date_et": "Wednesday",
+      "date_utc": "2026-12-30",
+      "shell_command": "python3 -m ats39.market collect --season 2026 --week 17 --role late --schedule ats39/data/schedule_2026_weeks17_18.json --out ats39/manual_markets/2026_week17/late_market.json --raw-evidence-dir ats39/results/raw_evidence/manual_markets/2026_week17 --source nfldata games.csv raw GitHub copy (late 2026 Week 17) --monday ats39/manual_markets/2026_week17/monday_market.json --early ats39/manual_markets/2026_week17/early_market.json",
+      "window": {
+        "earliest_utc": "strictly after the actual early snapshot",
+        "latest_utc": "2026-12-30T14:59:59.000Z",
+        "rule": "after early and <= Wednesday 14:59:59Z cutoff"
+      }
+    },
+    "monday": {
+      "date_et": "Monday",
+      "date_utc": "2026-12-28",
+      "shell_command": "python3 -m ats39.market collect --season 2026 --week 17 --role monday --schedule ats39/data/schedule_2026_weeks17_18.json --out ats39/manual_markets/2026_week17/monday_market.json --raw-evidence-dir ats39/results/raw_evidence/manual_markets/2026_week17 --source nfldata games.csv raw GitHub copy (monday 2026 Week 17)",
+      "window": {
+        "latest_utc": "2026-12-28T16:00:00.000Z",
+        "planning_start_utc": "2026-12-28T02:59:59.000Z",
+        "rule": "after planning_start and <= Monday 11:00 ET cutoff; the early collection command checks Monday-to-early <36h"
+      }
+    }
+  },
+  "season": 2026,
+  "status": "NO BET",
+  "timing_windows": {
+    "early_cutoff_local": "Tuesday 14:59:59 UTC",
+    "early_cutoff_utc": "2026-12-29T14:59:59.000Z",
+    "early_window_hours": 40,
+    "early_window_start_utc": "2026-12-29T00:00:00.000Z",
+    "freeze_utc": "2026-12-30T16:00:00.000Z",
+    "late_cutoff_local": "Wednesday 14:59:59 UTC",
+    "late_cutoff_utc": "2026-12-30T14:59:59.000Z",
+    "monday_cutoff_local": "Monday 11:00 America/New_York",
+    "monday_cutoff_utc": "2026-12-28T16:00:00.000Z",
+    "monday_plan_start_utc": "2026-12-28T02:59:59.000Z",
+    "monday_to_early_max_hours": 36,
+    "monday_to_early_strictly_less_than_max": true,
+    "original_sources": [
+      "research/spreads/ats31/protocol_2027.md",
+      "research/spreads/ats31/build_data.py",
+      "research/spreads/ats31/models.py",
+      "audit/ats31/independent_audit.py"
+    ],
+    "rules": {
+      "early": "freeze - 40h <= early <= Tuesday 14:59:59Z cutoff",
+      "late": "early < late <= Wednesday 14:59:59Z cutoff",
+      "monday": "monday document/rows <= Monday 11:00 ET cutoff",
+      "monday_to_early": "0 < early document timestamp - monday document timestamp < 36h"
+    },
+    "season": 2026,
+    "version": "ats391-market-timing-1.0",
+    "week": 17
+  },
+  "version": "ats392-manual-market-plan-1.0",
+  "week": 17
+}

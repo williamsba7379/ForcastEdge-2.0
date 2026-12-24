@@ -22,7 +22,8 @@ from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
-from .features import QB_REQUIRED_FIELDS, YEARS, load_qb_rows_checked
+from .features import (QB_REQUIRED_FIELDS, YEARS,
+                       load_qb_rows_checked_legacy_strict)
 from .nflverse import _inspect_file, _read_gz
 from .pins import load_manifest, sha256_file, verify_pin_manifest
 from .protocol import STATUS_NO_BET, zulu
@@ -55,7 +56,9 @@ def _write_json(path, obj):
 def analyze_player_515(raw_dir, live_csv=None, years=YEARS):
     """Break down all invalid QB player-stat rows and their required inputs."""
     raw = Path(raw_dir)
-    _per_qb, quality = load_qb_rows_checked(raw, years)
+    # FE-ATS-001 reproduced the ATS 3.9.1 strict flag set. ATS 3.9.2
+    # denominator-aware validation is evaluated by FE-ATS-003 instead.
+    _per_qb, quality = load_qb_rows_checked_legacy_strict(raw, years)
     invalid = quality["invalid_rows"]
     raw_rows = {}
     file_stats = []

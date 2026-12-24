@@ -17,7 +17,7 @@ Rules implemented in `pressure.py`:
 - An incomplete 16-game prior window gives `prior_window_incomplete`. A stale latest prior week gives `latest_prior_week_missing` (Week 17 needs 2026 Week 16; Week 18 needs 2026 Week 17). Missing prior rows are never backfilled.
 - Historical exactness with the original formula is preserved: 732/732 matched games and 16/16 Week 16 rows match with max absolute difference 0.0.
 
-Strict prospective QB parsing is also in `features.py`: required QB stats with missing/blank/non-finite values are excluded and recorded; missing Monday QB IDs, invalid prior QB rows, no prior QB rows, or a stale latest prior QB week mark the disruption block missing. The original legacy QB parsing is used only for read-only historical Week 16 exact reproduction, because historical player files contain blank optional fields on non-throwing QB rows.
+ATS 3.9.2 (FE-ATS-003) makes prospective QB parsing denominator-aware in `features.py`: `attempts`, `sacks_suffered`, `carries`, `completions` and `passing_interceptions` are always required finite non-negative numbers. `passing_epa` is required only when `attempts > 0`; `rushing_epa` is required only when `carries > 0`. An explicit numeric zero denominator uses the exact original ATS 3.2 rate semantics (`pass_epa=0.0` or `rush_epa=0.0`) without modifying or zero-filling raw data. Missing/invalid opportunity counts and missing EPA with a positive denominator are rejected and recorded; missing Monday QB IDs, invalid prior QB rows, no prior QB rows, or a stale latest prior QB week mark the disruption block missing. The original legacy QB parsing remains unchanged for read-only historical Week 16 exact reproduction and for comparison evidence. Full FE-ATS-003 evidence and counts are in `FE_ATS_003_REPORT.md` and `results/fe_ats_003_20261224/`; the earlier FE-ATS-001 first-error analysis is preserved under `results/fe_ats_001_20261224/`.
 
 ## 2. Market timestamp requirements
 
@@ -43,7 +43,7 @@ Availability and completeness evidence: `results/nflverse_prior_week_completenes
 
 ## 3. Tests executed
 
-`python -m unittest -v ats39.test_ats39` executed the 30 existing tests including `FootballDataQualityTests`. `python -m unittest -v ats39.test_ats39_timing` executed 14 new tests covering the original 36h/40h/window rules, exact boundary rejection, feature/capture enforcement, manual plan dates/no test flags, offline execution of the Dec 28/29/30 collect CLI commands and wrong-day fail-closed behavior, prior-week completeness and alternatives. Existing tests include:
+`python -m unittest -v ats39.test_ats39` executed the 30 existing tests including `FootballDataQualityTests`. `python -m unittest -v ats39.test_ats39_timing` executed 14 timing tests covering the original 36h/40h/window rules, exact boundary rejection, feature/capture enforcement, manual plan dates/no test flags, offline execution of the Dec 28/29/30 collect CLI commands and wrong-day fail-closed behavior, prior-week completeness and alternatives. `python -m unittest -v ats39.test_fe_ats_003` executed 7 ATS 3.9.2 tests for 515-row zero-denominator reproduction, all affected QB histories, genuine missing-data rejection, pins, gate separation, availability and frozen Week 16 reproduction. Existing tests include:
 
 - `required_num` rejects missing/blank/non-finite/bool values.
 - Corrupted prior team row marks affected prospective pressure missing with explicit `invalid_required_stats` reason and null values (no zero fill).

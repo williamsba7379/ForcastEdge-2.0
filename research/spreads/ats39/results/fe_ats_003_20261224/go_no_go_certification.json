@@ -1,0 +1,592 @@
+{
+  "actual_execution": {
+    "denominator_aware_validation": {
+      "accepted_action_rows": 3270,
+      "affected_action_rows_expected": 513,
+      "affected_action_rows_found_in_new_histories": 513,
+      "all_affected_action_rows_present": true,
+      "all_history_semantics_exact": true,
+      "denominator_zero_missing_epa_row_count": 515,
+      "invalid_row_count_after_fix": 0,
+      "legacy_strict_history_mismatch_player_count": 109,
+      "legacy_strict_invalid_row_count": 515,
+      "legacy_strict_note": "The legacy ATS 3.9.1 strict loader dropped the 515 zero-denominator rows; ATS 3.9.2 restores them to match the original ATS 3.2 loader.",
+      "loader": "ats39.features.load_qb_rows_checked",
+      "no_action_rows_absent_from_histories": 2,
+      "no_action_rows_expected": 2,
+      "original_loader_history_mismatches": [],
+      "raw_data_zero_fill_used": false,
+      "raw_rows_mutated": false,
+      "semantics_match_original_ats32_loader": true,
+      "skipped_no_action_rows": 2
+    },
+    "fresh_availability_now_utc": "2026-12-24T11:53:31.875Z",
+    "independent_515_reproduction": {
+      "by_action_status": {
+        "action_row": 513,
+        "no_action_row": 2
+      },
+      "by_field": {
+        "missing_passing_epa": 132,
+        "missing_rushing_epa": 383
+      },
+      "by_season": {
+        "2022": {
+          "action_rows": 95,
+          "fields": {
+            "missing_passing_epa": 16,
+            "missing_rushing_epa": 81
+          },
+          "no_action_rows": 1,
+          "players": 45,
+          "rows": 96,
+          "teams": 26
+        },
+        "2023": {
+          "action_rows": 106,
+          "fields": {
+            "missing_passing_epa": 27,
+            "missing_rushing_epa": 80
+          },
+          "no_action_rows": 1,
+          "players": 55,
+          "rows": 107,
+          "teams": 30
+        },
+        "2024": {
+          "action_rows": 117,
+          "fields": {
+            "missing_passing_epa": 34,
+            "missing_rushing_epa": 83
+          },
+          "no_action_rows": 0,
+          "players": 51,
+          "rows": 117,
+          "teams": 31
+        },
+        "2025": {
+          "action_rows": 117,
+          "fields": {
+            "missing_passing_epa": 34,
+            "missing_rushing_epa": 83
+          },
+          "no_action_rows": 0,
+          "players": 50,
+          "rows": 117,
+          "teams": 27
+        },
+        "2026": {
+          "action_rows": 78,
+          "fields": {
+            "missing_passing_epa": 21,
+            "missing_rushing_epa": 57
+          },
+          "no_action_rows": 0,
+          "players": 50,
+          "rows": 78,
+          "teams": 27
+        }
+      },
+      "qb_rows_scanned": 3272,
+      "season_2026": {
+        "action_rows": 78,
+        "latest_week": 15,
+        "no_action_rows": 0,
+        "players_count": 50,
+        "rows": 78,
+        "teams": [
+          "ARI",
+          "ATL",
+          "BAL",
+          "BUF",
+          "CAR",
+          "CHI",
+          "CIN",
+          "CLE",
+          "DAL",
+          "DET",
+          "GB",
+          "JAX",
+          "KC",
+          "LA",
+          "LAC",
+          "LV",
+          "MIN",
+          "NE",
+          "NO",
+          "NYG",
+          "NYJ",
+          "PHI",
+          "PIT",
+          "SEA",
+          "SF",
+          "TB",
+          "WAS"
+        ],
+        "teams_count": 27
+      },
+      "total_flagged_rows": 515,
+      "zero_denominator_finding": {
+        "all_missing_passing_epa_have_explicit_zero_attempts": true,
+        "all_missing_rushing_epa_have_explicit_zero_carries": true,
+        "both_missing_rows": 1,
+        "finding": "All 515 ATS 3.9.1 flagged rows are QB rows with an explicit numeric zero denominator. The 515 rows are 131 passing-only, 383 rushing-only and 1 row missing both with attempts=0 and carries=0. Field-level counts are 132 missing passing_epa rows with attempts=0 and 384 missing rushing_epa rows with carries=0. The FE-ATS-001 first-error counts (132 passing, 383 rushing) sum to 515 because that loader stopped at the first missing field. No flagged row has missing/invalid denominator or missing EPA with a positive denominator.",
+        "flagged_rows_with_missing_attempts": 0,
+        "flagged_rows_with_missing_carries": 0,
+        "missing_epa_with_missing_invalid_or_negative_denominator_rows": 0,
+        "missing_epa_with_positive_denominator_rows": 0,
+        "missing_passing_epa_rows": 132,
+        "missing_rushing_epa_rows": 384,
+        "passing_denominator_classification": {
+          "explicit_numeric_zero": 132
+        },
+        "rushing_denominator_classification": {
+          "explicit_numeric_zero": 384
+        }
+      }
+    },
+    "market_gate_clarification": {
+      "clarification_of_FE_ATS_001_checklist": {
+        "clarified_rule": "Market-only collection is allowed inside the original role window even when football-data readiness and prediction authorization are NO-GO. The snapshot creates no prediction, does not authorize capture and does not change the prediction GO/NO-GO. Prediction authorization remains NO-GO until every football-data, timing and frozen-output gate passes.",
+        "no_backdating_or_clock_override": true,
+        "no_bet": "NO BET",
+        "old_checklist_text": "Confirm every preflight result is GO for Week 17 before collecting any Monday snapshot."
+      },
+      "market_only_collection_gate": {
+        "allowed_without_prediction_go": true,
+        "does_not_authorize_capture": true,
+        "does_not_change_prediction_readiness_go_no_go": true,
+        "does_not_generate_predictions": true,
+        "no_backdating": true,
+        "no_bet": "NO BET",
+        "real_mode_prohibits": [
+          "--captured-at",
+          "--offline-csv"
+        ],
+        "requires_full_16_game_schedule_snapshot": true,
+        "requires_role_window": true,
+        "uses_current_system_utc": true
+      },
+      "prediction_authorization_gate": {
+        "no_backdating": true,
+        "no_bet": "NO BET",
+        "requires_all_three_market_roles_in_original_windows": true,
+        "requires_completed_prior_week_team_stats": true,
+        "requires_prediction_readiness_go": true,
+        "requires_strict_pressure_for_16_of_16_games": true,
+        "requires_valid_prior_week_qb_stats_and_denominator_aware_history": true,
+        "requires_verified_frozen_outputs": true
+      }
+    },
+    "overall_go_no_go": "NO-GO",
+    "separate_2026_staging": {
+      "collection_manifest_summary": {
+        "all_pinned_hashes_match": true,
+        "all_requested_ok": true,
+        "auth_used": false,
+        "fetched_at_utc_values": [
+          "2026-12-24T11:53:17Z",
+          "2026-12-24T11:53:18Z",
+          "2026-12-24T11:53:19Z",
+          "2026-12-24T11:53:20Z"
+        ],
+        "files_ok": 10,
+        "files_requested": 10,
+        "free_public_source": true,
+        "manifest_path": "ats39/results/fe_ats_003_20261224/raw_evidence/separate_2026_collection.json",
+        "max_available_team_week": {
+          "2022": 22,
+          "2023": 22,
+          "2024": 22,
+          "2025": 22,
+          "2026": 15
+        },
+        "paid_service_used": false
+      },
+      "denominator_aware_qb_load": {
+        "accepted_action_rows": 3270,
+        "denominator_zero_missing_epa_row_count": 515,
+        "error": null,
+        "invalid_row_count": 0,
+        "load_ok": true,
+        "qb_players_loaded": 138,
+        "raw_data_zero_fill_used": false,
+        "skipped_no_action_rows": 2
+      },
+      "fresh_dir": "/tmp/nflverse_fe_ats_003_20261224",
+      "fresh_dir_is_separate": true,
+      "fresh_player_2026": {
+        "bytes": 1006198,
+        "matches_pinned": true,
+        "max_qb_week": 15,
+        "max_week": 15,
+        "qb_rows": 531,
+        "sha256": "7e5319109e805d0901ffe1f862234de4ecaf79bf1d6cef9e3f1a8f5198565c5b"
+      },
+      "fresh_team_2026": {
+        "bytes": 60729,
+        "matches_pinned": true,
+        "max_reg_week": 15,
+        "max_week": 15,
+        "sha256": "089a0538318b43f52be5f9cf57266eba3e7edf722017feebf441afe375a08ccb"
+      },
+      "genuine_fresh_2026_data": {
+        "away_from_pinned_files": true,
+        "blocker": "Genuinely fetched free 2026 nflverse data still stops before completed Week 16; Week 17/18 prediction readiness remains blocked. Synthetic fixture tests are separate and are not real data.",
+        "fresh_download_collection_recorded": true,
+        "max_qb_week_2026": 15,
+        "max_team_week_2026": 15,
+        "synthetic_data": false,
+        "week17_prior_week_16_available": false,
+        "week18_prior_week_17_available": false
+      },
+      "manifest_unchanged": true,
+      "no_pinned_file_overwritten": true,
+      "pin_verification_after": {
+        "all_ok": true,
+        "checked": 36,
+        "failures": []
+      },
+      "pin_verification_before": {
+        "all_ok": true,
+        "checked": 36,
+        "failures": []
+      },
+      "separate_staging_without_pin_invalidation": true
+    },
+    "test_counts": {
+      "existing_ats39": {
+        "exit_code": 0,
+        "exit_code_file": "ats39/results/fe_ats_003_20261224/raw_evidence/test_ats39_exit_code.txt",
+        "passed": true,
+        "stderr_log": "ats39/results/fe_ats_003_20261224/raw_evidence/test_ats39_stderr.log",
+        "stdout_log": "ats39/results/fe_ats_003_20261224/raw_evidence/test_ats39_stdout.log",
+        "tests_run": 30
+      },
+      "fe_ats_001_legacy_analysis": {
+        "exit_code": 0,
+        "exit_code_file": "ats39/results/fe_ats_003_20261224/raw_evidence/test_fe_ats_001_exit_code.txt",
+        "passed": true,
+        "stderr_log": "ats39/results/fe_ats_003_20261224/raw_evidence/test_fe_ats_001_stderr.log",
+        "stdout_log": "ats39/results/fe_ats_003_20261224/raw_evidence/test_fe_ats_001_stdout.log",
+        "tests_run": 2
+      },
+      "fe_ats_003": {
+        "exit_code": 0,
+        "exit_code_file": "ats39/results/fe_ats_003_20261224/raw_evidence/test_fe_ats_003_exit_code.txt",
+        "passed": true,
+        "stderr_log": "ats39/results/fe_ats_003_20261224/raw_evidence/test_fe_ats_003_stderr.log",
+        "stdout_log": "ats39/results/fe_ats_003_20261224/raw_evidence/test_fe_ats_003_stdout.log",
+        "tests_run": 7
+      },
+      "timing_ats39": {
+        "exit_code": 0,
+        "exit_code_file": "ats39/results/fe_ats_003_20261224/raw_evidence/test_ats39_timing_exit_code.txt",
+        "passed": true,
+        "stderr_log": "ats39/results/fe_ats_003_20261224/raw_evidence/test_ats39_timing_stderr.log",
+        "stdout_log": "ats39/results/fe_ats_003_20261224/raw_evidence/test_ats39_timing_stdout.log",
+        "tests_run": 14
+      }
+    },
+    "verification": {
+      "check_count": 34,
+      "checks_passed": 34,
+      "failed": [],
+      "pin_verification": {
+        "all_models": [
+          "movement",
+          "market_trenches",
+          "market_disruption",
+          "market_agreement_only",
+          "path"
+        ],
+        "all_ok": true,
+        "checked": 36,
+        "failures": [],
+        "manifest_path": "pinned/manifest.json",
+        "manifest_sha256": "6bba89ef2475d2b93b710cc1e3b127d2d3d6f8ba76ca6dabc266b580bd87884e",
+        "models": [
+          "movement",
+          "market_trenches",
+          "market_disruption",
+          "market_agreement_only"
+        ],
+        "modes": [
+          "full",
+          "select"
+        ],
+        "path_model": "path",
+        "source_commit": "56172bc365918d6ad22f077d93dd3721d8e86c8e",
+        "thresholds": {
+          "full_away_max": 0.5,
+          "full_home_min": 0.5,
+          "select_away_max": 0.45,
+          "select_home_min": 0.55
+        },
+        "version": "ats391-pin-verification-1.1"
+      },
+      "status": "PASS",
+      "week16_features_all_six_blocks_exact": true,
+      "week16_predictions_128_plus_32_exact": true
+    }
+  },
+  "assignment": "FE-ATS-003",
+  "base_commit": "0a8749230ec8fc9f56ed29c9f78cba27eb3aed9c",
+  "blockers": {
+    "denominator_aware_validation_blocker_resolved": "The 515 ATS 3.9.1 flagged rows are valid under original zero-denominator semantics; no raw-data zero-filling was used.",
+    "remaining_shared_blocker": "Fresh free 2026 nflverse team/player data still lacks completed prior weeks (Week 16 for Week 17; Week 17 for Week 18), strict prospective pressure is missing 16/16 games, and no pre-cutoff three-role market snapshots exist.",
+    "week17": [
+      "nflverse team stats max week 2026=15, Week 17 requires completed Week 16 team stats",
+      "nflverse team prior-week completeness failed for Week 17: 0/32 teams have Week 16; all have >=16 prior games=True",
+      "nflverse player QB stats max week 2026=15, Week 17 requires completed Week 16 player stats",
+      "nflverse QB prior-week completeness failed for Week 17: 0/32 teams have a valid Week 16 QB row",
+      "prospective pressure missing for 16/16 games",
+      "no documented pre-cutoff monday/early/late three-role market snapshots for Week 17; fixed cutoff 2026-12-30T16:00:00.000Z has not arrived or snapshots are not collected"
+    ],
+    "week18": [
+      "nflverse team stats max week 2026=15, Week 18 requires completed Week 17 team stats",
+      "nflverse team prior-week completeness failed for Week 18: 0/32 teams have Week 17; all have >=16 prior games=True",
+      "nflverse player QB stats max week 2026=15, Week 18 requires completed Week 17 player stats",
+      "nflverse QB prior-week completeness failed for Week 18: 0/32 teams have a valid Week 17 QB row",
+      "prospective pressure missing for 16/16 games",
+      "nfldata live Week 18 valid market quotes for 0/16 games",
+      "nfldata live Week 18 both QB IDs for 0/16 games",
+      "no documented pre-cutoff monday/early/late three-role market snapshots for Week 18; fixed cutoff 2027-01-06T16:00:00.000Z has not arrived or snapshots are not collected"
+    ]
+  },
+  "branch": "research/ats392-zero-denominator-20261224",
+  "exact_commit_sha": "The final isolated-branch commit SHA is reported in the delivery and Agent Bridge result.json; a file cannot contain its own Git object hash.",
+  "generated_at_utc": "2026-12-24T11:54:57.025Z",
+  "implemented_version": "ATS 3.9.2",
+  "no_bet": "NO BET",
+  "overall_decision": "NO-GO for real 2026 Week 17 and Week 18 prediction capture; denominator-aware validation implemented and verified.",
+  "preservation": {
+    "all_five_schedules_unchanged": true,
+    "blind_2027_untouched": true,
+    "model_b_and_killa_b_untouched": true,
+    "no_autonomous_activation": true,
+    "no_bet": true,
+    "no_frozen_algorithm_or_threshold_change": true,
+    "no_historical_input_change": true,
+    "no_new_credentials": true,
+    "no_paid_service": true,
+    "no_production_deployment": true,
+    "no_source_pin_change": true,
+    "other_projects_untouched": true,
+    "path_separation_preserved": true,
+    "week16_predictions_unchanged": true
+  },
+  "recommendations_distinct_from_execution": {
+    "actual": [
+      "Implemented denominator-aware validation and tests on isolated ATS 3.9.2 branch.",
+      "Ran fresh free-source collection, pins check, availability probe and all tests.",
+      "Generated no real market snapshot, feature row, prediction or capture."
+    ],
+    "recommended_before_prediction_authorization": [
+      "Re-run separate-directory nflverse collection and completeness as close to cutoff as practical.",
+      "Require 32/32 team and valid QB prior-week rows, 16/16 strict pressure and fresh GO.",
+      "Market-only snapshots may be collected inside their original windows independently; no backdating.",
+      "Run features, predictions and capture only after the separate prediction gate is GO; otherwise NO BET."
+    ]
+  },
+  "research_only": true,
+  "separate_week_recommendations": {
+    "17": {
+      "blockers": [
+        "nflverse team stats max week 2026=15, Week 17 requires completed Week 16 team stats",
+        "nflverse team prior-week completeness failed for Week 17: 0/32 teams have Week 16; all have >=16 prior games=True",
+        "nflverse player QB stats max week 2026=15, Week 17 requires completed Week 16 player stats",
+        "nflverse QB prior-week completeness failed for Week 17: 0/32 teams have a valid Week 16 QB row",
+        "prospective pressure missing for 16/16 games",
+        "no documented pre-cutoff monday/early/late three-role market snapshots for Week 17; fixed cutoff 2026-12-30T16:00:00.000Z has not arrived or snapshots are not collected"
+      ],
+      "decision": "NO-GO",
+      "live_nfldata": {
+        "games": 16,
+        "games_with_away_qb_id": 16,
+        "games_with_both_qb_ids": 16,
+        "games_with_home_qb_id": 16,
+        "games_with_valid_market_quote": 16
+      },
+      "market_only_collection_gate": {
+        "allowed_without_prediction_go": true,
+        "does_not_authorize_capture": true,
+        "does_not_change_football_data_readiness_go_no_go": true,
+        "does_not_generate_predictions": true,
+        "no_bet": "NO BET",
+        "requires": [
+          "current system UTC inside the original role display window",
+          "no --captured-at, --offline-csv or backdating for real collection",
+          "16 scheduled games with documented free source and source commit",
+          "new immutable output path"
+        ]
+      },
+      "market_only_collection_policy": "Allowed inside the original role window even when prediction authorization is NO-GO; uses system UTC, no backdating, creates no prediction and does not authorize capture.",
+      "nflverse_qb_stats_max_week_2026": 15,
+      "nflverse_team_stats_max_week_2026": 15,
+      "prediction_authorization_decision": "NO-GO",
+      "prediction_authorization_gate": {
+        "no_backdating": true,
+        "no_bet": "NO BET",
+        "requires_all_three_market_roles": true,
+        "requires_completed_prior_week_team_stats": true,
+        "requires_prediction_readiness_go": true,
+        "requires_strict_16_game_pressure_and_frozen_outputs": true,
+        "requires_valid_prior_week_qb_stats_and_denominator_aware_history": true
+      },
+      "pressure": {
+        "games": 16,
+        "missing": 16,
+        "missing_reasons": [
+          "latest_prior_week_missing:home=2026_W15,expected>=2026_W16"
+        ],
+        "no_missing_to_zero": true,
+        "ok": 0
+      },
+      "qb_prior_week_complete": 0,
+      "real_market_snapshots_collected": false,
+      "real_prediction_generated": false,
+      "recommendation": "NO-GO for prediction authorization now. Market-only collection inside the original window is permitted independently. Lift all football-data blockers with a fresh probe before attempting any prediction capture; otherwise keep NO BET.",
+      "required_prior_stats_week": 16,
+      "team_prior_week_complete": 0,
+      "teams_required": 32,
+      "timing_windows": {
+        "early_cutoff_local": "Tuesday 14:59:59 UTC",
+        "early_cutoff_utc": "2026-12-29T14:59:59.000Z",
+        "early_window_hours": 40,
+        "early_window_start_utc": "2026-12-29T00:00:00.000Z",
+        "freeze_utc": "2026-12-30T16:00:00.000Z",
+        "late_cutoff_local": "Wednesday 14:59:59 UTC",
+        "late_cutoff_utc": "2026-12-30T14:59:59.000Z",
+        "monday_cutoff_local": "Monday 11:00 America/New_York",
+        "monday_cutoff_utc": "2026-12-28T16:00:00.000Z",
+        "monday_plan_start_utc": "2026-12-28T02:59:59.000Z",
+        "monday_to_early_max_hours": 36,
+        "monday_to_early_strictly_less_than_max": true,
+        "original_sources": [
+          "research/spreads/ats31/protocol_2027.md",
+          "research/spreads/ats31/build_data.py",
+          "research/spreads/ats31/models.py",
+          "audit/ats31/independent_audit.py"
+        ],
+        "rules": {
+          "early": "freeze - 40h <= early <= Tuesday 14:59:59Z cutoff",
+          "late": "early < late <= Wednesday 14:59:59Z cutoff",
+          "monday": "monday document/rows <= Monday 11:00 ET cutoff",
+          "monday_to_early": "0 < early document timestamp - monday document timestamp < 36h"
+        },
+        "season": 2026,
+        "version": "ats391-market-timing-1.0",
+        "week": 17
+      }
+    },
+    "18": {
+      "blockers": [
+        "nflverse team stats max week 2026=15, Week 18 requires completed Week 17 team stats",
+        "nflverse team prior-week completeness failed for Week 18: 0/32 teams have Week 17; all have >=16 prior games=True",
+        "nflverse player QB stats max week 2026=15, Week 18 requires completed Week 17 player stats",
+        "nflverse QB prior-week completeness failed for Week 18: 0/32 teams have a valid Week 17 QB row",
+        "prospective pressure missing for 16/16 games",
+        "nfldata live Week 18 valid market quotes for 0/16 games",
+        "nfldata live Week 18 both QB IDs for 0/16 games",
+        "no documented pre-cutoff monday/early/late three-role market snapshots for Week 18; fixed cutoff 2027-01-06T16:00:00.000Z has not arrived or snapshots are not collected"
+      ],
+      "decision": "NO-GO",
+      "live_nfldata": {
+        "games": 16,
+        "games_with_away_qb_id": 0,
+        "games_with_both_qb_ids": 0,
+        "games_with_home_qb_id": 0,
+        "games_with_valid_market_quote": 0
+      },
+      "market_only_collection_gate": {
+        "allowed_without_prediction_go": true,
+        "does_not_authorize_capture": true,
+        "does_not_change_football_data_readiness_go_no_go": true,
+        "does_not_generate_predictions": true,
+        "no_bet": "NO BET",
+        "requires": [
+          "current system UTC inside the original role display window",
+          "no --captured-at, --offline-csv or backdating for real collection",
+          "16 scheduled games with documented free source and source commit",
+          "new immutable output path"
+        ]
+      },
+      "market_only_collection_policy": "Allowed inside the original role window even when prediction authorization is NO-GO; uses system UTC, no backdating, creates no prediction and does not authorize capture.",
+      "nflverse_qb_stats_max_week_2026": 15,
+      "nflverse_team_stats_max_week_2026": 15,
+      "prediction_authorization_decision": "NO-GO",
+      "prediction_authorization_gate": {
+        "no_backdating": true,
+        "no_bet": "NO BET",
+        "requires_all_three_market_roles": true,
+        "requires_completed_prior_week_team_stats": true,
+        "requires_prediction_readiness_go": true,
+        "requires_strict_16_game_pressure_and_frozen_outputs": true,
+        "requires_valid_prior_week_qb_stats_and_denominator_aware_history": true
+      },
+      "pressure": {
+        "games": 16,
+        "missing": 16,
+        "missing_reasons": [
+          "latest_prior_week_missing:home=2026_W15,expected>=2026_W17"
+        ],
+        "no_missing_to_zero": true,
+        "ok": 0
+      },
+      "qb_prior_week_complete": 0,
+      "real_market_snapshots_collected": false,
+      "real_prediction_generated": false,
+      "recommendation": "NO-GO for prediction authorization now. Market-only collection inside the original window is permitted independently. Lift all football-data blockers with a fresh probe before attempting any prediction capture; otherwise keep NO BET.",
+      "required_prior_stats_week": 17,
+      "team_prior_week_complete": 0,
+      "teams_required": 32,
+      "timing_windows": {
+        "early_cutoff_local": "Tuesday 14:59:59 UTC",
+        "early_cutoff_utc": "2027-01-05T14:59:59.000Z",
+        "early_window_hours": 40,
+        "early_window_start_utc": "2027-01-05T00:00:00.000Z",
+        "freeze_utc": "2027-01-06T16:00:00.000Z",
+        "late_cutoff_local": "Wednesday 14:59:59 UTC",
+        "late_cutoff_utc": "2027-01-06T14:59:59.000Z",
+        "monday_cutoff_local": "Monday 11:00 America/New_York",
+        "monday_cutoff_utc": "2027-01-04T16:00:00.000Z",
+        "monday_plan_start_utc": "2027-01-04T02:59:59.000Z",
+        "monday_to_early_max_hours": 36,
+        "monday_to_early_strictly_less_than_max": true,
+        "original_sources": [
+          "research/spreads/ats31/protocol_2027.md",
+          "research/spreads/ats31/build_data.py",
+          "research/spreads/ats31/models.py",
+          "audit/ats31/independent_audit.py"
+        ],
+        "rules": {
+          "early": "freeze - 40h <= early <= Tuesday 14:59:59Z cutoff",
+          "late": "early < late <= Wednesday 14:59:59Z cutoff",
+          "monday": "monday document/rows <= Monday 11:00 ET cutoff",
+          "monday_to_early": "0 < early document timestamp - monday document timestamp < 36h"
+        },
+        "season": 2026,
+        "version": "ats391-market-timing-1.0",
+        "week": 18
+      }
+    }
+  },
+  "status": "NO BET",
+  "synthetic_vs_real_distinction": {
+    "real_data_checks": [
+      "Independent raw scan of pinned 2022-2026 nflverse player files",
+      "All affected QB histories compared with original ATS 3.2 loader",
+      "Fresh free nflverse collection into a separate 2026 staging directory",
+      "Fresh read-only availability probe against live nfldata and nflverse data",
+      "Frozen Week 16 features and predictions reproduction"
+    ],
+    "real_live_prediction_capture_performed": false,
+    "real_market_snapshots_collected": false,
+    "synthetic_tests": [
+      "Unit tests with temporary QB rows prove positive-denominator missing EPA rejection and missing/invalid denominator rejection",
+      "Existing synthetic rehearsal tests remain synthetic-only and are not real evidence"
+    ]
+  },
+  "version": "ats392-fe-ats-003-certification-1.0"
+}

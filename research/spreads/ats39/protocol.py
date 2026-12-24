@@ -1,4 +1,4 @@
-"""Fixed constants, scope checks and UTC time helpers for ATS 3.9.1.
+"""Fixed constants, scope checks and UTC time helpers for ATS 3.9.2.
 
 Research only. NO BET. Season 2026 Weeks 17-18 only. January 2027 calendar
 kickoffs in 2026 Week 18 are allowed. Season 2027 and later are rejected.
@@ -6,7 +6,7 @@ kickoffs in 2026 Week 18 are allowed. Season 2027 and later are rejected.
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
-ATS_VERSION = "3.9.1"
+ATS_VERSION = "3.9.2"
 BASE_AUDIT_COMMIT = "dba4db99c1c19fc6b2156dbd0914697096928c11"
 WEEK16_COMPONENT_COMMIT = "28c007ac5ae9c0fb5e901fb0074e9e961581b441"
 PIN_SOURCE_COMMIT = "56172bc365918d6ad22f077d93dd3721d8e86c8e"

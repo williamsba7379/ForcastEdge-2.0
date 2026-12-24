@@ -20,7 +20,8 @@ import urllib.request
 from pathlib import Path
 
 from .features import (BLOCK_KEYS, QB_REQUIRED_FIELDS, load_qb_rows_checked,
-                       validate_feature_doc, verify_week16_features)
+                       parse_qb_row_checked, validate_feature_doc,
+                       verify_week16_features)
 from .pressure import (TEAM_REQUIRED_FIELDS, StatValueError, required_num,
                        verify_historical_pressure, verify_week16_pressure,
                        validate_team_stats, load_team_rows_checked)
@@ -208,7 +209,10 @@ def check_feature_compatibility(raw_dir, reviewed_week16_path=None, matched_csv=
         qb_quality = load_qb_rows_checked(raw)
         qb_strict = {
             "invalid_qb_rows_total": qb_quality[1]["invalid_row_count"],
-            "note": "historical player files contain blank optional stats on some QB rows; prospective Weeks 17-18 fail closed on invalid required QB rows",
+            "denominator_aware_validation": qb_quality[1].get("denominator_aware_validation"),
+            "denominator_zero_missing_epa_row_count": qb_quality[1].get("denominator_zero_missing_epa_row_count"),
+            "raw_data_zero_fill_used": qb_quality[1].get("raw_data_zero_fill_used"),
+            "note": "ATS 3.9.2 validates missing EPA by denominator: zero attempts/carries use original 0.0 rate semantics; positive denominators reject missing EPA",
         }
     except Exception as exc:  # report fail-closed compatibility
         qb_strict = {"error": str(exc)}
@@ -303,36 +307,28 @@ def check_prior_week_completeness(raw_dir, schedule_path, target_weeks=WEEKS):
             rows = list(csv.DictReader(f))
         invalid = 0
         invalid_teams = set()
+        zero_denominator_rows = 0
         team_weeks = {}
-
-        def _action_num(value):
-            try:
-                v = float(value)
-                return v if v == v and abs(v) != float("inf") else 0.0
-            except (TypeError, ValueError):
-                return 0.0
 
         for r in rows:
             pos = r.get("position") or r.get("position_group") or ""
             if pos != "QB":
                 continue
-            # Match original loader: skip rows with no dropback and no carry
-            # before requiring optional passing/rushing rate fields.
-            att0 = _action_num(r.get("attempts"))
-            sack0 = _action_num(r.get("sacks_suffered"))
-            carry0 = _action_num(r.get("carries"))
-            if att0 + sack0 <= 0 and carry0 <= 0:
-                continue
+            pid = r.get("player_id") or r.get("gsis_id") or ""
+            vals, zero_meta, errors = parse_qb_row_checked(r)
             try:
-                vals = {fld: required_num(r.get(fld), fld) for fld in QB_REQUIRED_FIELDS}
                 week = int(str(r.get("week", "")).strip())
-                if not (r.get("player_id") or r.get("gsis_id")):
-                    raise StatValueError("missing_player_id")
-            except (StatValueError, ValueError):
+            except ValueError as exc:
+                errors.append(str(exc))
+            if not pid:
+                errors.append("missing_player_id")
+            if errors:
                 invalid += 1
                 if r.get("team"):
                     invalid_teams.add(r.get("team"))
                 continue
+            if zero_meta:
+                zero_denominator_rows += 1
             if vals["attempts"] + vals["sacks_suffered"] <= 0 and vals["carries"] <= 0:
                 continue
             team = r.get("team") or ""
@@ -344,6 +340,7 @@ def check_prior_week_completeness(raw_dir, schedule_path, target_weeks=WEEKS):
     except Exception as exc:
         qb_error = str(exc)
         qb_invalid_teams = []
+        zero_denominator_rows = 0
     weeks_out = {}
     for week in target_weeks:
         required = week - 1
@@ -418,6 +415,8 @@ def check_prior_week_completeness(raw_dir, schedule_path, target_weeks=WEEKS):
                 "all_have_required_prior_week": not qb_missing and bool(teams),
                 "invalid_required_rows": qb_invalid,
                 "invalid_action_row_teams": qb_invalid_teams,
+                "denominator_aware_validation": True,
+                "denominator_zero_missing_epa_rows_2026": zero_denominator_rows,
                 "latest_2026_week_values": sorted({v["latest_2026_week"] for v in qb_info.values()
                                                    if v["latest_2026_week"] is not None}),
                 "complete": qb_complete,
@@ -442,6 +441,9 @@ def check_prior_week_completeness(raw_dir, schedule_path, target_weeks=WEEKS):
         "qb_stats": {
             "invalid_required_rows": qb_invalid,
             "invalid_action_row_teams": qb_invalid_teams,
+            "denominator_aware_validation": True,
+            "denominator_zero_missing_epa_rows_2026": zero_denominator_rows,
+            "raw_data_zero_fill_used": False,
             "available_weeks_2026": sorted({w for v in qb_weeks_by_team.values() for w in v}),
             "max_week_2026": max((w for v in qb_weeks_by_team.values() for w in v), default=None),
             "error": qb_error,

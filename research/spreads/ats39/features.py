@@ -5,7 +5,7 @@ disruption, agreement) using only the original formulas copied from the
 pinned ATS 3.1-3.4 build code at commit 56172bc. No coefficients, thresholds
 or algorithms are changed and no new training outcomes are used.
 
-ATS 3.9.1 fail-closed rules:
+ATS 3.9.2 fail-closed rules (denominator-aware QB EPA validation):
 - market snapshots (monday/early/late) must be documented and timestamped
   strictly before the fixed cutoff, kickoff and before capture;
 - required team-stat fields for defensive pressure and trenches must be valid
@@ -13,6 +13,10 @@ ATS 3.9.1 fail-closed rules:
   the affected blocks missing with an explicit reason (never zero-filled);
 - required QB prior stats are strictly parsed; missing QBs or no valid prior QB
   rows make the disruption block missing;
+- QB passing EPA is required only when attempts > 0 and rushing EPA only when
+  carries > 0; an explicit numeric zero denominator keeps the exact original
+  0.0 rate semantics without modifying raw data. Missing/invalid opportunity
+  counts and missing EPA with a positive denominator fail closed;
 - every missing block is recorded; no partial block is emitted.
 Research only. NO BET.
 """
@@ -55,6 +59,16 @@ T1_KEYS = (
 QB_REQUIRED_FIELDS = (
     "attempts", "sacks_suffered", "carries", "passing_epa", "completions",
     "passing_interceptions", "rushing_epa",
+)
+QB_ALWAYS_REQUIRED_FIELDS = tuple(
+    f for f in QB_REQUIRED_FIELDS if f not in ("passing_epa", "rushing_epa"))
+QB_NONNEGATIVE_FIELDS = (
+    "attempts", "sacks_suffered", "carries", "completions",
+    "passing_interceptions",
+)
+QB_EPA_DENOMINATORS = (
+    ("passing_epa", "attempts"),
+    ("rushing_epa", "carries"),
 )
 BLOCK_LENGTHS = {
     "core": 4, "movement": 3, "path": 2, "trenches": 11,
@@ -224,13 +238,78 @@ def load_qb_rows_original(raw_dir, years=YEARS):
     }
 
 
-def load_qb_rows_checked(raw_dir, years=YEARS):
-    """Strictly load valid QB prior rows. Invalid required stats are skipped, not zeroed."""
+def _missing_stat_value(value):
+    """Return True when an optional numerator is absent, blank or non-finite."""
+    if value is None:
+        return True
+    if isinstance(value, bool):
+        return False
+    if isinstance(value, str):
+        return value.strip().lower() in ("", "nan", "na", "null", "none")
+    if isinstance(value, float):
+        return not math.isfinite(value)
+    return False
+
+
+def parse_qb_row_checked(row):
+    """Validate one QB row with denominator-aware EPA requirements.
+
+    Attempts, sacks, carries, completions and interceptions are always required
+    finite non-negative numbers. Passing EPA is required only when attempts is
+    positive; rushing EPA is required only when carries is positive. An explicit
+    numeric zero denominator keeps the original loader semantics (rate 0.0) but
+    never rewrites the raw CSV. A missing/invalid opportunity count is rejected,
+    so an absent denominator is never treated as zero.
+    """
+    values = {}
+    errors = []
+    for field in QB_ALWAYS_REQUIRED_FIELDS:
+        try:
+            v = required_num(row.get(field), field)
+            if field in QB_NONNEGATIVE_FIELDS and v < 0:
+                raise StatValueError("negative_" + field)
+            values[field] = v
+        except StatValueError as exc:
+            errors.append(str(exc))
+    zero_denominator_missing = []
+    for numerator, denominator in QB_EPA_DENOMINATORS:
+        denominator_value = values.get(denominator)
+        if denominator_value is None:
+            # Missing or invalid opportunity count: reject, never assume zero.
+            continue
+        if denominator_value > 0:
+            try:
+                values[numerator] = required_num(row.get(numerator), numerator)
+            except StatValueError as exc:
+                errors.append(str(exc))
+            continue
+        raw_numerator = row.get(numerator)
+        if _missing_stat_value(raw_numerator):
+            zero_denominator_missing.append({
+                "field": numerator,
+                "denominator": denominator,
+                "denominator_value": denominator_value,
+            })
+        else:
+            try:
+                required_num(raw_numerator, numerator)
+            except StatValueError:
+                errors.append("invalid_" + numerator + "_with_zero_denominator")
+        # Exact original ATS 3.2 semantics for an explicit zero denominator.
+        values[numerator] = 0.0
+    return values, zero_denominator_missing, errors
+
+
+def _load_qb_rows_checked(raw_dir, years=YEARS, legacy_strict=False):
+    """Load QB rows, optionally reproducing the ATS 3.9.1 strict field set."""
     raw = Path(raw_dir)
     per_qb = defaultdict(list)
     invalid = []
+    zero_denominator_rows = []
     files = []
     found = 0
+    accepted_action_rows = 0
+    skipped_no_action_rows = 0
     qb_required_header = QB_REQUIRED_FIELDS + ("player_id", "position", "season", "week")
     for y in years:
         path = raw / f"stats_player_week_{y}.csv.gz"
@@ -250,22 +329,46 @@ def load_qb_rows_checked(raw_dir, years=YEARS):
                 continue
             qb_count += 1
             pid = r.get("player_id") or r.get("gsis_id") or ""
+            errors = []
+            zero_meta = []
+            vals = {}
+            if legacy_strict:
+                try:
+                    vals = {f: required_num(r.get(f), f) for f in QB_REQUIRED_FIELDS}
+                except StatValueError as exc:
+                    errors.append(str(exc))
+            else:
+                vals, zero_meta, errors = parse_qb_row_checked(r)
             try:
-                vals = {f: required_num(r.get(f), f) for f in QB_REQUIRED_FIELDS}
                 season = int(str(r.get("season", "")).strip())
                 week = int(str(r.get("week", "")).strip())
-                if not pid:
-                    raise StatValueError("missing_player_id")
-            except (StatValueError, ValueError) as exc:
+            except ValueError as exc:
+                season = r.get("season")
+                week = r.get("week")
+                errors.append(str(exc))
+            if not pid:
+                errors.append("missing_player_id")
+            if errors:
                 invalid.append({
                     "season": r.get("season"), "week": r.get("week"),
-                    "player_id": pid, "fields": [str(exc)],
+                    "player_id": pid, "fields": errors,
                 })
                 continue
             att, sacks = vals["attempts"], vals["sacks_suffered"]
             carries = vals["carries"]
-            if att + sacks <= 0 and carries <= 0:
+            action_row = not (att + sacks <= 0 and carries <= 0)
+            if zero_meta:
+                zero_denominator_rows.append({
+                    "season": season, "week": week, "player_id": pid,
+                    "team": r.get("team"),
+                    "fields": [z["field"] for z in zero_meta],
+                    "attempts": att, "carries": carries,
+                    "action_row": action_row,
+                })
+            if not action_row:
+                skipped_no_action_rows += 1
                 continue
+            accepted_action_rows += 1
             per_qb[pid].append((season, week, dict(
                 pass_epa=vals["passing_epa"] / att if att > 0 else 0.0,
                 comp=vals["completions"] / att if att > 0 else 0.0,
@@ -284,9 +387,37 @@ def load_qb_rows_checked(raw_dir, years=YEARS):
         "invalid_rows": invalid,
         "invalid_row_count": len(invalid),
         "required_fields": list(QB_REQUIRED_FIELDS),
+        "always_required_fields": list(QB_ALWAYS_REQUIRED_FIELDS),
+        "conditional_required_fields": {
+            "passing_epa": "required when attempts > 0; rate is 0.0 with explicit numeric zero attempts",
+            "rushing_epa": "required when carries > 0; rate is 0.0 with explicit numeric zero carries",
+        },
+        "denominator_aware_validation": not legacy_strict,
+        "legacy_strict_required_fields": bool(legacy_strict),
+        "denominator_zero_missing_epa_rows": zero_denominator_rows,
+        "denominator_zero_missing_epa_row_count": len(zero_denominator_rows),
+        "accepted_action_rows": accepted_action_rows,
+        "skipped_no_action_rows": skipped_no_action_rows,
         "strict_no_missing_to_zero": True,
+        "raw_data_zero_fill_used": False,
+        "raw_rows_mutated": False,
+        "semantics": (
+            "Original ATS 3.2 QB semantics are preserved: pass_epa = passing_epa / attempts "
+            "when attempts > 0 else 0.0, and rush_epa = rushing_epa / carries when "
+            "carries > 0 else 0.0. Missing/invalid opportunity counts and missing EPA "
+            "with a positive denominator are rejected. Raw CSV values are never filled."),
     }
     return per_qb, quality
+
+
+def load_qb_rows_checked(raw_dir, years=YEARS):
+    """Load valid QB prior rows with denominator-aware EPA validation."""
+    return _load_qb_rows_checked(raw_dir, years, legacy_strict=False)
+
+
+def load_qb_rows_checked_legacy_strict(raw_dir, years=YEARS):
+    """Reproduce the ATS 3.9.1 strict flag set for FE-ATS-001 evidence only."""
+    return _load_qb_rows_checked(raw_dir, years, legacy_strict=True)
 
 
 def _strict_team_mean(per_team, quality, team, season, week, prospective):

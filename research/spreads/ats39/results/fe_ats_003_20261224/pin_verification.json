@@ -1,0 +1,33 @@
+{
+  "all_models": [
+    "movement",
+    "market_trenches",
+    "market_disruption",
+    "market_agreement_only",
+    "path"
+  ],
+  "all_ok": true,
+  "checked": 36,
+  "failures": [],
+  "manifest_path": "pinned/manifest.json",
+  "manifest_sha256": "6bba89ef2475d2b93b710cc1e3b127d2d3d6f8ba76ca6dabc266b580bd87884e",
+  "models": [
+    "movement",
+    "market_trenches",
+    "market_disruption",
+    "market_agreement_only"
+  ],
+  "modes": [
+    "full",
+    "select"
+  ],
+  "path_model": "path",
+  "source_commit": "56172bc365918d6ad22f077d93dd3721d8e86c8e",
+  "thresholds": {
+    "full_away_max": 0.5,
+    "full_home_min": 0.5,
+    "select_away_max": 0.45,
+    "select_home_min": 0.55
+  },
+  "version": "ats391-pin-verification-1.1"
+}

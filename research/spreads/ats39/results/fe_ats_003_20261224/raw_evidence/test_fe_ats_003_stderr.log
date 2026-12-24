@@ -1,0 +1,12 @@
+test_all_affected_qb_histories_match_original_semantics (ats39.test_fe_ats_003.DenominatorAware515Tests.test_all_affected_qb_histories_match_original_semantics) ... ok
+test_genuine_missing_epa_and_denominator_rejection (ats39.test_fe_ats_003.DenominatorAware515Tests.test_genuine_missing_epa_and_denominator_rejection) ... ok
+test_independent_515_zero_denominator_reproduction (ats39.test_fe_ats_003.DenominatorAware515Tests.test_independent_515_zero_denominator_reproduction) ... ok
+test_frozen_week16_features_and_predictions_remain_exact (ats39.test_fe_ats_003.SeparateStagingAndGateTests.test_frozen_week16_features_and_predictions_remain_exact) ... ok
+test_market_only_collection_gate_separate_from_prediction_gate (ats39.test_fe_ats_003.SeparateStagingAndGateTests.test_market_only_collection_gate_separate_from_prediction_gate) ... ok
+test_prediction_authorization_remains_no_go_both_weeks (ats39.test_fe_ats_003.SeparateStagingAndGateTests.test_prediction_authorization_remains_no_go_both_weeks) ... ok
+test_separate_staging_preserves_pins_and_denominator_loader (ats39.test_fe_ats_003.SeparateStagingAndGateTests.test_separate_staging_preserves_pins_and_denominator_loader) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 16.104s
+
+OK
