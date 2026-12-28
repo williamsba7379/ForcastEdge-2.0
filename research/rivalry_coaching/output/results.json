@@ -1,0 +1,1941 @@
+{
+  "source_sha256": "bab30977b5d1925bac649fffbde5a90a164b9e071112a5520c0814917e55b8c4",
+  "rows": 7191,
+  "end": "2026-12-22",
+  "core": {
+    "warmup": {
+      "primary": {
+        "RC1": {
+          "n": 3777,
+          "baseline_wins": 2412,
+          "wins": 2418,
+          "baseline_pct": 63.86020651310564,
+          "pct": 64.01906274821286,
+          "delta_pp": 0.15885623510722796,
+          "unique_wins": 42,
+          "harmful_reversals": 36,
+          "p": 0.5715867180030723,
+          "week_block_ci_pp": [
+            -0.31595784649143066,
+            0.6322611409745102
+          ],
+          "holm_p": 1
+        },
+        "RC2": {
+          "n": 3777,
+          "baseline_wins": 2412,
+          "wins": 2418,
+          "baseline_pct": 63.86020651310564,
+          "pct": 64.01906274821286,
+          "delta_pp": 0.15885623510722796,
+          "unique_wins": 52,
+          "harmful_reversals": 46,
+          "p": 0.6137344676301392,
+          "week_block_ci_pp": [
+            -0.34547363344076437,
+            0.6920794393403408
+          ],
+          "holm_p": 1
+        },
+        "RC3": {
+          "n": 3777,
+          "baseline_wins": 2412,
+          "wins": 2419,
+          "baseline_pct": 63.86020651310564,
+          "pct": 64.0455387873974,
+          "delta_pp": 0.18533227429176596,
+          "unique_wins": 74,
+          "harmful_reversals": 67,
+          "p": 0.6135127096954123,
+          "week_block_ci_pp": [
+            -0.45153022342087545,
+            0.8410097429824922
+          ],
+          "holm_p": 1
+        },
+        "RC4": {
+          "n": 3777,
+          "baseline_wins": 2412,
+          "wins": 2423,
+          "baseline_pct": 63.86020651310564,
+          "pct": 64.15144294413555,
+          "delta_pp": 0.2912364310299179,
+          "unique_wins": 100,
+          "harmful_reversals": 89,
+          "p": 0.4670792638740862,
+          "week_block_ci_pp": [
+            -0.4210665002427016,
+            1.0101211637524488
+          ],
+          "holm_p": 1
+        }
+      },
+      "all_games": {
+        "RC1": {
+          "n": 4323,
+          "baseline_wins": 2731,
+          "wins": 2737,
+          "baseline_pct": 63.173721952347904,
+          "pct": 63.31251445755262,
+          "delta_pp": 0.13879250520471895,
+          "unique_wins": 42,
+          "harmful_reversals": 36,
+          "p": 0.5715867180030723,
+          "week_block_ci_pp": [
+            -0.27720187840335714,
+            0.5513470679450277
+          ],
+          "holm_p": 1
+        },
+        "RC2": {
+          "n": 4323,
+          "baseline_wins": 2731,
+          "wins": 2737,
+          "baseline_pct": 63.173721952347904,
+          "pct": 63.31251445755262,
+          "delta_pp": 0.13879250520471895,
+          "unique_wins": 52,
+          "harmful_reversals": 46,
+          "p": 0.6137344676301392,
+          "week_block_ci_pp": [
+            -0.27894327138269925,
+            0.5796530265430742
+          ],
+          "holm_p": 1
+        },
+        "RC3": {
+          "n": 4323,
+          "baseline_wins": 2731,
+          "wins": 2738,
+          "baseline_pct": 63.173721952347904,
+          "pct": 63.33564654175341,
+          "delta_pp": 0.16192458940550544,
+          "unique_wins": 74,
+          "harmful_reversals": 67,
+          "p": 0.6135127096954123,
+          "week_block_ci_pp": [
+            -0.3942531821840738,
+            0.7184365977508669
+          ],
+          "holm_p": 1
+        },
+        "RC4": {
+          "n": 4323,
+          "baseline_wins": 2731,
+          "wins": 2742,
+          "baseline_pct": 63.173721952347904,
+          "pct": 63.42817487855656,
+          "delta_pp": 0.2544529262086514,
+          "unique_wins": 100,
+          "harmful_reversals": 89,
+          "p": 0.4670792638740862,
+          "week_block_ci_pp": [
+            -0.3485150359781841,
+            0.8531884018866555
+          ],
+          "holm_p": 1
+        }
+      },
+      "division": {
+        "RC1": {
+          "n": 1526,
+          "baseline_wins": 977,
+          "wins": 983,
+          "baseline_pct": 64.02359108781127,
+          "pct": 64.4167758846658,
+          "delta_pp": 0.3931847968545216,
+          "unique_wins": 42,
+          "harmful_reversals": 36,
+          "p": 0.5715867180030723,
+          "week_block_ci_pp": [
+            -0.7056829232965713,
+            1.4786442688607382
+          ],
+          "holm_p": 1
+        },
+        "RC2": {
+          "n": 1526,
+          "baseline_wins": 977,
+          "wins": 985,
+          "baseline_pct": 64.02359108781127,
+          "pct": 64.5478374836173,
+          "delta_pp": 0.5242463958060288,
+          "unique_wins": 33,
+          "harmful_reversals": 25,
+          "p": 0.358143301806138,
+          "week_block_ci_pp": [
+            -0.4513802271693089,
+            1.518227120331081
+          ],
+          "holm_p": 1
+        },
+        "RC3": {
+          "n": 1526,
+          "baseline_wins": 977,
+          "wins": 986,
+          "baseline_pct": 64.02359108781127,
+          "pct": 64.61336828309305,
+          "delta_pp": 0.5897771952817824,
+          "unique_wins": 55,
+          "harmful_reversals": 46,
+          "p": 0.426160015466994,
+          "week_block_ci_pp": [
+            -0.7251993958099595,
+            1.8844632391692226
+          ],
+          "holm_p": 1
+        },
+        "RC4": {
+          "n": 1526,
+          "baseline_wins": 977,
+          "wins": 993,
+          "baseline_pct": 64.02359108781127,
+          "pct": 65.07208387942333,
+          "delta_pp": 1.0484927916120577,
+          "unique_wins": 63,
+          "harmful_reversals": 47,
+          "p": 0.15233780606025285,
+          "week_block_ci_pp": [
+            -0.2653320990511455,
+            2.382611498564145
+          ],
+          "holm_p": 0.6093512242410114
+        }
+      },
+      "nondivision": {
+        "RC1": {
+          "n": 2251,
+          "baseline_wins": 1435,
+          "wins": 1435,
+          "baseline_pct": 63.749444691248335,
+          "pct": 63.749444691248335,
+          "delta_pp": 0.0,
+          "unique_wins": 0,
+          "harmful_reversals": 0,
+          "p": 1.0,
+          "week_block_ci_pp": [
+            0.0,
+            0.0
+          ],
+          "holm_p": 1
+        },
+        "RC2": {
+          "n": 2251,
+          "baseline_wins": 1435,
+          "wins": 1433,
+          "baseline_pct": 63.749444691248335,
+          "pct": 63.66059529098179,
+          "delta_pp": -0.0888494002665482,
+          "unique_wins": 19,
+          "harmful_reversals": 21,
+          "p": 0.8746293123804207,
+          "week_block_ci_pp": [
+            -0.6497004912500499,
+            0.4531191794463582
+          ],
+          "holm_p": 1
+        },
+        "RC3": {
+          "n": 2251,
+          "baseline_wins": 1435,
+          "wins": 1433,
+          "baseline_pct": 63.749444691248335,
+          "pct": 63.66059529098179,
+          "delta_pp": -0.0888494002665482,
+          "unique_wins": 19,
+          "harmful_reversals": 21,
+          "p": 0.8746293123804207,
+          "week_block_ci_pp": [
+            -0.6497004912500499,
+            0.4531191794463582
+          ],
+          "holm_p": 1
+        },
+        "RC4": {
+          "n": 2251,
+          "baseline_wins": 1435,
+          "wins": 1430,
+          "baseline_pct": 63.749444691248335,
+          "pct": 63.527321190581965,
+          "delta_pp": -0.22212350066637052,
+          "unique_wins": 37,
+          "harmful_reversals": 42,
+          "p": 0.6529643755164601,
+          "week_block_ci_pp": [
+            -0.9292138231733832,
+            0.5092123450922247
+          ],
+          "holm_p": 1
+        }
+      },
+      "coverage": {
+        "coach_proxy": 3777,
+        "coach_match": 3751,
+        "qb_proxy": 3777,
+        "qb_match": 3064
+      },
+      "pair_coverage": {
+        "rival_n": 1510,
+        "coach_n": 1814
+      }
+    },
+    "development": {
+      "primary": {
+        "RC1": {
+          "n": 1833,
+          "baseline_wins": 1142,
+          "wins": 1143,
+          "baseline_pct": 62.302236770321876,
+          "pct": 62.35679214402619,
+          "delta_pp": 0.05455537370430987,
+          "unique_wins": 22,
+          "harmful_reversals": 21,
+          "p": 1.0,
+          "week_block_ci_pp": [
+            -0.6532478714585089,
+            0.7629531792749132
+          ],
+          "holm_p": 1
+        },
+        "RC2": {
+          "n": 1833,
+          "baseline_wins": 1142,
+          "wins": 1133,
+          "baseline_pct": 62.302236770321876,
+          "pct": 61.81123840698309,
+          "delta_pp": -0.4909983633387889,
+          "unique_wins": 26,
+          "harmful_reversals": 35,
+          "p": 0.30567741986311836,
+          "week_block_ci_pp": [
+            -1.4100165810528495,
+            0.4378762999452655
+          ],
+          "holm_p": 1
+        },
+        "RC3": {
+          "n": 1833,
+          "baseline_wins": 1142,
+          "wins": 1134,
+          "baseline_pct": 62.302236770321876,
+          "pct": 61.8657937806874,
+          "delta_pp": -0.436442989634479,
+          "unique_wins": 37,
+          "harmful_reversals": 45,
+          "p": 0.439705429185822,
+          "week_block_ci_pp": [
+            -1.4730151909318963,
+            0.6027397260273972
+          ],
+          "holm_p": 1
+        },
+        "RC4": {
+          "n": 1833,
+          "baseline_wins": 1142,
+          "wins": 1148,
+          "baseline_pct": 62.302236770321876,
+          "pct": 62.629569012547734,
+          "delta_pp": 0.32733224222585927,
+          "unique_wins": 61,
+          "harmful_reversals": 55,
+          "p": 0.6426674253796113,
+          "week_block_ci_pp": [
+            -0.8686328595668336,
+            1.5445083199507983
+          ],
+          "holm_p": 1
+        }
+      },
+      "all_games": {
+        "RC1": {
+          "n": 2086,
+          "baseline_wins": 1275,
+          "wins": 1276,
+          "baseline_pct": 61.12176414189837,
+          "pct": 61.169702780441035,
+          "delta_pp": 0.04793863854266539,
+          "unique_wins": 22,
+          "harmful_reversals": 21,
+          "p": 1.0,
+          "week_block_ci_pp": [
+            -0.5744375299186213,
+            0.6682657348077129
+          ],
+          "holm_p": 1
+        },
+        "RC2": {
+          "n": 2086,
+          "baseline_wins": 1275,
+          "wins": 1266,
+          "baseline_pct": 61.12176414189837,
+          "pct": 60.690316395014385,
+          "delta_pp": -0.4314477468839885,
+          "unique_wins": 26,
+          "harmful_reversals": 35,
+          "p": 0.30567741986311836,
+          "week_block_ci_pp": [
+            -1.2416576198188258,
+            0.38241832636519163
+          ],
+          "holm_p": 1
+        },
+        "RC3": {
+          "n": 2086,
+          "baseline_wins": 1275,
+          "wins": 1267,
+          "baseline_pct": 61.12176414189837,
+          "pct": 60.738255033557046,
+          "delta_pp": -0.3835091083413231,
+          "unique_wins": 37,
+          "harmful_reversals": 45,
+          "p": 0.439705429185822,
+          "week_block_ci_pp": [
+            -1.2561146787381128,
+            0.5230872115585237
+          ],
+          "holm_p": 1
+        },
+        "RC4": {
+          "n": 2086,
+          "baseline_wins": 1275,
+          "wins": 1281,
+          "baseline_pct": 61.12176414189837,
+          "pct": 61.40939597315436,
+          "delta_pp": 0.28763183125599234,
+          "unique_wins": 61,
+          "harmful_reversals": 55,
+          "p": 0.6426674253796113,
+          "week_block_ci_pp": [
+            -0.7633861326194549,
+            1.344876867278672
+          ],
+          "holm_p": 1
+        }
+      },
+      "division": {
+        "RC1": {
+          "n": 672,
+          "baseline_wins": 418,
+          "wins": 419,
+          "baseline_pct": 62.20238095238095,
+          "pct": 62.351190476190474,
+          "delta_pp": 0.1488095238095238,
+          "unique_wins": 22,
+          "harmful_reversals": 21,
+          "p": 1.0,
+          "week_block_ci_pp": [
+            -1.650769170215939,
+            2.118157525239042
+          ],
+          "holm_p": 1
+        },
+        "RC2": {
+          "n": 672,
+          "baseline_wins": 418,
+          "wins": 415,
+          "baseline_pct": 62.20238095238095,
+          "pct": 61.75595238095238,
+          "delta_pp": -0.44642857142857145,
+          "unique_wins": 14,
+          "harmful_reversals": 17,
+          "p": 0.720100131817162,
+          "week_block_ci_pp": [
+            -2.0559516780961897,
+            1.2699423718532004
+          ],
+          "holm_p": 1
+        },
+        "RC3": {
+          "n": 672,
+          "baseline_wins": 418,
+          "wins": 416,
+          "baseline_pct": 62.20238095238095,
+          "pct": 61.904761904761905,
+          "delta_pp": -0.2976190476190476,
+          "unique_wins": 25,
+          "harmful_reversals": 27,
+          "p": 0.8898839652765371,
+          "week_block_ci_pp": [
+            -2.352987348785668,
+            1.8604847912485738
+          ],
+          "holm_p": 1
+        },
+        "RC4": {
+          "n": 672,
+          "baseline_wins": 418,
+          "wins": 417,
+          "baseline_pct": 62.20238095238095,
+          "pct": 62.05357142857143,
+          "delta_pp": -0.1488095238095238,
+          "unique_wins": 24,
+          "harmful_reversals": 25,
+          "p": 1.0,
+          "week_block_ci_pp": [
+            -1.9756838905775076,
+            1.8958310558367153
+          ],
+          "holm_p": 1
+        }
+      },
+      "nondivision": {
+        "RC1": {
+          "n": 1161,
+          "baseline_wins": 724,
+          "wins": 724,
+          "baseline_pct": 62.36003445305771,
+          "pct": 62.36003445305771,
+          "delta_pp": 0.0,
+          "unique_wins": 0,
+          "harmful_reversals": 0,
+          "p": 1.0,
+          "week_block_ci_pp": [
+            0.0,
+            0.0
+          ],
+          "holm_p": 1
+        },
+        "RC2": {
+          "n": 1161,
+          "baseline_wins": 724,
+          "wins": 718,
+          "baseline_pct": 62.36003445305771,
+          "pct": 61.843238587424636,
+          "delta_pp": -0.5167958656330749,
+          "unique_wins": 12,
+          "harmful_reversals": 18,
+          "p": 0.36159460805356514,
+          "week_block_ci_pp": [
+            -1.4705882352941175,
+            0.4363001745200698
+          ],
+          "holm_p": 1
+        },
+        "RC3": {
+          "n": 1161,
+          "baseline_wins": 724,
+          "wins": 718,
+          "baseline_pct": 62.36003445305771,
+          "pct": 61.843238587424636,
+          "delta_pp": -0.5167958656330749,
+          "unique_wins": 12,
+          "harmful_reversals": 18,
+          "p": 0.36159460805356514,
+          "week_block_ci_pp": [
+            -1.4705882352941175,
+            0.4363001745200698
+          ],
+          "holm_p": 1
+        },
+        "RC4": {
+          "n": 1161,
+          "baseline_wins": 724,
+          "wins": 731,
+          "baseline_pct": 62.36003445305771,
+          "pct": 62.96296296296296,
+          "delta_pp": 0.602928509905254,
+          "unique_wins": 37,
+          "harmful_reversals": 30,
+          "p": 0.46381761789686937,
+          "week_block_ci_pp": [
+            -0.8764819501285371,
+            2.060174404658664
+          ],
+          "holm_p": 1
+        }
+      },
+      "coverage": {
+        "coach_proxy": 1833,
+        "coach_match": 1816,
+        "qb_proxy": 1833,
+        "qb_match": 1477
+      },
+      "pair_coverage": {
+        "rival_n": 672,
+        "coach_n": 875
+      }
+    },
+    "evaluation": {
+      "primary": {
+        "RC1": {
+          "n": 669,
+          "baseline_wins": 434,
+          "wins": 438,
+          "baseline_pct": 64.87294469357249,
+          "pct": 65.47085201793722,
+          "delta_pp": 0.5979073243647235,
+          "unique_wins": 11,
+          "harmful_reversals": 7,
+          "p": 0.480682373046875,
+          "week_block_ci_pp": [
+            -0.603318250377074,
+            1.8154311649016641
+          ],
+          "holm_p": 1
+        },
+        "RC2": {
+          "n": 669,
+          "baseline_wins": 434,
+          "wins": 432,
+          "baseline_pct": 64.87294469357249,
+          "pct": 64.57399103139014,
+          "delta_pp": -0.29895366218236175,
+          "unique_wins": 9,
+          "harmful_reversals": 11,
+          "p": 0.8238029479980469,
+          "week_block_ci_pp": [
+            -1.7857142857142856,
+            1.2012012012012012
+          ],
+          "holm_p": 1
+        },
+        "RC3": {
+          "n": 669,
+          "baseline_wins": 434,
+          "wins": 437,
+          "baseline_pct": 64.87294469357249,
+          "pct": 65.32137518684604,
+          "delta_pp": 0.4484304932735426,
+          "unique_wins": 17,
+          "harmful_reversals": 14,
+          "p": 0.720100131817162,
+          "week_block_ci_pp": [
+            -1.2177956516274977,
+            2.1394428384299276
+          ],
+          "holm_p": 1
+        },
+        "RC4": {
+          "n": 669,
+          "baseline_wins": 434,
+          "wins": 433,
+          "baseline_pct": 64.87294469357249,
+          "pct": 64.72346786248131,
+          "delta_pp": -0.14947683109118087,
+          "unique_wins": 15,
+          "harmful_reversals": 16,
+          "p": 1.0,
+          "week_block_ci_pp": [
+            -1.7570836101418335,
+            1.4815364325750084
+          ],
+          "holm_p": 1
+        }
+      },
+      "all_games": {
+        "RC1": {
+          "n": 765,
+          "baseline_wins": 484,
+          "wins": 488,
+          "baseline_pct": 63.26797385620915,
+          "pct": 63.790849673202615,
+          "delta_pp": 0.5228758169934641,
+          "unique_wins": 11,
+          "harmful_reversals": 7,
+          "p": 0.480682373046875,
+          "week_block_ci_pp": [
+            -0.5235602094240838,
+            1.5708354259688622
+          ],
+          "holm_p": 1
+        },
+        "RC2": {
+          "n": 765,
+          "baseline_wins": 484,
+          "wins": 482,
+          "baseline_pct": 63.26797385620915,
+          "pct": 63.00653594771242,
+          "delta_pp": -0.26143790849673204,
+          "unique_wins": 9,
+          "harmful_reversals": 11,
+          "p": 0.8238029479980469,
+          "week_block_ci_pp": [
+            -1.5504377388008064,
+            1.0554438259620849
+          ],
+          "holm_p": 1
+        },
+        "RC3": {
+          "n": 765,
+          "baseline_wins": 484,
+          "wins": 487,
+          "baseline_pct": 63.26797385620915,
+          "pct": 63.66013071895425,
+          "delta_pp": 0.39215686274509803,
+          "unique_wins": 17,
+          "harmful_reversals": 14,
+          "p": 0.720100131817162,
+          "week_block_ci_pp": [
+            -1.1643326585740237,
+            1.937984496124031
+          ],
+          "holm_p": 1
+        },
+        "RC4": {
+          "n": 765,
+          "baseline_wins": 484,
+          "wins": 483,
+          "baseline_pct": 63.26797385620915,
+          "pct": 63.13725490196079,
+          "delta_pp": -0.13071895424836602,
+          "unique_wins": 15,
+          "harmful_reversals": 16,
+          "p": 1.0,
+          "week_block_ci_pp": [
+            -1.5625,
+            1.2987435191596441
+          ],
+          "holm_p": 1
+        }
+      },
+      "division": {
+        "RC1": {
+          "n": 229,
+          "baseline_wins": 134,
+          "wins": 138,
+          "baseline_pct": 58.51528384279476,
+          "pct": 60.262008733624455,
+          "delta_pp": 1.7467248908296944,
+          "unique_wins": 11,
+          "harmful_reversals": 7,
+          "p": 0.480682373046875,
+          "week_block_ci_pp": [
+            -1.9233091787439613,
+            5.349977954144621
+          ],
+          "holm_p": 1
+        },
+        "RC2": {
+          "n": 229,
+          "baseline_wins": 134,
+          "wins": 131,
+          "baseline_pct": 58.51528384279476,
+          "pct": 57.20524017467249,
+          "delta_pp": -1.3100436681222707,
+          "unique_wins": 3,
+          "harmful_reversals": 6,
+          "p": 0.5078125,
+          "week_block_ci_pp": [
+            -4.225352112676056,
+            1.4355792234081715
+          ],
+          "holm_p": 1
+        },
+        "RC3": {
+          "n": 229,
+          "baseline_wins": 134,
+          "wins": 136,
+          "baseline_pct": 58.51528384279476,
+          "pct": 59.38864628820961,
+          "delta_pp": 0.8733624454148472,
+          "unique_wins": 11,
+          "harmful_reversals": 9,
+          "p": 0.8238029479980469,
+          "week_block_ci_pp": [
+            -3.077092511013216,
+            4.642138885602748
+          ],
+          "holm_p": 1
+        },
+        "RC4": {
+          "n": 229,
+          "baseline_wins": 134,
+          "wins": 132,
+          "baseline_pct": 58.51528384279476,
+          "pct": 57.64192139737991,
+          "delta_pp": -0.8733624454148472,
+          "unique_wins": 8,
+          "harmful_reversals": 10,
+          "p": 0.8145294189453125,
+          "week_block_ci_pp": [
+            -4.661313955330271,
+            3.0438105183216266
+          ],
+          "holm_p": 1
+        }
+      },
+      "nondivision": {
+        "RC1": {
+          "n": 440,
+          "baseline_wins": 300,
+          "wins": 300,
+          "baseline_pct": 68.18181818181819,
+          "pct": 68.18181818181819,
+          "delta_pp": 0.0,
+          "unique_wins": 0,
+          "harmful_reversals": 0,
+          "p": 1.0,
+          "week_block_ci_pp": [
+            0.0,
+            0.0
+          ],
+          "holm_p": 1
+        },
+        "RC2": {
+          "n": 440,
+          "baseline_wins": 300,
+          "wins": 301,
+          "baseline_pct": 68.18181818181819,
+          "pct": 68.4090909090909,
+          "delta_pp": 0.22727272727272727,
+          "unique_wins": 6,
+          "harmful_reversals": 5,
+          "p": 1.0,
+          "week_block_ci_pp": [
+            -1.5766655481666767,
+            2.0690846972826953
+          ],
+          "holm_p": 1
+        },
+        "RC3": {
+          "n": 440,
+          "baseline_wins": 300,
+          "wins": 301,
+          "baseline_pct": 68.18181818181819,
+          "pct": 68.4090909090909,
+          "delta_pp": 0.22727272727272727,
+          "unique_wins": 6,
+          "harmful_reversals": 5,
+          "p": 1.0,
+          "week_block_ci_pp": [
+            -1.5766655481666767,
+            2.0690846972826953
+          ],
+          "holm_p": 1
+        },
+        "RC4": {
+          "n": 440,
+          "baseline_wins": 300,
+          "wins": 301,
+          "baseline_pct": 68.18181818181819,
+          "pct": 68.4090909090909,
+          "delta_pp": 0.22727272727272727,
+          "unique_wins": 7,
+          "harmful_reversals": 6,
+          "p": 1.0,
+          "week_block_ci_pp": [
+            -1.5838001867413631,
+            2.0361990950226243
+          ],
+          "holm_p": 1
+        }
+      },
+      "coverage": {
+        "coach_proxy": 669,
+        "coach_match": 669,
+        "qb_proxy": 669,
+        "qb_match": 534
+      },
+      "pair_coverage": {
+        "rival_n": 229,
+        "coach_n": 318
+      }
+    },
+    "2024": {
+      "primary": {
+        "RC1": {
+          "n": 240,
+          "baseline_wins": 158,
+          "wins": 154,
+          "baseline_pct": 65.83333333333333,
+          "pct": 64.16666666666667,
+          "delta_pp": -1.6666666666666667,
+          "unique_wins": 3,
+          "harmful_reversals": 7,
+          "p": 0.34375,
+          "week_block_ci_pp": [
+            -3.8135593220338984,
+            0.4166666666666667
+          ],
+          "holm_p": 1
+        },
+        "RC2": {
+          "n": 240,
+          "baseline_wins": 158,
+          "wins": 158,
+          "baseline_pct": 65.83333333333333,
+          "pct": 65.83333333333333,
+          "delta_pp": 0.0,
+          "unique_wins": 3,
+          "harmful_reversals": 3,
+          "p": 1.0,
+          "week_block_ci_pp": [
+            -1.694915254237288,
+            2.1459227467811157
+          ],
+          "holm_p": 1
+        },
+        "RC3": {
+          "n": 240,
+          "baseline_wins": 158,
+          "wins": 159,
+          "baseline_pct": 65.83333333333333,
+          "pct": 66.25,
+          "delta_pp": 0.4166666666666667,
+          "unique_wins": 7,
+          "harmful_reversals": 6,
+          "p": 1.0,
+          "week_block_ci_pp": [
+            -2.5,
+            3.361344537815126
+          ],
+          "holm_p": 1
+        },
+        "RC4": {
+          "n": 240,
+          "baseline_wins": 158,
+          "wins": 158,
+          "baseline_pct": 65.83333333333333,
+          "pct": 65.83333333333333,
+          "delta_pp": 0.0,
+          "unique_wins": 6,
+          "harmful_reversals": 6,
+          "p": 1.0,
+          "week_block_ci_pp": [
+            -2.880658436213992,
+            2.904564315352697
+          ],
+          "holm_p": 1
+        }
+      },
+      "all_games": {
+        "RC1": {
+          "n": 272,
+          "baseline_wins": 175,
+          "wins": 171,
+          "baseline_pct": 64.33823529411765,
+          "pct": 62.86764705882353,
+          "delta_pp": -1.4705882352941178,
+          "unique_wins": 3,
+          "harmful_reversals": 7,
+          "p": 0.34375,
+          "week_block_ci_pp": [
+            -3.6363636363636362,
+            0.3676470588235294
+          ],
+          "holm_p": 1
+        },
+        "RC2": {
+          "n": 272,
+          "baseline_wins": 175,
+          "wins": 175,
+          "baseline_pct": 64.33823529411765,
+          "pct": 64.33823529411765,
+          "delta_pp": 0.0,
+          "unique_wins": 3,
+          "harmful_reversals": 3,
+          "p": 1.0,
+          "week_block_ci_pp": [
+            -1.7669410821241511,
+            1.8656716417910446
+          ],
+          "holm_p": 1
+        },
+        "RC3": {
+          "n": 272,
+          "baseline_wins": 175,
+          "wins": 176,
+          "baseline_pct": 64.33823529411765,
+          "pct": 64.70588235294117,
+          "delta_pp": 0.36764705882352944,
+          "unique_wins": 7,
+          "harmful_reversals": 6,
+          "p": 1.0,
+          "week_block_ci_pp": [
+            -2.214022140221402,
+            2.9962546816479403
+          ],
+          "holm_p": 1
+        },
+        "RC4": {
+          "n": 272,
+          "baseline_wins": 175,
+          "wins": 175,
+          "baseline_pct": 64.33823529411765,
+          "pct": 64.33823529411765,
+          "delta_pp": 0.0,
+          "unique_wins": 6,
+          "harmful_reversals": 6,
+          "p": 1.0,
+          "week_block_ci_pp": [
+            -2.527075812274368,
+            2.5735294117647056
+          ],
+          "holm_p": 1
+        }
+      },
+      "division": {
+        "RC1": {
+          "n": 90,
+          "baseline_wins": 57,
+          "wins": 53,
+          "baseline_pct": 63.333333333333336,
+          "pct": 58.888888888888886,
+          "delta_pp": -4.444444444444445,
+          "unique_wins": 3,
+          "harmful_reversals": 7,
+          "p": 0.34375,
+          "week_block_ci_pp": [
+            -11.267605633802818,
+            1.0103586889301186
+          ],
+          "holm_p": 1
+        },
+        "RC2": {
+          "n": 90,
+          "baseline_wins": 57,
+          "wins": 54,
+          "baseline_pct": 63.333333333333336,
+          "pct": 60.0,
+          "delta_pp": -3.3333333333333335,
+          "unique_wins": 0,
+          "harmful_reversals": 3,
+          "p": 0.25,
+          "week_block_ci_pp": [
+            -7.610785953177257,
+            0.0
+          ],
+          "holm_p": 1
+        },
+        "RC3": {
+          "n": 90,
+          "baseline_wins": 57,
+          "wins": 55,
+          "baseline_pct": 63.333333333333336,
+          "pct": 61.111111111111114,
+          "delta_pp": -2.2222222222222223,
+          "unique_wins": 4,
+          "harmful_reversals": 6,
+          "p": 0.75390625,
+          "week_block_ci_pp": [
+            -9.090909090909092,
+            3.4100705329153636
+          ],
+          "holm_p": 1
+        },
+        "RC4": {
+          "n": 90,
+          "baseline_wins": 57,
+          "wins": 53,
+          "baseline_pct": 63.333333333333336,
+          "pct": 58.888888888888886,
+          "delta_pp": -4.444444444444445,
+          "unique_wins": 2,
+          "harmful_reversals": 6,
+          "p": 0.2890625,
+          "week_block_ci_pp": [
+            -10.95890410958904,
+            1.1363636363636365
+          ],
+          "holm_p": 1
+        }
+      },
+      "nondivision": {
+        "RC1": {
+          "n": 150,
+          "baseline_wins": 101,
+          "wins": 101,
+          "baseline_pct": 67.33333333333333,
+          "pct": 67.33333333333333,
+          "delta_pp": 0.0,
+          "unique_wins": 0,
+          "harmful_reversals": 0,
+          "p": 1.0,
+          "week_block_ci_pp": [
+            0.0,
+            0.0
+          ],
+          "holm_p": 1
+        },
+        "RC2": {
+          "n": 150,
+          "baseline_wins": 101,
+          "wins": 104,
+          "baseline_pct": 67.33333333333333,
+          "pct": 69.33333333333333,
+          "delta_pp": 2.0,
+          "unique_wins": 3,
+          "harmful_reversals": 0,
+          "p": 0.25,
+          "week_block_ci_pp": [
+            0.0,
+            5.063520454962394
+          ],
+          "holm_p": 0.75
+        },
+        "RC3": {
+          "n": 150,
+          "baseline_wins": 101,
+          "wins": 104,
+          "baseline_pct": 67.33333333333333,
+          "pct": 69.33333333333333,
+          "delta_pp": 2.0,
+          "unique_wins": 3,
+          "harmful_reversals": 0,
+          "p": 0.25,
+          "week_block_ci_pp": [
+            0.0,
+            5.063520454962394
+          ],
+          "holm_p": 0.75
+        },
+        "RC4": {
+          "n": 150,
+          "baseline_wins": 101,
+          "wins": 105,
+          "baseline_pct": 67.33333333333333,
+          "pct": 70.0,
+          "delta_pp": 2.6666666666666665,
+          "unique_wins": 4,
+          "harmful_reversals": 0,
+          "p": 0.125,
+          "week_block_ci_pp": [
+            0.0,
+            5.88235294117647
+          ],
+          "holm_p": 0.5
+        }
+      },
+      "coverage": {
+        "coach_proxy": 240,
+        "coach_match": 240,
+        "qb_proxy": 240,
+        "qb_match": 194
+      },
+      "pair_coverage": {
+        "rival_n": 90,
+        "coach_n": 114
+      }
+    },
+    "2025": {
+      "primary": {
+        "RC1": {
+          "n": 239,
+          "baseline_wins": 151,
+          "wins": 155,
+          "baseline_pct": 63.17991631799163,
+          "pct": 64.85355648535565,
+          "delta_pp": 1.6736401673640167,
+          "unique_wins": 4,
+          "harmful_reversals": 0,
+          "p": 0.125,
+          "week_block_ci_pp": [
+            0.0,
+            3.7815126050420167
+          ],
+          "holm_p": 0.5
+        },
+        "RC2": {
+          "n": 239,
+          "baseline_wins": 151,
+          "wins": 153,
+          "baseline_pct": 63.17991631799163,
+          "pct": 64.01673640167364,
+          "delta_pp": 0.8368200836820083,
+          "unique_wins": 6,
+          "harmful_reversals": 4,
+          "p": 0.75390625,
+          "week_block_ci_pp": [
+            -2.4691358024691357,
+            4.184100418410042
+          ],
+          "holm_p": 1
+        },
+        "RC3": {
+          "n": 239,
+          "baseline_wins": 151,
+          "wins": 154,
+          "baseline_pct": 63.17991631799163,
+          "pct": 64.43514644351464,
+          "delta_pp": 1.2552301255230125,
+          "unique_wins": 7,
+          "harmful_reversals": 4,
+          "p": 0.548828125,
+          "week_block_ci_pp": [
+            -2.092050209205021,
+            4.641350210970464
+          ],
+          "holm_p": 1
+        },
+        "RC4": {
+          "n": 239,
+          "baseline_wins": 151,
+          "wins": 149,
+          "baseline_pct": 63.17991631799163,
+          "pct": 62.34309623430963,
+          "delta_pp": -0.8368200836820083,
+          "unique_wins": 4,
+          "harmful_reversals": 6,
+          "p": 0.75390625,
+          "week_block_ci_pp": [
+            -3.79746835443038,
+            2.1459227467811157
+          ],
+          "holm_p": 1
+        }
+      },
+      "all_games": {
+        "RC1": {
+          "n": 271,
+          "baseline_wins": 167,
+          "wins": 171,
+          "baseline_pct": 61.62361623616236,
+          "pct": 63.09963099630996,
+          "delta_pp": 1.4760147601476015,
+          "unique_wins": 4,
+          "harmful_reversals": 0,
+          "p": 0.125,
+          "week_block_ci_pp": [
+            0.0,
+            3.3582089552238807
+          ],
+          "holm_p": 0.5
+        },
+        "RC2": {
+          "n": 271,
+          "baseline_wins": 167,
+          "wins": 169,
+          "baseline_pct": 61.62361623616236,
+          "pct": 62.361623616236166,
+          "delta_pp": 0.7380073800738007,
+          "unique_wins": 6,
+          "harmful_reversals": 4,
+          "p": 0.75390625,
+          "week_block_ci_pp": [
+            -2.1980042016806722,
+            3.6764705882352944
+          ],
+          "holm_p": 1
+        },
+        "RC3": {
+          "n": 271,
+          "baseline_wins": 167,
+          "wins": 170,
+          "baseline_pct": 61.62361623616236,
+          "pct": 62.730627306273064,
+          "delta_pp": 1.1070110701107012,
+          "unique_wins": 7,
+          "harmful_reversals": 4,
+          "p": 0.548828125,
+          "week_block_ci_pp": [
+            -1.8450184501845017,
+            4.104477611940299
+          ],
+          "holm_p": 1
+        },
+        "RC4": {
+          "n": 271,
+          "baseline_wins": 167,
+          "wins": 165,
+          "baseline_pct": 61.62361623616236,
+          "pct": 60.88560885608856,
+          "delta_pp": -0.7380073800738007,
+          "unique_wins": 4,
+          "harmful_reversals": 6,
+          "p": 0.75390625,
+          "week_block_ci_pp": [
+            -3.3707865168539324,
+            1.8867924528301887
+          ],
+          "holm_p": 1
+        }
+      },
+      "division": {
+        "RC1": {
+          "n": 82,
+          "baseline_wins": 47,
+          "wins": 51,
+          "baseline_pct": 57.31707317073171,
+          "pct": 62.19512195121951,
+          "delta_pp": 4.878048780487805,
+          "unique_wins": 4,
+          "harmful_reversals": 0,
+          "p": 0.125,
+          "week_block_ci_pp": [
+            0.0,
+            10.465116279069768
+          ],
+          "holm_p": 0.5
+        },
+        "RC2": {
+          "n": 82,
+          "baseline_wins": 47,
+          "wins": 49,
+          "baseline_pct": 57.31707317073171,
+          "pct": 59.75609756097561,
+          "delta_pp": 2.4390243902439024,
+          "unique_wins": 3,
+          "harmful_reversals": 1,
+          "p": 0.625,
+          "week_block_ci_pp": [
+            -2.9850746268656714,
+            8.333333333333332
+          ],
+          "holm_p": 1
+        },
+        "RC3": {
+          "n": 82,
+          "baseline_wins": 47,
+          "wins": 50,
+          "baseline_pct": 57.31707317073171,
+          "pct": 60.97560975609756,
+          "delta_pp": 3.658536585365854,
+          "unique_wins": 4,
+          "harmful_reversals": 1,
+          "p": 0.375,
+          "week_block_ci_pp": [
+            -1.9422234913382823,
+            10.146986166007913
+          ],
+          "holm_p": 1
+        },
+        "RC4": {
+          "n": 82,
+          "baseline_wins": 47,
+          "wins": 48,
+          "baseline_pct": 57.31707317073171,
+          "pct": 58.53658536585366,
+          "delta_pp": 1.2195121951219512,
+          "unique_wins": 3,
+          "harmful_reversals": 2,
+          "p": 1.0,
+          "week_block_ci_pp": [
+            -4.349020544672718,
+            7.8659077468953305
+          ],
+          "holm_p": 1
+        }
+      },
+      "nondivision": {
+        "RC1": {
+          "n": 157,
+          "baseline_wins": 104,
+          "wins": 104,
+          "baseline_pct": 66.24203821656052,
+          "pct": 66.24203821656052,
+          "delta_pp": 0.0,
+          "unique_wins": 0,
+          "harmful_reversals": 0,
+          "p": 1.0,
+          "week_block_ci_pp": [
+            0.0,
+            0.0
+          ],
+          "holm_p": 1
+        },
+        "RC2": {
+          "n": 157,
+          "baseline_wins": 104,
+          "wins": 104,
+          "baseline_pct": 66.24203821656052,
+          "pct": 66.24203821656052,
+          "delta_pp": 0.0,
+          "unique_wins": 3,
+          "harmful_reversals": 3,
+          "p": 1.0,
+          "week_block_ci_pp": [
+            -3.870967741935484,
+            3.7735849056603774
+          ],
+          "holm_p": 1
+        },
+        "RC3": {
+          "n": 157,
+          "baseline_wins": 104,
+          "wins": 104,
+          "baseline_pct": 66.24203821656052,
+          "pct": 66.24203821656052,
+          "delta_pp": 0.0,
+          "unique_wins": 3,
+          "harmful_reversals": 3,
+          "p": 1.0,
+          "week_block_ci_pp": [
+            -3.870967741935484,
+            3.7735849056603774
+          ],
+          "holm_p": 1
+        },
+        "RC4": {
+          "n": 157,
+          "baseline_wins": 104,
+          "wins": 101,
+          "baseline_pct": 66.24203821656052,
+          "pct": 64.3312101910828,
+          "delta_pp": -1.910828025477707,
+          "unique_wins": 1,
+          "harmful_reversals": 4,
+          "p": 0.375,
+          "week_block_ci_pp": [
+            -5.128571428571428,
+            0.724769914312917
+          ],
+          "holm_p": 1
+        }
+      },
+      "coverage": {
+        "coach_proxy": 239,
+        "coach_match": 239,
+        "qb_proxy": 239,
+        "qb_match": 189
+      },
+      "pair_coverage": {
+        "rival_n": 82,
+        "coach_n": 125
+      }
+    },
+    "2026": {
+      "primary": {
+        "RC1": {
+          "n": 190,
+          "baseline_wins": 125,
+          "wins": 129,
+          "baseline_pct": 65.78947368421052,
+          "pct": 67.89473684210526,
+          "delta_pp": 2.1052631578947367,
+          "unique_wins": 4,
+          "harmful_reversals": 0,
+          "p": 0.125,
+          "week_block_ci_pp": [
+            0.5235602094240838,
+            3.7433155080213902
+          ],
+          "holm_p": 0.5
+        },
+        "RC2": {
+          "n": 190,
+          "baseline_wins": 125,
+          "wins": 121,
+          "baseline_pct": 65.78947368421052,
+          "pct": 63.68421052631579,
+          "delta_pp": -2.1052631578947367,
+          "unique_wins": 0,
+          "harmful_reversals": 4,
+          "p": 0.125,
+          "week_block_ci_pp": [
+            -3.7433155080213902,
+            -0.5319148936170213
+          ],
+          "holm_p": 0.5
+        },
+        "RC3": {
+          "n": 190,
+          "baseline_wins": 125,
+          "wins": 124,
+          "baseline_pct": 65.78947368421052,
+          "pct": 65.26315789473684,
+          "delta_pp": -0.5263157894736842,
+          "unique_wins": 3,
+          "harmful_reversals": 4,
+          "p": 1.0,
+          "week_block_ci_pp": [
+            -2.6455026455026456,
+            1.6042780748663104
+          ],
+          "holm_p": 1
+        },
+        "RC4": {
+          "n": 190,
+          "baseline_wins": 125,
+          "wins": 126,
+          "baseline_pct": 65.78947368421052,
+          "pct": 66.3157894736842,
+          "delta_pp": 0.5263157894736842,
+          "unique_wins": 5,
+          "harmful_reversals": 4,
+          "p": 1.0,
+          "week_block_ci_pp": [
+            -1.6042780748663104,
+            2.6737967914438503
+          ],
+          "holm_p": 1
+        }
+      },
+      "all_games": {
+        "RC1": {
+          "n": 222,
+          "baseline_wins": 142,
+          "wins": 146,
+          "baseline_pct": 63.96396396396396,
+          "pct": 65.76576576576576,
+          "delta_pp": 1.8018018018018018,
+          "unique_wins": 4,
+          "harmful_reversals": 0,
+          "p": 0.125,
+          "week_block_ci_pp": [
+            0.4464285714285714,
+            3.255813953488372
+          ],
+          "holm_p": 0.5
+        },
+        "RC2": {
+          "n": 222,
+          "baseline_wins": 142,
+          "wins": 138,
+          "baseline_pct": 63.96396396396396,
+          "pct": 62.16216216216216,
+          "delta_pp": -1.8018018018018018,
+          "unique_wins": 0,
+          "harmful_reversals": 4,
+          "p": 0.125,
+          "week_block_ci_pp": [
+            -3.2710280373831773,
+            -0.45045045045045046
+          ],
+          "holm_p": 0.5
+        },
+        "RC3": {
+          "n": 222,
+          "baseline_wins": 142,
+          "wins": 141,
+          "baseline_pct": 63.96396396396396,
+          "pct": 63.513513513513516,
+          "delta_pp": -0.45045045045045046,
+          "unique_wins": 3,
+          "harmful_reversals": 4,
+          "p": 1.0,
+          "week_block_ci_pp": [
+            -2.3044141491722137,
+            1.36986301369863
+          ],
+          "holm_p": 1
+        },
+        "RC4": {
+          "n": 222,
+          "baseline_wins": 142,
+          "wins": 143,
+          "baseline_pct": 63.96396396396396,
+          "pct": 64.41441441441441,
+          "delta_pp": 0.45045045045045046,
+          "unique_wins": 5,
+          "harmful_reversals": 4,
+          "p": 1.0,
+          "week_block_ci_pp": [
+            -1.36986301369863,
+            2.293577981651376
+          ],
+          "holm_p": 1
+        }
+      },
+      "division": {
+        "RC1": {
+          "n": 57,
+          "baseline_wins": 30,
+          "wins": 34,
+          "baseline_pct": 52.63157894736842,
+          "pct": 59.64912280701754,
+          "delta_pp": 7.017543859649122,
+          "unique_wins": 4,
+          "harmful_reversals": 0,
+          "p": 0.125,
+          "week_block_ci_pp": [
+            1.694915254237288,
+            13.114754098360656
+          ],
+          "holm_p": 0.5
+        },
+        "RC2": {
+          "n": 57,
+          "baseline_wins": 30,
+          "wins": 28,
+          "baseline_pct": 52.63157894736842,
+          "pct": 49.12280701754386,
+          "delta_pp": -3.508771929824561,
+          "unique_wins": 0,
+          "harmful_reversals": 2,
+          "p": 0.5,
+          "week_block_ci_pp": [
+            -8.932629870129869,
+            0.0
+          ],
+          "holm_p": 1
+        },
+        "RC3": {
+          "n": 57,
+          "baseline_wins": 30,
+          "wins": 31,
+          "baseline_pct": 52.63157894736842,
+          "pct": 54.3859649122807,
+          "delta_pp": 1.7543859649122806,
+          "unique_wins": 3,
+          "harmful_reversals": 2,
+          "p": 1.0,
+          "week_block_ci_pp": [
+            -6.25,
+            9.25925925925926
+          ],
+          "holm_p": 1
+        },
+        "RC4": {
+          "n": 57,
+          "baseline_wins": 30,
+          "wins": 31,
+          "baseline_pct": 52.63157894736842,
+          "pct": 54.3859649122807,
+          "delta_pp": 1.7543859649122806,
+          "unique_wins": 3,
+          "harmful_reversals": 2,
+          "p": 1.0,
+          "week_block_ci_pp": [
+            -6.25,
+            9.25925925925926
+          ],
+          "holm_p": 1
+        }
+      },
+      "nondivision": {
+        "RC1": {
+          "n": 133,
+          "baseline_wins": 95,
+          "wins": 95,
+          "baseline_pct": 71.42857142857143,
+          "pct": 71.42857142857143,
+          "delta_pp": 0.0,
+          "unique_wins": 0,
+          "harmful_reversals": 0,
+          "p": 1.0,
+          "week_block_ci_pp": [
+            0.0,
+            0.0
+          ],
+          "holm_p": 1
+        },
+        "RC2": {
+          "n": 133,
+          "baseline_wins": 95,
+          "wins": 93,
+          "baseline_pct": 71.42857142857143,
+          "pct": 69.92481203007519,
+          "delta_pp": -1.5037593984962405,
+          "unique_wins": 0,
+          "harmful_reversals": 2,
+          "p": 0.5,
+          "week_block_ci_pp": [
+            -3.64963503649635,
+            0.0
+          ],
+          "holm_p": 1
+        },
+        "RC3": {
+          "n": 133,
+          "baseline_wins": 95,
+          "wins": 93,
+          "baseline_pct": 71.42857142857143,
+          "pct": 69.92481203007519,
+          "delta_pp": -1.5037593984962405,
+          "unique_wins": 0,
+          "harmful_reversals": 2,
+          "p": 0.5,
+          "week_block_ci_pp": [
+            -3.64963503649635,
+            0.0
+          ],
+          "holm_p": 1
+        },
+        "RC4": {
+          "n": 133,
+          "baseline_wins": 95,
+          "wins": 95,
+          "baseline_pct": 71.42857142857143,
+          "pct": 71.42857142857143,
+          "delta_pp": 0.0,
+          "unique_wins": 2,
+          "harmful_reversals": 2,
+          "p": 1.0,
+          "week_block_ci_pp": [
+            -3.007518796992481,
+            2.9629629629629632
+          ],
+          "holm_p": 1
+        }
+      },
+      "coverage": {
+        "coach_proxy": 190,
+        "coach_match": 190,
+        "qb_proxy": 190,
+        "qb_match": 151
+      },
+      "pair_coverage": {
+        "rival_n": 57,
+        "coach_n": 79
+      }
+    }
+  },
+  "pareto": {
+    "skipped": {},
+    "metrics": {
+      "RC1": {
+        "n": 654,
+        "baseline_wins": 432,
+        "wins": 432,
+        "baseline_pct": 66.05504587155963,
+        "pct": 66.05504587155963,
+        "delta_pp": 0.0,
+        "unique_wins": 7,
+        "harmful_reversals": 7,
+        "p": 1.0,
+        "week_block_ci_pp": [
+          -1.2269938650306749,
+          1.2232415902140672
+        ],
+        "holm_p": 1
+      },
+      "RC2": {
+        "n": 654,
+        "baseline_wins": 432,
+        "wins": 429,
+        "baseline_pct": 66.05504587155963,
+        "pct": 65.59633027522936,
+        "delta_pp": -0.45871559633027525,
+        "unique_wins": 7,
+        "harmful_reversals": 10,
+        "p": 0.629058837890625,
+        "week_block_ci_pp": [
+          -1.82370820668693,
+          0.9188713723353285
+        ],
+        "holm_p": 1
+      },
+      "RC3": {
+        "n": 654,
+        "baseline_wins": 432,
+        "wins": 431,
+        "baseline_pct": 66.05504587155963,
+        "pct": 65.90214067278288,
+        "delta_pp": -0.1529051987767584,
+        "unique_wins": 12,
+        "harmful_reversals": 13,
+        "p": 1.0,
+        "week_block_ci_pp": [
+          -1.8210793993944054,
+          1.5314522872255474
+        ],
+        "holm_p": 1
+      },
+      "RC4": {
+        "n": 654,
+        "baseline_wins": 432,
+        "wins": 427,
+        "baseline_pct": 66.05504587155963,
+        "pct": 65.29051987767583,
+        "delta_pp": -0.764525993883792,
+        "unique_wins": 10,
+        "harmful_reversals": 15,
+        "p": 0.42435622215270996,
+        "week_block_ci_pp": [
+          -2.4060150375939853,
+          0.9036485307746824
+        ],
+        "holm_p": 1
+      }
+    }
+  },
+  "ats": {
+    "skipped": {
+      "missing_or_early": 240,
+      "no_grade": 571,
+      "push": 30
+    },
+    "models": {
+      "movement": {
+        "RC1": {
+          "n": 623,
+          "baseline_wins": 308,
+          "wins": 317,
+          "baseline_pct": 49.438202247191015,
+          "pct": 50.88282504012841,
+          "delta_pp": 1.4446227929373996,
+          "unique_wins": 51,
+          "harmful_reversals": 42,
+          "p": 0.40692436804613413,
+          "week_block_ci_pp": [
+            -1.7109986687013388,
+            4.560446567582935
+          ],
+          "holm_p": 1
+        },
+        "RC2": {
+          "n": 623,
+          "baseline_wins": 308,
+          "wins": 319,
+          "baseline_pct": 49.438202247191015,
+          "pct": 51.203852327447834,
+          "delta_pp": 1.7656500802568218,
+          "unique_wins": 75,
+          "harmful_reversals": 64,
+          "p": 0.3964150849517261,
+          "week_block_ci_pp": [
+            -1.7323517722745225,
+            5.205252889201191
+          ],
+          "holm_p": 1
+        },
+        "RC3": {
+          "n": 623,
+          "baseline_wins": 308,
+          "wins": 315,
+          "baseline_pct": 49.438202247191015,
+          "pct": 50.561797752808985,
+          "delta_pp": 1.1235955056179776,
+          "unique_wins": 93,
+          "harmful_reversals": 86,
+          "p": 0.6539420644558551,
+          "week_block_ci_pp": [
+            -2.8712742018478266,
+            5.180680051599246
+          ],
+          "holm_p": 1
+        },
+        "RC4": {
+          "n": 623,
+          "baseline_wins": 308,
+          "wins": 315,
+          "baseline_pct": 49.438202247191015,
+          "pct": 50.561797752808985,
+          "delta_pp": 1.1235955056179776,
+          "unique_wins": 111,
+          "harmful_reversals": 104,
+          "p": 0.6824930716566949,
+          "week_block_ci_pp": [
+            -3.7782660098522167,
+            5.946835892094259
+          ],
+          "holm_p": 1
+        }
+      },
+      "path": {
+        "RC1": {
+          "n": 622,
+          "baseline_wins": 315,
+          "wins": 328,
+          "baseline_pct": 50.643086816720256,
+          "pct": 52.733118971061096,
+          "delta_pp": 2.090032154340836,
+          "unique_wins": 50,
+          "harmful_reversals": 37,
+          "p": 0.1979791406725175,
+          "week_block_ci_pp": [
+            -0.9772785335632623,
+            5.103668261562999
+          ],
+          "holm_p": 0.79191656269007
+        },
+        "RC2": {
+          "n": 622,
+          "baseline_wins": 315,
+          "wins": 325,
+          "baseline_pct": 50.643086816720256,
+          "pct": 52.250803858520904,
+          "delta_pp": 1.607717041800643,
+          "unique_wins": 71,
+          "harmful_reversals": 61,
+          "p": 0.43353726974233275,
+          "week_block_ci_pp": [
+            -1.938610662358643,
+            5.103872082180474
+          ],
+          "holm_p": 1
+        },
+        "RC3": {
+          "n": 622,
+          "baseline_wins": 315,
+          "wins": 319,
+          "baseline_pct": 50.643086816720256,
+          "pct": 51.28617363344051,
+          "delta_pp": 0.6430868167202572,
+          "unique_wins": 81,
+          "harmful_reversals": 77,
+          "p": 0.8114566072042916,
+          "week_block_ci_pp": [
+            -3.3440823758876053,
+            4.5678606532490065
+          ],
+          "holm_p": 1
+        },
+        "RC4": {
+          "n": 622,
+          "baseline_wins": 315,
+          "wins": 311,
+          "baseline_pct": 50.643086816720256,
+          "pct": 50.0,
+          "delta_pp": -0.6430868167202572,
+          "unique_wins": 93,
+          "harmful_reversals": 97,
+          "p": 0.8277787949824299,
+          "week_block_ci_pp": [
+            -5.32258064516129,
+            3.5939226166121117
+          ],
+          "holm_p": 1
+        }
+      },
+      "trenches": {
+        "RC1": {
+          "n": 74,
+          "baseline_wins": 37,
+          "wins": 35,
+          "baseline_pct": 50.0,
+          "pct": 47.2972972972973,
+          "delta_pp": -2.7027027027027026,
+          "unique_wins": 7,
+          "harmful_reversals": 9,
+          "p": 0.803619384765625,
+          "week_block_ci_pp": [
+            -11.538461538461538,
+            7.142857142857142
+          ],
+          "holm_p": 1
+        },
+        "RC2": {
+          "n": 74,
+          "baseline_wins": 37,
+          "wins": 37,
+          "baseline_pct": 50.0,
+          "pct": 50.0,
+          "delta_pp": 0.0,
+          "unique_wins": 9,
+          "harmful_reversals": 9,
+          "p": 1.0,
+          "week_block_ci_pp": [
+            -11.428571428571429,
+            10.256410256410255
+          ],
+          "holm_p": 1
+        },
+        "RC3": {
+          "n": 74,
+          "baseline_wins": 37,
+          "wins": 35,
+          "baseline_pct": 50.0,
+          "pct": 47.2972972972973,
+          "delta_pp": -2.7027027027027026,
+          "unique_wins": 9,
+          "harmful_reversals": 11,
+          "p": 0.8238029479980469,
+          "week_block_ci_pp": [
+            -11.428571428571429,
+            5.128205128205128
+          ],
+          "holm_p": 1
+        },
+        "RC4": {
+          "n": 74,
+          "baseline_wins": 37,
+          "wins": 37,
+          "baseline_pct": 50.0,
+          "pct": 50.0,
+          "delta_pp": 0.0,
+          "unique_wins": 12,
+          "harmful_reversals": 12,
+          "p": 1.0,
+          "week_block_ci_pp": [
+            -12.307692307692308,
+            6.41025641025641
+          ],
+          "holm_p": 1
+        }
+      }
+    },
+    "status": "NO BET; historical ATS 3.1 legacy only; Path separate"
+  },
+  "status": "RESEARCH ONLY / NO BET"
+}
