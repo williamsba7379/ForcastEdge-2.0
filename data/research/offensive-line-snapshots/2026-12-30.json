@@ -1,0 +1,925 @@
+{
+  "schema_version": 1,
+  "kind": "WEDNESDAY_PRE_FREEZE",
+  "captured_at": "2026-12-30T14:42:39.291281+00:00",
+  "capture_date_eastern": "2026-12-30",
+  "freeze_et": "2026-12-30T11:00:00-05:00",
+  "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries",
+  "source_timestamp": "2026-12-30T14:42:36Z",
+  "source_response_sha256": "bf60c8bc27fee9f38e82a79cb50e95d9a4472fc7599fd79eefecf43cf83722e7",
+  "provider_season": {
+    "year": 2026,
+    "type": 2,
+    "name": "Regular Season",
+    "displayName": "2026"
+  },
+  "provider_team_count": 32,
+  "provider_has_32_teams": true,
+  "scope": "Provider observations only. Verify game, availability and starting role separately.",
+  "teams": {
+    "22": {
+      "team": "Arizona Cardinals",
+      "reported_rows": 25,
+      "missing_position_rows": 0,
+      "offensive_line": [
+        {
+          "record_id": "655761",
+          "name": "Jon Gaines II",
+          "position": "G",
+          "provider_status": "Out",
+          "provider_date": "2026-12-29T00:40Z",
+          "review_candidate": true
+        },
+        {
+          "record_id": "655081",
+          "name": "Isaac Seumalo",
+          "position": "G",
+          "provider_status": "Active",
+          "provider_date": "2026-12-24T23:07Z",
+          "review_candidate": false
+        },
+        {
+          "record_id": "654959",
+          "name": "Jayden Williams",
+          "position": "OT",
+          "provider_status": "Injured Reserve",
+          "provider_date": "2026-12-24T01:00Z",
+          "review_candidate": true
+        }
+      ]
+    },
+    "1": {
+      "team": "Atlanta Falcons",
+      "reported_rows": 25,
+      "missing_position_rows": 0,
+      "offensive_line": [
+        {
+          "record_id": "-2105897",
+          "name": "Cameron Williams",
+          "position": "OT",
+          "provider_status": "Active",
+          "provider_date": "2026-12-28T18:20Z",
+          "review_candidate": false
+        },
+        {
+          "record_id": "-2103604",
+          "name": "Chris Lindstrom",
+          "position": "G",
+          "provider_status": "Active",
+          "provider_date": "2026-12-24T18:08Z",
+          "review_candidate": false
+        }
+      ]
+    },
+    "33": {
+      "team": "Baltimore Ravens",
+      "reported_rows": 25,
+      "missing_position_rows": 0,
+      "offensive_line": [
+        {
+          "record_id": "655900",
+          "name": "Ronnie Stanley",
+          "position": "OT",
+          "provider_status": "Questionable",
+          "provider_date": "2026-12-30T00:36Z",
+          "review_candidate": true
+        },
+        {
+          "record_id": "-2105909",
+          "name": "Emery Jones Jr.",
+          "position": "OT",
+          "provider_status": "Active",
+          "provider_date": "2026-12-28T18:21Z",
+          "review_candidate": false
+        }
+      ]
+    },
+    "2": {
+      "team": "Buffalo Bills",
+      "reported_rows": 25,
+      "missing_position_rows": 0,
+      "offensive_line": [
+        {
+          "record_id": "-2105914",
+          "name": "Jude Bowry",
+          "position": "OT",
+          "provider_status": "Active",
+          "provider_date": "2026-12-28T18:21Z",
+          "review_candidate": false
+        }
+      ]
+    },
+    "29": {
+      "team": "Carolina Panthers",
+      "reported_rows": 25,
+      "missing_position_rows": 0,
+      "offensive_line": [
+        {
+          "record_id": "-2106505",
+          "name": "Ikem Ekwonu",
+          "position": "OT",
+          "provider_status": "Questionable",
+          "provider_date": "2026-12-29T12:07Z",
+          "review_candidate": true
+        },
+        {
+          "record_id": "655701",
+          "name": "Damien Lewis",
+          "position": "G",
+          "provider_status": "Doubtful",
+          "provider_date": "2026-12-28T19:43Z",
+          "review_candidate": true
+        },
+        {
+          "record_id": "-2105927",
+          "name": "Sam Hecht",
+          "position": "C",
+          "provider_status": "Active",
+          "provider_date": "2026-12-28T18:22Z",
+          "review_candidate": false
+        }
+      ]
+    },
+    "3": {
+      "team": "Chicago Bears",
+      "reported_rows": 25,
+      "missing_position_rows": 0,
+      "offensive_line": [
+        {
+          "record_id": "655146",
+          "name": "Jonah Jackson",
+          "position": "G",
+          "provider_status": "Questionable",
+          "provider_date": "2026-12-25T20:12Z",
+          "review_candidate": true
+        },
+        {
+          "record_id": "655126",
+          "name": "Logan Jones",
+          "position": "C",
+          "provider_status": "Active",
+          "provider_date": "2026-12-25T18:04Z",
+          "review_candidate": false
+        }
+      ]
+    },
+    "4": {
+      "team": "Cincinnati Bengals",
+      "reported_rows": 25,
+      "missing_position_rows": 0,
+      "offensive_line": [
+        {
+          "record_id": "-2106347",
+          "name": "Dalton Risner",
+          "position": "G",
+          "provider_status": "Questionable",
+          "provider_date": "2026-12-29T00:23Z",
+          "review_candidate": true
+        },
+        {
+          "record_id": "-2105946",
+          "name": "Jacob Bayer",
+          "position": "C",
+          "provider_status": "Active",
+          "provider_date": "2026-12-28T18:26Z",
+          "review_candidate": false
+        },
+        {
+          "record_id": "-2105947",
+          "name": "Brian Parker II",
+          "position": "OT",
+          "provider_status": "Active",
+          "provider_date": "2026-12-28T18:26Z",
+          "review_candidate": false
+        }
+      ]
+    },
+    "5": {
+      "team": "Cleveland Browns",
+      "reported_rows": 25,
+      "missing_position_rows": 0,
+      "offensive_line": [
+        {
+          "record_id": "-2105961",
+          "name": "Parker Brailsford",
+          "position": "C",
+          "provider_status": "Active",
+          "provider_date": "2026-12-28T18:27Z",
+          "review_candidate": false
+        },
+        {
+          "record_id": "655439",
+          "name": "Tytus Howard",
+          "position": "OT",
+          "provider_status": "Active",
+          "provider_date": "2026-12-27T17:21Z",
+          "review_candidate": false
+        },
+        {
+          "record_id": "-2104144",
+          "name": "Elgton Jenkins",
+          "position": "C",
+          "provider_status": "Active",
+          "provider_date": "2026-12-25T19:55Z",
+          "review_candidate": false
+        }
+      ]
+    },
+    "6": {
+      "team": "Dallas Cowboys",
+      "reported_rows": 25,
+      "missing_position_rows": 0,
+      "offensive_line": [
+        {
+          "record_id": "-2105965",
+          "name": "Elijah Klein",
+          "position": "G",
+          "provider_status": "Active",
+          "provider_date": "2026-12-28T18:27Z",
+          "review_candidate": false
+        }
+      ]
+    },
+    "7": {
+      "team": "Denver Broncos",
+      "reported_rows": 25,
+      "missing_position_rows": 0,
+      "offensive_line": [
+        {
+          "record_id": "-2105976",
+          "name": "Kage Casey",
+          "position": "OT",
+          "provider_status": "Active",
+          "provider_date": "2026-12-28T18:28Z",
+          "review_candidate": false
+        },
+        {
+          "record_id": "655150",
+          "name": "Mike McGlinchey",
+          "position": "OT",
+          "provider_status": "Active",
+          "provider_date": "2026-12-25T20:20Z",
+          "review_candidate": false
+        }
+      ]
+    },
+    "8": {
+      "team": "Detroit Lions",
+      "reported_rows": 25,
+      "missing_position_rows": 0,
+      "offensive_line": [
+        {
+          "record_id": "655883",
+          "name": "Blake Miller",
+          "position": "OT",
+          "provider_status": "Questionable",
+          "provider_date": "2026-12-29T23:12Z",
+          "review_candidate": true
+        },
+        {
+          "record_id": "655855",
+          "name": "Chris Hubbard",
+          "position": "G",
+          "provider_status": "Out",
+          "provider_date": "2026-12-29T20:20Z",
+          "review_candidate": true
+        },
+        {
+          "record_id": "655739",
+          "name": "Devin Cochran",
+          "position": "OT",
+          "provider_status": "Questionable",
+          "provider_date": "2026-12-29T00:12Z",
+          "review_candidate": true
+        },
+        {
+          "record_id": "655398",
+          "name": "Penei Sewell",
+          "position": "OT",
+          "provider_status": "Injured Reserve",
+          "provider_date": "2026-12-27T15:09Z",
+          "review_candidate": true
+        },
+        {
+          "record_id": "655362",
+          "name": "Giovanni Manu",
+          "position": "OT",
+          "provider_status": "Out",
+          "provider_date": "2026-12-27T01:47Z",
+          "review_candidate": true
+        }
+      ]
+    },
+    "9": {
+      "team": "Green Bay Packers",
+      "reported_rows": 25,
+      "missing_position_rows": 0,
+      "offensive_line": [
+        {
+          "record_id": "-2105986",
+          "name": "Jager Burton",
+          "position": "C",
+          "provider_status": "Active",
+          "provider_date": "2026-12-28T18:29Z",
+          "review_candidate": false
+        },
+        {
+          "record_id": "-2105988",
+          "name": "Travis Glover",
+          "position": "OT",
+          "provider_status": "Active",
+          "provider_date": "2026-12-28T18:29Z",
+          "review_candidate": false
+        },
+        {
+          "record_id": "-2105989",
+          "name": "Donovan Jennings",
+          "position": "G",
+          "provider_status": "Active",
+          "provider_date": "2026-12-28T18:29Z",
+          "review_candidate": false
+        },
+        {
+          "record_id": "655164",
+          "name": "Kevin Zeitler",
+          "position": "G",
+          "provider_status": "Questionable",
+          "provider_date": "2026-12-25T21:08Z",
+          "review_candidate": true
+        },
+        {
+          "record_id": "654774",
+          "name": "Aaron Banks",
+          "position": "G",
+          "provider_status": "Active",
+          "provider_date": "2026-12-23T01:23Z",
+          "review_candidate": false
+        }
+      ]
+    },
+    "34": {
+      "team": "Houston Texans",
+      "reported_rows": 25,
+      "missing_position_rows": 0,
+      "offensive_line": [
+        {
+          "record_id": "-2106518",
+          "name": "Ed Ingram",
+          "position": "G",
+          "provider_status": "Questionable",
+          "provider_date": "2026-12-29T12:07Z",
+          "review_candidate": true
+        },
+        {
+          "record_id": "-2105995",
+          "name": "Wyatt Teller",
+          "position": "G",
+          "provider_status": "Active",
+          "provider_date": "2026-12-28T18:30Z",
+          "review_candidate": false
+        },
+        {
+          "record_id": "654237",
+          "name": "Trent Brown",
+          "position": "OT",
+          "provider_status": "Active",
+          "provider_date": "2026-12-20T17:42Z",
+          "review_candidate": false
+        }
+      ]
+    },
+    "11": {
+      "team": "Indianapolis Colts",
+      "reported_rows": 25,
+      "missing_position_rows": 0,
+      "offensive_line": [
+        {
+          "record_id": "-2106006",
+          "name": "Wanya Morris",
+          "position": "OT",
+          "provider_status": "Active",
+          "provider_date": "2026-12-28T18:31Z",
+          "review_candidate": false
+        },
+        {
+          "record_id": "-2106008",
+          "name": "Easton Kilty",
+          "position": "G",
+          "provider_status": "Active",
+          "provider_date": "2026-12-28T18:31Z",
+          "review_candidate": false
+        },
+        {
+          "record_id": "655343",
+          "name": "Bernhard Raimann",
+          "position": "OT",
+          "provider_status": "Questionable",
+          "provider_date": "2026-12-27T00:26Z",
+          "review_candidate": true
+        },
+        {
+          "record_id": "655326",
+          "name": "Tanor Bortolini",
+          "position": "C",
+          "provider_status": "Active",
+          "provider_date": "2026-12-26T23:20Z",
+          "review_candidate": false
+        }
+      ]
+    },
+    "30": {
+      "team": "Jacksonville Jaguars",
+      "reported_rows": 25,
+      "missing_position_rows": 0,
+      "offensive_line": [
+        {
+          "record_id": "-2106862",
+          "name": "Wyatt Milum",
+          "position": "G",
+          "provider_status": "Questionable",
+          "provider_date": "2026-12-30T00:29Z",
+          "review_candidate": true
+        },
+        {
+          "record_id": "-2106507",
+          "name": "Daniel Faalele",
+          "position": "G",
+          "provider_status": "Questionable",
+          "provider_date": "2026-12-29T12:07Z",
+          "review_candidate": true
+        }
+      ]
+    },
+    "12": {
+      "team": "Kansas City Chiefs",
+      "reported_rows": 25,
+      "missing_position_rows": 0,
+      "offensive_line": [
+        {
+          "record_id": "-2106020",
+          "name": "Diego Pounds",
+          "position": "OT",
+          "provider_status": "Active",
+          "provider_date": "2026-12-28T18:32Z",
+          "review_candidate": false
+        },
+        {
+          "record_id": "-2106022",
+          "name": "Fred Johnson",
+          "position": "OT",
+          "provider_status": "Active",
+          "provider_date": "2026-12-28T18:32Z",
+          "review_candidate": false
+        },
+        {
+          "record_id": "-2105387",
+          "name": "Creed Humphrey",
+          "position": "C",
+          "provider_status": "Active",
+          "provider_date": "2026-12-27T20:08Z",
+          "review_candidate": false
+        },
+        {
+          "record_id": "654962",
+          "name": "Jaylon Moore",
+          "position": "OT",
+          "provider_status": "Active",
+          "provider_date": "2026-12-24T01:05Z",
+          "review_candidate": false
+        }
+      ]
+    },
+    "13": {
+      "team": "Las Vegas Raiders",
+      "reported_rows": 25,
+      "missing_position_rows": 0,
+      "offensive_line": [
+        {
+          "record_id": "655902",
+          "name": "Tyler Linderbaum",
+          "position": "C",
+          "provider_status": "Injured Reserve",
+          "provider_date": "2026-12-30T00:38Z",
+          "review_candidate": true
+        },
+        {
+          "record_id": "654969",
+          "name": "Bryce Cabeldue",
+          "position": "G",
+          "provider_status": "Active",
+          "provider_date": "2026-12-24T01:28Z",
+          "review_candidate": false
+        },
+        {
+          "record_id": "654964",
+          "name": "Trey Zuhn III",
+          "position": "C",
+          "provider_status": "Active",
+          "provider_date": "2026-12-24T01:08Z",
+          "review_candidate": false
+        }
+      ]
+    },
+    "24": {
+      "team": "Los Angeles Chargers",
+      "reported_rows": 25,
+      "missing_position_rows": 0,
+      "offensive_line": [
+        {
+          "record_id": "655893",
+          "name": "Rashawn Slater",
+          "position": "OT",
+          "provider_status": "Injured Reserve",
+          "provider_date": "2026-12-30T00:19Z",
+          "review_candidate": true
+        },
+        {
+          "record_id": "-2106042",
+          "name": "Alex Harkey",
+          "position": "G",
+          "provider_status": "Active",
+          "provider_date": "2026-12-28T18:34Z",
+          "review_candidate": false
+        },
+        {
+          "record_id": "655259",
+          "name": "Isaiah World",
+          "position": "OT",
+          "provider_status": "Out",
+          "provider_date": "2026-12-26T04:49Z",
+          "review_candidate": true
+        }
+      ]
+    },
+    "14": {
+      "team": "Los Angeles Rams",
+      "reported_rows": 25,
+      "missing_position_rows": 0,
+      "offensive_line": [
+        {
+          "record_id": "655764",
+          "name": "David Quessenberry",
+          "position": "OT",
+          "provider_status": "Questionable",
+          "provider_date": "2026-12-29T00:45Z",
+          "review_candidate": true
+        },
+        {
+          "record_id": "653670",
+          "name": "Warren McClendon Jr.",
+          "position": "OT",
+          "provider_status": "Injured Reserve",
+          "provider_date": "2026-12-17T01:58Z",
+          "review_candidate": true
+        }
+      ]
+    },
+    "15": {
+      "team": "Miami Dolphins",
+      "reported_rows": 25,
+      "missing_position_rows": 0,
+      "offensive_line": [
+        {
+          "record_id": "-2106549",
+          "name": "Jonah Savaiinaea",
+          "position": "G",
+          "provider_status": "Questionable",
+          "provider_date": "2026-12-29T12:07Z",
+          "review_candidate": true
+        },
+        {
+          "record_id": "-2106059",
+          "name": "Alan Herron",
+          "position": "OT",
+          "provider_status": "Active",
+          "provider_date": "2026-12-28T18:35Z",
+          "review_candidate": false
+        },
+        {
+          "record_id": "655499",
+          "name": "Jarrett Kingston",
+          "position": "OT",
+          "provider_status": "Questionable",
+          "provider_date": "2026-12-27T21:14Z",
+          "review_candidate": true
+        }
+      ]
+    },
+    "16": {
+      "team": "Minnesota Vikings",
+      "reported_rows": 25,
+      "missing_position_rows": 0,
+      "offensive_line": [
+        {
+          "record_id": "655360",
+          "name": "Ryan Van Demark",
+          "position": "OT",
+          "provider_status": "Active",
+          "provider_date": "2026-12-27T01:34Z",
+          "review_candidate": false
+        }
+      ]
+    },
+    "17": {
+      "team": "New England Patriots",
+      "reported_rows": 25,
+      "missing_position_rows": 0,
+      "offensive_line": [
+        {
+          "record_id": "-2106086",
+          "name": "Dametrious Crownover",
+          "position": "OT",
+          "provider_status": "Active",
+          "provider_date": "2026-12-28T18:37Z",
+          "review_candidate": false
+        },
+        {
+          "record_id": "-2104268",
+          "name": "Morgan Moses",
+          "position": "OT",
+          "provider_status": "Active",
+          "provider_date": "2026-12-25T21:35Z",
+          "review_candidate": false
+        }
+      ]
+    },
+    "18": {
+      "team": "New Orleans Saints",
+      "reported_rows": 25,
+      "missing_position_rows": 0,
+      "offensive_line": [
+        {
+          "record_id": "-2106093",
+          "name": "Asim Richards",
+          "position": "OT",
+          "provider_status": "Active",
+          "provider_date": "2026-12-28T18:38Z",
+          "review_candidate": false
+        },
+        {
+          "record_id": "653998",
+          "name": "Kelvin Banks Jr.",
+          "position": "OT",
+          "provider_status": "Active",
+          "provider_date": "2026-12-19T02:12Z",
+          "review_candidate": false
+        }
+      ]
+    },
+    "19": {
+      "team": "New York Giants",
+      "reported_rows": 25,
+      "missing_position_rows": 0,
+      "offensive_line": [
+        {
+          "record_id": "-2106547",
+          "name": "Jon Runyan",
+          "position": "G",
+          "provider_status": "Questionable",
+          "provider_date": "2026-12-29T12:07Z",
+          "review_candidate": true
+        },
+        {
+          "record_id": "-2106472",
+          "name": "J.C. Davis",
+          "position": "OT",
+          "provider_status": "Active",
+          "provider_date": "2026-12-29T12:06Z",
+          "review_candidate": false
+        },
+        {
+          "record_id": "655078",
+          "name": "Francis Mauigoa",
+          "position": "OT",
+          "provider_status": "Active",
+          "provider_date": "2026-12-24T22:56Z",
+          "review_candidate": false
+        }
+      ]
+    },
+    "20": {
+      "team": "New York Jets",
+      "reported_rows": 25,
+      "missing_position_rows": 0,
+      "offensive_line": [
+        {
+          "record_id": "-2106617",
+          "name": "Dylan Parham",
+          "position": "G",
+          "provider_status": "Questionable",
+          "provider_date": "2026-12-29T17:31Z",
+          "review_candidate": true
+        },
+        {
+          "record_id": "655743",
+          "name": "Jordan Meredith",
+          "position": "C",
+          "provider_status": "Injured Reserve",
+          "provider_date": "2026-12-29T00:20Z",
+          "review_candidate": true
+        },
+        {
+          "record_id": "655741",
+          "name": "Anez Cooper",
+          "position": "G",
+          "provider_status": "Questionable",
+          "provider_date": "2026-12-29T00:16Z",
+          "review_candidate": true
+        }
+      ]
+    },
+    "21": {
+      "team": "Philadelphia Eagles",
+      "reported_rows": 25,
+      "missing_position_rows": 0,
+      "offensive_line": [
+        {
+          "record_id": "-2106111",
+          "name": "Ajani Cornelius",
+          "position": "OT",
+          "provider_status": "Active",
+          "provider_date": "2026-12-28T18:40Z",
+          "review_candidate": false
+        }
+      ]
+    },
+    "23": {
+      "team": "Pittsburgh Steelers",
+      "reported_rows": 25,
+      "missing_position_rows": 0,
+      "offensive_line": [
+        {
+          "record_id": "655255",
+          "name": "Mason McCormick",
+          "position": "G",
+          "provider_status": "Injured Reserve",
+          "provider_date": "2026-12-26T04:33Z",
+          "review_candidate": true
+        }
+      ]
+    },
+    "25": {
+      "team": "San Francisco 49ers",
+      "reported_rows": 25,
+      "missing_position_rows": 0,
+      "offensive_line": [
+        {
+          "record_id": "-2106544",
+          "name": "Dominick Puni",
+          "position": "G",
+          "provider_status": "Questionable",
+          "provider_date": "2026-12-29T12:07Z",
+          "review_candidate": true
+        },
+        {
+          "record_id": "-2101891",
+          "name": "Enrique Cruz Jr.",
+          "position": "OT",
+          "provider_status": "Active",
+          "provider_date": "2026-12-21T17:42Z",
+          "review_candidate": false
+        }
+      ]
+    },
+    "26": {
+      "team": "Seattle Seahawks",
+      "reported_rows": 25,
+      "missing_position_rows": 0,
+      "offensive_line": [
+        {
+          "record_id": "-2106141",
+          "name": "Bobby Hart",
+          "position": "OT",
+          "provider_status": "Active",
+          "provider_date": "2026-12-28T18:43Z",
+          "review_candidate": false
+        },
+        {
+          "record_id": "-2106144",
+          "name": "Chase Lundt",
+          "position": "OT",
+          "provider_status": "Active",
+          "provider_date": "2026-12-28T18:43Z",
+          "review_candidate": false
+        },
+        {
+          "record_id": "-2103821",
+          "name": "Quenton Nelson",
+          "position": "G",
+          "provider_status": "Active",
+          "provider_date": "2026-12-24T21:54Z",
+          "review_candidate": false
+        }
+      ]
+    },
+    "27": {
+      "team": "Tampa Bay Buccaneers",
+      "reported_rows": 25,
+      "missing_position_rows": 0,
+      "offensive_line": [
+        {
+          "record_id": "-2106155",
+          "name": "Trevor Keegan",
+          "position": "G",
+          "provider_status": "Active",
+          "provider_date": "2026-12-28T18:45Z",
+          "review_candidate": false
+        },
+        {
+          "record_id": "655443",
+          "name": "Justin Skule",
+          "position": "OT",
+          "provider_status": "Active",
+          "provider_date": "2026-12-27T17:26Z",
+          "review_candidate": false
+        },
+        {
+          "record_id": "654862",
+          "name": "Tristan Wirfs",
+          "position": "OT",
+          "provider_status": "Injured Reserve",
+          "provider_date": "2026-12-23T19:50Z",
+          "review_candidate": true
+        }
+      ]
+    },
+    "10": {
+      "team": "Tennessee Titans",
+      "reported_rows": 25,
+      "missing_position_rows": 0,
+      "offensive_line": [
+        {
+          "record_id": "-2106162",
+          "name": "Brandon Crenshaw-Dickson",
+          "position": "OT",
+          "provider_status": "Active",
+          "provider_date": "2026-12-28T18:46Z",
+          "review_candidate": false
+        },
+        {
+          "record_id": "-2106165",
+          "name": "Chandler Zavala",
+          "position": "G",
+          "provider_status": "Active",
+          "provider_date": "2026-12-28T18:46Z",
+          "review_candidate": false
+        },
+        {
+          "record_id": "654952",
+          "name": "Jackson Slater",
+          "position": "G",
+          "provider_status": "Injured Reserve",
+          "provider_date": "2026-12-24T00:49Z",
+          "review_candidate": true
+        }
+      ]
+    },
+    "28": {
+      "team": "Washington Commanders",
+      "reported_rows": 25,
+      "missing_position_rows": 0,
+      "offensive_line": [
+        {
+          "record_id": "-2106822",
+          "name": "Lucas Patrick",
+          "position": "G",
+          "provider_status": "Questionable",
+          "provider_date": "2026-12-29T23:28Z",
+          "review_candidate": true
+        },
+        {
+          "record_id": "-2106815",
+          "name": "Brandon Coleman",
+          "position": "G",
+          "provider_status": "Questionable",
+          "provider_date": "2026-12-29T23:27Z",
+          "review_candidate": true
+        },
+        {
+          "record_id": "-2106816",
+          "name": "Sam Cosmi",
+          "position": "G",
+          "provider_status": "Questionable",
+          "provider_date": "2026-12-29T23:27Z",
+          "review_candidate": true
+        },
+        {
+          "record_id": "-2106173",
+          "name": "Esa Pole",
+          "position": "OT",
+          "provider_status": "Active",
+          "provider_date": "2026-12-28T18:47Z",
+          "review_candidate": false
+        },
+        {
+          "record_id": "-2106175",
+          "name": "Tanoa Togiai",
+          "position": "G",
+          "provider_status": "Active",
+          "provider_date": "2026-12-28T18:47Z",
+          "review_candidate": false
+        }
+      ]
+    }
+  }
+}
