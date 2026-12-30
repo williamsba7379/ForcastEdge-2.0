@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-30T17:16:21.427594+00:00",
+  "checkedAt": "2026-12-30T23:59:30.517140+00:00",
   "checks": [
     {
       "name": "NFL scoreboard",
@@ -7,12 +7,12 @@
       "cadenceHours": 3,
       "staleAfterHours": 9,
       "latestConclusion": "success",
-      "latestRunUrl": "https://github.com/williamsba7379/ForcastEdge-2.0/actions/runs/52767816022",
+      "latestRunUrl": "https://github.com/williamsba7379/ForcastEdge-2.0/actions/runs/52841948437",
       "latestRunStatus": "completed",
-      "lastSuccessAt": "2026-12-30T14:15:22Z",
-      "ageHours": 3.0,
+      "lastSuccessAt": "2026-12-30T21:18:17Z",
+      "ageHours": 2.7,
       "status": "healthy",
-      "reason": "Last successful run 3.0 hours ago."
+      "reason": "Last successful run 2.7 hours ago."
     },
     {
       "name": "NFL schedule",
@@ -20,12 +20,12 @@
       "cadenceHours": 24,
       "staleAfterHours": 48,
       "latestConclusion": "success",
-      "latestRunUrl": "https://github.com/williamsba7379/ForcastEdge-2.0/actions/runs/52583147040",
+      "latestRunUrl": "https://github.com/williamsba7379/ForcastEdge-2.0/actions/runs/52806931447",
       "latestRunStatus": "completed",
-      "lastSuccessAt": "2026-12-29T18:13:14Z",
-      "ageHours": 23.1,
+      "lastSuccessAt": "2026-12-30T17:52:52Z",
+      "ageHours": 6.1,
       "status": "healthy",
-      "reason": "Last successful run 23.1 hours ago."
+      "reason": "Last successful run 6.1 hours ago."
     },
     {
       "name": "Weekly prediction draft",
@@ -33,12 +33,12 @@
       "cadenceHours": 168,
       "staleAfterHours": 192,
       "latestConclusion": "success",
-      "latestRunUrl": "https://github.com/williamsba7379/ForcastEdge-2.0/actions/runs/51428694063",
+      "latestRunUrl": "https://github.com/williamsba7379/ForcastEdge-2.0/actions/runs/52838476985",
       "latestRunStatus": "completed",
-      "lastSuccessAt": "2026-12-23T20:17:01Z",
-      "ageHours": 165.0,
+      "lastSuccessAt": "2026-12-30T20:57:17Z",
+      "ageHours": 3.0,
       "status": "healthy",
-      "reason": "Last successful run 165.0 hours ago."
+      "reason": "Last successful run 3.0 hours ago."
     }
   ],
   "note": "Workflow run checks, not a guarantee that published content is current."
